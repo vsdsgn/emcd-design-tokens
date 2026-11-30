@@ -23,6 +23,9 @@
   --haptic-success: success;
   --haptic-warning: warning;
   --haptic-error: error;
+  --chart-opacity-area: 0.45;
+  --chart-opacity-inactive: 0.35;
+  --chart-opacity-halo: 0.24;
   --state-hover: 0.06;
   --state-pressed: 0.1;
   --size-button-min: 4rem;
@@ -114,6 +117,8 @@
   --icon-size-inline: var(--dimension-20);
   --icon-size-control: var(--dimension-24);
   --icon-size-nav: var(--dimension-24);
+  --icon-size-2xs: var(--dimension-12);
+  --icon-size-xs: var(--dimension-14);
   --icon-stroke-regular: var(--stroke-1-7);
   --icon-stroke-strong: var(--stroke-2);
   --list-item-height: var(--dimension-56);
@@ -143,6 +148,9 @@
   --motion-easing-enter: var(--easing-out);
   --motion-scale-press: var(--scale-press);
   --chart-stroke: var(--stroke-2);
+  --chart-halo: var(--dimension-16);
+  --chart-band: var(--dimension-24);
+  --chart-grid-dash: var(--dimension-4);
   --size-box: var(--dimension-20);
   --size-box-row: var(--dimension-24);
   --size-dot-sm: var(--dimension-6);
@@ -175,9 +183,14 @@
   --size-legend-swatch: var(--dimension-12);
   --size-scrollbar: var(--dimension-12);
   --size-code-cell-md: var(--dimension-56);
+  --size-code-cell-md-width: var(--dimension-48);
+  --size-code-cell-lg-width: var(--dimension-64);
   --size-table-header: var(--dimension-44);
   --size-table-row-sm: var(--dimension-48);
   --size-table-row-lg: var(--dimension-80);
+  --size-toggle-knob-sm: var(--dimension-16);
+  --size-toggle-knob-md: var(--dimension-20);
+  --size-caret-width: var(--stroke-2);
   --radius-control: var(--brand-radius-md);
   --radius-container: var(--brand-radius-lg);
   --radius-surface: var(--brand-radius-xl);

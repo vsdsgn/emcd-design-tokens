@@ -52,6 +52,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 30.11 — раздел 3 сверки разработчика (числа → токены)
+- Пакет начат 30.11 ~днём (точка отката — автосохранение Version history, решение Стефана). Components: `scripts/figma/bind-numbers.plugin.js` — 720 привязок к существующим токенам (иконки `icon/size/sm|nav`, точки `size/dot/*`, линии 1 px `border/width/default`, монеты и аватары `size/media/*`); Legend item `value` — `font/family/text`.
+- Foundations (Platform): новые 13 токенов — `icon/size/2xs` 12, `icon/size/xs` 14, `size/toggle-knob/sm|md`, `size/caret/width`, `size/code-cell/md-width|lg-width`, `chart/halo`, `chart/band`, `chart/grid/dash` (только код), `chart/opacity/area|inactive|halo` (%, в CSS 0–1). **После Publish Foundations → Update в Components → запустить `bind-numbers` ещё раз.**
+- Остаток (подпись на рамке, высота каретки, скелетоны, бейдж сети Avatar, межбуквенный из стилей) — в `docs/exceptions.md`.
+- Файл миграции: обновление Select в нём ещё не принято (499 экземпляров на старой версии) — `select-restore` ждёт.
+
 ## 30.11 — Code Connect (пилот)
 - Button → `packages/vue/src/DsButton.vue` (Vue, шаблон без парсера `packages/vue/figma/DsButton.figma.ts`, отправлен через MCP; ссылка на публичный GitHub). Ждёт проверки Стефаном в Dev Mode; затем пакет по остальным ~80 Ds*.vue и иконки (`<DsIcon name>`). Прод-репо `ui-emcd-web` в доступе нет — адрес у разработчика.
 

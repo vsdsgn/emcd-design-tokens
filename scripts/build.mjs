@@ -18,8 +18,8 @@ const rem = (n) => `${+(n / BASE).toFixed(4)}rem`;
 
 // px stays px for hairlines and "infinite" radius; everything else becomes rem.
 const keepPx = (t) => t.path[0] === 'stroke' || t.path[0] === 'blur' || t.path.at(-1).endsWith('blur') || t.path.at(-1) === 'full';
-// state/hover, state/pressed are layer opacity in percent ($type number): CSS gets a unitless 0–1 for `opacity`, JSON keeps the percent.
-const isOpacity = (t) => t.path[0] === 'state' && (t.path[1] === 'hover' || t.path[1] === 'pressed');
+// state/hover, state/pressed, chart/opacity/* are layer opacity in percent ($type number): CSS gets a unitless 0–1 for `opacity`, JSON keeps the percent.
+const isOpacity = (t) => (t.path[0] === 'state' && (t.path[1] === 'hover' || t.path[1] === 'pressed')) || (t.path[0] === 'chart' && t.path[1] === 'opacity');
 StyleDictionary.registerTransform({
   name: 'emcd/size/rem', type: 'value',
   filter: (t) => t.$type === 'dimension',

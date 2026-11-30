@@ -208,6 +208,14 @@
       "nav": {
         "$type": "dimension",
         "$value": "{dimension.24}"
+      },
+      "2xs": {
+        "$type": "dimension",
+        "$value": "{dimension.12}"
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{dimension.14}"
       }
     },
     "stroke": {
@@ -495,6 +503,34 @@
     "stroke": {
       "$type": "dimension",
       "$value": "{stroke.2}"
+    },
+    "halo": {
+      "$type": "dimension",
+      "$value": "{dimension.16}"
+    },
+    "band": {
+      "$type": "dimension",
+      "$value": "{dimension.24}"
+    },
+    "grid": {
+      "dash": {
+        "$type": "dimension",
+        "$value": "{dimension.4}"
+      }
+    },
+    "opacity": {
+      "area": {
+        "$type": "number",
+        "$value": 45
+      },
+      "inactive": {
+        "$type": "number",
+        "$value": 35
+      },
+      "halo": {
+        "$type": "number",
+        "$value": 24
+      }
     }
   },
   "state": {
@@ -850,6 +886,14 @@
       "lg": {
         "$type": "dimension",
         "$value": "68px"
+      },
+      "md-width": {
+        "$type": "dimension",
+        "$value": "{dimension.48}"
+      },
+      "lg-width": {
+        "$type": "dimension",
+        "$value": "{dimension.64}"
       }
     },
     "table": {
@@ -892,6 +936,22 @@
       "lg": {
         "$type": "dimension",
         "$value": "-10px"
+      }
+    },
+    "toggle-knob": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{dimension.16}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{dimension.20}"
+      }
+    },
+    "caret": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{stroke.2}"
       }
     }
   }
