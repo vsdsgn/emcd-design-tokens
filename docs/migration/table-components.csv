@@ -5,9 +5,9 @@
 Атом,base badge / <tone> · Badge (App),Badge,заменено,,825,neutral / brand / danger / success / warning → Neutral / Accent / Danger / Success / Warning; filled → Solid,161,196,221,,212,6,,16,13
 Атом,base badge counter · сounter · Counter badge,Badge · Content=Number,заменено,[пример в ячейке: Badge],20,Counter слит в Badge (22.11),6,4,,,10,,,,
 Атом,base badge status (точка 8 px),Status без подписи,заменено,"не понимаю, тут точка должна быть или точка + подпись",36,,14,,1,,21,,,,
-Атом,Sidebar item,Nav item,заменено,"уменьшить шрифт и возможно иконку, сделать ближе к оригиналу [пример в ячейке: Nav item]",776,"подпись, иконка, выбранный; текст бейджа («14% APY», «New») — во вложенном Badge, при замене не перенесён",137,8,574,,,,,40,17
-Атом,baseCheckbox · checkbox · Checkbox,Checkbox (без подписи),заменено,"вернуть стиль чекбокса и скругление, почему мы сравниваем разные стейты, избавиться от дробных значений [пример в ячейке: Checkbox]",557,"рамка видна всегда, в таблицах тоже (решение 26.11); legacy with box=false (рамка при наведении) не переносим",28,55,396,61,11,4,1,,1
-Атом,baseToggle · toggle,Toggle (без подписи),заменено,"вернуть стиль тогла и уменьшить текст, почему мы сравниваем разные стейты",187,включённый — accent (как в DS),129,8,9,5,18,,,18,
+Атом,Sidebar item,Nav item,сделано: шрифт 14 (было 16),"уменьшить шрифт и возможно иконку, сделать ближе к оригиналу [пример в ячейке: Nav item]",776,"подпись, иконка, выбранный; текст бейджа («14% APY», «New») — во вложенном Badge, при замене не перенесён",137,8,574,,,,,40,17
+Атом,baseCheckbox · checkbox · Checkbox,Checkbox (без подписи),"сделано: r6, обводка 32 % (28.11)","вернуть стиль чекбокса и скругление, почему мы сравниваем разные стейты, избавиться от дробных значений [пример в ячейке: Checkbox]",557,"рамка видна всегда, в таблицах тоже (решение 26.11); legacy with box=false (рамка при наведении) не переносим",28,55,396,61,11,4,1,,1
+Атом,baseToggle · toggle,Toggle (без подписи),"сделано: вариант Б (27.11), подпись 14","вернуть стиль тогла и уменьшить текст, почему мы сравниваем разные стейты",187,включённый — accent (как в DS),129,8,9,5,18,,,18,
 Атом,base tab item · tab item · tabs/x · navbar-item · #Submenu tab · Menu Item (Geometria),Tab,заменено,,1267,S 32 / M 48 / L 56 по высоте; подменю — M,588,49,546,,26,29,4,25,
 Атом,baseChip / base --1.5 · Period selector item,Chip,заменено,[пример в ячейке: Chip],434,,125,95,138,18,39,12,,7,
 Атом,base avatar / single · avatar,Avatar,заменено,,41,,9,,7,25,,,,,
@@ -18,7 +18,7 @@
 Молекула,Dropdown item,Menu item,заменено,сравнивать стейты корректно [пример в ячейке: Menu item],186,,136,14,30,6,,,,,
 Молекула,DateRange.Field,Date range field,заменено,"сделать вёрстку внутри как в оригинале, чтобы поля дат разводились, заменить иконку календаря на оригинальную [пример в ячейке: DateRange.Field]",27,,15,3,2,,7,,,,
 Молекула,base segmented picker group,Segmented,заменено,"вижу что компонент swith это тоже самое, их надо смёрджить, а размеры относительно высоты как у инпутов/кнопок и тд",74,сегменты делят ширину поровну (набор исправлен и опубликован 26.11),57,2,7,,8,,,,
-Молекула,Accordion · accordion --1.5,Accordion,заменено,убрать подложку у стрелочки [пример в ячейке: Accordion],201,"Open = !Collapsed; текст раскрытого — в слот; M на Compact, L на Web",68,102,17,,,5,5,4,
+Молекула,Accordion · accordion --1.5,Accordion,сделано: подложки у стрелки нет,убрать подложку у стрелочки [пример в ячейке: Accordion],201,"Open = !Collapsed; текст раскрытого — в слот; M на Compact, L на Web",68,102,17,,,5,5,4,
 Молекула,List (App) · Coinhold-строки в App · строки с toggle,List item M · Toggle M,заменено,,330,Amount справа (сумма начисления зелёная — Amount Positive); строка с toggle → Toggle с описанием,,316,,,,,,14,
 Организм,"tabs (App, полоса tabs/x)",Tabs M,заменено,,41,вкладки делят ширину или прокрутка; подпись 14 вместо 16 (Tabs M),,41,,,,,,,
 Иконка,ic-* · smbl-* · монеты,DS Icons · symbol/coin,заменено,,22059,"размер прежний, цвет — переменная DS; +35 алиасов 26.11 (corner-small → chevron, profile → user …); соцсети и магазины → Logo (Mono), icon/social и icon/store удалены 26.11; знак EMCD — Brand logo",9982,3047,4631,531,1215,1353,297,655,348
@@ -26,12 +26,12 @@
 Атом,baseRadio · Radiogroup · Radio,Radio · List item + Radio,нужна карта,,90,,13,74,2,,,1,,,
 Атом,Switch · baseCheckbox with text,Toggle · Checkbox с подписью,нужна карта,"поправить вёрстку, про то что это segmented я уже написал в другой ячейке [пример в ячейке: Segmented]",12,,5,6,,,,1,,,
 Атом,badge/30px · table / badge · .🔸 badge,Badge,нужна карта,"это тот же бейдж, надо объединять [пример в ячейке: Badge]",19,,8,10,,,1,,,,
-Атом,Button / Desktop · Buttons / Desktop-tablet · Button / Mobile · button float · button xsmall,Button / Icon button / Floating button,нужна карта,button icon/ floating button etc делаем таких же размеров (высот) как и остальные контролы),132,ещё один legacy-набор кнопок майнинга (Type / Size / Icon / State),114,10,,,,3,,5,
+Атом,Button / Desktop · Buttons / Desktop-tablet · Button / Mobile · button float · button xsmall,Button / Icon button / Floating button,сделано: высоты 24/32/40/48/56 у всех,button icon/ floating button etc делаем таких же размеров (высот) как и остальные контролы),132,ещё один legacy-набор кнопок майнинга (Type / Size / Icon / State),114,10,,,,3,,5,
 Атом,baseCircleLoader · base divider layout · empty state,Progress circle · Divider · Empty state,нужна карта,"компонент такой есть, но как заведён в дс я хз",11,,8,2,1,,,,,,
 Молекула,base segmented picker item / text (без группы) · SegmentedPicker · ViewSelector,Segmented,нужна карта,,99,одиночные сегменты собрать в Segmented по родителю,6,,45,31,6,11,,,
 Молекула,Input amount · input amount · search · Dropdown · Slider,Input amount · Search · Select · Slider,нужна карта,нет у нас в майнинге такого организма (это точно не молекула уже),17,,9,8,,,,,,,
-Молекула,base notification · Notifications · Notification Center · informer,Toast · Notification,нужна карта,"текст не сокращаем, справа делаем опции действий (кнопка/иконка закрыть или даже всё вместе и тд). так же нужны правила по кол-ву контента [пример в ячейке: Toast]",23,,5,3,7,2,2,3,1,,
-Молекула,tooltip · base tooltip · tooltip tour · Onboarding tooltip,Tooltip · Tooltip tour,нужна карта,уменьшить шрифт [пример в ячейке: Tooltip],19,,13,2,3,,,,,,1
+Молекула,base notification · Notifications · Notification Center · informer,Toast · Notification,"сделано 30.11: без сокращения, Actions","текст не сокращаем, справа делаем опции действий (кнопка/иконка закрыть или даже всё вместе и тд). так же нужны правила по кол-ву контента [пример в ячейке: Toast]",23,,5,3,7,2,2,3,1,,
+Молекула,tooltip · base tooltip · tooltip tour · Onboarding tooltip,Tooltip · Tooltip tour,сделано 30.11: шрифт 12,уменьшить шрифт [пример в ячейке: Tooltip],19,,13,2,3,,,,,,1
 Молекула,Step Trail · Step Text · Step Symbol · slider counter,Step progress · Step,нужна карта,не вижу до/после,8,,,,8,,,,,,
 Молекула,base Banner --2.0 · baseCard / banner,Suggest,нужна карта,не вижу до/после,2,Banner и Alert в DS 2.0 — deprecated (→ Suggest / Toast),1,,,,,,,,1
 Часть,.field.left · .field.right · #corner input · .period,слоты Input (Leading / Trailing),решить,не вижу до/после,277,остатки рядом с заменёнными полями: удалить или перенести в слот,35,28,138,35,39,1,1,,
