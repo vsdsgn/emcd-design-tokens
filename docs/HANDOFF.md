@@ -52,6 +52,9 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 30.11 — Code Connect (пилот)
+- Button → `packages/vue/src/DsButton.vue` (Vue, шаблон без парсера `packages/vue/figma/DsButton.figma.ts`, отправлен через MCP; ссылка на публичный GitHub). Ждёт проверки Стефаном в Dev Mode; затем пакет по остальным ~80 Ds*.vue и иконки (`<DsIcon name>`). Прод-репо `ui-emcd-web` в доступе нет — адрес у разработчика.
+
 ## 28.11 — после Publish (Foundations, Components, Icons, Illustrations)
 - Checkbox / Radio Off — обводка `control/border/selection`; Empty state — иллюстрация Illustrations · empty (L 200, M 96).
 - Графики: Sparkline + End point (точка на последнем значении, как WL B2B); новые draft — Chart axis (Left / Right / Bottom: вторая ось Y, как в Monitoring) и Chart gauge (полукольцо по статусам, как «Устройства» в Monitoring). Ждут Publish и сборки примера в Chart card.
