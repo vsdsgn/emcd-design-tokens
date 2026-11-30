@@ -4,6 +4,9 @@
 // До обновления снимок записан в текстовый слой «⚑ data · select-texts» на странице скриптов (36:6983):
 // { <id экземпляра>: { Label, Value, Helper, Show label, Show leading, Size, Label position, State, _lead: <key монеты / иконки> } }.
 // ARGS: { page: '<id страницы>' | undefined (все), dry: true|false }. Ставит значения во вложенный Field; Leading — в слот Field.
+// 30.11: Update в файле не применился (экземпляры ссылались на старую копию) — перед запуском переключали каждый экземпляр
+// на опубликованную версию: importComponentByKeyAsync(mc.key) + swapComponent (без resetOverrides, L-006). Итог: 499 / 499, тексты сверены.
+// После — проверка: Select шире поля родителя (в двух рядах второй Select стал FIXED 320 → оба FILL).
 figma.skipInvisibleInstanceChildren = false;
 const sp = await figma.getNodeByIdAsync('36:6983'); await sp.loadAsync();
 const DATA = JSON.parse(sp.children.find((n) => n.name === '⚑ data · select-texts').characters);
