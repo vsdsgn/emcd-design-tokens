@@ -54,6 +54,8 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 ## 30.11 — конструкции: старт
 - Chart card: собран пример «Хешрейт + реджекты» (Monitoring «Главная») целиком из экземпляров DS — Chart metric ×3, Segmented S, Legend item ×2, Chart axis Left / Right / Bottom, Chart plot Line + Bars, Suggest Strip. Инвентаризация агента считала «линия + столбики» пробелом — тип уже был (`Type=Line + Bars`), не хватало сборки виджета. Правило сборки — в описании Chart card.
+- Виджет «Устройства» (страница Chart gauge): Card L1 M + Section header S + Chart gauge с легендой, зазор space/16. Отличие от прода: в легенде значение рядом с подписью, а не прижато вправо (Legend item — Hug); решить при полировке Legend item.
+- Карта компонентов v2 — артефакт (ссылка в `docs/private/LINKS.md`): 94 набора, статус Figma и кода (`ui-emcd-web`), правила, оси; решение и правка Стефана — в db артефакта (коллекция `notes`, читать `ArtifactData list`). Шаблон — `scripts/component-map/template.html` (данные `__DATA__` собираются из ds-manifest, контрактов и манифеста DSP).
 - DSP открыт через VPN на VPS (split tunnel, профиль Beta) — `docs/dsp.md`.
 
 ## 30.11 — раздел 3 сверки разработчика (числа → токены)

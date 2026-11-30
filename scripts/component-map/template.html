@@ -1,0 +1,199 @@
+<title>Карта компонентов DS 2.0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky filter bar over a single column of component rows grouped by level; each row expands into rules + Стефан's verdict. */
+:root {
+  --bg: #f6f5f8; --surface: #ffffff; --line: rgba(20, 10, 40, .10); --fg: #15121c; --muted: #6a6478;
+  --accent: #6d28d9; --accent-soft: rgba(109, 40, 217, .10);
+  --ok: #217a3c; --ok-soft: rgba(33, 122, 60, .12); --warn: #9a5b00; --warn-soft: rgba(196, 120, 0, .14);
+  --bad: #b42323; --bad-soft: rgba(180, 35, 35, .10); --info: #2556b8; --info-soft: rgba(37, 86, 184, .10);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e0c13; --surface: #17141f; --line: rgba(235, 225, 255, .10); --fg: #efecf5; --muted: #9a93aa;
+  --accent: #a78bfa; --accent-soft: rgba(167, 139, 250, .14);
+  --ok: #5fcf7f; --ok-soft: rgba(95, 207, 127, .14); --warn: #f0b04a; --warn-soft: rgba(240, 176, 74, .14);
+  --bad: #ff7a7a; --bad-soft: rgba(255, 122, 122, .13); --info: #82a8ff; --info-soft: rgba(130, 168, 255, .14); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e0c13; --surface: #17141f; --line: rgba(235, 225, 255, .10); --fg: #efecf5; --muted: #9a93aa;
+  --accent: #a78bfa; --accent-soft: rgba(167, 139, 250, .14);
+  --ok: #5fcf7f; --ok-soft: rgba(95, 207, 127, .14); --warn: #f0b04a; --warn-soft: rgba(240, 176, 74, .14);
+  --bad: #ff7a7a; --bad-soft: rgba(255, 122, 122, .13); --info: #82a8ff; --info-soft: rgba(130, 168, 255, .14); color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 14px/1.45 var(--font); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+header h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.01em; text-wrap: balance }
+header p { margin: 0; color: var(--muted); max-width: 70ch }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0 }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-variant-numeric: tabular-nums }
+.stat b { font-size: 18px; display: block }
+.stat span { color: var(--muted); font-size: 12px }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding: 12px 0; margin-top: 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.bar input[type=search] { flex: 1 1 220px; min-width: 0; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px; flex-wrap: wrap }
+.seg button { font: inherit; font-size: 13px; border: 0; background: none; color: var(--muted); padding: 5px 10px; border-radius: 6px; cursor: pointer }
+.seg button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); font-weight: 600 }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 28px 0 8px; font-weight: 600 }
+.list { display: flex; flex-direction: column; gap: 6px }
+details.row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px }
+details.row[open] { border-color: var(--accent) }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px 14px }
+summary::-webkit-details-marker { display: none }
+.name { font-weight: 600; min-width: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap }
+.name small { font: 12px var(--mono); color: var(--muted); font-weight: 400 }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end }
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent }
+.t-draft { background: var(--warn-soft); color: var(--warn) } .t-beta { background: var(--info-soft); color: var(--info) }
+.t-stable { background: var(--ok-soft); color: var(--ok) } .t-deprecated { background: var(--bad-soft); color: var(--bad) }
+.t-code { border-color: var(--line); color: var(--muted) } .t-nocode { background: var(--bad-soft); color: var(--bad) } .t-wait { background: var(--warn-soft); color: var(--warn) }
+.t-note { background: var(--accent); color: var(--surface); font-weight: 600 }
+.body { padding: 0 14px 14px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px }
+@media (max-width: 720px) { .body { grid-template-columns: 1fr } summary { grid-template-columns: 1fr } .tags { justify-content: flex-start } }
+.k { font-size: 12px; color: var(--muted); margin: 10px 0 2px; text-transform: uppercase; letter-spacing: .06em }
+.k:first-child { margin-top: 0 }
+.v { margin: 0 }
+.axes { font: 12.5px/1.6 var(--mono); margin: 0; padding: 0; list-style: none }
+.axes b { font-weight: 500; color: var(--fg) } .axes span { color: var(--muted) }
+.note { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-self: start }
+.note .seg button[data-v=ok][aria-pressed=true] { background: var(--ok-soft); color: var(--ok) }
+.note .seg button[data-v=fix][aria-pressed=true] { background: var(--warn-soft); color: var(--warn) }
+.note .seg button[data-v=remove][aria-pressed=true] { background: var(--bad-soft); color: var(--bad) }
+textarea { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 80px; resize: vertical; width: 100% }
+.save { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted) }
+.save button { font: inherit; font-weight: 600; background: var(--accent); color: var(--surface); border: 0; border-radius: 8px; padding: 7px 14px; cursor: pointer }
+.save button:disabled { opacity: .45; cursor: default }
+.empty { color: var(--muted); padding: 24px 0 }
+.banner { margin-top: 12px; font-size: 13px; color: var(--muted) }
+@media (prefers-reduced-motion: no-preference) { details.row { transition: border-color .15s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Карта компонентов DS 2.0</h1>
+    <p>Все наборы Components со статусом в Figma и в коде <code>ui-emcd-web</code>. Открой компонент, отметь решение и напиши правку — Claude читает их отсюда и вносит в Figma и код.</p>
+    <div class="stats" id="stats"></div>
+    <p class="banner" id="dbstate">Правки загружаются…</p>
+  </header>
+  <div class="bar" role="toolbar" aria-label="Фильтры">
+    <input type="search" id="q" placeholder="Поиск по названию, оси, правилу" aria-label="Поиск">
+    <div class="seg" id="f-level" aria-label="Уровень"></div>
+    <div class="seg" id="f-code" aria-label="Код"></div>
+    <div class="seg" id="f-note" aria-label="Правки"></div>
+  </div>
+  <main id="main"></main>
+</div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SNAP = '__SNAP__';
+const LEVELS = ['Атомы', 'Молекулы', 'Организмы'];
+const VERDICT = [['ok', 'Ок'], ['fix', 'Поправить'], ['question', 'Вопрос'], ['remove', 'Убрать']];
+const notes = {}; let db = null; let canWrite = true;
+const state = { q: '', level: 'all', code: 'all', note: 'all' };
+const slug = (r) => (r.id || r.name).replace(/[^A-Za-z0-9_\-.~:@+]/g, '-');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const codeKind = (c) => c.startsWith('нет') ? 'nocode' : c.startsWith('ждёт') ? 'wait' : 'code';
+
+function seg(el, key, opts) {
+  el.innerHTML = opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${state[key] === v}">${l}</button>`).join('');
+  el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; state[key] = b.dataset.v; seg(el, key, opts); render(); };
+}
+seg(document.getElementById('f-level'), 'level', [['all', 'Все'], ...LEVELS.map((l) => [l, l])]);
+seg(document.getElementById('f-code'), 'code', [['all', 'Код: все'], ['code', 'Есть'], ['nocode', 'Нет'], ['wait', 'Ждёт макет']]);
+seg(document.getElementById('f-note', ), 'note', [['all', 'Правки: все'], ['has', 'С правкой'], ['none', 'Без']]);
+document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
+
+function stats() {
+  const n = DATA.length, by = (f) => DATA.filter(f).length;
+  const marked = DATA.filter((r) => notes[slug(r)]?.verdict || notes[slug(r)]?.text).length;
+  document.getElementById('stats').innerHTML = [
+    [n, 'наборов'], [by((r) => r.status === 'beta'), 'beta'], [by((r) => r.status === 'draft'), 'draft'],
+    [by((r) => codeKind(r.code) === 'nocode'), 'нет в коде'], [by((r) => codeKind(r.code) === 'wait'), 'ждут макет'], [marked, 'с твоей правкой']
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+
+function match(r) {
+  if (state.level !== 'all' && r.level !== state.level) return false;
+  if (state.code !== 'all' && codeKind(r.code) !== state.code) return false;
+  const nt = notes[slug(r)]; const has = !!(nt && (nt.verdict || nt.text));
+  if (state.note === 'has' && !has) return false;
+  if (state.note === 'none' && has) return false;
+  if (!state.q) return true;
+  return [r.name, r.page, Object.keys(r.axes).join(' '), Object.values(r.axes).flat().join(' '), r.when, r.whenNot, r.intent].join(' ').toLowerCase().includes(state.q);
+}
+
+const open = new Set();
+function row(r) {
+  const id = slug(r), nt = notes[id] || {};
+  const axes = Object.entries(r.axes);
+  const vLabel = VERDICT.find(([v]) => v === nt.verdict)?.[1];
+  return `<details class="row" data-id="${esc(id)}"${open.has(id) ? ' open' : ''}>
+  <summary><span class="name">${esc(r.name)} <small>${r.variants ? r.variants + ' вар.' : ''}</small></span>
+    <span class="tags">${vLabel || nt.text ? `<span class="tag t-note">${esc(vLabel || 'Правка')}</span>` : ''}
+      <span class="tag t-${esc(r.status || 'beta')}">Figma: ${esc(r.status || '—')}</span>
+      <span class="tag t-${codeKind(r.code)}">Код: ${esc(r.code)}</span></span></summary>
+  <div class="body">
+    <div>
+      ${r.intent ? `<p class="k">Что это</p><p class="v">${esc(r.intent)}</p>` : ''}
+      ${r.when ? `<p class="k">Когда использовать</p><p class="v">${esc(r.when)}</p>` : ''}
+      ${r.whenNot ? `<p class="k">Когда нет</p><p class="v">${esc(r.whenNot)}</p>` : ''}
+      ${axes.length ? `<p class="k">Оси</p><ul class="axes">${axes.map(([k, v]) => `<li><b>${esc(k)}</b> <span>${esc(v.join(' · '))}</span></li>`).join('')}</ul>` : ''}
+      ${r.props?.length ? `<p class="k">Свойства</p><p class="v" style="font:12.5px/1.6 var(--mono);color:var(--muted)">${esc(r.props.join(', '))}</p>` : ''}
+      <p class="k">Где</p><p class="v" style="color:var(--muted)">Components → ${esc(r.page)}${r.id ? ` · <code>${esc(r.id)}</code>` : ''}</p>
+    </div>
+    <div class="note">
+      <div class="seg" role="group" aria-label="Решение">${VERDICT.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${nt.verdict === v}">${l}</button>`).join('')}</div>
+      <label class="k" for="t-${esc(id)}" style="margin:0">Правка или вопрос</label>
+      <textarea id="t-${esc(id)}" placeholder="Например: убрать Size XS, сделать радиус как у Input">${esc(nt.text || '')}</textarea>
+      <div class="save"><span class="when">${nt.at ? 'Сохранено ' + new Date(nt.at).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Не сохранено'}</span>
+        <button type="button" class="do-save" ${db && canWrite ? '' : 'disabled'}>Сохранить</button></div>
+    </div>
+  </div></details>`;
+}
+
+function render() {
+  stats();
+  const rows = DATA.filter(match);
+  const main = document.getElementById('main');
+  if (!rows.length) { main.innerHTML = '<p class="empty">Ничего не нашлось. Сбрось фильтры или измени запрос.</p>'; return; }
+  main.innerHTML = LEVELS.map((l) => { const rs = rows.filter((r) => r.level === l); return rs.length ? `<h2>${l} · ${rs.length}</h2><div class="list">${rs.map(row).join('')}</div>` : ''; }).join('');
+}
+
+document.getElementById('main').addEventListener('toggle', (e) => { const d = e.target; if (d.matches?.('details.row')) d.open ? open.add(d.dataset.id) : open.delete(d.dataset.id); }, true);
+document.getElementById('main').addEventListener('click', async (e) => {
+  const d = e.target.closest('details.row'); if (!d) return; const id = d.dataset.id;
+  const vb = e.target.closest('.note .seg button');
+  if (vb) { d.querySelectorAll('.note .seg button').forEach((b) => b.setAttribute('aria-pressed', b === vb && b.getAttribute('aria-pressed') !== 'true')); d.dataset.dirty = '1'; return; }
+  if (e.target.closest('.do-save')) {
+    if (!db) return;
+    const pressed = d.querySelector('.note .seg button[aria-pressed=true]');
+    const body = { verdict: pressed ? pressed.dataset.v : '', text: d.querySelector('textarea').value.trim(), name: DATA.find((r) => slug(r) === id)?.name || '', at: new Date().toISOString() };
+    const btn = e.target.closest('.do-save'); btn.disabled = true; d.querySelector('.when').textContent = 'Сохраняю…';
+    try { await db.collection('notes').doc(id).set(body); }
+    catch (err) { d.querySelector('.when').textContent = err?.code === 'invalid_argument' ? 'Нет прав на запись' : 'Не сохранилось, попробуй ещё раз'; if (err?.code === 'invalid_argument') canWrite = false; }
+    btn.disabled = !canWrite;
+  }
+});
+
+render();
+(async () => {
+  const c = window.claude; const st = document.getElementById('dbstate');
+  if (!c?.use) { st.textContent = 'Правки сохраняются только в claude.ai — здесь карта открыта для чтения.'; return; }
+  db = await c.use('db');
+  if (!db) { st.textContent = 'Хранилище правок недоступно в этом окне — карта только для чтения.'; return; }
+  const user = await c.use('user'); const w = user ? await user.can?.('data.write') : null; if (w === false) canWrite = false;
+  st.textContent = `Данные карты сняты ${SNAP}. ${canWrite ? 'Правки сохраняются для всех, кто открывает карту.' : 'У тебя доступ только на чтение.'}`;
+  db.collection('notes').onSnapshot((snap) => {
+    for (const k of Object.keys(notes)) delete notes[k];
+    for (const doc of snap.docs) notes[doc.id] = doc.data();
+    const focused = document.activeElement?.tagName === 'TEXTAREA';
+    if (!focused) render(); else stats();
+  }, () => { st.textContent = 'Связь с хранилищем правок прервалась — обнови страницу.'; });
+  render();
+})();
+</script>
