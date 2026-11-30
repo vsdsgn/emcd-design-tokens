@@ -55,6 +55,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 ## 30.11 (вечер-2) — Secondary с нейтральным текстом, пересборка таблицы миграции
 - Стефан: в Secondary бывает и обычный цвет текста. Button и Icon button: Secondary = Default (text/primary, icon/primary) · Accent (text/accent) · Danger; 140 вариантов у каждого. Бывшие серые Tertiary (теперь Secondary/Default) снова с чёрным текстом. Input amount — шеврон icon/primary.
 - Таблица миграции компонентов: Стефан — «полный пиздец, несоответствия, правки будто не внесены» → пересборка с нуля (агент): старая — в архив с правками, новая v2 с колонкой прошлых правок и пустой «Как сделать».
+- Sidebar (Стефан: обводка слетает на разных L, в компактной — с одной стороны): обводка edge/hairline × border/width/default по 4 сторонам у Layout=Sidebar (оба Collapsed) и у обёртки Full; раньше только справа.
 - `_Sidebar nav item` (2684:95969) — 1:1 legacy «Sidebar item»: Selected (свечение + полоска + подложка), State Default / Hover / Pressed, Badge tone Neutral / Accent; свойства Label, Icon, Lock, Badge, Badge text, Focus ring. Sidebar Layout=Full — 12 пунктов заменены экземплярами (высота 1027 сохранена).
 
 ## 30.11 (день) — компоненты из реплик 1:1, иконки
