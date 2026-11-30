@@ -52,6 +52,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 30.11 (утро) — превью 1:1 Sidebar и Tab bar (L-048)
+- Страница Components «⚑ Превью переноса из legacy (30.11)», верх: legacy sidebar / default (ru) ↔ «Sidebar · DS 2.0 · 1:1 (тёмная)» (2678:1682) — те же 250 × 1024, отступы, ряды 36, бейджи, баланс, хоткеи, футер; на токенах. Legacy tabbar 2.0 ↔ «Tab bar · DS 2.0 · 1:1» тёмная (2679:2179) и светлая (2679:2225). Рядом — списки отличий. Старые макеты «станет» (не 1:1) удалены.
+- Отличия / решения: нет space/18 и строки 18 у label/sm; ссылки text/accent (violet 400 в тёмной против 500); обводка центральной кнопки Tab bar — градиент в legacy; иконки — legacy до icon/nav.
+- Уровни светлой темы — Стефан: «смотреть на живых интерфейсах» → OPEN-QUESTIONS.
+
 ## 30.11 (под утро) — Icon button, превью «станет», аудит уровней
 - Button: убрана Primary · Danger (120 вариантов; 8 + 6 экземпляров → Secondary · Danger). Icon button — тот же состав (Стефан): Primary, Secondary (серая, цветная иконка), Tertiary (обводка), Link (бывший Ghost, нейтральная иконка; Danger) — 120 вариантов; экземпляры: Components 69, основной файл миграции 65, Web App 12, App 2. Floating button не трогали (свой набор).
 - Превью «станет» (Components, «⚑ Превью переноса из legacy»): Sidebar-макет из DS 2.0 (баланс, быстрые действия, бейдж) в светлой и тёмной; Tab bar Base / Expressive × Light / Dark (центр — Brand=EMCD Mark); уровни — до / после.
