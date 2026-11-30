@@ -62,7 +62,8 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - **Описания** (Counter, Coin, Coin stack, Select compact, Amount, высоты 80 → 64, Stepper): Avatar, Tab, Status summary, Section header, Select, Table cell, Table row, Transaction, Top bar, Input amount, Step trail, Step, Action bar (16 / 16 / 24), Promo card, Empty state.
 - **Новые токены Platform (Foundations, ждут Publish):** `size/tooltip/arrow-width|height` 26 / 9, `size/dropdown-panel/width` 480, `size/date-range/presets` 180, `size/top-bar/height` 56, `state/disabled` 40 (непрозрачность; build делит на 100). После Publish — `bind-numbers.plugin.js` (правила добавлены).
 - **Исключения** (`docs/exceptions.md`): радиус каретки 1, радиус индикатора Tab 1.5, межбуквенный у Big value, Progress circle track 0.2 / 0.12.
-- **Открыто:** Empty state — растр (решение Стефана); Input amount — кольцо фокуса у «i»; Sidebar Collapsed — аватар без состояний; уточнить у разработчика Pagination «…», Key-value row, Chart metric.
+- **Доделано (вечер):** Input amount — «i» в обёртке `info button` с кольцом фокуса (свойство Info focus ring); Sidebar Collapsed — аккаунт = новый служебный `_Sidebar avatar trigger` (State Default / Hover / Pressed, Focus ring, раскрытый Avatar L).
+- **Открыто:** Empty state — растр (решение Стефана: предложено — картинку передаёт продукт); уточнить у разработчика Pagination «…», Key-value row, Chart metric; привязка 6 новых токенов — после Publish Foundations (`bind-numbers.plugin.js`).
 
 ## 30.11 — конструкции: старт
 - Chart card: собран пример «Хешрейт + реджекты» (Monitoring «Главная») целиком из экземпляров DS — Chart metric ×3, Segmented S, Legend item ×2, Chart axis Left / Right / Bottom, Chart plot Line + Bars, Suggest Strip. Инвентаризация агента считала «линия + столбики» пробелом — тип уже был (`Type=Line + Bars`), не хватало сборки виджета. Правило сборки — в описании Chart card.
