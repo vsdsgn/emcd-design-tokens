@@ -1,0 +1,74 @@
+source,legacy_set,ds2_status,ds2_component,note
+DS Web,baseTextComp / text | description | text with description,кандидат,—,текстовые блоки (заголовок + описание) — паттерн/конструкция
+DS Web,Cursor,не нужен,—,системные курсоры
+DS Web,baseAccordion --1.5,перенесён,Accordion,
+DS Web,base avatar / single | group line | with small avatar,перенесён,Avatar / Avatar group,
+DS Web,base coinstack / *,слит,Avatar Type=Coin / Avatar group,pair vertical — проверить
+DS Web,base overlay,слит,токен surface/overlay,
+DS Web,base badge / * | counter | status,перенесён,Badge / Status,
+DS Web,base slider,перенесён,Slider,
+DS Web,baseButton | Button back,перенесён,Button / Icon button,
+DS Web,baseCard / banner | base Banner --2.0,перенесён,Promo card / Suggest,
+DS Web,baseCircleLoader,слит,Progress circle,
+DS Web,base carousel indicator,перенесён,Page indicator,
+DS Web,baseFocus,слит,слой focus ring,
+DS Web,baseCheckbox / baseRadio / baseToggle / baseChip,перенесён,Checkbox / Radio / Toggle / Chip,
+DS Web,DateRange.Field | Panel | PeriodPresets | PeriodGrid | TimePicker.Wheel,частично,Date range field / Date range panel / Calendar,PeriodGrid (месяцы/годы) и TimePicker — кандидаты
+DS Web,base divider layout | base divider text,частично,Divider,Divider с текстом — кандидат
+DS Web,input,перенесён,Input / _Field base,
+DS Web,List (Left | Content | Right),перенесён,_List row / List item,
+DS Web,base EMCD Logo,кандидат,—,логотип нужен Sidebar и Top bar (OPEN-QUESTIONS №10)
+DS Web,Dropdown | Dropdown item | Search,перенесён,Menu / Menu item / Dropdown panel,
+DS Web,icon-payment-card,кандидат,—,визуал криптокарты (Payment Card)
+DS Web,base modal header / footer / content,перенесён,Modal,
+DS Web,base notification | Circle timer,перенесён,Toast / Progress circle Timer,
+DS Web,base scrollbar,перенесён,Scrollbar,
+DS Web,Selector small,слит,Select,
+DS Web,base segmented picker,перенесён,Segmented / Segment,
+DS Web,table,перенесён,Table row / Table cell / Table header cell,
+DS Web,base tab item | base tabbar,перенесён,Tab / Tabs,
+DS Web,base tooltip | Tooltip tour,перенесён,Tooltip / Tooltip tour,
+DS Web,widget Graph (bar widget | graphics | stat card | legends | tooltip),перенесён,Chart card / Chart plot / Stat card / Legend item / Chart tooltip,
+DS Web,widget Input amount,перенесён,Input amount,
+DS Web,navigation header / desktop | mobile adaptive,перенесён,Page header / Top bar,
+DS Web,widget Sidebar (sidebar / default | usa | banner | group header | footer | item),частично,Sidebar / Nav item,кандидат: блок баланса (Hide balance) + быстрые действия + бейджи пунктов «0% Fee» / «New» / счётчик + группы — CHW
+DS Web,surface,слит,Card / _Overlay surface,
+DS Web,empty state | picture slot | actions,перенесён,Empty state,
+DS Web,Step Symbol | Step Trail | Step Text H/V | Stepper H/V,частично,Step / Step symbol / Step trail,вертикальный Stepper и Step Text Vertical — кандидаты
+DS Web,multiselect_input | Selectable list item,перенесён,Multiselect / Multiselect option,
+DS App,home indicator | status bar,перенесён,Platform: OS status bar / Home indicator,
+DS App,iOS 26 / Face ID Prompt | Permition Alert,кандидат,—,системные окна iOS на странице Platform
+DS App,avatar group line,перенесён,Avatar group,
+DS App,baseProgressCircle,перенесён,Progress circle,
+DS App,Accordion,перенесён,Accordion,
+DS App,Alert,слит,Suggest,
+DS App,Badge | badge status,перенесён,Badge / Status,
+DS App,banner-info,перенесён,Suggest,
+DS App,Button | Links | button small | xsmall,перенесён,Button,
+DS App,bottom sheet menu | Filter bottom sheet,частично,Sheet,меню и фильтр в Sheet — кандидаты-конструкции
+DS App,button float,перенесён,Floating button,
+DS App,Notification (Card),перенесён,Notification,
+DS App,toggle | checkbox | radio | Radiogroup,перенесён,Toggle / Checkbox / Radio / Selection group,
+DS App,divider layout | divider text,частично,Divider,Divider с текстом — кандидат
+DS App,empty state,перенесён,Empty state,
+DS App,informer,перенесён,Toast Layout=Informer,
+DS App,List,перенесён,_List row / List item,
+DS App,Icons (44 ic_*),частично,Icons,см. страницу «⚑ Кандидаты из старой DS» в Icons
+DS App,input / text line | password | single select | coin selector | coins merge,перенесён,Input / Password field / Select,coins merge — проверить
+DS App,input amount | summ | input amount action,перенесён,Input amount,summ / action — проверить
+DS App,menu,перенесён,Menu,
+DS App,modal,перенесён,Modal,
+DS App,Progress,перенесён,Progress,
+DS App,icon-payment-card | Payment Card,кандидат,—,карта EMCD (визуал + строка)
+DS App,amount slider,кандидат,Slider,слайдер суммы с подписями — вариант Slider
+DS App,input-search,слит,Input (поиск),
+DS App,tabs / fill | fix,перенесён,Tabs,
+DS App,Onboarding tooltip | tooltip | tooltip tour,перенесён,Tooltip / Tooltip tour,
+DS App,txn-card-history,перенесён,Transaction,
+DS App,tabbar | --2.0-- tabbar,частично,Tab bar / Tab bar item,кандидат: Tab bar 2.0 — центральная кнопка-логотип, активная иконка Expressive (залитая, акцент)
+DS App,ic_tabbar_stage 1 (Home | Workers | Income | Wallet | P2P),кандидат,—,иконки Expressive для таб-бара (Active yes/no)
+DS App,navigation bar | notification | counter | tabs | logo-app-emcd,перенесён,Top bar,logo-app-emcd — вместе с логотипом
+DS App,baseList / sum,перенесён,_List row Content=Big value,
+DS App,Success screen | status screen | sum list item,кандидат,—,экран результата операции (успех / ошибка / ожидание) — конструкция
+Icons + symbols,~86 ic-* (интерфейс),кандидат,—,страница «⚑ Кандидаты из старой DS · выбери» в Icons
+Icons + symbols,ic-info-tooltip | ic-info-tooltip-small,перенесён 30.11,icon/info-tooltip,серая «i» у подписей; замена в компонентах после Publish Icons

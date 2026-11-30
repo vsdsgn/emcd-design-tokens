@@ -52,6 +52,14 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 30.11 (ночь) — legacy: иконки, инвентаризация DS Web / DS App
+- Components опубликованы Стефаном. Foundations — нет (6 новых токенов не видны в библиотеке): после Publish Foundations запустить `bind-numbers.plugin.js`.
+- Icons: новая `icon/info-tooltip` (серая «i»: круг `surface/disabled`, знак `icon/tertiary`; legacy ic-info-tooltip). После Publish Icons — заменить триггеры тултипа в Components (Input amount `info`, Table header cell `info icon`, Stat card info и др.) на неё.
+- Icons: страница «⚑ Кандидаты из старой DS · выбери (30.11)» — 86 иконок старого Icons + symbols, которых нет в DS 2.0, по 5 группам. Ждём выбор Стефана → перерисовка в стиле DS 2.0.
+- Empty state: слот Illustration по умолчанию — заглушка «media (заменить)» (`surface/disabled`, `radius/container`); картинку передаёт продукт — растр, вектор или видео (решение Стефана 30.11).
+- Ответы Стефана 30.11: Top bar — ок; List item 64 / 72 — «звучит плохо, надо смотреть в продукте» → сверить высоты строк с продуктом (App, Web App) до следующего Publish.
+- Инвентаризация legacy: `docs/migration/legacy-inventory.csv` (L-045). Кандидаты: блок баланса + быстрые действия + бейджи пунктов Sidebar (CHW), Tab bar 2.0 с иконками Expressive (ic_tabbar_stage), логотип, Payment card, Success / status screen, вертикальный Stepper, Divider с текстом, PeriodGrid / TimePicker, Face ID / Permission alert, amount slider, меню и фильтр в Sheet.
+
 ## 30.11 (вечер) — вторая сверка разработчика: исправлено, ждёт Publish Foundations + Components
 - Начало пакета: 30.11 вечер (точка возврата — автосохранение Version history). Урок — L-044; `lint-lite.plugin.js` теперь ловит мёртвые слои (скрыты без привязки во всех вариантах), оборванные описания, ссылки на слитые компоненты, цвет в Disabled.
 - **Регрессии:** Toast Card·Neutral — без обёртки значка; Informer — заливки `status/*/solid`, крестик Icon button XS. Select — шеврон `icon/secondary`, Disabled `icon/disabled`. Avatar group — у Coin есть More=On, «+N» привязан к More text (свойство раньше ни к чему не было привязано), описание переписано. Table header cell — мёртвый filter icon удалён. Sidebar — у аккаунта Divider off; аккаунт лежит в слоте Footer, его State / Focus ring меняются у экземпляра.
