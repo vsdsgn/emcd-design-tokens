@@ -52,6 +52,10 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 30.11 (вечер-2) — Secondary с нейтральным текстом, пересборка таблицы миграции
+- Стефан: в Secondary бывает и обычный цвет текста. Button и Icon button: Secondary = Default (text/primary, icon/primary) · Accent (text/accent) · Danger; 140 вариантов у каждого. Бывшие серые Tertiary (теперь Secondary/Default) снова с чёрным текстом. Input amount — шеврон icon/primary.
+- Таблица миграции компонентов: Стефан — «полный пиздец, несоответствия, правки будто не внесены» → пересборка с нуля (агент): старая — в архив с правками, новая v2 с колонкой прошлых правок и пустой «Как сделать».
+
 ## 30.11 (день) — компоненты из реплик 1:1, иконки
 - Стефан: реплики ок («сначала забираем, переводим на токены, потом тюним»); обводка центра Tab bar — как в legacy.
 - **Tab bar** (новый набор, страница Tab bar item, 2681:1078): Selected = Home | Mining | Earn | Assets, 375 × 90, центр 54 × 40 с градиентной обводкой (border/accent → surface/level-1, стопы на токенах), линия сверху — тень цвета surface/level-2. Иконки пока legacy.
