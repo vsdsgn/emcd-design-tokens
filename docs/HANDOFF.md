@@ -59,6 +59,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Карта v2 — веб-артефакт (вторичная, для разработчиков) (ссылка в `docs/private/LINKS.md`): 94 набора, статус Figma и кода (`ui-emcd-web`), правила, оси; решение и правка Стефана — в db артефакта (коллекция `notes`, читать `ArtifactData list`). Шаблон — `scripts/component-map/template.html` (данные `__DATA__` собираются из ds-manifest, контрактов и манифеста DSP).
 - Chart plot: новый `Type=Range bars` (Default / Hover / Skeleton / Empty) — пилюли диапазона по 2–3 сериям, на токенах (`size/track/md`, `radius/chip`, `space/4`, разделители `border/width/default`, Hover — `chart/opacity/inactive`). Пример «Net profit (Range bars)» на странице Chart card (WL B2B Analytics). Для DSP — новое значение оси Type (не major).
 - Пример «Hashrates + Workers» на странице Status bar: Card + Section header + 3 Chart metric + Status bar (Neutral скрыт). Порядок статусов DS — Danger → Warning → Success (проблемы первыми), в WL B2B наоборот.
+- Платформа (Components → «🟡 Платформа»): **OS status bar** (iOS — кит Apple iOS 27, Android — Material 3; значки и время перекрашены в text/primary), **Home indicator** стал набором Platform=iOS / Android (ручка 108×4, высота 24 = os/safe-area/bottom Android), **Browser bar** (Safari iOS — нижняя строка адреса, Chrome Android — верхняя, Desktop 1440 — вкладки + адрес; на токенах темы). Все — beta, в код не переносятся.
 - DSP открыт через VPN на VPS (split tunnel, профиль Beta) — `docs/dsp.md`.
 
 ## 30.11 — раздел 3 сверки разработчика (числа → токены)
