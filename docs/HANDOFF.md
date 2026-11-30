@@ -52,6 +52,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 30.11 (поздняя ночь) — Button по составу Стефана, превью
+- Publish Foundations сделан → 6 токенов привязаны (Tooltip уголок 48, Dropdown panel 2, Date range presets 2, Top bar 4, `_List row` opacity 13).
+- **Button (решение Стефана):** Primary (Default, Danger) · Secondary — серая `action/secondary/*`, цветной текст · Tertiary — обводка, без Danger · Link (Default, Danger). Удалено 80 вариантов (Tertiary серая, Tertiary outline · Danger, Inverted), Tertiary outline → Tertiary, Text → Link; 140 вариантов. Экземпляры переведены ДО удаления: Components 118, основной файл миграции 1607, Web App 37, App 9 (остальные Migration test — кнопок нет). Inverted → Primary; в Tooltip tour Accent «Далее» → Tertiary. Описания 10 компонентов обновлены. Icon button не трогал (свои типы).
+- Превью: страница Components «⚑ Превью переноса из legacy (30.11)» — Sidebar (legacy / сейчас / что добавлю), Tab bar 2.0 и иконки Expressive, уровни поверхностей Light / Dark.
+- Ждём: Publish Icons (`icon/info-tooltip` → замена «i» в Components), выбор иконок-кандидатов, ответ по уровням светлой темы (где «сломалось» / правило А или Б).
+- Решения Стефана: курсоры забрать, логотип уже есть, Payment card не нужна.
+
 ## 30.11 (ночь) — legacy: иконки, инвентаризация DS Web / DS App
 - Components опубликованы Стефаном. Foundations — нет (6 новых токенов не видны в библиотеке): после Publish Foundations запустить `bind-numbers.plugin.js`.
 - Icons: новая `icon/info-tooltip` (серая «i»: круг `surface/disabled`, знак `icon/tertiary`; legacy ic-info-tooltip). После Publish Icons — заменить триггеры тултипа в Components (Input amount `info`, Table header cell `info icon`, Stat card info и др.) на неё.
