@@ -46,6 +46,16 @@ const R = [
   ['Chart plot', 'halo', 'opacity', 0.24, 'chart/opacity/halo'],
   ['Chart plot', 'area', 'opacity', 0.45, 'chart/opacity/area'],
   ['Chart plot', 'bar', 'opacity', 0.35, 'chart/opacity/inactive'],
+  // Новые токены 30.11, вторая пачка (сверка разработчика 30.11; ждут Publish Foundations)
+  ['Tooltip', 'arrow', 'width', 26, 'size/tooltip/arrow-width'],
+  ['Tooltip', 'arrow', 'height', 9, 'size/tooltip/arrow-height'],
+  ['Tooltip', 'arrow', 'height', 26, 'size/tooltip/arrow-width'],
+  ['Tooltip', 'arrow', 'width', 9, 'size/tooltip/arrow-height'],
+  ['Dropdown panel', 'ROOT', 'width', 480, 'size/dropdown-panel/width'],
+  ['Date range panel', 'presets', 'width', 180, 'size/date-range/presets'],
+  ['Top bar', 'ROOT', 'height', 56, 'size/top-bar/height'],
+  ['List item', /^smbl-/, 'opacity', 0.4, 'state/disabled'],
+  ['_List row', /^smbl-/, 'opacity', 0.4, 'state/disabled'],
 ];
 const V = {}; const missing = new Set();
 for (const t of new Set(R.map((r) => r[4]))) { if (KEYS[t]) V[t] = await figma.variables.importVariableByKeyAsync(KEYS[t]); else missing.add(t); }

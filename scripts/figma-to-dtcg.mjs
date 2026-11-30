@@ -39,7 +39,7 @@ function typeFor(name, t) {
   if (/(^|\/)scale\/press/.test(name)) return 'number';
   if (/^blur\//.test(name) || /^effect\/blur\//.test(name)) return 'dimension';
   if (/^layer\//.test(name)) return 'number'; // z-index
-  if (/opacity|columns|breakpoint-min/.test(name) || /^state\/(hover|pressed)$/.test(name)) return 'number';
+  if (/opacity|columns|breakpoint-min/.test(name) || /^state\/(hover|pressed|disabled)$/.test(name)) return 'number';
   return 'dimension';
 }
 

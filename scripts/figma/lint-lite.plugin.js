@@ -4,7 +4,10 @@
 // Служебные (_*), deprecated и страницы 🗄 🧪 🔍 ⚑ 📖 📋 📐 пропускает. Слои внутри экземпляров не судит.
 const SKIP = /^(🗄|🧪|🔍|⚑|📖|📋|📐|---|━━)/u;
 const DEF = /^(Frame|Group|Rectangle|Ellipse|Vector|Line|Union|Subtract|Polygon|Text|Instance|Component)( \d+)?$/;
-const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {} };
+// 30.11 (См. docs/LESSONS.md#l-044): мёртвые слои, оборванные описания, ссылки на слитые компоненты, цвет в Disabled.
+const MERGED = /Coin stack|Select compact|\bAmount\b(?! input)|— Coin\b|Counter\b/;
+const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {} };
+const VARS = {}; const vname = async (id) => { if (!(id in VARS)) { const v = await figma.variables.getVariableByIdAsync(id); VARS[id] = v ? v.name : '?'; } return VARS[id]; };
 for (const p of figma.root.children) {
   if (SKIP.test(p.name)) continue; await p.loadAsync();
   for (const c of p.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })) {
@@ -13,13 +16,22 @@ for (const p of figma.root.children) {
     if (!skipDesc && !/Когда использовать/i.test(d)) res.noUsage.push(c.name);
     if (!skipDesc && !/Когда нет/i.test(d)) res.noWhenNot.push(c.name);
     if (!skipDesc && d.length < 200) res.shortDesc.push(`${c.name} (${d.length})`);
+    const bal = (a, b) => (d.split(a).length - d.split(b).length);
+    if (d && (bal('(', ')') || bal('«', '»') || /…\s*$|[,:(]\s*$/.test(d))) res.brokenDesc.push(c.name);
+    const dNow = d.replace(/(бывш|был |была |слит|до \d\d\.\d\d|Helper \+ Counter|Helper, Counter|Show counter|счётчик символов)[^.;)\n]*/gi, ''); // история слияний и счётчик символов поля — не ошибка
+    if (!/deprecated/.test(c.name) && MERGED.test(dNow)) res.mergedRef.push(`${c.name}: ${dNow.match(MERGED)[0]}`);
     const own = (n) => { let q = n.parent; while (q && q !== c) { if (q.type === 'INSTANCE') return false; q = q.parent; } return true; };
     let dn = 0, rc = 0;
     for (const n of c.findAll(own)) {
       if (DEF.test(n.name)) dn++;
+      const vc = n.type === 'COMPONENT' ? n : (() => { let q = n; while (q && q.type !== 'COMPONENT') q = q.parent; return q; })();
+      if (vc && /State=Disabled/.test(vc.name) && n.visible !== false) for (const f of ['fills', 'strokes']) { if (!(f in n) || !Array.isArray(n[f])) continue; for (const pt of n[f]) { const id = pt.boundVariables && pt.boundVariables.color && pt.boundVariables.color.id; if (!id) continue; const nm = await vname(id); if (/^(icon|text)\/(primary|secondary|accent)$/.test(nm)) { const k = c.name; (res.disabledColor[k] = res.disabledColor[k] || new Set()).add(n.name + ':' + nm); } } }
       for (const f of ['fills', 'strokes']) { if (!(f in n) || !Array.isArray(n[f])) continue; for (const pt of n[f]) if (pt.type === 'SOLID' && pt.visible !== false && !(pt.boundVariables && pt.boundVariables.color)) rc++; }
     }
+    // мёртвый слой: скрыт без привязки во ВСЕХ вариантах набора (скрытие вариантом — норма)
+    if (!skipDesc || /^_/.test(c.name)) { const st = {}; for (const v of (c.type === 'COMPONENT_SET' ? c.children : [c])) { const ownV = (n) => { let q = n.parent; while (q && q !== v) { if (q.type === 'INSTANCE') return false; q = q.parent; } return true; }; for (const n of v.findAll(ownV)) { const path = []; let q = n; while (q && q !== v) { path.unshift(q.name); q = q.parent; } const k = path.join('/'); const b = (n.componentPropertyReferences && n.componentPropertyReferences.visible) || (n.boundVariables && n.boundVariables.visible); const e = st[k] = st[k] || [0, 0]; if (b || n.visible) e[0]++; else e[1]++; } } const dead = Object.keys(st).filter(k => st[k][1] && !st[k][0]); if (dead.length) res.deadLayers[c.name] = dead.slice(0, 6).join(', '); }
     if (dn) res.defaultNames[c.name] = dn; if (rc) res.rawColor[c.name] = rc;
   }
 }
+for (const k of ['disabledColor']) for (const n in res[k]) res[k][n] = [...res[k][n]].slice(0, 6).join(', ');
 return res;

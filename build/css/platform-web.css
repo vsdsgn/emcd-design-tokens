@@ -28,6 +28,7 @@
   --chart-opacity-halo: 0.24;
   --state-hover: 0.06;
   --state-pressed: 0.1;
+  --state-disabled: 0.4;
   --size-button-min: 4rem;
   --size-field-min: 10rem;
   --size-field-max: 30rem;
@@ -38,6 +39,8 @@
   --size-menu-max-height: 20rem;
   --size-tooltip-max: 20rem;
   --size-tooltip-min: 3.625rem;
+  --size-tooltip-arrow-width: 1.625rem;
+  --size-tooltip-arrow-height: 0.5625rem;
   --size-popover-max: 22.5rem;
   --size-toast-max: 25rem;
   --size-toast-min: 17.5rem;
@@ -52,6 +55,7 @@
   --size-table-cell-min: 5rem;
   --size-counter-max: 2.5rem;
   --size-dropdown-panel-max-height: 20rem;
+  --size-dropdown-panel-width: 30rem;
   --size-row-min: 2.5rem;
   --size-row-content-min: 7.5rem;
   --size-selection-label-max: 27.25rem;
@@ -70,6 +74,7 @@
   --size-overlap-sm: -0.375rem;
   --size-overlap-md: -0.5rem;
   --size-overlap-lg: -0.625rem;
+  --size-date-range-presets: 11.25rem;
   --space-2: var(--dimension-2);
   --space-4: var(--dimension-4);
   --space-6: var(--dimension-6);
@@ -191,6 +196,7 @@
   --size-toggle-knob-sm: var(--dimension-16);
   --size-toggle-knob-md: var(--dimension-20);
   --size-caret-width: var(--stroke-2);
+  --size-top-bar-height: var(--dimension-56);
   --radius-control: var(--brand-radius-md);
   --radius-container: var(--brand-radius-lg);
   --radius-surface: var(--brand-radius-xl);

@@ -541,6 +541,10 @@
     "pressed": {
       "$type": "number",
       "$value": 10
+    },
+    "disabled": {
+      "$type": "number",
+      "$value": 40
     }
   },
   "size": {
@@ -592,6 +596,14 @@
       "min": {
         "$type": "dimension",
         "$value": "58px"
+      },
+      "arrow-width": {
+        "$type": "dimension",
+        "$value": "26px"
+      },
+      "arrow-height": {
+        "$type": "dimension",
+        "$value": "9px"
       }
     },
     "popover": {
@@ -746,6 +758,10 @@
       "max-height": {
         "$type": "dimension",
         "$value": "320px"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "480px"
       }
     },
     "row": {
@@ -952,6 +968,18 @@
       "width": {
         "$type": "dimension",
         "$value": "{stroke.2}"
+      }
+    },
+    "date-range": {
+      "presets": {
+        "$type": "dimension",
+        "$value": "180px"
+      }
+    },
+    "top-bar": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{dimension.56}"
       }
     }
   }
