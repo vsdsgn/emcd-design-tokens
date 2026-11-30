@@ -23,7 +23,7 @@
 | Проект библиотек (Figma) | (ссылка в `docs/private/LINKS.md`, не в git) |
 | Репо | https://github.com/vsdsgn/emcd-design-tokens (локально ~/Projects/emcd-design-tokens) |
 | План, решения, задачи (Claude Doc) | (ссылка в `docs/private/LINKS.md`, не в git) |
-| DSP / playbook (код из Figma, VPN) | DSP (адрес в `docs/private/LINKS.md`) — смотрит Стефан на сайте; репо ORG_REDACTED/ds-playground и прод (ui-emcd-web) ведёт разработчик, мы не клонируем. Правила: `docs/dsp.md` |
+| DSP / playbook (код из Figma, VPN) | DSP (адрес в `docs/private/LINKS.md`) — смотрит Стефан на сайте; репо ds-playground (прод ui-emcd-web) ведёт разработчик; нам — только чтение (30.11). Правила: `docs/dsp.md` |
 | Демо Button (живой код на токенах) | (ссылка в `docs/private/LINKS.md`, не в git) — тема / бренд / платформа / уровень, все типы × тоны × размеры × состояния; токены сняты из Foundations 2026-10-06 |
 | Claude DS (Design System для Claude Design) | (ссылка в `docs/private/LINKS.md`, не в git) — синхронизируется из репо по «обнови Claude DS» (`scripts/claude-ds.mjs`). `docs/claude-ds.md` |
 | Как вносить изменения | `docs/how-to-change.md` (+ Figma: Components «📖 Как устроено», Foundations «📖 Как вносить изменения») |
