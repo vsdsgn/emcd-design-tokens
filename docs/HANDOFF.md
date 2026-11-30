@@ -54,7 +54,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 ## 30.11 — раздел 3 сверки разработчика (числа → токены)
 - Пакет начат 30.11 ~днём (точка отката — автосохранение Version history, решение Стефана). Components: `scripts/figma/bind-numbers.plugin.js` — 720 привязок к существующим токенам (иконки `icon/size/sm|nav`, точки `size/dot/*`, линии 1 px `border/width/default`, монеты и аватары `size/media/*`); Legend item `value` — `font/family/text`.
-- Foundations (Platform): новые 13 токенов — `icon/size/2xs` 12, `icon/size/xs` 14, `size/toggle-knob/sm|md`, `size/caret/width`, `size/code-cell/md-width|lg-width`, `chart/halo`, `chart/band`, `chart/grid/dash` (только код), `chart/opacity/area|inactive|halo` (%, в CSS 0–1). **После Publish Foundations → Update в Components → запустить `bind-numbers` ещё раз.**
+- Foundations (Platform): новые 13 токенов — `icon/size/2xs` 12, `icon/size/xs` 14, `size/toggle-knob/sm|md`, `size/caret/width`, `size/code-cell/md-width|lg-width`, `chart/halo`, `chart/band`, `chart/grid/dash` (только код), `chart/opacity/area|inactive|halo` (%, в CSS 0–1). После Publish 30.11 привязано ещё 228 (итого 948), missing — 0.
 - Остаток (подпись на рамке, высота каретки, скелетоны, бейдж сети Avatar, межбуквенный из стилей) — в `docs/exceptions.md`.
 - Кольца фокуса: Page indicator — свойство `Focus ring` (кольцо вокруг всего индикатора, 14 вариантов); Table header cell — `info` (обёртка «i») + свойство `Focus ring · info`. Sidebar: профиль `account` лежит в слоте Footer — кольцо некуда привязать; предложение: вынести в компонент «Sidebar account» (State, Focus ring) — на решение.
 - Файл миграции: обновление Select в нём ещё не принято (499 экземпляров на старой версии) — `select-restore` ждёт.
