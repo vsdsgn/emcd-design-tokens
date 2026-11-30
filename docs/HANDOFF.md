@@ -52,6 +52,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 30.11 (день) — компоненты из реплик 1:1, иконки
+- Стефан: реплики ок («сначала забираем, переводим на токены, потом тюним»); обводка центра Tab bar — как в legacy.
+- **Tab bar** (новый набор, страница Tab bar item, 2681:1078): Selected = Home | Mining | Earn | Assets, 375 × 90, центр 54 × 40 с градиентной обводкой (border/accent → surface/level-1, стопы на токенах), линия сверху — тень цвета surface/level-2. Иконки пока legacy.
+- **Sidebar Layout=Full** (2681:5699) — реплика legacy sidebar / default; логотип Brand=EMCD Wordmark, хоткеи — наши icon/plus / exchange / send; работает в светлой и тёмной. Иконки пунктов пока legacy.
+- **Icons (агент):** 48 новых icon/* из Lucide (из 63 оставленных кандидатов; 16 пропущены — дубли / заливочные), страница Icons разложена на 8 секций (167 иконок, id сохранены), новая страница «Icons · Expressive nav» — `icon/nav` 23 × Default / Active (325:282), все цвета на токенах, градиенты сохранены. Открыто: прозрачные концы градиентов на action/tertiary/default → перепривязать на accent/tint-end (Brand, alpha 0) или завести icon/fade; Active в светлой теме; толщина Active; точки-блики в Default (оставлены как legacy).
+- После Publish Icons: заменить legacy ic-emcd-icon в Tab bar и Sidebar Full на icon/nav; «i» у подписей → icon/info-tooltip.
+
 ## 30.11 (утро) — превью 1:1 Sidebar и Tab bar (L-048)
 - Страница Components «⚑ Превью переноса из legacy (30.11)», верх: legacy sidebar / default (ru) ↔ «Sidebar · DS 2.0 · 1:1 (тёмная)» (2678:1682) — те же 250 × 1024, отступы, ряды 36, бейджи, баланс, хоткеи, футер; на токенах. Legacy tabbar 2.0 ↔ «Tab bar · DS 2.0 · 1:1» тёмная (2679:2179) и светлая (2679:2225). Рядом — списки отличий. Старые макеты «станет» (не 1:1) удалены.
 - Отличия / решения: нет space/18 и строки 18 у label/sm; ссылки text/accent (violet 400 в тёмной против 500); обводка центральной кнопки Tab bar — градиент в legacy; иконки — legacy до icon/nav.
