@@ -59,3 +59,9 @@ DSP — адрес и репо в `docs/private/LINKS.md` (только из VPN
 - `control/padding-x/md`: 14 → 12 (Button M и др.).
 - Сделано в Components без публикации: круги и капсулы (радиус = половина короткой стороны) → `radius/chip` (76 + 48 ранее), скелетон 5 → капсула, Tooltip 9 → 8, дробные Floating button → целые, File upload 1.5 → 1.
 - **После публикации Foundations** (новые переменные видны в Components только после неё): перепривязать `space/<размер>` → `space/N`; привязать gap/padding 6·10·20·28·40, 14 → 12; радиусы 2 → `radius/2xs`, Checkbox → `radius/control-xs`; обводки: Code cell (фокус) → focus, Avatar статус 2 → 1, Slider thumb 3 → strong (2), графики → `chart/stroke`.
+
+## Сверка с DSP — 2026-11-30 (VPS через VPN, split tunnel только до DSP)
+- Стек: песочница — свой каталог на ES-модулях (не Storybook), превью в iframe через custom elements `emcd-*`; библиотека `ui-emcd-web` — **Vue** (`src/components/*.vue` + `*.figma.ts`), v0.7.0, 76 компонентов, все `draft` в коде. Вторая библиотека — `ui-geometria-web` (прод multigeo, не DS 2.0).
+- **Песочница не запускается** («Не удалось запустить интерфейс»): `customElements.define('emcd-password field')` — `kebab()` в `libraries/emcd/registry.js` не заменяет пробел в имени «Password field». Плюс 404 на `src/fonts/RoobertPRO-*.woff2`. Чинит разработчик.
+- **Бэклог DSP «ждём правку макета»** (Input amount, Top bar — Select compact; List item, Transaction — Amount в `_List row`) — макеты исправлены 27.11, опубликованы; можно разблокировать.
+- **Есть в Figma, нет в коде:** Chart card, Chart axis, Chart gauge, Sparkline, Legend swatch, Coin, Coin stack, Sheet, Tab bar, Bulk action bar, File upload, Slider, Promo carousel, Status bar, Status screen, Spinner (внутри Button / Icon button есть). Search и Select compact — deprecated, в код не нужны.
