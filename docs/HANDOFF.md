@@ -52,6 +52,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 30.11 (под утро) — Icon button, превью «станет», аудит уровней
+- Button: убрана Primary · Danger (120 вариантов; 8 + 6 экземпляров → Secondary · Danger). Icon button — тот же состав (Стефан): Primary, Secondary (серая, цветная иконка), Tertiary (обводка), Link (бывший Ghost, нейтральная иконка; Danger) — 120 вариантов; экземпляры: Components 69, основной файл миграции 65, Web App 12, App 2. Floating button не трогали (свой набор).
+- Превью «станет» (Components, «⚑ Превью переноса из legacy»): Sidebar-макет из DS 2.0 (баланс, быстрые действия, бейдж) в светлой и тёмной; Tab bar Base / Expressive × Light / Dark (центр — Brand=EMCD Mark); уровни — до / после.
+- Аудит уровней (светлая): теряются skeleton/base на L0 / L2, surface/sunken светлее фона, Secondary на L3. Предложение: skeleton → alpha 8, sunken → neutral/150, Secondary на L3 — 12 % через Surface context. Правка существующих токенов заблокирована до «ок» Стефана.
+- Иконки (фоновый агент): 63 оставленных кандидата → Lucide в нашем стиле, разделы на странице Icons, набор Expressive `ic-emcd-icon` → `icon/nav` (Default / Active) на токенах.
+- Legacy Expressive иконки: файл старых Icons, страница «🔸 Sidebar, tabbar», набор ic-emcd-icon (23 × active false / true).
+
 ## 30.11 (поздняя ночь) — Button по составу Стефана, превью
 - Publish Foundations сделан → 6 токенов привязаны (Tooltip уголок 48, Dropdown panel 2, Date range presets 2, Top bar 4, `_List row` opacity 13).
 - **Button (решение Стефана):** Primary (Default, Danger) · Secondary — серая `action/secondary/*`, цветной текст · Tertiary — обводка, без Danger · Link (Default, Danger). Удалено 80 вариантов (Tertiary серая, Tertiary outline · Danger, Inverted), Tertiary outline → Tertiary, Text → Link; 140 вариантов. Экземпляры переведены ДО удаления: Components 118, основной файл миграции 1607, Web App 37, App 9 (остальные Migration test — кнопок нет). Inverted → Primary; в Tooltip tour Accent «Далее» → Tertiary. Описания 10 компонентов обновлены. Icon button не трогал (свои типы).
