@@ -28,7 +28,7 @@ DS Web,base segmented picker,перенесён,Segmented / Segment,собран
 DS Web,table,перенесён,Table row / Table cell / Table header cell,собран заново · вид сверен 01.12,
 DS Web,base tab item | base tabbar,перенесён,Tab / Tabs,1:1 реплика legacy (30.11),
 DS Web,base tooltip | Tooltip tour,перенесён,Tooltip / Tooltip tour,1:1 из legacy (01.12),
-DS Web,widget Graph (bar widget | graphics | stat card | legends | tooltip),перенесён,Chart card / Chart plot / Stat card / Legend item / Chart tooltip,"1:1 из legacy (01.12) — Chart tooltip / Chart gauge Value; Chart card, Stat card — собран заново · вид сверен 01.12",
+DS Web,widget Graph (bar widget | graphics | stat card | legends | tooltip),перенесён,Chart card / Chart plot / Stat card / Legend item / Chart tooltip,"1:1 из legacy (01.12) — Chart tooltip / Chart gauge Value; Chart card, Stat card — собран заново · вид сверен 01.12; bar widget type=horizont → Stacked bar widget (1:1 из legacy, 01.12)",
 DS Web,widget Input amount,перенесён,Input amount,собран заново · вид сверен 01.12,
 DS Web,navigation header / desktop | mobile adaptive,перенесён,Page header / Top bar,собран заново · вид сверен 01.12,
 DS Web,widget Sidebar (sidebar / default | usa | banner | group header | footer | item),частично,Sidebar / Nav item,1:1 реплика legacy (30.11),кандидат: блок баланса (Hide balance) + быстрые действия + бейджи пунктов «0% Fee» / «New» / счётчик + группы — CHW
@@ -72,3 +72,4 @@ DS App,baseList / sum,перенесён,_List row Content=Big value,собра�
 DS App,Success screen | status screen | sum list item,кандидат,—,1:1 из legacy (01.12) — Status screen · Fullscreen (3) / · Details (4); sum list item = Key-value row,экран результата операции (успех / ошибка / ожидание) — конструкция
 Icons + symbols,~86 ic-* (интерфейс),кандидат,—,не перенесён (кандидаты в Icons),страница «⚑ Кандидаты из старой DS · выбери» в Icons
 Icons + symbols,ic-info-tooltip | ic-info-tooltip-small,перенесён 30.11,icon/info-tooltip,перенесён 30.11,серая «i» у подписей; замена в компонентах после Publish Icons
+Web App (продуктовая библиотека),Account (Основной 1 | Торговый | Майнинг),перенесён,Account widget,"1:1 по составу из legacy (01.12) — структура снята с legacy, собрана из DS",библиотека Account недоступна из файла Components — реплика по снятой структуре

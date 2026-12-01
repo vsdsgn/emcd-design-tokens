@@ -51,7 +51,16 @@
 | P4 | **Лейауты и экраны** | каркас для каждой платформы и семьи продуктов; экраны общего файла на каркасах; layout-audit 0 | [ ] |
 | P5 | **Правила** | людям: борда «Когда / когда нет» у каждого компонента + страница «Как собрать экран» в Figma; агентам: manifest + `agent-brief-ds2.md` (дерево решений «задача → компонент»), проверки `npm run all` + инвентаризация legacy = 0 | [ ] |
 
+## P2 — виджеты: очередь «по возрастающей» (01.12, Стефан: «можно делать конструкции / виджеты / организмы по возрастающей»)
+Метод — как у компонентов (L-052): legacy / продукт 1:1 по составу → токены и DS-части внутри → числа из шкал. Раздел «━━ ВИДЖЕТЫ ━━» в Components после организмов.
+1. ✓ 01.12 **Stacked bar widget** — legacy DS Web bar widget horizont («🟠 Bar widget»).
+2. ✓ 01.12 **Account widget** — legacy Account, Main / Trading / Mining («🟠 Account widget»).
+3. Продуктовые виджеты O7 (Geometria Web, Mining Web): StatisticCard, Currency Item, Profile block, AuthorizationWidget, SettingsVerification, TaskCard — найти на экранах общего файла миграции, перенести тем же методом.
+4. Кандидаты из инвентаря цели 3 (§6): Fleet summary, Stat strip, Table summary row, Search · With results, Settings matrix, Payout summary.
+5. Затем конструкции (patterns.md) и экраны.
+
 ## Журнал
+- 01.12 — старт P2 виджетов: раздел «ВИДЖЕТЫ» в Components, Stacked bar widget и Account widget (draft, ждут Publish).
 - 26.11 — поля → DS Input / Select / Search / Password field на всех продуктах (~650); M4 закрыт без правки Foundations; Password field — вложенный Input открыт; Avatar group — Count 2 / 3, Size S.
 - 26.11 — решения Стефана: A2 рамка всегда, A4 шкала Icon button, A7 Links → Button Text, M2 поля M / L, M4 белое с обводкой — варианты. Сделано: Segmented (Fill), `showLabel` у Checkbox / Radio / Toggle в коде, правила в контрактах, Links / Status / счётчики / Divider / Avatar заменены на экранах. Найдено: A9 Avatar group.
 - 26.11 — цель поставлена; находки из миграции 9 продуктов.
