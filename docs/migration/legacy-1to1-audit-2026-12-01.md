@@ -56,3 +56,8 @@
 - Chart tooltip: материал как legacy (стекло) — `material/thick` + размытие (с Popover), текст 12 → 14.
 - Transaction (строка 64 · r12) — legacy App «txn-card» это другая композиция (карточка), пункт аудита «12 → 16» — шум, не трогали. List item — ждёт продукта (Стефан).
 - Ждёт Publish Components: Table header cell, Table row, Stat card, Chart card, Chart tooltip.
+
+## Группа 4 — навигация, 01.12
+- Page header Compact: действия справа от заголовка в одну строку (legacy mobile navigation header); в слоте по умолчанию одна Icon button Primary M вместо двух кнопок (не помещались, вторая обрезалась). Описание дополнено.
+- Top bar Mobile web: legacy 48, у нас 56 через `size/top-bar/height` (заведён 30.11 по сверке разработчика). Чтобы стало 48 — менять значение существующего токена → ждёт решения Стефана.
+- Sidebar Full и Tab bar — сделаны раньше (реплики 30.11).
