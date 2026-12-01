@@ -540,3 +540,8 @@ Button заменён: новый компонент «Button» (страниц�
 - Экспорт токенов из Figma: скрипт в use_figma собирает коллекции в формат `figma/export-*.json` (`{c, m, v:[[name, type, values]]}`); ответ use_figma ≤ 20 KB, поэтому сначала сверять хеши коллекций и переносить только разошедшиеся. Пушим с Mac пользователя через Desktop Commander (его git-креды).
 - Привязанным пейнтам ставить fallback-цвет = резолвнутое значение (иначе рендер/скриншот показывает чёрный).
 - Экспорт иконок: `npm run icons` (нужен FIGMA_TOKEN в .env); токены: правка в Figma → экспорт коллекций в `figma/export-*.json` → `npm run all`.
+
+## 01.12 — группа 1 переноса «как legacy» (поля, Chip, Segment, Tab, Toggle)
+- Сделано по правилу «состав и вид — legacy, числа — ближайшие по шкале»; подробности — `docs/migration/legacy-1to1-audit-2026-12-01.md`, раздел «Группа 1».
+- Поля: M 48, L 56, новый S 40 (поиск в Menu / Dropdown panel). Chip S/M, Segment/Segmented M/L, Tab S, Toggle M — выровнены. Toggle без обводки (решение 27.11).
+- Ждёт Publish Components. Дальше — группа 2 (поверхности: Card, Modal, Sheet, Toast, Suggest, Tooltip, Menu).

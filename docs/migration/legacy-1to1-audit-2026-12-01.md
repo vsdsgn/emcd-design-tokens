@@ -29,3 +29,13 @@
 - Системные отличия: M радиус 7 → 6 (шкала), высота строки 18 / 21 → 16 / 20 (типошкала), SemiBold → Medium.
 - L: 32 / отступ 12 — ближайшие значения шкалы к legacy 36 / 14 (Стефан 01.12: числа — наши шкалы, приближённо). Токены не меняем.
 - Три legacy-бейджа = один Badge (Text / Number / Size L); eraseble / coin / next → Chip; status → Status.
+
+## Группа 1 — атомы и поля, сделано 01.12 (числа — ближайшие по шкале, токены не менялись)
+- `_Field base` / Input / Select / Multiselect / Textarea: M 40 → 48 (`control/height/lg`), отступ 12 → 16; L 48 → 56 (`control/height/xl`). Legacy Web: large 56 · r12 · 16 / 16 pt, small 45 · r10 · 16 / 14 pt; App 56 · r12. Радиусы 10 / 12 уже были ближайшие. Кегль единицы у M 16 → 14 (ошибка).
+- Новый размер S у `_Field base` и Input: 40 · r10 · отступ 10 · 14 — поиск в Menu / Dropdown panel и компактные фильтры (legacy Search 36 · r10 · 10). Menu и Dropdown panel переключены на S; Date range field и Password field — на L (legacy 56).
+- Chip: обводка в legacy есть (белый 7 % на вложенном слое — пункт аудита выше ошибочный). S: r 8 → 10, отступ 10 → 8, gap 6 → 4, иконка 16 → 20; M: 14 → 16 pt, иконки и крестик 16 → 20. Высоты 36 / 44 посередине шкалы — оставлены 32 / 40.
+- Segment / Segmented: M 32 → 40 (группа 48), L 40 → 48 (группа 56), L — радиус пункта 10, группы 16 (`radius/lg`), 16 pt, кольцо фокуса 12. S 24 / 32 — только DS 2.0 (графики), не трогали. Группа — высота по содержимому.
+- Tab: S 12 → 14 pt (legacy .tab графика 14). M 48 / L 56 / Page 64 — ближайшие к legacy 44 / 60 / 64.
+- Checkbox / Radio — совпадают с legacy (20 · r6, точка 8). Toggle: подпись M 14 → 16 (как legacy и Checkbox / Radio). Обводку дорожки, как в legacy, НЕ вернули — решение Стефана 27.11 «Б» (без обводки).
+- Правило: перед правкой «к legacy» сверять с решениями Стефана в OPEN-QUESTIONS / HANDOFF — его решение важнее legacy.
+- Ждёт Publish Components: _Field base, Input, Select, Multiselect, Textarea, Date range field, Password field, Menu, Dropdown panel, Chip, Segment, Segmented, Tab, Toggle.
