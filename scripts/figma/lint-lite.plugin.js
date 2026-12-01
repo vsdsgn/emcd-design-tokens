@@ -6,7 +6,11 @@ const SKIP = /^(🗄|🧪|🔍|⚑|📖|📋|📐|---|━━)/u;
 const DEF = /^(Frame|Group|Rectangle|Ellipse|Vector|Line|Union|Subtract|Polygon|Text|Instance|Component)( \d+)?$/;
 // 30.11 (См. docs/LESSONS.md#l-044): мёртвые слои, оборванные описания, ссылки на слитые компоненты, цвет в Disabled.
 const MERGED = /Coin stack|Select compact|\bAmount\b(?! input)|— Coin\b|Counter\b/;
-const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {} };
+const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {}, foreignVars: {}, foreignStyles: {} };
+// 01.12 (См. docs/LESSONS.md#l-052): после переноса из legacy не должно остаться переменных чужих коллекций (Basic size, Color…) и текстовых стилей не DS; страница «Платформа» — системные значения без привязок.
+const DSC = new Set(['Theme', 'Brand', 'Platform', 'Viewport', 'Style', 'Primitives · Scale', 'Primitives · Color', 'Surface context']);
+const VCOL = {}; const vcol = async (id) => { if (!(id in VCOL)) { const v = await figma.variables.getVariableByIdAsync(id); const c = v && await figma.variables.getVariableCollectionByIdAsync(v.variableCollectionId); VCOL[id] = c ? c.name : ''; } return VCOL[id]; };
+const DSSTYLE = /^(Display|Heading|Label|Body|Numeric)\//;
 const VARS = {}; const vname = async (id) => { if (!(id in VARS)) { const v = await figma.variables.getVariableByIdAsync(id); VARS[id] = v ? v.name : '?'; } return VARS[id]; };
 for (const p of figma.root.children) {
   if (SKIP.test(p.name)) continue; await p.loadAsync();
@@ -27,11 +31,15 @@ for (const p of figma.root.children) {
       const vc = n.type === 'COMPONENT' ? n : (() => { let q = n; while (q && q.type !== 'COMPONENT') q = q.parent; return q; })();
       if (vc && /State=Disabled/.test(vc.name) && n.visible !== false) for (const f of ['fills', 'strokes']) { if (!(f in n) || !Array.isArray(n[f])) continue; for (const pt of n[f]) { const id = pt.boundVariables && pt.boundVariables.color && pt.boundVariables.color.id; if (!id) continue; const nm = await vname(id); if (/^(icon|text)\/(primary|secondary|accent)$/.test(nm)) { const k = c.name; (res.disabledColor[k] = res.disabledColor[k] || new Set()).add(n.name + ':' + nm); } } }
       for (const f of ['fills', 'strokes']) { if (!(f in n) || !Array.isArray(n[f])) continue; for (const pt of n[f]) if (pt.type === 'SOLID' && pt.visible !== false && !(pt.boundVariables && pt.boundVariables.color)) rc++; }
+      const ids = []; const bv = n.boundVariables || {}; for (const f in bv) for (const a of (Array.isArray(bv[f]) ? bv[f] : [bv[f]])) if (a && a.id) ids.push(a.id);
+      for (const f of ['fills', 'strokes']) { if (!(f in n) || !Array.isArray(n[f])) continue; for (const pt of n[f]) { if (pt.boundVariables && pt.boundVariables.color) ids.push(pt.boundVariables.color.id); if (pt.gradientStops) for (const st of pt.gradientStops) if (st.boundVariables && st.boundVariables.color) ids.push(st.boundVariables.color.id); } }
+      for (const id of ids) { const cn = await vcol(id); if (cn && !DSC.has(cn)) { const k = c.name; (res.foreignVars[k] = res.foreignVars[k] || new Set()).add(cn); } }
+      if (n.type === 'TEXT' && typeof n.textStyleId === 'string' && n.textStyleId) { const st = await figma.getStyleByIdAsync(n.textStyleId); if (st && !DSSTYLE.test(st.name)) { const k = c.name; (res.foreignStyles[k] = res.foreignStyles[k] || new Set()).add(st.name); } }
     }
     // мёртвый слой: скрыт без привязки во ВСЕХ вариантах набора (скрытие вариантом — норма)
     if (!skipDesc || /^_/.test(c.name)) { const st = {}; for (const v of (c.type === 'COMPONENT_SET' ? c.children : [c])) { const ownV = (n) => { let q = n.parent; while (q && q !== v) { if (q.type === 'INSTANCE') return false; q = q.parent; } return true; }; for (const n of v.findAll(ownV)) { const path = []; let q = n; while (q && q !== v) { path.unshift(q.name); q = q.parent; } const k = path.join('/'); const b = (n.componentPropertyReferences && n.componentPropertyReferences.visible) || (n.boundVariables && n.boundVariables.visible); const e = st[k] = st[k] || [0, 0]; if (b || n.visible) e[0]++; else e[1]++; } } const dead = Object.keys(st).filter(k => st[k][1] && !st[k][0]); if (dead.length) res.deadLayers[c.name] = dead.slice(0, 6).join(', '); }
     if (dn) res.defaultNames[c.name] = dn; if (rc) res.rawColor[c.name] = rc;
   }
 }
-for (const k of ['disabledColor']) for (const n in res[k]) res[k][n] = [...res[k][n]].slice(0, 6).join(', ');
+for (const k of ['disabledColor', 'foreignVars', 'foreignStyles']) for (const n in res[k]) res[k][n] = [...res[k][n]].slice(0, 6).join(', ');
 return res;
