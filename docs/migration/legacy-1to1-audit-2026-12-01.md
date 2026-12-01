@@ -39,3 +39,11 @@
 - Checkbox / Radio — совпадают с legacy (20 · r6, точка 8). Toggle: подпись M 14 → 16 (как legacy и Checkbox / Radio). Обводку дорожки, как в legacy, НЕ вернули — решение Стефана 27.11 «Б» (без обводки).
 - Правило: перед правкой «к legacy» сверять с решениями Стефана в OPEN-QUESTIONS / HANDOFF — его решение важнее legacy.
 - Ждёт Publish Components: _Field base, Input, Select, Multiselect, Textarea, Date range field, Password field, Menu, Dropdown panel, Chip, Segment, Segmented, Tab, Toggle.
+
+## Группа 2 — поверхности, сделано 01.12
+- Legacy: Tooltip r16 + обводка, Dropdown r12 + обводка, Toast r12 + обводка, Modal (Web) r16 + обводка, bottom sheet (App) r12 сверху без обводки, Banner 2.0 r12 + обводка, App banner (тонированный) r10 без обводки.
+- Обводки у Tooltip, Toast Card, Menu, Dropdown panel, Modal уже были (на экземпляре `overlay surface`) — совпадает.
+- Modal: 24 → 16 (`radius/container`) — база Kind=Modal и корни 96 вариантов. Sheet: верх 24 → 12 (`radius/control`). Suggest Card 24 → 12 (`radius/control`), Strip 8 → 10 (`radius/control-sm`). Тонированные тона Suggest без обводки, как App banner.
+- Tooltip Neutral — обводка `border/default` (в legacy 7 % = `border/subtle`) оставлена: решение 15.11 «на L3 держится на обводке». Tooltip Accent без обводки — правка разработчика 30.11.
+- Card — радиус уже свойством (Container 16 по умолчанию), не трогали. List item — по ответу Стефана смотреть в продукте, не трогали.
+- Ждёт Publish Components: _Overlay surface (служебный, публикуется вместе с наборами), Modal, Sheet, Suggest.

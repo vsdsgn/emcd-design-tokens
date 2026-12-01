@@ -32,8 +32,8 @@
 | Tooltip | `surface/raised` | `radius/container` | стиль `Elevation/2 · S` | Tooltip |
 | Popover | `material/thick/fill` + блюр `material/thick/blur` | `radius/control` | значения `Elevation/2` | Menu, Dropdown panel |
 | Toast | `surface/raised` | `radius/control` | стиль `Elevation/3` | Toast |
-| Modal | `surface/level-1` | `radius/surface` | стиль `Elevation/4` | Modal |
-| Sheet | `material/thick/fill` + блюр | `radius/surface` сверху, 0 снизу | значения `Elevation/4` | Sheet |
+| Modal | `surface/level-1` | `radius/container` (16, legacy; до 01.12 — `radius/surface`) | стиль `Elevation/4` | Modal |
+| Sheet | `material/thick/fill` + блюр | `radius/control` сверху (12, legacy App; до 01.12 — `radius/surface`), 0 снизу | значения `Elevation/4` | Sheet |
 
 Корень надстройки:
 
@@ -44,8 +44,8 @@
 | Dropdown panel | 2 | `border/subtle` | `radius/control` | `space/12` ×4 · `space/12` |
 | Toast, Layout = Card | 5 | `border/subtle` | `radius/control` | `space/12` / `space/48` / `space/16` / `space/20` · `space/12` |
 | Toast, Layout = Informer | 5 | нет | 0 | 0 |
-| Modal | 12 | `border/subtle` | `radius/surface` | 0 (отступы во вложенных секциях) |
-| Sheet, Type = Default | 1 | нет | `radius/surface` сверху | `space/8` / `modal/padding` ×3 · `space/16` |
+| Modal | 12 | `border/subtle` | `radius/container` | 0 (отступы во вложенных секциях) |
+| Sheet, Type = Default | 1 | нет | `radius/control` сверху | `space/8` / `modal/padding` ×3 · `space/16` |
 | Sheet, Type = Menu | 1 | нет | 0 | 0 / `space/16` / `os/safe-area/bottom` / `space/16` |
 
 Толщина обводки — `border/width/default`.

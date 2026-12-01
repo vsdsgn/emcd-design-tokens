@@ -544,4 +544,4 @@ Button заменён: новый компонент «Button» (страниц�
 ## 01.12 — группа 1 переноса «как legacy» (поля, Chip, Segment, Tab, Toggle)
 - Сделано по правилу «состав и вид — legacy, числа — ближайшие по шкале»; подробности — `docs/migration/legacy-1to1-audit-2026-12-01.md`, раздел «Группа 1».
 - Поля: M 48, L 56, новый S 40 (поиск в Menu / Dropdown panel). Chip S/M, Segment/Segmented M/L, Tab S, Toggle M — выровнены. Toggle без обводки (решение 27.11).
-- Ждёт Publish Components. Дальше — группа 2 (поверхности: Card, Modal, Sheet, Toast, Suggest, Tooltip, Menu).
+- Группа 2 (поверхности) — тоже сделана: Modal 16, Sheet 12, Suggest 12 / 10. Ждёт Publish Components. Дальше — группа 3 (Table, Stat card, Chart*, Transaction).
