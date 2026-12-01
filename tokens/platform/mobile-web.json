@@ -979,7 +979,7 @@
     "top-bar": {
       "height": {
         "$type": "dimension",
-        "$value": "{dimension.56}"
+        "$value": "{dimension.48}"
       }
     }
   }

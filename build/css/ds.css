@@ -1226,7 +1226,7 @@ html { font-size: 100%; }
   --size-toggle-knob-sm: var(--dimension-16);
   --size-toggle-knob-md: var(--dimension-20);
   --size-caret-width: var(--stroke-2);
-  --size-top-bar-height: var(--dimension-56);
+  --size-top-bar-height: var(--dimension-48);
   --radius-control: var(--brand-radius-md);
   --radius-container: var(--brand-radius-lg);
   --radius-surface: var(--brand-radius-xl);
@@ -1434,7 +1434,7 @@ html { font-size: 100%; }
   --size-toggle-knob-sm: var(--dimension-16);
   --size-toggle-knob-md: var(--dimension-20);
   --size-caret-width: var(--stroke-2);
-  --size-top-bar-height: var(--dimension-56);
+  --size-top-bar-height: var(--dimension-48);
   --radius-control: var(--brand-radius-md);
   --radius-container: var(--brand-radius-lg);
   --radius-surface: var(--brand-radius-xl);
@@ -1642,7 +1642,7 @@ html { font-size: 100%; }
   --size-toggle-knob-sm: var(--dimension-16);
   --size-toggle-knob-md: var(--dimension-20);
   --size-caret-width: var(--stroke-2);
-  --size-top-bar-height: var(--dimension-56);
+  --size-top-bar-height: var(--dimension-48);
   --radius-control: var(--brand-radius-md);
   --radius-container: var(--brand-radius-lg);
   --radius-surface: var(--brand-radius-xl);
@@ -1850,7 +1850,7 @@ html { font-size: 100%; }
   --size-toggle-knob-sm: var(--dimension-16);
   --size-toggle-knob-md: var(--dimension-20);
   --size-caret-width: var(--stroke-2);
-  --size-top-bar-height: var(--dimension-56);
+  --size-top-bar-height: var(--dimension-48);
   --radius-control: var(--brand-radius-md);
   --radius-container: var(--brand-radius-lg);
   --radius-surface: var(--brand-radius-xl);
