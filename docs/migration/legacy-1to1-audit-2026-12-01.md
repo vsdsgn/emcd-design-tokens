@@ -47,3 +47,12 @@
 - Tooltip Neutral — обводка `border/default` (в legacy 7 % = `border/subtle`) оставлена: решение 15.11 «на L3 держится на обводке». Tooltip Accent без обводки — правка разработчика 30.11.
 - Card — радиус уже свойством (Container 16 по умолчанию), не трогали. List item — по ответу Стефана смотреть в продукте, не трогали.
 - Ждёт Publish Components: _Overlay surface (служебный, публикуется вместе с наборами), Modal, Sheet, Suggest.
+
+## Группа 3 — данные, сделано 01.12 (после Publish групп 1–2)
+- Legacy table: шапка 40 · 14 Medium (text/tertiary), строка 75 / ячейка 80 · 14, контейнер r16 + обводка.
+- Table header cell: 44 → 40 (`size/row/min`); текст уже был 14. Баг: скрытая рамка `info` 100×100 — при Show info ячейка остаётся 40 (проверено экземпляром).
+- Table row Regular: 64 → 80 (`size/table/row-lg`, ближайшее к legacy 75–80); Compact 48 не трогали.
+- Stat card / Chart card: заголовок → Label/LG 16, значение → Display/MD (28 Compact · 40 Web = legacy l 28 / xl 40). Chart card отступы → `surface/padding/lg` (16 Compact · 24 Web; legacy 24–28). Скелетон Stat card подогнан (120 / 140).
+- Chart tooltip: материал как legacy (стекло) — `material/thick` + размытие (с Popover), текст 12 → 14.
+- Transaction (строка 64 · r12) — legacy App «txn-card» это другая композиция (карточка), пункт аудита «12 → 16» — шум, не трогали. List item — ждёт продукта (Стефан).
+- Ждёт Publish Components: Table header cell, Table row, Stat card, Chart card, Chart tooltip.
