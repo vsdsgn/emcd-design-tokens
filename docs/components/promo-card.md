@@ -1,10 +1,10 @@
-# Promo card — контракт (2026-11-26)
+# Promo card — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Promo card`. Status: beta. Level: unknown.
+- Набор: `Promo card`. Status: beta. Level: molecule.
 - Figma: Components, страница «Promo card» (`1662:1097`), набор `1662:1174`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -114,7 +114,7 @@
 - Vue: `<DsPromoCard>`; Flutter: `DsPromoCard`.
 - Props: `size`: s | m | l; `tone`: neutral | accent; `align`: start | center; `title`: string или слот; `description`: string или слот; `showDescription`: boolean = true; `showAction`: boolean = true; `showMedia`: boolean = false; `showClose`: boolean = true; `showBadge`: boolean = false.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

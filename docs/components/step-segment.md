@@ -1,10 +1,10 @@
-# _Step segment — контракт (2026-11-26)
+# _Step segment — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `_Step segment`. Status: service. Level: unknown.
+- Набор: `_Step segment`. Status: service. Level: atom.
 - Figma: Components, страница «Step segment» (`1012:22`), набор `149:1778`. Платформы: Web, Mobile web, iOS, Android.
 - Служебный набор (имя с «_», Status: service, с 2026-11-15): не публикуется, в макетах напрямую не используется — только внутри Step progress.
 
@@ -68,7 +68,7 @@
 - Props: нет.
 - Состояния (Done, Current, Upcoming) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

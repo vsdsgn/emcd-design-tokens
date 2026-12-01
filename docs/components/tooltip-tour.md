@@ -1,10 +1,10 @@
-# Tooltip tour — контракт (2026-11-26)
+# Tooltip tour — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Tooltip tour`. Status: beta. Level: unknown.
+- Набор: `Tooltip tour`. Status: beta. Level: molecule.
 - Figma: Components, страница «Tooltip tour» (`1662:1177`), набор `1662:1318`. Платформы: Web, Mobile web, iOS, Android.
 - Вне базы (решение Стефана 2026-11-06): расширение Tooltip вместе с тултипами графиков; набор собран, не развивать.
 
@@ -26,7 +26,7 @@
 - `step` (`type/label/md`, `text/tertiary`, без прозрачности) → `title` (`type/label/lg`, `text/primary`) → `description` (`type/label/md`, `text/secondary`). В Accent весь текст — `text/on-accent`.
 - `footer` (`space/8`): `skip` (вложенная Button, текстовая) — распорка — `next` (вложенная Button `control/height/sm`; Accent — `action/inverse/default`). «Далее» всегда у конца строки, в том числе при Show skip = Off.
 - Стрелка — `_Tooltip arrow`.
-- Вложено: `Button` ×8, `_Tooltip arrow` ×4.
+- Вложено: `Icon button` ×4, `Page indicator` ×4, `Button` ×8, `_Tooltip arrow` ×4.
 - Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -50,8 +50,11 @@
 | Step | текст | «Шаг 1 из 4» | 4 из 4 |
 | Title | текст | «Подключи Watcher link» | 4 из 4 |
 | Description | текст | «Дай доступ на просмотр статистики без права управления. Ссылку можно отозвать в любой момент.» | 4 из 4 |
-| Show step | булево | вкл | 4 из 4 |
-| Show skip | булево | вкл | 4 из 4 |
+| Show step | булево | выкл | 4 из 4 |
+| Show skip | булево | выкл | 4 из 4 |
+| Show close | булево | вкл | 4 из 4 |
+| Show media | булево | вкл | 4 из 4 |
+| Show progress | булево | вкл | 4 из 4 |
 
 ## 6. Content / slots
 - Step — «Шаг N из M»; Title — что это, коротко; Description — зачем. Кнопка последнего шага — «Готово».
@@ -75,15 +78,18 @@
 - Зоны нажатия и кольцо фокуса — у вложенных Button.
 
 ## 10. Tokens
-- `корень`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/accent`, `surface/raised`; интервал `space/8`; maxw `size/tooltip/max`; мин. ширина `size/tooltip/min`; отступы `space/16`; радиус `radius/container`; обводка `border/default`; толщина обводки `border/width/default`.
+- `корень`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/accent`, `surface/raised`; интервал `space/8`; maxw `size/tooltip/max`; мин. ширина `size/tooltip/min`; отступы `surface/padding/md`; радиус `radius/container`; обводка `border/default`; толщина обводки `border/width/default`.
 - `step`: заливка / цвет `text/on-accent`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `title`: заливка / цвет `text/on-accent`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `title`: заливка / цвет `text/on-accent`, `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/sm`.
+- `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `description`: заливка / цвет `text/on-accent`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `media`: заливка / цвет `surface/level-2`, `text/on-accent`; радиус `radius/inner`.
 - `footer`: интервал `space/8`.
-- `skip`: интервал `space/2`; мин. ширина `size/button/min`; отступы `space/4`; радиус `radius/xs`.
-- `next`: заливка / цвет `action/inverse/default`, `action/primary/default`; интервал `space/2`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/control-sm`.
+- `progress`: интервал `space/6`.
+- `skip`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
+- `next`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`.
 - Min / max корня: minWidth 58 size/tooltip/min, maxWidth 320 size/tooltip/max.
-- Значений без переменной: 4 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 8 (напр. `(root):w=320`, `header:gap=8`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -92,15 +98,15 @@
 ## 12. Figma projection
 - Набор `Tooltip tour`, вариантов 4 из 4; оси: Placement, Tone.
 - Борда: «Tooltip tour — борда · шаблон v3», разделов 11.
-- Описание: 1016 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Title —
+- Описание: 1452 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Title — Слой (z-index):
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsTooltipTour>`; Flutter: `DsTooltipTour`.
-- Props: `placement`: top | bottom; `tone`: neutral | accent; `step`: string или слот; `title`: string или слот; `description`: string или слот; `showStep`: boolean = true; `showSkip`: boolean = true.
+- Props: `placement`: top | bottom; `tone`: neutral | accent; `step`: string или слот; `title`: string или слот; `description`: string или слот; `showStep`: boolean = false; `showSkip`: boolean = false; `showClose`: boolean = true; `showMedia`: boolean = true; `showProgress`: boolean = true.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,6 +1,6 @@
 # EMCD Design System 2.0
 
-> Дизайн-система EMCD: токены (Figma Foundations → W3C DTCG → CSS и Flutter-JSON) и компоненты (Figma Components) для Mining web app, мобильного приложения на Flutter, сайта, white-label и Geometria. Оси: Brand × Theme × Platform × Viewport × Style, уровни поверхностей L0–L3. Язык документации — русский. Состояние на 2026-11-26: beta 86 наборов, draft 6, stable 0.
+> Дизайн-система EMCD: токены (Figma Foundations → W3C DTCG → CSS и Flutter-JSON) и компоненты (Figma Components) для Mining web app, мобильного приложения на Flutter, сайта, white-label и Geometria. Оси: Brand × Theme × Platform × Viewport × Style, уровни поверхностей L0–L3. Язык документации — русский. Состояние на 2026-12-01: beta 85 наборов, draft 24, stable 0.
 
 Правда — репо и Figma. Ключи файлов Figma и ссылки на артефакты лежат в закрытом `docs/private/LINKS.md` и в git не попадают.
 Собрано `scripts/agent-docs.mjs` — править там, не здесь.
@@ -108,7 +108,6 @@
 - [Step trail](docs/components/step-trail.md): Линия между двумя шагами в Stepper: сплошная или пунктирная, в цвете состояния шага
 - [Suggest](docs/components/suggest.md): Сообщение или предложение внутри страницы: карточка или полоса на всю ширину — иконка слева, заголовок, описание, 0–2 кнопки, крестик. Заменяет Alert и Banner
 - [Tab](docs/components/tab.md): Переключение разделов одного экрана (История: Начисления / Выплаты / Воркеры). Выбранный — подчёркивание
-- [Tab bar](docs/components/tab-bar.md): Нижняя навигация на Compact: 4–5 основных разделов. App (iOS / Android) и мобильный веб — одна схема
 - [Tab bar item](docs/components/tab-bar-item.md): Пункт нижней навигации: иконка 24 + подпись. App и мобильный веб — одна схема
 - [Table cell](docs/components/table-cell.md): Ячейка таблицы: выравнивание, отступы, состояние и слот Content. Содержимое — текст (основная + вторая строка) или атом DS
 - [Table header cell](docs/components/table-header-cell.md): Заголовок колонки таблицы; у сортируемой колонки — кнопка сортировки со стрелкой
@@ -135,7 +134,12 @@
 
 ## Компоненты: draft — не брать
 
-- уровень не указан (6): Bulk action bar, File upload, Side panel, Slider, Sparkline, Status bar
+- атом (3): Status bar, Tab bar, Cursor
+- молекула (4): Slider, Text block, Stepper vertical, Step text vertical
+- организм (13): Bulk action bar, File upload, Side panel, Sparkline, Chart gauge, Chart axis, Status screen · Fullscreen, Status screen · Fullscreen · Details, Period grid · Desktop, Period grid · Mobile, Period grid item · Desktop, Period grid item · Mobile, Time picker wheel
+- виджет (2): Stacked bar widget, Account widget
+- платформа (только макеты) (2): iOS Face ID prompt, iOS Permission alert
+- без статуса (4): _Sidebar avatar trigger, _Sidebar nav item, Keyboard, Home indicator
 - шаблоны экранов, не Base (1): Status screen
 
 ## Проверки

@@ -1,10 +1,10 @@
-# Suggest — контракт (2026-11-26)
+# Suggest — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Suggest`. Status: beta. Level: unknown.
+- Набор: `Suggest`. Status: beta. Level: molecule.
 - Figma: Components, страница «Suggest» (`366:2736`), набор `1577:3185`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -24,7 +24,7 @@
 - Иконка `icon/size/md` по тону (`icon/info`, `icon/check-circle`, `icon/alert-triangle`, `icon/alert-circle`) → `content` (`space/12`): `text` (`space/4`; `title` — `type/label/lg`, `text/primary`; `description` — `type/label/md`, `text/secondary`) и `actions` (`space/8`).
 - `primary` — вложенная Button `control/height/sm`: Tertiary S во всех вариантах (2026-11-26: Secondary / Primary на тонированной подложке сливались с цветом сообщения, кнопка выглядела полупрозрачной); `secondary` — Button с обводкой (`action/tertiary/default`, `control/border/default`).
 - `close` — Icon button `control/height/sm` в правом верхнем углу.
-- Вложено: иконки ×10, `Button` ×20, `Icon button` ×10.
+- Вложено: `media/status` ×3, `Button` ×20, `Icon button` ×10, иконки ×2.
 - Служебные слои (вариантов из 10): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -49,11 +49,11 @@
 | Show title | булево | вкл | 10 из 10 |
 | Description | текст | «Теперь у него отдельный адрес, и мы установили его автоматически, чтобы сохранить выплаты» | 10 из 10 |
 | Show description | булево | вкл | 10 из 10 |
-| Show leading | булево | вкл | 10 из 10 |
+| Show leading | булево | вкл | 5 из 10 |
 | Primary action | булево | вкл | 10 из 10 |
 | Secondary action | булево | выкл | 10 из 10 |
 | Close | булево | вкл | 10 из 10 |
-| Leading | слот | — | 10 из 10 |
+| Leading | слот | — | 5 из 10 |
 
 ## 6. Content / slots
 - Title — суть одной фразой; Description — что изменилось и что делать; подпись кнопки — глагол.
@@ -76,19 +76,18 @@
 - Кнопки достижимы по Tab в порядке чтения. Кольцо фокуса и зоны нажатия — у вложенных Button и крестика.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `accent/subtle`, `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`, `surface/raised`; интервал `space/16`; отступы `space/12`, `space/16`, `space/48`; радиус `radius/inner`, `radius/surface`; обводка `border/subtle`; толщина обводки `border/width/default`.
-- `icon/info`: высота `icon/size/md`; ширина `icon/size/md`.
+- `корень`: заливка / цвет `surface/level-2`; интервал `space/16`; отступы `space/16`, `space/48`, `surface/padding/md`, `surface/padding/sm`; радиус `radius/control`, `radius/control-sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `light`: эффект `light/ambient/blur`; заливка / цвет `light/status/attention`, `light/status/brand`, `light/status/error`, `light/status/neutral`, `light/status/success`; видимость `decor/light`.
 - `content`: интервал `space/12`.
 - `text`: интервал `space/4`.
-- `title`: заливка / цвет `accent/on-subtle`, `status/danger/on-subtle`, `status/success/on-subtle`, `status/warning/on-subtle`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
+- `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
 - `description`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `actions`: интервал `space/8`.
-- `primary`: заливка / цвет `action/accent/default`, `action/primary/default`; интервал `space/2`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/control-sm`.
-- `secondary`: заливка / цвет `action/tertiary/default`; интервал `space/2`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/control-sm`; обводка `control/border/default`; толщина обводки `border/width/default`.
-- `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-sm`; ширина `control/height/sm`.
-- `icon/check-circle`: высота `icon/size/md`; ширина `icon/size/md`.
-- `icon/alert-triangle`: высота `icon/size/md`; ширина `icon/size/md`.
-- `icon/alert-circle`: высота `icon/size/md`; ширина `icon/size/md`.
+- `primary`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`.
+- `secondary`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`; обводка `control/border/default`; толщина обводки `border/width/default`.
+- `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
+- `colored border`: радиус `radius/control`, `radius/control-sm`; обводка `border/accent`, `status/danger/solid`, `status/success/solid`, `status/warning/solid`; толщина обводки `border/width/default`; видимость `decor/tint`.
+- `icon/info`: высота `icon/size/md`; ширина `icon/size/md`.
 - Значений без переменной: 10 (напр. `(root):w=480`, `(root):w=960`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
@@ -98,7 +97,7 @@
 ## 12. Figma projection
 - Набор `Suggest`, вариантов 10 из 10; оси: Layout, Tone.
 - Борда: «Suggest — борда · шаблон v3», разделов 11.
-- Описание: 1510 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены:
+- Описание: 2356 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Card — Кнопки (26. Перенос 1:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Suggest`), Vue `packages/vue/src/DsSuggest.vue`, CSS `claude-ds/components/Suggest/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -106,7 +105,7 @@
 - Vue: `<DsSuggest>`; Flutter: `DsSuggest`.
 - Props: `layout`: card | strip; `tone`: neutral | accent | success | warning | danger; `title`: string или слот; `showTitle`: boolean = true; `description`: string или слот; `showDescription`: boolean = true; `showLeading`: boolean = true; `primaryAction`: boolean = true; `secondaryAction`: boolean = false; `close`: boolean = true; `leading`: string или слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — не перезапускался после правок 13.11 (ряд кнопок скрывается с Primary action) и 14.11 (Accent — Button Primary).
 - `variables-check.plugin.js` — ширина корня 480 (Card) / 960 (Strip) числом.
 - `audit-parity.plugin.js` — 0 (13.11, прогон по страницам компонентов).

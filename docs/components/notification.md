@@ -1,10 +1,10 @@
-# Notification — контракт (2026-11-26)
+# Notification — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Notification`. Status: beta. Level: unknown.
+- Набор: `Notification`. Status: beta. Level: molecule.
 - Figma: Components, страница «Notification» (`366:2939`), набор `179:620`. Платформы: Web, Mobile web, iOS, Android.
 - С 2026-11-15 — надстройка над `_List row` (Type=List, Size=M), как Menu item: в каждом варианте раскрытый экземпляр базы (слой `_List row`); свойства набора удалены.
 
@@ -88,7 +88,7 @@
 - Props: `status`: unread | read.
 - Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

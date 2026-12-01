@@ -1,10 +1,10 @@
-# Legend item — контракт (2026-11-26)
+# Legend item — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Legend item`. Status: beta. Level: unknown.
+- Набор: `Legend item`. Status: beta. Level: molecule.
 - Figma: Components, страница «Legend item» (`1012:20`), набор `84:613`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -26,7 +26,7 @@
 - `value` — `font/family/text`, Body/SM, `text/primary`.
 - `skeleton` — полоса `skeleton/base`, `radius/chip`, высотой строки текста; корень той же высоты, что Default (16); маркера в Skeleton нет.
 - Служебные: `focus ring` (`border/focus-ring`, `border/width/focus-ring`, `radius/2xs`), `hit area · web` / `hit area · app`, `safe area · outer`.
-- Вложено: `Legend swatch` ×3.
+- Вложено: `Marker` ×3.
 - Служебные слои (вариантов из 4): кольцо фокуса 4 · зона Web 4 · зона касания 4 · безопасное поле 4.
 
 ## 4. States
@@ -82,9 +82,9 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/6`; maxw `size/legend-item/max`.
-- `swatch`: высота `size/legend-swatch`; ширина `size/legend-swatch`.
+- `Marker`: высота `size/legend-swatch`; ширина `size/legend-swatch`.
 - `label`: заливка / цвет `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `type/label/md`.
+- `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/2xs`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.
 - Min / max корня: maxWidth 160 size/legend-item/max.
@@ -97,7 +97,7 @@
 ## 12. Figma projection
 - Набор `Legend item`, вариантов 4 из 6; оси: Selected, State.
 - Борда: «Legend item — борда · шаблон v3», разделов 12.
-- Описание: 1182 знаков, разделы: Status: Level: Элемент легенды графика: State как у legacy . Правила: A11y: Когда использовать: Поиск: Legacy: Матрица:
+- Описание: 1325 знаков, разделы: Status: Level: Элемент легенды графика: State как у legacy . Правила: A11y: Когда использовать: Поиск: Legacy: Матрица: Когда нет: 01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`LegendItem`), Vue `packages/vue/src/DsLegendItem.vue`, CSS `claude-ds/components/LegendItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -106,7 +106,7 @@
 - Props: `selected`: boolean; `label`: string или слот; `value`: string или слот; `showValue`: boolean = false.
 - Состояния (Default, Hover, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 148).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

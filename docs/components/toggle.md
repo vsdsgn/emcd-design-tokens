@@ -1,10 +1,10 @@
-# Toggle — контракт (2026-11-26)
+# Toggle — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Toggle`. Status: beta. Level: unknown.
+- Набор: `Toggle`. Status: beta. Level: atom.
 - Figma: Components, страница «Toggle» (`323:2`), набор `323:227`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -72,7 +72,7 @@
 ## 12. Figma projection
 - Набор `Toggle`, вариантов 32 из 32; оси: Status, Size, Control position, State.
 - Борда: «Toggle — борда · шаблон v3», разделов 12.
-- Описание: 2030 знаков, разделы: Status: Level: Переключатель: Когда использовать: • M — • Hover / Pressed — • Переключение — • Кликается вся строка. • В прототипе Figma: • Label — Правила: Сборка:
+- Описание: 2427 знаков, разделы: Status: Level: Переключатель: Когда использовать: • M — • Hover / Pressed — • Переключение — • Кликается вся строка. • В прототипе Figma: • Label — Правила: Сборка:
 - Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.
 - Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине — слою `_Selection control` поставить Fill.
 
@@ -83,7 +83,7 @@
 - Props: `status`: boolean; `size`: m | s; `controlPosition`: end | start.
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 436 @label` числом в базе — ждёт токена `size/*`.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Page indicator — контракт (2026-11-26)
+# Page indicator — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Page indicator`. Status: beta. Level: unknown.
+- Набор: `Page indicator`. Status: beta. Level: molecule.
 - Figma: Components, страница «Page indicator» (`367:894`), набор `149:1764`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -69,7 +69,7 @@
 - Vue: `<DsPageIndicator>`; Flutter: `DsPageIndicator`.
 - Props: `count`: 2 | 3 | 4 | 5; `selected`: 1 | 2 | 3 | 4 | 5.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

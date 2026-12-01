@@ -1,10 +1,10 @@
-# Chart card — контракт (2026-11-26)
+# Chart card — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Chart card`. Status: beta. Level: unknown.
+- Набор: `Chart card`. Status: beta. Level: organism.
 - Figma: Components, страница «Chart card» (`367:45869`), компонент `99:802`. Платформы: Web, Mobile web, iOS, Android.
 - Organism, один вариант без осей; слоты Top, Content, Bottom. Вложены Tabs, Chart plot и Legend item (3).
 
@@ -73,10 +73,10 @@
 - `корень`: заливка / цвет `surface/next`; интервал `surface/gap`; мин. ширина `size/card/min`; отступы `surface/padding/lg`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `Top`: интервал `space/16`.
 - `stat`: интервал `space/4`.
-- `label`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font-weight/regular`, `font/family/text`, `type/body/sm`, `type/label/md`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`.
+- `label`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font-weight/regular`, `font/family/text`, `type/body/sm`, `type/label/lg`.
+- `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`.
 - `caption`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
-- `Tabs`: интервал `space/20`; обводка `border/subtle`.
+- `Tabs`: интервал `space/20`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `Content`: интервал `space/8`.
 - `Chart plot`: интервал `space/4`.
 - `axis label`: maxw `size/chart-axis-label/max`.
@@ -93,8 +93,8 @@
 
 ## 12. Figma projection
 - Компонент `Chart card`; оси: нет.
-- Борда: «Chart card — борда · шаблон v3», разделов 12.
-- Описание: 1186 знаков, разделы: Status: Level: Виджет графика: Состояния графика — Когда использовать: A11y: Поиск: Legacy: Правила:
+- Борда: «Chart card — борда · шаблон v3», разделов 11.
+- Описание: 1900 знаков, разделы: Status: Level: Виджет графика: Состояния графика — Когда использовать: A11y: Поиск: Legacy: Правила: Когда нет: Типографика (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartCard`), Vue `packages/vue/src/DsChartCard.vue`, CSS `claude-ds/components/ChartCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -102,7 +102,7 @@
 - Vue: `<DsChartCard>`; Flutter: `DsChartCard`.
 - Props: `showBottom`: boolean = true; `top`: string или слот; `content`: string или слот; `bottom`: string или слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 580 числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Segment — контракт (2026-11-26)
+# Segment — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Segment`. Status: beta. Level: unknown.
+- Набор: `Segment`. Status: beta. Level: atom.
 - Figma: Components, страница «Segment» (`1012:9`), набор `46:336`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -69,11 +69,11 @@
 - Сегмент только с иконкой — `aria-label`.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `accent/subtle`, `action/disabled`, `control/segment`; интервал `space/6`; высота `control/height/md`, `control/height/sm`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/sm`, `radius/xs`.
-- `icon`: высота `icon/size/md`; ширина `icon/size/md`.
-- `label`: заливка / цвет `accent/on-subtle`, `text/disabled`, `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
-- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring-inner`, `radius/focus-ring-xs`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/sm`, `radius/xs`.
-- Значений без переменной: 42 (напр. `hit area · web:w=60`, `hit area · web:h=24`, `hit area · web:w=71`, `hit area · web:h=32`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `корень`: заливка / цвет `accent/subtle`, `action/disabled`, `control/segment`; интервал `space/6`; высота `control/height/lg`, `control/height/md`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/control-sm`, `radius/sm`, `radius/xs`.
+- `icon`: высота `icon/size/md`, `icon/size/sm`; ширина `icon/size/md`, `icon/size/sm`.
+- `label`: заливка / цвет `accent/on-subtle`, `text/disabled`, `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`, `type/label/sm`.
+- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring-inner`, `radius/focus-ring-sm`, `radius/focus-ring-xs`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/sm`, `radius/xs`.
+- Значений без переменной: 42 (напр. `hit area · web:w=60`, `hit area · web:h=24`, `hit area · web:w=71`, `hit area · web:h=40`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Segment`, вариантов 21 из 48; оси: Size, Selected, Tone, State.
 - Борда: «Segment — борда · шаблон v3», разделов 12.
-- Описание: 994 знаков, разделы: Status: Level: Сегмент — Tone: Только внутри Segmented. Поиск: Legacy: Когда использовать: Правила: Длинный текст: Матрица: A11y:
+- Описание: 1203 знаков, разделы: Status: Level: Сегмент — Tone: Только внутри Segmented. Поиск: Legacy: Размеры (01. Когда использовать: Правила: Длинный текст: Матрица:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Segment`), Vue `packages/vue/src/DsSegment.vue`, CSS `claude-ds/components/Segment/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -91,7 +91,7 @@
 - Props: `size`: s | m | l; `selected`: boolean; `tone`: neutral | accent; `label`: string или слот; `showLabel`: boolean = true; `icon`: boolean = false.
 - Состояния (Default, Hover, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 200 @label` числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Skeleton — контракт (2026-11-26)
+# Skeleton — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Skeleton`. Status: beta. Level: unknown.
+- Набор: `Skeleton`. Status: beta. Level: atom.
 - Figma: Components, страница «Skeleton» (`366:3171`), набор `34:14`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -68,7 +68,7 @@
 - Vue: `<DsSkeleton>`; Flutter: `DsSkeleton`.
 - Props: `shape`: text | title | circle | rect.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Step symbol — контракт (2026-11-26)
+# Step symbol — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Step symbol`. Status: beta. Level: unknown.
+- Набор: `Step symbol`. Status: beta. Level: atom.
 - Figma: Components, страница «Step symbol» (`1012:11`), набор `108:1416`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -83,7 +83,7 @@
 - Props: `type`: numbered | icon | bullet; `number`: string или слот.
 - Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Step — контракт (2026-11-26)
+# Step — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Step`. Status: beta. Level: unknown.
+- Набор: `Step`. Status: beta. Level: molecule.
 - Figma: Components, страница «Step» (`367:349`), набор `108:1450`. Платформы: Web, Mobile web, iOS, Android.
 - Лежит на странице Stepper. Отдельно от Stepper не используется.
 
@@ -89,7 +89,7 @@
 - Props: `label`: string или слот; `description`: string или слот; `showDescription`: boolean = false.
 - Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 120).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

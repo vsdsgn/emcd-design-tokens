@@ -1,10 +1,10 @@
-# Table cell — контракт (2026-11-26)
+# Table cell — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Table cell`. Status: beta. Level: unknown.
+- Набор: `Table cell`. Status: beta. Level: molecule.
 - Figma: Components, страница «Table cell» (`367:42849`), набор `92:592`. Платформы: Web, Mobile web, iOS, Android.
 - Ячейка строки таблицы; вне Table row не используется.
 - С 2026-11-15 — одна ячейка со слотом Content вместо 14 наборов `Table cell / *` (решение 16.10, п. 3 «Перепроверки 14.11»). Бывший `Table cell / Text` (ид. сохранён).
@@ -91,7 +91,7 @@
 - Props: `align`: start | end; `content`: string или слот.
 - Состояния (Default, Skeleton, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13, до слияния в одну ячейку).

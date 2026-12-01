@@ -30,7 +30,7 @@ const BASE_PROPS = {
 };
 const BASE_LAYER = { '_Field base': 'Field', '_Selection control': '_Selection control', '_List row': '_List row' };
 const baseOf = (s) => Object.keys(BASE_PROPS).find((b) => (s.nested || {})[b] === s.variants);
-const LEVEL = { atom: 'атом', molecule: 'молекула', organism: 'организм', unknown: 'уровень не указан' };
+const LEVEL = { atom: 'атом', molecule: 'молекула', organism: 'организм', widget: 'виджет', platform: 'платформа (только макеты)', unknown: 'уровень не указан' };
 const contract = (name) => `docs/components/${kebab(name)}.md`;
 const cell = (s) => String(s || '—').replace(/\|/g, '/').replace(/\.$/, '');
 
@@ -45,7 +45,7 @@ function intent(name) {
   return { what: pick('Что это'), use: pick('Когда использовать'), dont: pick('Когда нет') };
 }
 
-const beta = all.filter((s) => s.status === 'beta');
+const beta = all.filter((s) => s.status === 'beta' && s.level !== 'platform'); // платформа (клавиатура, статус-бар ОС, браузер) — рамки для макетов, не компоненты продукта
 const draft = all.filter((s) => s.status === 'draft');
 // service — служебные «_…» (не публикуются, идут в раздел баз); template — шаблоны экранов, не Base (контракта нет).
 const service = all.filter((s) => s.status === 'service');
@@ -194,7 +194,7 @@ ${pickRows.join('\n')}
 `;
 
 // ---------- llms.txt ----------
-const byLevel = (list) => ['atom', 'molecule', 'organism', 'unknown'].map((l) => {
+const byLevel = (list) => ['atom', 'molecule', 'organism', 'widget', 'platform', 'unknown'].map((l) => {
   const n = list.filter((s) => s.level === l).map((s) => s.name);
   return n.length ? `- ${LEVEL[l]} (${n.length}): ${n.join(', ')}` : null;
 }).filter(Boolean);

@@ -1,10 +1,10 @@
-# Date range panel — контракт (2026-11-26)
+# Date range panel — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Date range panel`. Status: beta. Level: unknown.
+- Набор: `Date range panel`. Status: beta. Level: organism.
 - Figma: Components, страница «Date range panel» (`1663:6984`), набор `1663:8388`. Платформы: Web, Mobile web, iOS, Android.
 - Organism; открывается из Date range field. Собран из Menu item (пресеты), Calendar (Mode=Range) и Button (футер).
 
@@ -25,8 +25,8 @@
 - Слева — список Menu item (6 пресетов), выбранный — с галочкой.
 - `calendar column` (интервал `space/12`): Calendar Mode=Range без своей подложки, тени, отступов и радиуса (внутри панели — одна поверхность, исправлено 2026-11-15); `footer` (интервал `space/8`, прижат к концу) — `reset` (текстовая Button) и `apply` (Button `action/primary/default`, `control/height/sm`).
 - Своих служебных слоёв нет: кольцо фокуса и зоны нажатия — у Menu item, Date cell, Button.
-- Вложено: `Menu item` ×12, `Calendar` ×2, `Button` ×4.
-- Служебные слои (вариантов из 2): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Menu item` ×24, `Calendar` ×6, `Button` ×12.
+- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Контейнер: своих состояний нет; состояния — у Menu item, Calendar (Date cell) и Button.
@@ -38,14 +38,16 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Presets | On · Off | On |
+| Months | 1 · 2 | — |
 
-Матрица полная: 2 вариантов.
+Матрица полная: 4 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show reset | булево | вкл | 2 из 2 |
+| Show reset | булево | вкл | 2 из 4 |
+| Show today | булево | вкл | 2 из 4 |
 
 - Show reset (по умолчанию On) — кнопка «Сбросить» в футере.
 
@@ -71,29 +73,33 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Menu item, Date cell, Button.
 
 ## 10. Tokens
-- `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/16`; отступы `space/12`; радиус `radius/control`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/16`; отступы `surface/padding/sm`; радиус `radius/control`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `presets`: ширина `size/date-range/presets`.
 - `calendar column`: интервал `space/12`.
 - `calendar`: интервал `space/12`.
 - `footer`: интервал `space/8`.
-- `reset`: интервал `space/2`; мин. ширина `size/button/min`; отступы `space/4`; радиус `radius/xs`.
-- `apply`: заливка / цвет `action/primary/default`; интервал `space/2`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/control-sm`.
+- `today`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`; обводка `control/border/default`; толщина обводки `border/width/default`.
+- `reset`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
+- `apply`: заливка / цвет `action/primary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`.
+- `calendar · next`: интервал `space/12`.
+- Значений без переменной: 2 (напр. `months:gap=24`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
-- Набор `Date range panel`, вариантов 2 из 2; оси: Presets.
+- Набор `Date range panel`, вариантов 4 из 4; оси: Presets, Months.
 - Борда: «Date range panel — борда · шаблон v3», разделов 11.
-- Описание: 1050 знаков, разделы: Status: Level: Панель выбора периода: Когда использовать: Правила: A11y: Legacy: Токены:
+- Описание: 1404 знаков, разделы: Status: Level: Панель выбора периода: Когда использовать: Правила: A11y: Legacy: Токены: Пресеты (27. Как legacy DateRange.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`DateRangePanel`), Vue `packages/vue/src/DsDateRangePanel.vue`, CSS `claude-ds/components/DateRangePanel/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsDateRangePanel>`; Flutter: `DsDateRangePanel`.
-- Props: `presets`: boolean; `showReset`: boolean = true.
+- Props: `presets`: boolean; `months`: 1 | 2; `showReset`: boolean = true; `showToday`: boolean = true.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

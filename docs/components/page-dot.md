@@ -1,10 +1,10 @@
-# _Page dot — контракт (2026-11-26)
+# _Page dot — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `_Page dot`. Status: service. Level: unknown.
+- Набор: `_Page dot`. Status: service. Level: atom.
 - Figma: Components, страница «Page dot» (`1012:14`), набор `149:1695`. Платформы: Web, Mobile web, iOS, Android.
 - Служебный набор (имя с «_», Status: service, с 2026-11-15): не публикуется, в макетах напрямую не используется — только внутри Page indicator.
 
@@ -48,8 +48,7 @@
 - Кликабельные точки — кнопка с именем «Слайд N», у выбранной `aria-current`.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `control/checked`, `icon/tertiary`; высота `size/dot/sm`; радиус `radius/chip`; ширина `size/dot/sm`.
-- Значений без переменной: 1 (напр. `(root):w=16`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `корень`: заливка / цвет `icon/primary`, `icon/tertiary`; высота `size/dot/sm`; радиус `radius/chip`; ширина `size/dot/sm`.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -57,7 +56,7 @@
 ## 12. Figma projection
 - Набор `_Page dot`, вариантов 2 из 2; оси: Selected.
 - Борда: «Page dot — борда · шаблон v3», разделов 12.
-- Описание: 606 знаков, разделы: Status: Level: Точка индикатора страниц. Когда использовать: Правила: A11y: Legacy:
+- Описание: 628 знаков, разделы: Status: Level: Точка индикатора страниц. Когда использовать: Правила: A11y: Legacy:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -66,7 +65,7 @@
 - Служебный набор: в публичный API библиотеки не выходит — внутренняя часть родителя.
 - Props: `selected`: boolean.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

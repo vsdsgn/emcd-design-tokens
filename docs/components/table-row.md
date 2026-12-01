@@ -1,10 +1,10 @@
-# Table row — контракт (2026-11-26)
+# Table row — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Table row`. Status: beta. Level: unknown.
+- Набор: `Table row`. Status: beta. Level: molecule.
 - Figma: Components, страница «Table row» (`2093:1271`), набор `63:291`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Table». Часть Table: отдельно от таблицы не используется.
 
@@ -81,7 +81,7 @@
 - Зона нажатия — вся строка: 48 / 64 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `accent/subtle`; высота `size/row/lg`, `size/table/row-sm`; обводка `border/subtle`.
+- `корень`: заливка / цвет `accent/subtle`; высота `size/table/row-lg`, `size/table/row-sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `cell · Дата`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/sm`.
 - `cell · Монета`: интервал `space/sm`, `space/xs`; мин. ширина `size/table-cell/min`; отступы `space/sm`.
 - `cell · Сумма`: интервал `space/2xs`; мин. ширина `size/table-cell/min`; отступы `space/sm`.
@@ -89,7 +89,7 @@
 - `cell · Статус`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/12`.
 - `cell · ⋯`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/xs`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
-- Значений без переменной: 36 (напр. `(root):w=840`, `hit area · web:w=840`, `hit area · web:h=48`, `hit area · web:h=64`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 36 (напр. `(root):w=840`, `hit area · web:w=840`, `hit area · web:h=48`, `hit area · web:h=80`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Только Web: строка данных в Table; на Compact — List item.
@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Table row`, вариантов 12 из 12; оси: Density, Selected, State.
 - Борда: «Table row — борда · шаблон v3», разделов 12.
-- Описание: 1698 знаков, разделы: Status: Level: Строка таблицы: Density: State: Колонки: A11y: Часть Table. Поиск: Legacy: Когда использовать: Правила:
+- Описание: 1721 знаков, разделы: Status: Level: Строка таблицы: Density: State: Колонки: A11y: Часть Table. Поиск: Legacy: Когда использовать: Правила:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableRow`), Vue `packages/vue/src/DsTableRow.vue`, CSS `claude-ds/components/TableRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -107,7 +107,7 @@
 - Props: `density`: compact | regular; `selected`: boolean; `cells`: string или слот.
 - Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

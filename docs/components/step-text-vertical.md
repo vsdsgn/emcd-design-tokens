@@ -1,0 +1,80 @@
+# Step text vertical — контракт · draft (2026-12-01)
+
+Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
+Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
+При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
+
+## 1. Identity
+- Набор: `Step text vertical`. Status: draft. Level: molecule.
+- Figma: Components, страница «Stepper vertical» (`2731:3`), набор `2731:2656`.
+
+## 2. Intent
+- Не описано.
+- Когда использовать: не описано
+- Когда нет: не описано
+- Правило выбора варианта: не описано — заполнить при переводе в beta.
+
+## 3. Anatomy
+- Слои с токенами: `1`, `Step Symbol`, `Text`, `Solid`, `Circle`.
+- Служебные слои (вариантов из 24): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+
+## 4. States
+- Ось State: Default · Active · Success. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
+
+## 5. Properties
+Оси (варианты):
+
+| Ось | Значения | По умолчанию |
+|---|---|---|
+| Leading Text | True · False | — |
+| Type | Numbered · Icon · Bullet · Checked | — |
+| State | Default · Active · Success | — |
+
+Матрица полная: 24 вариантов.
+
+## 6. Content / slots
+- Не описано: заполнить при переводе в beta.
+
+## 7. Events
+- Не описано: заполнить при переводе в beta.
+
+## 8. Behavior
+- Не описано: заполнить при переводе в beta.
+
+## 9. Accessibility
+- Не описано: заполнить при переводе в beta.
+
+## 10. Tokens
+- `1`: заливка / цвет `text/primary`, `text/tertiary`.
+- `корень`: интервал `Spacing/x0,625`.
+- `Step Symbol`: заливка / цвет `action/primary/default`, `status/success/solid`, `surface/level-0`, `surface/level-2`, `surface/level-3`; обводка `border/accent`, `border/subtle`, `status/success/solid`.
+- `Text`: заливка / цвет `text/accent`, `text/success`, `text/tertiary`.
+- `Solid`: заливка / цвет `icon/primary`, `icon/tertiary`.
+- `Circle`: заливка / цвет `text/primary`, `text/tertiary`.
+- Значений без переменной: 94 (напр. `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13`).
+
+## 11. Platforms
+- Не описано: заполнить при переводе в beta.
+
+## 12. Figma projection
+- Набор `Step text vertical`, вариантов 24 из 24; оси: Leading Text, Type, State.
+- Борда: шаблона v3 нет.
+- Описание: 149 знаков, разделы: Status:
+
+## 13. Code projection
+Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
+
+- Vue: `<DsStepTextVertical>`; Flutter: `DsStepTextVertical`.
+- Props: `leadingText`: boolean; `type`: numbered | icon | bullet | checked.
+- Состояния (Default, Active, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+
+## 14. Acceptance (2026-12-01)
+- Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
+- Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
+  - DESC: нет: Когда использовать:, Правила:, A11y:
+  - AXES: `Leading Text` — булева ось (True | False)
+  - RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13` и ещё 1
+  - BOARD: нет борды v3
+
+## 15. Migration
+- Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

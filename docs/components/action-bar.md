@@ -1,10 +1,10 @@
-# Action bar — контракт (2026-11-26)
+# Action bar — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Action bar`. Status: beta. Level: unknown.
+- Набор: `Action bar`. Status: beta. Level: organism.
 - Figma: Components, страница «Action bar» (`2311:2`), набор `2311:70`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Action bar», конструкция (`docs/patterns.md`, разделы 0.2 и 1.5). Вложены Button M (1–2) и Badge S (Badge=On). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
 
@@ -85,7 +85,7 @@
 - Props: `actions`: 1 | 2; `badge`: boolean = false.
 - `actions` — до двух `{ label, type, iconLeft, onClick }` (тип по умолчанию: одна — Primary, две — Tertiary) или свои Button в `children`; `badge` + `badgeText` (по умолчанию «A»), только с `actions`.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

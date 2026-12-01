@@ -1,10 +1,10 @@
-# Stat card — контракт (2026-11-26)
+# Stat card — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Stat card`. Status: beta. Level: unknown.
+- Набор: `Stat card`. Status: beta. Level: molecule.
 - Figma: Components, страница «Stat card» (`367:1131`), набор `60:57`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -89,14 +89,15 @@
 - `корень`: заливка / цвет `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`, `surface/next`; интервал `space/8`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `ambient light`: эффект `light/ambient/blur`; заливка / цвет `light/ambient/color`.
 - `label row`: интервал `space/4`.
-- `label`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `label`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `info`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `value row`: интервал `space/6`.
-- `value`: заливка / цвет `text/danger`, `text/primary`, `text/success`, `text/warning`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`.
+- `value`: заливка / цвет `text/danger`, `text/primary`, `text/success`, `text/warning`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`.
 - `unit`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `delta row`: интервал `space/6`.
-- `Badge`: заливка / цвет `status/success/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/xs`; радиус `radius/xs`.
+- `Badge`: заливка / цвет `status/success/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/xs`; радиус `radius/control-xs`.
 - `delta caption`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
-- `link`: заливка / цвет `action/danger-subtle/default`, `action/secondary/default`; интервал `space/6`; высота `control/height/xs`; радиус `radius/control-xs`; ширина `control/height/xs`.
+- `link`: заливка / цвет `action/secondary/default`; интервал `space/6`; высота `control/height/xs`; радиус `radius/control-xs`; ширина `control/height/xs`.
 - `Skeleton`: заливка / цвет `skeleton/base`; радиус `radius/inner`.
 - Значений без переменной: 10 (напр. `(root):w=280`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -106,7 +107,7 @@
 ## 12. Figma projection
 - Набор `Stat card`, вариантов 10 из 16; оси: State, Tone, Align.
 - Борда: «Stat card — борда · шаблон v3», разделов 12.
-- Описание: 1734 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Expressive: Поиск: Legacy: Motion: Expressive (привязано):
+- Описание: 1879 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Expressive: Поиск: Legacy: Motion: Expressive (привязано):
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatCard`), Vue `packages/vue/src/DsStatCard.vue`, CSS `claude-ds/components/StatCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -115,7 +116,7 @@
 - Props: `tone`: neutral | danger | warning | success; `align`: start | center; `label`: string или слот; `value`: string или слот; `unit`: string или слот; `info`: boolean = true; `delta`: boolean = true; `deltaCaption`: string или слот; `showFooter`: boolean = false; `footer`: string или слот; `ambientLight`: boolean = false; `link`: boolean = false.
 - Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (value 240, unit 64, delta caption 160) и maxWidth 248 у delta row.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

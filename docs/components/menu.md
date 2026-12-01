@@ -1,10 +1,10 @@
-# Menu — контракт (2026-11-26)
+# Menu — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Menu`. Status: beta. Level: unknown.
+- Набор: `Menu`. Status: beta. Level: organism.
 - Figma: Components, страница «Menu» (`364:6`), набор `51:195`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Menu», организм. Собран из вложенных _Overlay surface (Kind=Popover), Input (поиск) и Menu item в слоте Items; служебных слоёв у корня нет.
 
@@ -92,7 +92,7 @@
 ## 12. Figma projection
 - Набор `Menu`, вариантов 2 из 2; оси: Size.
 - Борда: «Menu — борда · шаблон v3», разделов 12.
-- Описание: 1258 знаков, разделы: Status: Level: Меню (Dropdown): Когда использовать: Правила: Цвета: A11y: Поиск: Legacy: Motion: Expressive (привязано): Тень:
+- Описание: 1335 знаков, разделы: Status: Level: Меню (Dropdown): Когда использовать: Правила: Цвета: A11y: Поиск: Legacy: Motion: Expressive (привязано): Тень:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Menu`), Vue `packages/vue/src/DsMenu.vue`, CSS `claude-ds/components/Menu/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -100,7 +100,7 @@
 - Vue: `<DsMenu>`; Flutter: `DsMenu`.
 - Props: `size`: m | l; `items`: string или слот; `search`: boolean = false.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 300 — числом (min / max — токены).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

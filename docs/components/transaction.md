@@ -1,10 +1,10 @@
-# Transaction — контракт (2026-11-26)
+# Transaction — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Transaction`. Status: beta. Level: unknown.
+- Набор: `Transaction`. Status: beta. Level: molecule.
 - Figma: Components, страница «Transaction» (`364:4553`), набор `172:832`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Transaction», уровень — молекула. С 2026-11-15 — надстройка над `_List row` (Type=List, Size=M), как Menu item: в каждом варианте раскрытый экземпляр базы (слой `_List row`), свойства набора удалены. В слотах — иконка типа, Amount и Status.
 
@@ -27,8 +27,8 @@
 - Корень: раскрытый экземпляр `_List row` (Type=List, Size=M), высота 64.
 - Слоты базы: Leading — плашка `status/neutral/subtle` (`size/media/lg`, `radius/chip`) с иконкой типа `icon/size/md` (`arrow-up` / `arrow-down` / `lightning` / `exchange`); Label — действие + монета; Description — дата; Trailing — вложенный Amount со знаком по Type и Status + вложенный Status.
 - Служебные слои и свойства Focus ring, Show hit area, Safe margin — на базе `_List row` (`list-row.md`).
-- Вложено: `_List row` ×36.
-- Служебные слои (вариантов из 36): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `_List row` ×36, `Badge` ×36, `Avatar` ×36.
+- Служебные слои (вариантов из 72): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` / `state/pressed`; Disabled нет.
@@ -43,8 +43,9 @@
 | Type | Withdrawal · Deposit · Reward · Exchange | Withdrawal |
 | Status | Completed · Pending · Failed | Completed |
 | State | Default · Hover · Pressed | Default |
+| Layout | Row · Card | — |
 
-Матрица полная: 36 вариантов.
+Матрица полная: 72 вариантов.
 
 - Свойства — на раскрытом экземпляре базы `_List row` (слой `_List row`): Label, Description, слоты Leading и Trailing, Focus ring, Show hit area, Safe margin. Таблица — `list-row.md`, раздел 5.
 
@@ -70,28 +71,36 @@
 - Клавиатура: Tab — фокус, Enter (+ Пробел у кнопки) — открыть детали.
 
 ## 10. Tokens
-- `корень`: радиус `radius/control`.
+- `корень`: заливка / цвет `surface/level-2`; интервал `space/12`; отступы `space/16`; радиус `radius/control`.
 - `_List row`: интервал `space/12`; отступы `control/padding-x/lg`, `space/12`.
-- Значений без переменной: 36 (напр. `(root):w=400`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `date`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `status`: заливка / цвет `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
+- `coin`: высота `size/media/sm`; ширина `size/media/sm`.
+- `asset`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `value`: заливка / цвет `text/primary`, `text/success`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `ticker`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `title`: заливка / цвет `text/primary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- Служебные слои (общие правила — `service-layers.md`): `state layer`: заливка / цвет `text/primary`; радиус `radius/control`.
+- Значений без переменной: 168 (напр. `(root):w=400`, `(root):w=343`, `main:gap=8`, `amount:gap=4`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
-- Набор `Transaction`, вариантов 36 из 36; оси: Type, Status, State.
+- Набор `Transaction`, вариантов 72 из 72; оси: Type, Status, State, Layout.
 - Борда: «Transaction — борда · шаблон v3», разделов 12.
-- Описание: 1244 знаков, разделы: Status: Level: Когда нет: State: A11y: Когда использовать: Правила:
+- Описание: 1514 знаков, разделы: Status: Level: Когда нет: State: A11y: Когда использовать: Правила: Layout (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Transaction`), Vue `packages/vue/src/DsTransaction.vue`, CSS `claude-ds/components/Transaction/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTransaction>`; Flutter: `DsTransaction`.
-- Props: `type`: withdrawal | deposit | reward | exchange; `status`: completed | pending | failed.
+- Props: `type`: withdrawal | deposit | reward | exchange; `status`: completed | pending | failed; `layout`: row | card.
 - Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 - `fiat` — фиат «≈ $…» под суммой, только у `status="completed"` (Status не рендерится, 19.11); у pending / failed — Amount без фиата + Status (`statusLabel` — своё слово).
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

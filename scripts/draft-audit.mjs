@@ -12,7 +12,7 @@ const manifest = JSON.parse(fs.readFileSync('docs/ds-manifest.json', 'utf8'));
 const sets = manifest.pages.flatMap((p) => p.sets.map((s) => ({ ...s, level: p.level, page: p.page, boards: p.boards || [], boardMissing: p.boardMissing || [] })));
 const draft = sets.filter((s) => s.status !== 'beta');
 
-const LEVELS = [['atom', 'Атомы'], ['molecule', 'Молекулы'], ['organism', 'Организмы'], ['unknown', 'Уровень не указан в манифесте']];
+const LEVELS = [['atom', 'Атомы'], ['molecule', 'Молекулы'], ['organism', 'Организмы'], ['widget', 'Виджеты'], ['platform', 'Платформа (только макеты)'], ['unknown', 'Уровень не указан в манифесте']];
 const rows = draft.map((s) => ({ s, f: findings(s) }));
 const count = {};
 for (const r of rows) for (const code of new Set(r.f.map((x) => x[0]))) count[code] = (count[code] || 0) + 1;

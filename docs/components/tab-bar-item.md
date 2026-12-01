@@ -1,10 +1,10 @@
-# Tab bar item — контракт (2026-11-26)
+# Tab bar item — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Tab bar item`. Status: beta. Level: unknown.
+- Набор: `Tab bar item`. Status: beta. Level: atom.
 - Figma: Components, страница «Tab bar item» (`2093:1272`), набор `65:105`. Платформы: iOS, Android, Mobile web.
 - Страница «Tab bar» (уровень организма); сам пункт — атом, вне Tab bar не используется.
 
@@ -72,9 +72,12 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/2`; высота `control/height/xl`; ширина `size/tab-bar-item/width`.
+- `icon`: высота `icon/size/nav`; ширина `icon/size/nav`.
 - `label`: заливка / цвет `text/accent`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/overline`.
-- `badge dot`: заливка / цвет `status/danger/solid`.
-- `plate`: заливка / цвет `action/secondary/default`; радиус `radius/control`; обводка `border/accent`; толщина обводки `border/width/default`.
+- `badge dot`: заливка / цвет `status/danger/solid`; высота `size/dot/md`; ширина `size/dot/md`.
+- `plate`: радиус `radius/control`.
+- `plate · base`: заливка / цвет `action/secondary/default`; радиус `radius/control`; обводка `border/accent`; толщина обводки `border/width/default`; видимость `decor/nav-base`.
+- `plate · expressive`: заливка / цвет `surface/level-2`; радиус `radius/control`; обводка `border/accent`; толщина обводки `border/width/default`; видимость `decor/nav-expressive`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/2xs`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/pressed`; радиус `radius/control`.
 - Значений без переменной: 12 (напр. `hit area · web:w=72`, `hit area · web:h=56`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -85,7 +88,7 @@
 ## 12. Figma projection
 - Набор `Tab bar item`, вариантов 6 из 8; оси: Selected, State, Type.
 - Борда: «Tab bar item — борда · шаблон v3», разделов 12.
-- Описание: 1175 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Хаптик: Поиск: Legacy: Disabled не используется: Type (19.
+- Описание: 1399 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Хаптик: Поиск: Legacy: Disabled не используется: Type (19.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TabBarItem`), Vue `packages/vue/src/DsTabBarItem.vue`, CSS `claude-ds/components/TabBarItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -95,7 +98,7 @@
 - Состояния (Default, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 - `type="action"` — плашка без подписи: `label` уходит в `aria-label` (обязателен), `selected` игнорируется; `badgeDot` добавляет к доступному имени `badgeLabel` («есть уведомления»).
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — `raw radius 12 @state layer` — радиус слоя состояния числом.
 - `variables-check.plugin.js` — `maxWidth 72 @label` числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

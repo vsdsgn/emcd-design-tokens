@@ -1,10 +1,10 @@
-# Toast — контракт (2026-11-26)
+# Toast — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Toast`. Status: beta. Level: unknown.
+- Набор: `Toast`. Status: beta. Level: molecule.
 - Figma: Components, страница «Toast» (`364:1389`), набор `1576:2`. Платформы: Web, Mobile web, iOS, Android.
 - Панель на базе `_Overlay surface` (замена на месте 13.11): фон, радиус и тень — нераскрытый экземпляр `_Overlay surface` (слой `overlay surface`, Kind=Toast). Snack — отдельный набор, в парковке: в проде — Toast Card / Informer (`docs/migration/prod-refs-2026-11-14.md`).
 
@@ -27,7 +27,7 @@
 - Card: иконка `media/status/*` → `content` (`title` — `type/label/lg`, `text/primary`; `description` — `type/label/md`, `text/secondary`) → `actions` (вложенные Button, `control/height/sm`); `timer` (Circle timer, `icon/size/sm`) и `close` (Icon button, `control/height/sm`).
 - Snack: корень `surface/raised`, обводка `border/subtle` (`border/width/default`, 26.11) и тень как у Card (`shadow/key` + `shadow/ambient`), отступы `space/12` / `space/16`, `radius/control`; `icon` 20 (Neutral — `icon/secondary`, остальные — `status/*/solid`) → `title` (`type/label/lg`, `text/primary`, одна строка) → `action` (Button Text M; с 27.11 цвет действия — `text/link`).
 - Informer: `safe area` (`os/safe-area/top`, статус-бар входит в полосу — над заголовком пусто до верха экрана) → `row`: `title` (`text/on-accent`; Warning — `text/on-warning`; Neutral — `text/inverse`) и `close`.
-- Вложено: `_Overlay surface` ×10, `media/status/danger` ×1, `Button` ×15, `Icon button` ×10, `Progress circle` ×5, `media/status/info` ×2, `media/status/success` ×1, `media/status/warning` ×1, иконки ×5.
+- Вложено: `_Overlay surface` ×10, `media/status` ×4, `Button` ×15, `Icon button` ×15, `Progress circle` ×5, иконки ×5.
 - Служебные слои (вариантов из 15): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 5.
 
 ## 4. States
@@ -81,14 +81,14 @@
 - Тон дублируется текстом и иконкой. Зоны нажатия и кольцо фокуса — у вложенных Button / Icon button.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `action/inverse/default`; интервал `space/12`; maxw `size/toast/max`; мин. ширина `size/toast/min`; отступы `space/12`, `space/16`, `space/48`, `surface/padding/md`; радиус `radius/control`.
-- `overlay surface`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `action/danger/default`, `action/success/default`, `status/info/solid`, `status/warning/solid`, `surface/inverse`, `surface/raised`; радиус `radius/control`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/raised`; интервал `space/12`; maxw `size/toast/max`; мин. ширина `size/toast/min`; отступы `space/12`, `space/16`, `space/48`, `surface/padding/md`; радиус `radius/control`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `overlay surface`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `status/danger/solid`, `status/info/solid`, `status/success/solid`, `status/warning/solid`, `surface/inverse`, `surface/raised`; радиус `radius/control`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `content`: интервал `space/10`; отступы `space/2`.
 - `title`: заливка / цвет `text/inverse`, `text/on-accent`, `text/on-warning`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `description`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `actions`: интервал `space/8`; отступы `space/8`.
 - `Button`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`, `radius/xs`; обводка `control/border/default`; толщина обводки `border/width/default`.
-- `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
+- `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-xs`, `radius/sm`; ширина `control/height/sm`.
 - `timer`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `row`: интервал `space/12`; отступы `space/12`, `space/16`.
 - `icon`: высота `icon/size/md`; ширина `icon/size/md`.
@@ -104,7 +104,7 @@
 ## 12. Figma projection
 - Набор `Toast`, вариантов 15 из 15; оси: Layout, Tone.
 - Борда: «Toast — борда · шаблон v3», разделов 12.
-- Описание: 1694 знаков, разделы: Status: Level: Layout: Когда использовать: Правила: A11y: Legacy: Токены: Поверхность —
+- Описание: 2561 знаков, разделы: Status: Level: Layout: Когда использовать: Правила: A11y: Legacy: Токены: Поверхность — Snack (26. Informer (26. Snack:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Toast`), Vue `packages/vue/src/DsToast.vue`, CSS `claude-ds/components/Toast/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -112,7 +112,7 @@
 - Vue: `<DsToast>`; Flutter: `DsToast`.
 - Props: `layout`: card | informer | snack; `tone`: info | success | warning | danger | neutral; `title`: string или слот; `showTitle`: boolean = true; `description`: string или слот; `actions`: boolean = false; `close`: boolean = true; `icon`: boolean = true; `showDescription`: boolean = true; `timer`: boolean = false; `safeArea`: boolean = true.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 13.11 (ночь: крестик Informer Neutral `icon/inverse`, полоса Informer по высоте, ряд кнопок Card по центру) не перезапускался.
 - `variables-check.plugin.js` — ширина корня 400 / 375 числом.
 - `audit-parity.plugin.js` — 0 (13.11, прогон по страницам компонентов).

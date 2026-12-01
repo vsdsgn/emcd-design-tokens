@@ -1,10 +1,10 @@
-# Step trail — контракт (2026-11-26)
+# Step trail — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Step trail`. Status: beta. Level: unknown.
+- Набор: `Step trail`. Status: beta. Level: atom.
 - Figma: Components, страница «Step trail» (`1012:12`), набор `108:1429`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -59,7 +59,7 @@
 ## 12. Figma projection
 - Набор `Step trail`, вариантов 3 из 3; оси: State.
 - Борда: «Step trail — борда · шаблон v3», разделов 11.
-- Описание: 496 знаков, разделы: Status: Level: Линия между шагами: Когда использовать: Правила: A11y:
+- Описание: 616 знаков, разделы: Status: Level: Когда использовать: Правила: A11y:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -68,7 +68,7 @@
 - Props: нет.
 - Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Chart plot — контракт (2026-11-26)
+# Chart plot — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Chart plot`. Status: beta. Level: unknown.
+- Набор: `Chart plot`. Status: beta. Level: organism.
 - Figma: Components, страница «Chart plot» (`2093:1266`), набор `97:921`. Платформы: Web, Mobile web, iOS, Android.
 - Organism; область графика внутри Chart card. Матрица 23 из 35: Skeleton, Empty и Disabled — только у базовых типов Bars, Line, Area. Вложены Chart crosshair и Chart tooltip (в Hover).
 
@@ -106,7 +106,7 @@
 - Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars.
 - Состояния (Default, Hover, Skeleton, Empty, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — размер корня 473 × 140 и прозрачности `area` 0.45 / `bar` 0.35 / `halo` 0.24 — числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

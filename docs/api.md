@@ -1,4 +1,4 @@
-# Ожидаемый API компонентов — beta (2026-11-26)
+# Ожидаемый API компонентов — beta (2026-12-01)
 
 Собрано `scripts/agent-docs.mjs` из `docs/ds-manifest.json` — править не здесь, а в Figma (потом манифест) или в `scripts/contract-data.mjs`.
 Это **ожидаемый** API по правилам имён `scripts/parity.mjs`: кода (DSP, Vue `ui-emcd-web`, Flutter) в доступе нет (`docs/dsp-check-2026-11-12.md`). Когда появится манифест кода — `npm run parity` сверит.
@@ -9,7 +9,7 @@
 
 ## Accordion
 
-уровень не указан · beta · Vue `<DsAccordion>` · Flutter `DsAccordion` · контракт `docs/components/accordion.md`
+молекула · beta · Vue `<DsAccordion>` · Flutter `DsAccordion` · контракт `docs/components/accordion.md`
 
 Вопрос или раздел, который раскрывается по нажатию на заголовок (FAQ, условия, детали расчёта). Контент — слот. Основа — legacy `baseAccordion --1.5`: пункт 64 (L), текст 16, круглый шеврон 24, разделитель.
 
@@ -25,7 +25,7 @@
 
 ## Action bar
 
-уровень не указан · beta · Vue `<DsActionBar>` · Flutter `DsActionBar` · контракт `docs/components/action-bar.md`
+организм · beta · Vue `<DsActionBar>` · Flutter `DsActionBar` · контракт `docs/components/action-bar.md`
 
 Нижняя панель действий Compact: 1–2 Button M на всю ширину, подложка `surface/level-0`, прилипает к низу экрана.
 
@@ -36,7 +36,7 @@
 
 ## Address
 
-уровень не указан · beta · Vue `<DsAddress>` · Flutter `DsAddress` · контракт `docs/components/address.md`
+молекула · beta · Vue `<DsAddress>` · Flutter `DsAddress` · контракт `docs/components/address.md`
 
 Адрес кошелька или хэш с копированием и QR: подпись, строка с адресом и двумя кнопками, статус «Адрес скопирован».
 
@@ -49,7 +49,7 @@
 
 ## Amount
 
-уровень не указан · beta · Vue `<DsAmount>` · Flutter `DsAmount` · контракт `docs/components/amount.md`
+атом · beta · Vue `<DsAmount>` · Flutter `DsAmount` · контракт `docs/components/amount.md`
 
 Денежная сумма: число, тикер и необязательный фиатный эквивалент. Единый способ показать сумму в продукте.
 
@@ -68,7 +68,7 @@
 
 ## Avatar
 
-уровень не указан · beta · Vue `<DsAvatar>` · Flutter `DsAvatar` · контракт `docs/components/avatar.md`
+атом · beta · Vue `<DsAvatar>` · Flutter `DsAvatar` · контракт `docs/components/avatar.md`
 
 Круглое медиа: пользователь, субаккаунт, контрагент (инициал, иконка, фото) или монета (Type=Coin, бывший набор Coin, 22.11).
 
@@ -86,7 +86,7 @@
 
 ## Avatar group
 
-уровень не указан · beta · Vue `<DsAvatarGroup>` · Flutter `DsAvatarGroup` · контракт `docs/components/avatar-group.md`
+молекула · beta · Vue `<DsAvatarGroup>` · Flutter `DsAvatarGroup` · контракт `docs/components/avatar-group.md`
 
 Несколько аватаров одним блоком внахлёст; лишние сворачиваются в круг «+N».
 
@@ -101,7 +101,7 @@
 
 ## Badge
 
-уровень не указан · beta · Vue `<DsBadge>` · Flutter `DsBadge` · контракт `docs/components/badge.md`
+атом · beta · Vue `<DsBadge>` · Flutter `DsBadge` · контракт `docs/components/badge.md`
 
 Неинтерактивная метка статуса или свойства («Активен», «Новое», «−5 %», монета). Нажать нельзя.
 
@@ -121,7 +121,7 @@
 
 ## Breadcrumb item
 
-уровень не указан · beta · Vue `<DsBreadcrumbItem>` · Flutter `DsBreadcrumbItem` · контракт `docs/components/breadcrumb-item.md`
+атом · beta · Vue `<DsBreadcrumbItem>` · Flutter `DsBreadcrumbItem` · контракт `docs/components/breadcrumb-item.md`
 
 Пункт хлебных крошек: ссылка на предыдущий уровень; Current — текущая страница, не ссылка.
 
@@ -133,7 +133,7 @@
 
 ## Breadcrumbs
 
-уровень не указан · beta · Vue `<DsBreadcrumbs>` · Flutter `DsBreadcrumbs` · контракт `docs/components/breadcrumbs.md`
+молекула · beta · Vue `<DsBreadcrumbs>` · Flutter `DsBreadcrumbs` · контракт `docs/components/breadcrumbs.md`
 
 Путь к текущей странице в глубокой иерархии (Web): «Главная / Воркеры / rig-01».
 
@@ -143,7 +143,7 @@
 
 ## Button
 
-уровень не указан · beta · Vue `<DsButton>` · Flutter `DsButton` · контракт `docs/components/button.md`
+атом · beta · Vue `<DsButton>` · Flutter `DsButton` · контракт `docs/components/button.md`
 
 Кнопка действия. Основа — legacy `baseButton` (DS Web + App), доведена до правил 2.0.
 
@@ -164,7 +164,7 @@
 
 ## Calendar
 
-уровень не указан · beta · Vue `<DsCalendar>` · Flutter `DsCalendar` · контракт `docs/components/calendar.md`
+организм · beta · Vue `<DsCalendar>` · Flutter `DsCalendar` · контракт `docs/components/calendar.md`
 
 Календарь выбора даты или периода (Datepicker): шапка с месяцем и стрелками, строка дней недели, сетка дней из Date cell.
 
@@ -174,7 +174,7 @@
 
 ## Card
 
-уровень не указан · beta · Vue `<DsCard>` · Flutter `DsCard` · контракт `docs/components/card.md`
+атом · beta · Vue `<DsCard>` · Flutter `DsCard` · контракт `docs/components/card.md`
 
 Контейнер-подложка: уровень поверхности, радиус, внутренний отступ и обводка. Своего содержимого нет.
 
@@ -189,7 +189,7 @@
 
 ## Chart card
 
-уровень не указан · beta · Vue `<DsChartCard>` · Flutter `DsChartCard` · контракт `docs/components/chart-card.md`
+организм · beta · Vue `<DsChartCard>` · Flutter `DsChartCard` · контракт `docs/components/chart-card.md`
 
 Виджет графика: показатель + график + легенда. Сверху подпись, значение и итог с мини-табами, в центре Chart plot с подписями оси, снизу легенда и итог за период.
 
@@ -202,7 +202,7 @@
 
 ## Chart crosshair
 
-уровень не указан · beta · Vue `<DsChartCrosshair>` · Flutter `DsChartCrosshair` · контракт `docs/components/chart-crosshair.md`
+молекула · beta · Vue `<DsChartCrosshair>` · Flutter `DsChartCrosshair` · контракт `docs/components/chart-crosshair.md`
 
 Перекрестие под курсором на графике: вертикальная линия с точкой серии или подсветка полосы столбца. Работает вместе с Chart tooltip.
 
@@ -212,7 +212,7 @@
 
 ## Chart metric
 
-уровень не указан · beta · Vue `<DsChartMetric>` · Flutter `DsChartMetric` · контракт `docs/components/chart-metric.md`
+молекула · beta · Vue `<DsChartMetric>` · Flutter `DsChartMetric` · контракт `docs/components/chart-metric.md`
 
 Показатель над графиком: подпись и крупное значение, при необходимости иконка слева от значения.
 
@@ -231,7 +231,7 @@
 
 ## Chart plot
 
-уровень не указан · beta · Vue `<DsChartPlot>` · Flutter `DsChartPlot` · контракт `docs/components/chart-plot.md`
+организм · beta · Vue `<DsChartPlot>` · Flutter `DsChartPlot` · контракт `docs/components/chart-plot.md`
 
 Область графика: серии данных, сетка и состояния. В коде — библиотека графиков с теми же токенами (`data/1…8`, `border/subtle` для сетки, `text/tertiary` для подписей).
 
@@ -243,7 +243,7 @@
 
 ## Chart tooltip
 
-уровень не указан · beta · Vue `<DsChartTooltip>` · Flutter `DsChartTooltip` · контракт `docs/components/chart-tooltip.md`
+молекула · beta · Vue `<DsChartTooltip>` · Flutter `DsChartTooltip` · контракт `docs/components/chart-tooltip.md`
 
 Тултип точки графика: дата и время, под ними строки «маркер серии — название — значение».
 
@@ -251,10 +251,13 @@
 |---|---|---|---|
 | `rows` | 1 \| 2 \| 3 \| 4 | по правилу контракта | ось Rows |
 | `showDate` | boolean | true | свойство Show date |
+| `showMore` | boolean | false | свойство Show more |
+| `more` | string | — | свойство More |
+| `showFiat` | boolean | true | свойство Show fiat |
 
 ## Checkbox
 
-уровень не указан · beta · Vue `<DsCheckbox>` · Flutter `DsCheckbox` · контракт `docs/components/checkbox.md`
+атом · beta · Vue `<DsCheckbox>` · Flutter `DsCheckbox` · контракт `docs/components/checkbox.md`
 
 Множественный выбор, согласие с условиями, выбор строк таблицы. Основа — legacy `baseCheckbox` (коробочка 20, r 6, подпись через 12).
 
@@ -273,7 +276,7 @@
 
 ## Chip
 
-уровень не указан · beta · Vue `<DsChip>` · Flutter `DsChip` · контракт `docs/components/chip.md`
+атом · beta · Vue `<DsChip>` · Flutter `DsChip` · контракт `docs/components/chip.md`
 
 Фильтр или выбор варианта из набора, который видно целиком (сроки «90 / 180 / 360 дней», монеты, статусы в фильтре).
 
@@ -295,7 +298,7 @@
 
 ## Code cell
 
-уровень не указан · beta · Vue `<DsCodeCell>` · Flutter `DsCodeCell` · контракт `docs/components/code-cell.md`
+атом · beta · Vue `<DsCodeCell>` · Flutter `DsCodeCell` · контракт `docs/components/code-cell.md`
 
 Ячейка кода: одна цифра кода подтверждения.
 
@@ -308,7 +311,7 @@
 
 ## Code input
 
-уровень не указан · beta · Vue `<DsCodeInput>` · Flutter `DsCodeInput` · контракт `docs/components/code-input.md`
+молекула · beta · Vue `<DsCodeInput>` · Flutter `DsCodeInput` · контракт `docs/components/code-input.md`
 
 Ввод одноразового кода: ряд из 4 или 6 ячеек Code cell и строка сообщения под ним. Подтверждение — автоматически, когда введена последняя цифра.
 
@@ -322,7 +325,7 @@
 
 ## Date cell
 
-уровень не указан · beta · Vue `<DsDateCell>` · Flutter `DsDateCell` · контракт `docs/components/date-cell.md`
+атом · beta · Vue `<DsDateCell>` · Flutter `DsDateCell` · контракт `docs/components/date-cell.md`
 
 Ячейка одного дня в сетке Calendar: число и одно смысловое состояние (сегодня, выбран, край или середина диапазона, соседний месяц, недоступен).
 
@@ -334,7 +337,7 @@
 
 ## Date range field
 
-уровень не указан · beta · Vue `<DsDateRangeField>` · Flutter `DsDateRangeField` · контракт `docs/components/date-range-field.md`
+молекула · beta · Vue `<DsDateRangeField>` · Flutter `DsDateRangeField` · контракт `docs/components/date-range-field.md`
 
 Поле выбора диапазона дат: подпись на рамке, значение «ДД.ММ.ГГ → ДД.ММ.ГГ», справа иконка календаря. По нажатию открывает панель с календарём (Calendar, Mode=Range) и пресетами периодов.
 
@@ -344,18 +347,20 @@ Props нет.
 
 ## Date range panel
 
-уровень не указан · beta · Vue `<DsDateRangePanel>` · Flutter `DsDateRangePanel` · контракт `docs/components/date-range-panel.md`
+организм · beta · Vue `<DsDateRangePanel>` · Flutter `DsDateRangePanel` · контракт `docs/components/date-range-panel.md`
 
 Панель выбора периода: слева пресеты («Сегодня», «7 дней», «30 дней», «Квартал», «Год», «Свой период»), справа календарь с диапазоном, внизу «Сбросить» и «Применить».
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `presets` | on \| off | по правилу контракта | ось Presets |
+| `months` | 1 \| 2 | по правилу контракта | ось Months |
 | `showReset` | boolean | true | свойство Show reset |
+| `showToday` | boolean | true | свойство Show today |
 
 ## Divider
 
-уровень не указан · beta · Vue `<DsDivider>` · Flutter `DsDivider` · контракт `docs/components/divider.md`
+атом · beta · Vue `<DsDivider>` · Flutter `DsDivider` · контракт `docs/components/divider.md`
 
 Разделитель: линия 1 px между группами содержимого, с необязательной подписью «или».
 
@@ -368,7 +373,7 @@ Props нет.
 
 ## Dropdown panel
 
-уровень не указан · beta · Vue `<DsDropdownPanel>` · Flutter `DsDropdownPanel` · контракт `docs/components/dropdown-panel.md`
+организм · beta · Vue `<DsDropdownPanel>` · Flutter `DsDropdownPanel` · контракт `docs/components/dropdown-panel.md`
 
 Панель выпадающего списка выбора: вкладки-категории, «Сбросить всё», поиск и список пунктов Multiselect option; при пустом результате поиска — «Ничего не нашли» с подсказкой.
 
@@ -381,7 +386,7 @@ Props нет.
 
 ## Empty state
 
-уровень не указан · beta · Vue `<DsEmptyState>` · Flutter `DsEmptyState` · контракт `docs/components/empty-state.md`
+организм · beta · Vue `<DsEmptyState>` · Flutter `DsEmptyState` · контракт `docs/components/empty-state.md`
 
 Пустое состояние раздела, списка, таблицы или поиска: объясняет, почему пусто, и что сделать.
 
@@ -400,7 +405,7 @@ Props нет.
 
 ## Floating button
 
-уровень не указан · beta · Vue `<DsFloatingButton>` · Flutter `DsFloatingButton` · контракт `docs/components/floating-button.md`
+молекула · beta · Vue `<DsFloatingButton>` · Flutter `DsFloatingButton` · контракт `docs/components/floating-button.md`
 
 Плавающая кнопка главного действия экрана на Compact (App, мобильный веб): «Добавить воркер», «Пополнить».
 
@@ -418,7 +423,7 @@ Props нет.
 
 ## Page header
 
-уровень не указан · beta · Vue `<DsPageHeader>` · Flutter `DsPageHeader` · контракт `docs/components/page-header.md`
+организм · beta · Vue `<DsPageHeader>` · Flutter `DsPageHeader` · контракт `docs/components/page-header.md`
 
 Шапка страницы: заголовок раздела / объекта, подзаголовок-сводка, действия страницы, табы разделов.
 
@@ -436,7 +441,7 @@ Props нет.
 
 ## Icon button
 
-уровень не указан · beta · Vue `<DsIconButton>` · Flutter `DsIconButton` · контракт `docs/components/icon-button.md`
+атом · beta · Vue `<DsIconButton>` · Flutter `DsIconButton` · контракт `docs/components/icon-button.md`
 
 Кнопка-иконка: закрыть, «…», копировать, фильтр, обновить. Та же основа, что у Button.
 
@@ -454,13 +459,13 @@ Props нет.
 
 ## Input
 
-уровень не указан · beta · Vue `<DsInput>` · Flutter `DsInput` · контракт `docs/components/input.md`
+молекула · beta · Vue `<DsInput>` · Flutter `DsInput` · контракт `docs/components/input.md`
 
 Текстовое поле в одну строку: подпись, рамка со слотами Leading / Inline / Trailing, подсказка и счётчик под полем. Надстройка над `_Field base` (Lines=Single).
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | m \| l | по правилу контракта | ось Size |
+| `size` | m \| l \| s | по правилу контракта | ось Size |
 | `labelPosition` | on-border \| above | по правилу контракта | ось Label position |
 | `label` | string | — | свойство Label (слой `Field`, база `_Field base`) |
 | `showLabel` | boolean | true | свойство Show label (слой `Field`, база `_Field base`) |
@@ -480,7 +485,7 @@ Props нет.
 
 ## Input amount
 
-уровень не указан · beta · Vue `<DsInputAmount>` · Flutter `DsInputAmount` · контракт `docs/components/input-amount.md`
+молекула · beta · Vue `<DsInputAmount>` · Flutter `DsInputAmount` · контракт `docs/components/input-amount.md`
 
 Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (Select compact). Ошибка — рамка `control/border/error` и сообщение снизу.
 
@@ -499,7 +504,7 @@ Props нет.
 
 ## Key-value row
 
-уровень не указан · beta · Vue `<DsKeyValueRow>` · Flutter `DsKeyValueRow` · контракт `docs/components/key-value-row.md`
+молекула · beta · Vue `<DsKeyValueRow>` · Flutter `DsKeyValueRow` · контракт `docs/components/key-value-row.md`
 
 Строка «название — значение» в сводке: название в начале строки, значение в конце.
 
@@ -514,7 +519,7 @@ Props нет.
 
 ## Legend item
 
-уровень не указан · beta · Vue `<DsLegendItem>` · Flutter `DsLegendItem` · контракт `docs/components/legend-item.md`
+молекула · beta · Vue `<DsLegendItem>` · Flutter `DsLegendItem` · контракт `docs/components/legend-item.md`
 
 Элемент легенды графика: маркер серии (Legend swatch) + подпись и необязательное значение.
 
@@ -529,7 +534,7 @@ Props нет.
 
 ## List item
 
-уровень не указан · beta · Vue `<DsListItem>` · Flutter `DsListItem` · контракт `docs/components/list-item.md`
+молекула · beta · Vue `<DsListItem>` · Flutter `DsListItem` · контракт `docs/components/list-item.md`
 
 Строка списка данных: монета, кошелёк, воркер, транзакция, настройка. Слот Leading слева, тексты по Content, слот Trailing справа.
 
@@ -553,19 +558,19 @@ Props нет.
 
 ## Marker
 
-уровень не указан · beta · Vue `<DsMarker>` · Flutter `DsMarker` · контракт `docs/components/marker.md`
+атом · beta · Vue `<DsMarker>` · Flutter `DsMarker` · контракт `docs/components/marker.md`
 
 Метка — цветная точка или отрезок линии: серия графика (легенда, тултип) или статус (точка у Status, Chip, Tab). 22.11: Legend swatch и _Dot слиты в Marker.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `shape` | dot \| line | по правилу контракта | ось Shape |
+| `shape` | dot \| line \| bar | по правилу контракта | ось Shape |
 | `color` | series-1 \| series-2 \| series-3 \| series-4 \| series-5 \| series-6 \| series-7 \| series-8 \| success \| warning \| danger \| info \| neutral | по правилу контракта | ось Color |
 | `size` | l \| s \| m | по правилу контракта | ось Size |
 
 ## Menu
 
-уровень не указан · beta · Vue `<DsMenu>` · Flutter `DsMenu` · контракт `docs/components/menu.md`
+организм · beta · Vue `<DsMenu>` · Flutter `DsMenu` · контракт `docs/components/menu.md`
 
 Меню (Dropdown): всплывающий список действий или вариантов. В слоте Items — Menu item, подписи групп и разделители; сверху — необязательный поиск.
 
@@ -577,7 +582,7 @@ Props нет.
 
 ## Menu item
 
-уровень не указан · beta · Vue `<DsMenuItem>` · Flutter `DsMenuItem` · контракт `docs/components/menu-item.md`
+молекула · beta · Vue `<DsMenuItem>` · Flutter `DsMenuItem` · контракт `docs/components/menu-item.md`
 
 Пункт меню: слева необязательный слот (иконка, монета, аватар, эмодзи), затем подпись с необязательным описанием, справа необязательный слот (Badge, Counter, значение, шеврон подменю, кнопка). Нажимается вся строка, одно действие на пункт.
 
@@ -601,7 +606,7 @@ Props нет.
 
 ## Modal
 
-уровень не указан · beta · Vue `<DsModal>` · Flutter `DsModal` · контракт `docs/components/modal.md`
+организм · beta · Vue `<DsModal>` · Flutter `DsModal` · контракт `docs/components/modal.md`
 
 Модальное окно (диалог): короткое действие или подтверждение, прерывающее поток. Шапка, слот Body, кнопки в слоте Footer slot; под окном — затемнение `surface/overlay`.
 
@@ -619,7 +624,7 @@ Props нет.
 
 ## Multiselect
 
-уровень не указан · beta · Vue `<DsMultiselect>` · Flutter `DsMultiselect` · контракт `docs/components/multiselect.md`
+молекула · beta · Vue `<DsMultiselect>` · Flutter `DsMultiselect` · контракт `docs/components/multiselect.md`
 
 Поле множественного выбора: Select + список Multiselect option в Menu. Выбранное показывается строкой «Выбрано: N» в поле (Count) или чипами под полем (Chips).
 
@@ -632,7 +637,7 @@ Props нет.
 
 ## Multiselect option
 
-уровень не указан · beta · Vue `<DsMultiselectOption>` · Flutter `DsMultiselectOption` · контракт `docs/components/multiselect-option.md`
+атом · beta · Vue `<DsMultiselectOption>` · Flutter `DsMultiselectOption` · контракт `docs/components/multiselect-option.md`
 
 Строка списка выбора (Select, Multiselect, Menu): слева необязательный слот под монету, аватар или иконку, затем подпись с необязательным описанием, справа галочка выбранного. Это строка, а не чекбокс: нажимается вся строка.
 
@@ -654,7 +659,7 @@ Props нет.
 
 ## Nav item
 
-уровень не указан · beta · Vue `<DsNavItem>` · Flutter `DsNavItem` · контракт `docs/components/nav-item.md`
+молекула · beta · Vue `<DsNavItem>` · Flutter `DsNavItem` · контракт `docs/components/nav-item.md`
 
 Пункт основной навигации в сайдбаре Web: иконка и подпись; в свёрнутом сайдбаре — только иконка.
 
@@ -672,13 +677,14 @@ Props нет.
 
 ## Sidebar
 
-уровень не указан · beta · Vue `<DsSidebar>` · Flutter `DsSidebar` · контракт `docs/components/sidebar.md`
+организм · beta · Vue `<DsSidebar>` · Flutter `DsSidebar` · контракт `docs/components/sidebar.md`
 
 Сайдбар: основная навигация Web на Expanded и шире. Плавающая панель L1 на `bg/base` с отступом 12 (как в продуктах).
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `collapsed` | off \| on | по правилу контракта | ось Collapsed |
+| `layout` | sidebar \| fullscreen \| full | по правилу контракта | ось Layout |
 | `header` | slot | — | свойство Header |
 | `nav` | slot | — | свойство Nav |
 | `footer` | slot | — | свойство Footer |
@@ -686,7 +692,7 @@ Props нет.
 
 ## Notification
 
-уровень не указан · beta · Vue `<DsNotification>` · Flutter `DsNotification` · контракт `docs/components/notification.md`
+молекула · beta · Vue `<DsNotification>` · Flutter `DsNotification` · контракт `docs/components/notification.md`
 
 Запись в центре уведомлений (колокольчик в шапке): иконка, заголовок, текст и время.
 
@@ -709,7 +715,7 @@ Props нет.
 
 ## Page indicator
 
-уровень не указан · beta · Vue `<DsPageIndicator>` · Flutter `DsPageIndicator` · контракт `docs/components/page-indicator.md`
+молекула · beta · Vue `<DsPageIndicator>` · Flutter `DsPageIndicator` · контракт `docs/components/page-indicator.md`
 
 Индикатор страниц карусели: ряд точек, текущая — вытянутая.
 
@@ -720,7 +726,7 @@ Props нет.
 
 ## Pagination
 
-уровень не указан · beta · Vue `<DsPagination>` · Flutter `DsPagination` · контракт `docs/components/pagination.md`
+молекула · beta · Vue `<DsPagination>` · Flutter `DsPagination` · контракт `docs/components/pagination.md`
 
 Пагинация таблиц и списков: номера страниц или диапазон со стрелками.
 
@@ -731,7 +737,7 @@ Props нет.
 
 ## Pagination item
 
-уровень не указан · beta · Vue `<DsPaginationItem>` · Flutter `DsPaginationItem` · контракт `docs/components/pagination-item.md`
+атом · beta · Vue `<DsPaginationItem>` · Flutter `DsPaginationItem` · контракт `docs/components/pagination-item.md`
 
 Номер страницы в Pagination. Отдельно не используется.
 
@@ -745,7 +751,7 @@ Props нет.
 
 ## Password field
 
-уровень не указан · beta · Vue `<DsPasswordField>` · Flutter `DsPasswordField` · контракт `docs/components/password-field.md`
+молекула · beta · Vue `<DsPasswordField>` · Flutter `DsPasswordField` · контракт `docs/components/password-field.md`
 
 Поле пароля с кнопкой показа символов («глаз») и списком требований, которые отмечаются по мере ввода.
 
@@ -757,7 +763,7 @@ Props нет.
 
 ## Progress
 
-уровень не указан · beta · Vue `<DsProgress>` · Flutter `DsProgress` · контракт `docs/components/progress.md`
+атом · beta · Vue `<DsProgress>` · Flutter `DsProgress` · контракт `docs/components/progress.md`
 
 Линейный прогресс: доля выполненного, когда длительность или объём известны (лимит вывода, заполненность, шаг загрузки файла, срок до выплаты).
 
@@ -773,7 +779,7 @@ Props нет.
 
 ## Progress circle
 
-уровень не указан · beta · Vue `<DsProgressCircle>` · Flutter `DsProgressCircle` · контракт `docs/components/progress-circle.md`
+атом · beta · Vue `<DsProgressCircle>` · Flutter `DsProgressCircle` · контракт `docs/components/progress-circle.md`
 
 Круговой прогресс: известная доля, когда места мало или прогресс — главное на карточке (заполнение пула, выполнение задания).
 
@@ -786,7 +792,7 @@ Props нет.
 
 ## Promo card
 
-уровень не указан · beta · Vue `<DsPromoCard>` · Flutter `DsPromoCard` · контракт `docs/components/promo-card.md`
+молекула · beta · Vue `<DsPromoCard>` · Flutter `DsPromoCard` · контракт `docs/components/promo-card.md`
 
 Промо-карточка: заголовок, необязательные описание и действие, необязательная картинка справа.
 
@@ -805,7 +811,7 @@ Props нет.
 
 ## Promo carousel
 
-уровень не указан · beta · Vue `<DsPromoCarousel>` · Flutter `DsPromoCarousel` · контракт `docs/components/promo-carousel.md`
+организм · beta · Vue `<DsPromoCarousel>` · Flutter `DsPromoCarousel` · контракт `docs/components/promo-carousel.md`
 
 Промо-карусель Compact: слот Slides — 2–5 Promo card M шириной 311 (следующая подглядывает), под ней Page indicator.
 
@@ -815,7 +821,7 @@ Props нет.
 
 ## Radio
 
-уровень не указан · beta · Vue `<DsRadio>` · Flutter `DsRadio` · контракт `docs/components/radio.md`
+атом · beta · Vue `<DsRadio>` · Flutter `DsRadio` · контракт `docs/components/radio.md`
 
 Один вариант из нескольких (2–5). Основа — legacy `baseRadio` (круг 20, точка 8, подпись через 12).
 
@@ -834,7 +840,7 @@ Props нет.
 
 ## Radio card
 
-уровень не указан · beta · Vue `<DsRadioCard>` · Flutter `DsRadioCard` · контракт `docs/components/radio-card.md`
+молекула · beta · Vue `<DsRadioCard>` · Flutter `DsRadioCard` · контракт `docs/components/radio-card.md`
 
 Выбираемая карточка: радио, подпись и необязательные детали, которые раскрываются у выбранной. Нажимается вся карточка.
 
@@ -849,7 +855,7 @@ Props нет.
 
 ## Scrollbar
 
-уровень не указан · beta · Vue `<DsScrollbar>` · Flutter `DsScrollbar` · контракт `docs/components/scrollbar.md`
+атом · beta · Vue `<DsScrollbar>` · Flutter `DsScrollbar` · контракт `docs/components/scrollbar.md`
 
 Полоса прокрутки для своих скролл-контейнеров: выпадающие списки, панели, таблицы. Источник — legacy DS Web «Scrollbar» и сырой «Scroll» 4 px в продуктах.
 
@@ -861,7 +867,7 @@ Props нет.
 
 ## Search
 
-уровень не указан · beta · Vue `<DsSearch>` · Flutter `DsSearch` · контракт `docs/components/search.md`
+молекула · beta · Vue `<DsSearch>` · Flutter `DsSearch` · контракт `docs/components/search.md`
 
 Поле поиска: лупа, текст, крестик «Очистить» (когда введено). Поиск воркеров, монет, операций.
 
@@ -874,7 +880,7 @@ Props нет.
 
 ## Section header
 
-уровень не указан · beta · Vue `<DsSectionHeader>` · Flutter `DsSectionHeader` · контракт `docs/components/section-header.md`
+молекула · beta · Vue `<DsSectionHeader>` · Flutter `DsSectionHeader` · контракт `docs/components/section-header.md`
 
 Заголовок раздела страницы (L) или секции внутри карточки / формы (M, S): Title, необязательная Caption, слот Trailing справа.
 
@@ -889,7 +895,7 @@ Props нет.
 
 ## Segment
 
-уровень не указан · beta · Vue `<DsSegment>` · Flutter `DsSegment` · контракт `docs/components/segment.md`
+атом · beta · Vue `<DsSegment>` · Flutter `DsSegment` · контракт `docs/components/segment.md`
 
 Элемент Segmented. Отдельно не используется.
 
@@ -908,7 +914,7 @@ Props нет.
 
 ## Segmented
 
-уровень не указан · beta · Vue `<DsSegmented>` · Flutter `DsSegmented` · контракт `docs/components/segmented.md`
+молекула · beta · Vue `<DsSegmented>` · Flutter `DsSegmented` · контракт `docs/components/segmented.md`
 
 Выбор одного значения из 2–4 взаимоисключающих; результат применяется сразу (период графика, Купить / Продать, вид список / сетка).
 
@@ -919,7 +925,7 @@ Props нет.
 
 ## Select
 
-уровень не указан · beta · Vue `<DsSelect>` · Flutter `DsSelect` · контракт `docs/components/select.md`
+молекула · beta · Vue `<DsSelect>` · Flutter `DsSelect` · контракт `docs/components/select.md`
 
 Поле выбора одного значения из списка (сеть вывода, кошелёк, монета, валюта). Поле как у Input (размеры, лейбл, helper, ошибка), справа шеврон; по нажатию открывает Menu (на Compact — Sheet).
 
@@ -938,7 +944,7 @@ Props нет.
 
 ## Select compact
 
-уровень не указан · beta · Vue `<DsSelectCompact>` · Flutter `DsSelectCompact` · контракт `docs/components/select-compact.md`
+молекула · beta · Vue `<DsSelectCompact>` · Flutter `DsSelectCompact` · контракт `docs/components/select-compact.md`
 
 Компактный селектор без лейбла: выбор монеты, сети, валюты внутри строки, карточки, шапки виджета («USDT ▾»). По нажатию открывает Menu, на Compact — Sheet.
 
@@ -952,7 +958,7 @@ Props нет.
 
 ## Selection group
 
-уровень не указан · beta · Vue `<DsSelectionGroup>` · Flutter `DsSelectionGroup` · контракт `docs/components/selection-group.md`
+молекула · beta · Vue `<DsSelectionGroup>` · Flutter `DsSelectionGroup` · контракт `docs/components/selection-group.md`
 
 Группа выбора: подпись группы, варианты (Checkbox, Radio или Toggle), под ними подсказка или ошибка. 22.11: Checkbox group, Radio group и Toggle group слиты.
 
@@ -970,7 +976,7 @@ Props нет.
 
 ## Sheet
 
-уровень не указан · beta · Vue `<DsSheet>` · Flutter `DsSheet` · контракт `docs/components/sheet.md`
+организм · beta · Vue `<DsSheet>` · Flutter `DsSheet` · контракт `docs/components/sheet.md`
 
 Шторка на Compact (App и мобильный веб): панель от края до края — грабер, шапка с заголовком и крестиком, слот Body, кнопки L на всю ширину в слоте Footer. Меню действий — тот же Sheet с Menu item L в слоте Body.
 
@@ -987,7 +993,7 @@ Props нет.
 
 ## Skeleton
 
-уровень не указан · beta · Vue `<DsSkeleton>` · Flutter `DsSkeleton` · контракт `docs/components/skeleton.md`
+атом · beta · Vue `<DsSkeleton>` · Flutter `DsSkeleton` · контракт `docs/components/skeleton.md`
 
 Кирпичи скелетона: из них собираются Skeleton-состояния всех компонентов с данными (List item, Table row, Stat card, Chart card, Coin, Avatar).
 
@@ -997,7 +1003,7 @@ Props нет.
 
 ## Stat card
 
-уровень не указан · beta · Vue `<DsStatCard>` · Flutter `DsStatCard` · контракт `docs/components/stat-card.md`
+молекула · beta · Vue `<DsStatCard>` · Flutter `DsStatCard` · контракт `docs/components/stat-card.md`
 
 Один показатель с подписью: хешрейт, баланс, начислено за 24 ч, активные воркеры. Основа дашборда.
 
@@ -1020,7 +1026,7 @@ Props нет.
 
 ## Status
 
-уровень не указан · beta · Vue `<DsStatus>` · Flutter `DsStatus` · контракт `docs/components/status.md`
+атом · beta · Vue `<DsStatus>` · Flutter `DsStatus` · контракт `docs/components/status.md`
 
 Точка + подпись: состояние объекта (воркер, устройство, сервис, выплата) в строке таблицы, списке, шапке.
 
@@ -1033,7 +1039,7 @@ Props нет.
 
 ## Status summary
 
-уровень не указан · beta · Vue `<DsStatusSummary>` · Flutter `DsStatusSummary` · контракт `docs/components/status-summary.md`
+организм · beta · Vue `<DsStatusSummary>` · Flutter `DsStatusSummary` · контракт `docs/components/status-summary.md`
 
 Сводка воркеров по статусам: три плитки Stat card Align=Center — Отключённые · Нестабильные · Активные; плитка ведёт в «Воркеры» с фильтром.
 
@@ -1044,7 +1050,7 @@ Props нет.
 
 ## Step
 
-уровень не указан · beta · Vue `<DsStep>` · Flutter `DsStep` · контракт `docs/components/step.md`
+молекула · beta · Vue `<DsStep>` · Flutter `DsStep` · контракт `docs/components/step.md`
 
 Один шаг в Stepper: символ (Step symbol) + подпись и необязательное описание.
 
@@ -1058,7 +1064,7 @@ Props нет.
 
 ## Step progress
 
-уровень не указан · beta · Vue `<DsStepProgress>` · Flutter `DsStepProgress` · контракт `docs/components/step-progress.md`
+молекула · beta · Vue `<DsStepProgress>` · Flutter `DsStepProgress` · контракт `docs/components/step-progress.md`
 
 Полоска из 3–7 равных сегментов: сколько шагов пройдено в линейной последовательности без названий. Источник — legacy «slider counter» (Tooltip tour, DS Web и DS App).
 
@@ -1069,7 +1075,7 @@ Props нет.
 
 ## Step symbol
 
-уровень не указан · beta · Vue `<DsStepSymbol>` · Flutter `DsStepSymbol` · контракт `docs/components/step-symbol.md`
+атом · beta · Vue `<DsStepSymbol>` · Flutter `DsStepSymbol` · контракт `docs/components/step-symbol.md`
 
 Кружок шага в Step: номер, иконка или точка в одном из трёх состояний.
 
@@ -1082,7 +1088,7 @@ Props нет.
 
 ## Step trail
 
-уровень не указан · beta · Vue `<DsStepTrail>` · Flutter `DsStepTrail` · контракт `docs/components/step-trail.md`
+атом · beta · Vue `<DsStepTrail>` · Flutter `DsStepTrail` · контракт `docs/components/step-trail.md`
 
 Линия между двумя шагами в Stepper: сплошная или пунктирная, в цвете состояния шага.
 
@@ -1092,7 +1098,7 @@ Props нет.
 
 ## Suggest
 
-уровень не указан · beta · Vue `<DsSuggest>` · Flutter `DsSuggest` · контракт `docs/components/suggest.md`
+молекула · beta · Vue `<DsSuggest>` · Flutter `DsSuggest` · контракт `docs/components/suggest.md`
 
 Сообщение или предложение внутри страницы: карточка или полоса на всю ширину — иконка слева, заголовок, описание, 0–2 кнопки, крестик. Заменяет Alert и Banner.
 
@@ -1112,7 +1118,7 @@ Props нет.
 
 ## Tab
 
-уровень не указан · beta · Vue `<DsTab>` · Flutter `DsTab` · контракт `docs/components/tab.md`
+атом · beta · Vue `<DsTab>` · Flutter `DsTab` · контракт `docs/components/tab.md`
 
 Переключение разделов одного экрана (История: Начисления / Выплаты / Воркеры). Выбранный — подчёркивание.
 
@@ -1129,20 +1135,9 @@ Props нет.
 
 Иконки (Icon) в коде — слот или имя иконки, а не boolean + swap.
 
-## Tab bar
-
-уровень не указан · beta · Vue `<DsTabBar>` · Flutter `DsTabBar` · контракт `docs/components/tab-bar.md`
-
-Нижняя навигация на Compact: 4–5 основных разделов. App (iOS / Android) и мобильный веб — одна схема.
-
-| Prop | Тип / значения | По умолчанию | В Figma |
-|---|---|---|---|
-| `safeArea` | boolean | true | свойство Safe area |
-| `items` | slot | — | свойство Items |
-
 ## Tab bar item
 
-уровень не указан · beta · Vue `<DsTabBarItem>` · Flutter `DsTabBarItem` · контракт `docs/components/tab-bar-item.md`
+атом · beta · Vue `<DsTabBarItem>` · Flutter `DsTabBarItem` · контракт `docs/components/tab-bar-item.md`
 
 Пункт нижней навигации: иконка 24 + подпись. App и мобильный веб — одна схема.
 
@@ -1159,7 +1154,7 @@ Props нет.
 
 ## Table cell
 
-уровень не указан · beta · Vue `<DsTableCell>` · Flutter `DsTableCell` · контракт `docs/components/table-cell.md`
+молекула · beta · Vue `<DsTableCell>` · Flutter `DsTableCell` · контракт `docs/components/table-cell.md`
 
 Ячейка таблицы: выравнивание, отступы, состояние и слот Content. Содержимое — текст (основная + вторая строка) или атом DS.
 
@@ -1172,7 +1167,7 @@ Props нет.
 
 ## Table header cell
 
-уровень не указан · beta · Vue `<DsTableHeaderCell>` · Flutter `DsTableHeaderCell` · контракт `docs/components/table-header-cell.md`
+молекула · beta · Vue `<DsTableHeaderCell>` · Flutter `DsTableHeaderCell` · контракт `docs/components/table-header-cell.md`
 
 Заголовок колонки таблицы; у сортируемой колонки — кнопка сортировки со стрелкой.
 
@@ -1181,16 +1176,15 @@ Props нет.
 | `align` | start \| end | по правилу контракта | ось Align |
 | `sort` | none \| ascending \| descending | по правилу контракта | ось Sort |
 | `label` | string | — | свойство Label |
-| `showFilter` | boolean | false | свойство Show filter |
 | `showInfo` | boolean | false | свойство Show info |
-| `sortable` | boolean | true | свойство Sortable |
 | `selectAll` | boolean | false | свойство Select all |
+| `focusRingInfo` | boolean | false | свойство Focus ring · info |
 
 Состояния в Figma: Skeleton · Default · Hover · Pressed — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `skeleton` — boolean props.
 
 ## Table row
 
-уровень не указан · beta · Vue `<DsTableRow>` · Flutter `DsTableRow` · контракт `docs/components/table-row.md`
+молекула · beta · Vue `<DsTableRow>` · Flutter `DsTableRow` · контракт `docs/components/table-row.md`
 
 Строка таблицы: экземпляры Table cell со слотом Content в колонках фиксированной ширины и разделитель снизу (`border/subtle`).
 
@@ -1204,7 +1198,7 @@ Props нет.
 
 ## Tabs
 
-уровень не указан · beta · Vue `<DsTabs>` · Flutter `DsTabs` · контракт `docs/components/tabs.md`
+молекула · beta · Vue `<DsTabs>` · Flutter `DsTabs` · контракт `docs/components/tabs.md`
 
 Бар табов: переключение между разделами одного контекста. Внутри — экземпляры Tab, первый выбран; снизу разделитель `border/subtle` на всю ширину контейнера.
 
@@ -1218,7 +1212,7 @@ Props нет.
 
 ## Textarea
 
-уровень не указан · beta · Vue `<DsTextarea>` · Flutter `DsTextarea` · контракт `docs/components/textarea.md`
+молекула · beta · Vue `<DsTextarea>` · Flutter `DsTextarea` · контракт `docs/components/textarea.md`
 
 Многострочное поле: комментарий, описание, обращение в поддержку. Надстройка над `_Field base` (Lines=Multi).
 
@@ -1244,7 +1238,7 @@ Props нет.
 
 ## Toast
 
-уровень не указан · beta · Vue `<DsToast>` · Flutter `DsToast` · контракт `docs/components/toast.md`
+молекула · beta · Vue `<DsToast>` · Flutter `DsToast` · контракт `docs/components/toast.md`
 
 Краткое всплывающее сообщение поверх страницы — отклик на действие («Настройки сохранены», «Вывод создан»). Исчезает само.
 
@@ -1264,7 +1258,7 @@ Props нет.
 
 ## Toggle
 
-уровень не указан · beta · Vue `<DsToggle>` · Flutter `DsToggle` · контракт `docs/components/toggle.md`
+атом · beta · Vue `<DsToggle>` · Flutter `DsToggle` · контракт `docs/components/toggle.md`
 
 Переключатель: мгновенно включает настройку, без «Сохранить». Основа — legacy `baseToggle` (дорожка 48×28 / 40×24, ползунок 20 / 16).
 
@@ -1282,7 +1276,7 @@ Props нет.
 
 ## Tooltip
 
-уровень не указан · beta · Vue `<DsTooltip>` · Flutter `DsTooltip` · контракт `docs/components/tooltip.md`
+атом · beta · Vue `<DsTooltip>` · Flutter `DsTooltip` · контракт `docs/components/tooltip.md`
 
 Короткая подсказка к элементу на Web: что делает иконка, что значит термин, почему контрол неактивен, полный текст обрезанного значения. Без действий внутри. Форма — legacy `base tooltip`.
 
@@ -1295,7 +1289,7 @@ Props нет.
 
 ## Tooltip tour
 
-уровень не указан · beta · Vue `<DsTooltipTour>` · Flutter `DsTooltipTour` · контракт `docs/components/tooltip-tour.md`
+молекула · beta · Vue `<DsTooltipTour>` · Flutter `DsTooltipTour` · контракт `docs/components/tooltip-tour.md`
 
 Подсказка онбординга с шагами: номер шага, заголовок, пояснение и кнопки «Пропустить» и «Далее», стрелка на элемент. Для обучающих туров по экрану.
 
@@ -1306,12 +1300,15 @@ Props нет.
 | `step` | string | — | свойство Step |
 | `title` | string | — | свойство Title |
 | `description` | string | — | свойство Description |
-| `showStep` | boolean | true | свойство Show step |
-| `showSkip` | boolean | true | свойство Show skip |
+| `showStep` | boolean | false | свойство Show step |
+| `showSkip` | boolean | false | свойство Show skip |
+| `showClose` | boolean | true | свойство Show close |
+| `showMedia` | boolean | true | свойство Show media |
+| `showProgress` | boolean | true | свойство Show progress |
 
 ## Top bar
 
-уровень не указан · beta · Vue `<DsTopBar>` · Flutter `DsTopBar` · контракт `docs/components/top-bar.md`
+организм · beta · Vue `<DsTopBar>` · Flutter `DsTopBar` · контракт `docs/components/top-bar.md`
 
 Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота 56, подложка `surface/level-0`.
 
@@ -1329,7 +1326,7 @@ Props нет.
 
 ## Transaction
 
-уровень не указан · beta · Vue `<DsTransaction>` · Flutter `DsTransaction` · контракт `docs/components/transaction.md`
+молекула · beta · Vue `<DsTransaction>` · Flutter `DsTransaction` · контракт `docs/components/transaction.md`
 
 Строка операции в истории: вывод, пополнение, начисление, обмен. Нажимается целиком — открывает детали.
 
@@ -1337,16 +1334,6 @@ Props нет.
 |---|---|---|---|
 | `type` | withdrawal \| deposit \| reward \| exchange | по правилу контракта | ось Type |
 | `status` | completed \| pending \| failed | по правилу контракта | ось Status |
-| `label` | string | — | свойство Label (слой `_List row`, база `_List row`) |
-| `description` | string | — | свойство Description (слой `_List row`, база `_List row`) |
-| `showDescription` | boolean | false | свойство Show description (слой `_List row`, база `_List row`) |
-| `subvalue` | string | — | свойство Subvalue (слой `_List row`, база `_List row`) |
-| `showLeading` | boolean | true | свойство Show leading (слой `_List row`, база `_List row`) |
-| `showTrailing` | boolean | false | свойство Show trailing (слой `_List row`, база `_List row`) |
-| `leading` | slot | — | свойство Leading (слой `_List row`, база `_List row`) |
-| `trailing` | slot | — | свойство Trailing (слой `_List row`, база `_List row`) |
-| `selected` | boolean | false | свойство Selected (слой `_List row`, база `_List row`) |
-| `showSelection` | boolean | false | свойство Show selection (слой `_List row`, база `_List row`) |
-| `divider` | boolean | false | свойство Divider (слой `_List row`, база `_List row`) |
+| `layout` | row \| card | по правилу контракта | ось Layout |
 
 Состояния в Figma: Default · Hover · Pressed — ось State в код не идёт: Hover / Pressed / Focus даёт платформа.

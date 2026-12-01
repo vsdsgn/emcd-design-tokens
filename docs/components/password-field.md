@@ -1,10 +1,10 @@
-# Password field — контракт (2026-11-26)
+# Password field — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Password field`. Status: beta. Level: unknown.
+- Набор: `Password field`. Status: beta. Level: molecule.
 - Figma: Components, страница «Password field» (`355:6`), набор `178:1850`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Password field`, вариантов 6 из 6; оси: State.
 - Борда: «Password field — борда · шаблон v3», разделов 11.
-- Описание: 1037 знаков, разделы: Status: Level: Когда нет: A11y: Когда использовать: Правила:
+- Описание: 1154 знаков, разделы: Status: Level: Когда нет: A11y: Когда использовать: Поле — Правила:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PasswordField`), Vue `packages/vue/src/DsPasswordField.vue`, CSS `claude-ds/components/PasswordField/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -107,7 +107,7 @@
 - Props: `showRequirements`: boolean = true.
 - Состояния (Error, Default, Focus, Filled, Hover, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

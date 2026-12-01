@@ -1,10 +1,10 @@
-# Pagination item — контракт (2026-11-26)
+# Pagination item — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Pagination item`. Status: beta. Level: unknown.
+- Набор: `Pagination item`. Status: beta. Level: atom.
 - Figma: Components, страница «Pagination item» (`1012:13`), набор `148:1633`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -88,7 +88,7 @@
 - Props: `size`: s | m; `selected`: boolean; `page`: string или слот.
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

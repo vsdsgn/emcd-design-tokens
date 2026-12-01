@@ -1,10 +1,10 @@
-# Segmented — контракт (2026-11-26)
+# Segmented — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Segmented`. Status: beta. Level: unknown.
+- Набор: `Segmented`. Status: beta. Level: molecule.
 - Figma: Components, страница «Segmented» (`355:33993`), набор `46:549`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -70,11 +70,11 @@
 - Сегменты только с иконками — `aria-label` у каждого.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `control/segment-track`; интервал `space/2`; отступы `space/4`; радиус `radius/control`, `radius/sm`.
-- `segment 1`: заливка / цвет `control/segment`; интервал `space/6`; высота `control/height/md`, `control/height/sm`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/sm`, `radius/xs`.
-- `segment 2`: интервал `space/6`; высота `control/height/md`, `control/height/sm`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/sm`, `radius/xs`.
-- `segment 3`: интервал `space/6`; высота `control/height/md`, `control/height/sm`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/sm`, `radius/xs`.
-- `segment 4`: интервал `space/6`; высота `control/height/md`, `control/height/sm`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/sm`, `radius/xs`.
+- `корень`: заливка / цвет `control/segment-track`; интервал `space/2`; отступы `space/4`; радиус `radius/control`, `radius/lg`, `radius/sm`.
+- `segment 1`: заливка / цвет `control/segment`; интервал `space/6`; высота `control/height/lg`, `control/height/md`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/control-sm`, `radius/sm`, `radius/xs`.
+- `segment 2`: интервал `space/6`; высота `control/height/lg`, `control/height/md`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/control-sm`, `radius/sm`, `radius/xs`.
+- `segment 3`: интервал `space/6`; высота `control/height/lg`, `control/height/md`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/control-sm`, `radius/sm`, `radius/xs`.
+- `segment 4`: интервал `space/6`; высота `control/height/lg`, `control/height/md`, `control/height/xs`; отступы `control/padding-x/lg`, `control/padding-x/sm`, `space/12`; радиус `radius/control-sm`, `radius/sm`, `radius/xs`.
 - Значений без переменной: 9 (напр. `(root):w=143`, `(root):w=204`, `(root):w=270`, `(root):w=171`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
@@ -84,7 +84,7 @@
 ## 12. Figma projection
 - Набор `Segmented`, вариантов 9 из 9; оси: Size, Items.
 - Борда: «Segmented — борда · шаблон v3», разделов 11.
-- Описание: 1229 знаков, разделы: Status: Level: Segmented: Когда использовать: Правила: Длинный текст: Уровни: A11y: Поиск: Legacy:
+- Описание: 1290 знаков, разделы: Status: Level: Segmented: Когда использовать: Правила: Длинный текст: Уровни: A11y: Поиск: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Segmented`), Vue `packages/vue/src/DsSegmented.vue`, CSS `claude-ds/components/Segmented/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -92,7 +92,7 @@
 - Vue: `<DsSegmented>`; Flutter: `DsSegmented`.
 - Props: `size`: s | m | l; `items`: 2 | 3 | 4.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (вложенный Segment, label).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Progress — контракт (2026-11-26)
+# Progress — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Progress`. Status: beta. Level: unknown.
+- Набор: `Progress`. Status: beta. Level: atom.
 - Figma: Components, страница «Progress» (`366:3115`), набор `56:376`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -90,7 +90,7 @@
 - Vue: `<DsProgress>`; Flutter: `DsProgress`.
 - Props: `size`: s | m; `tone`: accent | success | warning | danger; `mode`: determinate | indeterminate; `label`: string или слот; `value`: string или слот; `showLabel`: boolean = true; `track`: string или слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (value 200).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

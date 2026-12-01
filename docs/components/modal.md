@@ -1,10 +1,10 @@
-# Modal — контракт (2026-11-26)
+# Modal — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Modal`. Status: beta. Level: unknown.
+- Набор: `Modal`. Status: beta. Level: organism.
 - Figma: Components, страница «Modal» (`364:3195`), набор `81:829`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Modal», организм. Собран из вложенных _Overlay surface (Kind=Modal), Icon button (крестик), Button (кнопки Footer) и монеты в Header=Coin; слоты Body и Footer slot; служебных слоёв у корня нет.
 
@@ -55,12 +55,12 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Title | текст | «Уменьшить риск» | 8 из 24 |
-| Divider | булево | выкл | 12 из 24 |
-| Show close | булево | вкл | 12 из 24 |
-| Header description | булево | вкл | 4 из 24 |
-| Body | слот | — | 12 из 24 |
-| Footer slot | слот | — | 9 из 24 |
+| Title | текст | «Уменьшить риск» | 16 из 24 |
+| Divider | булево | выкл | 24 из 24 |
+| Show close | булево | вкл | 24 из 24 |
+| Header description | булево | вкл | 8 из 24 |
+| Body | слот | — | 24 из 24 |
+| Footer slot | слот | — | 18 из 24 |
 
 - Title — текст заголовка (у Header=Title и Coin); Divider — по умолчанию Off; Show close — On; Header description — On (только Header=Coin).
 - Body и Footer slot — слоты: контент модалки и кнопки (у Footer=None слота нет).
@@ -87,18 +87,19 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Button и Icon button.
 
 ## 10. Tokens
-- `корень`: радиус `radius/surface`; ширина `size/modal/md`, `size/modal/sm`.
-- `overlay surface`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/level-1`; радиус `radius/surface`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: радиус `radius/container`; ширина `size/modal/md`, `size/modal/sm`.
+- `overlay surface`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/level-1`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `header`: интервал `space/8`; отступы `space/16`, `surface/padding/lg`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`, `type/heading/xl`.
 - `close`: интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
 - `divider`: отступы `space/16`.
-- `line`: заливка / цвет `border/subtle`.
+- `line`: заливка / цвет `border/subtle`; высота `border/width/default`.
 - `Body`: интервал `space/12`; отступы `space/8`, `surface/padding/lg`.
 - `Контент модалки — в слот Body: текст, поля, список.`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/lg`.
 - `Footer slot`: интервал `space/16`, `space/8`; отступы `space/24`, `surface/padding/lg`.
 - `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - `title group`: интервал `space/12`.
+- `coin`: высота `size/media/md`; ширина `size/media/md`.
 - `header description`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 
 ## 11. Platforms
@@ -107,8 +108,8 @@
 
 ## 12. Figma projection
 - Набор `Modal`, вариантов 24 из 24; оси: Size, Header, Footer.
-- Борда: «Modal — борда · шаблон v3», разделов 12.
-- Описание: 2266 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
+- Борда: «Modal — борда · шаблон v3», разделов 11.
+- Описание: 2407 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Modal`), Vue `packages/vue/src/DsModal.vue`, CSS `claude-ds/components/Modal/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -116,7 +117,7 @@
 - Vue: `<DsModal>`; Flutter: `DsModal`.
 - Props: `size`: md | sm; `header`: title | coin | empty; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

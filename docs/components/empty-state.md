@@ -1,10 +1,10 @@
-# Empty state — контракт (2026-11-26)
+# Empty state — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Empty state`. Status: beta. Level: unknown.
+- Набор: `Empty state`. Status: beta. Level: organism.
 - Figma: Components, страница «Empty state» (`366:3230`), набор `55:426`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Empty state», организм. Слоты Illustration (иллюстрация из Expressive) и Actions (Button / Link); служебных слоёв у корня нет. Матрица 5 из 6: Size=S только Vertical.
 
@@ -26,7 +26,7 @@
 - Слот Illustration — иллюстрация (на стенде — `status/pending`).
 - `column` (зазор `space/12` / `space/16`): `title` — `text/primary`, L `type/heading/lg`, M `type/heading/sm` (`font/family/display`, bold), S `type/label/md` (`font/family/text`, medium); `text` — `text/secondary`, `type/body/lg` / `md` / `sm` по размеру.
 - Слот Actions — Button (Primary / Secondary, `control/height/md` / `sm`) или Link; зазор `space/8` … `space/16`.
-- Вложено: `status/pending` ×4, `Button` ×7.
+- Вложено: `Button` ×7.
 - Служебные слои (вариантов из 5): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -80,11 +80,12 @@
 ## 10. Tokens
 - `корень`: интервал `space/16`, `space/32`, `space/8`; отступы `control/padding-x/lg`, `space/16`, `space/32`.
 - `dashed background`: радиус `radius/container`; обводка `border/default`; толщина обводки `border/width/default`.
+- `media (заменить)`: заливка / цвет `surface/disabled`; радиус `radius/container`.
 - `text`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/lg`, `type/body/md`, `type/body/sm`; интервал `space/4`, `space/8`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/lg`, `type/heading/sm`, `type/label/md`.
 - `Actions`: интервал `space/12`, `space/16`, `space/8`; отступы `space/8`.
-- `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/2`; высота `control/height/md`, `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`, `space/8`; радиус `radius/control`, `radius/control-sm`.
-- `link`: интервал `space/2`; мин. ширина `size/button/min`; отступы `space/4`; радиус `radius/xs`.
+- `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`, `control/height/sm`; мин. ширина `size/button/min`; отступы `space/12`, `space/6`; радиус `radius/control`, `radius/sm`.
+- `link`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - `column`: интервал `space/12`, `space/16`.
 - Значений без переменной: 5 (напр. `(root):w=560`, `(root):w=320`, `(root):w=280`, `(root):w=720`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -94,7 +95,7 @@
 ## 12. Figma projection
 - Набор `Empty state`, вариантов 5 из 6; оси: Size, Layout.
 - Борда: «Empty state — борда · шаблон v3», разделов 11.
-- Описание: 1286 знаков, разделы: Status: Level: Empty state: Когда использовать: Правила: A11y: Поиск: Legacy: Матрица:
+- Описание: 1575 знаков, разделы: Status: Level: Empty state: Когда использовать: Правила: A11y: Поиск: Legacy: Матрица: Иллюстрация (30.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -102,7 +103,7 @@
 - Vue: `<DsEmptyState>`; Flutter: `DsEmptyState`.
 - Props: `size`: l | m | s; `layout`: horizontal | vertical; `title`: string или слот; `text`: string или слот; `showText`: boolean = true; `showIllustration`: boolean = true; `showActions`: boolean = true; `illustration`: string или слот; `actions`: string или слот; `dashedBackground`: boolean = false.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня числом (560 / 320 / 280 / 720 / 520).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

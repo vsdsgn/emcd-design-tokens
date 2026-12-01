@@ -1,11 +1,11 @@
-# Slider — контракт · draft (2026-11-26)
+# Slider — контракт · draft (2026-12-01)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
 При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
 
 ## 1. Identity
-- Набор: `Slider`. Status: draft. Level: unknown.
+- Набор: `Slider`. Status: draft. Level: molecule.
 - Figma: Components, страница «Slider» (`367:192`), набор `107:1423`.
 
 ## 2. Intent
@@ -16,8 +16,8 @@
 
 ## 3. Anatomy
 - Слои с токенами: `label row`, `label`, `label text`, `value`, `bg`, `fill`, `step`, `thumb`, `step label`, `description`, `thumb · start`, `thumb · end`.
-- Вложено: иконки ×28.
-- Служебные слои (вариантов из 28): кольцо фокуса 28 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: иконки ×56.
+- Служебные слои (вариантов из 56): кольцо фокуса 56 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Ось State: Default · Disabled · Hover · Pressed. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
@@ -31,20 +31,21 @@
 | Steps | 3 · 5 · 10 · Continuous | — |
 | Labels | On · Off | — |
 | State | Default · Disabled · Hover · Pressed | — |
+| Size | M · S | — |
 
-Матрица: 28 из 64.
+Матрица: 56 из 128.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Плечо» | 6 из 28 |
-| Value | текст | «x3» | 6 из 28 |
-| Description | текст | «Чем выше плечо, тем выше риск ликвидации» | 6 из 28 |
-| Show label | булево | вкл | 6 из 28 |
-| Show description | булево | вкл | 6 из 28 |
-| Info icon | булево | вкл | 6 из 28 |
-| Focus ring | булево | выкл | 6 из 28 · служебное |
+| Label | текст | «Плечо» | 6 из 56 |
+| Value | текст | «x3» | 6 из 56 |
+| Description | текст | «Чем выше плечо, тем выше риск ликвидации» | 6 из 56 |
+| Show label | булево | вкл | 6 из 56 |
+| Show description | булево | вкл | 6 из 56 |
+| Info icon | булево | вкл | 6 из 56 |
+| Focus ring | булево | выкл | 6 из 56 · служебное |
 
 ## 6. Content / slots
 - Не описано: заполнить при переводе в beta.
@@ -64,39 +65,39 @@
 - `label`: интервал `space/4`.
 - `label text`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `value`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `bg`: заливка / цвет `control/track`, `control/track-disabled`; радиус `radius/chip`.
-- `fill`: заливка / цвет `control/checked`, `control/knob-disabled`; радиус `radius/chip`.
-- `step`: заливка / цвет `control/knob-disabled`, `icon/on-accent`, `icon/tertiary`.
-- `thumb`: заливка / цвет `control/knob`, `control/knob-disabled`; обводка `control/checked`.
+- `bg`: заливка / цвет `control/track`, `control/track-disabled`; высота `size/track/sm`; радиус `radius/chip`.
+- `fill`: заливка / цвет `control/checked`, `control/knob-disabled`; высота `size/track/sm`; радиус `radius/chip`.
+- `step`: заливка / цвет `control/knob-disabled`, `icon/on-accent`, `icon/tertiary`; высота `size/dot/sm`; ширина `size/dot/sm`.
+- `thumb`: заливка / цвет `control/knob`, `control/knob-disabled`; высота `icon/size/2xs`; обводка `control/checked`; ширина `icon/size/2xs`.
 - `step label`: заливка / цвет `text/disabled`, `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `description`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
-- `thumb · start`: заливка / цвет `control/knob`, `control/knob-disabled`; обводка `control/checked`.
-- `thumb · end`: заливка / цвет `control/knob`, `control/knob-disabled`; обводка `control/checked`.
+- `thumb · start`: заливка / цвет `control/knob`, `control/knob-disabled`; высота `icon/size/2xs`; обводка `control/checked`; ширина `icon/size/2xs`.
+- `thumb · end`: заливка / цвет `control/knob`, `control/knob-disabled`; высота `icon/size/2xs`; обводка `control/checked`; ширина `icon/size/2xs`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/chip`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · fine`: видимость `touch/is-fine` · `hit area · coarse`: видимость `touch/is-coarse` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
-- Значений без переменной: 170 (напр. `(root):w=343`, `track:h=18`, `thumb:sw=3`, `thumb:w=18`).
+- Значений без переменной: 348 (напр. `(root):w=343`, `track:h=18`, `thumb:sw=3`, `thumb:w=18`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Slider`, вариантов 28 из 64; оси: Type, Steps, Labels, State.
+- Набор `Slider`, вариантов 56 из 128; оси: Type, Steps, Labels, State, Size.
 - Борда: «Slider — борда · шаблон v3», разделов 9.
-- Описание: 1162 знаков, разделы: Status: Level: Слайдер: Движение: A11y: Когда использовать: Хаптик: Поиск: Legacy:
+- Описание: 1410 знаков, разделы: Status: Level: Слайдер: Движение: A11y: Когда использовать: Хаптик: Поиск: Legacy: 01. Size (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Slider`), Vue `packages/vue/src/DsSlider.vue`, CSS `claude-ds/components/Slider/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSlider>`; Flutter: `DsSlider`.
-- Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = true.
+- Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `size`: m | s; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = true.
 - Состояния (Default, Disabled, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:
-  - MATRIX: 28 из 64
+  - MATRIX: 56 из 128
   - AXES: `Labels` — булева ось (On | Off)
-  - RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 2
+  - RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 4
   - SERVICE: нет безопасного поля
 
 ## 15. Migration

@@ -1,10 +1,10 @@
-# Selection group — контракт (2026-11-26)
+# Selection group — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Selection group`. Status: beta. Level: unknown.
+- Набор: `Selection group`. Status: beta. Level: molecule.
 - Figma: Components, страница «Selection group» (`1012:2`), набор `631:1256`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Checkbox group», уровень — молекула. Собран из вложенных Checkbox (по 3 в каждом варианте); подписи вариантов, Status, Tone и служебные слои — свойства вложенных Checkbox.
 
@@ -106,7 +106,7 @@
 - Props: `type`: checkbox | radio | toggle; `direction`: vertical | horizontal; `size`: m | s; `showLabel`: boolean = true; `showHelper`: boolean = true; `label`: string или слот; `helper`: string или слот.
 - Состояния (Default, Error, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 436, helper 436).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

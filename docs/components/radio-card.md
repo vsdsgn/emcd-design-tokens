@@ -1,10 +1,10 @@
-# Radio card — контракт (2026-11-26)
+# Radio card — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Radio card`. Status: beta. Level: unknown.
+- Набор: `Radio card`. Status: beta. Level: molecule.
 - Figma: Components, страница «Radio card» (`1597:2`), набор `1597:106`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Radio card», уровень — молекула. Внутри — вложенный Radio (круг); подпись и детали — свои слои карточки.
 
@@ -104,7 +104,7 @@
 - Props: `status`: boolean; `label`: string или слот; `details`: string или слот; `showDetails`: boolean = true.
 - Состояния (Default, Hover, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

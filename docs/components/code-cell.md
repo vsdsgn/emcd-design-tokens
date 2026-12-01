@@ -1,10 +1,10 @@
-# Code cell — контракт (2026-11-26)
+# Code cell — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Code cell`. Status: beta. Level: unknown.
+- Набор: `Code cell`. Status: beta. Level: atom.
 - Figma: Components, страница «Code cell» (`1012:6`), набор `111:1272`. Платформы: Web, Mobile web, iOS, Android.
 - Только внутри Code input. Отдельно в макете не используется.
 
@@ -91,7 +91,7 @@
 - Props: `size`: l | m; `digit`: string или слот.
 - Состояния (Empty, Focus, Filled, Error, Success, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

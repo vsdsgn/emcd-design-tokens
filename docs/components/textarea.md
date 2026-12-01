@@ -1,10 +1,10 @@
-# Textarea — контракт (2026-11-26)
+# Textarea — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Textarea`. Status: beta. Level: unknown.
+- Набор: `Textarea`. Status: beta. Level: molecule.
 - Figma: Components, страница «Textarea» (`353:1003`), набор `168:1324`. Платформы: Web, Mobile web, iOS, Android.
 - Level в описании набора: molecule. Набор `Textarea` заменён на месте 2026-11-13: каждый вариант — раскрытый экземпляр `_Field base` с Lines=Multi (слой `Field`). `Textarea · пилот` (draft) остаётся образцом сборки.
 - Всё, что не названо здесь (рамка, токены, зоны), — в `docs/components/field-base.md`.
@@ -103,7 +103,7 @@
 - Vue `Textarea` (DSP) — сверка не сделана, код недоступен; HTML/CSS — есть (описание набора).
 - Свойства базы (слой `Field`) — props: `label`, `showLabel`, `value` (v-model), `helper`, `showHelper`, `counter`, `showCounter`, `rows` (минимум 3); `readonly`, `disabled`, `loading`, `skeleton`.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 (2026-11-13).
 - `variables-check.plugin.js` — 0 у набора (2026-11-13; у базы `minHeight 96 @field` привязан к `size/field/multi-min` 13.11).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

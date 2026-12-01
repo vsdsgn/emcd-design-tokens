@@ -1,10 +1,10 @@
-# Promo carousel — контракт (2026-11-26)
+# Promo carousel — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Promo carousel`. Status: beta. Level: unknown.
+- Набор: `Promo carousel`. Status: beta. Level: organism.
 - Figma: Components, страница «Promo carousel» (`2310:2`), компонент `2310:3`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Promo carousel», конструкция (`docs/patterns.md`, раздел 0.2); компонент без осей. Вложены Promo card (образец содержимого слота Slides) и Page indicator. Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
 
@@ -82,7 +82,7 @@
 - Props: `slides`: string или слот.
 - `slides` — массив узлов или `children`; `index` / `defaultIndex` / `onIndexChange` — текущий слайд с 0 (Vue — `v-model:index`); `label` — по умолчанию «Промо». При одном слайде Page indicator не рисуется.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

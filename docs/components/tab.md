@@ -1,10 +1,10 @@
-# Tab — контракт (2026-11-26)
+# Tab — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Tab`. Status: beta. Level: unknown.
+- Набор: `Tab`. Status: beta. Level: atom.
 - Figma: Components, страница «Tab» (`1012:8`), набор `45:155`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -20,7 +20,7 @@
 ## 3. Anatomy
 - Корень: `icon` · `label` · `Counter`; `indicator` — подчёркивание выбранного (3 px у L / Page, 2 px у S / M).
 - Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`.
-- Вложено: иконки ×36, `_Dot` ×32, `Counter` ×36.
+- Вложено: иконки ×36, `Marker` ×32, `Badge` ×36.
 - Служебные слои (вариантов из 36): кольцо фокуса 36 · зона Web 36 · зона касания 36 · безопасное поле 36.
 
 ## 4. States
@@ -72,10 +72,10 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/6`, `space/8`; высота `control/height/2xl`, `control/height/lg`, `control/height/sm`, `control/height/xl`.
-- `icon`: высота `icon/size/md`; ширина `icon/size/md`.
+- `icon`: высота `icon/size/md`, `icon/size/sm`, `icon/size/xs`; ширина `icon/size/md`, `icon/size/sm`, `icon/size/xs`.
 - `status dot`: высота `size/dot/sm`; ширина `size/dot/sm`.
-- `label`: заливка / цвет `text/disabled`, `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/md`, `type/label/lg`, `type/label/md`, `type/label/sm`.
-- `counter`: заливка / цвет `status/neutral/subtle`; maxw `size/counter/max`; minh `size/counter-height/md`, `size/counter-height/sm`; мин. ширина `size/counter-height/md`, `size/counter-height/sm`; отступы `space/2xs`, `space/6`; радиус `radius/sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `label`: заливка / цвет `text/disabled`, `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/md`, `type/label/lg`, `type/label/md`.
+- `counter`: заливка / цвет `status/neutral/subtle`; maxw `size/counter/max`; minh `size/counter-height/md`, `size/counter-height/sm`; мин. ширина `size/counter-height/md`, `size/counter-height/sm`; отступы `space/2xs`, `space/6`; радиус `radius/full`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `indicator`: заливка / цвет `border/accent`, `border/default`, `border/strong`, `control/border/disabled`; высота `size/tab-indicator/lg`, `size/tab-indicator/sm`.
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`, `radius/control-xs`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring-inner`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.
@@ -89,7 +89,7 @@
 ## 12. Figma projection
 - Набор `Tab`, вариантов 36 из 40; оси: Size, Selected, State.
 - Борда: «Tab — борда · шаблон v3», разделов 12.
-- Описание: 1402 знаков, разделы: Status: Level: Таб: Когда использовать: Правила: Матрица: Overflow: A11y: Поиск: Legacy: Status dot (18.
+- Описание: 1662 знаков, разделы: Status: Level: Таб: Когда использовать: Правила: Матрица: Overflow: A11y: Поиск: Legacy: Размеры (01. Status dot (18.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Tab`), Vue `packages/vue/src/DsTab.vue`, CSS `claude-ds/components/Tab/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -98,7 +98,7 @@
 - Props: `size`: m | l | page | s; `selected`: boolean; `label`: string или слот; `counter`: boolean = false; `icon`: boolean = false; `statusDot`: boolean = false.
 - Состояния (Default, Hover, Pressed, Disabled, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 240 @label` числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

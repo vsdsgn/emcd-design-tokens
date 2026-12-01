@@ -1,10 +1,10 @@
-# Status summary — контракт (2026-11-26)
+# Status summary — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Status summary`. Status: beta. Level: unknown.
+- Набор: `Status summary`. Status: beta. Level: organism.
 - Figma: Components, страница «Status summary» (`2309:3033`), набор `2309:3299`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Status summary», конструкция (`docs/patterns.md`, раздел 0.2). Вложены Stat card (3 на вариант) и Button Text «Все воркеры» (Layout=Row). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
 
@@ -94,7 +94,7 @@
 - Props: `layout`: column | row; `showAllLink`: boolean = true.
 - `offline` / `unstable` / `active` — числа или `items: [{ tone, label, value }]`; `skeleton` — загрузка; `allLinkLabel` — по умолчанию «Все воркеры»; «Все воркеры» рисуется только при `layout="row"`.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

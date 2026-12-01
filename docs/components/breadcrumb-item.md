@@ -1,10 +1,10 @@
-# Breadcrumb item — контракт (2026-11-26)
+# Breadcrumb item — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Breadcrumb item`. Status: beta. Level: unknown.
+- Набор: `Breadcrumb item`. Status: beta. Level: atom.
 - Figma: Components, страница «Breadcrumb item» (`1012:10`), набор `168:10635`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -78,7 +78,7 @@
 - Props: `label`: string или слот.
 - Состояния (Default, Hover, Current, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — `raw text: label` — текст без текстового стиля.
 - `variables-check.plugin.js` — `maxWidth 200 @label` числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

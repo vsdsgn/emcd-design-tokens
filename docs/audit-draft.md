@@ -1,31 +1,74 @@
-# Аудит draft-наборов (2026-11-19)
+# Аудит draft-наборов (2026-12-01)
 
 Собрано `scripts/draft-audit.mjs` из `docs/ds-manifest.json` — править там, не здесь. Наборы в Figma не менялись.
 Это проверка по манифесту, а не «Готово»: плагины `audit` и `variables-check`, стенд и контракт по каждому набору — при переводе в beta.
 
 ## Сводка
 
-- Наборов не в beta: 14 (draft 9, другой статус 5: _Page dot (service), _Dot (service), _Step segment (service), _Tooltip arrow (service), Status screen (template)).
-- Без замечаний по манифесту: 8 (File upload, _Page dot, Side panel, Snack, _Dot, _Step segment, _Tooltip arrow, Status screen).
-- Наборов с замечанием: DESC — 5, SERVICE — 1, BOARD — 1.
+- Наборов не в beta: 32 (draft 24, другой статус 8: _Sidebar avatar trigger (нет), _Sidebar nav item (нет), _Page dot (service), _Step segment (service), _Tooltip arrow (service), Status screen (template), Keyboard (нет), Home indicator (нет)).
+- Без замечаний по манифесту: 6 (File upload, _Page dot, Side panel, _Step segment, _Tooltip arrow, Status screen).
+- Наборов с замечанием: DESC — 24, BOARD — 22, RAW — 20, AXES — 6, SERVICE — 5, MATRIX — 1.
 
 Коды: DESC — разделы описания; MATRIX — неполная матрица осей; AXES — булева ось (кроме осей выбора Status / Selected и списка BOOL_OK) или Left / Right; PROPS — свойство не привязано ни в одном варианте; MINMAX — min / max числом; RAW — значения без переменной (без размеров образца на корне и зоны нажатия; строки реестра docs/exceptions.md — в списке RAW_OK); SERVICE — у набора с Hover / Pressed / Focus нет служебных слоёв; BOARD — нет борды v3 или её разделов (разделы, которых у набора нет по смыслу, перечисляет блок «Не собрано в этой версии» на самой борде).
 
-## Уровень не указан в манифесте (14)
+## Атомы (6)
 
 | Набор | Страница | Вариантов | Замечания |
 |---|---|---|---|
-| _Dot | Status | 10 | — |
 | _Page dot | Page dot | 2 | — |
 | _Step segment | Step segment | 3 | — |
 | _Tooltip arrow | Tooltip | 2 | — |
-| Action bar | Action bar | 2 | DESC: нет: Когда использовать:, A11y: |
+| Cursor | Cursor | 3 | DESC: нет: Правила:, A11y:<br>RAW: `Shape:f=#ffffff`, `Shape:s=#000000`, `Shape:sw=0.75`, `Shape:f=#000000` и ещё 2<br>BOARD: нет борды v3 |
+| Status bar | Status bar | 1 | RAW: `segment · Danger:r=4`, `segment · Warning:r=4`, `segment · Success:r=4`, `segment · Neutral:r=4`<br>BOARD: нет борды v3 |
+| Tab bar | Tab bar item | 4 | DESC: нет: Правила:, A11y:<br>RAW: `center button:sw=0.5` |
+
+## Молекулы (4)
+
+| Набор | Страница | Вариантов | Замечания |
+|---|---|---|---|
+| Slider | Slider | 56 | DESC: нет: Правила:<br>MATRIX: 56 из 128<br>AXES: `Labels` — булева ось (On \| Off)<br>RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 4<br>SERVICE: нет безопасного поля |
+| Step text vertical | Stepper vertical | 24 | DESC: нет: Когда использовать:, Правила:, A11y:<br>AXES: `Leading Text` — булева ось (True \| False)<br>RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13` и ещё 1<br>BOARD: нет борды v3 |
+| Stepper vertical | Stepper vertical | 8 | DESC: нет: Правила:, A11y:<br>AXES: `Spacing` — булева ось (False \| True)<br>AXES: `Leading Text` — булева ось (False \| True)<br>RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Step Trail:gap=3`<br>BOARD: нет борды v3 |
+| Text block | Text block | 4 | DESC: нет: Правила:, A11y:<br>RAW: `(root):gap=2`<br>BOARD: нет борды v3 |
+
+## Организмы (15)
+
+| Набор | Страница | Вариантов | Замечания |
+|---|---|---|---|
+| _Sidebar avatar trigger | Navigation | 3 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>SERVICE: нет зоны нажатия, безопасного поля |
+| _Sidebar nav item | Navigation | 12 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>RAW: `bar:r=1`, `paranja:sw=0.5`<br>SERVICE: нет зоны нажатия, безопасного поля |
+| Bulk action bar | Bulk action bar | 1 | BOARD: нет борды v3 |
+| Chart axis | Chart axis | 3 | DESC: нет: A11y:<br>AXES: `Position` — Left / Right вместо Start / End<br>BOARD: нет борды v3 |
+| Chart gauge | Chart gauge | 4 | DESC: нет: A11y:<br>RAW: `(root):gap=16`, `segment · Сбой:sw=16`, `segment · Риск:sw=16`, `segment · Норма:sw=16` и ещё 8<br>BOARD: нет борды v3 |
 | File upload | File upload | 6 | — |
-| Promo carousel | Promo carousel | 1 | DESC: нет: Когда использовать: |
-| Search | Search | 10 | SERVICE: нет кольца фокуса, зоны нажатия, безопасного поля |
-| Section header | Section header | 2 | DESC: нет: Когда использовать:<br>BOARD: нет борды v3 |
+| Period grid · Desktop | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Property 1` — Left / Right вместо Start / End<br>RAW: `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7`, `(root):gap=8`<br>BOARD: нет борды v3 |
+| Period grid · Mobile | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Property 1` — Left / Right вместо Start / End<br>RAW: `(root):p=3`, `PeriodGridItem.Mobile:p=3`, `PeriodGridItem.Mobile:p=2`, `PeriodGridItem.Mobile:r=10` и ещё 1<br>BOARD: нет борды v3 |
+| Period grid item · Desktop | Period grid | 6 | DESC: нет: Правила:, A11y:<br>RAW: `(root):p=13`, `(root):p=7`, `(root):sw=1`<br>SERVICE: нет кольца фокуса, зоны нажатия, безопасного поля<br>BOARD: нет борды v3 |
+| Period grid item · Mobile | Period grid | 6 | DESC: нет: Правила:, A11y:<br>RAW: `(root):p=3`, `(root):p=2`, `(root):r=10`, `(root):sw=1`<br>SERVICE: нет кольца фокуса, зоны нажатия, безопасного поля<br>BOARD: нет борды v3 |
 | Side panel | Side panel | 2 | — |
-| Snack | Snack | 5 | — |
+| Sparkline | Sparkline | 7 | DESC: нет: Правила:<br>RAW: `area:o=0.45`<br>BOARD: нет борды v3 |
+| Status screen · Fullscreen | Status screen · Fullscreen | 3 | DESC: нет: Правила:, A11y:<br>RAW: `(root):f=#4db051`, `Frame 2085653597:p=40`, `Frame 2085653597:gap=40`, `Frame 2085653596:gap=12` и ещё 24<br>BOARD: нет борды v3 |
+| Status screen · Fullscreen · Details | Status screen · Fullscreen | 4 | DESC: нет: Правила:, A11y:<br>RAW: `Border:s=#ffffff`, `Border:r=2.67`, `Border:sw=1`, `Border:o=0.35` и ещё 24<br>BOARD: нет борды v3 |
+| Time picker wheel | Period grid | 1 | DESC: нет: Правила:, A11y:<br>RAW: `(root):r=12`, `(root):sw=1`, `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7` и ещё 1<br>BOARD: нет борды v3 |
+
+## Виджеты (2)
+
+| Набор | Страница | Вариантов | Замечания |
+|---|---|---|---|
+| Account widget | Account widget | 3 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
+| Stacked bar widget | Bar widget | 1 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
+
+## Платформа (только макеты) (4)
+
+| Набор | Страница | Вариантов | Замечания |
+|---|---|---|---|
+| Home indicator | Платформа | 2 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>RAW: `(root):p=8`, `bar:r=100`<br>BOARD: нет борды v3 |
+| iOS Face ID prompt | Платформа | 2 | DESC: нет: Правила:, A11y:<br>RAW: `Bezel:r=42`, `Face ID Symbol:f=#a1f293`, `Face ID Symbol:font=raw`, `Touch ID Symbol:f=#a1f293` и ещё 1<br>BOARD: нет борды v3 |
+| iOS Permission alert | Платформа | 7 | DESC: нет: Правила:, A11y:<br>RAW: `(root):p=14`, `(root):gap=24`, `Mask:f=#ffffff`, `Shape:f=#000000` и ещё 25<br>BOARD: нет борды v3 |
+| Keyboard | Платформа | 2 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>BOARD: нет борды v3 |
+
+## Уровень не указан в манифесте (1)
+
+| Набор | Страница | Вариантов | Замечания |
+|---|---|---|---|
 | Status screen | Шаблоны экранов (не Base) | 3 | — |
-| Status summary | Status summary | 2 | DESC: нет: Когда использовать:, A11y: |
-| Top bar | Top bar | 1 | DESC: нет: Когда использовать:, A11y: |

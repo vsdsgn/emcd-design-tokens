@@ -1,10 +1,10 @@
-# Key-value row — контракт (2026-11-26)
+# Key-value row — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Key-value row`. Status: beta. Level: unknown.
+- Набор: `Key-value row`. Status: beta. Level: molecule.
 - Figma: Components, страница «Key-value row» (`364:4625`), набор `199:227`. Платформы: Web, Mobile web, iOS, Android.
 - Лежит на странице Payout summary.
 
@@ -91,7 +91,7 @@
 - Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот.
 - Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (value 200).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

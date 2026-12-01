@@ -1,10 +1,10 @@
-# Page header — контракт (2026-11-26)
+# Page header — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Page header`. Status: beta. Level: unknown.
+- Набор: `Page header`. Status: beta. Level: organism.
 - Figma: Components, страница «Header» (`366:5290`), набор `67:410`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Header», организм. Вложены Breadcrumbs, Button (слот Actions) и Tabs (слот Tabs); служебных слоёв у корня нет.
 
@@ -27,7 +27,7 @@
 - `title` — `font/family/display`, bold, `text/primary`: Large `type/heading/xl`, Compact `type/heading/lg`.
 - `subtitle` — `type/body/md`, `text/secondary`.
 - Слот Tabs — Tabs, линия `border/subtle`, зазоры `space/16` / `space/24`.
-- Вложено: `Breadcrumbs` ×2, `Button` ×4, `Tabs` ×2.
+- Вложено: `Breadcrumbs` ×2, `Button` ×2, `Tabs` ×2, `Icon button` ×1.
 - Служебные слои (вариантов из 2): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -81,13 +81,14 @@
 ## 10. Tokens
 - `корень`: интервал `space/12`, `space/16`; отступы `control/padding-x/lg`, `space/4`, `space/8`.
 - `breadcrumbs`: интервал `space/8`.
-- `title row`: интервал `space/12`, `space/16`.
+- `title row`: интервал `space/16`.
 - `text`: интервал `space/4`; мин. ширина `size/page-header/text-min`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`, `type/heading/xl`.
 - `subtitle`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `Actions`: gap2 `space/8`; интервал `space/8`.
 - `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
-- `Tabs`: интервал `space/16`, `space/24`; обводка `border/subtle`.
+- `Tabs`: интервал `space/16`, `space/24`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `Icon button`: заливка / цвет `action/primary/default`; интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
 - Значений без переменной: 2 (напр. `(root):w=1120`, `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
@@ -96,8 +97,8 @@
 
 ## 12. Figma projection
 - Набор `Page header`, вариантов 2 из 2; оси: Size.
-- Борда: «Page header — борда · шаблон v3», разделов 12.
-- Описание: 1023 знаков, разделы: Status: Level: Шапка страницы: Size: Правила: A11y: Когда использовать: Поиск: Legacy:
+- Борда: «Page header — борда · шаблон v3», разделов 11.
+- Описание: 1235 знаков, разделы: Status: Level: Шапка страницы: Size: Правила: A11y: Когда использовать: Поиск: Legacy: Compact (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PageHeader`), Vue `packages/vue/src/DsPageHeader.vue`, CSS `claude-ds/components/PageHeader/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -107,7 +108,7 @@
 - `breadcrumbs`, `actions`, `tabs` — слоты; булевы Figma (Breadcrumbs, Show actions, Show tabs) в коде — наличие слота, `showActions` / `showTabs` / `showSubtitle` по умолчанию — есть ли содержимое; крошки оборачиваются в `nav` (`breadcrumbsLabel`, по умолчанию «Хлебные крошки»).
 - `level` — уровень заголовка 1–3 (по умолчанию `h1`). Фильтры и сортировка экрана (Select, Segmented) — не Actions: остаются в меню экрана рядом с шапкой.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня числом (1120 / 375).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

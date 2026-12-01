@@ -1,10 +1,10 @@
-# Dropdown panel — контракт (2026-11-26)
+# Dropdown panel — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Dropdown panel`. Status: beta. Level: unknown.
+- Набор: `Dropdown panel`. Status: beta. Level: organism.
 - Figma: Components, страница «Dropdown panel» (`1661:2`), набор `1661:300`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Dropdown panel», организм. Собран из вложенных _Overlay surface (Kind=Popover), Tabs, Button («Сбросить всё»), Input (поиск) и Multiselect option; служебных слоёв у корня нет.
 
@@ -78,17 +78,16 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Tabs, Button, Input, Multiselect option.
 
 ## 10. Tokens
-- `корень`: интервал `space/12`; отступы `space/12`; радиус `radius/control`.
+- `корень`: интервал `space/12`; отступы `surface/padding/sm`; радиус `radius/control`; ширина `size/dropdown-panel/width`.
 - `overlay surface`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; радиус `radius/control`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `header`: интервал `space/8`.
-- `tabs`: интервал `space/20`; обводка `border/subtle`.
-- `reset`: интервал `space/2`; мин. ширина `size/button/min`; отступы `space/4`; радиус `radius/xs`.
+- `tabs`: интервал `space/20`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `reset`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - `search`: мин. ширина `size/field/min`.
 - `list`: maxh `size/dropdown-panel/max-height`.
 - `empty`: интервал `space/4`; отступы `space/24`.
 - `empty title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `empty hint`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- Значений без переменной: 2 (напр. `(root):w=480`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -97,7 +96,7 @@
 ## 12. Figma projection
 - Набор `Dropdown panel`, вариантов 2 из 2; оси: Content.
 - Борда: «Dropdown panel — борда · шаблон v3», разделов 11.
-- Описание: 1028 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Поверхность —
+- Описание: 1060 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Поверхность — Слой (z-index):
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -105,7 +104,7 @@
 - Vue: `<DsDropdownPanel>`; Flutter: `DsDropdownPanel`.
 - Props: `content`: list | empty; `showTabs`: boolean = true; `showReset`: boolean = true; `showSearch`: boolean = true.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 480 — числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

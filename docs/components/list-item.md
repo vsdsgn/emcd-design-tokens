@@ -1,10 +1,10 @@
-# List item — контракт (2026-11-26)
+# List item — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `List item`. Status: beta. Level: unknown.
+- Набор: `List item`. Status: beta. Level: molecule.
 - Figma: Components, страница «List item» (`367:6`), набор `82:891`. Платформы: Web, Mobile web, iOS, Android.
 - Надстройка над `_List row` (замена на месте 13.11): в каждом варианте раскрытый экземпляр базы (слой `_List row`, Type=List); оси Size, Content, State — на корне, свойства — на базе. Оси Style нет с 2026-11-15: карточный список — List item внутри Card.
 
@@ -90,7 +90,7 @@
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 - `inset` (boolean = true; в Figma — поля `_List row`): `false` — без боковых полей и мин. высоты, список внутри Card (19.11).
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 по набору после замены на месте 13.11; после снятия Style=Card (15.11) не перезапускался.
 - `variables-check.plugin.js` — ширина корня 375 числом.
 - `audit-parity.plugin.js` — 0 по набору после замены 13.11; после 15.11 не перезапускался.

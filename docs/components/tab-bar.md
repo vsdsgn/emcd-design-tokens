@@ -1,11 +1,11 @@
-# Tab bar — контракт (2026-11-26)
+# Tab bar — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Tab bar`. Status: beta. Level: unknown.
-- Figma: Components, страница «Tab bar» (`366:4724`), компонент `66:371`. Платформы: iOS, Android, Mobile web.
+- Набор: `Tab bar`. Status: draft. Level: atom.
+- Figma: Components, страница «Tab bar item» (`2093:1272`), набор `2681:1078`. Платформы: iOS, Android, Mobile web.
 - Страница «Tab bar», организм (один вариант, без осей). В слоте Items — 4–5 Tab bar item; служебный слой `safe area` с `home indicator`.
 
 ## 2. Intent
@@ -23,22 +23,21 @@
 - Поверхность: Expressive — `material/thin/fill` + `material/thin/blur`; Base — непрозрачная поверхность без блюра.
 - Items (отступ `space/8`): Tab bar item `size/tab-bar-item/width` × `control/height/xl`, зазор иконки и подписи `space/2`.
 - `safe area` — в потоке под пунктами (было вынесено за низ абсолютом — исправлено 2026-11-15), высота `os/safe-area/bottom`; `home indicator` — `icon/primary`, `radius/chip`.
-- Вложено: `Tab bar item` ×5.
-- Служебные слои (вариантов из 1): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 1.
+- Вложено: иконки ×16, `logo/Brand logo` ×4, `Home indicator` ×4.
+- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Контейнер: своих состояний нет; Pressed / Selected / Focus — у вложенных Tab bar item.
 - Оси State нет. Selected / Pressed — у Tab bar item: выбранный — `icon/accent` + `text/accent`, остальные — `text/secondary`; Badge dot — у пункта.
 
 ## 5. Properties
-Осей нет: один компонент.
+Оси (варианты):
 
-Свойства:
+| Ось | Значения | По умолчанию |
+|---|---|---|
+| Selected | Home · Mining · Earn · Assets | — |
 
-| Свойство | Тип | По умолчанию | Привязано в вариантах |
-|---|---|---|---|
-| Safe area | булево | вкл | 1 из 1 |
-| Items | слот | — | 1 из 1 |
+Матрица полная: 4 вариантов.
 
 - Items — слот (Tab bar item); Safe area — по умолчанию On.
 - Текстовых свойств нет: подписи — во вложенных Tab bar item.
@@ -63,12 +62,14 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у Tab bar item.
 
 ## 10. Tokens
-- `корень`: эффект `material/thin/blur`; заливка / цвет `material/thin/fill`; обводка `edge/hairline`; толщина обводки `border/width/default`.
-- `Items`: отступы `space/8`.
-- `Tab bar item`: интервал `space/2`; высота `control/height/xl`; ширина `size/tab-bar-item/width`.
-- `home indicator`: заливка / цвет `icon/primary`; радиус `radius/chip`.
-- Служебные слои (общие правила — `service-layers.md`): `safe area`: высота `os/safe-area/bottom`.
-- Значений без переменной: 1 (напр. `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `корень`: эффект `surface/level-2`; заливка / цвет `surface/level-0`.
+- `content`: интервал `space/4`.
+- `Home`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font/family/text`, `type/overline`.
+- `Mining`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font/family/text`, `type/overline`.
+- `center button`: заливка / цвет `surface/level-1`; радиус `radius/control-sm`; обводка `border/accent`, `surface/level-1`.
+- `Earn`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font/family/text`, `type/overline`.
+- `Assets`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font/family/text`, `type/overline`.
+- Значений без переменной: 12 (напр. `(root):w=375`, `(root):h=90`, `center button:sw=0.5`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Только Compact: iOS, Android, Mobile web — одна схема.
@@ -76,19 +77,19 @@
 - Web Expanded+ — Sidebar.
 
 ## 12. Figma projection
-- Компонент `Tab bar`; оси: нет.
-- Борда: «Tab bar — борда · шаблон v3», разделов 12.
-- Описание: 1015 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Expressive: Поиск: Legacy: Expressive (привязано):
+- Набор `Tab bar`, вариантов 4 из 4; оси: Selected.
+- Борда: «Tab bar item — борда · шаблон v3», разделов 12.
+- Описание: 981 знаков, разделы: Status: Level: Selected — Когда использовать: Иконки: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TabBar`), Vue `packages/vue/src/DsTabBar.vue`, CSS `claude-ds/components/TabBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTabBar>`; Flutter: `DsTabBar`.
-- Props: `safeArea`: boolean = true; `items`: string или слот.
+- Props: `selected`: home | mining | earn | assets.
 - `items`: массив Tab bar item (3–5, лишние отсекаются) + `value` / `defaultValue` / `onChange` (Vue `v-model`); пункт `type: 'action'` не выбирается — `onAction` (Vue событие `action`).
 - Safe area — нижнее поле `max(os/safe-area/bottom, env(safe-area-inset-bottom))`; `label` — `aria-label` nav (по умолчанию «Основная навигация»).
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 375 — числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

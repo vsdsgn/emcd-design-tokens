@@ -1,10 +1,10 @@
-# _Tooltip arrow — контракт (2026-11-26)
+# _Tooltip arrow — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `_Tooltip arrow`. Status: service. Level: unknown.
+- Набор: `_Tooltip arrow`. Status: service. Level: atom.
 - Figma: Components, страница «Tooltip» (`317:33689`), набор `317:33693`. Платформы: по родителю (Tooltip — Web).
 - Служебный набор (имя с «_», Status: service, с 2026-11-15): не публикуется, в макетах напрямую не используется — только внутри Tooltip (24 варианта), Tooltip tour и тултипа Icon button.
 
@@ -69,7 +69,7 @@
 - Служебный набор: в публичный API библиотеки не выходит — внутренняя часть родителя.
 - Props: `tone`: neutral | accent.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — отдельно не прогонялся — в составе Tooltip (прогон после замены на месте 13.11).
 - `variables-check.plugin.js` — корень 26 × 9 числом (4 значения без переменной).
 - `audit-parity.plugin.js` — отдельно не прогонялся — в составе Tooltip.

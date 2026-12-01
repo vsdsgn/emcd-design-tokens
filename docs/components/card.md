@@ -1,10 +1,10 @@
-# Card — контракт (2026-11-26)
+# Card — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Card`. Status: beta. Level: unknown.
+- Набор: `Card`. Status: beta. Level: atom.
 - Figma: Components, страница «Card» (`664:73890`), набор `664:73999`. Платформы: Web, Mobile web, iOS, Android.
 - Атом-шаблон: внутри один слот `Content` (SLOT, 16.11). Заголовки, отступы между блоками и состав задают виджеты и организмы, которые кладут в Card содержимое.
 
@@ -83,7 +83,7 @@
 - Vue: `<DsCard>`; Flutter: `DsCard`.
 - Props: `level`: 1 | 2 | 3 | 0; `radius`: container | surface | inner; `padding`: s | m | l; `border`: boolean; `content`: string или слот; `ambientLight`: boolean = false.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

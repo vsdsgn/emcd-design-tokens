@@ -1,10 +1,10 @@
-# Input — контракт (2026-11-26)
+# Input — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Input`. Status: beta. Level: unknown.
+- Набор: `Input`. Status: beta. Level: molecule.
 - Figma: Components, страница «Input» (`349:2`), набор `393:14122`. Платформы: Web, Mobile web, iOS, Android.
 - Level в описании набора: molecule. Набор `Input` заменён на месте 2026-11-13: каждый вариант — раскрытый экземпляр `_Field base` (слой `Field`). `Input · пилот` (draft, страница `_Field base`) остаётся образцом сборки, в макетах не используется.
 - Всё, что не названо здесь (рамка, слоты, токены, зоны), — в `docs/components/field-base.md`.
@@ -28,8 +28,8 @@
 - `field` — рамка (`control/surface/*`, `control/border/*`, радиус `radius/control-sm` M / `radius/control` L): слоты `Leading` · `Inline` · `Trailing` (зазоры `space/6`, `space/6`, `space/8`), `text` (`caret` + `value`), `state layer`, `focus ring`, зоны.
 - `helper row` — `helper` + `counter` одной строкой под полем; видна только при Show helper. Счётчик без подсказки — Show helper + пустой Helper.
 - Своих слоёв, токенов и служебных слоёв у надстройки нет — всё у базы (`field-base.md`, раздел 3).
-- Вложено: `_Field base` ×36.
-- Служебные слои (вариантов из 36): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `_Field base` ×54.
+- Служебные слои (вариантов из 54): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Поле: Hover — обводка `control/border/hover` + слой `state/layer` × `state/hover`; Pressed нет; Focus — обводка `control/border/focus` + кольцо; Disabled — токены `*/disabled`; Skeleton — загрузка (всё из `_Field base`).
@@ -49,11 +49,11 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | M · L | M |
+| Size | M · L · S | M |
 | Label position | On border · Above | On border |
 | State | Default · Hover · Focus · Filled · Error · Disabled · Read-only · Loading · Skeleton | Default |
 
-Матрица полная: 36 вариантов.
+Матрица полная: 54 вариантов.
 
 - Своих свойств у набора нет: Label, Show label, Value, Helper, Show helper, Counter, Show counter, Show leading / inline / trailing, слоты Leading / Inline / Trailing, Focus ring, Show hit area, Safe margin — у вложенного слоя `Field` (таблица — `field-base.md`, раздел 5).
 - Оси Size, Label position, State менять на корне Input, не на слое `Field` (аудит: BASE).
@@ -85,7 +85,7 @@
 - `корень`: мин. ширина `size/field/min`.
 - `Field`: интервал `space/6`; мин. ширина `size/field/min`; отступы `space/8`.
 - Min / max корня: minWidth 160 size/field/min.
-- Значений без переменной: 36 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 54 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -93,9 +93,9 @@
 - Токены и режимы Platform — как у базы; своих токенов нет.
 
 ## 12. Figma projection
-- Набор `Input`, вариантов 36 из 36; оси: Size, Label position, State.
+- Набор `Input`, вариантов 54 из 54; оси: Size, Label position, State.
 - Борда: «Input — борда · шаблон v3», разделов 12.
-- Описание: 2377 знаков, разделы: Status: Level: Когда использовать: Длинный текст: Helper и Counter — Матрица: Legacy: Текстовое поле. • Leading — • Inline — • Trailing — • Input addon / Clear —
+- Описание: 2819 знаков, разделы: Status: Level: Когда использовать: Длинный текст: Helper и Counter — Матрица: Размеры (01. Legacy: Текстовое поле. • Leading — • Inline — • Trailing —
 - Оси менять на корне; свойства — у слоя `Field` (раскрытый экземпляр `_Field base`).
 - Экземпляров в файле (13.11): 272, у всех первый слой — `Field`; «Show counter без Show helper» — 0.
 
@@ -103,12 +103,12 @@
 Код в репо: React `packages/react/src/index.js` (`Input`), Vue `packages/vue/src/DsInput.vue`, CSS `claude-ds/components/Input/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsInput>`; Flutter: `DsInput`.
-- Props: `size`: m | l; `labelPosition`: on-border | above.
+- Props: `size`: m | l | s; `labelPosition`: on-border | above.
 - Состояния (Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `loading`, `skeleton` — props.
 - Vue `Input` (DSP) — сверка не сделана, код недоступен.
 - Свойства базы (слой `Field`) — props: `label`, `showLabel`, `value` (v-model), `helper`, `showHelper`, `counter`, `showCounter`, слоты `leading` / `inline` / `trailing`; `readonly`, `disabled`, `loading`, `skeleton`.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 (2026-11-13).
 - `variables-check.plugin.js` — 0 у набора (2026-11-13; у `Input addon / Clear` — толщина глифа 1.5 числом; набор удалён 2026-11-15, очистка — Icon button Ghost S).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

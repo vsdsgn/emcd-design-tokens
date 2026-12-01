@@ -1,10 +1,10 @@
-# Sheet — контракт (2026-11-26)
+# Sheet — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Sheet`. Status: beta. Level: unknown.
+- Набор: `Sheet`. Status: beta. Level: organism.
 - Figma: Components, страница «Sheet» (`364:3332`), компонент `58:270`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Sheet», организм, один вариант (осей нет; Type=Menu удалён 2026-11-15). Собран из вложенных _Overlay surface (Kind=Sheet), Icon button (крестик) и Button (кнопки Footer); слоты Header actions, Body, Footer (неиспользуемое свойство Items удалено 2026-11-15: меню действий — Menu item L в Body); служебных слоёв нет.
 
@@ -75,8 +75,8 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Button и Icon button.
 
 ## 10. Tokens
-- `корень`: интервал `space/16`; maxw `size/sheet/max`; отступы `modal/padding`, `space/8`; радиус `radius/surface`.
-- `overlay surface`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; радиус `radius/surface`.
+- `корень`: интервал `space/16`; maxw `size/sheet/max`; отступы `modal/padding`, `space/8`, `surface/padding/lg`; радиус `radius/control`.
+- `overlay surface`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; радиус `radius/control`.
 - `grabber`: заливка / цвет `border/default`; радиус `radius/chip`.
 - `header`: интервал `space/12`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/md`.
@@ -85,7 +85,7 @@
 - `Body`: интервал `space/12`.
 - `Сумма, сеть, адрес и статус транзакции. Контент — в слот Body.`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `Footer`: интервал `space/8`.
-- `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/2`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/container`.
+- `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - Служебные слои (общие правила — `service-layers.md`): `safe area`: высота `os/safe-area/bottom`.
 - Min / max корня: maxWidth 640 size/sheet/max.
 - Значений без переменной: 1 (напр. `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
@@ -97,7 +97,7 @@
 ## 12. Figma projection
 - Компонент `Sheet`; оси: нет.
 - Борда: «Sheet — борда · шаблон v3», разделов 11.
-- Описание: 1259 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Поиск: Legacy: Motion: Expressive (привязано): Тень: Поверхность —
+- Описание: 1343 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Поиск: Legacy: Motion: Expressive (привязано): Тень: Поверхность — Слой (z-index):
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Sheet`), Vue `packages/vue/src/DsSheet.vue`, CSS `claude-ds/components/Sheet/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -105,7 +105,7 @@
 - Vue: `<DsSheet>`; Flutter: `DsSheet`.
 - Props: `title`: string или слот; `showGrabber`: boolean = true; `showClose`: boolean = true; `showFooter`: boolean = true; `headerActions`: string или слот; `body`: string или слот; `footer`: string или слот; `showHeaderActions`: boolean = false.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 375 — числом (max — `size/sheet/max`).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

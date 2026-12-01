@@ -1,10 +1,10 @@
-# Chip — контракт (2026-11-26)
+# Chip — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Chip`. Status: beta. Level: unknown.
+- Набор: `Chip`. Status: beta. Level: atom.
 - Figma: Components, страница «Chip» (`355:34251`), набор `47:364`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -24,7 +24,7 @@
 - Корень: подложка + обводка `control/border/default` (Disabled — `control/border/disabled`), радиус `radius/control*`; Skeleton — плашка `skeleton/base`.
 - `icon` · `label` · `meta` · `trailing icon` / `remove`.
 - Служебные: `state layer` (на выбранном — тоже `state/layer`), `focus ring`, зоны, `safe area · outer`.
-- Вложено: иконки ×60, `_Dot` ×16.
+- Вложено: иконки ×60, `Marker` ×16.
 - Служебные слои (вариантов из 20): кольцо фокуса 20 · зона Web 20 · зона касания 20 · безопасное поле 20.
 
 ## 4. States
@@ -79,13 +79,16 @@
 - Remove — отдельная кнопка, `aria-label` «Убрать фильтр …»; Пробел / Enter — выбрать.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `action/inverse/default`, `control/segment`, `skeleton/base`; интервал `space/6`; высота `control/height/md`, `control/height/sm`; maxw `size/chip/max`; отступы `control/padding-x/sm`, `space/12`; радиус `radius/control`, `radius/control-sm`; обводка `control/border/default`, `control/border/disabled`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `action/inverse/default`, `control/segment`, `skeleton/base`; интервал `space/4`, `space/6`; высота `control/height/md`, `control/height/sm`; maxw `size/chip/max`; отступы `space/12`, `space/8`; радиус `radius/control`, `radius/control-sm`; обводка `control/border/default`, `control/border/disabled`; толщина обводки `border/width/default`.
+- `icon`: высота `icon/size/md`; ширина `icon/size/md`.
 - `status dot`: высота `size/dot/sm`; ширина `size/dot/sm`.
-- `label`: заливка / цвет `text/disabled`, `text/inverse`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `meta`: заливка / цвет `text/disabled`, `text/inverse`, `text/inverse-secondary`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`, `radius/control-sm`.
+- `label`: заливка / цвет `text/disabled`, `text/inverse`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
+- `meta`: заливка / цвет `text/disabled`, `text/inverse`, `text/inverse-secondary`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
+- `icon trailing`: высота `icon/size/md`; ширина `icon/size/md`.
+- `remove`: высота `icon/size/md`, `icon/size/sm`; ширина `icon/size/md`, `icon/size/sm`.
+- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-inner`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`, `radius/sm`.
 - Min / max корня: maxWidth 240 size/chip/max.
-- Значений без переменной: 48 (напр. `hit area · web:w=84`, `hit area · web:h=32`, `hit area · web:w=82`, `hit area · web:w=88`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 48 (напр. `hit area · web:w=80`, `hit area · web:h=32`, `hit area · web:w=78`, `hit area · web:w=97`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -94,7 +97,7 @@
 ## 12. Figma projection
 - Набор `Chip`, вариантов 20 из 20; оси: Size, Selected, State.
 - Борда: «Chip — борда · шаблон v3», разделов 12.
-- Описание: 1323 знаков, разделы: Status: Level: Чип: Когда использовать: Правила: A11y: Поиск: Legacy: Selected (18. Status dot (18.
+- Описание: 1589 знаков, разделы: Status: Level: Чип: Когда использовать: Правила: A11y: Поиск: Legacy: Размеры (01. Selected (18. Status dot (18.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Chip`), Vue `packages/vue/src/DsChip.vue`, CSS `claude-ds/components/Chip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -103,7 +106,7 @@
 - Props: `size`: s | m; `selected`: boolean; `label`: string или слот; `meta`: boolean = false; `metaText`: string или слот; `icon`: boolean = false; `remove`: boolean = false; `trailingIcon`: boolean = false; `statusDot`: boolean = false.
 - Состояния (Default, Hover, Pressed, Disabled, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 192 @label` числом (корень — `size/chip/max`).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

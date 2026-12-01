@@ -1,10 +1,10 @@
-# Scrollbar — контракт (2026-11-26)
+# Scrollbar — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Scrollbar`. Status: beta. Level: unknown.
+- Набор: `Scrollbar`. Status: beta. Level: atom.
 - Figma: Components, страница «Scrollbar» (`367:1043`), набор `149:1690`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -76,7 +76,7 @@
 - Props: `orientation`: vertical | horizontal.
 - Состояния (Default, Hover, Dragging) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

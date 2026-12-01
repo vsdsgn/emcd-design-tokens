@@ -1,10 +1,10 @@
-# Step progress — контракт (2026-11-26)
+# Step progress — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Step progress`. Status: beta. Level: unknown.
+- Набор: `Step progress`. Status: beta. Level: molecule.
 - Figma: Components, страница «Step progress» (`367:994`), набор `149:1939`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -69,7 +69,7 @@
 - Vue: `<DsStepProgress>`; Flutter: `DsStepProgress`.
 - Props: `count`: 3 | 4 | 5 | 6 | 7; `step`: 1 | 2 | 3 | 4 | 5 | 6 | 7.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

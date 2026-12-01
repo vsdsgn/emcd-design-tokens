@@ -1,10 +1,10 @@
-# Table header cell — контракт (2026-11-26)
+# Table header cell — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Table header cell`. Status: beta. Level: unknown.
+- Набор: `Table header cell`. Status: beta. Level: molecule.
 - Figma: Components, страница «Table header cell» (`2093:1270`), набор `62:67`. Платформы: Web, Mobile web, iOS, Android.
 - Часть Table (страница «Table», молекула). Вне таблицы не используется.
 
@@ -28,7 +28,7 @@
 - Корень: высота `size/table/header`, отступы `space/12`, зазор `space/4`, min-width `size/table-cell/min`, ширина — по колонке.
 - `label` — Align=Start: по содержимому, стрелка сортировки сразу после подписи (16.11, по продукту); Align=End: Fill с выравниванием к концу; `type/label/md/*`, `font-weight/medium`; стрелка сортировки, иконки фильтра и info (Show filter / Show info).
 - Служебные: `state layer` (`state/layer` × `state/hover` / `state/pressed`), `focus ring` (внутри ячейки), зоны `hit area · web` / `· app`, `safe area · outer`; `skeleton` (`skeleton/base`, `radius/chip`).
-- Вложено: `Checkbox` ×20, иконки ×54.
+- Вложено: `Checkbox` ×20, иконки ×36.
 - Служебные слои (вариантов из 20): кольцо фокуса 20 · зона Web 20 · зона касания 20 · безопасное поле 20.
 
 ## 4. States
@@ -57,10 +57,9 @@
 | Focus ring | булево | выкл | 20 из 20 · служебное |
 | Show hit area | булево | выкл | 20 из 20 · служебное |
 | Safe margin | булево | выкл | 20 из 20 · служебное |
-| Show filter | булево | выкл | 18 из 20 |
 | Show info | булево | выкл | 18 из 20 |
-| Sortable | булево | вкл | 6 из 20 |
 | Select all | булево | выкл | 20 из 20 |
+| Focus ring · info | булево | выкл | 18 из 20 |
 
 - Label — текст заголовка (по умолчанию «Сумма»); Focus ring, Show hit area, Safe margin — служебные; Show filter, Show info — нет у Skeleton.
 
@@ -82,13 +81,15 @@
 - Клавиатура: Tab — по сортируемым заголовкам, Enter / Space — сменить сортировку.
 
 ## 10. Tokens
-- `корень`: интервал `space/4`; высота `size/table/header`; мин. ширина `size/table-cell/min`; отступы `space/12`.
+- `корень`: интервал `space/4`; высота `size/row/min`; мин. ширина `size/table-cell/min`; отступы `space/12`.
 - `select all`: maxw `size/field/max`.
+- `sort`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `label`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `info icon`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`.
-- Служебные слои (общие правила — `service-layers.md`): `focus ring`: обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
+- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
 - Min / max корня: minWidth 80 size/table-cell/min.
-- Значений без переменной: 60 (напр. `(root):w=160`, `hit area · web:w=160`, `hit area · web:h=44`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 60 (напр. `(root):w=160`, `hit area · web:w=160`, `hit area · web:h=40`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -97,16 +98,16 @@
 ## 12. Figma projection
 - Набор `Table header cell`, вариантов 20 из 24; оси: Align, Sort, State.
 - Борда: «Table header cell — борда · шаблон v3», разделов 12.
-- Описание: 1608 знаков, разделы: Status: Level: Правила: Длинный текст: A11y: Часть Table. Поиск: Legacy: Когда использовать: Матрица: Sortable (18. Select all (22.
+- Описание: 1943 знаков, разделы: Status: Level: Правила: Длинный текст: A11y: Часть Table. Поиск: Legacy: Когда использовать: Матрица: Иконки: Select all (22.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableHeaderCell`), Vue `packages/vue/src/DsTableHeaderCell.vue`, CSS `claude-ds/components/TableHeaderCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTableHeaderCell>`; Flutter: `DsTableHeaderCell`.
-- Props: `align`: start | end; `sort`: none | ascending | descending; `label`: string или слот; `showFilter`: boolean = false; `showInfo`: boolean = false; `sortable`: boolean = true; `selectAll`: boolean = false.
+- Props: `align`: start | end; `sort`: none | ascending | descending; `label`: string или слот; `showInfo`: boolean = false; `selectAll`: boolean = false; `focusRingInfo`: boolean = false.
 - Состояния (Skeleton, Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

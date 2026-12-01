@@ -1,10 +1,10 @@
-# Chart metric — контракт (2026-11-26)
+# Chart metric — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Chart metric`. Status: beta. Level: unknown.
+- Набор: `Chart metric`. Status: beta. Level: molecule.
 - Figma: Components, страница «Chart metric» (`1012:19`), набор `101:1011`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -93,7 +93,7 @@
 - Props: `tone`: default | danger | warning | success; `label`: string или слот; `value`: string или слот; `icon`: boolean = false; `unit`: string или слот; `showUnit`: boolean = false.
 - Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 228, value 228).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

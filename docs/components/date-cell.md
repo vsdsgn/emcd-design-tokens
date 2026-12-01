@@ -1,10 +1,10 @@
-# Date cell — контракт (2026-11-26)
+# Date cell — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Date cell`. Status: beta. Level: unknown.
+- Набор: `Date cell`. Status: beta. Level: atom.
 - Figma: Components, страница «Date cell» (`1012:7`), набор `169:1370`. Платформы: Web, Mobile web, iOS, Android.
 - Атом сетки Calendar; вне Calendar не используется.
 
@@ -89,7 +89,7 @@
 - Props: `day`: string или слот.
 - Состояния (Default, Hover, Today, Selected, Range start, Range middle, Range end, Outside, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

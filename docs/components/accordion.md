@@ -1,10 +1,10 @@
-# Accordion — контракт (2026-11-26)
+# Accordion — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Accordion`. Status: beta. Level: unknown.
+- Набор: `Accordion`. Status: beta. Level: molecule.
 - Figma: Components, страница «Accordion» (`367:105`), набор `107:1266`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -102,7 +102,7 @@
 - Props: `size`: l | m; `open`: boolean; `label`: string или слот; `divider`: boolean = true; `content`: string или слот.
 - Состояния (Default, Hover, Skeleton, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Avatar group — контракт (2026-11-26)
+# Avatar group — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Avatar group`. Status: beta. Level: unknown.
+- Набор: `Avatar group`. Status: beta. Level: molecule.
 - Figma: Components, страница «Avatar group» (`1012:5`), набор `108:1379`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -90,7 +90,7 @@
 - Vue: `<DsAvatarGroup>`; Flutter: `DsAvatarGroup`.
 - Props: `type`: person | coin; `size`: xs | m | l | s; `count`: 4 | 2 | 3; `more`: boolean; `showMore`: boolean = false; `moreText`: string или слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: отрицательный зазор −4 / −6 / −8 (нахлёст аватаров).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

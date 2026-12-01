@@ -1,11 +1,11 @@
-# Status bar — контракт · draft (2026-11-26)
+# Status bar — контракт · draft (2026-12-01)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
 При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
 
 ## 1. Identity
-- Набор: `Status bar`. Status: draft. Level: unknown.
+- Набор: `Status bar`. Status: draft. Level: atom.
 - Figma: Components, страница «Status bar» (`2385:2`), компонент `2385:3`.
 
 ## 2. Intent
@@ -88,7 +88,7 @@
 - Vue: `<DsStatusBar>`; Flutter: `DsStatusBar`.
 - Props: `caption`: string или слот; `showCaption`: boolean = true; `showLegend`: boolean = true; `dangerValue`: string или слот; `showDanger`: boolean = true; `warningValue`: string или слот; `showWarning`: boolean = true; `successValue`: string или слот; `showSuccess`: boolean = true; `neutralValue`: string или слот; `showNeutral`: boolean = true; `track`: string или слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - RAW: `segment · Danger:r=4`, `segment · Warning:r=4`, `segment · Success:r=4`, `segment · Neutral:r=4`

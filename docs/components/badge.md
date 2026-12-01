@@ -1,10 +1,10 @@
-# Badge — контракт (2026-11-26)
+# Badge — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Badge`. Status: beta. Level: unknown.
+- Набор: `Badge`. Status: beta. Level: atom.
 - Figma: Components, страница «Badge» (`366:6`), набор `44:255`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -89,7 +89,7 @@
 - Props: `size`: s | m | l | xs; `tone`: neutral | accent | success | warning | danger; `style`: subtle | solid; `content`: text | number; `label`: string или слот; `icon`: boolean = false; `value`: string или слот.
 - Состояния (Skeleton, Default) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 112 @label` числом (корень — `size/badge/max`).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Sidebar — контракт (2026-11-26)
+# Sidebar — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Sidebar`. Status: beta. Level: unknown.
+- Набор: `Sidebar`. Status: beta. Level: organism.
 - Figma: Components, страница «Navigation» (`366:3392`), набор `66:370`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Navigation», организм. Слоты Header (логотип), Nav (Nav item), Footer (настройки, профиль); промо-карточка — вложенный Promo card (свойство Promo). Служебных слоёв у корня нет.
 
@@ -28,8 +28,8 @@
 - `promo` — Promo card Size=S с картинкой (Show media = On): `surface/level-1`, `radius/container`, отступ `space/16`, обводка `border/subtle`.
 - Nav (зазор `space/4`): Nav item (`size/row/compact`, `radius/control`); `divider` — линия `border/subtle` между группами.
 - Footer (зазор `space/4`): Nav item настроек и `account` — ряд (заливка `surface/level-2`, `radius/control`, отступ и зазор `space/8`): Avatar M, имя (`type/label/md`, `text/primary`, усечение), ссылка «Профиль» (`type/label/sm`, `text/accent`), шеврон вниз; при Collapsed=On — только Avatar.
-- Вложено: `Button` ×2, `Nav item` ×14, `Promo card` ×1, `Avatar` ×2, иконки ×1.
-- Служебные слои (вариантов из 2): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `logo/Brand logo` ×4, `Button` ×2, `Nav item` ×21, `Promo card` ×3, `_List row` ×2, `_Sidebar avatar trigger` ×1, `Icon button` ×1, иконки ×6, `_Sidebar nav item` ×12.
+- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Контейнер: своих состояний нет; Hover / Pressed / Selected / Focus — у вложенных Nav item и Promo card.
@@ -43,17 +43,18 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Collapsed | Off · On | Off |
+| Layout | Sidebar · Fullscreen · Full | — |
 
-Матрица полная: 2 вариантов.
+Матрица: 4 из 6.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Header | слот | — | 2 из 2 |
-| Nav | слот | — | 2 из 2 |
-| Footer | слот | — | 2 из 2 |
-| Promo | булево | вкл | 1 из 2 |
+| Header | слот | — | 3 из 4 |
+| Nav | слот | — | 3 из 4 |
+| Footer | слот | — | 3 из 4 |
+| Promo | булево | вкл | 2 из 4 |
 
 - Header, Nav, Footer — слоты; Promo — по умолчанию On (привязано к Collapsed=Off).
 - Текстовых свойств нет: тексты — во вложенных Nav item и Promo card.
@@ -82,41 +83,58 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Nav item.
 
 ## 10. Tokens
-- `корень`: эффект `material/regular/blur`; заливка / цвет `material/regular/fill`; интервал `space/8`; отступы `space/12`; радиус `radius/container`; обводка `edge/hairline`; ширина `size/sidebar/collapsed`, `size/sidebar/expanded`.
-- `Header`: интервал `space/12`; отступы `space/12`.
+- `корень`: эффект `material/regular/blur`; заливка / цвет `material/regular/fill`; интервал `space/8`; отступы `space/12`; радиус `radius/container`; обводка `edge/hairline`; толщина обводки `border/width/default`; ширина `size/sidebar/collapsed`, `size/sidebar/expanded`.
+- `Header`: интервал `space/12`; отступы `space/12`, `space/20`.
 - `brand`: отступы `space/12`, `space/4`.
-- `logo (placeholder)`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
-- `language`: заливка / цвет `action/secondary/default`; интервал `space/2`; высота `control/height/xs`; отступы `space/4`; радиус `radius/control-sm`.
-- `cta`: заливка / цвет `action/primary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/control-sm`.
+- `logo`: интервал `space/12`.
+- `language`: заливка / цвет `action/secondary/default`, `surface/level-2`; интервал `space/2`; высота `control/height/xs`; отступы `space/10`, `space/4`; радиус `radius/control-xs`.
 - `Nav`: интервал `space/2`.
-- `Nav item`: заливка / цвет `action/secondary/default`; интервал `space/12`, `space/8`; высота `size/row/compact`; отступы `space/6`; радиус `radius/control`; ширина `size/row/compact`.
+- `Nav item`: заливка / цвет `action/secondary/default`; интервал `space/12`, `space/8`; высота `control/height/md`; отступы `space/6`, `space/8`; радиус `radius/control`; ширина `size/row/compact`.
 - `divider`: отступы `space/6`, `space/8`.
-- `Rectangle`: заливка / цвет `border/subtle`.
-- `promo`: заливка / цвет `surface/level-1`; интервал `space/8`; отступы `space/16`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
-- `Footer`: интервал `space/4`.
-- `account`: заливка / цвет `surface/level-2`; интервал `space/8`; отступы `space/8`; радиус `radius/control`.
-- `avatar`: высота `size/media/lg`; ширина `size/media/lg`.
-- `name`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `link`: заливка / цвет `text/accent`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
-- `chevron`: высота `icon/size/md`; ширина `icon/size/md`.
-- Значений без переменной: 2 (напр. `(root):h=800`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `line`: заливка / цвет `border/subtle`; высота `border/width/default`.
+- `promo`: заливка / цвет `surface/level-1`; интервал `space/8`; отступы `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `Footer`: интервал `space/12`, `space/4`; отступы `space/16`, `space/8`.
+- `account`: заливка / цвет `surface/level-2`; интервал `space/12`; отступы `space/8`; радиус `radius/control`.
+- `close`: интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
+- `Navbar wrapper`: заливка / цвет `surface/level-1`; отступы `space/12`; радиус `radius/container`; обводка `edge/hairline`; толщина обводки `border/width/default`.
+- `platform`: заливка / цвет `surface/level-2`; отступы `space/4`, `space/6`; радиус `radius/control-xs`.
+- `RU`: заливка / цвет `text/primary`; типографика `font/family/text`, `type/label/sm`.
+- `Balance`: интервал `space/4`; отступы `space/12`, `space/20`, `space/24`.
+- `Баланс`: заливка / цвет `text/tertiary`; типографика `font/family/text`, `type/label/sm`.
+- `Value`: интервал `space/4`.
+- `$`: заливка / цвет `text/primary`; типографика `font/family/display`, `type/heading/md`.
+- `123 456`: заливка / цвет `text/primary`; типографика `font/family/display`, `type/display/md`.
+- `.78`: заливка / цвет `text/tertiary`; типографика `font/family/display`, `type/heading/md`.
+- `Скрыть баланс`: заливка / цвет `text/accent`; типографика `font/family/text`, `type/label/sm`.
+- `Hotkeys`: интервал `space/16`; отступы `space/12`, `space/20`, `space/24`.
+- `Circle button`: заливка / цвет `surface/level-2`; радиус `radius/full`.
+- `Primary navigation`: интервал `space/4`; отступы `space/10`.
+- `Divider`: отступы `space/16`.
+- `Rectangle`: заливка / цвет `surface/level-3`.
+- `Secondary navigation`: интервал `space/4`; отступы `space/10`.
+- `Account`: заливка / цвет `surface/level-2`; интервал `space/4`; отступы `space/8`; радиус `radius/control`.
+- `icon`: отступы `space/4`.
+- `Text`: отступы `space/6`, `space/8`.
+- `Alexandrewang`: заливка / цвет `text/primary`; типографика `font/family/text`, `type/label/lg`.
+- `Профиль`: заливка / цвет `text/accent`; типографика `font/family/text`, `type/label/sm`.
+- Значений без переменной: 10 (напр. `(root):h=800`, `(root):w=375`, `(root):h=812`, `actions:gap=8`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Только Web: Expanded и шире — Collapsed=Off, Medium — Collapsed=On.
 - Compact (App, мобильный веб) — Tab bar.
 
 ## 12. Figma projection
-- Набор `Sidebar`, вариантов 2 из 2; оси: Collapsed.
-- Борда: «Sidebar — борда · шаблон v3», разделов 12.
-- Описание: 1365 знаков, разделы: Status: Level: Сайдбар: Слоты: Правила: A11y: Когда использовать: Expressive: Поиск: Legacy: Expressive (привязано): Шапка и низ (17.
+- Набор `Sidebar`, вариантов 4 из 6; оси: Collapsed, Layout.
+- Борда: «Sidebar — борда · шаблон v3», разделов 11.
+- Описание: 2421 знаков, разделы: Status: Level: Сайдбар: Слоты: Правила: A11y: Когда использовать: Expressive: Поиск: Legacy: Expressive (привязано): Шапка и низ (17.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Sidebar`), Vue `packages/vue/src/DsSidebar.vue`, CSS `claude-ds/components/Sidebar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSidebar>`; Flutter: `DsSidebar`.
-- Props: `collapsed`: boolean; `header`: string или слот; `nav`: string или слот; `footer`: string или слот; `promo`: boolean = true.
+- Props: `collapsed`: boolean; `layout`: sidebar | fullscreen | full; `header`: string или слот; `nav`: string или слот; `footer`: string или слот; `promo`: boolean = true.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — высота 800 корня — числом (образец).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

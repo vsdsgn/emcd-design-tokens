@@ -1,10 +1,10 @@
-# Date range field — контракт (2026-11-26)
+# Date range field — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Date range field`. Status: beta. Level: unknown.
+- Набор: `Date range field`. Status: beta. Level: molecule.
 - Figma: Components, страница «Date range field» (`1611:4`), набор `1611:115`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -89,7 +89,7 @@
 - Props: нет.
 - Состояния (Default, Focus, Filled, Error, Disabled, Hover, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

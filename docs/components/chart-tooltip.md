@@ -1,10 +1,10 @@
-# Chart tooltip — контракт (2026-11-26)
+# Chart tooltip — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Chart tooltip`. Status: beta. Level: unknown.
+- Набор: `Chart tooltip`. Status: beta. Level: molecule.
 - Figma: Components, страница «Chart tooltip» (`1012:18`), набор `101:974`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -21,7 +21,7 @@
 - Корень — карточка: `surface/raised`, обводка `border/default` (`border/width/default`, как у всех тултипов), `radius/sm`, тени `shadow/ambient` + `shadow/key`, отступы `space/10` / `space/12`, зазор `space/6`; ширина min `size/chart-tooltip/min` (168), max `size/tooltip/max` (320).
 - `header` (по краям) — `date wrap` (`date`, отступ справа `space/16` — минимальный зазор) и `time`, оба `text/tertiary`, `type/body/sm`; скрывается свойством Show date.
 - `row 1`…`row 4` (по краям): `label` (Legend swatch `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium.
-- Вложено: `Legend swatch` ×10.
+- Вложено: `Marker` ×10.
 - Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -42,6 +42,9 @@
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
 | Show date | булево | вкл | 4 из 4 |
+| Show more | булево | выкл | 4 из 4 |
+| More | текст | «+2» | 4 из 4 |
+| Show fiat | булево | вкл | 4 из 4 |
 
 ## 6. Content / slots
 - Дата и время — в формате локали; значения — число с единицей, выравнивание по концу строки.
@@ -61,20 +64,25 @@
 - Серия не только цветом маркера: название серии всегда текстом.
 
 ## 10. Tokens
-- `корень`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/raised`; интервал `space/6`; maxw `size/tooltip/max`; мин. ширина `size/chart-tooltip/min`; отступы `space/10`, `space/12`; радиус `radius/sm`; обводка `border/default`; толщина обводки `border/width/default`.
-- `header`: интервал `space/16`.
-- `date wrap`: отступы `space/16`.
-- `date`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
-- `time`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/12`; maxw `size/tooltip/max`; мин. ширина `size/chart-tooltip/min`; отступы `space/12`; радиус `radius/sm`; обводка `border/default`; толщина обводки `border/width/default`.
 - `row 1`: интервал `space/8`.
 - `label`: интервал `space/8`; отступы `space/16`.
 - `swatch`: высота `size/legend-swatch`; ширина `size/legend-swatch`.
-- `series`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `series`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `unit`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `fiat value`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `more`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `divider`: заливка / цвет `border/subtle`; высота `border/width/default`.
+- `header`: интервал `space/16`.
+- `date wrap`: отступы `space/16`.
+- `date`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- `time`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `row 2`: интервал `space/8`.
 - `row 3`: интервал `space/8`.
 - `row 4`: интервал `space/8`.
 - Min / max корня: minWidth 168 size/chart-tooltip/min, maxWidth 320 size/tooltip/max.
+- Значений без переменной: 20 (напр. `row 1 group:gap=2`, `fiat:p=20`, `row 2 group:gap=2`, `row 3 group:gap=2`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -82,16 +90,16 @@
 ## 12. Figma projection
 - Набор `Chart tooltip`, вариантов 4 из 4; оси: Rows.
 - Борда: «Chart tooltip — борда · шаблон v3», разделов 12.
-- Описание: 714 знаков, разделы: Status: Level: Тултип точки графика: Когда использовать: Правила: A11y:
+- Описание: 1107 знаков, разделы: Status: Level: Тултип точки графика: Когда использовать: Правила: A11y: 01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartTooltip`), Vue `packages/vue/src/DsChartTooltip.vue`, CSS `claude-ds/components/ChartTooltip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartTooltip>`; Flutter: `DsChartTooltip`.
-- Props: `rows`: 1 | 2 | 3 | 4; `showDate`: boolean = true.
+- Props: `rows`: 1 | 2 | 3 | 4; `showDate`: boolean = true; `showMore`: boolean = false; `more`: string или слот; `showFiat`: boolean = true.
 - `rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

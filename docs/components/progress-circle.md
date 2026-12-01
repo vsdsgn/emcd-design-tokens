@@ -1,10 +1,10 @@
-# Progress circle — контракт (2026-11-26)
+# Progress circle — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Progress circle`. Status: beta. Level: unknown.
+- Набор: `Progress circle`. Status: beta. Level: atom.
 - Figma: Components, страница «Progress circle» (`2093:1268`), набор `56:388`. Платформы: Web, Mobile web, iOS, Android.
 - Лежит на странице Progress.
 
@@ -69,7 +69,7 @@
 - `track`: заливка / цвет `control/track`, `icon/primary`; высота `icon/size/control`, `icon/size/lg`, `icon/size/sm`, `size/progress-circle/lg`, `size/progress-circle/md`, `size/progress-circle/sm`; обводка `control/track`; толщина обводки `border/width/strong`; ширина `icon/size/control`, `icon/size/lg`, `icon/size/sm`, `size/progress-circle/lg`, `size/progress-circle/md`, `size/progress-circle/sm`.
 - `fill`: заливка / цвет `control/checked`; высота `size/progress-circle/lg`, `size/progress-circle/md`, `size/progress-circle/sm`; ширина `size/progress-circle/lg`, `size/progress-circle/md`, `size/progress-circle/sm`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`, `type/body/sm`.
-- `arc`: заливка / цвет `icon/primary`.
+- `arc`: заливка / цвет `icon/accent`.
 - `progress`: обводка `control/checked`; толщина обводки `border/width/strong`.
 - Значений без переменной: 3 (напр. `track:o=0.2`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -78,8 +78,8 @@
 
 ## 12. Figma projection
 - Набор `Progress circle`, вариантов 16 из 90; оси: Mode, Size, Progress.
-- Борда: «Progress circle — борда · шаблон v3», разделов 11.
-- Описание: 1314 знаков, разделы: Status: Level: Mode: Круговой прогресс: S 24 — A11y: Поиск: Legacy: Motion: Когда использовать: Правила:
+- Борда: «Progress circle — борда · шаблон v3», разделов 12.
+- Описание: 1382 знаков, разделы: Status: Level: Mode: Круговой прогресс: XS 16 · S 20 · M 24 — A11y: Поиск: Legacy: Motion: Когда использовать: Правила:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -87,7 +87,7 @@
 - Vue: `<DsProgressCircle>`; Flutter: `DsProgressCircle`.
 - Props: `mode`: determinate | indeterminate | timer; `size`: m | l | xl | xs | s; `progress`:  | 100 | 75 | 50 | 25 | 0; `value`: string или слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

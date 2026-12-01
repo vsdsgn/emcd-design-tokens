@@ -1,10 +1,10 @@
-# Icon button — контракт (2026-11-26)
+# Icon button — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Icon button`. Status: beta. Level: unknown.
+- Набор: `Icon button`. Status: beta. Level: atom.
 - Figma: Components, страница «Icon button» (`301:2237`), набор `301:4958`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -98,7 +98,7 @@
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 - `label` → `aria-label` и текст тултипа; `icon` — слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `minWidth 58 @tooltip` числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

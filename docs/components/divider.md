@@ -1,10 +1,10 @@
-# Divider — контракт (2026-11-26)
+# Divider — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Divider`. Status: beta. Level: unknown.
+- Набор: `Divider`. Status: beta. Level: atom.
 - Figma: Components, страница «Divider» (`367:164`), набор `107:1275`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -81,7 +81,7 @@
 - Vue: `<DsDivider>`; Flutter: `DsDivider`.
 - Props: `orientation`: horizontal | vertical; `label`: boolean; `style`: solid | dotted; `labelText`: string или слот.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,10 +1,10 @@
-# Checkbox — контракт (2026-11-26)
+# Checkbox — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Checkbox`. Status: beta. Level: unknown.
+- Набор: `Checkbox`. Status: beta. Level: atom.
 - Figma: Components, страница «Checkbox» (`320:11`), набор `320:700`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -84,7 +84,7 @@
 - Props: `status`: off | on | indeterminate; `tone`: default | danger; `size`: m | s; `controlPosition`: start | end.
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 436 @label` числом в базе — ждёт токена `size/*`.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

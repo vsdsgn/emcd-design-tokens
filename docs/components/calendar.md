@@ -1,10 +1,10 @@
-# Calendar — контракт (2026-11-26)
+# Calendar — контракт (2026-12-01)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Calendar`. Status: beta. Level: unknown.
+- Набор: `Calendar`. Status: beta. Level: organism.
 - Figma: Components, страница «Calendar» (`355:2079`), набор `169:1713`. Платформы: Web, Mobile web, iOS, Android.
 - Organism; источник — сетка периода Monitoring (PeriodGrid). Собран из Icon button (листание месяцев) и Date cell (дни).
 
@@ -97,7 +97,7 @@
 - Vue: `<DsCalendar>`; Flutter: `DsCalendar`.
 - Props: `mode`: single | range.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).
