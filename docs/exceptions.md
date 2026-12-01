@@ -26,11 +26,13 @@
 | Межбуквенный −1 % (−0,24 / −0,2 px в коде) | Modal, Page header, Stat card, Empty state, Tab, Code cell, `_List row` / List item (Content=Big value) | приходит из текстового стиля (Heading / Display), не из слоя | 2027-05-30 |
 | Радиус 1 / 1.5 у индикатора Tab | Tab (индикатор активной вкладки: толщина 2 и 3 у Page) | физика: радиус = половина толщины индикатора | 2026-12-06 |
 | Радиусы бейджа сети у Coin 3.5 · 4.5 · 5.5 · 7 · 9 | Coin, слой `network` (по размерам XS–XL) | формула: круг, радиус = размер / 2 | 2027-05-06 |
-| `maxWidth` текстового слоя числом (подписи Badge 112, `_Selection control` 436 и др.) | текстовые слои `label` / `description` внутри наборов | Plugin API не привязывает `maxWidth` текстового слоя («invalid field for text node»); значение равно токену `size/*` корня минус отступы и сверяется аудитом; привязка — когда подпись получит фрейм-обёртку | 2027-05-13 |
+| `maxWidth` текстового слоя числом (подписи Badge 112, `_Selection control` 436, Key-value row key / value 200, Chart metric label / value / unit 228 и др.) | текстовые слои `label` / `description` внутри наборов | Plugin API не привязывает `maxWidth` текстового слоя («invalid field for text node»); значение равно токену `size/*` корня минус отступы и сверяется аудитом; привязка — когда подпись получит фрейм-обёртку | 2027-05-13 |
 | `maxWidth` 248 | Stat card, слой `delta row` | формула: `size/card/min` 280 − 2 × отступ 16 | 2027-05-13 |
 | Прозрачность слоя числом: 0.2 и заливка 0.12 (Progress circle, бывший Spinner, слой `track` в Mode=Indeterminate), 0.5 (Code cell `digit` в Empty / Focus), 0.24 (`halo` в Chart plot и Chart crosshair), 0.72 (Tooltip tour, `step`), 0.35 / 0.45 (Chart plot: `bar` в Hover, `area`) | перечисленные слои | временно: семантических токенов прозрачности в Foundations нет; вопрос о шкале `opacity/*` — в парковке OPEN-QUESTIONS | 2026-12-13 |
 | Ширина / высота образца на корне числом (длина линии, длина дорожки, размер заглушки, область графика, высота панели) | Divider, Scrollbar, Skeleton, Chart crosshair, Chart plot, Sidebar, Side panel | образец: реальный размер задаёт родитель или данные, в коде значения нет | 2027-05-13 |
 | Ширина выбранной точки 16 | `_Page dot` (Selected), Page indicator | формула: капсула = 2 × размер точки 8 | 2027-05-16 |
+
+| Пунктир 1 / 3 у Leader | Key-value row, слой `leader` | Plugin API не привязывает dashPattern к переменной; толщина — `border/width/default` | 2027-06-01 |
 
 ## История
 
@@ -44,3 +46,4 @@
 - 2026-11-15 — Overlay удалён (затемнение — токен `surface/overlay`), у Chart card нет оси Type и слоя `track` (форма — вложенный Chart plot): убраны из строки образцов.
 - 2026-11-30 — сверка разработчика 27.11, раздел 3: `scripts/figma/bind-numbers.plugin.js` привязал 720 значений к существующим токенам (иконки, точки, линии 1 px, медиа); заведены 13 токенов (`icon/size/2xs|xs`, `size/toggle-knob/*`, `size/caret/width`, `size/code-cell/*-width`, `chart/halo|band|grid/dash|opacity/*`) — привязка после Publish Foundations тем же скриптом; остаток — строки выше.
 - 2026-11-30 (вечер) — сверка разработчика 30.11: каретка — радиус 1 в ту же строку; Tab — радиус 1.5 у Page; межбуквенный у `_List row` Big value; Spinner → Progress circle. Новые токены второй пачки (`size/tooltip/arrow-*`, `size/dropdown-panel/width`, `size/date-range/presets`, `size/top-bar/height`, `state/disabled`) — привязка `bind-numbers.plugin.js` после Publish Foundations.
+- 2026-12-01 — вопросы разработчика: maxWidth Key-value row 200 и Chart metric 228 — в строку maxWidth; пунктир Leader 1 / 3 — новая строка (толщина привязана).
