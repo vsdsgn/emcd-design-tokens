@@ -20,3 +20,10 @@
 4. Навигация: Top bar (48 mobile web), Page header, Sidebar ✓ (Full), Tab bar ✓.
 5. Недостающее из legacy: курсоры, Text comp, Divider с текстом, Stepper vertical, PeriodGrid / TimePicker, Face ID / Permission alert, amount slider, bottom sheet menu / filter, полноэкранный Status screen, Date range panel на два месяца, виджет суммы со stacked-полосой.
 Каждый шаг: реплика 1:1 рядом с legacy в той же теме → токены → строка в таблице v3 обновлена → Publish.
+
+## Badge — перенос 1:1 (01.12)
+- Legacy: base badge sm 20 / r6 / px8 / 12-18; md 24 / r7 / px10 / 14-21; lg 36 / r10 / px14 / 14-21; обводка белый 7 %. base badge counter 16, пилюля, 10/16 SemiBold. base badge status — точка 8.
+- Сделано: S радиус 4 → 6 (radius/control-xs); L радиус 8 → 10 (radius/control-sm); Number — пилюля radius/full, текст 10 (overline), Medium (полужирного в шкале нет).
+- Системные отличия: M радиус 7 → 6 (шкала), высота строки 18 / 21 → 16 / 20 (типошкала), SemiBold → Medium.
+- Ждёт решения: L 32 → 36 и отступ 12 → 14 (существующий токен size/badge-height/lg; space/14 нет).
+- Три legacy-бейджа = один Badge (Text / Number / Size L); eraseble / coin / next → Chip; status → Status.
