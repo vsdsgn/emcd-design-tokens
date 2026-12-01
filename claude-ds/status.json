@@ -64,7 +64,7 @@
     "StatusSummary": "beta",
     "Suggest": "beta",
     "Tab": "beta",
-    "TabBar": "beta",
+    "TabBar": "draft",
     "TabBarItem": "beta",
     "TableCell": "beta",
     "TableHeaderCell": "beta",
@@ -77,6 +77,12 @@
     "TopBar": "beta",
     "Transaction": "beta",
     "ChartAxis": "draft",
-    "ChartGauge": "draft"
+    "ChartGauge": "draft",
+    "Cursor": "draft",
+    "TextBlock": "draft",
+    "StepperVertical": "draft",
+    "PeriodGrid": "draft",
+    "StackedBarWidget": "draft",
+    "AccountWidget": "draft"
   }
 }
