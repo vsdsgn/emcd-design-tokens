@@ -670,3 +670,5 @@ Monitoring, WL B2B, WL B2C, Web App, legacy DS Web (секция «вся инф
 ## Уровни поверхностей в светлой теме (30.11)
 - Аудит: skeleton/base = цвет L0 и L2 (невидим), surface/sunken светлее фона, Secondary (8 %) на L3 почти сливается. Предложение: skeleton → alpha 8, sunken → neutral/150, Secondary на L3 → 12 % через Surface context. Превью «до / после» — Components, «⚑ Превью переноса из legacy», раздел 3.
 - Стефан 30.11: решать на живых интерфейсах — проверить на пересобранных экранах (Web App, App, Monitoring) в светлой теме, потом править токены.
+
+- [ ] **Top bar — высота по правилам платформ (Стефан 01.12).** Сейчас «как legacy» 48 (ждёт смены `size/top-bar/height` 56 → 48). Дальше — значения по режимам Platform: iOS 44 (UINavigationBar), Android 64 (Top app bar), Mobile web 48, Web — не используется.
