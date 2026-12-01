@@ -55,7 +55,7 @@
 Метод — как у компонентов (L-052): legacy / продукт 1:1 по составу → токены и DS-части внутри → числа из шкал. Раздел «━━ ВИДЖЕТЫ ━━» в Components после организмов.
 1. ✓ 01.12 **Stacked bar widget** — legacy DS Web bar widget horizont («🟠 Bar widget»).
 2. ✓ 01.12 **Account widget** — legacy Account, Main / Trading / Mining («🟠 Account widget»).
-3. Продуктовые виджеты O7 (Geometria Web, Mining Web): StatisticCard, Currency Item, Profile block, AuthorizationWidget, SettingsVerification, TaskCard — найти на экранах общего файла миграции, перенести тем же методом.
+3. Продуктовые виджеты O7 (Geometria Web): ✓ Currency item, ✓ Profile block (01.12); StatisticCard = Promo card L; SettingsVerification — Promo card / Suggest с иллюстрацией (проверить); дальше AuthorizationWidget (Вход / Регистрация / Сброс пароля). TaskCard на экранах не найден.
 4. Кандидаты из инвентаря цели 3 (§6): Fleet summary, Stat strip, Table summary row, Search · With results, Settings matrix, Payout summary.
 5. Затем конструкции (patterns.md) и экраны.
 
