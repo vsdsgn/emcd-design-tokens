@@ -1,6 +1,6 @@
 source,legacy_set,ds2_status,ds2_component,origin,note
-DS Web,baseTextComp / text | description | text with description,кандидат,—,не перенесён,текстовые блоки (заголовок + описание) — паттерн/конструкция
-DS Web,Cursor,кандидат,—,не перенесён,забрать (Стефан 30.11): системные курсоры для Web
+DS Web,baseTextComp / text | description | text with description,кандидат,—,1:1 из legacy (01.12) — Text block (Size M/S × Order),текстовые блоки (заголовок + описание) — паттерн/конструкция
+DS Web,Cursor,кандидат,—,1:1 из legacy (01.12) — Cursor,забрать (Стефан 30.11): системные курсоры для Web
 DS Web,baseAccordion --1.5,перенесён,Accordion,собран заново · вид сверен 01.12,
 DS Web,base avatar / single | group line | with small avatar,перенесён,Avatar / Avatar group,собран заново · вид сверен 01.12,
 DS Web,base coinstack / *,слит,Avatar Type=Coin / Avatar group,слит в DS 2.0,pair vertical — проверить
@@ -13,8 +13,8 @@ DS Web,baseCircleLoader,слит,Progress circle,слит в DS 2.0,
 DS Web,base carousel indicator,перенесён,Page indicator,собран заново · вид сверен 01.12,
 DS Web,baseFocus,слит,слой focus ring,слит в DS 2.0,
 DS Web,baseCheckbox / baseRadio / baseToggle / baseChip,перенесён,Checkbox / Radio / Toggle / Chip,собран заново · вид сверен 01.12,
-DS Web,DateRange.Field | Panel | PeriodPresets | PeriodGrid | TimePicker.Wheel,частично,Date range field / Date range panel / Calendar,1:1 из legacy (01.12) — Date range panel; PeriodGrid / TimePicker — не перенесён,PeriodGrid (месяцы/годы) и TimePicker — кандидаты
-DS Web,base divider layout | base divider text,частично,Divider,собран заново · вид сверен 01.12 · Divider с текстом — не перенесён,Divider с текстом — кандидат
+DS Web,DateRange.Field | Panel | PeriodPresets | PeriodGrid | TimePicker.Wheel,частично,Date range field / Date range panel / Calendar,"1:1 из legacy (01.12) — Date range panel Months=2; Period grid · Desktop / Mobile, Period grid item, Time picker wheel",PeriodGrid (месяцы/годы) и TimePicker — кандидаты
+DS Web,base divider layout | base divider text,частично,Divider,"собран заново · вид сверен 01.12 · «divider text» в legacy — линия без надписи, Divider покрывает",Divider с текстом — кандидат
 DS Web,input,перенесён,Input / _Field base,собран заново · вид сверен 01.12,
 DS Web,List (Left | Content | Right),перенесён,_List row / List item,собран заново · вид сверен 01.12,
 DS Web,base EMCD Logo,есть,логотип в DS 2.0,есть,"уже есть (Стефан 30.11) — проверить, что Sidebar и Top bar его используют"
@@ -34,10 +34,10 @@ DS Web,navigation header / desktop | mobile adaptive,перенесён,Page hea
 DS Web,widget Sidebar (sidebar / default | usa | banner | group header | footer | item),частично,Sidebar / Nav item,1:1 реплика legacy (30.11),кандидат: блок баланса (Hide balance) + быстрые действия + бейджи пунктов «0% Fee» / «New» / счётчик + группы — CHW
 DS Web,surface,слит,Card / _Overlay surface,слит в DS 2.0,
 DS Web,empty state | picture slot | actions,перенесён,Empty state,собран заново · вид сверен 01.12,
-DS Web,Step Symbol | Step Trail | Step Text H/V | Stepper H/V,частично,Step / Step symbol / Step trail,собран заново · вид сверен 01.12 · вертикальный Stepper — не перенесён,вертикальный Stepper и Step Text Vertical — кандидаты
+DS Web,Step Symbol | Step Trail | Step Text H/V | Stepper H/V,частично,Step / Step symbol / Step trail,собран заново · вид сверен 01.12 · Stepper vertical / Step text vertical — 1:1 из legacy (01.12),вертикальный Stepper и Step Text Vertical — кандидаты
 DS Web,multiselect_input | Selectable list item,перенесён,Multiselect / Multiselect option,собран заново · вид сверен 01.12,
 DS App,home indicator | status bar,перенесён,Platform: OS status bar / Home indicator,собран заново · вид сверен 01.12,
-DS App,iOS 26 / Face ID Prompt | Permition Alert,кандидат,—,не перенесён,системные окна iOS на странице Platform
+DS App,iOS 26 / Face ID Prompt | Permition Alert,кандидат,—,"1:1 из legacy (01.12) — iOS Face ID prompt / iOS Permission alert (страница Платформа, цвета системные)",системные окна iOS на странице Platform
 DS App,avatar group line,перенесён,Avatar group,собран заново · вид сверен 01.12,
 DS App,baseProgressCircle,перенесён,Progress circle,собран заново · вид сверен 01.12,
 DS App,Accordion,перенесён,Accordion,собран заново · вид сверен 01.12,
@@ -45,11 +45,11 @@ DS App,Alert,слит,Suggest,1:1 из legacy (01.12),
 DS App,Badge | badge status,перенесён,Badge / Status,1:1 из legacy (01.12) (Badge 01.12),
 DS App,banner-info,перенесён,Suggest,1:1 из legacy (01.12),
 DS App,Button | Links | button small | xsmall,перенесён,Button,собран заново · вид сверен 01.12 · состав как legacy 30.11,
-DS App,bottom sheet menu | Filter bottom sheet,частично,Sheet,собран заново · вид сверен 01.12 · Sheet; меню и фильтр — не перенесён,меню и фильтр в Sheet — кандидаты-конструкции
+DS App,bottom sheet menu | Filter bottom sheet,частично,Sheet,собран заново · вид сверен 01.12 · Sheet Type=Menu совпадает; 6 legacy-вариантов — контент продукта,меню и фильтр в Sheet — кандидаты-конструкции
 DS App,button float,перенесён,Floating button,собран заново · вид сверен 01.12,
 DS App,Notification (Card),перенесён,Notification,собран заново · вид сверен 01.12,
 DS App,toggle | checkbox | radio | Radiogroup,перенесён,Toggle / Checkbox / Radio / Selection group,собран заново · вид сверен 01.12,
-DS App,divider layout | divider text,частично,Divider,собран заново · вид сверен 01.12 · Divider с текстом — не перенесён,Divider с текстом — кандидат
+DS App,divider layout | divider text,частично,Divider,"собран заново · вид сверен 01.12 · «divider text» в legacy — линия без надписи, Divider покрывает",Divider с текстом — кандидат
 DS App,empty state,перенесён,Empty state,собран заново · вид сверен 01.12,
 DS App,informer,перенесён,Toast Layout=Informer,собран заново · вид сверен 01.12,
 DS App,List,перенесён,_List row / List item,собран заново · вид сверен 01.12,
@@ -69,6 +69,6 @@ DS App,tabbar | --2.0-- tabbar,частично,Tab bar / Tab bar item,1:1 ре�
 DS App,ic_tabbar_stage 1 (Home | Workers | Income | Wallet | P2P),кандидат,—,1:1 реплика legacy (30.11),иконки Expressive для таб-бара (Active yes/no)
 DS App,navigation bar | notification | counter | tabs | logo-app-emcd,перенесён,Top bar,собран заново · вид сверен 01.12,logo-app-emcd — вместе с логотипом
 DS App,baseList / sum,перенесён,_List row Content=Big value,собран заново · вид сверен 01.12,
-DS App,Success screen | status screen | sum list item,кандидат,—,не перенесён,экран результата операции (успех / ошибка / ожидание) — конструкция
+DS App,Success screen | status screen | sum list item,кандидат,—,1:1 из legacy (01.12) — Status screen · Fullscreen (3) / · Details (4); sum list item = Key-value row,экран результата операции (успех / ошибка / ожидание) — конструкция
 Icons + symbols,~86 ic-* (интерфейс),кандидат,—,не перенесён (кандидаты в Icons),страница «⚑ Кандидаты из старой DS · выбери» в Icons
 Icons + symbols,ic-info-tooltip | ic-info-tooltip-small,перенесён 30.11,icon/info-tooltip,перенесён 30.11,серая «i» у подписей; замена в компонентах после Publish Icons
