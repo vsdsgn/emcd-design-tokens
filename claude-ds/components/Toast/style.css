@@ -45,9 +45,10 @@
 @media (prefers-reduced-motion: no-preference) { .emcd-toast { animation: emcd-toast-in var(--motion-duration-enter, 240ms) var(--motion-easing-enter, cubic-bezier(0,0,0,1)); } }
 @keyframes emcd-toast-in { from { opacity: 0; transform: translateY(-8px); } }
 .emcd-toast--snack { width: 343px; min-width: 0; align-items: center; gap: var(--space-12, 12px); padding: var(--space-12, 12px) var(--space-16, 16px);
-  border-radius: var(--radius-control, 12px); background: var(--action-inverse-default); color: var(--text-inverse); box-shadow: 0 1px 2px var(--shadow-key), 0 8px 24px -4px var(--shadow-ambient); }
+  border-radius: var(--radius-control, 12px); background: var(--surface-raised); color: var(--text-primary); /* 27.11: светлая плашка surface/raised + border/subtle (было инверсное) */
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle), 0 1px 2px var(--shadow-key), 0 8px 24px -4px var(--shadow-ambient); }
 .emcd-toast--snack .emcd-toast__title { flex: 1; min-width: 0; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.emcd-toast__snack-icon { flex: none; display: inline-flex; width: 20px; height: 20px; color: var(--icon-inverse); }
+.emcd-toast__snack-icon { flex: none; display: inline-flex; width: 20px; height: 20px; color: var(--icon-primary); }
 .emcd-toast__snack-icon svg { width: 100%; height: 100%; }
 .emcd-toast--snack:not(.emcd-toast--neutral) .emcd-toast__snack-icon { color: var(--status-info-solid); }
 .emcd-toast--snack.emcd-toast--success .emcd-toast__snack-icon { color: var(--status-success-solid); }

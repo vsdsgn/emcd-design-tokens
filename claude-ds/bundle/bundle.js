@@ -335,7 +335,7 @@ function SectionHeader({ size = 'm', level = 3, title, caption, showCaption, tra
  *  Больше 4 уровней (или collapsed) — первый · «…» · два последних; «…» — кнопка, открывает Menu со скрытыми уровнями (Esc — закрыть). Разделитель «/» — CSS, скрыт от читалки. */
 /** Slider — 🟠 draft. type: single — значение (steps — число шагов 3 / 5 / 10, точки на треке; labels — подписи шагов) | range — диапазон [от, до] на непрерывной шкале.
  *  value / defaultValue — число (single) или [a, b] (range); onChange(next). format(v) — подпись значения; valueText — своя строка вместо format. Нативные input[type=range]. */
-function Slider({ type = 'single', label, showLabel = true, info, value, defaultValue, onChange, min = 0, max = 100, step, steps, labels = false, format, valueText,
+function Slider({ type = 'single', size = 'm', label, showLabel = true, info, value, defaultValue, onChange, min = 0, max = 100, step, steps, labels = false, format, valueText,
   description, disabled = false, startLabel = 'От', endLabel = 'До', className, ...rest }) {
   const range = type === 'range';
   const st = step ?? (steps ? (max - min) / (steps - 1) : 1);
@@ -350,7 +350,7 @@ function Slider({ type = 'single', label, showLabel = true, info, value, default
   const marks = steps ? Array.from({ length: steps }, (_, i) => min + i * (max - min) / (steps - 1)) : [];
   const input = (v, i, aria) => h('input', { key: i, type: 'range', className: 'emcd-slider__input', min, max, step: st, value: v, disabled, onChange: set(i),
     'aria-label': aria, 'aria-labelledby': aria ? undefined : (showLabel && label ? id : undefined), 'aria-valuetext': fmt(v) });
-  return h('div', { className: cx('emcd-slider', range && 'emcd-slider--range', disabled && 'emcd-slider--disabled', className), style: { '--a': pct(a) / 100, '--b': pct(b) / 100 }, ...rest },
+  return h('div', { className: cx('emcd-slider', size === 's' && 'emcd-slider--s', range && 'emcd-slider--range', disabled && 'emcd-slider--disabled', className), style: { '--a': pct(a) / 100, '--b': pct(b) / 100 }, ...rest },
     (showLabel && label != null) && h('div', { className: 'emcd-slider__head' }, h('span', { id, className: 'emcd-slider__label' }, label, info), h('span', { className: 'emcd-slider__value', 'aria-hidden': true }, shown)),
     h('div', { className: 'emcd-slider__track' }, h('span', { className: 'emcd-slider__fill', 'aria-hidden': true }),
       !range && marks.map((m, i) => h('span', { key: i, className: cx('emcd-slider__dot', m <= cur && 'emcd-slider__dot--on'), style: { left: 'calc(' + pct(m) + '% + ' + (9 - 18 * pct(m) / 100) + 'px)' }, 'aria-hidden': true })),

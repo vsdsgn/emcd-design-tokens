@@ -5,7 +5,7 @@
   --font-display: var(--brand-font-family-display), "Inter", system-ui, sans-serif;
   --font-mono: var(--brand-font-family-mono), "IBM Plex Mono", ui-monospace, monospace;
   --radius-xs: var(--brand-radius-xs); --radius-sm: var(--brand-radius-sm); --radius-control-xs: var(--brand-radius-control-xs);
-  --radius-2xs: var(--brand-radius-2xs); --radius-full: var(--brand-radius-full);
+  --radius-2xs: var(--brand-radius-2xs); --radius-full: var(--brand-radius-full); --radius-lg: var(--brand-radius-lg);
 }
 
 /* Button — 🟡 beta (Figma «🟡 Button»: Type × Tone × Size × State; Loading — свойство).
@@ -117,16 +117,18 @@
 .emcd-badge--skeleton > * { visibility: hidden; }
 
 /* Chip — 🟡 beta (Figma «🟡 Chip»: Size × Selected × State). Радиус — как у контролов, не pill.
+   Размеры (01.12, ближе к legacy): S 32 · r 10 · отступ 8 · gap 4 · 14; M 40 · r 12 · отступ 12 · gap 6 · 16; иконки 20, крестик 16.
    Selected — инверсная белая плашка (19.11); Status dot — точка статуса перед подписью (.emcd-dot, блок Status). */
-.emcd-chip { --h: 32px; --px: 10px; --r: var(--radius-sm, 8px); --bg: transparent; --fg: var(--text-primary); --meta: var(--text-secondary);
+.emcd-chip { --h: var(--control-height-sm, 32px); --px: var(--space-8, 8px); --gap: var(--space-4, 4px); --r: var(--radius-control-sm, 10px); --bg: transparent; --fg: var(--text-primary); --meta: var(--text-secondary);
   --layer: var(--state-layer, var(--text-primary));
-  all: unset; position: relative; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: var(--h); padding: 0 var(--px); border-radius: var(--r); vertical-align: middle;
+  all: unset; position: relative; display: inline-flex; align-items: center; gap: var(--gap); box-sizing: border-box; height: var(--h); padding: 0 var(--px); border-radius: var(--r); vertical-align: middle;
   border: 1px solid var(--control-border-default); background: var(--bg); color: var(--fg);
   font: 500 14px/20px var(--font-sans); max-width: 240px; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: transform var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
-.emcd-chip--m { --h: 40px; --px: 12px; --r: var(--radius-control); }
+.emcd-chip--m { --h: var(--control-height-md, 40px); --px: var(--space-12, 12px); --gap: var(--space-6, 6px); --r: var(--radius-control); font-size: var(--type-label-lg-size, 16px); line-height: var(--type-label-lg-line-height, 24px); }
 .emcd-chip > * { position: relative; z-index: 1; }
-.emcd-chip svg { width: 16px; height: 16px; flex: none; }
+.emcd-chip svg { width: var(--icon-size-md, 20px); height: var(--icon-size-md, 20px); flex: none; }
+.emcd-chip__remove svg { width: var(--icon-size-sm, 16px); height: var(--icon-size-sm, 16px); }
 .emcd-chip__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .emcd-chip__meta { flex: none; color: var(--meta); }
 /* Selected = On — инверсия; слой состояний тоже инверсный */
@@ -226,25 +228,28 @@
 .emcd-toggle:has(input:disabled), .emcd-toggle:has(input:disabled) .emcd-toggle__desc { color: var(--text-disabled); }
 @media (prefers-reduced-motion: reduce) { .emcd-toggle input, .emcd-toggle input::after { transition: none; } }
 
-/* Input — 🟡 beta (Figma «🟡 Input», надстройка над _Field base: Size M 40 · L 48 (XL снят 17.11) × Label position (по умолчанию On border) × State).
+/* Input — 🟡 beta (Figma «🟡 Input», надстройка над _Field base: Size S 40 · M 48 · L 56 (01.12, ближе к legacy) × Label position (по умолчанию On border) × State).
+   S — поиск в Menu / Dropdown panel, компактные фильтры: заливка control/segment-track без рамки в покое (как legacy Search).
    Классы .emcd-field* — общая база поля: её же используют Textarea, Password field, Select. */
-.emcd-field { --h: 40px; --px: 12px; --r: var(--radius-control-sm, 10px); --fs: 14px; --lh: 20px;
+.emcd-field { --h: var(--control-height-lg, 48px); --px: var(--control-padding-x-lg, 16px); --r: var(--radius-control-sm, 10px); --fs: 14px; --lh: 20px; --bg: var(--control-surface-default); --bd: var(--control-border-default);
   --layer: var(--state-layer, var(--text-primary)); --page: var(--surface-level-0, var(--bg-base));
   position: relative; display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 160px; max-width: 480px; }
-.emcd-field--l { --h: 48px; --px: 16px; --r: var(--radius-control); --fs: 16px; --lh: 24px; }
+.emcd-field--s { --h: var(--control-height-md, 40px); --px: var(--control-padding-x-sm, 10px); --bg: var(--control-segment-track); --bd: transparent; }
+.emcd-field--l { --h: var(--control-height-xl, 56px); --px: var(--control-padding-x-lg, 16px); --r: var(--radius-control); --fs: 16px; --lh: 24px; }
 .emcd-field__label { font: 500 14px/20px var(--font-sans); color: var(--text-secondary); }
 /* Label position = On border: короткая подпись в разрыве рамки */
 .emcd-field--on-border .emcd-field__label { position: absolute; z-index: 2; top: -8px; left: calc(var(--px) - 4px); padding: 0 4px; max-width: calc(100% - 2 * var(--px));
   font: 500 12px/16px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  background: linear-gradient(to bottom, var(--page) 50%, var(--control-surface-default) 50%); }
+  background: linear-gradient(to bottom, var(--page) 50%, var(--bg) 50%); }
 .emcd-input { position: relative; display: flex; align-items: center; gap: 6px; min-height: var(--h); box-sizing: border-box; padding: 0 var(--px); border-radius: var(--r);
-  background: var(--control-surface-default); border: 1px solid var(--control-border-default); color: var(--text-primary);
+  background: var(--bg); border: 1px solid var(--bd); color: var(--text-primary);
   transition: border-color var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
 .emcd-input > * { position: relative; z-index: 1; }
 /* Hover — слой состояний 6 % поверх фона поля */
 .emcd-input::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--layer); opacity: 0; pointer-events: none;
   transition: opacity var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
 .emcd-input:hover { border-color: var(--control-border-hover, var(--control-border-default)); }
+.emcd-field--s .emcd-input:not(:hover):not(:focus-within) { border-color: transparent; }
 .emcd-input:hover::before { opacity: 0.06; }
 .emcd-input:focus-within::before { opacity: 0; }
 /* Focus — рамка control-border-focus; с клавиатуры ещё кольцо 2 px снаружи с зазором 2 px */
@@ -297,10 +302,10 @@
 @media (prefers-reduced-motion: reduce) { .emcd-textarea { transition: none; } }
 
 /* Modal — 🟡 beta (Figma «🟡 Modal»: Header Title · Coin · Empty × Footer Single · Stacked · Horizontal · None; Divider, Show close).
-   Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4. Кнопки — Button XL на всю ширину. */
+   Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4, радиус radius/container 16 (01.12, как legacy base modal). Кнопки — Button XL на всю ширину. */
 .emcd-modal-scrim { display: grid; place-items: center; padding: 24px; background: var(--surface-overlay); }
 .emcd-modal { width: var(--size-modal-md, 560px); max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column;
-  border-radius: var(--radius-surface); background: var(--surface-level-1, var(--surface-default)); color: var(--text-primary);
+  border-radius: var(--radius-container, 16px); background: var(--surface-level-1, var(--surface-default)); color: var(--text-primary);
   box-shadow: inset 0 0 0 1px var(--border-subtle), 0 2px 6px var(--shadow-key), 0 24px 56px -8px var(--shadow-ambient); }
 .emcd-modal--sm { width: var(--size-modal-sm, 400px); }
 .emcd-modal--lg { width: var(--size-modal-lg, 720px); }
@@ -544,7 +549,7 @@
 
 /* Page header — 🟡 beta (Figma «Page header»: Size Large · Compact). Шапка страницы: Breadcrumbs (только вложенные страницы Web), title row — текст (Title h1 + Subtitle) и слот Actions, слот Tabs последним.
    Large — Web: Heading/XL, зазоры 16, действия справа (до двух: Secondary M + Primary M), табы через 16 (по Figma 19.11: один зазор корня). Compact — под Top bar на корневых экранах App / мобильного веба:
-   Heading/LG, поля 4 / control/padding-x/lg / 0, зазоры 12 (и до табов), действия под заголовком с переносом. Текст — не уже size/page-header/text-min. */
+   Heading/LG, поля 4 / control/padding-x/lg / 0, зазоры 12 (и до табов), действие справа от заголовка в одну строку (01.12). Текст — не уже size/page-header/text-min. */
 .emcd-page-header { --_gap: var(--space-16, 16px); --_tabs-gap: var(--space-16, 16px);
   display: flex; flex-direction: column; gap: var(--_gap); min-width: 0; padding: var(--space-8, 8px) 0 0; }
 .emcd-page-header__breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
@@ -555,15 +560,17 @@
 .emcd-page-header__actions { display: flex; flex: none; align-items: center; gap: var(--space-8, 8px); }
 .emcd-page-header__tabs { min-width: 0; margin-top: calc(var(--_tabs-gap) - var(--_gap)); }
 .emcd-page-header--compact { --_gap: var(--space-12, 12px); --_tabs-gap: var(--space-12, 12px); padding: var(--space-4, 4px) var(--control-padding-x-lg, 16px) 0; }
-.emcd-page-header--compact .emcd-page-header__row { flex-direction: column; align-items: stretch; }
+/* Compact (01.12, как legacy mobile navigation header): действие справа от заголовка в одну строку — одна Icon button M; вторичные — в меню «…» */
+.emcd-page-header--compact .emcd-page-header__row { flex-wrap: nowrap; align-items: center; }
 .emcd-page-header--compact .emcd-page-header__text { min-width: 0; }
 .emcd-page-header--compact .emcd-page-header__title { font-size: var(--type-heading-lg-size, 24px); line-height: var(--type-heading-lg-line-height, 32px); }
-.emcd-page-header--compact .emcd-page-header__actions { flex: 0 1 auto; flex-wrap: wrap; }
+.emcd-page-header--compact .emcd-page-header__actions { flex: none; flex-wrap: nowrap; }
 /* Compact: табы шире корня — горизонтальный скролл (по Tabs) */
 .emcd-page-header--compact .emcd-page-header__tabs { overflow-x: auto; scrollbar-width: none; }
 
 /* Stat card — 🟡 beta (Figma «🟡 Stat card»: State × Tone × Align). Один показатель: подпись, число, единица, дельта.
    Tone=Neutral — подложка на уровень выше текущей (surface-next) с обводкой; Danger / Warning / Success — status/*-subtle без обводки, значение text/*.
+   Типографика (01.12, как legacy .stat card): подпись Label/LG 16 Medium, значение Display/MD Bold (28 Compact · 40 Web).
    Align=Center — плитки статусов: всё по центру, поля space/4 по бокам и space/32 снизу. Link — Icon button XS в правом нижнем углу. min-width снят (17.11). */
 .emcd-stat { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8, 8px);
   min-width: 0; padding: var(--surface-padding-md, 16px); border-radius: var(--radius-container); overflow: hidden;
@@ -573,12 +580,12 @@
 .emcd-stat--warning { --bg: var(--status-warning-subtle); --edge: transparent; --value: var(--text-warning); }
 .emcd-stat--success { --bg: var(--status-success-subtle); --edge: transparent; --value: var(--text-success); }
 .emcd-stat__label-row { display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; }
-.emcd-stat__label { min-width: 0; font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat__label { min-width: 0; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-stat__info { display: inline-flex; flex: none; padding: 0; border: 0; background: none; color: var(--icon-tertiary); cursor: help; border-radius: 50%; }
 .emcd-stat__info svg { width: 16px; height: 16px; }
 .emcd-stat__info:focus-visible { outline: var(--border-width-focus-ring, 2px) solid var(--border-focus-ring); outline-offset: 2px; }
 .emcd-stat__value-row { display: flex; align-items: baseline; gap: var(--space-6, 6px); min-width: 0; }
-.emcd-stat__value { max-width: 240px; font: 700 var(--type-heading-xl-size, 32px)/var(--type-heading-xl-line-height, 40px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--value); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat__value { max-width: 240px; font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--value); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-stat__unit { max-width: 64px; font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-stat__delta-row { display: flex; align-items: center; gap: var(--space-6, 6px); max-width: 248px; min-width: 0; }
 .emcd-stat__caption { max-width: 160px; font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -683,9 +690,10 @@
 @media (prefers-reduced-motion: no-preference) { .emcd-toast { animation: emcd-toast-in var(--motion-duration-enter, 240ms) var(--motion-easing-enter, cubic-bezier(0,0,0,1)); } }
 @keyframes emcd-toast-in { from { opacity: 0; transform: translateY(-8px); } }
 .emcd-toast--snack { width: 343px; min-width: 0; align-items: center; gap: var(--space-12, 12px); padding: var(--space-12, 12px) var(--space-16, 16px);
-  border-radius: var(--radius-control, 12px); background: var(--action-inverse-default); color: var(--text-inverse); box-shadow: 0 1px 2px var(--shadow-key), 0 8px 24px -4px var(--shadow-ambient); }
+  border-radius: var(--radius-control, 12px); background: var(--surface-raised); color: var(--text-primary); /* 27.11: светлая плашка surface/raised + border/subtle (было инверсное) */
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle), 0 1px 2px var(--shadow-key), 0 8px 24px -4px var(--shadow-ambient); }
 .emcd-toast--snack .emcd-toast__title { flex: 1; min-width: 0; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.emcd-toast__snack-icon { flex: none; display: inline-flex; width: 20px; height: 20px; color: var(--icon-inverse); }
+.emcd-toast__snack-icon { flex: none; display: inline-flex; width: 20px; height: 20px; color: var(--icon-primary); }
 .emcd-toast__snack-icon svg { width: 100%; height: 100%; }
 .emcd-toast--snack:not(.emcd-toast--neutral) .emcd-toast__snack-icon { color: var(--status-info-solid); }
 .emcd-toast--snack.emcd-toast--success .emcd-toast__snack-icon { color: var(--status-success-solid); }
@@ -694,10 +702,12 @@
 .emcd-toast__snack-action.emcd-btn { flex: none; }
 
 /* Suggest — 🟡 beta (Figma «🟡 Suggest»: Layout Card · Strip × Tone). Сообщение внутри страницы; заменяет Alert и Banner.
-   Тона Info нет: Info = цвет бренда → Accent. Основная кнопка: Neutral — Secondary, остальные тона — Primary. */
-.emcd-suggest { --bg: var(--surface-raised); --icon: var(--icon-secondary); --tone-fg: var(--text-primary);
+   Тона Info нет: Info = цвет бренда → Accent. Основная кнопка: Neutral — Secondary, остальные тона — Primary.
+   01.12 — перенос 1:1 legacy Banner 2.0: подложка surface/level-2 + обводка border/subtle у всех тонов; тон — иконка (и в Expressive обводка цвета тона + свечение, в коде пока нет).
+   Card — radius/control 12; Strip — radius/control-sm 10. */
+.emcd-suggest { --bg: var(--surface-level-2, var(--surface-raised)); --icon: var(--icon-secondary); --tone-fg: var(--text-primary);
   position: relative; box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--space-16, 16px); width: 480px; max-width: 100%;
-  padding: var(--surface-padding-md, 16px) var(--space-48, 48px) var(--surface-padding-md, 16px) var(--surface-padding-md, 16px); border-radius: var(--radius-surface);
+  padding: var(--surface-padding-md, 16px) var(--space-48, 48px) var(--surface-padding-md, 16px) var(--surface-padding-md, 16px); border-radius: var(--radius-control, 12px);
   background: var(--bg); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
 .emcd-suggest--no-close { padding-right: var(--surface-padding-md, 16px); }
 .emcd-suggest__leading { flex: none; display: inline-flex; color: var(--icon); }
@@ -708,17 +718,17 @@
 .emcd-suggest__desc { margin: 0; font: 400 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); }
 .emcd-suggest__actions { display: flex; flex-wrap: wrap; gap: var(--space-8, 8px); }
 .emcd-suggest__close.emcd-btn { position: absolute; top: var(--space-12, 12px); right: var(--space-12, 12px); }
-/* Strip (17.11, по продукту) — плашка radius/inner на всю ширину вверху страницы: без иконки, заголовок label/md цвета тона, центр по вертикали, кнопки и крестик в строку справа */
-.emcd-suggest--strip { width: 100%; align-items: center; padding: var(--surface-padding-sm, 12px) var(--surface-padding-md, 16px); border-radius: var(--radius-inner); }
+/* Strip (17.11, по продукту; радиус 01.12 — legacy App banner) — плашка radius/control-sm на всю ширину вверху страницы: без иконки, заголовок label/md цвета тона, центр по вертикали, кнопки и крестик в строку справа */
+.emcd-suggest--strip { width: 100%; align-items: center; padding: var(--surface-padding-sm, 12px) var(--surface-padding-md, 16px); border-radius: var(--radius-control-sm, 10px); }
 .emcd-suggest--strip .emcd-suggest__content { flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--space-16, 16px); }
 .emcd-suggest--strip .emcd-suggest__text { flex: 1 1 160px; } /* 19.11: в колонке 400 (Калькулятор) и на 375 текст и кнопка в одну строку, заголовок переносится */
 .emcd-suggest--strip .emcd-suggest__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); color: var(--tone-fg); }
 .emcd-suggest--strip .emcd-suggest__close.emcd-btn { position: static; flex: none; }
 /* Tone */
-.emcd-suggest--accent { --bg: var(--accent-subtle); --icon: var(--icon-accent); --tone-fg: var(--accent-on-subtle); }
-.emcd-suggest--success { --bg: var(--status-success-subtle); --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); }
-.emcd-suggest--warning { --bg: var(--status-warning-subtle); --icon: var(--icon-warning); --tone-fg: var(--status-warning-on-subtle); }
-.emcd-suggest--danger { --bg: var(--status-danger-subtle); --icon: var(--icon-danger); --tone-fg: var(--status-danger-on-subtle); }
+.emcd-suggest--accent { --icon: var(--icon-accent); --tone-fg: var(--accent-on-subtle); }
+.emcd-suggest--success { --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); }
+.emcd-suggest--warning { --icon: var(--icon-warning); --tone-fg: var(--status-warning-on-subtle); }
+.emcd-suggest--danger { --icon: var(--icon-danger); --tone-fg: var(--status-danger-on-subtle); }
 
 /* Tabs + Tab — 🟡 beta (Figma «🟡 Tabs»: Size; «🟡 Tab»: Size × Selected × State). Разделы одного экрана; выбранный — подчёркивание border-accent.
    Бар на ширину секции, разделитель снизу border-subtle; не помещается — горизонтальный скролл, без переноса. */
@@ -756,8 +766,8 @@
 .emcd-tab:disabled::before { display: none; }
 .emcd-tab:disabled[aria-selected="true"] { --ind-c: var(--control-border-disabled); }
 /* Size: S 32 · M 48 · L 56 · Page 64 (было XL до 17.11; табы-заголовок страницы: текст type/heading/md 20, Medium, display) */
-.emcd-tab--s { --h: var(--control-height-sm, 32px); --fs: var(--type-label-sm-size, 12px); --lh: var(--type-label-sm-line-height, 16px); }
-.emcd-tab--l { --h: var(--control-height-xl, 56px); --ind: var(--size-tab-indicator-lg, 3px); --fs: var(--type-label-lg-size, 16px); --lh: var(--type-label-lg-line-height, 20px); gap: var(--space-8, 8px); }
+.emcd-tab--s { --h: var(--control-height-sm, 32px); } /* 01.12: S — 14 (Label/MD), как legacy .tab графика */
+.emcd-tab--l { --h: var(--control-height-xl, 56px); --ind: var(--size-tab-indicator-lg, 3px); --fs: var(--type-label-lg-size, 16px); --lh: var(--type-label-lg-line-height, 24px); gap: var(--space-8, 8px); }
 .emcd-tab--page { --h: var(--control-height-2xl, 64px); --ind: var(--size-tab-indicator-lg, 3px); --fs: var(--type-heading-md-size, 20px); --lh: var(--type-heading-md-line-height, 28px); --ff: var(--font-display, var(--font-sans)); --fw: 500; gap: var(--space-8, 8px); }
 .emcd-tab--l svg, .emcd-tab--page svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); }
 .emcd-tab--s svg { width: var(--icon-size-sm, 16px); height: var(--icon-size-sm, 16px); }
@@ -769,19 +779,19 @@
 .emcd-tabpanel:focus-visible { outline: var(--border-width-focus-ring, 2px) solid var(--border-focus-ring); outline-offset: 2px; border-radius: var(--radius-inner); }
 @media (prefers-reduced-motion: reduce) { .emcd-tab, .emcd-tab::before, .emcd-tab::after { transition: none; } }
 
-/* Segmented + Segment — 🟡 beta (Figma «🟡 Segmented»: Size × Items; «🟡 Segment»: Size × Selected × Tone × State). Size: S 32 · M 40 · L 48 (XL снят 17.11).
-   Сегмент не уже S 64 · M 80 · L 96; подпись S — label/sm, M / L — label/md.
+/* Segmented + Segment — 🟡 beta (Figma «🟡 Segmented»: Size × Items; «🟡 Segment»: Size × Selected × Tone × State). Size (01.12, ближе к legacy): дорожка S 32 · r 8 · M 48 · r 12 · L 56 · r 16; сегмент S 24 · r 4 · 12 · M 40 · r 8 · 14 · L 48 · r 10 · 16.
+   Сегмент не уже S 64 · M 80 · L 96; подпись S — label/sm, M — label/md, L — label/lg.
    Один из 2–4 вариантов, применяется сразу. Дорожка control-segment-track, выбранный — плашка control-segment; сегменты равной ширины (grid 1fr — по самому длинному). */
-.emcd-segmented { --h: var(--control-height-sm, 32px); --r: var(--radius-sm, 8px); --fs: var(--type-label-sm-size, 12px); --lh: var(--type-label-sm-line-height, 16px); --seg: 64px;
+.emcd-segmented { --h: var(--control-height-sm, 32px); --r: var(--radius-sm, 8px); --sr: var(--radius-xs, 4px); --spx: var(--control-padding-x-sm, 10px); --fs: var(--type-label-sm-size, 12px); --lh: var(--type-label-sm-line-height, 16px); --seg: 64px;
   box-sizing: border-box; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--seg), 1fr); gap: var(--space-2, 2px); height: var(--h); padding: var(--space-4, 4px); min-width: 0; max-width: 100%;
   border-radius: var(--r); background: var(--control-segment-track); vertical-align: middle; }
 .emcd-segmented--block { display: grid; width: 100%; }
-.emcd-segmented--m { --h: var(--control-height-md, 40px); --r: var(--radius-control); --fs: var(--type-label-md-size, 14px); --lh: var(--type-label-md-line-height, 20px); --seg: 80px; }
-.emcd-segmented--l { --h: var(--control-height-lg, 48px); --r: var(--radius-control); --fs: var(--type-label-md-size, 14px); --lh: var(--type-label-md-line-height, 20px); --seg: 96px; }
+.emcd-segmented--m { --h: var(--control-height-lg, 48px); --r: var(--radius-control); --sr: var(--radius-sm, 8px); --spx: var(--space-12, 12px); --fs: var(--type-label-md-size, 14px); --lh: var(--type-label-md-line-height, 20px); --seg: 80px; }
+.emcd-segmented--l { --h: var(--control-height-xl, 56px); --r: var(--radius-lg, 16px); --sr: var(--radius-control-sm, 10px); --spx: var(--control-padding-x-lg, 16px); --fs: var(--type-label-lg-size, 16px); --lh: var(--type-label-lg-line-height, 24px); --seg: 96px; }
 .emcd-segmented--block { grid-auto-columns: 1fr; }
 .emcd-segment { --bg: transparent; --fg: var(--text-secondary);
   position: relative; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-6, 6px);
-  height: 100%; padding: 0 var(--space-12, 12px); margin: 0; border: 0; border-radius: calc(var(--r) - 4px);
+  height: 100%; padding: 0 var(--spx, var(--space-12, 12px)); margin: 0; border: 0; border-radius: var(--sr, calc(var(--r) - 4px));
   background: var(--bg); color: var(--fg); font: 500 var(--fs)/var(--lh) var(--font-sans); white-space: nowrap; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
   transition: background-color var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)), color var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
 .emcd-segment__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -806,7 +816,8 @@
 
 /* Slider — 🟠 draft (Figma «🟠 Slider»: Type Single · Range × Steps 3 · 5 · 10 · Continuous × Labels × State). Вернули 23.11 (B2B Coins: фильтр комиссий «от–до»).
    Строка «подпись — значение» (Label/MD: text/secondary · text/primary), трек control/track 18 (radius/chip), заливка control/checked, ползунок control/knob 18 с обводкой control/checked,
-   точки шагов 4 (на заливке icon/on-accent, дальше icon/tertiary), подписи шагов Body/SM, описание Body/SM text/secondary. Range — два ползунка, заливка между ними.
+   точки шагов 6 (size/dot/sm, 01.12; на заливке icon/on-accent, дальше icon/tertiary), подписи шагов Body/SM, описание Body/SM text/secondary. Range — два ползунка, заливка между ними.
+   Size (01.12): M — трек 18 с точками шагов (legacy base slider, Web); S — трек 4 (size/track/sm), заливка бренда, ползунок 12 с обводкой бренда, без точек (legacy App amount slider).
    В коде — нативные input[type=range] (клавиатура, aria-valuenow / valuetext из коробки); Range — два input поверх одного трека. */
 .emcd-slider { --t: 18px; --a: 0; --b: 0.5; /* доли 0…1: центр ползунка = доля × (ширина − t) + t/2 */
   display: flex; flex-direction: column; gap: var(--space-16, 16px); width: 100%; min-width: 0; font-family: var(--font-sans); }
@@ -816,7 +827,7 @@
 .emcd-slider__value { flex: none; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .emcd-slider__track { position: relative; height: var(--t); border-radius: var(--radius-chip, 9999px); background: var(--control-track); }
 .emcd-slider__fill { position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--b) * (100% - var(--t)) + var(--t)); border-radius: var(--radius-chip, 9999px); background: var(--control-checked); }
-.emcd-slider__dot { position: absolute; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--icon-tertiary); pointer-events: none; }
+.emcd-slider__dot { position: absolute; top: 50%; width: var(--size-dot-sm, 6px); height: var(--size-dot-sm, 6px); margin: calc(var(--size-dot-sm, 6px) / -2) 0 0 calc(var(--size-dot-sm, 6px) / -2); border-radius: 50%; background: var(--icon-tertiary); pointer-events: none; }
 .emcd-slider__dot--on { background: var(--icon-on-accent); }
 .emcd-slider__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; appearance: none; -webkit-appearance: none; pointer-events: none; outline: none; }
 .emcd-slider__input::-webkit-slider-runnable-track { height: var(--t); background: none; border: 0; }
@@ -836,6 +847,13 @@
 .emcd-slider--disabled :is(.emcd-slider__label, .emcd-slider__value, .emcd-slider__desc) { color: var(--text-disabled); }
 .emcd-slider--range .emcd-slider__input { z-index: 1; }
 .emcd-slider--range .emcd-slider__fill { left: calc(var(--a) * (100% - var(--t)) + var(--t) / 2); width: calc((var(--b) - var(--a)) * (100% - var(--t))); } /* Range: два ползунка поверх одного трека; второй input — выше, ползунки ловят указатель (pointer-events), трек — нет */
+/* Size S (01.12) — трек 4 по центру зоны ползунка 12, без точек шагов */
+.emcd-slider--s { --t: var(--icon-size-2xs, 12px); }
+.emcd-slider--s .emcd-slider__track { background: none; }
+.emcd-slider--s .emcd-slider__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: var(--size-track-sm, 4px); transform: translateY(-50%); border-radius: var(--radius-chip, 9999px); background: var(--control-track); }
+.emcd-slider--s.emcd-slider--disabled .emcd-slider__track::before { background: var(--control-track-disabled); }
+.emcd-slider--s .emcd-slider__fill { top: 50%; bottom: auto; height: var(--size-track-sm, 4px); transform: translateY(-50%); }
+.emcd-slider--s .emcd-slider__dot { display: none; }
 
 /* List item — 🟡 beta (Figma «🟡 List item»: Size × Content × State; база _List row, Type=List).
    Слот Leading → тексты по Content → слот Trailing. Hover / Pressed — только у строки, которая открывает детали. */
@@ -1419,16 +1437,16 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-chart-crosshair__point--s7 { --c: var(--data-7); }
 .emcd-chart-crosshair__point--s8 { --c: var(--data-8); }
 
-/* Chart tooltip — 🟡 beta (Figma «🟡 Chart tooltip»: Rows 1–4 · Show date). Карточка surface/raised, обводка border/default, radius/sm, тени shadow/ambient + shadow/key,
-   поля space/10 / space/12, зазор space/6; ширина 168 (size/chart-tooltip/min) … 320 (size/tooltip/max). Шапка: дата и время body-sm text-tertiary;
+/* Chart tooltip — 🟡 beta (Figma «🟡 Chart tooltip»: Rows 1–4 · Show date · Show fiat · Show more). 01.12 (как legacy widget Graph tooltip): материал material/thick + размытие, обводка border/default, radius/sm, тени shadow/ambient + shadow/key,
+   поля и зазор space/12, текст 14 (Label/MD, дата — Body/MD); раскладка legacy (Marker Bar, фиат под значением, дата внизу) — в коде пока старая; ширина 168 (size/chart-tooltip/min) … 320 (size/tooltip/max). Шапка: дата и время body-sm text-tertiary;
    строки: Legend swatch + серия (label-sm Medium, text-secondary) — значение (label-sm Medium, text-primary, по концу). Шрифт — текста: моно только у подписей осей (17.11). */
-.emcd-chart-tooltip { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-6, 6px); width: max-content;
-  min-width: var(--size-chart-tooltip-min, 168px); max-width: var(--size-tooltip-max, 320px); padding: var(--space-10, 10px) var(--space-12, 12px);
-  border-radius: var(--radius-sm, 8px); background: var(--surface-raised); color: var(--text-primary);
+.emcd-chart-tooltip { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-12, 12px); width: max-content;
+  min-width: var(--size-chart-tooltip-min, 168px); max-width: var(--size-tooltip-max, 320px); padding: var(--space-12, 12px);
+  border-radius: var(--radius-sm, 8px); background: var(--material-thick-fill, var(--surface-raised)); -webkit-backdrop-filter: blur(var(--material-thick-blur, 0px)); backdrop-filter: blur(var(--material-thick-blur, 0px)); color: var(--text-primary);
   box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-default), 0 1px 2px var(--shadow-key), 0 8px 24px -4px var(--shadow-ambient);
-  font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; pointer-events: none; }
+  font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; pointer-events: none; }
 .emcd-chart-tooltip__header, .emcd-chart-tooltip__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); min-width: 0; }
-.emcd-chart-tooltip__date, .emcd-chart-tooltip__time { color: var(--text-tertiary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); white-space: nowrap; }
+.emcd-chart-tooltip__date, .emcd-chart-tooltip__time { color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); white-space: nowrap; }
 .emcd-chart-tooltip__date { min-width: 0; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .emcd-chart-tooltip__time { flex: none; }
 .emcd-chart-tooltip__label { display: inline-flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
@@ -1574,12 +1592,12 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-action-bar__badge { position: absolute; z-index: 2; top: calc(var(--size-badge-height-sm, 20px) / -2); inset-inline-end: -4px; pointer-events: none; }
 
 /* Sheet — 🟡 beta (Figma «🟡 Sheet»: Title, Show grabber, Show close, Show header actions, Show footer; слоты Body, Footer). Шторка Compact (App и мобильный веб).
-   Поверхность — _Overlay surface: material/thick (fill + blur), Elevation; скругление сверху radius/surface; поля space/8 сверху, modal/padding по бокам и снизу; зазор space/16.
+   Поверхность — _Overlay surface: material/thick (fill + blur), Elevation; скругление сверху radius/control 12 (01.12, как legacy bottom sheet App); поля space/8 сверху, modal/padding по бокам и снизу; зазор space/16.
    Грабер 36 × 4 border/default; шапка — title heading/md Bold display + действия + закрытие (Icon button Ghost M); body — зазор space/12; footer — кнопки L на всю ширину, зазор space/8; снизу safe area. */
 .emcd-sheet-scrim { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: var(--surface-overlay); }
 .emcd-sheet { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16, 16px); width: 100%; max-width: var(--size-sheet-max, 600px); max-height: 90vh; overflow: auto;
   padding: var(--space-8, 8px) var(--surface-padding-lg, 16px) calc(var(--surface-padding-lg, 16px) + env(safe-area-inset-bottom, 0px));
-  border-radius: var(--radius-surface, 20px) var(--radius-surface, 20px) 0 0; background: var(--material-thick-fill, var(--surface-raised, var(--surface-level-1)));
+  border-radius: var(--radius-control, 12px) var(--radius-control, 12px) 0 0; background: var(--material-thick-fill, var(--surface-raised, var(--surface-level-1)));
   -webkit-backdrop-filter: blur(var(--material-thick-blur, 24px)); backdrop-filter: blur(var(--material-thick-blur, 24px));
   box-shadow: 0 -2px 6px var(--shadow-key, rgba(0,0,0,.2)), 0 -24px 56px -8px var(--shadow-ambient, rgba(0,0,0,.3)); color: var(--text-primary); }
 .emcd-sheet--full { height: calc(100% - env(safe-area-inset-top, 0px)); max-height: none; }

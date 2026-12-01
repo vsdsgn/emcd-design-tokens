@@ -106,8 +106,8 @@ export interface ToggleProps extends CheckBase {
 }
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  /** m 40 — Web; l 48 — App (XL снят 2026-11-17). */
-  size?: 'm' | 'l';
+  /** s 40 — поиск в Menu / Dropdown panel, компактные фильтры (заливка без рамки); m 48 — Web по умолчанию; l 56 — формы, App (01.12, ближе к legacy). */
+  size?: 's' | 'm' | 'l';
   /** on-border — по умолчанию: в разрыве рамки (короткая подпись, формы вывода и сумм); above — над полем (длинные формы, длинная подпись). */
   labelPosition?: 'above' | 'on-border';
   state?: 'default' | 'error' | 'disabled' | 'readonly' | 'loading' | 'skeleton';
@@ -354,6 +354,8 @@ export interface SparklineProps {
 export interface SliderProps {
   /** single — значение из шкалы шагов; range — диапазон [от, до] на непрерывной шкале (фильтры). */
   type?: 'single' | 'range';
+  /** m — трек 18 с точками шагов (Web); s — трек 4, ползунок 12, без точек (App, суммы). 01.12. */
+  size?: 'm' | 's';
   label?: ReactNode;
   showLabel?: boolean;
   /** Иконка-подсказка рядом с подписью (Icon button / Tooltip). */
@@ -562,7 +564,7 @@ export interface SegmentProps {
   disabled?: boolean;
 }
 export interface SegmentedProps extends Controlled<string | number> {
-  /** = размер соседнего поля или кнопки: s 32 · m 40 · l 48 (XL снят 2026-11-17: Web — m, App — l). Сегмент не уже s 64 · m 80 · l 96. */
+  /** = размер соседнего поля или кнопки: s 32 · m 48 · l 56 (01.12, ближе к legacy; Web — m, App — l). Сегмент не уже s 64 · m 80 · l 96. */
   size?: 's' | 'm' | 'l';
   /** 2–4 значения (в Figma — Items 2 · 3 · 4). Больше 4 — Select. Или дети Segment. */
   items?: Array<SegmentProps & { value?: string | number }>;
@@ -660,8 +662,8 @@ export interface MenuProps {
 
 export interface SelectOption { value: string | number; label: ReactNode; description?: ReactNode; leading?: ReactNode; disabled?: boolean; }
 export interface SelectProps extends Controlled<string | number> {
-  /** = размер соседних полей формы (XL снят 2026-11-17). */
-  size?: 'm' | 'l';
+  /** = размер соседних полей формы: s 40 · m 48 · l 56 (01.12). */
+  size?: 's' | 'm' | 'l';
   /** above — по умолчанию (формы); on-border — в разрыве рамки: панели фильтров и калькуляторы (patterns.md 0, п. 12; экраны «История» 19.11). */
   labelPosition?: 'above' | 'on-border';
   label?: ReactNode;

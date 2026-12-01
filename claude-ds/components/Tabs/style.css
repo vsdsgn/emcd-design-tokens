@@ -34,8 +34,8 @@
 .emcd-tab:disabled::before { display: none; }
 .emcd-tab:disabled[aria-selected="true"] { --ind-c: var(--control-border-disabled); }
 /* Size: S 32 · M 48 · L 56 · Page 64 (было XL до 17.11; табы-заголовок страницы: текст type/heading/md 20, Medium, display) */
-.emcd-tab--s { --h: var(--control-height-sm, 32px); --fs: var(--type-label-sm-size, 12px); --lh: var(--type-label-sm-line-height, 16px); }
-.emcd-tab--l { --h: var(--control-height-xl, 56px); --ind: var(--size-tab-indicator-lg, 3px); --fs: var(--type-label-lg-size, 16px); --lh: var(--type-label-lg-line-height, 20px); gap: var(--space-8, 8px); }
+.emcd-tab--s { --h: var(--control-height-sm, 32px); } /* 01.12: S — 14 (Label/MD), как legacy .tab графика */
+.emcd-tab--l { --h: var(--control-height-xl, 56px); --ind: var(--size-tab-indicator-lg, 3px); --fs: var(--type-label-lg-size, 16px); --lh: var(--type-label-lg-line-height, 24px); gap: var(--space-8, 8px); }
 .emcd-tab--page { --h: var(--control-height-2xl, 64px); --ind: var(--size-tab-indicator-lg, 3px); --fs: var(--type-heading-md-size, 20px); --lh: var(--type-heading-md-line-height, 28px); --ff: var(--font-display, var(--font-sans)); --fw: 500; gap: var(--space-8, 8px); }
 .emcd-tab--l svg, .emcd-tab--page svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); }
 .emcd-tab--s svg { width: var(--icon-size-sm, 16px); height: var(--icon-size-sm, 16px); }

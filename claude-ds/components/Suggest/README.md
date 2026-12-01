@@ -4,7 +4,7 @@
 
 **Оси (как в Figma «🟡 Suggest»):** Layout Card · Strip × Tone Neutral · Accent · Success · Warning · Danger; свойства Title, Show title, Description, Show description, Show leading, слот Leading, Primary action, Secondary action, Close.
 
-**Когда какой:** Card — в колонке или карточке, кнопки под текстом; Strip — вверху страницы на всю ширину: плашка `radius-inner`, без иконки, заголовок label-md цвета тона, кнопки и крестик в строку справа. Neutral — по умолчанию (`surface-raised`); Accent — предложение и информационное объявление (`accent-subtle`; тона Info нет — Info = цвет бренда); Success / Warning / Danger — системное объявление (`status-*-subtle`). Leading — по умолчанию иконка тона; можно логотип продукта или монету (Coin).
+**Когда какой:** Card — в колонке или карточке, кнопки под текстом; Strip — вверху страницы на всю ширину: плашка `radius-control-sm` 10, без иконки, заголовок label-md, кнопки и крестик в строку справа. Card — `radius-control` 12. Подложка у всех тонов — `surface-level-2` с обводкой `border-subtle` (01.12, перенос 1:1 legacy Banner 2.0); тон передаёт иконка (в Expressive — ещё обводка цвета тона и свечение). Neutral — по умолчанию; Accent — предложение и информационное объявление (тона Info нет — Info = цвет бренда); Success / Warning / Danger — системное объявление. Leading — по умолчанию иконка тона; можно логотип продукта или монету (Coin).
 
 **Когда нет:** краткий отклик на действие — Toast; блокирующий вопрос — Modal; промо с картинкой — Promo card.
 

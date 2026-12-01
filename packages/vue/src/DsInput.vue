@@ -3,7 +3,7 @@
 import { computed, useId } from 'vue';
 const model = defineModel({ type: [String, Number] });
 const props = defineProps({
-  size: { type: String, default: 'm' },                // m 40 | l 48 (XL снят 17.11)
+  size: { type: String, default: 'm' },                // s 40 (поиск в меню, без рамки) | m 48 | l 56 (01.12)
   labelPosition: { type: String, default: 'on-border' }, // on-border — по умолчанию (короткая подпись) | above — длинные формы
   state: { type: String, default: 'default' },
   label: String,

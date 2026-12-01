@@ -1,8 +1,10 @@
 /* Suggest — 🟡 beta (Figma «🟡 Suggest»: Layout Card · Strip × Tone). Сообщение внутри страницы; заменяет Alert и Banner.
-   Тона Info нет: Info = цвет бренда → Accent. Основная кнопка: Neutral — Secondary, остальные тона — Primary. */
-.emcd-suggest { --bg: var(--surface-raised); --icon: var(--icon-secondary); --tone-fg: var(--text-primary);
+   Тона Info нет: Info = цвет бренда → Accent. Основная кнопка: Neutral — Secondary, остальные тона — Primary.
+   01.12 — перенос 1:1 legacy Banner 2.0: подложка surface/level-2 + обводка border/subtle у всех тонов; тон — иконка (и в Expressive обводка цвета тона + свечение, в коде пока нет).
+   Card — radius/control 12; Strip — radius/control-sm 10. */
+.emcd-suggest { --bg: var(--surface-level-2, var(--surface-raised)); --icon: var(--icon-secondary); --tone-fg: var(--text-primary);
   position: relative; box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--space-16, 16px); width: 480px; max-width: 100%;
-  padding: var(--surface-padding-md, 16px) var(--space-48, 48px) var(--surface-padding-md, 16px) var(--surface-padding-md, 16px); border-radius: var(--radius-surface);
+  padding: var(--surface-padding-md, 16px) var(--space-48, 48px) var(--surface-padding-md, 16px) var(--surface-padding-md, 16px); border-radius: var(--radius-control, 12px);
   background: var(--bg); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
 .emcd-suggest--no-close { padding-right: var(--surface-padding-md, 16px); }
 .emcd-suggest__leading { flex: none; display: inline-flex; color: var(--icon); }
@@ -13,14 +15,14 @@
 .emcd-suggest__desc { margin: 0; font: 400 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); }
 .emcd-suggest__actions { display: flex; flex-wrap: wrap; gap: var(--space-8, 8px); }
 .emcd-suggest__close.emcd-btn { position: absolute; top: var(--space-12, 12px); right: var(--space-12, 12px); }
-/* Strip (17.11, по продукту) — плашка radius/inner на всю ширину вверху страницы: без иконки, заголовок label/md цвета тона, центр по вертикали, кнопки и крестик в строку справа */
-.emcd-suggest--strip { width: 100%; align-items: center; padding: var(--surface-padding-sm, 12px) var(--surface-padding-md, 16px); border-radius: var(--radius-inner); }
+/* Strip (17.11, по продукту; радиус 01.12 — legacy App banner) — плашка radius/control-sm на всю ширину вверху страницы: без иконки, заголовок label/md цвета тона, центр по вертикали, кнопки и крестик в строку справа */
+.emcd-suggest--strip { width: 100%; align-items: center; padding: var(--surface-padding-sm, 12px) var(--surface-padding-md, 16px); border-radius: var(--radius-control-sm, 10px); }
 .emcd-suggest--strip .emcd-suggest__content { flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--space-16, 16px); }
 .emcd-suggest--strip .emcd-suggest__text { flex: 1 1 160px; } /* 19.11: в колонке 400 (Калькулятор) и на 375 текст и кнопка в одну строку, заголовок переносится */
 .emcd-suggest--strip .emcd-suggest__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); color: var(--tone-fg); }
 .emcd-suggest--strip .emcd-suggest__close.emcd-btn { position: static; flex: none; }
 /* Tone */
-.emcd-suggest--accent { --bg: var(--accent-subtle); --icon: var(--icon-accent); --tone-fg: var(--accent-on-subtle); }
-.emcd-suggest--success { --bg: var(--status-success-subtle); --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); }
-.emcd-suggest--warning { --bg: var(--status-warning-subtle); --icon: var(--icon-warning); --tone-fg: var(--status-warning-on-subtle); }
-.emcd-suggest--danger { --bg: var(--status-danger-subtle); --icon: var(--icon-danger); --tone-fg: var(--status-danger-on-subtle); }
+.emcd-suggest--accent { --icon: var(--icon-accent); --tone-fg: var(--accent-on-subtle); }
+.emcd-suggest--success { --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); }
+.emcd-suggest--warning { --icon: var(--icon-warning); --tone-fg: var(--status-warning-on-subtle); }
+.emcd-suggest--danger { --icon: var(--icon-danger); --tone-fg: var(--status-danger-on-subtle); }

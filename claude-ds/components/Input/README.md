@@ -2,7 +2,7 @@
 
 Поле для одной строки текста или числа.
 
-**Оси (как в Figma «🟡 Input»):** Size — M 40 · L 48 (XL снят 17.11); Label position — On border (по умолчанию) · Above; State — Default · Hover · Focus · Error · Disabled · Read-only · Loading · Skeleton. Свойства: Label, Value, Helper, Counter, слоты Leading · Inline · Trailing.
+**Оси (как в Figma «🟡 Input»):** Size — S 40 (поиск в Menu / Dropdown panel, заливка без рамки) · M 48 (Web, по умолчанию) · L 56 (формы, App) — 01.12, ближе к legacy; Label position — On border (по умолчанию) · Above; State — Default · Hover · Focus · Error · Disabled · Read-only · Loading · Skeleton. Свойства: Label, Value, Helper, Counter, слоты Leading · Inline · Trailing.
 
 **Когда какой:** M — Web по умолчанию; L — App и мобильный веб. Рядом с кнопкой — тот же размер (Input M ↔ Button M). On border — короткая подпись в разрыве рамки, компактные формы; Above — подпись над полем, длинные подписи и формы с пояснениями. В одной форме — одно положение.
 

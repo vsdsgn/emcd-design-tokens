@@ -1,8 +1,8 @@
 /* Modal — 🟡 beta (Figma «🟡 Modal»: Header Title · Coin · Empty × Footer Single · Stacked · Horizontal · None; Divider, Show close).
-   Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4. Кнопки — Button XL на всю ширину. */
+   Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4, радиус radius/container 16 (01.12, как legacy base modal). Кнопки — Button XL на всю ширину. */
 .emcd-modal-scrim { display: grid; place-items: center; padding: 24px; background: var(--surface-overlay); }
 .emcd-modal { width: var(--size-modal-md, 560px); max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column;
-  border-radius: var(--radius-surface); background: var(--surface-level-1, var(--surface-default)); color: var(--text-primary);
+  border-radius: var(--radius-container, 16px); background: var(--surface-level-1, var(--surface-default)); color: var(--text-primary);
   box-shadow: inset 0 0 0 1px var(--border-subtle), 0 2px 6px var(--shadow-key), 0 24px 56px -8px var(--shadow-ambient); }
 .emcd-modal--sm { width: var(--size-modal-sm, 400px); }
 .emcd-modal--lg { width: var(--size-modal-lg, 720px); }

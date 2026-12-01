@@ -3,6 +3,7 @@
 import { computed, useId } from 'vue';
 const props = defineProps({
   type: { type: String, default: 'single' },
+  size: { type: String, default: 'm' },            // m — трек 18 с точками (Web) | s — трек 4, ползунок 12, без точек (App), 01.12
   label: String,
   showLabel: { type: Boolean, default: true },
   min: { type: Number, default: 0 },
@@ -31,7 +32,7 @@ const set = (i, e) => { const v = Number(e.target.value); if (!range.value) { mo
 const aria = (i) => (props.label ? `${props.label}: ` : '') + (i === 0 ? props.startLabel : props.endLabel);
 </script>
 <template>
-  <div :class="['emcd-slider', range && 'emcd-slider--range', disabled && 'emcd-slider--disabled']" :style="{ '--a': pct(ab[0]) / 100, '--b': pct(ab[1]) / 100 }">
+  <div :class="['emcd-slider', size === 's' && 'emcd-slider--s', range && 'emcd-slider--range', disabled && 'emcd-slider--disabled']" :style="{ '--a': pct(ab[0]) / 100, '--b': pct(ab[1]) / 100 }">
     <div v-if="showLabel && label" class="emcd-slider__head"><span :id="id" class="emcd-slider__label">{{ label }}<slot name="info" /></span><span class="emcd-slider__value" aria-hidden="true">{{ shown }}</span></div>
     <div class="emcd-slider__track">
       <span class="emcd-slider__fill" aria-hidden="true" />

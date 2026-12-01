@@ -29,7 +29,7 @@ const BRIDGE = `:where(:root) {
   --font-display: var(--brand-font-family-display), "Inter", system-ui, sans-serif;
   --font-mono: var(--brand-font-family-mono), "IBM Plex Mono", ui-monospace, monospace;
   --radius-xs: var(--brand-radius-xs); --radius-sm: var(--brand-radius-sm); --radius-control-xs: var(--brand-radius-control-xs);
-  --radius-2xs: var(--brand-radius-2xs); --radius-full: var(--brand-radius-full);
+  --radius-2xs: var(--brand-radius-2xs); --radius-full: var(--brand-radius-full); --radius-lg: var(--brand-radius-lg);
 }`;
 const css = ['/* EMCD DS 2.0 — стили компонентов (классы emcd-*). Генерируется scripts/code-build.mjs из claude-ds/components/<Comp>/style.css; токены — build/css (подключить раньше). */', BRIDGE]
   .concat([...ORDER.filter((d) => dirs.includes(d)), ...extra].map((d) => r(`claude-ds/components/${d}/style.css`).trim())).join('\n\n') + '\n';

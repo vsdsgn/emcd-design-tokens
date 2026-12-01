@@ -2,7 +2,7 @@
 
 Фильтр или выбор варианта из набора, который видно целиком: сроки «90 / 180 / 360 дней», монеты, статусы.
 
-**Оси (как в Figma «🟡 Chip»):** Size — S 32 · M 40; Selected — Off · On; State — Default · Hover · Pressed · Disabled. Свойства: Label, Meta, Icon, Remove, Trailing icon, Status dot (точка статуса перед подписью — фильтр по статусу).
+**Оси (как в Figma «🟡 Chip»):** Size — S 32 (отступ 8, 14) · M 40 (отступ 12, 16) — 01.12; Selected — Off · On; State — Default · Hover · Pressed · Disabled. Свойства: Label, Meta, Icon, Remove, Trailing icon, Status dot (точка статуса перед подписью — фильтр по статусу).
 
 **Когда какой:** S — фильтры над таблицами и списками; M — выбор варианта в форме или виджете. Selected · On — инверсная белая плашка `action-inverse-default`, подпись `text-inverse`, Meta — `text-inverse-secondary` (19.11). Meta — вторичное значение («8 %», количество). Remove — только у выбранных фильтров в строке активных фильтров. Иконка или монета — слева, одна.
 
