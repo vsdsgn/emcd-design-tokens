@@ -15,13 +15,13 @@ export interface ShotDef { focus: [number, number]; move: 'push' | 'dolly' | 'pa
 export const SHOTS: Record<string, ShotDef> = {
   genesis: { focus: [0.31, 0.33], move: 'push' },
   journey: { focus: [0.5, 0.31], move: 'dolly' },
-  rewards: { focus: [0.72, 0.3], move: 'pan' },
+  rewards: { focus: [0.82, 0.2], move: 'pan' },
   scale: { focus: [0.5, 0.06], move: 'tilt' },
-  consistency: { focus: [0.61, 0.12], move: 'drift' },
-  best: { focus: [0.48, 0.33], move: 'push' },
-  dna: { focus: [0.5, 0.3], move: 'orbit' },
-  poster: { focus: [0.5, 0.21], move: 'hold' },
-  next: { focus: [0.76, 0.03], move: 'dolly' },
+  consistency: { focus: [0.55, 0.3], move: 'drift' },
+  best: { focus: [0.5, 0.22], move: 'push' },
+  dna: { focus: [0.5, 0.35], move: 'orbit' },
+  poster: { focus: [0.5, 0.28], move: 'hold' },
+  next: { focus: [0.45, 0.22], move: 'dolly' },
 };
 /** Shots that have a rendered loop (Blender, real 3D motion). Stills are used for the rest. */
 export const VIDEOS: Record<string, string> = {};
