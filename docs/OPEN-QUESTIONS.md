@@ -2,7 +2,7 @@
 - ✓ Палитра графиков Light (L-053) — «ок» Стефана: data/2 yellow 600, data/4 amber 600, data/7 orange 600, data/8 indigo 500 (Foundations + репо 02.12; Dark без изменений). Ждёт Publish Foundations.
 - ✓ Tab bar — снова beta (Claude DS status.json и описание набора).
 - ✓ Amount — deprecated (страница «🔴 Amount»). Парковка: найти реальные случаи «сумма + тикер + фиат» на экранах — нужна ли конструкция вместо атома.
-- Suggest Strip, цвет заголовка — сравнение «📝 Suggest Strip · цвет заголовка» на странице Suggest: legacy (заголовок белый, тон — обводкой и иконкой) · A text/primary (сейчас в Figma) · B цвет тона (код). Рекомендация — A, как legacy; код поправить после решения Стефана.
+- ✓ Suggest Strip, цвет заголовка — Стефан 02.12: вариант A (text/primary, как legacy Banner 2.0); код поправлен. Пара legacy для Suggest — base Banner 2.0 (не Notification): Suggest перенесён 1:1 из Banner 2.0 (лист сверки 01.12, п. 14); legacy Notification card — пара Promo card.
 
 ## Решения 27.11 (вечер) по сравнениям раздела 5
 - Date range panel — скользящие «3 месяца» / «12 месяцев» (сделано). Chart plot — сетка у Bars, градиент Dual area — data/4 → прозрачный (сделано).
