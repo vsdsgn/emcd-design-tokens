@@ -1,7 +1,7 @@
 // Coin World — ONE realtime 3D scene built from the team's EMCD coin model (Coin.stl → LODs).
 // Every story beat is a formation of the same coins (one per day × slots), driven by the user's data.
 // Between beats the coins physically fly, flip and restack into the next formation:
-//   ring → year spiral → monthly reward stacks → weekly tower row → calendar city → record column
+//   (with asic.glb) one hero ASIC → an aisle of miners → a twisted tower of miners; coins: ring → carpet of days → monthly reward stacks → weekly tower row → calendar city → record column
 //   → DNA helix → hero coin on a plinth → stairs into 2027.
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
@@ -23,7 +23,10 @@ import { mulberry32, toDate } from '../data/rng';
 const DAYS = 365;
 type Tint = 0 | 1 | 2 | 3; // black · chrome · violet · dim
 interface Slot { p: THREE.Vector3; q: THREE.Quaternion; s: number; tint: Tint }
-interface Shot { slots: Slot[]; target: THREE.Vector3; cam: THREE.Vector3; spin?: boolean; plinth?: number; hero?: { p: THREE.Vector3; s: number }; asic?: { p: THREE.Vector3; s: number } }
+interface Shot { slots: Slot[]; target: THREE.Vector3; cam: THREE.Vector3; spin?: boolean; plinth?: number; hero?: { p: THREE.Vector3; s: number }; units?: Unit[]; heroUnit?: boolean }
+// one ASIC of the fleet: position (base on the floor unless lifted), yaw (front = +Z when yaw 0), uniform scale
+interface Unit { p: THREE.Vector3; yaw: number; s: number }
+const UNITS = 40;
 
 const TINTS = [new THREE.Color('#1b1b1e'), new THREE.Color('#c9c9cf'), new THREE.Color('#7b4dff'), new THREE.Color('#0d0d0f')];
 const UP = new THREE.Vector3(0, 1, 0);
@@ -35,7 +38,11 @@ export class CoinWorld {
   private camera = new THREE.PerspectiveCamera(32, 1, 0.1, 400);
   private composer: EffectComposer; private bloom: UnrealBloomPass;
   private coins: THREE.InstancedMesh | null = null; private hero: THREE.Mesh | null = null;
-  private asic: THREE.Group | null = null; private fan: THREE.Object3D | null = null; private fanGlow = new THREE.PointLight('#8f42ff', 0, 6, 1.6);
+  // the fleet: instanced ASIC bodies + fans from asic.glb; every scene is a formation of the same machines
+  private bodies: THREE.InstancedMesh | null = null; private fans: THREE.InstancedMesh | null = null;
+  private fanOff = new THREE.Vector3(); private fanAng = 0; private fanGlow = new THREE.PointLight('#8f42ff', 0, 7, 1.6);
+  private uFrom: Unit[] = []; private uTo: Unit[] = []; private uCur: Unit[] = []; private uOrder = new Float32Array(UNITS).map((_, i) => (i * 0.6180339) % 1);
+  private ASIC_H = 0.488; // body height when the longest side is 1
   private plinth: THREE.Mesh; private glow: THREE.PointLight;
   private N: number; private S: number;
   private from: Slot[] = []; private to: Slot[] = []; private cur: Slot[] = [];
@@ -101,13 +108,18 @@ export class CoinWorld {
     };
     const [lo, hi, gl] = await Promise.all([loader.loadAsync(coinLoUrl), loader.loadAsync(coinHiUrl), new GLTFLoader().loadAsync(asicUrl).catch(() => null)]);
     if (gl) {
-      // graphite body that catches the key + violet rim; the fan reads as a glowing violet rotor
-      const body = new THREE.MeshPhysicalMaterial({ color: '#2a2a30', metalness: 0.85, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.3 });
-      const fanM = new THREE.MeshPhysicalMaterial({ color: '#141418', metalness: 0.5, roughness: 0.4, emissive: '#5b2bd6', emissiveIntensity: 0.55 });
-      gl.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = o.name === 'fan' ? fanM : body; m.castShadow = true; m.receiveShadow = true; } });
-      this.asic = new THREE.Group(); this.asic.add(gl.scene); this.asic.visible = false; this.scene.add(this.asic);
-      this.fan = gl.scene.getObjectByName('fan') ?? null;
-      if (this.fan) { this.fanGlow.position.copy(this.fan.position).add(new THREE.Vector3(0, 0, 0.35)); gl.scene.add(this.fanGlow); }
+      // graphite body that catches the key + violet rim; fans glow violet from inside the shroud
+      const bodyM = new THREE.MeshPhysicalMaterial({ color: '#3a3a44', metalness: 0.8, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+      const fanM = new THREE.MeshPhysicalMaterial({ color: '#141418', metalness: 0.5, roughness: 0.4, emissive: '#5b2bd6', emissiveIntensity: 0.7 });
+      gl.scene.updateMatrixWorld(true);
+      const bodyMesh = gl.scene.getObjectByName('body') as THREE.Mesh, fanMesh = gl.scene.getObjectByName('fan') as THREE.Mesh;
+      const bg = bodyMesh.geometry.clone().applyMatrix4(bodyMesh.matrixWorld); bg.computeBoundingBox();
+      const minY = bg.boundingBox!.min.y; this.ASIC_H = bg.boundingBox!.max.y - minY; bg.translate(0, -minY, 0); // base on y = 0
+      this.fanOff.copy(fanMesh.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(0, -minY, 0));
+      const fg = fanMesh.geometry.clone();
+      this.bodies = new THREE.InstancedMesh(bg, bodyM, UNITS); this.fans = new THREE.InstancedMesh(fg, fanM, UNITS);
+      for (const m of [this.bodies, this.fans]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.scene.add(m); }
+      this.scene.add(this.fanGlow);
     }
     const gLo = prep(lo), gHi = prep(hi);
     const mat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0.92, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.25 });
@@ -118,6 +130,7 @@ export class CoinWorld {
     this.hero = new THREE.Mesh(gHi, new THREE.MeshPhysicalMaterial({ color: '#d9d9de', metalness: 1, roughness: 0.16, clearcoat: 1 }));
     this.hero.castShadow = true; this.hero.visible = false; this.scene.add(this.hero);
     this.ready = true;
+    const hu = this.hiddenUnits(); this.uCur = hu.map(cloneUnit); this.uFrom = hu.map(cloneUnit); this.uTo = hu.map(cloneUnit);
     const hidden = this.hidden(); this.cur = hidden.map(cloneSlot); this.from = hidden.map(cloneSlot); this.to = hidden.map(cloneSlot);
     if (this.pending) this.show(this.pending, true);
   }
@@ -128,6 +141,9 @@ export class CoinWorld {
     this.pending = null;
     this.prevShot = this.shot; this.shot = this.build(id);
     this.from = this.cur.map(cloneSlot); this.to = this.shot.slots; this.t = instant ? 99 : 0;
+    this.uFrom = this.uCur.map(cloneUnit);
+    // machines not used by the next scene sink into the floor where they stand
+    this.uTo = this.shot.units ?? this.uCur.map(u => ({ p: u.p.clone().setY(-this.ASIC_H * u.s - 0.2), yaw: u.yaw, s: u.s * 0.7 }));
   }
 
   // ---------------- formations (deterministic, data-driven)
@@ -135,6 +151,7 @@ export class CoinWorld {
     const r = mulberry32(7);
     return Array.from({ length: this.N }, () => ({ p: new THREE.Vector3((r() - 0.5) * 30, 26 + r() * 14, (r() - 0.5) * 30 - 6), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 6, r() * 6, r() * 6)), s: 0, tint: 0 as Tint }));
   }
+  private hiddenUnits(): Unit[] { return Array.from({ length: UNITS }, (_, i) => ({ p: new THREE.Vector3(((i % 8) - 3.5) * 2, -3, -Math.floor(i / 8) * 2), yaw: 0, s: 0.001 })); }
   private build(id0: string): Shot {
     const id = id0 === 'fleet' ? 'scale' : id0 === 'network' ? 'genesis' : id0 === 'efficiency' ? 'consistency' : id0;
     const ins = this.insight!, d = ins.d, a = d.algos[d.primary];
@@ -148,11 +165,28 @@ export class CoinWorld {
       case 'genesis': case 'onboarding': {
         // a ring of the year's coins standing on edge around one hero coin
         for (let dd = 0; dd < DAYS; dd++) { const th = (dd / DAYS) * Math.PI * 2; const R = 6.5; put(idx(dd, 0), new THREE.Vector3(Math.cos(th) * R, 0.5, Math.sin(th) * R), qEdge(-th + Math.PI / 2), level(dd) || dd % 2 ? 1 : 0.7, level(dd) >= 3 ? 1 : 0); }
-        shot = { slots, target: new THREE.Vector3(0, 1.4, 0), cam: new THREE.Vector3(0, 3.2, 13.5), ...(this.asic ? { asic: { p: new THREE.Vector3(0, 1.75, 0), s: 3.6 } } : { hero: { p: new THREE.Vector3(0, 1.6, 0), s: 3.0 } }), spin: true };
+        // the first machine: one ASIC at the centre of the year (it floats in, the rest of the fleet waits below the floor)
+        const units = this.bodies ? this.hiddenUnits().map((u, i) => i === 0 ? { p: new THREE.Vector3(0, 0.55, 0), yaw: -0.55, s: 3.4 } : u) : undefined;
+        shot = { slots, target: new THREE.Vector3(0, 1.4, 0), cam: new THREE.Vector3(0, 3.2, 13.5), ...(units ? { units, heroUnit: true } : { hero: { p: new THREE.Vector3(0, 1.6, 0), s: 3.0 } }), spin: true };
         break;
       }
       case 'journey': {
-        // the year as a path of coins on edge, spiralling outward from January
+        if (this.bodies) {
+          // the fleet lines up: an aisle of miners (count ∝ the share of the year you mined), the year's days as a carpet of coins
+          const share = Math.max(0, Math.min(1, (d.accountActiveDays ?? a?.activeDays ?? 0) / Math.max(1, a ? a.states.filter(x => x !== 'outside').length : DAYS)));
+          const n = Math.max(6, Math.round(UNITS * (0.25 + 0.75 * share)));
+          const units = this.hiddenUnits();
+          for (let i = 0; i < n; i++) { const side = i % 2 ? 1 : -1, k = Math.floor(i / 4), lvl = Math.floor(i / 2) % 2;
+            units[i] = { p: new THREE.Vector3(side * 2.6, lvl * this.ASIC_H * 2.05 + 0.02, 2 - k * 2.25), yaw: -side * Math.PI / 2, s: 2.05 }; }
+          for (let dd = 0; dd < DAYS; dd++) {
+            const st = a?.states[dd]; if (st === 'outside') continue;
+            const row = Math.floor(dd / 5), col = (dd % 5) - 2;
+            put(idx(dd, 0), new THREE.Vector3(col * 0.56, T * 0.5 * 0.5, 4 - row * 0.5), new THREE.Quaternion().setFromAxisAngle(UP, dd), st === 'active' ? 0.5 : 0.36, st === 'active' ? (level(dd) >= 3 ? 1 : 0) : 3);
+          }
+          shot = { slots, units, target: new THREE.Vector3(0, 0.4, -9), cam: new THREE.Vector3(0.4, 3.6, 11) };
+          break;
+        }
+        // (no ASIC model) the year as a path of coins on edge, spiralling outward from January
         for (let dd = 0; dd < DAYS; dd++) {
           const t = dd / DAYS, th = t * Math.PI * 5.2, R = 1.2 + t * 9.5;
           const st = a?.states[dd];
@@ -176,6 +210,18 @@ export class CoinWorld {
         break;
       }
       case 'scale': {
+        if (this.bodies) {
+          const mon = a?.monthly ?? []; const months = mon.map((v, m) => ({ v: v ?? 0, m })).filter(x => x.v > 0);
+          const maxV = Math.max(1e-9, ...months.map(x => x.v));
+          const units = this.hiddenUnits(); let y = 0.02;
+          months.forEach((x, i) => { const sc = 1.25 + 0.35 * (x.v / maxV); units[i] = { p: new THREE.Vector3(0, y, 0), yaw: -0.7 + i * 0.16, s: sc }; y += this.ASIC_H * sc + 0.03; });
+          const wk = a?.weekly ?? []; const wmax = Math.max(1e-9, ...wk.map(v => v ?? 0)); let used = 0;
+          for (let w = 0; w < 53; w++) { const n = Math.round(((wk[w] ?? 0) / wmax) * 12); const th = (w / 53) * Math.PI * 2; const R = 3.4;
+            for (let k = 0; k < n && used < this.N; k++, used++) put(used, new THREE.Vector3(Math.cos(th) * R, T * 0.5 + k * T * 1.02, Math.sin(th) * R), new THREE.Quaternion().setFromAxisAngle(UP, k * 0.9 + w), 0.62, w > 40 ? 1 : 0); }
+          const top = Math.max(2, y);
+          shot = { slots, units, target: new THREE.Vector3(0, top * 0.72, 0), cam: new THREE.Vector3(4, top * 0.3, 10 + top * 1.25), spin: true };
+          break;
+        }
         // weekly stacks in a row receding into depth: a skyline of growth
         const wk = a?.weekly ?? []; const max = Math.max(1e-9, ...wk.map(v => v ?? 0)); let used = 0;
         let peakW = a?.peak ? Math.floor(d.days.indexOf(a.peak.date) / 7) : -1;
@@ -269,15 +315,29 @@ export class CoinWorld {
       if (hp) { this.hero.position.copy(hp.p).add(new THREE.Vector3(0, (1 - heroK) * 6, 0)); this.hero.scale.setScalar(hp.s * Math.max(0.001, heroK)); }
       this.hero.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, this.opts.reduced ? 0.4 : this.time * 0.6 + 0.4, 0, 'YXZ'));
     }
-    // hero ASIC: drops in, shows its front three-quarters, fan spins up
-    const asK = sh.asic ? Math.min(1, pAll * 1.3) : ps?.asic ? Math.max(0, 1 - pAll * 2) : 0;
-    if (this.asic) {
-      this.asic.visible = asK > 0.01;
-      const ap = sh.asic ?? ps?.asic;
-      if (ap) { const e = 1 - Math.pow(1 - asK, 3); this.asic.position.copy(ap.p).add(new THREE.Vector3(0, (1 - e) * 7, 0)); this.asic.scale.setScalar(ap.s * Math.max(0.001, e)); }
-      this.asic.rotation.set(0.08, this.opts.reduced ? -0.55 : -0.55 + Math.sin(this.time * 0.25) * 0.4 - (1 - asK) * 1.2, 0);
-      if (this.fan && !this.opts.reduced) this.fan.rotation.z -= dt * (4 + 14 * asK);
-      this.fanGlow.intensity = 3.5 * asK;
+    // the fleet: each machine flies on an arc between formations (scale dips mid-flight), fans always spinning
+    if (this.bodies && this.fans) {
+      const mB = new THREE.Matrix4(), mF = new THREE.Matrix4(), qu = new THREE.Quaternion(), pu = new THREE.Vector3(), sv2 = new THREE.Vector3(), rz = new THREE.Matrix4();
+      if (!this.opts.reduced) this.fanAng -= dt * 16; rz.makeRotationZ(this.fanAng);
+      const fT = new THREE.Matrix4().makeTranslation(this.fanOff.x, this.fanOff.y, this.fanOff.z).multiply(rz);
+      for (let i = 0; i < UNITS; i++) {
+        const A = this.uFrom[i], B = this.uTo[i];
+        let e = Math.min(1, Math.max(0, (t - this.uOrder[i] * stag * D * 0.8) / D)); e = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
+        pu.lerpVectors(A.p, B.p, e);
+        const far = A.p.distanceTo(B.p);
+        if (far > 0.5 && !this.opts.reduced && A.s > 0.01 && B.s > 0.01) pu.y += Math.sin(Math.PI * e) * Math.min(4, 0.6 + far * 0.35);
+        let yaw = A.yaw + (B.yaw - A.yaw) * e; const sc = A.s + (B.s - A.s) * e;
+        if (i === 0 && this.shot.heroUnit && !this.opts.reduced) { yaw += Math.sin(this.time * 0.25) * 0.4; pu.y += Math.sin(this.time * 0.8) * 0.08; }
+        qu.setFromAxisAngle(UP, yaw);
+        mB.compose(pu, qu, sv2.setScalar(Math.max(0.0001, sc))); this.bodies.setMatrixAt(i, mB);
+        mF.multiplyMatrices(mB, fT); this.fans.setMatrixAt(i, mF);
+        const c = this.uCur[i]; c.p.copy(pu); c.yaw = yaw; c.s = sc;
+      }
+      this.bodies.instanceMatrix.needsUpdate = true; this.fans.instanceMatrix.needsUpdate = true;
+      // a violet light in front of the hero's fan
+      const h = this.uCur[0]; const hk = this.shot.heroUnit ? Math.min(1, pAll * 1.3) : Math.max(0, (this.fanGlow.intensity / 3.5) - dt * 2);
+      this.fanGlow.position.copy(this.fanOff).multiplyScalar(h.s).setZ((this.fanOff.z + 0.35) * h.s).applyAxisAngle(UP, h.yaw).add(h.p);
+      this.fanGlow.intensity = 3.5 * hk;
     }
     const plK = sh.plinth ? Math.min(1, pAll * 1.5) : ps?.plinth ? Math.max(0, 1 - pAll * 2) : 0;
     this.plinth.position.y = -0.5 + plK * 0.71; this.plinth.visible = plK > 0.01;
@@ -315,4 +375,5 @@ export class CoinWorld {
 }
 
 function cloneSlot(s: Slot): Slot { return { p: s.p.clone(), q: s.q.clone(), s: s.s, tint: s.tint }; }
+function cloneUnit(u: Unit): Unit { return { p: u.p.clone(), yaw: u.yaw, s: u.s }; }
 export { toDate };
