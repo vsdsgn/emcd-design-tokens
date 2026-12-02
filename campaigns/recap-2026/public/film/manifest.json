@@ -1,0 +1,35 @@
+{
+  "order": [
+    "genesis",
+    "journey",
+    "rewards",
+    "scale",
+    "consistency",
+    "best",
+    "dna",
+    "poster",
+    "next"
+  ],
+  "loops": {
+    "genesis": "genesis.mp4",
+    "journey": "journey.mp4",
+    "rewards": "rewards.mp4",
+    "scale": "scale.mp4",
+    "consistency": "consistency.mp4",
+    "best": "best.mp4",
+    "dna": "dna.mp4",
+    "poster": "poster.mp4",
+    "next": "next.mp4"
+  },
+  "transitions": {
+    "genesis__journey": "genesis__journey.mp4",
+    "journey__rewards": "journey__rewards.mp4",
+    "rewards__scale": "rewards__scale.mp4",
+    "scale__consistency": "scale__consistency.mp4",
+    "consistency__best": "consistency__best.mp4",
+    "best__dna": "best__dna.mp4",
+    "dna__poster": "dna__poster.mp4",
+    "poster__next": "poster__next.mp4"
+  },
+  "fps": 24
+}
