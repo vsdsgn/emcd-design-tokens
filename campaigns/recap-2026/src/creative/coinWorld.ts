@@ -14,6 +14,8 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import type { Insight } from '../engine/personalization';
 import { cellOf } from './formations';
+import coinLoUrl from '../assets/models/coin_lo.stl?url';
+import coinHiUrl from '../assets/models/coin_hi.stl?url';
 import { mulberry32, toDate } from '../data/rng';
 
 const DAYS = 365;
@@ -94,7 +96,7 @@ export class CoinWorld {
       m.computeBoundingBox(); const s2 = m.boundingBox!.getSize(new THREE.Vector3()); const k = 1 / Math.max(s2.x, s2.z); m.scale(k, k, k);
       this.T = s2.y * k; return m;
     };
-    const [lo, hi] = await Promise.all([loader.loadAsync(this.base + 'coin_lo.stl'), loader.loadAsync(this.base + 'coin_hi.stl')]);
+    const [lo, hi] = await Promise.all([loader.loadAsync(coinLoUrl), loader.loadAsync(coinHiUrl)]);
     const gLo = prep(lo), gHi = prep(hi);
     const mat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0.92, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.25 });
     this.coins = new THREE.InstancedMesh(gLo, mat, this.N); this.coins.castShadow = true; this.coins.receiveShadow = true;
