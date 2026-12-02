@@ -1,182 +1,190 @@
+// Personalization Engine — brief v3.0 §8–9. Lifecycle, tags, archetype, story selection and ONE CTA.
+// All thresholds are transparent PROTOTYPE PROPOSALS (editable), not approved production rules.
 import type { ArchetypeId, BehavioralTag, DataOverrides, Eligibility, Lifecycle, MiningRecap } from '../data/types';
-import { deriveAll, fmtHash, fmtNum, type Derived } from '../data/derive';
-import { personaById } from '../data/fixtures';
+import { fmtHash, fmtNum, type Derived } from '../data/derive';
+import { deriveV3, SNAPSHOT, type V3Persona, type V3Status } from '../data/contract';
 import { daysBetween, fmtDate } from '../data/rng';
 
-// Provisional thresholds — HYPOTHESES to be confirmed by EMCD analytics. See README §Personalization.
 export const THRESHOLDS = {
-  dormantDays: 30,          // confirmed current inactivity after historical activity
-  newcomerDays: 90,         // first-ever activity within N days of period end
-  architectGrowth: 0.25,    // last-30 vs first-30 active-day average
-  guardianRegularity: 0.95, // active / known days
-  guardianMinHistory: 180,
-  guardianMaxCV: 0.12,
-  optimizerRejectRate: 0.006, // only with an approved cohort methodology
-  connectorReferrals: 5,
-  veteranYears: 3,
-  minKnownDaysForCalendar: 30,
-  largeScaleTH: 5000,       // SHA-256 TH/s average
+  recentDays: 30,            // "recent" window at cut-off for active/dormant/unknown
+  reactivationGap: 30,       // ≥ N consecutive confirmed-zero days before coming back
+  newcomerDays: 90,          // first-ever mining within N days of cut-off
+  connectorReferrals: 3,     // ≥ first activated referrals in period
+  architectGrowthPct: 20,    // comparable positive growth, first vs last 30 calendar days
+  guardianActivity: 0.9,     // share of active days in the known post-start interval
+  guardianMinDays: 90,       // observed post-start days
+  veteranYears: 2,           // since verified first mining
+  optimizerEnabled: false,   // off: no validated efficiency metric
+  maxOptionalScenes: 3,
 };
 
 export const ARCHETYPES: Record<ArchetypeId, { name: string; meaning: string; line: string; metaphor: string }> = {
   pioneer: { name: 'The Pioneer', meaning: 'The beginning', line: 'You started something. The first marks are the ones that matter.', metaphor: 'Genesis — matter emerging from a single seed' },
   architect: { name: 'The Architect', meaning: 'Growth', line: 'You didn’t just mine. You built — module by module.', metaphor: 'Modular architecture rising in tiers' },
   guardian: { name: 'The Guardian', meaning: 'Stability', line: 'Day after day, your hashrate held the line.', metaphor: 'A steady core inside protective orbits' },
-  optimizer: { name: 'The Optimizer', meaning: 'Efficiency', line: 'Precision over noise. Every share counted.', metaphor: 'Faceted crystal — exact geometry' },
+  optimizer: { name: 'The Optimizer', meaning: 'Efficiency', line: 'Precision over noise.', metaphor: 'Faceted crystal — exact geometry' },
   connector: { name: 'The Connector', meaning: 'Network', line: 'You brought others into mining. The network grew around you.', metaphor: 'Connected nodes' },
   veteran: { name: 'The Veteran', meaning: 'Experience', line: 'Years of hashes, layer upon layer.', metaphor: 'Accumulated strata' },
 };
-export const ARCHETYPE_ORDER: ArchetypeId[] = ['pioneer', 'connector', 'architect', 'optimizer', 'guardian', 'veteran']; // tie-break order
+export const ARCHETYPE_ORDER: ArchetypeId[] = ['pioneer', 'connector', 'architect', 'guardian', 'veteran', 'optimizer']; // precedence
 
-export const SCENES = ['genesis', 'journey', 'rewards', 'scale', 'consistency', 'best', 'dna', 'poster', 'next'] as const;
+export const SCENES = ['genesis', 'journey', 'rewards', 'scale', 'consistency', 'best', 'fleet', 'network', 'efficiency', 'dna', 'poster', 'next'] as const;
 export type SceneId = typeof SCENES[number] | 'onboarding';
+export const OPTIONAL_SCENES: SceneId[] = ['best', 'network', 'fleet', 'efficiency']; // priority order
 
 export interface Insight {
-  recap: MiningRecap;
-  d: Derived;
-  lifecycle: Lifecycle;
-  tags: BehavioralTag[];
-  scores: Partial<Record<ArchetypeId, number>>;
+  recap: MiningRecap; d: Derived & { v3: V3Persona; union: V3Status[] };
+  lifecycle: Lifecycle; tags: BehavioralTag[]; scores: Partial<Record<ArchetypeId, number>>;
   stories: SceneId[];
+  reasons: Record<string, string>; // why each scene / CTA / archetype was (not) selected — quality panel
   best: { kind: string; title: string; value: string; unit: string; date: string | null; dayIndex: number | null; caption: string } | null;
   achievements: Array<{ id: string; label: string; value: string; unit: string; sensitive: boolean }>;
 }
 
+export function lifecycleOf(p: V3Persona, union: V3Status[]): { lifecycle: Lifecycle; why: string } {
+  const T = THRESHOLDS, end = SNAPSHOT.period.end, start = SNAPSHOT.period.start;
+  if (p.history_known && !p.first_mined_at) return { lifecycle: 'never_mined', why: 'no verified mining ever' };
+  if (p.last_mined_at && p.last_mined_at < start) return { lifecycle: 'prior_only', why: `last mined ${p.last_mined_at}, nothing in the period` };
+  const recent = union.slice(-T.recentDays);
+  if (!recent.includes('active')) {
+    if (recent.includes('unknown')) return { lifecycle: 'unknown', why: 'no confirmed activity and missing data in the last 30 days' };
+    return { lifecycle: 'dormant', why: 'confirmed zero on every series for the last 30 days' };
+  }
+  // reactivated: a run of ≥ N confirmed-zero days after first activity, then active again recently
+  let runZ = 0, gap = false, seenActive = !!p.first_mined_at && p.first_mined_at < start;
+  for (const s of union) { if (s === 'active') { if (runZ >= T.reactivationGap && seenActive) gap = true; seenActive = true; runZ = 0; } else if (s === 'inactive') runZ++; else runZ = 0; }
+  if (gap) return { lifecycle: 'reactivated', why: `returned after ≥ ${T.reactivationGap} confirmed zero days` };
+  if (p.first_mined_at && daysBetween(p.first_mined_at, end) <= T.newcomerDays) return { lifecycle: 'new', why: `first mined ${p.first_mined_at}` };
+  return { lifecycle: 'active', why: 'known activity in the last 30 days' };
+}
+
 export function buildInsight(ov: DataOverrides): Insight {
-  const fx = personaById(ov.personaId);
-  const d = deriveAll(fx, ov);
+  const d = deriveV3(ov.personaId, ov);
+  const p = d.v3, T = THRESHOLDS;
+  const { lifecycle, why } = lifecycleOf(p, d.union);
+  const reasons: Record<string, string> = { lifecycle: why };
   const a = d.algos[d.primary];
-  const neverMined = !fx.started_at || !d.algos.length;
+  const btc = d.algos.find(x => x.series.coins[0] === 'BTC') ?? a;
+  const growthPct = a?.growth != null ? a.growth * 100 : null;
+  const postStart = a ? a.activeDays + a.inactiveDays : 0;
+  const activity = postStart ? (a!.activeDays / postStart) : 0;
+  const years = p.first_mined_at ? daysBetween(p.first_mined_at, SNAPSHOT.period.end) / 365 : 0;
+  const refs = p.referrals?.first_activated_in_period ?? 0;
 
-  // ---- lifecycle (priority: never → dormant(confirmed) → new → active; unknown when recent telemetry is missing)
-  let lifecycle: Lifecycle;
-  const firstEverDays = fx.started_at ? daysBetween(fx.started_at, d.periodEnd) : Infinity;
-  if (neverMined) lifecycle = 'never_mined';
-  else if (d.algos.every(x => x.trailingInactive >= THRESHOLDS.dormantDays)) lifecycle = 'dormant';
-  else if (d.algos.every(x => x.trailingMissing >= 14 || x.trailingMissing + x.trailingInactive >= 30 && x.trailingMissing > 0)) lifecycle = 'unknown';
-  else if (firstEverDays <= THRESHOLDS.newcomerDays) lifecycle = 'new';
-  else lifecycle = 'active';
-
-  // ---- tags
   const tags: BehavioralTag[] = [];
-  const known = a ? a.activeDays + a.inactiveDays : 0;
-  const regularity = known ? a!.activeDays / known : 0;
-  if (a?.growth != null && a.growth >= THRESHOLDS.architectGrowth) tags.push('growing');
-  if (a?.growth != null && a.growth <= -0.15) tags.push('declining');
-  if (a && regularity >= THRESHOLDS.guardianRegularity && (a.cv ?? 1) <= THRESHOLDS.guardianMaxCV && known >= THRESHOLDS.guardianMinHistory) tags.push('stable');
-  if (a && a.series.algorithm === 'SHA-256' && (a.average ?? 0) >= THRESHOLDS.largeScaleTH || fx.b2b) tags.push('large_scale');
-  if (fx.efficiency?.cohort_confirmed && fx.efficiency.reject_rate <= THRESHOLDS.optimizerRejectRate) tags.push('optimizer');
-  if ((d.referrals?.activated ?? 0) >= THRESHOLDS.connectorReferrals) tags.push('referral_driven');
-  if (fx.started_at && firstEverDays >= THRESHOLDS.veteranYears * 365) tags.push('veteran');
+  if (growthPct != null && growthPct >= T.architectGrowthPct) tags.push('growing');
+  if (growthPct != null && growthPct <= -15) tags.push('declining');
+  if (postStart >= T.guardianMinDays && activity >= T.guardianActivity && (growthPct == null || Math.abs(growthPct) < 10)) tags.push('stable');
+  if (p.flags.managed_account || p.analytics_segment === 'vip' || p.analytics_segment === 'big') tags.push('large_scale');
+  if (refs >= T.connectorReferrals) tags.push('referral_driven');
+  if (years >= T.veteranYears) tags.push('veteran');
+  if (p.series.length > 1) (tags as string[]).push('multi_coin');
 
-  // ---- archetype: strength = how far beyond threshold (normalized); deterministic tie-break by ARCHETYPE_ORDER
+  // archetype — evidence-based; neutral for dormant / prior-only / unknown / never
   const scores: Partial<Record<ArchetypeId, number>> = {};
-  const enoughData = d.telemetryCompleteness >= 0.5 && (a?.activeDays ?? 0) >= 14;
-  if (!neverMined && lifecycle !== 'unknown') {
-    if (firstEverDays <= THRESHOLDS.newcomerDays) scores.pioneer = 1 + (THRESHOLDS.newcomerDays - firstEverDays) / THRESHOLDS.newcomerDays;
-    if (enoughData && tags.includes('growing') && firstEverDays > THRESHOLDS.newcomerDays * 2) scores.architect = a!.growth! / THRESHOLDS.architectGrowth;
-    if (enoughData && tags.includes('stable')) scores.guardian = regularity / THRESHOLDS.guardianRegularity + (THRESHOLDS.guardianMaxCV - (a!.cv ?? 0)) * 2;
-    if (tags.includes('optimizer')) scores.optimizer = THRESHOLDS.optimizerRejectRate / fx.efficiency!.reject_rate;
-    if (tags.includes('referral_driven')) scores.connector = d.referrals!.activated / THRESHOLDS.connectorReferrals;
-    if (tags.includes('veteran')) scores.veteran = firstEverDays / (THRESHOLDS.veteranYears * 365);
-  }
   let archetype: MiningRecap['archetype'] = null;
-  const ranked = ARCHETYPE_ORDER.filter(k => scores[k] != null).sort((x, y) => (scores[y]! - scores[x]!) || ARCHETYPE_ORDER.indexOf(x) - ARCHETYPE_ORDER.indexOf(y));
-  if (ranked[0]) archetype = { id: ranked[0], evidence: evidenceFor(ranked[0], d, regularity) };
+  const neutral = ['dormant', 'prior_only', 'unknown', 'never_mined'].includes(lifecycle);
+  if (!neutral) {
+    if (lifecycle === 'new') scores.pioneer = 1;
+    if (refs >= T.connectorReferrals) scores.connector = refs / T.connectorReferrals;
+    if (growthPct != null && growthPct >= T.architectGrowthPct) scores.architect = growthPct / T.architectGrowthPct;
+    if (postStart >= T.guardianMinDays && activity >= T.guardianActivity) scores.guardian = activity / T.guardianActivity;
+    if (years >= T.veteranYears) scores.veteran = years / T.veteranYears;
+    const pick = ARCHETYPE_ORDER.find(k => scores[k] != null && (k !== 'optimizer' || T.optimizerEnabled));
+    if (pick) archetype = { id: pick, evidence: evidenceFor(pick, d, { growthPct, activity, postStart, years, refs }) };
+  }
+  reasons.archetype = archetype ? `${archetype.id}: first match in precedence ${ARCHETYPE_ORDER.join(' › ')}` : neutral ? `neutral for ${lifecycle}` : 'no rule matched → My Mining Journey';
   if (ov.archetype_override === 'none') archetype = null;
-  else if (ov.archetype_override && ov.archetype_override in ARCHETYPES) archetype = { id: ov.archetype_override, evidence: evidenceFor(ov.archetype_override, d, regularity), override: true };
+  else if (ov.archetype_override && ov.archetype_override in ARCHETYPES) archetype = { id: ov.archetype_override, evidence: evidenceFor(ov.archetype_override, d, { growthPct, activity, postStart, years, refs }), override: true };
 
-  // ---- eligibility & stories
-  const eligibility: Eligibility = neverMined ? 'never_mined' : d.telemetryCompleteness < 0.9 || lifecycle === 'unknown' ? 'partial' : 'eligible';
-  const stories: SceneId[] = [];
-  if (neverMined) stories.push('genesis', 'onboarding', 'next');
+  // story: mandatory core + at most N optional chapters with real data
+  let stories: SceneId[];
+  if (lifecycle === 'never_mined') stories = ['genesis', 'onboarding', 'next'];
+  else if (lifecycle === 'prior_only') stories = ['genesis', 'journey', 'next'];
   else {
-    stories.push('genesis');
-    if (fx.started_at) stories.push('journey');
-    if (d.rewards.length) stories.push('rewards');
-    if (a && a.activeDays >= 7) stories.push('scale');
-    if (a && a.activeDays + a.inactiveDays >= THRESHOLDS.minKnownDaysForCalendar) stories.push('consistency');
-    stories.push('best', 'dna', 'poster', 'next');
+    stories = ['genesis', 'journey'];
+    if (d.rewards.length) stories.push('rewards'); else reasons.rewards = 'skipped: rewards unknown (never shown as zero)';
+    if (a && a.activeDays > 0) stories.push('scale');
+    if (a && a.activeDays + a.inactiveDays + a.missingDays >= 30) stories.push('consistency');
+    const opt: SceneId[] = [];
+    if (a?.peak) opt.push('best'); else reasons.best = 'skipped: no verified daily peak';
+    if (p.referrals && (p.referrals.first_activated_in_period > 0 || p.referrals.active_in_period > 0)) opt.push('network'); else reasons.network = 'skipped: no referral facts';
+    const w = a?.workers; if (w && w.peak_in_day >= 3) opt.push('fleet'); else reasons.fleet = 'skipped: fleet too small or no worker coverage';
+    if (a && a.inactiveDays > 0 && lifecycle !== 'dormant') opt.push('efficiency'); else reasons.efficiency = 'skipped: no pauses to explain';
+    const chosen = opt.slice(0, T.maxOptionalScenes); opt.slice(T.maxOptionalScenes).forEach(o => (reasons[o] = `skipped: max ${T.maxOptionalScenes} optional chapters`));
+    stories.push(...chosen, 'dna', 'poster', 'next');
   }
 
-  const best = pickBest(d, archetype?.id ?? null, lifecycle);
-  if (!best) { const i = stories.indexOf('best'); if (i >= 0) stories.splice(i, 1); }
-  const cta = pickCta(lifecycle, tags, fx);
-  const achievements = buildAchievements(d, regularity);
+  const cta = pickCta(lifecycle, tags, p, growthPct, a?.inactiveDays ?? 0);
+  reasons.cta = cta ? `${cta.type}: ${cta.metric}` : 'none';
+  const eligibility: Eligibility = lifecycle === 'never_mined' ? 'never_mined' : lifecycle === 'unknown' || (d as any).unknownRewards ? 'partial' : 'eligible';
+  const best = pickBest(d, lifecycle);
+  const achievements = buildAchievements(d, activity, growthPct);
+  void btc;
 
   const recap: MiningRecap = {
-    recap_id: `rcp_${fx.id}_2026`, schema_version: '0.3-proposed', period_start: d.periodStart, period_end: d.periodEnd, snapshot_at: d.snapshotAt,
-    timezone: 'UTC', is_simulation: d.isSimulation,
-    data_coverage: Object.fromEntries(d.algos.map(x => [x.series.algorithm, { from: x.firstActive ?? d.periodStart, to: d.periodEnd, completeness: round2((x as any).__completeness ?? 0) }])),
-    eligibility, lifecycle_segment: lifecycle, behavioral_tags: tags, mining_started_at: fx.started_at,
+    recap_id: `rcp_${p.key}_2026`, schema_version: SNAPSHOT.schema_version, period_start: SNAPSHOT.period.start, period_end: SNAPSHOT.period.end, snapshot_at: d.snapshotAt,
+    timezone: 'UTC', is_simulation: false,
+    data_coverage: Object.fromEntries(p.series.map(s => [s.id, { from: s.coverage_start ?? '', to: s.coverage_end ?? '', completeness: 1 - (s.daily.filter(x => x.status === 'unknown').length / s.daily.length) }])),
+    eligibility, lifecycle_segment: lifecycle, behavioral_tags: tags, mining_started_at: p.first_mined_at,
     active_days: d.accountActiveDays, longest_streak: d.accountLongestStreak,
-    rewards_by_coin: d.rewards.map(r => ({ coin: r.coin, amount: r.amount.toFixed(r.decimals + 3) })),
-    payouts_by_coin: d.payouts.map(p => ({ coin: p.coin, amount: p.amount.toFixed(p.decimals + 3), count: p.count })),
-    best_month_by_coin: d.rewards.map(r => ({ coin: r.coin, month: `2026-${String(r.bestMonth + 1).padStart(2, '0')}`, amount: r.bestMonthAmount.toFixed(r.decimals + 3) })),
-    fiat_estimate: d.fiat ? { ...d.fiat, amount: d.fiat.amount.toFixed(2) } : null,
-    hashrate_by_algorithm: d.algos.map(x => x.series), peak_active_workers: d.workersPeak, subaccounts: d.subaccounts,
+    rewards_by_coin: p.rewards.map(r => ({ coin: r.coin, amount: r.net_accrued_coin ?? 'unknown' })),
+    payouts_by_coin: p.rewards.map(r => ({ coin: r.coin, amount: r.pool_payout_coin ?? 'unknown', count: 0 })),
+    best_month_by_coin: [], fiat_estimate: d.fiat ? { currency: 'USD', amount: d.fiat.amount.toFixed(2), method: d.fiat.method, rate_date: d.fiat.rate_date } : null,
+    hashrate_by_algorithm: d.algos.map(x => x.series), peak_active_workers: d.workersPeak, subaccounts: null,
     personal_records: best ? [{ kind: best.kind, date: best.date, value: best.value, unit: best.unit, label: best.title }] : [],
-    referral_summary: d.referrals ? { activated: d.referrals.activated, rewards_by_coin: [{ coin: 'BTC', amount: d.referrals.rewardBtc.toFixed(8) }] } : null,
-    archetype, available_stories: stories, available_share_cards: neverMined ? [] : ['stories', 'feed', 'square'],
+    referral_summary: p.referrals ? { activated: p.referrals.first_activated_in_period, rewards_by_coin: [] } : null,
+    archetype, available_stories: stories, available_share_cards: lifecycle === 'never_mined' ? [] : ['stories', 'feed', 'square'],
     primary_cta: cta, privacy_settings: { show_hashrate: false, show_financials: false, show_name: false, show_dates: false, show_archetype: true, show_referral_link: false },
   };
-  return { recap, d, lifecycle, tags, scores, stories, best, achievements };
+  return { recap, d, lifecycle, tags, scores, stories, reasons, best, achievements };
 }
 
-function evidenceFor(id: ArchetypeId, d: Derived, regularity: number): string[] {
+function evidenceFor(id: ArchetypeId, d: Derived, e: { growthPct: number | null; activity: number; postStart: number; years: number; refs: number }): string[] {
   const a = d.algos[d.primary];
-  const ev: string[] = [];
   switch (id) {
-    case 'pioneer': ev.push(`First hash on ${d.miningStartedAt ? fmtDate(d.miningStartedAt) : '—'}`); if (a) ev.push(`${a.activeDays} active days so far`); break;
-    case 'architect': if (a?.growth != null) ev.push(`Hashrate grew ${Math.round(a.growth * 100)}% this year`); if (d.workersPeak) ev.push(`Peaked at ${d.workersPeak} active workers`); break;
-    case 'guardian': ev.push(`${Math.round(regularity * 100)}% of known days active`); if (a) ev.push(`Longest streak: ${a.longestStreak.length} days`); break;
-    case 'optimizer': ev.push(`Reject rate ${(d.fixture.efficiency?.reject_rate ?? 0) * 100}% (confirmed cohort method)`); break;
-    case 'connector': ev.push(`${d.referrals?.activated ?? 0} miners joined through you`); break;
-    case 'veteran': ev.push(`Mining with EMCD since ${d.miningStartedAt ? new Date(d.miningStartedAt).getUTCFullYear() : '—'}`); if (d.accountActiveDays) ev.push(`${d.accountActiveDays} active days in 2026`); break;
+    case 'pioneer': return [`First mined on ${d.miningStartedAt ? fmtDate(d.miningStartedAt) : '—'}`, a ? `${a.activeDays} active days so far` : ''].filter(Boolean);
+    case 'architect': return [`Hashrate up ${Math.round(e.growthPct ?? 0)}% (first vs last 30 days)`];
+    case 'guardian': return [`Active on ${Math.round(e.activity * 100)}% of ${e.postStart} days`, a ? `Longest run: ${a.longestStreak.length} days` : ''].filter(Boolean);
+    case 'connector': return [`${e.refs} miners started mining through you`];
+    case 'veteran': return [`Mining with EMCD since ${d.miningStartedAt ? new Date(d.miningStartedAt).getUTCFullYear() : '—'}`];
+    default: return [];
   }
-  if (ev.length < 2 && a) ev.push(`${a.activeDays} active days in 2026`);
-  return ev.slice(0, 3);
 }
 
-function pickBest(d: Derived, arch: ArchetypeId | null, life: Lifecycle): Insight['best'] {
+function pickBest(d: Derived, life: Lifecycle): Insight['best'] {
   const a = d.algos[d.primary];
-  if (!a || !a.peak) return null;
-  const idx = d.days.indexOf(a.peak.date);
+  if (!a?.peak) return null;
   const h = fmtHash(a.peak.value, a.series.unit);
-  if (arch === 'connector' && d.referrals) return { kind: 'referrals', title: 'Your network moment', value: String(d.referrals.activated), unit: 'miners joined', date: null, dayIndex: null, caption: 'Every one of them now leaves their own mark.' };
-  if (arch === 'guardian' || (arch === 'pioneer' && a.longestStreak.length >= 14)) return { kind: 'streak', title: 'Your longest run', value: String(a.longestStreak.length), unit: 'days in a row', date: a.longestStreak.to, dayIndex: a.longestStreak.to ? d.days.indexOf(a.longestStreak.to) : null, caption: `${a.longestStreak.from ? fmtDate(a.longestStreak.from, false) : ''} – ${a.longestStreak.to ? fmtDate(a.longestStreak.to, false) : ''}, without a confirmed pause.` };
-  if (arch === 'architect' && d.workersPeak) return { kind: 'peak_hashrate', title: 'Your peak', value: h.value, unit: h.unit, date: a.peak.date, dayIndex: idx, caption: `${fmtDate(a.peak.date)} — the highest daily ${a.series.algorithm} hashrate you reached.` };
-  return { kind: 'peak_hashrate', title: life === 'dormant' ? 'Your record this year' : 'Your peak', value: h.value, unit: h.unit, date: a.peak.date, dayIndex: idx, caption: `${fmtDate(a.peak.date)} — your highest daily ${a.series.algorithm} hashrate.` };
+  return { kind: 'peak_daily_hashrate', title: 'Your biggest day.', value: h.value, unit: h.unit, date: a.peak.date, dayIndex: d.days.indexOf(a.peak.date), caption: `${fmtDate(a.peak.date)} — highest daily average ${a.series.algorithm} hashrate (a daily maximum, not an intraday peak).` };
 }
 
-function pickCta(life: Lifecycle, tags: BehavioralTag[], fx: ReturnType<typeof personaById>): MiningRecap['primary_cta'] {
-  const p = fx.products;
-  if (!p.region_supported) return { type: 'reports', label: 'View all results', destination: 'Dashboard / Reports', metric: 'Retained hashrate' };
-  if (life === 'never_mined') return { type: 'start', label: 'Start your mining journey', destination: 'Demo ASIC / first worker onboarding', metric: 'Activation' };
-  if (life === 'dormant') return { type: 'resume', label: 'Resume mining', destination: 'Reconnection guide', metric: 'Reactivated hashrate' };
-  if (life === 'unknown') return { type: 'reports', label: 'View all results', destination: 'Dashboard / Reports', metric: 'Retained hashrate' };
-  if (life === 'new') return { type: 'next_step', label: 'Take the next step', destination: 'Onboarding / setup', metric: 'Activation & retention' };
-  if (tags.includes('large_scale') || fx.b2b) return { type: 'b2b', label: 'Discuss your mining plans', destination: 'Existing B2B channel (personal manager)', metric: 'B2B retention & expansion' };
-  if (tags.includes('referral_driven') && p.referral_available) return { type: 'referral_grow', label: 'Grow your mining network', destination: 'Referral Program', metric: 'New active miners' };
-  if (tags.includes('growing') && p.calculator_available) return { type: 'expand', label: 'Connect more workers', destination: 'Calculator / connection guide', metric: 'Expanded hashrate' };
-  if (tags.includes('stable') && p.monitoring_available && !p.monitoring_connected) return { type: 'insights', label: 'Explore your mining insights', destination: 'Reports / Monitoring', metric: 'Retained hashrate' };
-  if (p.referral_available) return { type: 'referral', label: 'Invite a miner', destination: 'Referral Program', metric: 'Referred active hashrate' };
-  return { type: 'reports', label: 'View all results', destination: 'Dashboard / Reports', metric: 'Retained hashrate' };
+/** brief §9 priority: dormant/prior-only → new → reactivated → managed large → Monitoring need → expansion → referral → reports. */
+function pickCta(life: Lifecycle, tags: BehavioralTag[], p: V3Persona, growthPct: number | null, pauses: number): MiningRecap['primary_cta'] {
+  const f = p.flags;
+  if (life === 'never_mined') return { type: 'first_worker', label: 'Connect your first worker', destination: 'Onboarding (MOCK)', metric: 'Activation' };
+  if (life === 'dormant' || life === 'prior_only') return { type: 'resume', label: 'Resume mining', destination: 'Reconnect guide (MOCK)', metric: 'Reactivated hashrate' };
+  if (life === 'unknown') return { type: 'reports', label: 'View mining reports', destination: 'Dashboard / reports (MOCK)', metric: 'Retention' };
+  if (life === 'new') return { type: 'keep_building', label: 'Keep building', destination: 'Setup help (MOCK)', metric: 'Early retention' };
+  if (life === 'reactivated') return { type: 'reports', label: 'View your mining reports', destination: 'Dashboard / reports (MOCK)', metric: 'Retention' };
+  if (f.managed_account) return { type: 'manager', label: 'Discuss your mining plans', destination: 'Approved account-manager channel (MOCK)', metric: 'Retention / expansion' };
+  const efficiencySignal = pauses > 0 || (growthPct != null && growthPct < 0);
+  if (f.monitoring_connected === false && f.monitoring_eligible && efficiencySignal) return { type: 'monitoring', label: 'Explore Monitoring', destination: 'Monitoring entry (MOCK)', metric: 'Adoption' };
+  if (tags.includes('growing') && f.expansion_eligible) return { type: 'expand', label: 'Connect more workers', destination: 'Calculator / connect guide (MOCK)', metric: 'Incremental hashrate' };
+  if (f.referral_eligible && (p.referrals?.first_activated_in_period ?? 0) > 0) return { type: 'referral', label: 'Invite a miner', destination: 'Existing referral program (MOCK)', metric: 'Referred active hashrate' };
+  return { type: 'insights', label: 'Explore your mining insights', destination: 'Reports / dashboard (MOCK)', metric: 'Retention' };
 }
 
-function buildAchievements(d: Derived, regularity: number): Insight['achievements'] {
-  const a = d.algos[d.primary];
-  const out: Insight['achievements'] = [];
+function buildAchievements(d: Derived, activity: number, growthPct: number | null): Insight['achievements'] {
+  const a = d.algos[d.primary]; const out: Insight['achievements'] = [];
   if (d.accountActiveDays != null) out.push({ id: 'active_days', label: 'Active days', value: String(d.accountActiveDays), unit: 'days', sensitive: false });
   if (d.accountLongestStreak) out.push({ id: 'streak', label: 'Longest streak', value: String(d.accountLongestStreak), unit: 'days', sensitive: false });
-  if (a?.growth != null && a.growth > 0.05) out.push({ id: 'growth', label: 'Hashrate growth', value: `+${Math.round(a.growth * 100)}`, unit: '%', sensitive: false });
-  if (a && known(a) >= 60) out.push({ id: 'regularity', label: 'Regularity', value: String(Math.round(regularity * 100)), unit: '%', sensitive: false });
-  if (a?.peak) { const h = fmtHash(a.peak.value, a.series.unit); out.push({ id: 'peak', label: `Peak ${a.series.algorithm}`, value: h.value, unit: h.unit, sensitive: true }); }
-  d.rewards.forEach(r => out.push({ id: `rewards_${r.coin}`, label: `${r.coin} accrued`, value: fmtNum(r.amount, r.decimals), unit: r.coin, sensitive: true }));
-  if (d.workersPeak) out.push({ id: 'workers', label: 'Peak active workers', value: fmtNum(d.workersPeak), unit: 'workers', sensitive: true });
-  if (d.referrals?.activated) out.push({ id: 'referrals', label: 'Miners referred', value: String(d.referrals.activated), unit: 'miners', sensitive: false });
-  if (d.tenureDays != null && d.tenureDays > 365) out.push({ id: 'tenure', label: 'With EMCD', value: (d.tenureDays / 365).toFixed(1), unit: 'years', sensitive: false });
+  if (growthPct != null && growthPct > 5) out.push({ id: 'growth', label: 'Hashrate growth', value: `+${Math.round(growthPct)}`, unit: '%', sensitive: false });
+  if (a && a.activeDays + a.inactiveDays >= 60) out.push({ id: 'regularity', label: 'Active share of days', value: String(Math.round(activity * 100)), unit: '%', sensitive: false });
+  if (a?.peak) { const h = fmtHash(a.peak.value, a.series.unit); out.push({ id: 'peak', label: `Peak daily ${a.series.algorithm}`, value: h.value, unit: h.unit, sensitive: true }); }
+  d.rewards.forEach(r => out.push({ id: `rewards_${r.coin}`, label: `${r.coin} earned (net)`, value: fmtNum(r.amount, r.decimals), unit: r.coin, sensitive: true }));
+  if (d.workersPeak) out.push({ id: 'workers', label: 'Peak workers in a day', value: fmtNum(d.workersPeak), unit: 'workers', sensitive: true });
+  if (d.referrals?.activated) out.push({ id: 'referrals', label: 'Miners activated through you', value: String(d.referrals.activated), unit: 'miners', sensitive: false });
+  if (d.tenureDays != null && d.tenureDays > 365) out.push({ id: 'tenure', label: 'Mining with EMCD', value: (d.tenureDays / 365).toFixed(1), unit: 'years', sensitive: false });
   return out;
 }
-const known = (a: { activeDays: number; inactiveDays: number }) => a.activeDays + a.inactiveDays;
-const round2 = (v: number) => Math.round(v * 100) / 100;

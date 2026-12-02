@@ -123,7 +123,8 @@ export class CoinWorld {
     const r = mulberry32(7);
     return Array.from({ length: this.N }, () => ({ p: new THREE.Vector3((r() - 0.5) * 30, 26 + r() * 14, (r() - 0.5) * 30 - 6), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 6, r() * 6, r() * 6)), s: 0, tint: 0 as Tint }));
   }
-  private build(id: string): Shot {
+  private build(id0: string): Shot {
+    const id = id0 === 'fleet' ? 'scale' : id0 === 'network' ? 'genesis' : id0 === 'efficiency' ? 'consistency' : id0;
     const ins = this.insight!, d = ins.d, a = d.algos[d.primary];
     const slots = this.hidden(); const T = this.T;
     const put = (i: number, p: THREE.Vector3, q: THREE.Quaternion, s = 1, tint: Tint = 0) => { slots[i] = { p, q, s, tint }; };

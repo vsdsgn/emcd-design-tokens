@@ -29,6 +29,11 @@ export interface AlgoDerived {
   trailingInactive: number;      // confirmed inactive days at period end
   trailingMissing: number;
   firstActive: string | null;
+  pre?: Uint8Array;              // 1 = not_started (before this series' first mining)
+  seriesId?: string;
+  workers?: { distinct_observed: number; peak_in_day: number; new_observed: number; from: string; to: string; oldest_observed_at: string | null } | null;
+  uptime?: { observed_hash_weighted_pct: number; from: string; to: string; method: string } | null;
+  shareQuality?: { reject_pct: number; accepted_shares: string; from: string; to: string } | null;
 }
 
 export interface Derived {
@@ -81,11 +86,11 @@ export function longestRun(states: DayState[], days: string[]) {
 }
 
 /** Intensity levels against the user's OWN history (not a cross-user comparison). */
-export function normalize(values: Float32Array, states: DayState[]) {
+export function normalize(values: Float32Array, states: DayState[], minObs = 20) {
   const pos = [] as number[];
   states.forEach((s, i) => { if (s === 'active' && values[i] > 0) pos.push(values[i]); });
   pos.sort((a, b) => a - b);
-  const method: AlgoDerived['normMethod'] = pos.length >= 20 ? 'p95' : pos.length ? 'max-fallback' : 'none';
+  const method: AlgoDerived['normMethod'] = pos.length >= minObs ? 'p95' : pos.length ? 'max-fallback' : 'none';
   const ref = method === 'p95' ? percentile(pos, 0.95) : method === 'max-fallback' ? pos[pos.length - 1] : 0;
   const norm = new Float32Array(values.length), levels = new Uint8Array(values.length);
   states.forEach((s, i) => {

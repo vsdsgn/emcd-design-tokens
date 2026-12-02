@@ -8,6 +8,7 @@ import { Dashboard, Landing, readEntryState, type EntryState } from '../player/E
 import { loadState, saveState, presetForScene, type StudioPreset } from './config';
 import { DataPanel, DocsPanel, LayoutPanel, MotionPanel, PresetPanel, ShaderPanel, StoryPanel, ThreeDPanel } from './Panels';
 import { MARK_SVG } from '../creative/logo';
+import { setLocale, type Locale } from '../engine/narrative';
 
 const DEVICES = { iphone: { w: 393, h: 852, label: 'iOS · 393×852' }, android: { w: 412, h: 915, label: 'Android · 412×915' }, desktop: { w: 1440, h: 900, label: 'Desktop · 1440×900' }, fit: { w: 0, h: 0, label: 'Actual viewport (fit)' } } as const;
 type Device = keyof typeof DEVICES;
@@ -35,6 +36,8 @@ export function App() {
   const [route, setRoute] = useHashRoute();
   const [landingPoster, setLandingPoster] = useState<string | null>(null);
   const [fps, setFps] = useState(0);
+  const [locale, setLoc] = useState<Locale>('en');
+  setLocale(locale);
   const engRef = useRef<CreativeEngine | null>(null);
 
   const preset = presets.find(p => p.id === activeId) ?? presets[0];
@@ -86,6 +89,8 @@ export function App() {
           <select id="dev" value={device} onChange={e => setDevice(e.target.value as Device)}>{(Object.keys(DEVICES) as Device[]).map(d => <option key={d} value={d}>{DEVICES[d].label}</option>)}</select>
           <label className="sr" htmlFor="q">Quality</label>
           <select id="q" value={quality} onChange={e => setQuality(e.target.value as Quality)}><option value="auto">Quality: auto (adaptive DPR)</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low (no bloom)</option></select>
+          <label className="sr" htmlFor="loc">Language</label>
+          <select id="loc" value={locale} onChange={e => setLoc(e.target.value as Locale)}><option value="en">EN</option><option value="ru">RU</option></select>
           <button className={`btn ${compareId ? 'is-on' : ''}`} onClick={() => setCompareId(compareId ? null : presets.find(p => p.id !== activeId)!.id)} aria-pressed={!!compareId}>Compare</button>
           <button className="btn btn--primary" onClick={() => { setUserIndex(0); setRoute('play'); }}>User mode ▶</button>
           <span className="fps" aria-label="Frames per second">{fps} fps</span>
@@ -115,7 +120,7 @@ export function App() {
 
       <main className={`stage ${compareId ? 'stage--cmp' : ''}`} aria-label="Preview">
         <Frame device={device} label={preset.name}>
-          <Player key={preset.id} preset={preset} insight={insight} mode="studio" index={index} onIndex={setIndex} scrub={scrub} paused={paused} quality={quality}
+          <Player key={preset.id + locale} preset={preset} insight={insight} mode="studio" index={index} onIndex={setIndex} scrub={scrub} paused={paused} quality={quality}
             onEngine={e => (engRef.current = e)} onLanding={img => { setLandingPoster(img); setRoute('landing'); }} onPreset={p => update(() => p)} />
         </Frame>
         {comparePreset && compareInsight && (

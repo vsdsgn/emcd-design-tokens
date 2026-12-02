@@ -3,7 +3,7 @@ import { CONCEPTS, CONCEPT_LIST, BRAND, type ConceptId, type ConceptParams } fro
 import { ARCHETYPES, THRESHOLDS, type Insight, type SceneId } from '../engine/personalization';
 import { SCENE_DEFS, analyticsLog, onTrack } from '../engine/narrative';
 import { MOTION_SPEC } from '../engine/motion';
-import { PERSONAS } from '../data/fixtures';
+import { V3_PERSONAS } from '../data/contract';
 import { fmtHash, fmtNum } from '../data/derive';
 import { ARCHETYPE_MOTION } from '../creative/sculptures';
 import { FONT_IS_BRAND } from '../creative/brandkit';
@@ -203,19 +203,14 @@ export function DataPanel(p: PanelProps) {
   return (
     <div className="panel">
       <Group title="Dataset" note="All values are MOCK. Totals, streaks, peaks, archetype and CTA are recomputed from the fixture — edits change geometry, not just text.">
-        <Select label="Persona" value={d.personaId} options={PERSONAS.map(x => [x.id, `${x.name}`] as [string, string])} onChange={v => p.update(x => ({ ...x, data: { personaId: v } }))} />
-        <p className="muted">{PERSONAS.find(x => x.id === d.personaId)?.note}</p>
+        <Select label="Synthetic persona (contract v0.3)" value={d.personaId} options={V3_PERSONAS.map(x => [x.key, `${x.label}`] as [string, string])} onChange={v => p.update(x => ({ ...x, data: { personaId: v } }))} />
+        <p className="muted">Segment {V3_PERSONAS.find(x => x.key === d.personaId)?.analytics_segment ?? '—'} · expected lifecycle {V3_PERSONAS.find(x => x.key === d.personaId)?.expected.lifecycle} · data to 30 Nov 2026 (UTC)</p>
         {ins.d.algos.length > 1 && <Select label="Algorithm / coin" value={String(d.algorithm_index ?? 0)} options={ins.d.algos.map((x, i) => [String(i), `${x.series.algorithm} · ${x.series.coins.join('+')}`] as [string, string])} onChange={v => s({ algorithm_index: Number(v) })} />}
       </Group>
-      <Group title="Period">
-        <Toggle label="Full-year simulation (marked)" value={!!d.full_year_simulation} onChange={v => s({ full_year_simulation: v })} />
-        {!d.full_year_simulation && <Text label="Cut-off date (period end)" value={d.period_end ?? '2026-11-30'} onChange={v => /^2026-\d\d-\d\d$/.test(v) && s({ period_end: v })} />}
-      </Group>
+      <Group title="Period" note="Fixed by the snapshot: 2026-01-01 – 2026-11-30 UTC (334 days); 31 later days are shown as outside the period, never as zero.">{null}</Group>
       {ins.lifecycle !== 'never_mined' && (
         <Group title="Activity (affects calendar, landscape, sculpture)">
           <Slider label="Hashrate scale" value={d.hashrate_scale ?? 1} min={0.2} max={5} onChange={v => s({ hashrate_scale: v })} hint="Visual quality must not depend on wealth — check the sculpture stays equal" />
-          <Slider label="Extra growth (end/start)" value={d.growth ?? 1} min={0.5} max={2} onChange={v => s({ growth: v })} />
-          <Slider label="Confirmed pause rate" value={d.off_rate ?? 0.05} min={0} max={0.6} onChange={v => s({ off_rate: v })} />
           <Slider label="Referrals activated" value={d.referrals ?? ins.d.referrals?.activated ?? 0} min={0} max={40} step={1} onChange={v => s({ referrals: v })} />
           <Text label="Missing telemetry from" value={d.missing_from ?? ''} placeholder="2026-05-01" onChange={v => s({ missing_from: v || null })} />
           <Text label="Missing telemetry to" value={d.missing_to ?? ''} placeholder="2026-05-20" onChange={v => s({ missing_to: v || null })} />

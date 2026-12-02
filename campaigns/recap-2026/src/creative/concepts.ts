@@ -66,6 +66,9 @@ const story = (over: Concept['formations'] = {}): Concept['formations'] => ({
   dna: [{ f: 'fingerprint', at: 0 }, { f: 'sculpture', at: 2.8 }],
   poster: [{ f: 'sculpture', at: 0 }],
   next: [{ f: 'horizon', at: 0 }],
+  fleet: [{ f: 'structure', at: 0 }],
+  network: [{ f: 'fingerprint', at: 0 }],
+  efficiency: [{ f: 'calendar', at: 0 }],
   ...over,
 });
 

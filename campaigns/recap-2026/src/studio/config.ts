@@ -14,7 +14,7 @@ export interface StudioPreset {
   scenes: SceneConfig[]; params: Record<ConceptId, ConceptParams>; data: DataOverrides; share: ShareSettings;
 }
 
-export const ALL_SCENES: SceneId[] = ['genesis', 'journey', 'rewards', 'scale', 'consistency', 'best', 'dna', 'poster', 'next'];
+export const ALL_SCENES: SceneId[] = ['genesis', 'journey', 'rewards', 'scale', 'consistency', 'best', 'fleet', 'network', 'efficiency', 'dna', 'poster', 'next'];
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const defaultParams = (): Record<ConceptId, ConceptParams> => Object.fromEntries(CONCEPT_LIST.map(c => [c, clone(CONCEPTS[c].defaults)])) as any;
@@ -34,7 +34,7 @@ export function builtinPresets(): StudioPreset[] {
 
 const KEY = 'emcd-recap-studio-v1';
 // bump when built-in concept defaults change: saved copies of built-ins are then dropped (custom presets are kept)
-const DEFAULTS_VERSION = 5;
+const DEFAULTS_VERSION = 6;
 export function loadState(): { presets: StudioPreset[]; activeId: string } {
   const builtins = builtinPresets();
   try {

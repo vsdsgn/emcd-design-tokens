@@ -25,7 +25,7 @@ export interface PlayerProps {
 }
 
 export function playableScenes(preset: StudioPreset, ins: Insight): SceneId[] {
-  if (ins.lifecycle === 'never_mined') return ins.stories;
+  if (ins.lifecycle === 'never_mined' || ins.lifecycle === 'prior_only') return ins.stories;
   return preset.scenes.filter(s => s.enabled && ins.stories.includes(s.id)).map(s => s.id);
 }
 
@@ -227,6 +227,6 @@ export function heroTextFor(id: SceneId, ins: Insight): string {
 }
 
 /** Per-scene hero renders (gpt-image, EMCD render language) — stand-ins for Blender renders of the team's .blend sources. */
-export const RENDERS: Record<string, string> = { genesis: 'genesis', onboarding: 'genesis', journey: 'journey', rewards: 'rewards', scale: 'scale', consistency: 'consistency', best: 'best', dna: 'dna', poster: 'poster', next: 'next' };
+export const RENDERS: Record<string, string> = { genesis: 'genesis', onboarding: 'genesis', journey: 'journey', rewards: 'rewards', scale: 'scale', consistency: 'consistency', best: 'best', dna: 'dna', poster: 'poster', next: 'next', fleet: 'scale', network: 'dna', efficiency: 'consistency' };
 export const renderFor = (id: string) => `renders/${RENDERS[id] ?? 'genesis'}.jpg`;
 

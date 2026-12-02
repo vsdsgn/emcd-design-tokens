@@ -2,7 +2,7 @@
 // Unknown = null, never 0. Financial amounts are decimal strings.
 
 export type DayState = 'active' | 'inactive' | 'missing' | 'outside';
-export type Lifecycle = 'active' | 'new' | 'dormant' | 'never_mined' | 'unknown';
+export type Lifecycle = 'active' | 'new' | 'dormant' | 'reactivated' | 'prior_only' | 'never_mined' | 'unknown';
 export type Eligibility = 'eligible' | 'partial' | 'never_mined' | 'unavailable';
 export type ArchetypeId = 'pioneer' | 'architect' | 'guardian' | 'optimizer' | 'connector' | 'veteran';
 export type BehavioralTag = 'growing' | 'stable' | 'large_scale' | 'optimizer' | 'referral_driven' | 'veteran' | 'declining';

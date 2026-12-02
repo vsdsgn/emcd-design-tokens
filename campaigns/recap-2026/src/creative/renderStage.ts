@@ -21,6 +21,9 @@ export const SHOTS: Record<string, ShotDef> = {
   best: { focus: [0.5, 0.22], move: 'push' },
   dna: { focus: [0.5, 0.35], move: 'orbit' },
   poster: { focus: [0.5, 0.28], move: 'hold' },
+  fleet: { focus: [0.5, 0.2], move: 'tilt' },
+  network: { focus: [0.5, 0.35], move: 'orbit' },
+  efficiency: { focus: [0.55, 0.3], move: 'drift' },
   next: { focus: [0.45, 0.22], move: 'dolly' },
 };
 /** Shots that have a rendered loop (Blender, real 3D motion). Stills are used for the rest. */
