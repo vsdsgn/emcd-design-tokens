@@ -50,7 +50,8 @@ const draft = all.filter((s) => s.status === 'draft');
 // service — служебные «_…» (не публикуются, идут в раздел баз); template — шаблоны экранов, не Base (контракта нет).
 const service = all.filter((s) => s.status === 'service');
 const templates = all.filter((s) => s.status === 'template');
-const other = all.filter((s) => !['beta', 'draft', 'service', 'template'].includes(s.status));
+const other = all.filter((s) => !['beta', 'draft', 'service', 'template', 'deprecated'].includes(s.status));
+const deprecated = all.filter((s) => s.status === 'deprecated'); // 02.12: Amount · deprecated
 const bases = fs.readdirSync('docs/components').filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''))
   .filter((k) => !beta.some((s) => kebab(s.name) === k) && !draft.concat(other, service).some((s) => kebab(s.name) === k)).sort();
 
@@ -245,7 +246,7 @@ ${service.map((s) => `- [${s.name}](${contract(s.name)}): служебный, т
 ## Компоненты: draft — не брать
 
 ${byLevel(draft).join('\n')}
-${other.length ? `- без статуса (${other.length}): ${other.map((s) => s.name).join(', ')}\n` : ''}${templates.length ? `- шаблоны экранов, не Base (${templates.length}): ${templates.map((s) => s.name).join(', ')}\n` : ''}
+${deprecated.length ? `- deprecated, не брать — замена в описании набора (${deprecated.length}): ${deprecated.map((s) => s.name).join(', ')}\n` : ''}${other.length ? `- без статуса (${other.length}): ${other.map((s) => s.name).join(', ')}\n` : ''}${templates.length ? `- шаблоны экранов, не Base (${templates.length}): ${templates.map((s) => s.name).join(', ')}\n` : ''}
 ## Проверки
 
 - \`npm run parity\`: манифест Figma ↔ токены, статусы, манифест кода

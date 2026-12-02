@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "source": "Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)",
  "summary": {
   "pages": {
@@ -7,7 +7,7 @@
    "organism": 24,
    "atom": 32,
    "unknown": 1,
-   "widget": 2,
+   "widget": 5,
    "platform": 1
   },
   "sets": {
@@ -15,25 +15,26 @@
    "organism": 30,
    "atom": 34,
    "unknown": 1,
-   "widget": 2,
+   "widget": 5,
    "platform": 6
   },
   "status": {
    "beta": 87,
-   "draft": 24,
+   "deprecated": 1,
+   "draft": 26,
    "нет": 4,
    "service": 3,
    "template": 1
   },
-  "variants": 2004,
+  "variants": 2009,
   "incompleteMatrix": 26,
-  "propsNotBoundEverywhere": 29,
+  "propsNotBoundEverywhere": 30,
   "rawMinMax": 1,
-  "withRawValues": 96,
+  "withRawValues": 98,
   "withFocusRing": 24,
   "withHitArea": 22,
   "withSafeMargin": 23,
-  "pagesWithoutV3Board": 13,
+  "pagesWithoutV3Board": 16,
   "pagesWithFullBoard": 21,
   "baseSets": 11
  },
@@ -497,7 +498,7 @@
    "level": "atom",
    "page": "Amount",
    "pageId": "364:4398",
-   "pageMark": "🟡",
+   "pageMark": "🔴",
    "boards": [
     {
      "name": "Amount — борда · шаблон v3",
@@ -524,24 +525,14 @@
    ],
    "sets": [
     {
-     "name": "Amount",
+     "name": "Amount · deprecated",
      "id": "167:78",
      "type": "SET",
-     "status": "beta",
-     "descLen": 1982,
+     "status": "deprecated",
+     "descLen": 397,
      "descHeads": [
-      "Status:",
-      "Level:",
-      "Форматирование —",
-      "Точность:",
-      "Знак:",
-      "Цифры табличные:",
-      "Fiat —",
-      "A11y:",
-      "Когда использовать:",
-      "Правила:",
-      "Align (17.",
-      "Tone (19."
+      "DEPRECATED 26.",
+      "Когда использовать:"
      ],
      "inBoard": false,
      "axes": {
@@ -690,7 +681,7 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": false
     }
    ]
   },
@@ -13136,8 +13127,8 @@
      "name": "Tab bar",
      "id": "2681:1078",
      "type": "SET",
-     "status": "draft",
-     "descLen": 981,
+     "status": "beta",
+     "descLen": 980,
      "descHeads": [
       "Status:",
       "Level:",
@@ -15013,7 +15004,7 @@
      ],
      "tokens": {
       "(root)": [
-       "f:surface/level-2",
+       "f:surface/next",
        "gap:space/12",
        "p:space/16",
        "r:radius/control"
@@ -15458,25 +15449,45 @@
      ],
      "tokens": {
       "1": [
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "2": [
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "3": [
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "4": [
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "5": [
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "(root)": [
-       "gap:Spacing/x0,5"
+       "gap:space/8"
       ],
       "Step Text - Vertical": [
-       "gap:Spacing/x0,625"
+       "gap:space/10"
       ],
       "Step Symbol": [
        "f:surface/level-2",
@@ -15486,7 +15497,11 @@
        "f:surface/level-3"
       ],
       "Text": [
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "circle": [
        "f:surface/level-3"
@@ -15544,10 +15559,14 @@
      "tokens": {
       "1": [
        "f:text/primary",
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "(root)": [
-       "gap:Spacing/x0,625"
+       "gap:space/10"
       ],
       "Step Symbol": [
        "f:action/primary/default",
@@ -15562,7 +15581,11 @@
       "Text": [
        "f:text/accent",
        "f:text/success",
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "Solid": [
        "f:icon/primary",
@@ -15883,7 +15906,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 193,
+     "rawCount": 187,
      "raw": [
       "(root):f=#4db051",
       "(root):w=375",
@@ -15907,31 +15930,47 @@
       "Button:p=24",
       "Button:gap=10",
       "Button:r=12",
-      "Отлично:font=raw",
       "Button:f=#ffffff",
-      "Посмотреть в истории:font=raw",
       "rectangle:f=#fafafa",
       "rectangle:o=0.1",
       "BG:f=#d6d9dd",
       "Rectangle:s=#fafafa",
-      "Rectangle:sw=1"
+      "Rectangle:sw=1",
+      "Rectangle:o=0.35",
+      "Combined Shape:f=#fafafa"
      ],
      "tokens": {
       "20 July 2018 18:25 Copy": [
        "f:text/inverse",
-       "f:text/on-accent"
+       "f:text/on-accent",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "Something went wrong": [
        "f:text/inverse",
-       "f:text/on-accent"
+       "f:text/on-accent",
+       "fontFamily:font/family/display",
+       "fontSize:type/display/md/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/display/md/line-height"
       ],
       "Text": [
        "f:text/inverse",
-       "f:text/on-accent"
+       "f:text/on-accent",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "We couldn't process": [
        "f:text/inverse",
-       "f:text/on-accent"
+       "f:text/on-accent",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/lg/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/lg/line-height"
       ],
       "Vector": [
        "s:border/subtle",
@@ -15942,19 +15981,39 @@
        "f:text/primary"
       ],
       "Отлично": [
-       "f:surface/level-0"
+       "f:surface/level-0",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ],
       "Посмотреть в истории": [
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ],
       "Обменять еще": [
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ],
       "Все детали в истории": [
-       "f:surface/level-0"
+       "f:surface/level-0",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ],
       "Хорошо, я попробую позже": [
-       "f:surface/level-0"
+       "f:surface/level-0",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ]
      },
      "statusFirstLine": true
@@ -15991,7 +16050,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 468,
+     "rawCount": 464,
      "raw": [
       "(root):w=375",
       "(root):h=812",
@@ -16057,17 +16116,29 @@
        "f:surface/inverse"
       ],
       "title": [
-       "f:text/on-accent"
+       "f:text/on-accent",
+       "fontFamily:font/family/display",
+       "fontSize:type/display/md/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/display/md/line-height"
       ],
       "text": [
        "f:text/on-accent",
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       ".sum list group": [
        "f:surface/level-2"
       ],
       "label string": [
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "Ellipse 2": [
        "f:icon/on-accent"
@@ -16076,29 +16147,43 @@
        "s:border/subtle"
       ],
       "value string": [
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "description string": [
-       "f:text/tertiary"
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/sm/line-height"
       ],
       "button group": [
        "f:surface/level-1"
       ],
       "bg": [
-       "f:Color 2 [Back]"
+       "f:surface/level-1"
       ],
       "Button": [
        "f:action/primary/default"
       ],
       "Send more": [
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ],
       "home indicator": [
        "f:surface/level-1"
       ],
       "Сначала прими условия": [
-       "fontFamily:Font/Roobert",
-       "fontStyle:Weight/Accent"
+       "fontFamily:font/family/text",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/sm/line-height"
       ],
       "Ellipse 1": [
        "f:border/subtle"
@@ -16172,24 +16257,28 @@
      ],
      "tokens": {
       "(root)": [
-       "p:Padding/pa-0,5"
+       "p:space/2"
       ],
       "PeriodGridItem.Desktop": [
-       "r:Radius/x0,625"
+       "r:radius/sm"
       ],
       "Date": [
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "Left button": [
        "f:surface/level-1",
-       "r:Radius/x0,75"
+       "r:radius/md"
       ],
       "Center button": [
        "f:surface/level-1"
       ],
       "Right button": [
        "f:surface/level-1",
-       "r:Radius/x0,75"
+       "r:radius/md"
       ]
      },
      "statusFirstLine": true
@@ -16237,18 +16326,22 @@
      ],
      "tokens": {
       "Date": [
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ],
       "Left button": [
        "f:surface/level-1",
-       "r:Radius/x0,75"
+       "r:radius/md"
       ],
       "Center button": [
        "f:surface/level-1"
       ],
       "Right button": [
        "f:surface/level-1",
-       "r:Radius/x0,75"
+       "r:radius/md"
       ]
      },
      "statusFirstLine": true
@@ -16298,13 +16391,17 @@
       "(root)": [
        "f:control/track",
        "f:text/primary",
-       "r:Radius/x0,625",
+       "r:radius/sm",
        "s:border/accent"
       ],
       "Date": [
        "f:surface/level-0",
        "f:text/disabled",
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ]
      },
      "statusFirstLine": true
@@ -16360,7 +16457,11 @@
       "Date": [
        "f:surface/level-0",
        "f:text/disabled",
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ]
      },
      "statusFirstLine": true
@@ -16404,26 +16505,30 @@
        "s:border/subtle"
       ],
       "Frame 1": [
-       "gap:Spacing/x0,125",
-       "p:Spacing/x0,25"
+       "gap:space/2",
+       "p:space/4"
       ],
       "PeriodGridItem.Desktop": [
        "f:text/primary",
-       "r:Radius/x0,625"
+       "r:radius/sm"
       ],
       "Date": [
        "f:surface/level-0",
-       "f:text/primary"
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "Line": [
        "s:border/subtle"
       ],
       "Frame 2": [
-       "gap:Spacing/x0,125",
-       "p:Spacing/x0,25"
+       "gap:space/2",
+       "p:space/4"
       ],
       "Rectangle 12225009": [
-       "f:Color 3 [Back]"
+       "f:surface/level-2"
       ]
      },
      "statusFirstLine": true
@@ -16947,11 +17052,7 @@
       "(root):w=412",
       "(root):h=338"
      ],
-     "tokens": {
-      "Keyboard": [
-       "f:Schemes/Surface"
-      ]
-     },
+     "tokens": {},
      "statusFirstLine": false
     },
     {
@@ -17205,21 +17306,18 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 10,
+     "rawCount": 12,
      "raw": [
       "(root):w=402",
       "(root):h=852",
+      "Bezel:f=#000000",
       "Bezel:r=42",
       "Face ID Symbol:f=#a1f293",
       "Face ID Symbol:font=raw",
       "Touch ID Symbol:f=#a1f293",
       "Touch ID Symbol:font=raw"
      ],
-     "tokens": {
-      "Bezel": [
-       "f:Grays/Black"
-      ]
-     },
+     "tokens": {},
      "statusFirstLine": true
     },
     {
@@ -17257,7 +17355,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 295,
+     "rawCount": 374,
      "raw": [
       "(root):p=14",
       "(root):gap=24",
@@ -17275,93 +17373,466 @@
       "Glass Effect:r=34",
       "Stack:p=8",
       "Stack:gap=10",
+      "«EMCD» хочет отправлять вам уведомления:f=#ffffff",
+      "«EMCD» хочет отправлять вам уведомления:font=raw",
+      "Уведомления могут включать оповещения, звуки и значки на иконках. Их можно настроить в Настройках:f=#ebebf5",
+      "Button - Content Area:f=#767680",
       "Button - Content Area:p=20",
       "Button - Content Area:p=14",
       "Button - Content Area:r=1000",
+      "Label:f=#ffffff",
+      "Label:font=raw",
+      "Button - Content Area:f=#0091ff",
       "(root):gap=10",
       "App Icon:p=4",
-      "Row:gap=10",
-      "Stack:gap=6",
-      "Stack:r=26",
-      "photo :gap=2",
-      "photo :r=26",
-      "row:gap=1.89",
-      "Rectangle:f=#d9d9d9",
-      "App Icon:p=8",
-      "Title and Description:p=8"
+      "Приложение «EMCD» запрашивает доступ к Контактам:f=#ffffff",
+      "Разреши доступ к контактам, чтобы переводить быстрее:f=#ebebf5"
+     ],
+     "tokens": {},
+     "statusFirstLine": true
+    }
+   ]
+  },
+  {
+   "level": "widget",
+   "page": "Currency item",
+   "pageId": "2745:61258",
+   "pageMark": "🟠",
+   "boards": [],
+   "boardMissing": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "sets": [
+    {
+     "name": "Currency item",
+     "id": "2745:61259",
+     "type": "COMPONENT",
+     "status": "draft",
+     "descLen": 561,
+     "descHeads": [
+      "Status:",
+      "Level:",
+      "Источник:",
+      "Когда использовать:",
+      "Когда нет:"
+     ],
+     "inBoard": false,
+     "axes": {},
+     "variants": 1,
+     "full": 1,
+     "props": [
+      {
+       "name": "Name",
+       "type": "TEXT",
+       "def": "Bitcoin",
+       "bound": 1
+      },
+      {
+       "name": "Value",
+       "type": "TEXT",
+       "def": "20 961.10",
+       "bound": 1
+      }
+     ],
+     "nested": {
+      "Avatar": 1
+     },
+     "minmax": [],
+     "layers": {
+      "ring": 0,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
+     },
+     "rawCount": 0,
+     "raw": [],
+     "tokens": {
+      "(root)": [
+       "gap:space/8"
+      ],
+      "title": [
+       "gap:space/8"
+      ],
+      "coin": [
+       "h:size/media/lg",
+       "w:size/media/lg"
+      ],
+      "name": [
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
+      ],
+      "value": [
+       "f:text/primary",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/xl/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/xl/line-height"
+      ]
+     },
+     "statusFirstLine": true
+    }
+   ]
+  },
+  {
+   "level": "widget",
+   "page": "Profile block",
+   "pageId": "2746:56576",
+   "pageMark": "🟠",
+   "boards": [],
+   "boardMissing": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "sets": [
+    {
+     "name": "Profile block",
+     "id": "2746:56577",
+     "type": "COMPONENT",
+     "status": "draft",
+     "descLen": 805,
+     "descHeads": [
+      "Status:",
+      "Level:",
+      "Источник:",
+      "Когда использовать:",
+      "Когда нет:"
+     ],
+     "inBoard": false,
+     "axes": {},
+     "variants": 1,
+     "full": 1,
+     "props": [
+      {
+       "name": "Login",
+       "type": "TEXT",
+       "def": "Alexandrewang",
+       "bound": 1
+      },
+      {
+       "name": "Show security",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 1
+      },
+      {
+       "name": "Last login",
+       "type": "TEXT",
+       "def": "Macbook Pro M2 Max • 1 янв 2023, 15:45:55",
+       "bound": 1
+      },
+      {
+       "name": "Show address",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 1
+      },
+      {
+       "name": "Show info",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 1
+      }
+     ],
+     "nested": {
+      "Avatar": 1,
+      "(icons)": 3,
+      "Status": 1,
+      "Badge": 1,
+      "Input": 1
+     },
+     "minmax": [],
+     "layers": {
+      "ring": 0,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
+     },
+     "rawCount": 1,
+     "raw": [
+      "(root):w=343"
      ],
      "tokens": {
-      "«EMCD» хочет отправлять вам уведомления": [
-       "f:Labels/Primary"
+      "(root)": [
+       "f:surface/level-1",
+       "gap:space/24",
+       "p:space/16",
+       "p:space/20",
+       "r:radius/sm",
+       "s:border/subtle",
+       "sw:border/width/default"
       ],
-      "Уведомления могут включать оповещения, звуки и значки на иконках. Их можно настроить в Настройках": [
-       "f:Labels/Secondary"
+      "user": [
+       "gap:space/16"
       ],
-      "Button - Content Area": [
-       "f:Accents/Blue",
-       "f:Fills/Tertiary"
+      "avatar": [
+       "h:size/media/xl",
+       "w:size/media/xl"
       ],
-      "Label": [
-       "f:Grays/White",
-       "f:Labels/Primary"
+      "login": [
+       "f:text/primary",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/xl/size",
+       "fontWeight:font-weight/bold",
+       "gap:space/4",
+       "lineHeight:type/heading/xl/line-height"
       ],
-      "Приложение «EMCD» запрашивает доступ к Контактам": [
-       "f:Labels/Primary"
+      "label row": [
+       "gap:space/4"
       ],
-      "Разреши доступ к контактам, чтобы переводить быстрее": [
-       "f:Labels/Secondary"
+      "label": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
-      "Приложение «EMCD» запрашивает доступ к Камере": [
-       "f:Labels/Primary"
+      "icon/info": [
+       "h:icon/size/2xs",
+       "w:icon/size/2xs"
       ],
-      "Доступ необходим для возможности сделать снимок и сохранить его на EMCD": [
-       "f:Labels/Secondary"
+      "verification": [
+       "gap:space/8"
       ],
-      "Приложение «EMCD» запрашивает полный доступ к медиатеке": [
-       "f:Labels/Primary"
+      "status": [
+       "gap:space/8"
       ],
-      "Доступ необходим для загрузки фото из галереи": [
-       "f:Labels/Secondary"
+      "security": [
+       "gap:space/8"
       ],
-      "photo ": [
-       "f:Fills/Secondary"
+      "icon/chevron-right": [
+       "h:icon/size/sm",
+       "w:icon/size/sm"
       ],
-      "1.024 фото, 72 видео": [
-       "f:Labels/Primary"
+      "badge": [
+       "f:status/danger/subtle",
+       "gap:space/6",
+       "h:size/badge-height/md",
+       "maxw:size/badge/max",
+       "p:control/padding-x/sm",
+       "r:radius/control-xs"
       ],
-      "Фото могут содержать данные, связанные с геопозицией, сведениями о глубине резкости, подписями или звуком": [
-       "f:Labels/Primary"
+      "last login": [
+       "gap:space/8"
       ],
-      "Разрешить приложению «EMCD» использовать ваше местоположение?": [
-       "f:Labels/Primary"
+      "value": [
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
-      "Ваше местоположение будет использоваться для показа ближайших мест, обновлений трафика и определения вашего местоположения": [
-       "f:Labels/Secondary"
+      "watcher link": [
+       "minw:size/field/min"
+      ]
+     },
+     "statusFirstLine": true
+    }
+   ]
+  },
+  {
+   "level": "widget",
+   "page": "Authorization widget",
+   "pageId": "2764:2",
+   "pageMark": "🟠",
+   "boards": [],
+   "boardMissing": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "sets": [
+    {
+     "name": "Authorization widget",
+     "id": "2764:2339",
+     "type": "SET",
+     "status": "draft",
+     "descLen": 1091,
+     "descHeads": [
+      "Status:",
+      "Level:",
+      "Источник:",
+      "Type:",
+      "Когда использовать:",
+      "Когда нет:",
+      "Отличия от legacy:"
+     ],
+     "inBoard": false,
+     "axes": {
+      "Type": [
+       "Sign in",
+       "Registration",
+       "Reset password"
+      ]
+     },
+     "variants": 3,
+     "full": 3,
+     "props": [
+      {
+       "name": "Show external login",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 2
+      },
+      {
+       "name": "Show resend",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 1
+      }
+     ],
+     "nested": {
+      "Segmented": 2,
+      "Input": 3,
+      "Password field": 3,
+      "Button": 7,
+      "Divider": 2,
+      "Icon button": 1
+     },
+     "minmax": [],
+     "layers": {
+      "ring": 0,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
+     },
+     "rawCount": 3,
+     "raw": [
+      "(root):w=436"
+     ],
+     "tokens": {
+      "(root)": [
+       "f:surface/level-1",
+       "gap:space/32",
+       "gap:space/56",
+       "p:space/48",
+       "r:radius/sm",
+       "s:border/subtle",
+       "sw:border/width/default"
       ],
-      "Map": [
-       "f:Colors/Blue"
+      "form": [
+       "gap:space/32"
       ],
-      "_Text Field Background": [
-       "f:Fills/Secondary"
+      "tabs": [
+       "f:control/segment-track",
+       "gap:space/2",
+       "p:space/4",
+       "r:radius/lg"
       ],
-      "Precise: On": [
-       "f:Colors/Blue"
+      "fields": [
+       "gap:space/32"
       ],
-      "Precise Location": [
-       "f:Colors/Blue",
-       "s:Grays/White"
+      "phone": [
+       "minw:size/field/min"
       ],
-      "Приложение «EMCD» хочет получить доступ к микрофону": [
-       "f:Labels/Primary"
+      "password": [
+       "gap:space/10",
+       "minw:size/field/min"
       ],
-      "Разрешить EMCD использовать камеру для видеозвонков": [
-       "f:Labels/Secondary"
+      "actions": [
+       "gap:space/16"
       ],
-      "Разрешить приложению «EMCD» отслеживать вашу активность в приложениях и на веб-сайтах других компаний?": [
-       "f:Labels/Primary"
+      "submit": [
+       "f:action/primary/default",
+       "gap:space/4",
+       "h:control/height/xl",
+       "minw:size/button/min",
+       "p:space/16",
+       "r:radius/control"
       ],
-      "EMCD собирает ваши данные для предоставления персонализированного опыта и улучшения наших продуктов. Ваши данные в безопасности у нас": [
-       "f:Labels/Secondary"
+      "alternative": [
+       "gap:space/16"
+      ],
+      "divider": [
+       "gap:space/12"
+      ],
+      "external login": [
+       "f:action/tertiary/default",
+       "gap:space/4",
+       "h:control/height/xl",
+       "minw:size/button/min",
+       "p:space/16",
+       "r:radius/control",
+       "s:control/border/default",
+       "sw:border/width/default"
+      ],
+      "forgot": [
+       "gap:space/4",
+       "minw:size/button/min",
+       "r:radius/control-xs"
+      ],
+      "password confirm": [
+       "gap:space/10",
+       "minw:size/field/min"
+      ],
+      "back": [
+       "f:action/tertiary/default",
+       "gap:space/6",
+       "h:control/height/md",
+       "r:radius/control",
+       "s:control/border/default",
+       "sw:border/width/default",
+       "w:control/height/md"
+      ],
+      "header": [
+       "gap:space/16"
+      ],
+      "title": [
+       "f:text/primary",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/xl/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/xl/line-height"
+      ],
+      "description": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/lg/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/lg/line-height"
+      ],
+      "email": [
+       "minw:size/field/min"
+      ],
+      "resend": [
+       "gap:space/4",
+       "minw:size/button/min",
+       "r:radius/control-xs"
       ]
      },
      "statusFirstLine": true

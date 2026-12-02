@@ -1,4 +1,4 @@
-# Stepper vertical — контракт · draft (2026-12-01)
+# Stepper vertical — контракт · draft (2026-12-02)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -45,16 +45,16 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `1`: заливка / цвет `text/tertiary`.
-- `2`: заливка / цвет `text/tertiary`.
-- `3`: заливка / цвет `text/tertiary`.
-- `4`: заливка / цвет `text/tertiary`.
-- `5`: заливка / цвет `text/tertiary`.
-- `корень`: интервал `Spacing/x0,5`.
-- `Step Text - Vertical`: интервал `Spacing/x0,625`.
+- `1`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `2`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `3`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `4`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `5`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `корень`: интервал `space/8`.
+- `Step Text - Vertical`: интервал `space/10`.
 - `Step Symbol`: заливка / цвет `surface/level-2`; обводка `border/subtle`.
 - `Rect`: заливка / цвет `surface/level-3`.
-- `Text`: заливка / цвет `text/tertiary`.
+- `Text`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `circle`: заливка / цвет `surface/level-3`.
 - Значений без переменной: 108 (напр. `(root):w=24`, `(root):h=360`, `Step Symbol:r=32`, `Step Symbol:sw=1`).
 
@@ -72,7 +72,7 @@
 - Vue: `<DsStepperVertical>`; Flutter: `DsStepperVertical`.
 - Props: `spacing`: boolean; `leadingText`: boolean; `trailType`: line | dotted.
 
-## 14. Acceptance (2026-12-01)
+## 14. Acceptance (2026-12-02)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:

@@ -19,10 +19,11 @@ const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').sli
 const check = process.argv.includes('--check');
 const manifest = JSON.parse(fs.readFileSync('docs/ds-manifest.json', 'utf8'));
 const date = arg('date') || manifest.generated || new Date().toISOString().slice(0, 10);
-const sets = new Map(manifest.pages.flatMap((p) => p.sets.map((s) => [s.name, { ...s, level: p.level, page: p.page, pageId: p.pageId, boards: p.boards || [], boardMissing: p.boardMissing || [] }])));
+// 02.12: устаревший набор переименован «<Имя> · deprecated» (Amount) — контракт ищет его и по старому имени.
+const sets = new Map(manifest.pages.flatMap((p) => p.sets.flatMap((s) => { const v = { ...s, level: p.level, page: p.page, pageId: p.pageId, boards: p.boards || [], boardMissing: p.boardMissing || [] }; const bare = s.name.replace(/ · deprecated$/i, ''); return bare !== s.name ? [[s.name, v], [bare, v]] : [[s.name, v]]; })));
 
 const kebab = (s) => s.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
-const pascal = (s) => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+const pascal = (s) => s.replace(/ · deprecated$/i, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 const camel = (s) => { const p = pascal(s); return p[0].toLowerCase() + p.slice(1); };
 const val = (s) => String(s).trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
 const list = (a) => (a && a.length ? a.map((x) => `- ${x}`).join('\n') : '- —');

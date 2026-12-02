@@ -65,11 +65,16 @@ for (const name of pending) {
 
 // STATUS
 const pascal = (s) => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
-const byPascal = new Map(sets.map((s) => [pascal(s.name), s]));
+// 02.12: устаревший набор переименован «<Имя> · deprecated» (Amount) — в коде имя без суффикса.
+const byPascal = new Map(sets.map((s) => [pascal(s.name.replace(/ · deprecated$/i, '')), s]));
 const status = read('claude-ds/status.json').components;
 // 22.11: наборы слиты в Figma, в коде компоненты остались (реализация вариантов общего набора)
-const MERGED = { Coin: 'Avatar', CoinStack: 'AvatarGroup', Counter: 'Badge', LegendSwatch: 'Marker', Spinner: 'ProgressCircle' };
+const MERGED = { Coin: 'Avatar', CoinStack: 'AvatarGroup', Counter: 'Badge', LegendSwatch: 'Marker', Spinner: 'ProgressCircle',
+  PeriodGrid: 'PeriodGridDesktop' }; // 02.12: Period grid в Figma — наборы Desktop / Mobile, в коде один компонент
+// Наборы в 🗄 Archive (в манифест не входят): в status.json допустимы только как deprecated.
+const ARCHIVED = { TabBarDeprecated: 'Tab bar · deprecated' };
 for (const [name, st] of Object.entries(status)) {
+  if (ARCHIVED[name]) { if (st !== 'deprecated') errors.push(`STATUS ${name}: набор в архиве Figma («${ARCHIVED[name]}») — в status.json только deprecated`); continue; }
   const s = byPascal.get(MERGED[name] || name);
   if (!s) { errors.push(`STATUS ${name}: в claude-ds/status.json есть, набора в Figma нет`); continue; }
   if (s.status === 'service') { errors.push(`STATUS ${name}: служебный набор (service) — убрать из claude-ds/status.json`); continue; }

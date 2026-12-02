@@ -1,6 +1,6 @@
 # EMCD Design System 2.0
 
-> Дизайн-система EMCD: токены (Figma Foundations → W3C DTCG → CSS и Flutter-JSON) и компоненты (Figma Components) для Mining web app, мобильного приложения на Flutter, сайта, white-label и Geometria. Оси: Brand × Theme × Platform × Viewport × Style, уровни поверхностей L0–L3. Язык документации — русский. Состояние на 2026-12-01: beta 85 наборов, draft 24, stable 0.
+> Дизайн-система EMCD: токены (Figma Foundations → W3C DTCG → CSS и Flutter-JSON) и компоненты (Figma Components) для Mining web app, мобильного приложения на Flutter, сайта, white-label и Geometria. Оси: Brand × Theme × Platform × Viewport × Style, уровни поверхностей L0–L3. Язык документации — русский. Состояние на 2026-12-02: beta 85 наборов, draft 26, stable 0.
 
 Правда — репо и Figma. Ключи файлов Figma и ссылки на артефакты лежат в закрытом `docs/private/LINKS.md` и в git не попадают.
 Собрано `scripts/agent-docs.mjs` — править там, не здесь.
@@ -38,7 +38,6 @@
 - [Accordion](docs/components/accordion.md): Вопрос или раздел, который раскрывается по нажатию на заголовок (FAQ, условия, детали расчёта). Контент — слот. Основа — legacy `baseAccordion --1.5`: пункт 64 (L), текст 16, круглый шеврон 24, разделитель
 - [Action bar](docs/components/action-bar.md): Нижняя панель действий Compact: 1–2 Button M на всю ширину, подложка `surface/level-0`, прилипает к низу экрана
 - [Address](docs/components/address.md): Адрес кошелька или хэш с копированием и QR: подпись, строка с адресом и двумя кнопками, статус «Адрес скопирован»
-- [Amount](docs/components/amount.md): Денежная сумма: число, тикер и необязательный фиатный эквивалент. Единый способ показать сумму в продукте
 - [Avatar](docs/components/avatar.md): Круглое медиа: пользователь, субаккаунт, контрагент (инициал, иконка, фото) или монета (Type=Coin, бывший набор Coin, 22.11)
 - [Avatar group](docs/components/avatar-group.md): Несколько аватаров одним блоком внахлёст; лишние сворачиваются в круг «+N»
 - [Badge](docs/components/badge.md): Неинтерактивная метка статуса или свойства («Активен», «Новое», «−5 %», монета). Нажать нельзя
@@ -109,6 +108,7 @@
 - [Suggest](docs/components/suggest.md): Сообщение или предложение внутри страницы: карточка или полоса на всю ширину — иконка слева, заголовок, описание, 0–2 кнопки, крестик. Заменяет Alert и Banner
 - [Tab](docs/components/tab.md): Переключение разделов одного экрана (История: Начисления / Выплаты / Воркеры). Выбранный — подчёркивание
 - [Tab bar item](docs/components/tab-bar-item.md): Пункт нижней навигации: иконка 24 + подпись. App и мобильный веб — одна схема
+- [Tab bar](docs/components/tab-bar.md): Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets и центральная кнопка со знаком EMCD
 - [Table cell](docs/components/table-cell.md): Ячейка таблицы: выравнивание, отступы, состояние и слот Content. Содержимое — текст (основная + вторая строка) или атом DS
 - [Table header cell](docs/components/table-header-cell.md): Заголовок колонки таблицы; у сортируемой колонки — кнопка сортировки со стрелкой
 - [Table row](docs/components/table-row.md): Строка таблицы: экземпляры Table cell со слотом Content в колонках фиксированной ширины и разделитель снизу (`border/subtle`)
@@ -123,6 +123,8 @@
 
 ## Базы и служебные слои (в макетах напрямую не используются)
 
+- [amount](docs/components/amount.md)
+- [amount-deprecated](docs/components/amount-deprecated.md)
 - [field-base](docs/components/field-base.md)
 - [list-row](docs/components/list-row.md)
 - [overlay-surface](docs/components/overlay-surface.md)
@@ -134,11 +136,12 @@
 
 ## Компоненты: draft — не брать
 
-- атом (3): Status bar, Tab bar, Cursor
+- атом (2): Status bar, Cursor
 - молекула (4): Slider, Text block, Stepper vertical, Step text vertical
 - организм (13): Bulk action bar, File upload, Side panel, Sparkline, Chart gauge, Chart axis, Status screen · Fullscreen, Status screen · Fullscreen · Details, Period grid · Desktop, Period grid · Mobile, Period grid item · Desktop, Period grid item · Mobile, Time picker wheel
-- виджет (2): Stacked bar widget, Account widget
+- виджет (5): Stacked bar widget, Account widget, Currency item, Profile block, Authorization widget
 - платформа (только макеты) (2): iOS Face ID prompt, iOS Permission alert
+- deprecated, не брать — замена в описании набора (1): Amount · deprecated
 - без статуса (4): _Sidebar avatar trigger, _Sidebar nav item, Keyboard, Home indicator
 - шаблоны экранов, не Base (1): Status screen
 

@@ -1,4 +1,4 @@
-# Ожидаемый API компонентов — beta (2026-12-01)
+# Ожидаемый API компонентов — beta (2026-12-02)
 
 Собрано `scripts/agent-docs.mjs` из `docs/ds-manifest.json` — править не здесь, а в Figma (потом манифест) или в `scripts/contract-data.mjs`.
 Это **ожидаемый** API по правилам имён `scripts/parity.mjs`: кода (DSP, Vue `ui-emcd-web`, Flutter) в доступе нет (`docs/dsp-check-2026-11-12.md`). Когда появится манифест кода — `npm run parity` сверит.
@@ -46,25 +46,6 @@
 | `showQR` | boolean | true | свойство Show QR |
 
 Состояния в Figma: Default · Copied — ось State в код не идёт: Hover / Pressed / Focus даёт платформа.
-
-## Amount
-
-атом · beta · Vue `<DsAmount>` · Flutter `DsAmount` · контракт `docs/components/amount.md`
-
-Денежная сумма: число, тикер и необязательный фиатный эквивалент. Единый способ показать сумму в продукте.
-
-| Prop | Тип / значения | По умолчанию | В Figma |
-|---|---|---|---|
-| `size` | s \| m \| l \| xl | по правилу контракта | ось Size |
-| `sign` | none \| positive \| negative | по правилу контракта | ось Sign |
-| `align` | start \| end | по правилу контракта | ось Align |
-| `tone` | default \| success \| danger | по правилу контракта | ось Tone |
-| `value` | string | — | свойство Value |
-| `ticker` | string | — | свойство Ticker |
-| `fiat` | string | — | свойство Fiat |
-| `showFiat` | boolean | true | свойство Show fiat |
-
-Состояния в Figma: Default · Skeleton — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `skeleton` — boolean props.
 
 ## Avatar
 
@@ -1151,6 +1132,16 @@ Props нет.
 Состояния в Figma: Default · Pressed — ось State в код не идёт: Hover / Pressed / Focus даёт платформа.
 
 Иконки (Icon) в коде — слот или имя иконки, а не boolean + swap.
+
+## Tab bar
+
+атом · beta · Vue `<DsTabBar>` · Flutter `DsTabBar` · контракт `docs/components/tab-bar.md`
+
+Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets и центральная кнопка со знаком EMCD.
+
+| Prop | Тип / значения | По умолчанию | В Figma |
+|---|---|---|---|
+| `selected` | home \| mining \| earn \| assets | по правилу контракта | ось Selected |
 
 ## Table cell
 

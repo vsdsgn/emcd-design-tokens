@@ -4,6 +4,7 @@
 // Новая страница (нет в манифесте): уровень по первой букве батча — A atom, M molecule, O organism, W widget (01.12), иначе unknown.
 // Необязательно в той же папке: levels.json — {pageId: уровень} для всех страниц (по разделам ━━ АТОМЫ / МОЛЕКУЛЫ / ОРГАНИЗМЫ / ВИДЖЕТЫ ━━
 // в Figma); bases.json — ответ scripts/figma/manifest-bases.plugin.js (без первой строки с длиной) → раздел bases целиком.
+// Описание «DEPRECATED …» первой строкой (Amount, 02.12) → статус deprecated (statusFirstLine = false).
 // Запуск: node scripts/manifest-delta.mjs <папка> [--date=ГГГГ-ММ-ДД]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,7 +33,7 @@ for (const [batch, b] of Object.entries(batches)) {
       level: old ? old.level : (LEVEL[batch[0]] || 'unknown'), page: p.page.replace(/^\P{L}+/u, ''), pageId: p.id, pageMark: (p.page.match(/^\P{L}+/u) || [''])[0].trim(),
       boards: p.board.map(x => ({ name: x.name, id: x.id, v3: /шаблон v3/.test(x.name), sections: x.sections.filter(s => s !== 'Frame' && s !== 'Шапка') })),
       boardMissing: p.board.some(x => /шаблон v3/.test(x.name)) ? SECTIONS.filter(s => !boardSections.has(s)) : SECTIONS,
-      sets: p.sets.map(s => ({ ...s, status: (s.status.match(/^Status:\s*(\w+)/) || [, null])[1], statusFirstLine: /^Status:/.test(s.status) })),
+      sets: p.sets.map(s => ({ ...s, status: /^DEPRECATED\b/.test(s.status) ? 'deprecated' : (s.status.match(/^Status:\s*(\w+)/) || [, null])[1], statusFirstLine: /^Status:/.test(s.status) })),
     };
     if (idx >= 0) M.pages[idx] = page; else M.pages.push(page);
     replaced.push(page.page + ' (' + page.sets.map(s => s.name + ' ' + s.variants + '/' + s.full).join(', ') + ')');

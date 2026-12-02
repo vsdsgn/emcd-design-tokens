@@ -1,10 +1,10 @@
-# Amount — контракт (2026-12-01)
+# Amount · deprecated — контракт (2026-12-02)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Amount`. Status: beta. Level: atom.
+- Набор: `Amount · deprecated`. Status: deprecated. Level: atom.
 - Figma: Components, страница «Amount» (`364:4398`), набор `167:78`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
@@ -82,9 +82,9 @@
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Amount`, вариантов 48 из 144; оси: Size, Sign, Align, State, Tone.
+- Набор `Amount · deprecated`, вариантов 48 из 144; оси: Size, Sign, Align, State, Tone.
 - Борда: «Amount — борда · шаблон v3», разделов 12.
-- Описание: 1982 знаков, разделы: Status: Level: Форматирование — Точность: Знак: Цифры табличные: Fiat — A11y: Когда использовать: Правила: Align (17. Tone (19.
+- Описание: 397 знаков, разделы: DEPRECATED 26. Когда использовать:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Amount`), Vue `packages/vue/src/DsAmount.vue`, CSS `claude-ds/components/Amount/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -93,7 +93,7 @@
 - Props: `size`: s | m | l | xl; `sign`: none | positive | negative; `align`: start | end; `tone`: default | success | danger; `value`: string или слот; `ticker`: string или слот; `fiat`: string или слот; `showFiat`: boolean = true.
 - Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-01)
+## 14. Acceptance (2026-12-02)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

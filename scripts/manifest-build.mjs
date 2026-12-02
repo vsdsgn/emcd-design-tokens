@@ -30,7 +30,7 @@ for (const [batch, b] of Object.entries(batches).sort()) {
       level: LEVEL[batch[0]] || 'unknown', page: p.page.replace(/^\P{L}+/u, ''), pageId: p.id, pageMark: (p.page.match(/^\P{L}+/u) || [''])[0].trim(),
       boards: p.board.map(x => ({ name: x.name, id: x.id, v3: /шаблон v3/.test(x.name), sections: x.sections.filter(s => s !== 'Frame' && s !== 'Шапка') })),
       boardMissing: p.board.some(x => /шаблон v3/.test(x.name)) ? SECTIONS.filter(s => !boardSections.has(s)) : SECTIONS,
-      sets: p.sets.map(s => ({ ...s, status: (s.status.match(/^Status:\s*(\w+)/) || [, null])[1], statusFirstLine: /^Status:/.test(s.status) })),
+      sets: p.sets.map(s => ({ ...s, status: /^DEPRECATED\b/.test(s.status) ? 'deprecated' : (s.status.match(/^Status:\s*(\w+)/) || [, null])[1], statusFirstLine: /^Status:/.test(s.status) })),
     };
   }
 }

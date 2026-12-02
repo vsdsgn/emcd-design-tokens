@@ -1,4 +1,4 @@
-# Step text vertical — контракт · draft (2026-12-01)
+# Step text vertical — контракт · draft (2026-12-02)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -45,10 +45,10 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `1`: заливка / цвет `text/primary`, `text/tertiary`.
-- `корень`: интервал `Spacing/x0,625`.
+- `1`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `корень`: интервал `space/10`.
 - `Step Symbol`: заливка / цвет `action/primary/default`, `status/success/solid`, `surface/level-0`, `surface/level-2`, `surface/level-3`; обводка `border/accent`, `border/subtle`, `status/success/solid`.
-- `Text`: заливка / цвет `text/accent`, `text/success`, `text/tertiary`.
+- `Text`: заливка / цвет `text/accent`, `text/success`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `Solid`: заливка / цвет `icon/primary`, `icon/tertiary`.
 - `Circle`: заливка / цвет `text/primary`, `text/tertiary`.
 - Значений без переменной: 94 (напр. `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13`).
@@ -68,7 +68,7 @@
 - Props: `leadingText`: boolean; `type`: numbered | icon | bullet | checked.
 - Состояния (Default, Active, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-01)
+## 14. Acceptance (2026-12-02)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Когда использовать:, Правила:, A11y:

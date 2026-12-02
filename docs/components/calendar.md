@@ -1,4 +1,4 @@
-# Calendar — контракт (2026-12-01)
+# Calendar — контракт (2026-12-02)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -98,7 +98,7 @@
 - Props: `mode`: single | range.
 - `months={2}` (01.12) — два месяца рядом, зазор 24, общая навигация: «‹» у первого, «›» у второго; используется Date range panel Months=2.
 
-## 14. Acceptance (2026-12-01)
+## 14. Acceptance (2026-12-02)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).
