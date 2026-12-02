@@ -973,13 +973,13 @@ html { font-size: 100%; }
   --shadow-ambient: var(--color-alpha-black-8);
   --shadow-strong: var(--color-alpha-black-24);
   --data-1: var(--color-blue-500);
-  --data-2: var(--color-yellow-700);
+  --data-2: var(--color-yellow-600);
   --data-3: var(--color-rose-500);
-  --data-4: var(--color-amber-800);
+  --data-4: var(--color-amber-600);
   --data-5: var(--color-emerald-600);
   --data-6: var(--color-fuchsia-500);
-  --data-7: var(--color-orange-500);
-  --data-8: var(--color-indigo-600);
+  --data-7: var(--color-orange-600);
+  --data-8: var(--color-indigo-500);
   --fixed-light: var(--color-white);
   --fixed-dark: var(--color-neutral-950);
   --glow-neutral: var(--color-alpha-black-4);

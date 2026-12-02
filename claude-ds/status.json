@@ -64,7 +64,7 @@
     "StatusSummary": "beta",
     "Suggest": "beta",
     "Tab": "beta",
-    "TabBar": "draft",
+    "TabBar": "beta",
     "TabBarItem": "beta",
     "TableCell": "beta",
     "TableHeaderCell": "beta",

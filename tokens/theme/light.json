@@ -634,7 +634,7 @@
     },
     "2": {
       "$type": "color",
-      "$value": "{color.yellow.700}"
+      "$value": "{color.yellow.600}"
     },
     "3": {
       "$type": "color",
@@ -642,7 +642,7 @@
     },
     "4": {
       "$type": "color",
-      "$value": "{color.amber.800}"
+      "$value": "{color.amber.600}"
     },
     "5": {
       "$type": "color",
@@ -654,11 +654,11 @@
     },
     "7": {
       "$type": "color",
-      "$value": "{color.orange.500}"
+      "$value": "{color.orange.600}"
     },
     "8": {
       "$type": "color",
-      "$value": "{color.indigo.600}"
+      "$value": "{color.indigo.500}"
     }
   },
   "fixed": {
