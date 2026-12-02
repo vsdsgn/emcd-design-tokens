@@ -52,6 +52,10 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 02.12 — Year in Review 2026 (кампания, отдельно от DS)
+- Прототип Creative Concept Studio: `campaigns/recap-2026/` (свой package.json; токены и лого только читаются, сборка DS не тронута). README там же: архитектура, контракт данных, правила, зависимости от бэкенда.
+- Просмотр: приватный Artifact «EMCD Recap Studio» (claude.ai). Данные — mock. Брендбук / Continuity & Control / 3D-исходники недоступны → материалы и свет временные.
+
 ## 01.12 (вечер) — виджеты, этап P2
 - Publish Components сделан: 13 наборов legacy без пары добавлены строками в таблицу v3 (Text block, Stepper vertical, Period grid · Time picker, Cursor, iOS Face ID · Permission; Success screen → Status screen · Fullscreen).
 - Стефан: «можно делать конструкции / виджеты / организмы по возрастающей» → новый раздел «━━ ВИДЖЕТЫ ━━» в Components: Stacked bar widget (legacy bar widget horizont, 2736:1037) и Account widget (legacy Account, 2741:2791). Очередь — GOAL-4 «P2 — виджеты». Подробно — docs/migration/sverka-2026-12-01.md «Виджеты».

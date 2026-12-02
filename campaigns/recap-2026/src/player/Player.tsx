@@ -1,0 +1,194 @@
+// Fullscreen story player — one persistent canvas + accessible DOM layer.
+// User controls pacing (no financial data under a timer); autoplay only for the short intro.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CreativeEngine, type Quality } from '../creative/engine';
+import { CONCEPTS, type ConceptParams } from '../creative/concepts';
+import type { Insight, SceneId } from '../engine/personalization';
+import { ARCHETYPES } from '../engine/personalization';
+import { SCENE_DEFS, track } from '../engine/narrative';
+import { presetForScene, type StudioPreset } from '../studio/config';
+import { SceneView } from './SceneView';
+import { ShareSheet } from './Share';
+import { Summary } from './Summary';
+import { MARK_SVG } from '../creative/logo';
+import { shareFields } from '../engine/share';
+
+export interface PlayerHandle { engine: CreativeEngine | null }
+export interface PlayerProps {
+  preset: StudioPreset; insight: Insight; mode: 'studio' | 'user';
+  index?: number; onIndex?: (i: number) => void; scrub?: number | null; paused?: boolean; quality?: Quality;
+  onExit?: (state: 'completed' | 'in_progress') => void; onEngine?: (e: CreativeEngine | null) => void; onLanding?: (posterUrl: string) => void;
+  onPreset?: (p: StudioPreset) => void;
+}
+
+export function playableScenes(preset: StudioPreset, ins: Insight): SceneId[] {
+  if (ins.lifecycle === 'never_mined') return ins.stories;
+  return preset.scenes.filter(s => s.enabled && ins.stories.includes(s.id)).map(s => s.id);
+}
+
+export function lookFor(preset: StudioPreset, id: SceneId) {
+  const cid = presetForScene(preset, id === 'onboarding' ? 'genesis' : id);
+  const concept = CONCEPTS[cid];
+  const sc = preset.scenes.find(s => s.id === id);
+  const params: ConceptParams = preset.params[cid];
+  const merged = sc?.transition ? { ...params, motion: { ...params.motion, transition: sc.transition } } : params;
+  return { concept, params: merged, sc };
+}
+
+export function Player(props: PlayerProps) {
+  const { preset, insight } = props;
+  const host = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const eng = useRef<CreativeEngine | null>(null);
+  const [fallback, setFallback] = useState<string | null>(null);
+  const scenes = useMemo(() => playableScenes(preset, insight), [preset, insight]);
+  const [own, setOwn] = useState(0);
+  const index = Math.min(props.index ?? own, scenes.length - 1);
+  const setIndex = useCallback((i: number) => { const n = Math.max(0, Math.min(scenes.length - 1, i)); props.onIndex ? props.onIndex(n) : setOwn(n); }, [scenes.length, props.onIndex]);
+  const id = scenes[index] ?? 'genesis';
+  const look = lookFor(preset, id);
+  const [paused, setPaused] = useState(false);
+  const [skip, setSkip] = useState(0);
+  const [cal3d, setCal3d] = useState<boolean | null>(null);
+  const [share, setShare] = useState(false);
+  const [summary, setSummary] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const reduced = look.params.motion.reducedMotion || (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const isPaused = props.paused ?? paused;
+
+  // engine lifecycle
+  useEffect(() => {
+    let e: CreativeEngine | null = null;
+    try {
+      const c = document.createElement('canvas');
+      if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('WebGL unavailable');
+      e = new CreativeEngine(host.current!, props.quality ?? 'auto');
+      e.onFallback = r => setFallback(r);
+      eng.current = e; props.onEngine?.(e);
+    } catch (err) { setFallback(String((err as Error).message || err)); }
+    return () => { e?.dispose(); eng.current = null; props.onEngine?.(null); };
+  }, []);
+  useEffect(() => { eng.current?.setQuality(props.quality ?? 'auto'); }, [props.quality]);
+
+  // data → engine
+  useEffect(() => { eng.current?.setInsight(insight); eng.current && (eng.current as any).sceneId !== null && eng.current.show(id, phasesFor(), { instant: true }); }, [insight]);
+  // look → engine (live, no rebuild)
+  useEffect(() => { eng.current?.setLook({ concept: look.concept, params: look.params }); });
+  // safe area: copy occupies the bottom / top part of the frame
+  useEffect(() => {
+    const L = look.params.layout;
+    const s = id === 'poster' ? { top: 0.16, bottom: 0.38 } : id === 'next' || id === 'onboarding' ? { top: 0, bottom: 0.42 } : L.placement === 'top' ? { top: 0.4, bottom: 0.04 } : L.placement === 'split' ? { top: 0.16, bottom: 0.3 } : { top: 0.06, bottom: 0.44 };
+    eng.current?.setSafeArea(s.top, s.bottom);
+  });
+
+  function phasesFor() {
+    let ph = look.concept.formations[id] ?? [{ f: 'cloud' as const, at: 0 }];
+    if (id === 'consistency' && cal3d !== null) ph = [{ f: cal3d ? 'landscape' : 'calendar', at: 0 }];
+    if (id === 'poster' && preset.share.composition === 'fingerprint') ph = [{ f: 'fingerprint', at: 0 }];
+    if (id === 'poster' && preset.share.composition === 'calendar') ph = [{ f: 'landscape', at: 0 }];
+    return ph;
+  }
+  // scene change → engine
+  useEffect(() => {
+    const e = eng.current; if (!e) return;
+    e.setPublicMode(id === 'poster' && preset.share.variant === 'public');
+    e.show(id, phasesFor());
+    track('recap_story_viewed', { story_id: id, index, recap_id: insight.recap.recap_id, user_segment: insight.lifecycle, archetype: insight.recap.archetype?.id ?? 'none', platform: 'web-prototype' });
+  }, [id, index, cal3d, insight.recap.recap_id, preset.share.composition, preset.share.variant, look.concept.id]);
+  useEffect(() => { setCal3d(null); setSkip(0); }, [id]);
+  useEffect(() => { eng.current?.setPaused(isPaused); }, [isPaused]);
+  useEffect(() => { eng.current?.scrub(props.scrub ?? null); }, [props.scrub]);
+  useEffect(() => { if (props.mode === 'user') { track('recap_started', { recap_id: insight.recap.recap_id, entry_point: 'dashboard' }); } }, []);
+
+  // autoplay short reveals only (genesis)
+  useEffect(() => {
+    const def = SCENE_DEFS[id];
+    if (!def.autoplay || !look.params.motion.autoplay || isPaused || props.scrub != null || share || summary) return;
+    const t = setTimeout(() => setIndex(index + 1), (def.autoplay * 1000) / look.params.motion.speed);
+    return () => clearTimeout(t);
+  }, [id, index, isPaused, props.scrub, share, summary, look.params.motion.autoplay, look.params.motion.speed]);
+
+  // persist progress (user mode)
+  useEffect(() => {
+    if (props.mode !== 'user') return;
+    try { localStorage.setItem('emcd-recap-progress', JSON.stringify({ recap: insight.recap.recap_id, index, status: index >= scenes.length - 1 ? 'completed' : 'in_progress' })); } catch { /* ignore */ }
+    if (index >= scenes.length - 1) track('recap_completed', { recap_id: insight.recap.recap_id, stories: scenes.length });
+  }, [index]);
+
+  const next = () => { if (index < scenes.length - 1) setIndex(index + 1); };
+  const prev = () => setIndex(index - 1);
+  const skipAnim = () => {
+    const ph = phasesFor(); const end = ph[ph.length - 1].at + look.params.motion.duration + 0.5;
+    if (eng.current) (eng.current as any).t = Math.max(eng.current.sceneTime, end);
+    setSkip(s => s + 1); track('recap_story_skipped', { story_id: id, index });
+  };
+  const exit = () => { track('recap_closed', { story_id: id, index }); props.onExit?.(index >= scenes.length - 1 ? 'completed' : 'in_progress'); };
+  const onKey = (e: React.KeyboardEvent) => {
+    if (share || summary) return;
+    if (e.key === 'ArrowRight') { next(); e.preventDefault(); } else if (e.key === 'ArrowLeft') { prev(); e.preventDefault(); }
+    else if (e.key === ' ') { setPaused(p => !p); e.preventDefault(); } else if (e.key === 'Escape') exit();
+  };
+  // swipe (complements buttons)
+  const touch = useRef<{ x: number; y: number } | null>(null);
+
+  const L = look.params.layout, G = look.concept.ground;
+  const ground = L.ground === 'concept' ? G : L.ground === 'light' ? { bg: '#f2f2f2', ink: '#0a0a0a', muted: 'rgba(10,10,10,.6)', light: true } : L.ground === 'violet' ? { bg: '#240e46', ink: '#fff', muted: 'rgba(255,255,255,.6)', light: false } : { bg: '#0a0a0a', ink: '#fff', muted: 'rgba(255,255,255,.56)', light: false };
+  const style = {
+    ['--bg' as any]: ground.bg, ['--ink' as any]: ground.ink, ['--muted' as any]: ground.muted, ['--accent' as any]: look.concept.palette.accent,
+    ['--fs' as any]: L.fontScale, ['--fw' as any]: L.weight, ['--m' as any]: `${L.margin}px`, ['--sp' as any]: L.spacing, ['--tr' as any]: `${L.tracking}em`,
+    ['--dur' as any]: reduced ? '0ms' : '640ms',
+  };
+  const fields = shareFields(insight, preset.share);
+
+  return (
+    <div className={`player ${ground.light ? 'is-light' : 'is-dark'} concept--${look.concept.id} ${reduced ? 'is-reduced' : ''}`} style={style} ref={root} tabIndex={0} onKeyDown={onKey}
+      onTouchStart={e => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+      onTouchEnd={e => { const t0 = touch.current; if (!t0) return; const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next() : prev()); touch.current = null; }}
+      aria-label="EMCD Mining 2026 recap">
+      <div className="player__canvas" ref={host} />
+      {fallback && <div className="player__fallback" role="status"><span>Static mode — {fallback}</span></div>}
+      <div className="player__progress" role="progressbar" aria-valuemin={1} aria-valuemax={scenes.length} aria-valuenow={index + 1} aria-label={`Story ${index + 1} of ${scenes.length}`}>
+        {scenes.map((s, i) => <button key={s + i} className={`seg ${i < index ? 'is-done' : i === index ? 'is-on' : ''}`} onClick={() => setIndex(i)} aria-label={`Go to ${SCENE_DEFS[s].title}`}><i /></button>)}
+      </div>
+      <div className="player__top">
+        <span className="player__mark" dangerouslySetInnerHTML={{ __html: MARK_SVG }} />
+        <span className="player__title">{insight.d.isSimulation ? 'Mining 2026 · simulation' : 'Mining 2026'}</span>
+        <button className="icon" onClick={() => setPaused(p => !p)} aria-label={isPaused ? 'Play' : 'Pause'}>{isPaused ? '▶' : '❚❚'}</button>
+        <button className="icon" onClick={skipAnim} aria-label="Skip animation">»</button>
+        {props.mode === 'user' && <button className="icon" onClick={exit} aria-label="Close and save progress">✕</button>}
+      </div>
+      <button className="tap tap--prev" onClick={prev} aria-label="Previous story" disabled={index === 0} />
+      <button className="tap tap--next" onClick={next} aria-label="Next story" disabled={index === scenes.length - 1} />
+      <SceneView id={id} k={`${id}-${index}-${insight.recap.recap_id}`} insight={insight} concept={look.concept} layout={L} reduced={reduced} skip={skip > 0}
+        override={look.sc ? { headline: look.sc.headline, body: look.sc.body } : undefined}
+        calendar3d={cal3d ?? false} onToggle3d={() => setCal3d(v => !(v ?? (eng.current?.sceneTime ?? 0) > 4.2))}
+        onShare={() => { setShare(true); track('recap_share_previewed', { story_id: id }); }} onSummary={() => setSummary(true)}
+        onReplay={() => setIndex(0)} onDone={exit}
+        onCta={() => { track('recap_cta_clicked', { cta_type: insight.recap.primary_cta?.type ?? 'none', user_segment: insight.lifecycle }); setToast(`MOCK destination → ${insight.recap.primary_cta?.destination}`); }}
+        posterSlot={<PosterFrame insight={insight} fields={fields} />} />
+      <nav className="player__nav" aria-label="Story navigation">
+        <button className="navbtn" onClick={prev} disabled={index === 0}>Back</button>
+        <span className="navcount">{index + 1}/{scenes.length}</span>
+        <button className="navbtn navbtn--next" onClick={next} disabled={index === scenes.length - 1}>Next</button>
+      </nav>
+      {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
+      {summary && <Summary insight={insight} preset={preset} onClose={() => setSummary(false)} />}
+      {toast && <div className="toast" role="status" onAnimationEnd={() => setToast(null)}>{toast}</div>}
+    </div>
+  );
+}
+
+function PosterFrame({ insight, fields }: { insight: Insight; fields: ReturnType<typeof shareFields> }) {
+  return (
+    <div className="poster" aria-label="Personal poster preview">
+      <div className="poster__head"><span>EMCD</span><span>{fields.dates === '2026' ? 'Mining · 2026' : fields.dates}</span></div>
+      <div className="poster__year" aria-hidden="true">2026</div>
+      <div className="poster__foot">
+        {fields.archetype && <div className="poster__arch"><small>Mining DNA</small><b>{fields.archetype}</b>{insight.recap.archetype?.override && <em>Design override</em>}</div>}
+        <dl className="poster__ach">{fields.achievements.map(a => <div key={a.id}><dd><span className="num">{a.value}</span><small>{a.unit === '%' ? '%' : ' ' + a.unit}</small></dd><dt>{a.label}</dt></div>)}</dl>
+        <p className="poster__tag">Every hash leaves a mark.</p>
+      </div>
+    </div>
+  );
+}
+export { ARCHETYPES };
