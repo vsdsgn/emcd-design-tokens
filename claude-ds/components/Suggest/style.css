@@ -27,7 +27,7 @@
 .emcd-suggest--strip { width: 100%; align-items: center; padding: var(--surface-padding-sm, 12px) var(--surface-padding-md, 16px); border-radius: var(--radius-control-sm, 10px); }
 .emcd-suggest--strip .emcd-suggest__content { flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--space-16, 16px); }
 .emcd-suggest--strip .emcd-suggest__text { flex: 1 1 160px; } /* 19.11: в колонке 400 (Калькулятор) и на 375 текст и кнопка в одну строку, заголовок переносится */
-.emcd-suggest--strip .emcd-suggest__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); color: var(--tone-fg); }
+.emcd-suggest--strip .emcd-suggest__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); color: var(--text-primary); } /* 02.12 Стефан, вариант A: заголовок Strip — text/primary, как legacy Banner 2.0; тон — обводкой и иконкой */
 .emcd-suggest--strip .emcd-suggest__close.emcd-btn { position: static; flex: none; }
 /* Tone */
 .emcd-suggest--accent { --icon: var(--icon-accent); --tone-fg: var(--accent-on-subtle); --tone-border: var(--border-accent); --light: var(--light-status-brand); }
