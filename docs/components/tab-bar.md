@@ -4,8 +4,8 @@
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Tab bar`. Status: beta. Level: atom.
-- Figma: Components, страница «Tab bar item» (`2093:1272`), набор `2681:1078`. Платформы: iOS, Android.
+- Набор: `Tab bar`. Status: beta. Level: organism.
+- Figma: Components, страница «Tab bar» (`366:4724`), набор `2681:1078`. Платформы: iOS, Android.
 - Страница «Tab bar item», набор `Tab bar` (2681:1078, 30.11) — перенос 1:1 legacy DS App «--2.0-- tabbar»: ось Selected = Home · Mining · Earn · Assets. Старый набор «Tab bar · deprecated» (66:371) — в 🗄 Archive.
 
 ## 2. Intent
@@ -68,7 +68,7 @@
 
 ## 12. Figma projection
 - Набор `Tab bar`, вариантов 4 из 4; оси: Selected.
-- Борда: «Tab bar item — борда · шаблон v3», разделов 12.
+- Борда: шаблона v3 нет.
 - Описание: 980 знаков, разделы: Status: Level: Selected — Когда использовать: Иконки: Legacy:
 
 ## 13. Code projection

@@ -212,7 +212,7 @@
 
 ## Chart plot
 
-организм · beta · Vue `<DsChartPlot>` · Flutter `DsChartPlot` · контракт `docs/components/chart-plot.md`
+молекула · beta · Vue `<DsChartPlot>` · Flutter `DsChartPlot` · контракт `docs/components/chart-plot.md`
 
 Область графика: серии данных, сетка и состояния. В коде — библиотека графиков с теми же токенами (`data/1…8`, `border/subtle` для сетки, `text/tertiary` для подписей).
 
@@ -1135,7 +1135,7 @@ Props нет.
 
 ## Tab bar
 
-атом · beta · Vue `<DsTabBar>` · Flutter `DsTabBar` · контракт `docs/components/tab-bar.md`
+организм · beta · Vue `<DsTabBar>` · Flutter `DsTabBar` · контракт `docs/components/tab-bar.md`
 
 Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets и центральная кнопка со знаком EMCD.
 
@@ -1317,7 +1317,7 @@ Props нет.
 
 ## Transaction
 
-молекула · beta · Vue `<DsTransaction>` · Flutter `DsTransaction` · контракт `docs/components/transaction.md`
+виджет · beta · Vue `<DsTransaction>` · Flutter `DsTransaction` · контракт `docs/components/transaction.md`
 
 Строка операции в истории: вывод, пополнение, начисление, обмен. Нажимается целиком — открывает детали.
 

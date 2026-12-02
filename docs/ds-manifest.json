@@ -3,19 +3,17 @@
  "source": "Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)",
  "summary": {
   "pages": {
-   "molecule": 45,
-   "organism": 24,
-   "atom": 32,
-   "unknown": 1,
-   "widget": 8,
+   "molecule": 49,
+   "organism": 23,
+   "atom": 31,
+   "widget": 9,
    "platform": 1
   },
   "sets": {
-   "molecule": 46,
-   "organism": 30,
-   "atom": 34,
-   "unknown": 1,
-   "widget": 8,
+   "molecule": 51,
+   "organism": 27,
+   "atom": 32,
+   "widget": 9,
    "platform": 6
   },
   "status": {
@@ -34,8 +32,8 @@
   "withFocusRing": 24,
   "withHitArea": 22,
   "withSafeMargin": 23,
-  "pagesWithoutV3Board": 19,
-  "pagesWithFullBoard": 21,
+  "pagesWithoutV3Board": 21,
+  "pagesWithFullBoard": 23,
   "baseSets": 11
  },
  "pages": [
@@ -2595,7 +2593,7 @@
    ]
   },
   {
-   "level": "organism",
+   "level": "molecule",
    "page": "Chart plot",
    "pageId": "2093:1266",
    "pageMark": "🟡",
@@ -11143,7 +11141,7 @@
    ]
   },
   {
-   "level": "organism",
+   "level": "molecule",
    "page": "Sparkline",
    "pageId": "2480:2976",
    "pageMark": "🟠",
@@ -11606,7 +11604,7 @@
    ]
   },
   {
-   "level": "atom",
+   "level": "molecule",
    "page": "Status bar",
    "pageId": "2385:2",
    "pageMark": "🟠",
@@ -12901,12 +12899,12 @@
       "04 · Состояния",
       "05 · Зоны",
       "06 · На поверхностях",
+      "07 · Примеры в составе",
       "08 · Движение",
       "09 · Правила",
       "10 · Доступность",
       "11 · Код и токены",
-      "12 · Локали и RTL",
-      "— · Не собрано в этой версии"
+      "12 · Локали и RTL"
      ]
     }
    ],
@@ -13097,7 +13095,17 @@
       ]
      },
      "statusFirstLine": true
-    },
+    }
+   ]
+  },
+  {
+   "level": "organism",
+   "page": "Tab bar",
+   "pageId": "366:4724",
+   "pageMark": "🟡",
+   "boards": [],
+   "boardMissing": [],
+   "sets": [
     {
      "name": "Tab bar",
      "id": "2681:1078",
@@ -14884,7 +14892,7 @@
    ]
   },
   {
-   "level": "molecule",
+   "level": "widget",
    "page": "Transaction",
    "pageId": "364:4553",
    "pageMark": "🟡",
@@ -15050,7 +15058,7 @@
    ]
   },
   {
-   "level": "unknown",
+   "level": "organism",
    "page": "Шаблоны экранов (не Base)",
    "pageId": "2115:5026",
    "pageMark": "📐",
@@ -15755,7 +15763,7 @@
    ]
   },
   {
-   "level": "organism",
+   "level": "molecule",
    "page": "Chart axis",
    "pageId": "2616:3105",
    "pageMark": "🟠",
@@ -16322,6 +16330,83 @@
      "statusFirstLine": true
     },
     {
+     "name": "Time picker wheel",
+     "id": "2731:2975",
+     "type": "COMPONENT",
+     "status": "draft",
+     "descLen": 262,
+     "descHeads": [
+      "Status:",
+      "Когда использовать:"
+     ],
+     "inBoard": false,
+     "axes": {},
+     "variants": 1,
+     "full": 1,
+     "props": [],
+     "nested": {},
+     "minmax": [],
+     "layers": {
+      "ring": 0,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
+     },
+     "rawCount": 52,
+     "raw": [
+      "(root):r=12",
+      "(root):sw=1",
+      "(root):h=172",
+      "PeriodGridItem.Desktop:p=13",
+      "PeriodGridItem.Desktop:p=7",
+      "Line:sw=1"
+     ],
+     "tokens": {
+      "(root)": [
+       "f:surface/level-2",
+       "s:border/subtle"
+      ],
+      "Frame 1": [
+       "gap:space/2",
+       "p:space/4"
+      ],
+      "PeriodGridItem.Desktop": [
+       "f:text/primary",
+       "r:radius/sm"
+      ],
+      "Date": [
+       "f:surface/level-0",
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "Line": [
+       "s:border/subtle"
+      ],
+      "Frame 2": [
+       "gap:space/2",
+       "p:space/4"
+      ],
+      "Rectangle 12225009": [
+       "f:surface/level-2"
+      ]
+     },
+     "statusFirstLine": true
+    }
+   ]
+  },
+  {
+   "level": "molecule",
+   "page": "Period grid item",
+   "pageId": "2793:60",
+   "pageMark": "🟠",
+   "boards": [],
+   "boardMissing": [],
+   "sets": [
+    {
      "name": "Period grid item · Desktop",
      "id": "2731:2830",
      "type": "SET",
@@ -16437,73 +16522,6 @@
        "fontSize:type/label/lg/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/lg/line-height"
-      ]
-     },
-     "statusFirstLine": true
-    },
-    {
-     "name": "Time picker wheel",
-     "id": "2731:2975",
-     "type": "COMPONENT",
-     "status": "draft",
-     "descLen": 262,
-     "descHeads": [
-      "Status:",
-      "Когда использовать:"
-     ],
-     "inBoard": false,
-     "axes": {},
-     "variants": 1,
-     "full": 1,
-     "props": [],
-     "nested": {},
-     "minmax": [],
-     "layers": {
-      "ring": 0,
-      "hitWeb": 0,
-      "hitApp": 0,
-      "hit": 0,
-      "safe": 0
-     },
-     "rawCount": 52,
-     "raw": [
-      "(root):r=12",
-      "(root):sw=1",
-      "(root):h=172",
-      "PeriodGridItem.Desktop:p=13",
-      "PeriodGridItem.Desktop:p=7",
-      "Line:sw=1"
-     ],
-     "tokens": {
-      "(root)": [
-       "f:surface/level-2",
-       "s:border/subtle"
-      ],
-      "Frame 1": [
-       "gap:space/2",
-       "p:space/4"
-      ],
-      "PeriodGridItem.Desktop": [
-       "f:text/primary",
-       "r:radius/sm"
-      ],
-      "Date": [
-       "f:surface/level-0",
-       "f:text/primary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "Line": [
-       "s:border/subtle"
-      ],
-      "Frame 2": [
-       "gap:space/2",
-       "p:space/4"
-      ],
-      "Rectangle 12225009": [
-       "f:surface/level-2"
       ]
      },
      "statusFirstLine": true

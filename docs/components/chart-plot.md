@@ -4,7 +4,7 @@
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Chart plot`. Status: beta. Level: organism.
+- Набор: `Chart plot`. Status: beta. Level: molecule.
 - Figma: Components, страница «Chart plot» (`2093:1266`), набор `97:921`. Платформы: Web, Mobile web, iOS, Android.
 - Organism; область графика внутри Chart card. Матрица 23 из 35: Skeleton, Empty и Disabled — только у базовых типов Bars, Line, Area. Вложены Chart crosshair и Chart tooltip (в Hover).
 

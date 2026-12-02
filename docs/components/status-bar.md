@@ -5,7 +5,7 @@
 При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
 
 ## 1. Identity
-- Набор: `Status bar`. Status: draft. Level: atom.
+- Набор: `Status bar`. Status: draft. Level: molecule.
 - Figma: Components, страница «Status bar» (`2385:2`), компонент `2385:3`.
 
 ## 2. Intent

@@ -1,11 +1,11 @@
-# Sparkline — контракт · draft (2026-11-26)
+# Sparkline — контракт · draft (2026-12-02)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
 При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
 
 ## 1. Identity
-- Набор: `Sparkline`. Status: draft. Level: unknown.
+- Набор: `Sparkline`. Status: draft. Level: molecule.
 - Figma: Components, страница «Sparkline» (`2480:2976`), набор `2480:3080`.
 
 ## 2. Intent
@@ -70,7 +70,7 @@
 - Vue: `<DsSparkline>`; Flutter: `DsSparkline`.
 - Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-02)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:

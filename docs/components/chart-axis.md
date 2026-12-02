@@ -4,7 +4,7 @@
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Chart axis`. Status: draft. Level: organism.
+- Набор: `Chart axis`. Status: draft. Level: molecule.
 - Figma: Components, страница «Chart axis» (`2616:3105`), набор `2616:3122`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Chart axis» (раздел ОРГАНИЗМЫ), draft с 28.11 (по Monitoring: хешрейт TH/s слева, реджекты % справа).
 

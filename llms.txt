@@ -136,9 +136,9 @@
 
 ## Компоненты: draft — не брать
 
-- атом (2): Status bar, Cursor
-- молекула (4): Slider, Text block, Stepper vertical, Step text vertical
-- организм (13): Bulk action bar, File upload, Side panel, Sparkline, Chart gauge, Chart axis, Status screen · Fullscreen, Status screen · Fullscreen · Details, Period grid · Desktop, Period grid · Mobile, Period grid item · Desktop, Period grid item · Mobile, Time picker wheel
+- атом (1): Cursor
+- молекула (9): Slider, Sparkline, Status bar, Text block, Stepper vertical, Step text vertical, Chart axis, Period grid item · Desktop, Period grid item · Mobile
+- организм (9): Bulk action bar, File upload, Side panel, Chart gauge, Status screen · Fullscreen, Status screen · Fullscreen · Details, Period grid · Desktop, Period grid · Mobile, Time picker wheel
 - виджет (8): Stacked bar widget, Account widget, Currency item, Profile block, Authorization widget, Table summary bar, Stat strip, Fleet summary
 - платформа (только макеты) (2): iOS Face ID prompt, iOS Permission alert
 - deprecated, не брать — замена в описании набора (1): Amount · deprecated
