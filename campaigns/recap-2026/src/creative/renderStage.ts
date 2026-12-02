@@ -23,6 +23,8 @@ export const SHOTS: Record<string, ShotDef> = {
   poster: { focus: [0.55, 0.27], move: 'hold' },
   next: { focus: [0.76, 0.03], move: 'dolly' },
 };
+/** Shots that have a rendered loop (Blender, real 3D motion). Stills are used for the rest. */
+export const VIDEOS: Record<string, string> = {};
 // a different transition for each cut, chosen for what the two shots share
 export const CUTS: Record<string, RTrans> = {
   'genesis>journey': 'zoom', 'journey>rewards': 'zoom', 'rewards>scale': 'liquid', 'scale>consistency': 'blinds',
@@ -103,7 +105,7 @@ export class RenderStage {
   private renderer: THREE.WebGLRenderer;
   private mat: THREE.ShaderMaterial;
   private scene = new THREE.Scene(); private cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  private tex = new Map<string, THREE.Texture>(); private loader = new THREE.TextureLoader();
+  private tex = new Map<string, THREE.Texture>(); private videos: HTMLVideoElement[] = []; private loader = new THREE.TextureLoader();
   private cur = 'genesis'; private prev = 'genesis'; private trans: RTrans = 'fade';
   private tScene = 0; private tCut = 99; private raf = 0; private clock = new THREE.Clock();
   private ro: ResizeObserver;
@@ -127,7 +129,17 @@ export class RenderStage {
   private texture(id: string) {
     const key = SHOTS[id] ? id : 'genesis';
     let t = this.tex.get(key);
-    if (!t) { t = this.loader.load(this.srcFor(key)); t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; this.tex.set(key, t); }
+    if (!t) {
+      const vid = VIDEOS[key];
+      if (vid) {
+        // a rendered loop (Blender): real motion of the 3D object, not a camera move over a still
+        const v = document.createElement('video'); v.src = vid; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous';
+        v.play().catch(() => { /* autoplay blocked → first frame */ }); this.videos.push(v);
+        const vt = new THREE.VideoTexture(v); vt.flipY = false; vt.colorSpace = THREE.NoColorSpace; vt.minFilter = THREE.LinearFilter; vt.generateMipmaps = false;
+        (vt as any).image = Object.assign(v, { width: 864, height: 1536 }); t = vt;
+      } else { t = this.loader.load(this.srcFor(key)); t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; }
+      this.tex.set(key, t);
+    }
     return t;
   }
   /** Cut to a shot. Interrupting a running transition continues from the shot that was on screen. */
@@ -186,5 +198,5 @@ export class RenderStage {
     const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d')!.drawImage(this.renderer.domElement, 0, 0);
     this.renderer.setPixelRatio(pr); this.resize(); return c;
   }
-  dispose() { cancelAnimationFrame(this.raf); this.ro.disconnect(); this.tex.forEach(t => t.dispose()); this.mat.dispose(); this.renderer.dispose(); this.renderer.domElement.remove(); }
+  dispose() { this.videos.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); }); cancelAnimationFrame(this.raf); this.ro.disconnect(); this.tex.forEach(t => t.dispose()); this.mat.dispose(); this.renderer.dispose(); this.renderer.domElement.remove(); }
 }
