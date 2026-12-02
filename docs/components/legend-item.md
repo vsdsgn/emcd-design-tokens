@@ -105,6 +105,7 @@
 - Vue: `<DsLegendItem>`; Flutter: `DsLegendItem`.
 - Props: `selected`: boolean; `label`: string или слот; `value`: string или слот; `showValue`: boolean = false.
 - Состояния (Default, Hover, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Маркер по умолчанию — `marker="bar"` (01.12, Marker Shape=Bar); `tone` — статусный маркер (легенда Chart gauge).
 
 ## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.

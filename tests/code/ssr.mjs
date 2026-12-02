@@ -253,6 +253,17 @@ const RC = {
     { defaultValue: 'B', items: [{ label: 'A' }, { label: 'B' }, { label: 'C' }, { label: 'D' }, { label: 'E' }, { label: 'F' }] },
     { children: [h(R.TabBarItem, { key: 1, label: 'A', selected: true }), h(R.TabBarItem, { key: 2, label: 'B' })] }],
 };
+// Пачка 02.12 (структурные пункты синка 01.12): новые свойства и компоненты
+RC.Transaction.push(...['completed', 'pending', 'failed'].map((status) => ({ layout: 'card', type: 'withdrawal', status, date: '03.07.2025 15:01:38', asset: 'Bitcoin', value: '0.005', ticker: 'BTC', label: 'Вывод BTC' })),
+  { layout: 'card', type: 'deposit', status: 'completed', href: '#', value: '1', ticker: 'USDT', coin: 'usdt' }, { layout: 'card', type: 'exchange', value: '1', ticker: 'LTC', coin: 'ltc', asset: 'Litecoin' });
+RC.Calendar.push({ mode: 'range', months: 2, today: '2026-11-19', defaultValue: { from: '2026-10-28', to: '2026-11-05' } }, { months: 2, today: '2026-11-19' });
+RC.DateRangePanel.push({ months: 2, today: '2026-11-19', defaultValue: { from: '2026-10-20', to: '2026-11-19' } }, { showToday: false, today: '2026-11-19' }, { months: 2, presets: false, today: '2026-11-19', onToday: () => {} });
+RC.LegendSwatch.push({}, ...[1, 4, 8].map((series) => ({ marker: 'bar', series })), ...['success', 'warning', 'danger', 'info', 'neutral'].map((tone) => ({ marker: 'bar', tone })), { marker: 'dot', tone: 'info' });
+RC.LegendItem.push({ label: 'Сбой', tone: 'danger', value: '1 000', showValue: true }, { label: 'Хешрейт', marker: 'dot' });
+RC.ChartTooltip.push({ date: '23.06.2025', time: '11:55:34', rows: [{ label: 'Плата 1', value: '32 °C', unit: 'Dollar, $', fiat: '≈ $1 268.22' }, { label: 'Плата 2', value: '30 °C', series: 4, unit: 'Dollar, $', fiat: '≈ $1 100.00' }], showMore: true, moreLabel: '+2' },
+  { showFiat: false, showDate: false, rows: [{ label: 'x', value: '1', fiat: 'y' }] });
+RC.ChartCard.push({ title: 'Чистая прибыль', value: '2.08792529 BTC', caption: 'Всего $1 268.22 · 24H', tabs: [{ value: 'a', label: 'Начисления' }, { value: 'b', label: 'Выплаты' }, { value: 'c', label: 'Воркеры', counter: 12 }], children: 'plot' },
+  { title: 'Доход', value: '1 BTC', showBottom: false });
 
 // Обёртки для элементов, которые по правилам HTML живут только внутри таблицы (иначе React предупреждает о вложенности)
 const WRAP = {
@@ -421,6 +432,13 @@ const VC = {
   DsTabBar: [[{ items: [{ label: 'Дашборд' }, { label: 'Майнинг', icon: 'mining-coin' }, { type: 'action', label: 'Быстрые действия' }, { label: 'Кошелёк', badgeDot: true }, { label: 'Профиль', icon: 'user' }] }],
     [{ modelValue: 'b', safeArea: false, items: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }, { value: 'c', label: 'C' }] }], [{}, { default: () => 'пункты' }]],
 };
+// Пачка 02.12 (структурные пункты синка 01.12): новые свойства и компоненты
+VC.DsTransaction.push([{ layout: 'card', type: 'withdrawal', status: 'completed', date: '03.07.2025 15:01:38', asset: 'Bitcoin', value: '0.005', ticker: 'BTC', label: 'Вывод BTC' }], [{ layout: 'card', type: 'deposit', status: 'pending', href: '#', value: '1', ticker: 'USDT', coin: 'usdt' }]);
+VC.DsCalendar.push([{ mode: 'range', months: 2, today: '2026-11-19', modelValue: { from: '2026-10-28', to: '2026-11-05' } }]);
+VC.DsDateRangePanel.push([{ months: 2, today: '2026-11-19', modelValue: { from: '2026-10-20', to: '2026-11-19' } }], [{ showToday: false, today: '2026-11-19' }]);
+VC.DsLegendSwatch.push([{}], [{ marker: 'bar', tone: 'danger' }], [{ marker: 'dot', tone: 'info' }]);
+VC.DsChartTooltip.push([{ date: '23.06.2025', time: '11:55:34', rows: [{ label: 'Плата 1', value: '32 °C', unit: 'Dollar, $', fiat: '≈ $1 268.22' }, { label: 'Плата 2', value: '30 °C', series: 4 }], showMore: true, moreLabel: '+2' }], [{ showFiat: false, showDate: false, rows: [{ label: 'x', value: '1', fiat: 'y' }] }]);
+VC.DsChartCard.push([{ title: 'Чистая прибыль', value: '2.08792529 BTC', caption: 'Всего $1 268.22 · 24H', tabs: [{ value: 'a', label: 'Начисления' }, { value: 'b', label: 'Выплаты' }, { value: 'c', label: 'Воркеры', counter: 12 }] }]);
 
 const VWRAP = {
   DsTableHeaderCell: (n) => vh('table', null, [vh('thead', null, [vh('tr', null, [n])])]),

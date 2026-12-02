@@ -34,6 +34,19 @@ const BRIDGE = `:where(:root) {
 const css = ['/* EMCD DS 2.0 — стили компонентов (классы emcd-*). Генерируется scripts/code-build.mjs из claude-ds/components/<Comp>/style.css; токены — build/css (подключить раньше). */', BRIDGE]
   .concat([...ORDER.filter((d) => dirs.includes(d)), ...extra].map((d) => r(`claude-ds/components/${d}/style.css`).trim())).join('\n\n') + '\n';
 
+// Комментарий с «*/» внутри (например «status/*/solid») закрывается раньше времени, и браузер выбрасывает следующие правила — см. docs/LESSONS.md#l-054
+{
+  let depth = 0; let i = 0;
+  const bad = [];
+  for (const d of [...ORDER.filter((x) => dirs.includes(x)), ...extra]) {
+    const t = r(`claude-ds/components/${d}/style.css`).replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/\*\//.test(t)) bad.push(`${d}: лишнее «*/» вне комментария`);
+    depth = 0; for (i = 0; i < t.length; i++) { if (t[i] === '{') depth++; else if (t[i] === '}') depth--; if (depth < 0) break; }
+    if (depth !== 0) bad.push(`${d}: скобки { } не сходятся`);
+  }
+  if (bad.length) { console.error('code-build: CSS компонентов —\n  ' + bad.join('\n  ')); process.exit(1); }
+}
+
 const src = r('packages/react/src/index.js');
 const names = [...src.matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]).filter((n) => n !== 'components');
 let body = src

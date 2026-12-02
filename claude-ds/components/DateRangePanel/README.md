@@ -4,10 +4,12 @@
 
 **Ось (как в Figma «🟡 Date range panel»):** Presets On · Off (`presets`), Show reset (`showReset`). Поверхность `material/thick`, обводка `border/subtle`, `radius/control`, поле 12, зазор 16; Calendar внутри — без своей подложки.
 
+**Months и «Сегодня» (01.12, как legacy DateRange.Panel):** `months={2}` — два месяца рядом (Web, широкие экраны), общая навигация: «‹» у первого, «›» у второго, месяц выбранной даты справа; `months={1}` — Compact и узкие места. `showToday` (по умолчанию вкл.) — «Сегодня» (Button Tertiary S) слева в футере: показывает текущий месяц, выбор не меняет; «Сбросить» и «Применить» — справа.
+
 **Правила:** пресет подставляет диапазон в календарь, выбор в календаре вне пресетов — «Свой период». Web — применение только по «Применить»; мобильный (Presets Off, в Sheet) — сразу по второй дате (`applyOnSelect`). Недоступные даты — Date cell Disabled, ограничение — в подсказке поля.
 
 **Код:** `<DateRangeField panel />` — поле с встроенным поповером; отдельно — `<DateRangePanel onApply={…} onClose={…} />`.
 
 **Доступность:** `role=dialog` «Период»; пресеты — `listbox` (↑ / ↓); календарь — `grid`; Esc — закрыть без применения, фокус возвращается на поле. RTL: пресеты справа, кнопки футера меняются местами.
 
-Классы: `emcd-date-panel [--compact]`, `__presets`, `__column`, `__footer`, `__reset`.
+Классы: `emcd-date-panel [--compact]`, `__presets`, `__column`, `__footer`, `__today`, `__reset`.

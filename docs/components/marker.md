@@ -74,6 +74,7 @@
 
 - Vue: `<DsMarker>`; Flutter: `DsMarker`.
 - Props: `shape`: dot | line | bar; `color`: series-1 | series-2 | series-3 | series-4 | series-5 | series-6 | series-7 | series-8 | success | warning | danger | info | neutral; `size`: l | s | m.
+- В коде — `LegendSwatch`: `marker` bar (по умолчанию, 01.12) | dot | line; `series` 1–8; `tone` success | warning | danger | info | neutral — статусный цвет, размер 8 (Chart gauge).
 
 ## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.

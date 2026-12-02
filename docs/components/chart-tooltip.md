@@ -13,14 +13,15 @@
 - Когда нет: пояснение элемента интерфейса — Tooltip.
 - Правило выбора варианта:
   - Rows: 1–4 — по числу серий в точке; серий больше четырёх — показываем 4 главные и «+N».
-  - Show date: On (по умолчанию) — дата и время сверху; Off — без шапки, строки серий на месте.
+  - Show date: On (по умолчанию) — разделитель и дата / время внизу (01.12, как legacy widget Graph tooltip); Off — без них.
+  - Show fiat (01.12): под строкой серии — единица и сумма в фиате (`text/tertiary`, Body/SM, отступ 20 — под подписью).
   - Значение вне нормы — токеном статуса (`text/danger`, `text/warning`) в экземпляре.
 - Не делаем: больше четырёх строк; перекрывать курсор; использовать как подсказку к элементу интерфейса.
 
 ## 3. Anatomy
 - Корень — карточка: `surface/raised`, обводка `border/default` (`border/width/default`, как у всех тултипов), `radius/sm`, тени `shadow/ambient` + `shadow/key`, отступы `space/10` / `space/12`, зазор `space/6`; ширина min `size/chart-tooltip/min` (168), max `size/tooltip/max` (320).
-- `header` (по краям) — `date wrap` (`date`, отступ справа `space/16` — минимальный зазор) и `time`, оба `text/tertiary`, `type/body/sm`; скрывается свойством Show date.
-- `row 1`…`row 4` (по краям): `label` (Legend swatch `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium.
+- `row N group` (зазор 2): `row N` + `fiat` (`unit` и `fiat value`, `text/tertiary`, Body/SM, отступ слева 20); `more` — «+N» (Show more); `divider` (`border/subtle`, 1) и `header` (по краям) — `date wrap` и `time`, `text/tertiary`, Body/MD, внизу; скрываются Show date.
+- `row 1`…`row 4` (по краям): `label` (Marker Shape=Bar `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium.
 - Вложено: `Marker` ×10.
 - Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
@@ -97,6 +98,7 @@
 
 - Vue: `<DsChartTooltip>`; Flutter: `DsChartTooltip`.
 - Props: `rows`: 1 | 2 | 3 | 4; `showDate`: boolean = true; `showMore`: boolean = false; `more`: string или слот; `showFiat`: boolean = true.
+- Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).
 - `rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.
 
 ## 14. Acceptance (2026-12-01)

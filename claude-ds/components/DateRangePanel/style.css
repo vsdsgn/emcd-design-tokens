@@ -12,3 +12,5 @@
 .emcd-date-panel__reset { max-width: 140px; }
 .emcd-date-panel__reset > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-date-panel--compact { flex-direction: column; align-items: stretch; }
+/* «Сегодня» (01.12, Show today) — Tertiary S в начале футера; «Сбросить» и «Применить» — у конца. */
+.emcd-date-panel__today { margin-inline-end: auto; }

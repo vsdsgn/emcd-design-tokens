@@ -12,6 +12,8 @@
 
 **Состояния:** Hover / Pressed — слой `state-layer` 6 % / 10 %; Status — данные операции, не состояние строки.
 
+**Layout (01.12):** `layout="row"` — строка списка (Web, история; по умолчанию); `layout="card"` — карточка App, как legacy `txn-card-history`: сверху дата (`date`) и Badge S статуса, посередине монета (Coin M 24, `coin`), название (`asset`) и сумма со знаком (`value`, `ticker`), снизу название операции (`label`). Подложка `surface/level-2`, `radius/control`, поля 16, зазор 12; Hover / Pressed — слой 6 % / 10 %. В Light `surface/level-2` совпадает с L0 — карточки кладём на поверхность L1.
+
 **Доступность:** строка — `<button>` (или `<a>`) целиком; статус — точкой и словом.
 
-Классы: `emcd-list-item emcd-list-item--m emcd-list-item--interactive emcd-tx emcd-tx--{withdrawal|deposit|reward|exchange} emcd-tx--{completed|pending|failed}`; плашка `emcd-tx__icon`; в Trailing — Amount и Status.
+Классы: карточка — `emcd-tx-card`, `__top`, `__date`, `__main`, `__asset`, `__amount`, `__value`, `__ticker`, `__title`; строка — `emcd-list-item emcd-list-item--m emcd-list-item--interactive emcd-tx emcd-tx--{withdrawal|deposit|reward|exchange} emcd-tx--{completed|pending|failed}`; плашка `emcd-tx__icon`; в Trailing — Amount и Status.

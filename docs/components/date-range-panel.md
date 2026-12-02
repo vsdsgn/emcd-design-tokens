@@ -98,6 +98,8 @@
 
 - Vue: `<DsDateRangePanel>`; Flutter: `DsDateRangePanel`.
 - Props: `presets`: boolean; `months`: 1 | 2; `showReset`: boolean = true; `showToday`: boolean = true.
+- `months` (01.12): 1 | 2 — ось Figma Months; при 2 Calendar рисует два месяца рядом с общей навигацией (`Calendar months={2}`), дни чужого месяца не показываются; месяц выбранной даты — справа.
+- `showToday` (по умолчанию true, Show today) — Button Tertiary S «Сегодня» (`todayLabel`) в начале футера: показывает текущий месяц, выбор не меняет; событие `onToday` / Vue `today`.
 
 ## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.

@@ -20,6 +20,7 @@ const props = defineProps({
   nextLabel: { type: String, default: 'Следующий месяц' },
   selectedLabel: { type: String, default: 'выбрано' },
   plain: Boolean,
+  months: { type: [Number, String], default: 1 }, // 1 | 2 — два месяца рядом, общая навигация (01.12, Date range panel Months=2)
   label: String,
 });
 const model = defineModel({ type: [String, Date, Object], default: undefined });
@@ -34,8 +35,10 @@ const first = computed(() => monthStart(month.value ? toISO(month.value) : inner
 const go = (d) => { innerView.value = monthStart(d); month.value = monthStart(d); };
 const anchor = ref(null); const hover = ref(null); const focus = ref(null); const grid = ref(null);
 const ws = computed(() => props.weekStart ?? weekStartOf(props.locale));
-const days = computed(() => gridDays(first.value, ws.value));
-const inView = (d) => !!d && d.slice(0, 7) === first.value.slice(0, 7);
+const two = computed(() => Number(props.months) === 2);
+const shown = computed(() => (two.value ? [first.value, addMonths(first.value, 1)] : [first.value]));
+const inView = (d) => !!d && shown.value.some((m) => d.slice(0, 7) === m.slice(0, 7));
+const own = (m, d) => d.slice(0, 7) === m.slice(0, 7);
 const span = computed(() => {
   if (!range.value) return [null, null];
   let a = anchor.value || val.value.from; let b = anchor.value ? (hover.value && hover.value !== anchor.value ? hover.value : null) : val.value.to;
@@ -72,24 +75,28 @@ const onKey = (e) => {
   nextTick(() => { const el = grid.value && grid.value.querySelector(`[data-date="${tab.value}"]`); if (el) el.focus(); });
 };
 const names = computed(() => weekdayNames(props.locale, ws.value));
-const title = computed(() => monthTitle(first.value, props.locale));
-const rows = computed(() => Array.from({ length: 6 }, (_, w) => days.value.slice(w * 7, w * 7 + 7)));
+const rowsOf = (m) => { const days = gridDays(m, ws.value); return Array.from({ length: 6 }, (_, w) => days.slice(w * 7, w * 7 + 7)); };
 const isSel = (st) => st === 'selected' || st === 'range-start' || st === 'range-end';
 </script>
 <template>
-  <div :class="['emcd-calendar', plain && 'emcd-calendar--plain']">
-    <div class="emcd-calendar__head">
-      <DsIconButton size="s" type="tertiary" :label="prevLabel" class="emcd-calendar__nav" @click="go(addMonths(first, -1))"><DsIcon name="chevron-left" /></DsIconButton>
-      <span class="emcd-calendar__month" aria-live="polite">{{ title }}</span>
-      <DsIconButton size="s" type="tertiary" :label="nextLabel" class="emcd-calendar__nav" @click="go(addMonths(first, 1))"><DsIcon name="chevron-right" /></DsIconButton>
-    </div>
-    <div ref="grid" role="grid" :aria-label="label ?? title" :aria-multiselectable="range || undefined" class="emcd-calendar__grid" @keydown="onKey" @mouseleave="hover = null">
-      <div role="row" class="emcd-calendar__row emcd-calendar__weekdays"><span v-for="(nm, i) in names" :key="i" role="columnheader" class="emcd-calendar__weekday">{{ nm }}</span></div>
-      <div v-for="(week, w) in rows" :key="w" role="row" class="emcd-calendar__row">
-        <div v-for="d in week" :key="d" role="gridcell" :aria-selected="isSel(stateOf(d)) || undefined" class="emcd-calendar__cell">
-          <DsDateCell :day="Number(d.slice(8))" :state="stateOf(d)" :disabled="off(d)" :data-date="d" :tabindex="d === tab ? 0 : -1"
-            :label="fullDate(d, locale) + (isSel(stateOf(d)) ? `, ${selectedLabel}` : '')" :aria-current="d === t ? 'date' : undefined"
-            @click="select(d)" @mouseenter="anchor && (hover = d)" @focus="focus = d" />
+  <div ref="grid" :class="two ? ['emcd-calendar-pair', plain && 'emcd-calendar-pair--plain'] : ['emcd-calendar', plain && 'emcd-calendar--plain']">
+    <div v-for="(m, idx) in shown" :key="m" :class="two ? 'emcd-calendar emcd-calendar--plain' : 'emcd-calendar__month-block'">
+      <div class="emcd-calendar__head">
+        <DsIconButton size="s" type="tertiary" :label="prevLabel" :class="['emcd-calendar__nav', two && idx === 1 && 'emcd-calendar__nav--hidden']" :tabindex="two && idx === 1 ? -1 : undefined" :aria-hidden="(two && idx === 1) || undefined" @click="go(addMonths(first, -1))"><DsIcon name="chevron-left" /></DsIconButton>
+        <span class="emcd-calendar__month" aria-live="polite">{{ monthTitle(m, locale) }}</span>
+        <DsIconButton size="s" type="tertiary" :label="nextLabel" :class="['emcd-calendar__nav', two && idx === 0 && 'emcd-calendar__nav--hidden']" :tabindex="two && idx === 0 ? -1 : undefined" :aria-hidden="(two && idx === 0) || undefined" @click="go(addMonths(first, 1))"><DsIcon name="chevron-right" /></DsIconButton>
+      </div>
+      <div role="grid" :aria-label="label ?? monthTitle(m, locale)" :aria-multiselectable="range || undefined" class="emcd-calendar__grid" @keydown="onKey" @mouseleave="hover = null">
+        <div role="row" class="emcd-calendar__row emcd-calendar__weekdays"><span v-for="(nm, i) in names" :key="i" role="columnheader" class="emcd-calendar__weekday">{{ nm }}</span></div>
+        <div v-for="(week, w) in rowsOf(m)" :key="w" role="row" class="emcd-calendar__row">
+          <template v-for="d in week" :key="d">
+            <div v-if="two && !own(m, d)" role="gridcell" class="emcd-calendar__cell" />
+            <div v-else role="gridcell" :aria-selected="isSel(stateOf(d)) || undefined" class="emcd-calendar__cell">
+              <DsDateCell :day="Number(d.slice(8))" :state="stateOf(d)" :disabled="off(d)" :data-date="d" :tabindex="d === tab ? 0 : -1"
+                :label="fullDate(d, locale) + (isSel(stateOf(d)) ? `, ${selectedLabel}` : '')" :aria-current="d === t ? 'date' : undefined"
+                @click="select(d)" @mouseenter="anchor && (hover = d)" @focus="focus = d" />
+            </div>
+          </template>
         </div>
       </div>
     </div>

@@ -96,6 +96,7 @@
 
 - Vue: `<DsCalendar>`; Flutter: `DsCalendar`.
 - Props: `mode`: single | range.
+- `months={2}` (01.12) — два месяца рядом, зазор 24, общая навигация: «‹» у первого, «›» у второго; используется Date range panel Months=2.
 
 ## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.

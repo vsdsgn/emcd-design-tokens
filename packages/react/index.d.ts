@@ -604,6 +604,14 @@ export interface ListItemProps {
 }
 
 export interface TransactionProps {
+  /** row — строка списка (Web, история; по умолчанию); card — карточка App (01.12, legacy txn-card-history): дата + Badge статуса, монета + asset + сумма, label снизу. */
+  layout?: 'row' | 'card';
+  /** card: дата и время сверху («03.07.2025 15:01:38»); без date — description. */
+  date?: ReactNode;
+  /** card: название монеты («Bitcoin»); без asset — ticker. */
+  asset?: ReactNode;
+  /** card: монета (тикер для Coin M 24). По умолчанию btc. */
+  coin?: string;
   /** withdrawal — вывод; deposit — пополнение; reward — начисление за майнинг; exchange — обмен (без знака). */
   type?: 'withdrawal' | 'deposit' | 'reward' | 'exchange';
   /** completed — без Status (19.11): справа сумма и фиат; pending «В обработке», failed «Отклонено» (без знака) — с Status. */
@@ -926,6 +934,8 @@ export interface CalendarProps {
   onEscape?: (event: unknown) => void;
   /** Без своей подложки, тени и полей — внутри Date range panel. */
   plain?: boolean;
+  /** 2 — два месяца рядом, общая навигация («‹» у первого, «›» у второго), дни чужого месяца не показываются (01.12). По умолчанию 1. */
+  months?: 1 | 2;
   label?: string;
   className?: string;
 }
@@ -949,6 +959,12 @@ export interface DateRangePanelProps {
   /** Esc — закрыть без применения. */
   onClose?: (event: unknown) => void;
   showReset?: boolean;
+  /** 1 — один месяц (Compact, узкие места; по умолчанию); 2 — два месяца рядом (Web, как legacy DateRange.Panel, 01.12). */
+  months?: 1 | 2;
+  /** «Сегодня» — Tertiary S слева в футере: показать текущий месяц (выбор не меняет). По умолчанию true. */
+  showToday?: boolean;
+  todayLabel?: string;
+  onToday?: (e: unknown) => void;
   resetLabel?: string;
   applyLabel?: string;
   /** aria-label диалога. */
@@ -974,10 +990,12 @@ export interface PageIndicatorProps {
   className?: string;
 }
 export interface LegendSwatchProps {
-  /** dot — столбцы, области; line — линии (серии 5–8 пунктиром). */
-  marker?: 'dot' | 'line';
+  /** bar — вертикальная полоска 2 × 12 (по умолчанию, 01.12, как legacy); dot — точка; line — линии (серии 5–8 пунктиром). */
+  marker?: 'bar' | 'dot' | 'line';
   /** 1 — border/accent (основная серия), 2–8 — data/2…8. */
   series?: Series;
+  /** Статусный цвет status/<tone>/solid, размер 8 (Chart gauge, доли статусов) — вместо series. */
+  tone?: 'success' | 'warning' | 'danger' | 'info' | 'neutral';
   className?: string;
 }
 export interface LegendItemProps {
@@ -985,8 +1003,10 @@ export interface LegendItemProps {
   value?: ReactNode;
   showValue?: boolean;
   selected?: boolean;
-  marker?: 'dot' | 'line';
+  /** По умолчанию bar (01.12, Marker Shape=Bar). */
+  marker?: 'bar' | 'dot' | 'line';
   series?: Series;
+  tone?: 'success' | 'warning' | 'danger' | 'info' | 'neutral';
   skeleton?: boolean;
   /** Кликабельная легенда — скрыть / показать серию (aria-pressed). */
   onClick?: (e: unknown) => void;
@@ -1131,14 +1151,19 @@ export interface ChartCrosshairProps {
   className?: string;
   style?: Record<string, unknown>;
 }
-export interface ChartTooltipRow { label: ReactNode; value: ReactNode; series?: number; marker?: 'dot' | 'line'; tone?: 'default' | 'danger' | 'warning' }
+/** unit + fiat — строка под значением («Dollar, $» … «≈ $1 268.22», showFiat). */
+export interface ChartTooltipRow { label: ReactNode; value: ReactNode; unit?: ReactNode; fiat?: ReactNode; series?: number; marker?: 'bar' | 'dot' | 'line'; tone?: 'default' | 'danger' | 'warning' }
 export interface ChartTooltipProps {
   /** 1–4 строки (Figma Rows); больше — первые 4 и «+N». */
   rows?: ChartTooltipRow[];
   date?: ReactNode;
   time?: ReactNode;
-  /** Шапка с датой и временем. */
+  /** Дата и время внизу под разделителем (01.12, legacy). */
   showDate?: boolean;
+  /** Строка фиата под значением (unit, fiat строки). По умолчанию true. */
+  showFiat?: boolean;
+  /** «+N»; по умолчанию — когда строк больше 4. */
+  showMore?: boolean;
   moreLabel?: ReactNode;
   /** role=status + aria-live=polite; false — когда озвучивает график. */
   live?: boolean;
@@ -1176,6 +1201,19 @@ export interface ChartPlotProps {
 }
 export interface ChartCardProps {
   label?: string;
+  /** Шапка 01.12 (как legacy .stat card): заголовок Label/LG. */
+  title?: ReactNode;
+  /** Значение Display/MD (28 Compact · 40 Web). */
+  value?: ReactNode;
+  /** Подпись Body/MD text-secondary («Всего $1 268.22 · 24H»). */
+  caption?: ReactNode;
+  /** Мини-табы Tabs S под значением: [{ value, label, counter }]. */
+  tabs?: { value: string | number; label: ReactNode; counter?: number }[];
+  tab?: string | number;
+  defaultTab?: string | number;
+  onTabChange?: (value: string | number) => void;
+  tabsLabel?: string;
+  /** Несколько показателей (Chart metric × 1–3) — вместо title / value. */
   metrics?: ChartMetricProps[];
   /** Период — ряд Chip (выбранный — белый); не Segmented. */
   periods?: { value: string | number; label: ReactNode }[];

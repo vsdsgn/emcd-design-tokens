@@ -879,20 +879,20 @@ export const DATA = [
   },
   {
     name: 'Chart tooltip',
-    code: ['`rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.'],
+    code: ['Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).', '`rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.'],
     what: 'Тултип точки графика: дата и время, под ними строки «маркер серии — название — значение».',
     use: 'значения серий в выбранной точке графика.',
     dont: 'пояснение элемента интерфейса — Tooltip.',
     rule: [
       'Rows: 1–4 — по числу серий в точке; серий больше четырёх — показываем 4 главные и «+N».',
-      'Show date: On (по умолчанию) — дата и время сверху; Off — без шапки, строки серий на месте.',
+      'Show date: On (по умолчанию) — разделитель и дата / время внизу (01.12, как legacy widget Graph tooltip); Off — без них.', 'Show fiat (01.12): под строкой серии — единица и сумма в фиате (`text/tertiary`, Body/SM, отступ 20 — под подписью).',
       'Значение вне нормы — токеном статуса (`text/danger`, `text/warning`) в экземпляре.',
     ],
     never: 'больше четырёх строк; перекрывать курсор; использовать как подсказку к элементу интерфейса.',
     anatomy: [
       'Корень — карточка: `surface/raised`, обводка `border/default` (`border/width/default`, как у всех тултипов), `radius/sm`, тени `shadow/ambient` + `shadow/key`, отступы `space/10` / `space/12`, зазор `space/6`; ширина min `size/chart-tooltip/min` (168), max `size/tooltip/max` (320).',
-      '`header` (по краям) — `date wrap` (`date`, отступ справа `space/16` — минимальный зазор) и `time`, оба `text/tertiary`, `type/body/sm`; скрывается свойством Show date.',
-      '`row 1`…`row 4` (по краям): `label` (Legend swatch `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium.',
+      '`row N group` (зазор 2): `row N` + `fiat` (`unit` и `fiat value`, `text/tertiary`, Body/SM, отступ слева 20); `more` — «+N» (Show more); `divider` (`border/subtle`, 1) и `header` (по краям) — `date wrap` и `time`, `text/tertiary`, Body/MD, внизу; скрываются Show date.',
+      '`row 1`…`row 4` (по краям): `label` (Marker Shape=Bar `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium.',
     ],
     group: NONE,
     states: ['Своих состояний нет: показан, пока выбрана точка графика, иначе скрыт.'],
@@ -1153,6 +1153,7 @@ export const DATA = [
   },
   {
     name: 'Legend item',
+    code: ['Маркер по умолчанию — `marker="bar"` (01.12, Marker Shape=Bar); `tone` — статусный маркер (легенда Chart gauge).'],
     what: 'Элемент легенды графика: маркер серии (Legend swatch) + подпись и необязательное значение.',
     use: 'легенда графика; кликабельная — скрыть / показать серию.',
     dont: 'серия только цветом, без подписи; статус — Status; метка — Badge.',
@@ -2512,6 +2513,7 @@ export const DATA = [
   },
   {
     name: 'Marker',
+    code: ['В коде — `LegendSwatch`: `marker` bar (по умолчанию, 01.12) | dot | line; `series` 1–8; `tone` success | warning | danger | info | neutral — статусный цвет, размер 8 (Chart gauge).'],
     merged: 'Marker (22.11): Legend swatch → Shape × Color=Series N × Size=L; _Dot → Shape=Dot × Color=тон × Size S/M',
     identity: ['Вложен в Legend item (exposed).'],
     what: 'Метка — цветная точка или отрезок линии: серия графика (легенда, тултип) или статус (точка у Status, Chip, Tab). 22.11: Legend swatch и _Dot слиты в Marker.',
@@ -2729,7 +2731,7 @@ export const DATA = [
   },
   {
     name: 'Transaction',
-    code: ['`fiat` — фиат «≈ $…» под суммой, только у `status="completed"` (Status не рендерится, 19.11); у pending / failed — Amount без фиата + Status (`statusLabel` — своё слово).'],
+    code: ['Layout (01.12): `layout="row"` (по умолчанию) — строка списка; `layout="card"` — карточка App (legacy txn-card-history): `date` + Badge S статуса сверху, Coin M 24 (`coin`) + `asset` + сумма со знаком и `ticker`, `label` снизу; `surface/level-2`, `radius/control`, поля 16, зазор 12; Hover / Pressed — слой 6 / 10 %. В Light `surface/level-2` = `surface/level-0` — карточку кладём на поверхность L1.', '`fiat` — фиат «≈ $…» под суммой, только у `status="completed"` (Status не рендерится, 19.11); у pending / failed — Amount без фиата + Status (`statusLabel` — своё слово).'],
     identity: ['Страница «Transaction», уровень — молекула. С 2026-11-15 — надстройка над `_List row` (Type=List, Size=M), как Menu item: в каждом варианте раскрытый экземпляр базы (слой `_List row`), свойства набора удалены. В слотах — иконка типа, Amount и Status.'],
     what: 'Строка операции в истории: вывод, пополнение, начисление, обмен. Нажимается целиком — открывает детали.',
     use: 'история операций в списке (кошелёк, главная, App).',
@@ -3063,6 +3065,7 @@ export const DATA = [
   },
 {
     name: 'Calendar',
+    code: ['`months={2}` (01.12) — два месяца рядом, зазор 24, общая навигация: «‹» у первого, «›» у второго; используется Date range panel Months=2.'],
     identity: ['Organism; источник — сетка периода Monitoring (PeriodGrid). Собран из Icon button (листание месяцев) и Date cell (дни).'],
     what: 'Календарь выбора даты или периода (Datepicker): шапка с месяцем и стрелками, строка дней недели, сетка дней из Date cell.',
     use: 'выбор конкретной даты или произвольного периода — выгрузки, история, статистика.',
@@ -3113,6 +3116,7 @@ export const DATA = [
   },
 {
     name: 'Date range panel',
+    code: ['`months` (01.12): 1 | 2 — ось Figma Months; при 2 Calendar рисует два месяца рядом с общей навигацией (`Calendar months={2}`), дни чужого месяца не показываются; месяц выбранной даты — справа.', '`showToday` (по умолчанию true, Show today) — Button Tertiary S «Сегодня» (`todayLabel`) в начале футера: показывает текущий месяц, выбор не меняет; событие `onToday` / Vue `today`.'],
     identity: ['Organism; открывается из Date range field. Собран из Menu item (пресеты), Calendar (Mode=Range) и Button (футер).'],
     what: 'Панель выбора периода: слева пресеты («Сегодня», «7 дней», «30 дней», «Квартал», «Год», «Свой период»), справа календарь с диапазоном, внизу «Сбросить» и «Применить».',
     use: 'выбор периода для выгрузки, фильтра, отчёта — из Date range field.',
@@ -3274,6 +3278,7 @@ export const DATA = [
   },
   {
     name: 'Chart card',
+    code: ['Шапка 01.12: `title` (Label/LG), `value` (Display/MD), `caption` (Body/MD, text/secondary), `tabs` — Tabs S (`tab` / `defaultTab` / `onTabChange`, Vue `v-model:tab`); `metrics` + `periods` — для нескольких показателей (пример «Хешрейт + реджекты»).'],
     identity: ['Organism, один вариант без осей; слоты Top, Content, Bottom. Вложены Tabs, Chart plot и Legend item (3).'],
     what: 'Виджет графика: показатель + график + легенда. Сверху подпись, значение и итог с мини-табами, в центре Chart plot с подписями оси, снизу легенда и итог за период.',
     use: 'график с заголовком, периодом и метрикой.',

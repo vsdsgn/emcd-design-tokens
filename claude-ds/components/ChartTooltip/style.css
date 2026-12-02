@@ -1,6 +1,7 @@
 /* Chart tooltip — 🟡 beta (Figma «🟡 Chart tooltip»: Rows 1–4 · Show date · Show fiat · Show more). 01.12 (как legacy widget Graph tooltip): материал material/thick + размытие, обводка border/default, radius/sm, тени shadow/ambient + shadow/key,
-   поля и зазор space/12, текст 14 (Label/MD, дата — Body/MD); раскладка legacy (Marker Bar, фиат под значением, дата внизу) — в коде пока старая; ширина 168 (size/chart-tooltip/min) … 320 (size/tooltip/max). Шапка: дата и время body-sm text-tertiary;
-   строки: Legend swatch + серия (label-sm Medium, text-secondary) — значение (label-sm Medium, text-primary, по концу). Шрифт — текста: моно только у подписей осей (17.11). */
+   поля и зазор space/12, текст 14 (Label/MD, дата — Body/MD); ширина 168 (size/chart-tooltip/min) … 320 (size/tooltip/max). Раскладка legacy (01.12): группа строки (зазор 2) — Marker Bar + серия
+   (label-md, text-secondary) — значение (label-md, text-primary, по концу), под ними единица и фиат (body-sm, text-tertiary, отступ 20 = маркер + зазор; Show fiat); «+N» (Show more);
+   внизу — разделитель border/subtle и дата / время (body-md, text-tertiary; Show date). Шрифт — текста: моно только у подписей осей (17.11). */
 .emcd-chart-tooltip { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-12, 12px); width: max-content;
   min-width: var(--size-chart-tooltip-min, 168px); max-width: var(--size-tooltip-max, 320px); padding: var(--space-12, 12px);
   border-radius: var(--radius-sm, 8px); background: var(--material-thick-fill, var(--surface-raised)); -webkit-backdrop-filter: blur(var(--material-thick-blur, 0px)); backdrop-filter: blur(var(--material-thick-blur, 0px)); color: var(--text-primary);
@@ -16,4 +17,11 @@
 .emcd-chart-tooltip__value { flex: none; color: var(--text-primary); white-space: nowrap; text-align: end; }
 .emcd-chart-tooltip__value--danger { color: var(--text-danger); }
 .emcd-chart-tooltip__value--warning { color: var(--text-warning); }
-.emcd-chart-tooltip__more { color: var(--text-tertiary); }
+
+.emcd-chart-tooltip__group { display: flex; flex-direction: column; gap: var(--space-2, 2px); min-width: 0; }
+.emcd-chart-tooltip__fiat { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); padding-inline-start: 20px; color: var(--text-tertiary);
+  font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); white-space: nowrap; }
+.emcd-chart-tooltip__unit { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.emcd-chart-tooltip__fiat-value { flex: none; }
+.emcd-chart-tooltip__divider { height: var(--border-width-default, 1px); background: var(--border-subtle); }
+.emcd-chart-tooltip__more { color: var(--text-secondary); }

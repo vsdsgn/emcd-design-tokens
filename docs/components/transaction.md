@@ -98,6 +98,7 @@
 - Vue: `<DsTransaction>`; Flutter: `DsTransaction`.
 - Props: `type`: withdrawal | deposit | reward | exchange; `status`: completed | pending | failed; `layout`: row | card.
 - Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Layout (01.12): `layout="row"` (по умолчанию) — строка списка; `layout="card"` — карточка App (legacy txn-card-history): `date` + Badge S статуса сверху, Coin M 24 (`coin`) + `asset` + сумма со знаком и `ticker`, `label` снизу; `surface/level-2`, `radius/control`, поля 16, зазор 12; Hover / Pressed — слой 6 / 10 %. В Light `surface/level-2` = `surface/level-0` — карточку кладём на поверхность L1.
 - `fiat` — фиат «≈ $…» под суммой, только у `status="completed"` (Status не рендерится, 19.11); у pending / failed — Amount без фиата + Status (`statusLabel` — своё слово).
 
 ## 14. Acceptance (2026-12-01)

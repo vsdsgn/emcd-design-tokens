@@ -569,12 +569,22 @@ function ListItem({ size = 'l', content = 'text-first', label, description, show
 
 const TX_TYPE = { withdrawal: [I.arrowUp, 'Вывод'], deposit: [I.arrowDown, 'Пополнение'], reward: [I.lightning, 'Начисление'], exchange: [I.exchange, 'Обмен'] };
 const TX_STATUS = { completed: ['success', 'Выполнено'], pending: ['warning', 'В обработке'], failed: ['danger', 'Отклонено'] };
-/** Transaction — строка операции; нажимается вся строка (детали). Знак суммы — по Type и Status: «−» вывод, «+» пополнение и начисление; обмен и Failed — без знака.
+/** Transaction — операция в истории; нажимается вся строка / карточка (детали). layout: row — строка списка (Web, история); card — карточка App (date, asset, coin, value, ticker, label). Знак суммы — по Type и Status: «−» вывод, «+» пополнение и начисление; обмен и Failed — без знака.
  *  Completed (19.11) — статус не показываем: справа сумма и фиат «≈ $…» (fiat); Status — только у незавершённых (pending, failed). */
-function Transaction({ type = 'withdrawal', status = 'completed', label, description, value, ticker, fiat, statusLabel, showLeading = true, href, onClick, className, ...rest }) {
+function Transaction({ layout = 'row', type = 'withdrawal', status = 'completed', label, description, date, asset, coin = 'btc', value, ticker, fiat, statusLabel, showLeading = true, href, onClick, className, ...rest }) {
   const [icon, word] = TX_TYPE[type] || TX_TYPE.withdrawal;
   const [tone, stWord] = TX_STATUS[status] || TX_STATUS.completed;
   const sign = status === 'failed' || type === 'exchange' ? 'none' : type === 'withdrawal' ? 'negative' : 'positive';
+  // Layout=Card (01.12, legacy App txn-card-history): сверху дата + Badge S статуса, посередине монета (Coin M 24) + название + сумма, снизу название операции
+  if (layout === 'card') {
+    const tag = href ? 'a' : 'button';
+    return h(tag, { href, type: tag === 'button' ? 'button' : undefined, onClick, className: cx('emcd-tx-card', 'emcd-tx--' + type, 'emcd-tx--' + status, className), ...rest },
+      h('span', { className: 'emcd-tx-card__top' }, h('span', { className: 'emcd-tx-card__date' }, date ?? description), h(Badge, { size: 's', tone, label: statusLabel ?? stWord })),
+      h('span', { className: 'emcd-tx-card__main' }, h(Coin, { coin, size: 'm' }), h('span', { className: 'emcd-tx-card__asset' }, asset ?? ticker),
+        h('span', { className: 'emcd-tx-card__amount' }, h('span', { className: 'emcd-tx-card__value' }, (sign === 'negative' ? MINUS + ' ' : sign === 'positive' ? '+ ' : '') + (value ?? '')),
+          ticker != null && h('span', { className: 'emcd-tx-card__ticker' }, ticker))),
+      h('span', { className: 'emcd-tx-card__title' }, label ?? word));
+  }
   return h(ListItem, { size: 'm', label: label ?? word, description, href, onClick: onClick ?? (href ? undefined : () => {}),
     className: cx('emcd-tx', 'emcd-tx--' + type, 'emcd-tx--' + status, className),
     leading: showLeading ? h('span', { className: 'emcd-tx__icon' }, icon()) : undefined,
@@ -947,8 +957,9 @@ const DateCell = React.forwardRef(function DateCell({ day, children, state = 'de
  *  today — «сегодня» (обводка, aria-current=date); min / max / isDateDisabled(iso) — недоступные даты. Клавиатура (role=grid): стрелки — дни, PageUp / PageDown — месяцы
  *  (+ Shift — годы), Home / End — неделя, Enter / Space — выбрать, Esc — onEscape. RTL: сетка справа налево, стрелки листания отражены. plain — без своей подложки (внутри панели). */
 function Calendar({ mode = 'single', value, defaultValue, onChange, month, defaultMonth, onMonthChange, today, min, max, isDateDisabled, locale = 'ru', weekStart,
-  prevLabel = 'Предыдущий месяц', nextLabel = 'Следующий месяц', selectedLabel = 'выбрано', onEscape, plain = false, label, className, ...rest }) {
+  prevLabel = 'Предыдущий месяц', nextLabel = 'Следующий месяц', selectedLabel = 'выбрано', onEscape, plain = false, months = 1, label, className, ...rest }) {
   const range = mode === 'range';
+  const two = Number(months) === 2;
   const [raw, setVal] = useControllable(value, defaultValue ?? (range ? { from: null, to: null } : null), onChange);
   const val = range ? normRange(raw) : toISO(raw);
   const t = toISO(today ?? new Date());
@@ -961,9 +972,8 @@ function Calendar({ mode = 'single', value, defaultValue, onChange, month, defau
   const grid = React.useRef(null); const moveFocus = React.useRef(false);
   const ws = weekStart ?? weekStartOf(locale);
   const first = monthStart(view);
-  const start = addDays(first, -((weekday(first) - ws + 7) % 7));
-  const days = Array.from({ length: 42 }, (_, i) => addDays(start, i));
-  const inView = (d) => d && d.slice(0, 7) === first.slice(0, 7);
+  const shown = two ? [first, addMonths(first, 1)] : [first];
+  const inView = (d) => !!d && shown.some((m) => d.slice(0, 7) === m.slice(0, 7));
   // диапазон для показа: черновик (начало + наведение) или выбранный
   let a = range ? (anchor || val.from) : null; let b = range ? (anchor ? (hover && hover !== anchor ? hover : null) : val.to) : null;
   if (a && b && b < a) [a, b] = [b, a];
@@ -1001,21 +1011,30 @@ function Calendar({ mode = 'single', value, defaultValue, onChange, month, defau
     moveFocus.current = false; const el = grid.current.querySelector(`[data-date="${tab}"]`); if (el) el.focus();
   });
   const names = Array.from({ length: 7 }, (_, i) => capital(fmtDay(addDays('2024-01-07', (ws + i) % 7), locale, { weekday: 'short' })));
-  const title = `${capital(fmtDay(first, locale, { month: 'long' }))} ${first.slice(0, 4)}`;
-  return h('div', { className: cx('emcd-calendar', plain && 'emcd-calendar--plain', className), ...rest },
-    h('div', { className: 'emcd-calendar__head' },
-      h(IconButton, { size: 's', type: 'tertiary', label: prevLabel, className: 'emcd-calendar__nav', icon: h(Icon, { name: 'chevron-left' }), onClick: () => go(addMonths(first, -1)) }),
-      h('span', { className: 'emcd-calendar__month', 'aria-live': 'polite' }, title),
-      h(IconButton, { size: 's', type: 'tertiary', label: nextLabel, className: 'emcd-calendar__nav', icon: h(Icon, { name: 'chevron-right' }), onClick: () => go(addMonths(first, 1)) })),
-    h('div', { ref: grid, role: 'grid', 'aria-label': label ?? title, 'aria-multiselectable': range || undefined, className: 'emcd-calendar__grid', onKeyDown, onMouseLeave: () => setHover(null) },
-      h('div', { role: 'row', className: 'emcd-calendar__row emcd-calendar__weekdays' }, names.map((nm, i) => h('span', { key: i, role: 'columnheader', className: 'emcd-calendar__weekday' }, nm))),
-      Array.from({ length: 6 }, (_, w) => h('div', { key: w, role: 'row', className: 'emcd-calendar__row' }, days.slice(w * 7, w * 7 + 7).map((d) => {
-        const st = stateOf(d); const sel = st === 'selected' || st === 'range-start' || st === 'range-end';
-        return h('div', { key: d, role: 'gridcell', 'aria-selected': sel || undefined, className: 'emcd-calendar__cell' },
-          h(DateCell, { day: Number(d.slice(8)), state: st, disabled: off(d), 'data-date': d, tabIndex: d === tab ? 0 : -1,
-            label: fullDate(d, locale) + (sel ? `, ${selectedLabel}` : ''), 'aria-current': d === t ? 'date' : undefined,
-            onClick: () => select(d), onMouseEnter: anchor ? () => setHover(d) : undefined, onFocus: () => { if (d !== focus) setFocus(d); } }));
-      })))));
+  const titleOf = (m) => `${capital(fmtDay(m, locale, { month: 'long' }))} ${m.slice(0, 4)}`;
+  const nav = (dir, hidden) => h(IconButton, { size: 's', type: 'tertiary', label: dir < 0 ? prevLabel : nextLabel, icon: h(Icon, { name: dir < 0 ? 'chevron-left' : 'chevron-right' }),
+    className: cx('emcd-calendar__nav', hidden && 'emcd-calendar__nav--hidden'), tabIndex: hidden ? -1 : undefined, 'aria-hidden': hidden || undefined, onClick: () => go(addMonths(first, dir)) });
+  // Months=2 (01.12, legacy DateRange.Panel): два месяца рядом, общая навигация — «назад» у первого, «вперёд» у второго; дни чужого месяца не показываются
+  const renderMonth = (m, idx) => {
+    const own = (d) => d.slice(0, 7) === m.slice(0, 7);
+    const start = addDays(m, -((weekday(m) - ws + 7) % 7));
+    const days = Array.from({ length: 42 }, (_, i) => addDays(start, i));
+    const title = titleOf(m);
+    return [h('div', { key: 'h', className: 'emcd-calendar__head' }, nav(-1, two && idx === 1), h('span', { className: 'emcd-calendar__month', 'aria-live': 'polite' }, title), nav(1, two && idx === 0)),
+      h('div', { key: 'g', ref: two ? undefined : grid, role: 'grid', 'aria-label': label ?? title, 'aria-multiselectable': range || undefined, className: 'emcd-calendar__grid', onKeyDown, onMouseLeave: () => setHover(null) },
+        h('div', { role: 'row', className: 'emcd-calendar__row emcd-calendar__weekdays' }, names.map((nm, i) => h('span', { key: i, role: 'columnheader', className: 'emcd-calendar__weekday' }, nm))),
+        Array.from({ length: 6 }, (_, w) => h('div', { key: w, role: 'row', className: 'emcd-calendar__row' }, days.slice(w * 7, w * 7 + 7).map((d) => {
+          if (two && !own(d)) return h('div', { key: d, role: 'gridcell', className: 'emcd-calendar__cell' });
+          const st = stateOf(d); const sel = st === 'selected' || st === 'range-start' || st === 'range-end';
+          return h('div', { key: d, role: 'gridcell', 'aria-selected': sel || undefined, className: 'emcd-calendar__cell' },
+            h(DateCell, { day: Number(d.slice(8)), state: st, disabled: off(d), 'data-date': d, tabIndex: d === tab ? 0 : -1,
+              label: fullDate(d, locale) + (sel ? `, ${selectedLabel}` : ''), 'aria-current': d === t ? 'date' : undefined,
+              onClick: () => select(d), onMouseEnter: anchor ? () => setHover(d) : undefined, onFocus: () => { if (d !== focus) setFocus(d); } }));
+        }))))];
+  };
+  if (!two) return h('div', { className: cx('emcd-calendar', plain && 'emcd-calendar--plain', className), ...rest }, ...renderMonth(first, 0));
+  return h('div', { ref: grid, className: cx('emcd-calendar-pair', plain && 'emcd-calendar-pair--plain', className), ...rest },
+    shown.map((m, i) => h('div', { key: m, className: cx('emcd-calendar', 'emcd-calendar--plain') }, ...renderMonth(m, i))));
 }
 
 const DATE_PRESETS = [{ value: 'today', label: 'Сегодня', days: 1 }, { value: '7d', label: '7 дней', days: 7 }, { value: '30d', label: '30 дней', days: 30 },
@@ -1023,11 +1042,12 @@ const DATE_PRESETS = [{ value: 'today', label: 'Сегодня', days: 1 }, { va
 // Пресет → диапазон до «сегодня» включительно: days — N дней, months — N месяцев; range(today) — свой расчёт; «Свой период» — ручной выбор (null)
 const presetRange = (p, t) => (p.range ? normRange(p.range(t)) : p.days ? { from: addDays(t, 1 - p.days), to: t } : p.months ? { from: addDays(addMonths(t, -p.months), 1), to: t } : null);
 
-/** Date range panel — панель выбора периода: слева пресеты (Menu item, выбранный с галочкой; presets=false — без них, мобильный в Sheet), справа Calendar Mode=Range, внизу «Сбросить» и «Применить».
+/** Date range panel — панель выбора периода (months: 1 — Compact и узкие места, 2 — два месяца рядом, Web; showToday — «Сегодня» Tertiary S слева в футере, onToday): слева пресеты (Menu item, выбранный с галочкой; presets=false — без них, мобильный в Sheet), справа Calendar Mode=Range, внизу «Сбросить» и «Применить».
  *  value / defaultValue / onChange({ from, to }) — период в календаре (черновик); preset / defaultPreset / onPresetChange — выбранный пресет; presetItems — [{ value, label, days | months | range(today) }].
  *  onApply({ from, to }) — «Применить» (Web — только по кнопке; applyOnSelect — сразу по второй дате, по умолчанию при presets=false); onReset — «Сбросить» (showReset); onClose — Esc.
  *  role=dialog «Период»; пресеты — listbox (↑ / ↓); календарь — grid. today / min / max / isDateDisabled / locale — как у Calendar. RTL: пресеты справа, кнопки меняются местами. */
 function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, preset, defaultPreset, onPresetChange, value, defaultValue, onChange, onApply, onReset, onClose, showReset = true,
+  months = 1, showToday = true, todayLabel = 'Сегодня', onToday,
   applyOnSelect, resetLabel = 'Сбросить', applyLabel = 'Применить', label = 'Период', presetsLabel = 'Быстрый выбор', today, min, max, isDateDisabled, locale = 'ru', weekStart, className, ...rest }) {
   const id = useId();
   const t = toISO(today ?? new Date());
@@ -1035,9 +1055,11 @@ function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, preset, de
   const r = normRange(raw);
   const match = (x) => { const p = presetItems.find((q) => { const pr = presetRange(q, t); return pr && x.from && pr.from === x.from && pr.to === x.to; }); return p ? p.value : x.from ? 'custom' : undefined; };
   const [pre, setPre] = useControllable(preset, defaultPreset ?? match(r), onPresetChange);
-  const [view, setView] = React.useState(() => monthStart(r.to || r.from || t));
+  const two = Number(months) === 2;
+  const viewFor = (d) => monthStart(two ? addMonths(d, -1) : d); // Months=2: месяц даты — справа
+  const [view, setView] = React.useState(() => viewFor(r.to || r.from || t));
   const instant = applyOnSelect ?? !presets;
-  const choose = (p) => { setPre(p.value); const pr = presetRange(p, t); if (pr) { setRange(pr); setView(monthStart(pr.to)); } };
+  const choose = (p) => { setPre(p.value); const pr = presetRange(p, t); if (pr) { setRange(pr); setView(viewFor(pr.to)); } };
   const listKeys = (e) => {
     const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
     if (!d) return;
@@ -1051,9 +1073,11 @@ function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, preset, de
     h('div', { role: 'listbox', 'aria-label': presetsLabel, tabIndex: 0, className: 'emcd-date-panel__presets', 'aria-activedescendant': pre != null ? `${id}-p-${pre}` : undefined, onKeyDown: listKeys },
       presetItems.map((p) => h(MenuItem, { key: p.value, id: `${id}-p-${p.value}`, label: p.label, selected: p.value === pre, onClick: () => choose(p) })))),
   h('div', { className: 'emcd-date-panel__column' },
-    h(Calendar, { mode: 'range', plain: true, value: r, onChange: (x) => { setRange(x); setPre(match(x)); if (instant && onApply) onApply(x); }, month: view, onMonthChange: setView,
+    h(Calendar, { mode: 'range', plain: true, months, value: r, onChange: (x) => { setRange(x); setPre(match(x)); if (instant && onApply) onApply(x); }, month: view, onMonthChange: setView,
       today: t, min, max, isDateDisabled, locale, weekStart }),
     h('div', { className: 'emcd-date-panel__footer' },
+      // «Сегодня» (01.12, legacy): Tertiary S слева — показать текущий месяц (выбор не меняет)
+      showToday && h(Button, { type: 'tertiary', size: 's', label: todayLabel, className: 'emcd-date-panel__today', onClick: (e) => { setView(viewFor(t)); if (onToday) onToday(e); } }),
       showReset && h(Button, { type: 'text', size: 's', label: resetLabel, className: 'emcd-date-panel__reset', disabled: !r.from && !r.to,
         onClick: () => { setRange({ from: null, to: null }); setPre(undefined); if (onReset) onReset(); } }),
       h(Button, { type: 'primary', size: 's', label: applyLabel, disabled: !done, onClick: () => { if (onApply) onApply(r); } }))));
@@ -1120,20 +1144,21 @@ function PageIndicator({ count = 2, selected = 1, onSelect, label = 'Слайд'
 
 const SERIES_DASH = { 5: '4 2', 6: '2 2', 7: '6 2 2 2', 8: '1 2' };
 const seriesN = (s) => Math.min(8, Math.max(1, Number(s) || 1));
-/** Legend swatch — маркер серии графика: dot (столбцы, области) · line (линии; серии 5–8 пунктиром). series 1 — `border/accent` (основная, бренд), 2–8 — `data/2…8`. Декоративен. */
-function LegendSwatch({ marker = 'dot', series = 1, className, ...rest }) {
+/** Legend swatch (Figma Marker) — маркер серии графика: bar — вертикальная полоска 2 × 12 (01.12, как legacy: легенда и тултип) · dot — точка (столбцы, области) · line (линии; серии 5–8 пунктиром).
+ *  series 1 — `border/accent` (основная, бренд), 2–8 — `data/2…8`; tone (success | warning | danger | info | neutral) — статусный цвет `status/<tone>/solid`, размер 8 (Chart gauge, Status bar). Декоративен. */
+function LegendSwatch({ marker = 'bar', series = 1, tone, className, ...rest }) {
   const s = seriesN(series);
-  return h('span', { className: cx('emcd-legend-swatch', marker === 'line' && 'emcd-legend-swatch--line', 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
+  return h('span', { className: cx('emcd-legend-swatch', marker === 'line' && 'emcd-legend-swatch--line', marker === 'bar' && 'emcd-legend-swatch--bar', tone ? 'emcd-legend-swatch--' + tone : 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
     marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: SERIES_DASH[s] })) : h('span', { className: 'emcd-legend-swatch__dot' }));
 }
 
 /** Legend item — маркер серии + подпись (+ значение при showValue). selected — серия выбрана / закреплена; onClick — кнопка «скрыть / показать серию» (aria-pressed). skeleton — полоса. */
-function LegendItem({ label, children, value, showValue = false, selected = false, marker = 'dot', series = 1, skeleton = false, onClick, className, ...rest }) {
+function LegendItem({ label, children, value, showValue = false, selected = false, marker = 'bar', series = 1, tone, skeleton = false, onClick, className, ...rest }) {
   if (skeleton) return h('span', { className: cx('emcd-legend-item', 'emcd-legend-item--skeleton', className), 'aria-hidden': true, ...rest }, h('span', { className: 'emcd-legend-item__bone' }));
   const text = label ?? children;
   return h(onClick ? 'button' : 'span', { type: onClick ? 'button' : undefined, 'aria-pressed': onClick ? !!selected : undefined, onClick,
     className: cx('emcd-legend-item', selected && 'emcd-legend-item--selected', onClick && 'emcd-legend-item--interactive', className), title: typeof text === 'string' ? text : undefined, ...rest },
-  h(LegendSwatch, { marker, series }), h('span', { className: 'emcd-legend-item__label' }, text),
+  h(LegendSwatch, { marker, series, tone }), h('span', { className: 'emcd-legend-item__label' }, text),
   showValue && value != null && h('span', { className: 'emcd-legend-item__value' }, value));
 }
 
@@ -1287,16 +1312,23 @@ function ChartCrosshair({ target = 'line', x = 50, points = [], band = 4, classN
 /** Chart tooltip — значения серий в выбранной точке: шапка (date — слева, time — справа; showDate=false — без шапки) и строки «маркер — серия — значение».
  *  rows: [{ label, value, series, marker, tone }] — 1–4 (Figma Rows = длина); больше четырёх — первые 4 и «+N» (moreLabel). tone: danger | warning — значение вне нормы.
  *  Шрифт — текста (моно только у подписей осей, 17.11). role=status + aria-live=polite; live=false — без них (озвучивает Chart plot). Показ и положение — у графика. */
-const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], date, time, showDate = true, moreLabel, live = true, className, ...rest }, ref) {
+const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], date, time, showDate = true, showFiat = true, showMore, moreLabel, live = true, className, ...rest }, ref) {
   const list = rows.slice(0, 4);
   const more = rows.length - list.length;
+  const moreOn = showMore ?? more > 0;
+  const foot = showDate && (date != null || time != null);
+  // 01.12 (legacy widget Graph tooltip): строки — Marker Bar + серия + значение, под ними единица и фиат (showFiat); «+N»; разделитель и дата / время — внизу
   return h('div', { ref, role: live ? 'status' : undefined, 'aria-live': live ? 'polite' : undefined, className: cx('emcd-chart-tooltip', className), ...rest },
-    showDate && (date != null || time != null) && h('div', { className: 'emcd-chart-tooltip__header' },
-      h('span', { className: 'emcd-chart-tooltip__date' }, date), time != null && h('span', { className: 'emcd-chart-tooltip__time' }, time)),
-    list.map((r, i) => h('div', { key: i, className: 'emcd-chart-tooltip__row' },
-      h('span', { className: 'emcd-chart-tooltip__label' }, h(LegendSwatch, { marker: r.marker, series: r.series ?? i + 1 }), h('span', { className: 'emcd-chart-tooltip__series' }, r.label)),
-      h('span', { className: cx('emcd-chart-tooltip__value', r.tone && r.tone !== 'default' && 'emcd-chart-tooltip__value--' + r.tone) }, r.value))),
-    more > 0 && h('div', { className: 'emcd-chart-tooltip__more' }, moreLabel ?? `+${more}`));
+    list.map((r, i) => h('div', { key: i, className: 'emcd-chart-tooltip__group' },
+      h('div', { className: 'emcd-chart-tooltip__row' },
+        h('span', { className: 'emcd-chart-tooltip__label' }, h(LegendSwatch, { marker: r.marker ?? 'bar', series: r.series ?? i + 1 }), h('span', { className: 'emcd-chart-tooltip__series' }, r.label)),
+        h('span', { className: cx('emcd-chart-tooltip__value', r.tone && r.tone !== 'default' && 'emcd-chart-tooltip__value--' + r.tone) }, r.value)),
+      showFiat && (r.fiat != null || r.unit != null) && h('div', { className: 'emcd-chart-tooltip__fiat' },
+        h('span', { className: 'emcd-chart-tooltip__unit' }, r.unit), h('span', { className: 'emcd-chart-tooltip__fiat-value' }, r.fiat)))),
+    moreOn && h('div', { className: 'emcd-chart-tooltip__more' }, moreLabel ?? `+${Math.max(more, 0)}`),
+    foot && h('div', { className: 'emcd-chart-tooltip__divider', 'aria-hidden': true }),
+    foot && h('div', { className: 'emcd-chart-tooltip__header' },
+      h('span', { className: 'emcd-chart-tooltip__date' }, date), time != null && h('span', { className: 'emcd-chart-tooltip__time' }, time)));
 });
 
 // Layout-эффект в браузере, обычный — при SSR (без предупреждения React)
@@ -1444,20 +1476,25 @@ function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft,
   live && h('span', { className: 'emcd-chart-plot__live', role: 'status', 'aria-live': 'polite' }, say));
 }
 
-/** Chart card — виджет графика: Top (Chart metric × 1–3 + период — ряд Chip, выбранный белый; в конце Top — легенда над графиком), Content (Chart plot — children; hover — у Chart plot, карточка его не обрезает), Bottom — итог за период (sum).
+/** Chart card — виджет графика: Top — шапка 01.12 (title Label/LG + value Display/MD + caption; tabs [{ value, label, counter }] — Tabs S, tab / defaultTab / onTabChange) или Chart metric × 1–3 + период — ряд Chip, выбранный белый; в конце Top — легенда над графиком), Content (Chart plot — children; hover — у Chart plot, карточка его не обрезает), Bottom — итог за период (sum).
  *  metrics: [{ label, value, unit, icon, tone }]; periods: [{ value, label }] — период (без period — неуправляемый, onPeriodChange(value)); periodSize: s (Web) | m (Compact).
  *  legend: [{ label, series, marker, value, showValue }] — над графиком (19.11, по продукту); showBottom=false — без итога. top / bottom — свои узлы вместо собранных. label — имя группы. */
-function ChartCard({ label, metrics = [], periods, period, defaultPeriod, onPeriodChange, periodSize = 's', periodLabel = 'Период', trailing, legend = [], sum, showBottom = true, top, bottom, children, content, className, ...rest }) {
+function ChartCard({ label, title, value, caption, tabs, tab, defaultTab, onTabChange, tabsLabel, metrics = [], periods, period, defaultPeriod, onPeriodChange, periodSize = 's', periodLabel = 'Период', trailing, legend = [], sum, showBottom = true, top, bottom, children, content, className, ...rest }) {
   const [cur, set] = useControllable(period, defaultPeriod ?? (periods && periods[0] ? periods[0].value : undefined), onPeriodChange);
+  // Шапка 01.12 (как legacy .stat card / bar widget): заголовок Label/LG, значение Display/MD, подпись Body/MD; под ними — Tabs S
+  const statNode = title != null || value != null ? h('div', { className: 'emcd-chart-card__stat' },
+    title != null && h('span', { className: 'emcd-chart-card__title' }, title), value != null && h('span', { className: 'emcd-chart-card__value' }, value),
+    caption != null && h('span', { className: 'emcd-chart-card__caption' }, caption)) : null;
+  const tabsNode = tabs && tabs.length ? h(Tabs, { size: 's', items: tabs, value: tab, defaultValue: defaultTab, onChange: onTabChange, label: tabsLabel ?? (typeof title === 'string' ? title : label), className: 'emcd-chart-card__tabs' }) : null;
   const headNode = (metrics.length || periods || trailing) ? h('div', { className: 'emcd-chart-card__top' },
     metrics.length > 0 && h('div', { className: 'emcd-chart-card__metrics' }, metrics.map((m, i) => h(ChartMetric, { key: i, ...m }))),
     periods && h('div', { className: cx('emcd-chart-card__periods', periodSize === 'm' && 'emcd-chart-card__periods--m'), role: 'group', 'aria-label': periodLabel },
       periods.map((p) => h(Chip, { key: p.value, size: periodSize, label: p.label, selected: p.value === cur, onClick: (e) => set(p.value, e) }))),
     !periods && trailing ? h('div', { className: 'emcd-chart-card__periods' }, trailing) : null) : null;
   const legendNode = legend.length > 0 ? h('ul', { className: 'emcd-legend emcd-chart-card__legend' }, legend.map((l, i) => h('li', { key: i }, h(LegendItem, { ...l })))) : null;
-  const topNode = top ?? ((headNode || legendNode) ? h('div', { className: 'emcd-chart-card__head' }, headNode, legendNode) : null);
+  const topNode = top ?? ((statNode || tabsNode || headNode || legendNode) ? h('div', { className: 'emcd-chart-card__head' }, statNode, tabsNode, headNode, legendNode) : null);
   const bottomNode = bottom ?? (sum != null ? h('div', { className: 'emcd-chart-card__bottom' }, h('span', { className: 'emcd-chart-card__sum' }, sum)) : null);
-  return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-chart-card', className), ...rest },
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-chart-card', className), ...rest },
     topNode, h('div', { className: 'emcd-chart-card__content' }, children ?? content), showBottom && bottomNode);
 }
 

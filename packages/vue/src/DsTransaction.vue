@@ -1,10 +1,16 @@
-<!-- Transaction — строка операции; нажимается вся строка (событие click → детали). Знак суммы — по type и status. Completed (19.11) — без Status: сумма + фиат «≈ $…» (fiat); Status — только у pending / failed. Контракт: docs/components/transaction.md -->
+<!-- Transaction — операция: layout row — строка списка, card — карточка App (01.12: date + Badge статуса, Coin + asset + сумма, label снизу); нажимается вся строка (событие click → детали). Знак суммы — по type и status. Completed (19.11) — без Status: сумма + фиат «≈ $…» (fiat); Status — только у pending / failed. Контракт: docs/components/transaction.md -->
 <script setup>
 import { computed } from 'vue';
 import DsListItem from './DsListItem.vue';
 import DsAmount from './DsAmount.vue';
 import DsStatus from './DsStatus.vue';
+import DsBadge from './DsBadge.vue';
+import DsCoin from './DsCoin.vue';
 const props = defineProps({
+  layout: { type: String, default: 'row' },      // row | card (01.12)
+  date: String,                                  // card: дата и время сверху
+  asset: String,                                 // card: название монеты («Bitcoin»)
+  coin: { type: String, default: 'btc' },        // card: монета (Coin M 24)
   showLeading: { type: Boolean, default: true }, // false — без плашки типа (история начислений App)
   type: { type: String, default: 'withdrawal' }, // withdrawal | deposit | reward | exchange
   status: { type: String, default: 'completed' }, // completed | pending | failed
@@ -24,10 +30,18 @@ const TYPE = {
 const STATUS = { completed: ['success', 'Выполнено'], pending: ['warning', 'В обработке'], failed: ['danger', 'Отклонено'] };
 const t = computed(() => TYPE[props.type] || TYPE.withdrawal);
 const st = computed(() => STATUS[props.status] || STATUS.completed);
+const MINUS = '−';
+const signed = computed(() => (sign.value === 'negative' ? MINUS + ' ' : sign.value === 'positive' ? '+ ' : '') + (props.value ?? ''));
 const sign = computed(() => (props.status === 'failed' || props.type === 'exchange' ? 'none' : props.type === 'withdrawal' ? 'negative' : 'positive'));
 </script>
 <template>
-  <DsListItem size="m" :label="label ?? t[0]" :description="description" :href="href" :interactive="!href" :class="['emcd-tx', `emcd-tx--${type}`, `emcd-tx--${status}`]" @click="$emit('click', $event)">
+  <component :is="href ? 'a' : 'button'" v-if="layout === 'card'" :href="href" :type="href ? undefined : 'button'" :class="['emcd-tx-card', `emcd-tx--${type}`, `emcd-tx--${status}`]" @click="$emit('click', $event)">
+    <span class="emcd-tx-card__top"><span class="emcd-tx-card__date">{{ date ?? description }}</span><DsBadge size="s" :tone="st[0]" :label="statusLabel ?? st[1]" /></span>
+    <span class="emcd-tx-card__main"><DsCoin :coin="coin" size="m" /><span class="emcd-tx-card__asset">{{ asset ?? ticker }}</span>
+      <span class="emcd-tx-card__amount"><span class="emcd-tx-card__value">{{ signed }}</span><span v-if="ticker != null" class="emcd-tx-card__ticker">{{ ticker }}</span></span></span>
+    <span class="emcd-tx-card__title">{{ label ?? t[0] }}</span>
+  </component>
+  <DsListItem v-else size="m" :label="label ?? t[0]" :description="description" :href="href" :interactive="!href" :class="['emcd-tx', `emcd-tx--${type}`, `emcd-tx--${status}`]" @click="$emit('click', $event)">
     <template v-if="showLeading" #leading><span class="emcd-tx__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="t[1]"/></svg></span></template>
     <template #trailing>
       <DsAmount v-if="status === 'completed'" size="m" :sign="sign" :value="value" :ticker="ticker" :fiat="fiat" :show-fiat="fiat != null" align="end" />
