@@ -59,5 +59,7 @@ for (const pid of PAGES) {
   }
   out.push(P);
 }
-const json = JSON.stringify(out); const n = Math.ceil(json.length / CHUNK_SIZE);
+// NBSP / тонкие пробелы — как \uXXXX (при переписке ответа в файл не теряются); CHUNK = -1 — длина, число кусков и djb2 для сверки (02.12).
+const json = JSON.stringify(out).replace(/[\u00a0\u2007\u2009\u200a\u200b\u202f]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')); const n = Math.ceil(json.length / CHUNK_SIZE);
+if (CHUNK < 0) { let h = 5381; for (let i = 0; i < json.length; i++) h = ((h << 5) + h + json.charCodeAt(i)) >>> 0; return { len: json.length, chunks: n, djb2: h }; }
 return 'chunk ' + CHUNK + '/' + n + '\n' + json.slice(CHUNK * CHUNK_SIZE, (CHUNK + 1) * CHUNK_SIZE);

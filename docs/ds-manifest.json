@@ -7,7 +7,7 @@
    "organism": 24,
    "atom": 32,
    "unknown": 1,
-   "widget": 5,
+   "widget": 8,
    "platform": 1
   },
   "sets": {
@@ -15,26 +15,26 @@
    "organism": 30,
    "atom": 34,
    "unknown": 1,
-   "widget": 5,
+   "widget": 8,
    "platform": 6
   },
   "status": {
-   "beta": 87,
+   "beta": 89,
    "deprecated": 1,
-   "draft": 26,
-   "нет": 4,
+   "draft": 29,
+   "нет": 2,
    "service": 3,
    "template": 1
   },
-  "variants": 2009,
+  "variants": 1845,
   "incompleteMatrix": 26,
-  "propsNotBoundEverywhere": 30,
+  "propsNotBoundEverywhere": 31,
   "rawMinMax": 1,
-  "withRawValues": 98,
+  "withRawValues": 101,
   "withFocusRing": 24,
   "withHitArea": 22,
   "withSafeMargin": 23,
-  "pagesWithoutV3Board": 16,
+  "pagesWithoutV3Board": 19,
   "pagesWithFullBoard": 21,
   "baseSets": 11
  },
@@ -529,8 +529,9 @@
      "id": "167:78",
      "type": "SET",
      "status": "deprecated",
-     "descLen": 397,
+     "descLen": 416,
      "descHeads": [
+      "Status:",
       "DEPRECATED 26.",
       "Когда использовать:"
      ],
@@ -681,7 +682,7 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": false
+     "statusFirstLine": true
     }
    ]
   },
@@ -1614,34 +1615,33 @@
      "id": "218:16966",
      "type": "SET",
      "status": "beta",
-     "descLen": 4766,
+     "descLen": 4956,
      "descHeads": [
       "Status:",
       "Level:",
       "Badge (22.",
       "Кнопка действия.",
       "Когда использовать:",
-      "Матрица:",
+      "Матрица (30.",
       "• Primary —",
       "• Secondary —",
       "• Tertiary —",
-      "• Tertiary outline —",
-      "• Text —",
-      "• Inverted —"
+      "• Link —",
+      "• Default —",
+      "• Danger —"
      ],
      "inBoard": false,
      "axes": {
       "Type": [
        "Primary",
-       "Inverted",
+       "Secondary",
        "Tertiary",
-       "Tertiary outline",
-       "Text",
-       "Secondary"
+       "Link"
       ],
       "Tone": [
        "Default",
-       "Danger"
+       "Danger",
+       "Accent"
       ],
       "Size": [
        "S",
@@ -1657,93 +1657,93 @@
        "Disabled"
       ]
      },
-     "variants": 220,
+     "variants": 140,
      "full": 240,
      "props": [
       {
        "name": "Label",
        "type": "TEXT",
        "def": "Button",
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Icon left",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Icon right",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Icon left · swap",
        "type": "INSTANCE_SWAP",
        "def": "icon/plus",
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Icon right · swap",
        "type": "INSTANCE_SWAP",
        "def": "icon/arrow-right",
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Focus ring",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Loading",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Show hit area",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Safe margin",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 220
+       "bound": 120
       },
       {
        "name": "Badge",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 220
+       "bound": 120
       }
      ],
      "nested": {
-      "Progress circle": 220,
-      "(icons)": 440,
-      "Badge": 220
+      "Progress circle": 140,
+      "(icons)": 280,
+      "Badge": 140
      },
      "minmax": [
       "minw=64 size/button/min"
      ],
      "layers": {
-      "ring": 220,
-      "hitWeb": 220,
-      "hitApp": 220,
-      "hit": 220,
-      "safe": 220
+      "ring": 140,
+      "hitWeb": 140,
+      "hitApp": 140,
+      "hit": 140,
+      "safe": 140
      },
-     "rawCount": 440,
+     "rawCount": 280,
      "raw": [
+      "hit area · web:w=81",
+      "hit area · web:h=40",
       "hit area · web:w=54",
       "hit area · web:h=24",
       "hit area · web:w=69",
       "hit area · web:h=32",
-      "hit area · web:w=81",
-      "hit area · web:h=40",
       "hit area · web:w=87",
       "hit area · web:h=48",
       "hit area · web:w=95",
@@ -1753,11 +1753,7 @@
      ],
      "tokens": {
       "(root)": [
-       "f:action/accent/default",
-       "f:action/danger-subtle/default",
-       "f:action/danger/default",
        "f:action/disabled",
-       "f:action/inverse/default",
        "f:action/primary/default",
        "f:action/secondary/default",
        "f:action/tertiary/default",
@@ -1778,12 +1774,10 @@
        "r:radius/sm",
        "r:radius/xs",
        "s:control/border/default",
-       "s:control/border/error",
        "sw:border/width/default"
       ],
       "state layer": [
        "f:state/layer",
-       "f:state/layer-inverse",
        "o:state/hover",
        "o:state/pressed",
        "r:radius/control",
@@ -1815,13 +1809,11 @@
       ],
       "label": [
        "f:action/primary/default",
-       "f:fixed/light",
        "f:text/accent",
        "f:text/accent-hover",
        "f:text/accent-pressed",
        "f:text/danger",
        "f:text/disabled",
-       "f:text/inverse",
        "f:text/on-accent",
        "f:text/primary",
        "fontFamily:font/family/text",
@@ -1843,7 +1835,7 @@
        "h:size/badge-height/sm",
        "maxw:size/badge/max",
        "p:space/8",
-       "r:radius/xs"
+       "r:radius/control-xs"
       ],
       "icon right": [
        "h:icon/size/control",
@@ -5068,18 +5060,18 @@
      "id": "301:4958",
      "type": "SET",
      "status": "beta",
-     "descLen": 2646,
+     "descLen": 2866,
      "descHeads": [
       "Status:",
       "Level:",
       "Кнопка-иконка:",
       "Когда использовать:",
-      "Матрица:",
-      "• Ghost —",
+      "Матрица (30.",
+      "• Link —",
       "• Primary —",
       "• Secondary —",
-      "• Text —",
-      "• Inverted —",
+      "• Tertiary —",
+      "• Tone = Danger —",
       "Квадрат:",
       "A11y:"
      ],
@@ -5089,14 +5081,12 @@
        "Primary",
        "Secondary",
        "Tertiary",
-       "Tertiary outline",
-       "Ghost",
-       "Text",
-       "Inverted"
+       "Link"
       ],
       "Tone": [
        "Default",
-       "Danger"
+       "Danger",
+       "Accent"
       ],
       "Size": [
        "S",
@@ -5115,71 +5105,67 @@
        "Disabled"
       ]
      },
-     "variants": 240,
-     "full": 448,
+     "variants": 140,
+     "full": 384,
      "props": [
       {
        "name": "Label",
        "type": "TEXT",
        "def": "Скопировать",
-       "bound": 48
+       "bound": 0
       },
       {
        "name": "Icon",
        "type": "INSTANCE_SWAP",
        "def": "icon/plus",
-       "bound": 240
+       "bound": 120
       },
       {
        "name": "Focus ring",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 240
+       "bound": 120
       },
       {
        "name": "Show hit area",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 240
+       "bound": 120
       },
       {
        "name": "Safe margin",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 240
+       "bound": 120
       }
      ],
      "nested": {
-      "Spinner": 240,
-      "(icons)": 240,
-      "_Tooltip arrow": 48
+      "Progress circle": 140,
+      "(icons)": 140,
+      "Tooltip": 28
      },
      "minmax": [],
      "layers": {
-      "ring": 240,
-      "hitWeb": 240,
-      "hitApp": 240,
-      "hit": 240,
-      "safe": 240
+      "ring": 140,
+      "hitWeb": 140,
+      "hitApp": 140,
+      "hit": 140,
+      "safe": 140
      },
-     "rawCount": 480,
+     "rawCount": 280,
      "raw": [
       "hit area · web:w=40",
       "hit area · web:h=40",
+      "hit area · web:w=24",
+      "hit area · web:h=24",
       "hit area · web:w=32",
       "hit area · web:h=32",
       "hit area · web:w=48",
-      "hit area · web:h=48",
-      "hit area · web:w=24",
-      "hit area · web:h=24"
+      "hit area · web:h=48"
      ],
      "tokens": {
       "(root)": [
-       "f:action/accent/default",
-       "f:action/danger-subtle/default",
-       "f:action/danger/default",
        "f:action/disabled",
-       "f:action/inverse/default",
        "f:action/primary/default",
        "f:action/secondary/default",
        "f:action/tertiary/default",
@@ -5188,11 +5174,10 @@
        "h:control/height/md",
        "h:control/height/sm",
        "h:control/height/xs",
-       "r:radius/container",
        "r:radius/control",
-       "r:radius/control-sm",
+       "r:radius/control-xs",
+       "r:radius/sm",
        "s:control/border/default",
-       "s:control/border/error",
        "sw:border/width/default",
        "w:control/height/lg",
        "w:control/height/md",
@@ -5201,12 +5186,11 @@
       ],
       "state layer": [
        "f:state/layer",
-       "f:state/layer-inverse",
        "o:state/hover",
        "o:state/pressed",
-       "r:radius/container",
        "r:radius/control",
-       "r:radius/control-sm"
+       "r:radius/control-xs",
+       "r:radius/sm"
       ],
       "spinner": [
        "h:icon/size/lg",
@@ -5236,8 +5220,8 @@
       ],
       "focus ring": [
        "r:radius/focus-ring",
-       "r:radius/focus-ring-lg",
-       "r:radius/focus-ring-sm",
+       "r:radius/focus-ring-inner",
+       "r:radius/sm",
        "s:border/focus-ring",
        "sw:border/width/focus-ring"
       ],
@@ -5249,23 +5233,11 @@
        "sw:control/safe-margin"
       ],
       "tooltip": [
-       "effects:shadow/ambient",
-       "effects:shadow/key",
-       "f:surface/raised",
+       "maxw:size/tooltip/max",
        "minw:size/tooltip/min",
        "p:space/10",
        "p:space/16",
-       "r:radius/container",
-       "s:border/default",
-       "sw:border/width/default",
-       "visible:touch/is-fine"
-      ],
-      "Скопировать": [
-       "f:text/primary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+       "r:radius/container"
       ]
      },
      "statusFirstLine": true
@@ -6462,7 +6434,7 @@
      "id": "81:829",
      "type": "SET",
      "status": "beta",
-     "descLen": 2407,
+     "descLen": 2838,
      "descHeads": [
       "Status:",
       "Level:",
@@ -6481,7 +6453,8 @@
      "axes": {
       "Size": [
        "MD",
-       "SM"
+       "SM",
+       "LG"
       ],
       "Header": [
        "Title",
@@ -6495,8 +6468,8 @@
        "None"
       ]
      },
-     "variants": 24,
-     "full": 24,
+     "variants": 36,
+     "full": 36,
      "props": [
       {
        "name": "Title",
@@ -6534,10 +6507,10 @@
       }
      ],
      "nested": {
-      "_Overlay surface": 24,
-      "Icon button": 24,
-      "Button": 30,
-      "smbl-bitcoin-btc": 8
+      "_Overlay surface": 36,
+      "Icon button": 36,
+      "Button": 45,
+      "smbl-bitcoin-btc": 12
      },
      "minmax": [],
      "layers": {
@@ -6552,6 +6525,7 @@
      "tokens": {
       "(root)": [
        "r:radius/container",
+       "w:size/modal/lg",
        "w:size/modal/md",
        "w:size/modal/sm"
       ],
@@ -11657,7 +11631,7 @@
      "id": "2385:3",
      "type": "COMPONENT",
      "status": "draft",
-     "descLen": 1109,
+     "descLen": 1281,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11745,7 +11719,7 @@
       }
      ],
      "nested": {
-      "Status": 4
+      "Marker": 4
      },
      "minmax": [],
      "layers": {
@@ -11755,13 +11729,9 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 5,
+     "rawCount": 1,
      "raw": [
-      "(root):w=480",
-      "segment · Danger:r=4",
-      "segment · Warning:r=4",
-      "segment · Success:r=4",
-      "segment · Neutral:r=4"
+      "(root):w=480"
      ],
      "tokens": {
       "(root)": [
@@ -11770,56 +11740,61 @@
       "caption": [
        "f:text/tertiary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
-       "lineHeight:type/label/sm/line-height"
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "Track": [
        "gap:space/4"
       ],
       "segment · Danger": [
-       "f:status/danger/solid"
+       "f:status/danger/solid",
+       "r:radius/xs"
       ],
       "segment · Warning": [
-       "f:status/warning/solid"
+       "f:status/warning/solid",
+       "r:radius/xs"
       ],
       "segment · Success": [
-       "f:status/success/solid"
+       "f:status/success/solid",
+       "r:radius/xs"
       ],
       "segment · Neutral": [
-       "f:status/neutral/solid"
+       "f:status/neutral/solid",
+       "r:radius/xs"
       ],
       "legend": [
        "gap2:space/4",
-       "gap:space/16"
+       "gap:space/24"
       ],
       "item · Danger": [
-       "gap:space/4"
-      ],
-      "status · Danger": [
        "gap:space/6"
+      ],
+      "marker": [
+       "h:size/dot/md",
+       "w:size/dot/md"
+      ],
+      "label": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/sm/line-height"
       ],
       "value": [
        "f:text/primary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
-       "lineHeight:type/label/sm/line-height"
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
       ],
       "item · Warning": [
-       "gap:space/4"
-      ],
-      "status · Warning": [
        "gap:space/6"
       ],
       "item · Success": [
-       "gap:space/4"
-      ],
-      "status · Success": [
        "gap:space/6"
       ],
       "item · Neutral": [
-       "gap:space/4"
-      ],
-      "status · Neutral": [
        "gap:space/6"
       ]
      },
@@ -17018,9 +16993,11 @@
      "name": "Keyboard",
      "id": "2590:2522",
      "type": "SET",
-     "status": null,
-     "descLen": 276,
+     "status": "beta",
+     "descLen": 305,
      "descHeads": [
+      "Status:",
+      "Level:",
       "Платформа (26.",
       "Когда использовать:"
      ],
@@ -17053,7 +17030,7 @@
       "(root):h=338"
      ],
      "tokens": {},
-     "statusFirstLine": false
+     "statusFirstLine": true
     },
     {
      "name": "OS status bar",
@@ -17099,9 +17076,11 @@
      "name": "Home indicator",
      "id": "2644:501",
      "type": "SET",
-     "status": null,
-     "descLen": 344,
+     "status": "beta",
+     "descLen": 373,
      "descHeads": [
+      "Status:",
+      "Level:",
       "Платформа (26.",
       "Когда использовать:"
      ],
@@ -17140,7 +17119,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": false
+     "statusFirstLine": true
     },
     {
      "name": "Browser bar",
@@ -17681,7 +17660,7 @@
      "id": "2764:2339",
      "type": "SET",
      "status": "draft",
-     "descLen": 1091,
+     "descLen": 1109,
      "descHeads": [
       "Status:",
       "Level:",
@@ -17833,6 +17812,404 @@
        "gap:space/4",
        "minw:size/button/min",
        "r:radius/control-xs"
+      ]
+     },
+     "statusFirstLine": true
+    }
+   ]
+  },
+  {
+   "level": "widget",
+   "page": "Table summary bar",
+   "pageId": "2770:12",
+   "pageMark": "🟠",
+   "boards": [],
+   "boardMissing": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "sets": [
+    {
+     "name": "Table summary bar",
+     "id": "2770:13",
+     "type": "COMPONENT",
+     "status": "draft",
+     "descLen": 798,
+     "descHeads": [
+      "Status:",
+      "Level:",
+      "Источник:",
+      "Когда использовать:",
+      "Когда нет:"
+     ],
+     "inBoard": false,
+     "axes": {},
+     "variants": 1,
+     "full": 1,
+     "props": [
+      {
+       "name": "Label",
+       "type": "TEXT",
+       "def": "Всего устройств",
+       "bound": 1
+      },
+      {
+       "name": "Total",
+       "type": "TEXT",
+       "def": "120",
+       "bound": 1
+      },
+      {
+       "name": "Show statuses",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 1
+      }
+     ],
+     "nested": {
+      "Legend item": 4
+     },
+     "minmax": [],
+     "layers": {
+      "ring": 0,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
+     },
+     "rawCount": 2,
+     "raw": [
+      "(root):w=1096",
+      "(root):h=53"
+     ],
+     "tokens": {
+      "(root)": [
+       "f:surface/level-1",
+       "p:space/16",
+       "p:space/20",
+       "r:radius/md",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "total": [
+       "gap:space/8"
+      ],
+      "label": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "value": [
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "statuses": [
+       "gap:space/20"
+      ],
+      "status · Сбой": [
+       "gap:space/6",
+       "maxw:size/legend-item/max"
+      ],
+      "status · Риск": [
+       "gap:space/6",
+       "maxw:size/legend-item/max"
+      ],
+      "status · Норма": [
+       "gap:space/6",
+       "maxw:size/legend-item/max"
+      ],
+      "status · Выкл": [
+       "gap:space/6",
+       "maxw:size/legend-item/max"
+      ]
+     },
+     "statusFirstLine": true
+    }
+   ]
+  },
+  {
+   "level": "widget",
+   "page": "Stat strip",
+   "pageId": "2771:9036",
+   "pageMark": "🟠",
+   "boards": [],
+   "boardMissing": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "sets": [
+    {
+     "name": "Stat strip",
+     "id": "2771:9037",
+     "type": "COMPONENT",
+     "status": "draft",
+     "descLen": 827,
+     "descHeads": [
+      "Status:",
+      "Level:",
+      "Источник:",
+      "Когда использовать:",
+      "Когда нет:"
+     ],
+     "inBoard": false,
+     "axes": {},
+     "variants": 1,
+     "full": 1,
+     "props": [
+      {
+       "name": "Show captions",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 1
+      },
+      {
+       "name": "Show divider",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 1
+      },
+      {
+       "name": "Show stat 4",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 1
+      },
+      {
+       "name": "Show stat 3",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 1
+      }
+     ],
+     "nested": {
+      "Divider": 1
+     },
+     "minmax": [],
+     "layers": {
+      "ring": 0,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
+     },
+     "rawCount": 2,
+     "raw": [
+      "(root):w=1096",
+      "(root):h=145"
+     ],
+     "tokens": {
+      "(root)": [
+       "f:surface/level-1",
+       "gap:space/20",
+       "p:space/28",
+       "r:radius/md",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "stat 1": [
+       "gap:space/8"
+      ],
+      "label": [
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
+      ],
+      "value": [
+       "f:text/primary",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/lg/size",
+       "fontWeight:font-weight/bold",
+       "gap:space/2",
+       "lineHeight:type/heading/lg/line-height"
+      ],
+      "caption": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "stat 2": [
+       "gap:space/8"
+      ],
+      "stat 3": [
+       "gap:space/8"
+      ],
+      "stat 4": [
+       "gap:space/8"
+      ]
+     },
+     "statusFirstLine": true
+    }
+   ]
+  },
+  {
+   "level": "widget",
+   "page": "Fleet summary",
+   "pageId": "2774:968",
+   "pageMark": "🟠",
+   "boards": [],
+   "boardMissing": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "sets": [
+    {
+     "name": "Fleet summary",
+     "id": "2774:1053",
+     "type": "SET",
+     "status": "draft",
+     "descLen": 905,
+     "descHeads": [
+      "Status:",
+      "Level:",
+      "Источник:",
+      "Когда использовать:",
+      "Когда нет:"
+     ],
+     "inBoard": false,
+     "axes": {
+      "Type": [
+       "Statuses",
+       "Capacity"
+      ]
+     },
+     "variants": 2,
+     "full": 2,
+     "props": [],
+     "nested": {
+      "Status bar": 1,
+      "Marker": 2,
+      "(icons)": 2
+     },
+     "minmax": [],
+     "layers": {
+      "ring": 0,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
+     },
+     "rawCount": 3,
+     "raw": [
+      "(root):w=540",
+      "track:h=16"
+     ],
+     "tokens": {
+      "(root)": [
+       "f:surface/level-1",
+       "gap:space/40",
+       "p:space/20",
+       "r:radius/md",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "metrics": [
+       "gap:space/16"
+      ],
+      "metric": [
+       "gap:space/8"
+      ],
+      "label": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height",
+       "lineHeight:type/label/sm/line-height"
+      ],
+      "value": [
+       "f:text/primary",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/xl/size",
+       "fontWeight:font-weight/bold",
+       "gap:space/4",
+       "lineHeight:type/heading/xl/line-height"
+      ],
+      "status bar": [
+       "gap:space/12"
+      ],
+      "unit": [
+       "f:text/tertiary",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/xl/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/xl/line-height"
+      ],
+      "capacity bar": [
+       "gap:space/12"
+      ],
+      "caption": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "track": [
+       "f:control/track",
+       "r:radius/xs"
+      ],
+      "used": [
+       "f:data/5",
+       "r:radius/xs"
+      ],
+      "legend": [
+       "gap:space/24"
+      ],
+      "item · Используемая": [
+       "gap:space/6"
+      ],
+      "marker": [
+       "h:size/dot/md",
+       "h:size/legend-swatch",
+       "w:size/dot/md",
+       "w:size/legend-swatch"
+      ],
+      "icon/info-tooltip": [
+       "h:icon/size/sm",
+       "w:icon/size/sm"
+      ],
+      "item · Остаток": [
+       "gap:space/6"
       ]
      },
      "statusFirstLine": true
