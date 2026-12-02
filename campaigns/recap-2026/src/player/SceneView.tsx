@@ -11,7 +11,7 @@ export function useCountUp(target: number | undefined, decimals: number, key: st
     if (target == null) return;
     if (reduced || skip) { setV(target); return; }
     let raf = 0; const t0 = performance.now(), D = 1200;
-    const tick = (t: number) => { const p = Math.min(1, (t - t0) / D); const e = 1 - Math.pow(1 - p, 3); setV(target * e); if (p < 1) raf = requestAnimationFrame(tick); };
+    const tick = (t: number) => { const p = Math.min(1, Math.max(0, (t - t0) / D)); const e = 1 - Math.pow(1 - p, 3); setV(target * e); if (p < 1) raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
   }, [target, key, reduced, skip]);
   return target == null ? '' : fmtNum(v, decimals);
