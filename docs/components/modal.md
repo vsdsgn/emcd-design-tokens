@@ -14,25 +14,26 @@
 - Когда нет: детали объекта или длинная форма — Side panel / Sheet; сообщение без решения — Toast / Alert; на Compact — Sheet.
 - Правило выбора варианта:
   - Header: Title — заголовок-действие; Coin — действие с монетой (монета 32 + название + описание, legacy coin / coin select); Empty — только крестик, когда заголовок есть в Body.
-  - Size: MD — `size/modal/md` 560, короткая форма; SM — `size/modal/sm` 400, подтверждение (patterns 6.2: вопрос с объектом, одна строка последствий, Footer=Horizontal — Отмена Tertiary + действие Primary / Danger), заголовок Heading/LG (23.11). В коде — `width="sm"`.
+  - Size: MD — `size/modal/md` 560, короткая форма; SM — `size/modal/sm` 400, подтверждение (patterns 6.2: вопрос с объектом, одна строка последствий, Footer=Horizontal), заголовок Heading/LG (23.11); LG (02.12) — `size/modal/lg` 720, содержимое в две колонки (калькулятор, настройки с меню разделов — WL B2C, Geometria; patterns 7.4, 7.6). В коде — `width="sm" | "md" | "lg"`.
   - Footer: Single — одно действие; Stacked — два, главное сверху; Horizontal — два в ряд, отмена слева, главное справа; None — без кнопок (закрытие крестиком, Esc, фоном).
   - Divider — линия под шапкой, когда Body прокручивается или начинается со списка (legacy divider); иначе Off.
   - Show close — On по умолчанию; Off — только на необратимом шаге, где закрытие запрещено.
   - Header description — только у Header=Coin: строка «тикер · сеть»; Off — когда сеть не важна.
-  - Ширина — ось Size (SM 400 · MD 560, 23.11); `lg` 720 не используем (patterns 6.3: только sm и md); одна задача и одно главное действие на окно.
+  - Ширина — ось Size (SM 400 · MD 560 · LG 720) по содержимому; одна задача и одно главное действие на окно.
+  - Вложенность (02.12): не больше 2 слоёв — окно (Modal / Side panel / Sheet) и поверх него одно подтверждение (Modal SM: «Удалить?», 2FA, Code input). Третий слой не открываем: следующий шаг — сменой содержимого того же окна (шаги, «Назад») или переходом на страницу; из подтверждения новых окон не открываем; Toast не слой.
   - На Compact модалка открывается как Sheet.
   - Детали объекта: Web — отдельная страница (Side panel — после выхода из парковки); Compact — экран Inner с «назад», быстрый просмотр — Sheet (patterns 6.3); широкий Modal для деталей не используем (решение 2026-11-16).
-- Не делаем: модал поверх модала; два главных действия; длинная форма или детали объекта в модалке; закрытие фоном и Esc на необратимом шаге; Header=Empty с Show close = Off.
+- Не делаем: третий слой (окно поверх подтверждения) и новые окна из подтверждения; два главных действия; длинная форма или детали объекта в модалке; закрытие фоном и Esc на необратимом шаге; Header=Empty с Show close = Off.
 
 ## 3. Anatomy
-- Корень — вертикальный стек, `radius/surface` (24), ширина — ось Size: `size/modal/md` 560 · `size/modal/sm` 400; отступы шапки, Body и Footer slot — `space/32` (верх Body — `space/8`; с Divider после линии 24: линия + `space/16` + `space/8`).
+- Корень — вертикальный стек, `radius/surface` (24), ширина — ось Size: `size/modal/md` 560 · `size/modal/sm` 400 · `size/modal/lg` 720; отступы шапки, Body и Footer slot — `space/32` (верх Body — `space/8`; с Divider после линии 24: линия + `space/16` + `space/8`).
 - Поверхность — слой `overlay surface`, экземпляр _Overlay surface (Kind=Modal): `surface/level-1`, обводка `border/subtle` × `border/width/default`, тени `shadow/key` + `shadow/ambient` (Elevation/4).
 - `header` (зазор `space/8`): `title` — Header=Title `font/family/display`, `type/heading/xl` (24 Compact · 32 Large; до 24.11 — `type/display/md`, на Large 48 при 28 в production), bold, `text/primary`; Header=Coin — монета 32 + `title group` (зазор `space/12`) с `type/heading/lg` и `header description` (`type/body/md`, `text/secondary`); `close` — Icon button `control/height/md`.
 - `divider` — рамка с линией `border/subtle` и отступом снизу `space/16` (Divider, 2026-11-15).
 - Слот Body (зазор `space/12`): образец — `type/body/lg`, `text/secondary`.
 - Слот Footer slot (зазор `space/8` / `space/16`): Button L (`control/height/lg` 48) на всю ширину (до 2026-11-17 — XL 56); подпись под кнопками — текстом в слоте.
-- Вложено: `_Overlay surface` ×24, `Icon button` ×24, `Button` ×30, `smbl-bitcoin-btc` ×8.
-- Служебные слои (вариантов из 24): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `_Overlay surface` ×36, `Icon button` ×36, `Button` ×45, `smbl-bitcoin-btc` ×12.
+- Служебные слои (вариантов из 36): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент; интерактивны вложенные Button и Icon button.
@@ -45,22 +46,22 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | MD · SM | — |
+| Size | MD · SM · LG | — |
 | Header | Title · Coin · Empty | Title |
 | Footer | Single · Stacked · Horizontal · None | Single |
 
-Матрица полная: 24 вариантов.
+Матрица полная: 36 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Title | текст | «Уменьшить риск» | 16 из 24 |
-| Divider | булево | выкл | 24 из 24 |
-| Show close | булево | вкл | 24 из 24 |
-| Header description | булево | вкл | 8 из 24 |
-| Body | слот | — | 24 из 24 |
-| Footer slot | слот | — | 18 из 24 |
+| Title | текст | «Уменьшить риск» | 16 из 36 |
+| Divider | булево | выкл | 24 из 36 |
+| Show close | булево | вкл | 24 из 36 |
+| Header description | булево | вкл | 8 из 36 |
+| Body | слот | — | 24 из 36 |
+| Footer slot | слот | — | 18 из 36 |
 
 - Title — текст заголовка (у Header=Title и Coin); Divider — по умолчанию Off; Show close — On; Header description — On (только Header=Coin).
 - Body и Footer slot — слоты: контент модалки и кнопки (у Footer=None слота нет).
@@ -87,7 +88,7 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Button и Icon button.
 
 ## 10. Tokens
-- `корень`: радиус `radius/container`; ширина `size/modal/md`, `size/modal/sm`.
+- `корень`: радиус `radius/container`; ширина `size/modal/lg`, `size/modal/md`, `size/modal/sm`.
 - `overlay surface`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/level-1`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `header`: интервал `space/8`; отступы `space/16`, `surface/padding/lg`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`, `type/heading/xl`.
@@ -107,15 +108,15 @@
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Modal`, вариантов 24 из 24; оси: Size, Header, Footer.
+- Набор `Modal`, вариантов 36 из 36; оси: Size, Header, Footer.
 - Борда: «Modal — борда · шаблон v3», разделов 11.
-- Описание: 2407 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
+- Описание: 2838 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Modal`), Vue `packages/vue/src/DsModal.vue`, CSS `claude-ds/components/Modal/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsModal>`; Flutter: `DsModal`.
-- Props: `size`: md | sm; `header`: title | coin | empty; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот.
+- Props: `size`: md | sm | lg; `header`: title | coin | empty; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот.
 
 ## 14. Acceptance (2026-12-02)
 - `audit.plugin.js` — 0 замечаний.

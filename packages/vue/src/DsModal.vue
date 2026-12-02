@@ -27,7 +27,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey));
           <div><h2 :id="id" class="emcd-modal__title">{{ title }}</h2><p v-if="description" class="emcd-modal__desc">{{ description }}</p></div>
         </div>
         <h2 v-else-if="header === 'title'" :id="id" class="emcd-modal__title">{{ title }}</h2>
-        <DsIconButton v-if="showClose" type="ghost" :label="closeLabel" class="emcd-modal__close" @click="emit('close')">
+        <DsIconButton v-if="showClose" type="link" :label="closeLabel" class="emcd-modal__close" @click="emit('close')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </DsIconButton>
       </div>

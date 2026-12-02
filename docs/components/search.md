@@ -6,7 +6,7 @@
 ## 1. Identity
 - Набор: `Search`. Status: beta. Level: molecule.
 - Figma: Components, страница «Search» (`2233:839`), набор `2233:913`. Платформы: Web, Mobile web, iOS, Android.
-- Страница «Search». Вложены иконка лупы и Icon button Ghost S (крестик «Очистить»). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
+- Страница «Search». Вложены иконка лупы и Icon button Link S (крестик «Очистить»). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
 
 ## 2. Intent
 - Поле поиска: лупа, текст, крестик «Очистить» (когда введено). Поиск воркеров, монет, операций.
@@ -15,7 +15,7 @@
 - Правило выбора варианта:
   - Size: M 40 (`control/height/md`) — рядом с полями и Select M; S 32 (`control/height/sm`) — рядом с контролами S. Размер = размер соседних контролов.
   - State: Default — пусто, подсказка `text/tertiary`; Hover — указатель над полем; Focus — идёт ввод, обводка `border/focus`; Filled — текст введён, появляется крестик; Disabled — поиск недоступен, текст `text/disabled`.
-  - Крестик «Очистить» — Icon button Ghost S, только в Filled; Esc очищает поле.
+  - Крестик «Очистить» — Icon button Link S, только в Filled; Esc очищает поле.
   - Подписи над полем нет: подсказка говорит, что ищем («Поиск воркеров»), она же — доступное имя.
 - Не делаем: Search как поле формы; крестик в пустом поле; свои варианты под содержимое.
 
@@ -23,7 +23,7 @@
 - Корень — ряд, зазор `space/8`, высота `control/height/md` (M) / `control/height/sm` (S), отступы `space/12` в начале и `space/4` в конце; подложка `surface/level-2`, обводка `border/subtle` (Focus — `border/focus`), `border/width/default`, `radius/control`; ширина образца 320 числом.
 - `icon` — лупа `icon/size/md` (20); в коде цвет `icon/tertiary`.
 - `text` — `font/family/text`, `font-weight/medium`: M `type/body/md`, S `type/body/sm`; подсказка `text/tertiary`, введённый текст `text/primary`, Disabled `text/disabled`.
-- `clear` — Icon button Ghost S: `control/height/sm`, `radius/sm`, зазор `space/6`; только в Filled.
+- `clear` — Icon button Link S: `control/height/sm`, `radius/sm`, зазор `space/6`; только в Filled.
 - Вложено: иконки ×10, `Icon button` ×2.
 - Служебные слои (вариантов из 10): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 

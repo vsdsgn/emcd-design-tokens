@@ -69,8 +69,8 @@ const reqProps = computed(() => (props.requirements ? { requirements: props.requ
         <DsDivider label :label-text="dividerLabel" />
         <DsButton type="tertiary" size="xl" :label="externalLabel" class="emcd-auth__wide" @click="emit('external-login', $event)" />
       </div>
-      <DsButton v-if="cur === 'sign-in'" type="text" size="xl" :label="forgotLabel" @click="emit('forgot', $event); go('reset-password')" />
-      <DsButton v-if="reset && showResend" type="text" size="xl" :label="resendLabel" @click="emit('resend', $event)" />
+      <DsButton v-if="cur === 'sign-in'" type="link" size="xl" :label="forgotLabel" @click="emit('forgot', $event); go('reset-password')" />
+      <DsButton v-if="reset && showResend" type="link" size="xl" :label="resendLabel" @click="emit('resend', $event)" />
     </div>
   </form>
 </template>

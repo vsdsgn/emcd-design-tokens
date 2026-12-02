@@ -47,7 +47,7 @@
 
 | Компонент | Слоты | Остаётся свойствами |
 |---|---|---|
-| Input / Select / Search | prefix (иконка, монета, аватар), suffix (единица — текст, «Max» — Button Text S, очистка и степпер — Icon button Ghost S, «+N» — Counter), hint/helper | size, state, label, error |
+| Input / Select / Search | prefix (иконка, монета, аватар), suffix (единица — текст, «Max» — Button Link S, очистка и степпер — Icon button Link S, «+N» — Counter), hint/helper | size, state, label, error |
 | List item | leading (иконка, аватар, монета), content (одна-две строки), trailing (значение, статус, шеврон, переключатель) | size, interactive, divider |
 | Card / Section | header actions, body, footer | padding, elevation |
 | Side panel / Sheet / Modal | header actions, body, footer (кнопки) | presentation, size |
@@ -147,7 +147,7 @@ Legacy: старые имена компонента
 
 ## Button: типы
 
-9 типов (по частоте в продуктах): Secondary · Primary · Tertiary accent · Link · Secondary accent · Outline · Error · Tertiary error · Inverted.
+Матрица Figma 30.11 (как legacy): Primary (Default) · Secondary (Default, Accent, Danger) · Tertiary (Default, обводка) · Link (Default, Danger). Прежние Inverted, Tertiary outline, Text сняты; в коде `type` = primary | secondary | tertiary | link.
 
 ### Размер по контексту
 
@@ -160,7 +160,7 @@ Legacy: старые имена компонента
 
 Правила: кнопки в одной группе — одного размера; кнопка рядом с полем — размера поля (Input M ↔ Button M); внутри таблицы и тулбара — всё S. Состояния Default / Hover / Pressed / Disabled + свойства Focus ring, Loading.
 
-Пары: Primary + Tertiary accent (диалог) · Error + Secondary (опасное) · Primary + Secondary (форма) · Primary + Secondary + Tertiary accent (мастер) · Outline + Primary (тулбар) · Inverted + Tertiary accent (промо). На level-2 — Outline / Tertiary accent / Tertiary error.
+Пары: Primary + Secondary (форма, диалог) · Secondary · Danger + Secondary (опасное подтверждение) · Tertiary + Primary (тулбар). На L2–L3 — Tertiary (Secondary — только L0–L1).
 
 ## Загрузка: скелетоны и лоадеры
 
@@ -194,7 +194,7 @@ A11y: контейнер `aria-busy="true"`, для читалки — `role="st
 | Группа | Компоненты | Hover | Pressed | Disabled | Selected |
 |---|---|---|---|---|---|
 | **Плашка** (есть фон или форма нажатия) | Button, Icon button, Chip, Segment, Menu item, List item, Accordion, Nav item, Pagination item, Date cell, Multiselect option, Table row / header cell, Floating button, Select compact, File upload, Scrollbar | слой `state/layer` × `state/hover` 6 % поверх фона | тот же слой × `state/pressed` 10 % (+ масштаб 0.96 у кнопок) | плашка `action/disabled` / `control/surface/disabled` 8 %, текст и иконки `*/disabled` 40 %, обводка `control/border/disabled`; без Hover | `accent/subtle` + `text/accent` (тинт); сплошная заливка — только выбранная дата и отмеченный контрол |
-| На тёмной / цветной плашке (Inverted, выбранный Chip, Primary) | — | слой `state/layer-inverse` (белый в светлой теме) | то же | как выше | — |
+| На тёмной / цветной плашке (выбранный Chip, Primary) | — | слой `state/layer-inverse` (белый в светлой теме) | то же | как выше | — |
 | **Поле** | Input, Select, Textarea, Input amount, Code input, Password field | слой `state/layer` × `state/hover`, обводка остаётся `control/border/default` (решение 2026-10-16) | нет | как выше | Focus — обводка `control/border/focus` + кольцо |
 | **Контрол выбора** | Checkbox, Radio, Toggle | слой на коробочке / круге / дорожке 6 % | 10 % + 0.96 | 8 % / ползунок 40 % | `control/checked` |
 | **Навигация** | Tab, Nav item | слой / цвет текста | — | `*/disabled` | индикатор `border/accent` (Tab — снизу, Nav item — слева 2 × 20) + нейтральная плашка у Nav item; без тинта бренда |
@@ -226,7 +226,7 @@ A11y: контейнер `aria-busy="true"`, для читалки — `role="st
 |---|---|---|---|---|---|---|---|
 | **Контейнер / разделитель** | Card, Menu, Toast, Modal, Sheet, Side panel, Tooltip, Tabs (линия), строки таблиц, Key-value row, Chart card | `border/subtle` (разделитель) или `border/default` (контейнер с обводкой) | — | — | — | — | — |
 | **Поле** | Input, Select, Textarea, Input amount, Code input / cell, Password field, File upload | `control/border/default` | слой, обводка та же | `control/border/focus` + кольцо | `control/border/error`; Success (Code cell) — `status/success/solid` (сплошной, как Error) | `control/border/disabled` | File upload · Dragging — `border/accent` (зона сброса) |
-| **Контрол с обводкой** | Button · Tertiary outline, Icon button outline, Chip | `control/border/default` | слой, обводка та же | только кольцо | — | Button / Icon button — обводка та же, бледнеет текст (Стефан 09.10); Chip — `control/border/disabled` | у Chip — плашка, без обводки |
+| **Контрол с обводкой** | Button · Tertiary, Icon button · Tertiary, Chip | `control/border/default` | слой, обводка та же | только кольцо | — | Button / Icon button — обводка та же, бледнеет текст (Стефан 09.10); Chip — `control/border/disabled` | у Chip — плашка, без обводки |
 | **Граница = единственный признак** (WCAG 1.4.11, ≥ 3:1) | Checkbox, Radio (Off) | `border/strong` | слой | кольцо | `control/border/error` | `control/border/disabled` | `control/checked` (заливка) |
 | **Индикатор выбора / текущего** | Date cell · Today, Chip cell · Selected, Step · Current, Tab, Nav item | — | — | — | — | — | `border/accent` / `control/checked` |
 | **Статус** | Suggest (бывшие Alert и Banner), Code cell · Success | `status/*/border` | — | — | — | — | — |

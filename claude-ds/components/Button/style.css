@@ -32,29 +32,24 @@
 .emcd-btn--xl { --h: var(--control-height-xl, 56px); --px: var(--space-16, 16px); --fs: 16px; --lh: 24px; }
 .emcd-btn--l svg, .emcd-btn--xl svg { width: 24px; height: 24px; }
 .emcd-btn--s svg, .emcd-btn--xs svg { width: 16px; height: 16px; }
-/* Type × Tone */
+/* Type × Tone — матрица Figma 30.11 (02.12 — старые Inverted, Tertiary outline, Text сняты): Primary (Default) · Secondary (Default, Accent, Danger) · Tertiary (Default) · Link (Default, Danger).
+   Тон вне матрицы (Primary · Danger, Tertiary · Accent) не рисуется — разрушающее действие = Secondary · Danger. */
 .emcd-btn--primary { --bg: var(--action-primary-default); --fg: var(--fixed-light); }
-.emcd-btn--primary.emcd-btn--danger { --bg: var(--action-danger-default); --fg: var(--fixed-light); }
-/* 30.11 (Figma): Secondary — серая подложка action/secondary, тон только текстом: Default text/primary · Accent text/accent · Danger text/danger; Tertiary — прозрачная (action/tertiary) с обводкой control/border/default (описание набора 30.11, сверено 02.12). */
+/* Secondary — серая подложка action/secondary, тон только текстом: Default text/primary · Accent text/accent · Danger text/danger; Tertiary — прозрачная (action/tertiary) с обводкой control/border/default. */
 .emcd-btn--secondary { --bg: var(--action-secondary-default); --fg: var(--text-primary); }
 .emcd-btn--secondary.emcd-btn--accent { --fg: var(--text-accent); }
 .emcd-btn--secondary.emcd-btn--danger { --fg: var(--text-danger); }
 .emcd-btn--tertiary { --bg: var(--action-tertiary-default, transparent); --fg: var(--text-primary); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--control-border-default); }
-.emcd-btn--tertiary.emcd-btn--accent { --fg: var(--text-accent); }
-.emcd-btn--tertiary.emcd-btn--danger { --fg: var(--text-danger); }
-.emcd-btn--outline { --bg: transparent; --fg: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-default); }
-.emcd-btn--inverted { --bg: var(--action-inverse-default); --fg: var(--text-inverse); --layer: var(--state-layer-inverse, var(--text-inverse)); }
-/* Text — без внутренних отступов, текст по краю, как ссылка; Default — брендовый action/primary/default (17.11) */
-.emcd-btn--text { --bg: transparent; --fg: var(--action-primary-default); --fg-hover: var(--text-accent-hover, var(--text-link-hover)); --fg-pressed: var(--text-accent-pressed, var(--text-link-hover));
+/* Link — без подложки и полей, высота = строка; Hover / Pressed — меняется сам текст (Default: action/primary/default → text/accent-hover → text/accent-pressed; Danger — text/danger), без подчёркивания (Figma 30.11). */
+.emcd-btn--link { --bg: transparent; --fg: var(--action-primary-default); --fg-hover: var(--text-accent-hover, var(--text-link-hover)); --fg-pressed: var(--text-accent-pressed, var(--text-link-hover));
   height: auto; padding: 0; --gap: var(--space-4, 4px); --r: var(--radius-control-xs, 6px); max-width: none; min-width: 0; }
-.emcd-btn--text.emcd-btn--danger { --fg: var(--text-danger); --fg-hover: var(--text-danger-hover, var(--text-danger)); --fg-pressed: var(--text-danger-pressed, var(--text-danger)); }
-.emcd-btn--text::before { display: none; }
-.emcd-btn--text:hover { color: var(--fg-hover); text-decoration: underline; }
-.emcd-btn--text:active { color: var(--fg-pressed); transform: none; }
+.emcd-btn--link.emcd-btn--danger { --fg: var(--text-danger); --fg-hover: var(--text-danger); --fg-pressed: var(--text-danger); }
+.emcd-btn--link::before { display: none; }
+.emcd-btn--link:hover { color: var(--fg-hover); }
+.emcd-btn--link:active { color: var(--fg-pressed); transform: none; }
 /* Disabled / Loading */
 .emcd-btn:disabled { cursor: not-allowed; --fg: var(--text-disabled); transform: none; }
-.emcd-btn:disabled:not(.emcd-btn--text):not(.emcd-btn--outline) { --bg: var(--action-disabled); }
-.emcd-btn--outline:disabled { box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.emcd-btn:disabled:not(.emcd-btn--link) { --bg: var(--action-disabled); }
 .emcd-btn:disabled::before { opacity: 0 !important; }
 .emcd-btn[aria-busy="true"] { cursor: progress; }
 @media (prefers-reduced-motion: reduce) { .emcd-btn, .emcd-btn::before { transition: none; } .emcd-btn:active { transform: none; } }

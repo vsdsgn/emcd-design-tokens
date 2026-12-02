@@ -15,8 +15,8 @@
 - Правило выбора варианта: не описано — заполнить при переводе в beta.
 
 ## 3. Anatomy
-- Слои с токенами: `caption`, `Track`, `segment · Danger`, `segment · Warning`, `segment · Success`, `segment · Neutral`, `legend`, `item · Danger`, `status · Danger`, `value`, `item · Warning`, `status · Warning`, `item · Success`, `status · Success`, `item · Neutral`, `status · Neutral`.
-- Вложено: `Status` ×4.
+- Слои с токенами: `caption`, `Track`, `segment · Danger`, `segment · Warning`, `segment · Success`, `segment · Neutral`, `legend`, `item · Danger`, `marker`, `label`, `value`, `item · Warning`, `item · Success`, `item · Neutral`.
+- Вложено: `Marker` ×4.
 - Служебные слои (вариантов из 1): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -56,23 +56,21 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/12`.
-- `caption`: заливка / цвет `text/tertiary`; типографика `font/family/text`, `type/label/sm`.
+- `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `Track`: интервал `space/4`.
-- `segment · Danger`: заливка / цвет `status/danger/solid`.
-- `segment · Warning`: заливка / цвет `status/warning/solid`.
-- `segment · Success`: заливка / цвет `status/success/solid`.
-- `segment · Neutral`: заливка / цвет `status/neutral/solid`.
-- `legend`: gap2 `space/4`; интервал `space/16`.
-- `item · Danger`: интервал `space/4`.
-- `status · Danger`: интервал `space/6`.
-- `value`: заливка / цвет `text/primary`; типографика `font/family/text`, `type/label/sm`.
-- `item · Warning`: интервал `space/4`.
-- `status · Warning`: интервал `space/6`.
-- `item · Success`: интервал `space/4`.
-- `status · Success`: интервал `space/6`.
-- `item · Neutral`: интервал `space/4`.
-- `status · Neutral`: интервал `space/6`.
-- Значений без переменной: 5 (напр. `(root):w=480`, `segment · Danger:r=4`, `segment · Warning:r=4`, `segment · Success:r=4`).
+- `segment · Danger`: заливка / цвет `status/danger/solid`; радиус `radius/xs`.
+- `segment · Warning`: заливка / цвет `status/warning/solid`; радиус `radius/xs`.
+- `segment · Success`: заливка / цвет `status/success/solid`; радиус `radius/xs`.
+- `segment · Neutral`: заливка / цвет `status/neutral/solid`; радиус `radius/xs`.
+- `legend`: gap2 `space/4`; интервал `space/24`.
+- `item · Danger`: интервал `space/6`.
+- `marker`: высота `size/dot/md`; ширина `size/dot/md`.
+- `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `value`: заливка / цвет `text/primary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `item · Warning`: интервал `space/6`.
+- `item · Success`: интервал `space/6`.
+- `item · Neutral`: интервал `space/6`.
+- Значений без переменной: 1 (напр. `(root):w=480`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
@@ -80,7 +78,7 @@
 ## 12. Figma projection
 - Компонент `Status bar`; оси: нет.
 - Борда: шаблона v3 нет.
-- Описание: 1109 знаков, разделы: Status: Level: Полоса статусов парка: Когда использовать: Когда нет: Правила: A11y:
+- Описание: 1281 знаков, разделы: Status: Level: Полоса статусов парка: Когда использовать: Когда нет: Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatusBar`), Vue `packages/vue/src/DsStatusBar.vue`, CSS `claude-ds/components/StatusBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -91,7 +89,6 @@
 ## 14. Acceptance (2026-12-02)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
-  - RAW: `segment · Danger:r=4`, `segment · Warning:r=4`, `segment · Success:r=4`, `segment · Neutral:r=4`
   - BOARD: нет борды v3
 
 ## 15. Migration

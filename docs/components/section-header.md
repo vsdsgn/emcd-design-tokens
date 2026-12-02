@@ -14,9 +14,9 @@
 - Когда нет: заголовок страницы — Page header (L — на шаг ниже: heading/lg при heading/xl у страницы); шапка виджета — Card / Chart card; подпись поля — Label поля.
 - Правило выбора варианта:
   - Size: L — `type/heading/lg`, шрифт заголовков (`font/family/display`), Bold: раздел страницы на фоне (21.11); M — `type/label/lg` (16) Medium: секция карточки; S — `type/label/md` (14) Medium: подсекция.
-  - От L до содержимого раздела — `layout/gutter` (patterns 2.2, уровень 8); Trailing у L — Button Text «К разделу».
+  - От L до содержимого раздела — `layout/gutter` (patterns 2.2, уровень 8); Trailing у L — Button Link «К разделу».
   - Show caption: On — пояснение под заголовком (`type/body/sm`, `text/secondary`); по умолчанию Off.
-  - Show trailing: On — один контрол секции в слоте Trailing: Toggle, Button Text, Badge, Select compact; по умолчанию Off.
+  - Show trailing: On — один контрол секции в слоте Trailing: Toggle, Button Link, Badge, Select compact; по умолчанию Off.
   - Своих отступов сверху / снизу нет — ставит родитель (зазор карточки).
 - Не делаем: Section header как заголовок страницы или шапка виджета; L внутри карточки; свои отступы сверху / снизу; заголовок секции простым текстом там, где есть набор.
 

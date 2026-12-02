@@ -5,9 +5,9 @@
 
 ## Сводка
 
-- Наборов не в beta: 35 (draft 26, другой статус 9: Amount · deprecated (deprecated), _Sidebar avatar trigger (нет), _Sidebar nav item (нет), _Page dot (service), _Step segment (service), _Tooltip arrow (service), Status screen (template), Keyboard (нет), Home indicator (нет)).
+- Наборов не в beta: 36 (draft 29, другой статус 7: Amount · deprecated (deprecated), _Sidebar avatar trigger (нет), _Sidebar nav item (нет), _Page dot (service), _Step segment (service), _Tooltip arrow (service), Status screen (template)).
 - Без замечаний по манифесту: 6 (File upload, _Page dot, Side panel, _Step segment, _Tooltip arrow, Status screen).
-- Наборов с замечанием: DESC — 27, BOARD — 25, RAW — 19, AXES — 6, SERVICE — 5, MATRIX — 2.
+- Наборов с замечанием: DESC — 28, BOARD — 26, RAW — 18, AXES — 6, SERVICE — 5, MATRIX — 2.
 
 Коды: DESC — разделы описания; MATRIX — неполная матрица осей; AXES — булева ось (кроме осей выбора Status / Selected и списка BOOL_OK) или Left / Right; PROPS — свойство не привязано ни в одном варианте; MINMAX — min / max числом; RAW — значения без переменной (без размеров образца на корне и зоны нажатия; строки реестра docs/exceptions.md — в списке RAW_OK); SERVICE — у набора с Hover / Pressed / Focus нет служебных слоёв; BOARD — нет борды v3 или её разделов (разделы, которых у набора нет по смыслу, перечисляет блок «Не собрано в этой версии» на самой борде).
 
@@ -18,9 +18,9 @@
 | _Page dot | Page dot | 2 | — |
 | _Step segment | Step segment | 3 | — |
 | _Tooltip arrow | Tooltip | 2 | — |
-| Amount · deprecated | Amount | 48 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>MATRIX: 48 из 144 |
+| Amount · deprecated | Amount | 48 | DESC: нет: Правила:, A11y:<br>MATRIX: 48 из 144 |
 | Cursor | Cursor | 3 | DESC: нет: Правила:, A11y:<br>RAW: `Shape:f=#ffffff`, `Shape:s=#000000`, `Shape:sw=0.75`, `Shape:f=#000000` и ещё 2<br>BOARD: нет борды v3 |
-| Status bar | Status bar | 1 | RAW: `segment · Danger:r=4`, `segment · Warning:r=4`, `segment · Success:r=4`, `segment · Neutral:r=4`<br>BOARD: нет борды v3 |
+| Status bar | Status bar | 1 | BOARD: нет борды v3 |
 
 ## Молекулы (4)
 
@@ -51,24 +51,25 @@
 | Status screen · Fullscreen · Details | Status screen · Fullscreen | 4 | DESC: нет: Правила:, A11y:<br>RAW: `Border:s=#ffffff`, `Border:r=2.67`, `Border:sw=1`, `Border:o=0.35` и ещё 24<br>BOARD: нет борды v3 |
 | Time picker wheel | Period grid | 1 | DESC: нет: Правила:, A11y:<br>RAW: `(root):r=12`, `(root):sw=1`, `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7` и ещё 1<br>BOARD: нет борды v3 |
 
-## Виджеты (5)
+## Виджеты (8)
 
 | Набор | Страница | Вариантов | Замечания |
 |---|---|---|---|
 | Account widget | Account widget | 3 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
 | Authorization widget | Authorization widget | 3 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
 | Currency item | Currency item | 1 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
+| Fleet summary | Fleet summary | 2 | DESC: нет: Правила:, A11y:<br>RAW: `track:h=16`<br>BOARD: нет борды v3 |
 | Profile block | Profile block | 1 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
 | Stacked bar widget | Bar widget | 1 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
+| Stat strip | Stat strip | 1 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
+| Table summary bar | Table summary bar | 1 | DESC: нет: Правила:, A11y:<br>BOARD: нет борды v3 |
 
-## Платформа (только макеты) (4)
+## Платформа (только макеты) (2)
 
 | Набор | Страница | Вариантов | Замечания |
 |---|---|---|---|
-| Home indicator | Платформа | 2 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>RAW: `(root):p=8`, `bar:r=100`<br>BOARD: нет борды v3 |
 | iOS Face ID prompt | Платформа | 2 | DESC: нет: Правила:, A11y:<br>RAW: `Bezel:f=#000000`, `Bezel:r=42`, `Face ID Symbol:f=#a1f293`, `Face ID Symbol:font=raw` и ещё 2<br>BOARD: нет борды v3 |
 | iOS Permission alert | Платформа | 7 | DESC: нет: Правила:, A11y:<br>RAW: `(root):p=14`, `(root):gap=24`, `Mask:f=#ffffff`, `Shape:f=#000000` и ещё 25<br>BOARD: нет борды v3 |
-| Keyboard | Платформа | 2 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>BOARD: нет борды v3 |
 
 ## Уровень не указан в манифесте (1)
 

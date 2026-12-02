@@ -130,8 +130,8 @@
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `type` | primary \| inverted \| tertiary \| tertiary-outline \| text \| secondary | по правилу контракта | ось Type |
-| `tone` | default \| danger | по правилу контракта | ось Tone |
+| `type` | primary \| secondary \| tertiary \| link | по правилу контракта | ось Type |
+| `tone` | default \| danger \| accent | по правилу контракта | ось Tone |
 | `size` | s \| m \| l \| xl \| xs | по правилу контракта | ось Size |
 | `label` | string | — | свойство Label |
 | `iconLeft` | boolean | false | свойство Icon left |
@@ -428,8 +428,8 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `type` | primary \| secondary \| tertiary \| tertiary-outline \| ghost \| text \| inverted | по правилу контракта | ось Type |
-| `tone` | default \| danger | по правилу контракта | ось Tone |
+| `type` | primary \| secondary \| tertiary \| link | по правилу контракта | ось Type |
+| `tone` | default \| danger \| accent | по правилу контракта | ось Tone |
 | `size` | s \| m \| l \| xs | по правилу контракта | ось Size |
 | `loading` | false \| true | по правилу контракта | ось Loading |
 | `label` | string | — | свойство Label |
@@ -593,7 +593,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | md \| sm | по правилу контракта | ось Size |
+| `size` | md \| sm \| lg | по правилу контракта | ось Size |
 | `header` | title \| coin \| empty | по правилу контракта | ось Header |
 | `footer` | single \| stacked \| horizontal \| none | по правилу контракта | ось Footer |
 | `title` | string | — | свойство Title |

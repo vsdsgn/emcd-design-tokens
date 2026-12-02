@@ -25,7 +25,7 @@ const list = computed(() => props.items ?? DEF.map((d, i) => ({ ...d, value: [pr
       <template v-else><DsStatCard v-for="(it, i) in list" :key="i" :tone="it.tone" align="center" :label="it.label" :value="it.value" :delta="false" :info="false" link
         :link-label="it.value != null ? `${it.label}, ${it.value}` : it.label" class="emcd-status-summary__tile" @link="emit('item', it, $event)" /></template>
     </div>
-    <DsButton v-if="layout === 'row' && showAllLink" type="text" size="s" :label="allLinkLabel" class="emcd-status-summary__all" @click="emit('all', $event)">
+    <DsButton v-if="layout === 'row' && showAllLink" type="link" size="s" :label="allLinkLabel" class="emcd-status-summary__all" @click="emit('all', $event)">
       <template #iconRight><DsIcon name="chevron-right" size="sm" /></template>
     </DsButton>
   </div>

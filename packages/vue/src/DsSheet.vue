@@ -27,7 +27,7 @@ onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEven
       <div class="emcd-sheet__header">
         <h2 :id="id" class="emcd-sheet__title"><slot name="title">{{ title }}</slot></h2>
         <div v-if="slots['header-actions']" class="emcd-sheet__actions"><slot name="header-actions" /></div>
-        <DsIconButton v-if="showClose" type="ghost" size="m" :label="closeLabel" class="emcd-sheet__close" @click="emit('close', $event)"><DsIcon name="close" /></DsIconButton>
+        <DsIconButton v-if="showClose" type="link" size="m" :label="closeLabel" class="emcd-sheet__close" @click="emit('close', $event)"><DsIcon name="close" /></DsIconButton>
       </div>
       <div class="emcd-sheet__body"><slot /></div>
       <div v-if="slots.footer" class="emcd-sheet__footer"><slot name="footer" /></div>
@@ -38,7 +38,7 @@ onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEven
     <div class="emcd-sheet__header">
       <h2 :id="id" class="emcd-sheet__title"><slot name="title">{{ title }}</slot></h2>
       <div v-if="slots['header-actions']" class="emcd-sheet__actions"><slot name="header-actions" /></div>
-      <DsIconButton v-if="showClose" type="ghost" size="m" :label="closeLabel" class="emcd-sheet__close" @click="emit('close', $event)"><DsIcon name="close" /></DsIconButton>
+      <DsIconButton v-if="showClose" type="link" size="m" :label="closeLabel" class="emcd-sheet__close" @click="emit('close', $event)"><DsIcon name="close" /></DsIconButton>
     </div>
     <div class="emcd-sheet__body"><slot /></div>
     <div v-if="slots.footer" class="emcd-sheet__footer"><slot name="footer" /></div>

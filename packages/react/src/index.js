@@ -14,8 +14,10 @@ const SPINNER = (cls) => h('svg', { className: cls, viewBox: '0 0 24 24', fill: 
 const CLOSE = h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', 'aria-hidden': true },
   h('path', { d: 'M6 6l12 12M18 6L6 18' }));
 
-// Button / Icon button: type → класс (tertiary-outline = outline в CSS)
-const BTN_TYPE = { primary: 'primary', secondary: 'secondary', tertiary: 'tertiary', 'tertiary-outline': 'outline', text: 'text', inverted: 'inverted', ghost: 'ghost' };
+// Button / Icon button — матрица Figma 30.11: Primary (Default) · Secondary (Default, Accent, Danger) · Tertiary (Default) · Link (Default, Danger).
+// 02.12: Inverted, Tertiary outline, Text, Ghost сняты (Text / Ghost → link, Tertiary outline → tertiary). Тон вне матрицы не применяется.
+const BTN_TONES = { primary: [], secondary: ['accent', 'danger'], tertiary: [], link: ['danger'] };
+const btnCls = (type, tone) => ['emcd-btn--' + (BTN_TONES[type] ? type : 'primary'), (BTN_TONES[type] || []).includes(tone) && 'emcd-btn--' + tone];
 const SIZE_MOD = { xs: 'xs', s: 's', m: '', l: 'l', xl: 'xl' };
 // Точка статуса _Dot S (Status dot у Tab и Chip): success | warning | danger | neutral
 const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone), 'aria-hidden': true });
@@ -23,12 +25,12 @@ const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && t
 /** Button — действие. Одна главная (primary) на экран или блок. size: xs 24 (Web) · s 32 · m 40 (Web) · l 48 (App) · xl 56 (только App: главный CTA внизу экрана). Иконки — цвета подписи. */
 export const Button = React.forwardRef(function Button(
   { type = 'primary', tone = 'default', size = 'm', label, children, iconLeft, iconRight, badge, badgeIcon = 'history', loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
-  // 22.11: badge — состояние действия после подписи («Авто» + history); Primary / Inverted — Neutral Solid, остальные — Accent Subtle
-  const onFill = type === 'primary' || type === 'inverted';
+  // 22.11: badge — состояние действия после подписи («Авто» + history); Primary — Neutral Solid, остальные — Accent Subtle
+  const onFill = type === 'primary';
   const badgeNode = badge ? h(Badge, { size: 's', tone: onFill ? 'neutral' : 'accent', style: onFill ? 'solid' : 'subtle', className: 'emcd-btn__badge', label: badge, icon: badgeIcon ? h(Icon, { name: badgeIcon }) : null }) : null;
   return h('button', {
     ref, type: htmlType, disabled, 'aria-busy': loading || undefined,
-    className: cx('emcd-btn', 'emcd-btn--' + BTN_TYPE[type], tone === 'danger' && 'emcd-btn--danger', tone === 'accent' && 'emcd-btn--accent', SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
+    className: cx('emcd-btn', ...btnCls(type, tone), SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
     ...rest,
   }, loading ? SPINNER() : iconLeft, h('span', null, label ?? children), badgeNode, !loading && iconRight);
 });
@@ -38,7 +40,7 @@ export const IconButton = React.forwardRef(function IconButton(
   { type = 'tertiary', tone = 'default', size = 'm', label, icon, children, loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
   return h('button', {
     ref, type: htmlType, disabled, 'aria-label': label, title: label, 'aria-busy': loading || undefined,
-    className: cx('emcd-btn', 'emcd-icon-btn', 'emcd-btn--' + BTN_TYPE[type], tone === 'danger' && 'emcd-btn--danger', tone === 'accent' && 'emcd-btn--accent', SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
+    className: cx('emcd-btn', 'emcd-icon-btn', ...btnCls(type, tone), SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
     ...rest,
   }, loading ? SPINNER() : (icon ?? children));
 });
@@ -140,7 +142,7 @@ export function Modal({ open = true, header = 'title', footer = 'single', title,
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onClose]);
   if (!open) return null;
-  const close = showClose && h(IconButton, { type: 'ghost', label: closeLabel, className: 'emcd-modal__close', onClick: onClose, icon: CLOSE });
+  const close = showClose && h(IconButton, { type: 'link', label: closeLabel, className: 'emcd-modal__close', onClick: onClose, icon: CLOSE });
   const head = header === 'coin'
     ? h('div', { className: 'emcd-modal__heading' }, coin ?? h('span', { className: 'emcd-modal__coin' }), h('div', null, h('h2', { className: 'emcd-modal__title', id }, title), description && h('p', { className: 'emcd-modal__desc' }, description)))
     : header === 'title' ? h('h2', { className: 'emcd-modal__title', id }, title) : null;
@@ -253,7 +255,7 @@ export function Progress({ size = 's', tone = 'accent', mode = 'determinate', la
     h('span', { className: 'emcd-progress__fill', style: ind ? undefined : { width: pct + '%' } })));
 }
 
-/** Status bar — полоса статусов парка (draft, 21.11; Мониторинг «Главная», B2B Analytics): подпись, дорожка из сегментов по статусам и легенда «Status + число».
+/** Status bar — полоса статусов парка (draft; 02.12 — 1:1 как в Мониторинге): подпись Label/MD, дорожка 16 из сегментов по статусам, легенда «Marker Bar M + подпись Label/SM + число Body/SM».
  *  segments: [{ tone: 'danger'|'warning'|'success'|'neutral', label, value, count }] — порядок Danger → Warning → Success → Neutral, ширина сегмента — доля count (минимум 8 px). */
 const STATUS_BAR_ORDER = ['danger', 'warning', 'success', 'neutral'];
 export function StatusBar({ caption, showCaption = true, showLegend = true, segments = [], className, ...rest }) {
@@ -265,7 +267,7 @@ export function StatusBar({ caption, showCaption = true, showLegend = true, segm
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
       segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), style: { flexGrow: total ? Number(x.count) / total : 1 } }))),
     showLegend && h('ul', { className: 'emcd-status-bar__legend', 'aria-hidden': true },
-      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(Status, { tone: x.tone, label: x.label }), h('span', { className: 'emcd-status-bar__value' }, x.value ?? x.count)))));
+      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone }), h('span', { className: 'emcd-status-bar__label' }, x.label), h('span', { className: 'emcd-status-bar__value' }, x.value ?? x.count)))));
 }
 
 /** Bulk action bar — полоса массовых действий над выбранными строками (draft, 22.11): «Выбрано N из M», до двух действий (Button Tertiary M),
@@ -278,7 +280,7 @@ export function BulkActionBar({ count, total, label, actions = [], onMore, moreL
     h('span', { className: 'emcd-bulk-bar__actions' },
       actions.slice(0, 2).map((a, i) => h(Button, { key: i, type: 'tertiary', size: 'm', label: a.label, iconLeft: a.icon && h(Icon, { name: a.icon, size: 'sm' }), onClick: a.onClick, disabled: a.disabled })),
       onMore && h(IconButton, { type: 'tertiary', size: 'm', label: moreLabel, icon: h(Icon, { name: 'more-horizontal' }), onClick: onMore })),
-    onClear && h(IconButton, { type: 'ghost', size: 'm', label: clearLabel, icon: h(Icon, { name: 'close' }), onClick: onClear }));
+    onClear && h(IconButton, { type: 'link', size: 'm', label: clearLabel, icon: h(Icon, { name: 'close' }), onClick: onClear }));
 }
 
 const MINUS = '−';
@@ -450,7 +452,7 @@ export function Toast({ layout = 'card', tone = 'info', title, showTitle = true,
       className: cx('emcd-toast', 'emcd-toast--snack', tone !== 'info' && 'emcd-toast--' + tone, className), onMouseEnter: duration ? pause : undefined, onMouseLeave: duration ? start : undefined, ...rest },
     icon && h('span', { className: 'emcd-toast__snack-icon', 'aria-hidden': true }, ico()),
     h('p', { className: 'emcd-toast__title' }, title), children,
-    actions && (actions === true ? h(Button, { type: 'text', size: 'm', label: actionLabel, onClick: onAction, className: 'emcd-toast__snack-action' }) : actions));
+    actions && (actions === true ? h(Button, { type: 'link', size: 'm', label: actionLabel, onClick: onAction, className: 'emcd-toast__snack-action' }) : actions));
   }
   const card = layout !== 'informer';
   const btns = actions === true ? h(Button, { type: 'secondary', size: 's', label: actionLabel, onClick: onAction }) : actions || null;
@@ -466,7 +468,7 @@ export function Toast({ layout = 'card', tone = 'info', title, showTitle = true,
     card && btns && h('div', { className: 'emcd-toast__actions' }, btns)),
   (close || (card && timer)) && h('div', { className: 'emcd-toast__tools' },
     card && timer && h('svg', { className: 'emcd-toast__timer', viewBox: '0 0 16 16', 'aria-hidden': true }, h('circle', { cx: 8, cy: 8, r: 6 }), h('circle', { cx: 8, cy: 8, r: 6 })),
-    close && h(IconButton, { type: 'ghost', size: 's', label: closeLabel, className: 'emcd-toast__close', icon: CLOSE, onClick: hide })));
+    close && h(IconButton, { type: 'link', size: 's', label: closeLabel, className: 'emcd-toast__close', icon: CLOSE, onClick: hide })));
 }
 
 const SUGGEST_ICON = { neutral: I.info, accent: I.info, success: I.checkCircle, warning: I.alertTriangle, danger: I.alertCircle };
@@ -490,8 +492,8 @@ export function Suggest({ layout = 'card', tone = 'neutral', title, showTitle = 
       primaryAction && h('div', { className: 'emcd-suggest__actions' },
         // Действие (26.11, Figma): Secondary S у всех тонов — подложка нейтральная (surface/level-2), Primary внутри Suggest не используем
         h(Button, { type: 'secondary', size: 's', label: primaryLabel, onClick: onPrimary }),
-        secondaryAction && h(Button, { type: 'tertiary-outline', size: 's', label: secondaryLabel, onClick: onSecondary }))),
-    close && h(IconButton, { type: 'ghost', size: 's', label: closeLabel, className: 'emcd-suggest__close', icon: CLOSE, onClick: () => { setShown(false); if (onClose) onClose(); } }));
+        secondaryAction && h(Button, { type: 'tertiary', size: 's', label: secondaryLabel, onClick: onSecondary }))),
+    close && h(IconButton, { type: 'link', size: 's', label: closeLabel, className: 'emcd-suggest__close', icon: CLOSE, onClick: () => { setShown(false); if (onClose) onClose(); } }));
 }
 
 const TabsCtx = React.createContext(null);
@@ -691,7 +693,7 @@ export const PasswordField = React.forwardRef(function PasswordField({ label = '
   return h('div', { className: cx('emcd-password', disabled && 'emcd-password--disabled', className) },
     h(Input, { ref, size, label, placeholder, state, error, hint, type: shown ? 'text' : 'password', autoComplete: showRequirements ? 'new-password' : 'current-password', value: v,
       onChange: (e) => setVal(e.target.value, e),
-      trailing: h(IconButton, { type: 'ghost', size: 's', label: shown ? 'Скрыть пароль' : 'Показать пароль', 'aria-pressed': !!shown, disabled, icon: shown ? I.eyeOff() : I.eye(), onClick: (e) => { e.preventDefault(); setShown(!shown); } }),
+      trailing: h(IconButton, { type: 'link', size: 's', label: shown ? 'Скрыть пароль' : 'Показать пароль', 'aria-pressed': !!shown, disabled, icon: shown ? I.eyeOff() : I.eye(), onClick: (e) => { e.preventDefault(); setShown(!shown); } }),
       ...inputProps }),
     showRequirements && h('ul', { className: 'emcd-password__reqs', 'aria-label': 'Требования к паролю', 'aria-live': 'polite' },
       requirements.map((r, i) => { const met = !!r.test(v); return h('li', { key: i, className: cx('emcd-password__req', met && 'emcd-password__req--met') },
@@ -881,7 +883,7 @@ export const Search = React.forwardRef(function Search({ size = 'm', text, place
     h(Icon, { name: 'search', className: 'emcd-search__icon' }),
     h('input', { ref, type: 'search', className: 'emcd-search__input', value: val ?? '', placeholder: ph, 'aria-label': label ?? ph, disabled,
       onChange: (e) => setVal(e.target.value, e), onKeyDown: (e) => { if (e.key === 'Escape' && val) { e.preventDefault(); clear(e); } }, ...inputProps }),
-    !!val && !disabled && h(IconButton, { type: 'ghost', size: 's', label: clearLabel, className: 'emcd-search__clear', icon: h(Icon, { name: 'close' }), onClick: clear }));
+    !!val && !disabled && h(IconButton, { type: 'link', size: 's', label: clearLabel, className: 'emcd-search__clear', icon: h(Icon, { name: 'close' }), onClick: clear }));
 });
 
 /** Select compact — компактный селектор без лейбла «на месте» («KAS ▾»): монета, сеть, валюта. Высота 36, ширина по содержимому до 200.
@@ -1088,7 +1090,7 @@ export function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, pre
     h('div', { className: 'emcd-date-panel__footer' },
       // «Сегодня» (01.12, legacy): Tertiary S слева — показать текущий месяц (выбор не меняет)
       showToday && h(Button, { type: 'tertiary', size: 's', label: todayLabel, className: 'emcd-date-panel__today', onClick: (e) => { setView(viewFor(t)); if (onToday) onToday(e); } }),
-      showReset && h(Button, { type: 'text', size: 's', label: resetLabel, className: 'emcd-date-panel__reset', disabled: !r.from && !r.to,
+      showReset && h(Button, { type: 'link', size: 's', label: resetLabel, className: 'emcd-date-panel__reset', disabled: !r.from && !r.to,
         onClick: () => { setRange({ from: null, to: null }); setPre(undefined); if (onReset) onReset(); } }),
       h(Button, { type: 'primary', size: 's', label: applyLabel, disabled: !done, onClick: () => { if (onApply) onApply(r); } }))));
 }
@@ -1272,8 +1274,8 @@ export function PromoCard({ size = 's', tone = 'neutral', align = 'start', title
       center && badge,
       h('div', { className: 'emcd-promo__title-row' }, h('p', { className: 'emcd-promo__title' }, title), !center && badge),
       showDescription && description != null && h('p', { className: 'emcd-promo__desc' }, description), children),
-    showAction && h(Button, { type: size === 's' ? 'text' : tone === 'accent' ? 'primary' : 'secondary', size: 's', label: actionLabel, onClick: onAction, className: 'emcd-promo__action' })),
-  showClose && !center && h(IconButton, { type: 'ghost', size: 's', label: closeLabel, className: 'emcd-promo__close', icon: h(Icon, { name: 'close' }), onClick: (e) => { setShown(false); if (onClose) onClose(e); } }));
+    showAction && h(Button, { type: size === 's' ? 'link' : tone === 'accent' ? 'primary' : 'secondary', size: 's', label: actionLabel, onClick: onAction, className: 'emcd-promo__action' })),
+  showClose && !center && h(IconButton, { type: 'link', size: 's', label: closeLabel, className: 'emcd-promo__close', icon: h(Icon, { name: 'close' }), onClick: (e) => { setShown(false); if (onClose) onClose(e); } }));
 }
 
 /** Sidebar nav item (служебный `_Sidebar nav item`, 30.11 — перенос 1:1 legacy DS Web «Sidebar item») — пункт Sidebar layout="full": 36, иконка icon/nav 24 в рамке 32, подпись label/lg,
@@ -1580,7 +1582,7 @@ export function Sheet({ open = true, title, showGrabber = true, showClose = true
     (title != null || showClose || headerActions) && h('div', { className: 'emcd-sheet__header' },
       h('h2', { id, className: 'emcd-sheet__title' }, title),
       headerActions && h('div', { className: 'emcd-sheet__actions' }, headerActions),
-      showClose && h(IconButton, { type: 'ghost', size: 'm', label: closeLabel, icon: h(Icon, { name: 'close' }), onClick: onClose, className: 'emcd-sheet__close' })),
+      showClose && h(IconButton, { type: 'link', size: 'm', label: closeLabel, icon: h(Icon, { name: 'close' }), onClick: onClose, className: 'emcd-sheet__close' })),
     h('div', { className: 'emcd-sheet__body' }, children),
     footer && h('div', { className: 'emcd-sheet__footer' }, footer));
   return scrim ? h('div', { className: 'emcd-sheet-scrim', onClick: (e) => { if (e.target === e.currentTarget && onClose) onClose(e); } }, panel) : panel;
@@ -1591,7 +1593,7 @@ export function TopBar({ platform = 'mobile-web', level = 'root', title, onBack,
   if (level === 'inner') {
     // Level=Inner (20.11): вложенный экран — «Назад» · заголовок по центру · место под одно действие (держит заголовок по центру)
     return h('header', { className: cx('emcd-top-bar', 'emcd-top-bar--inner', className), 'data-platform-variant': platform, ...rest },
-      h(IconButton, { type: 'ghost', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: onBack, className: 'emcd-top-bar__back' }),
+      h(IconButton, { type: 'link', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: onBack, className: 'emcd-top-bar__back' }),
       h('h1', { className: 'emcd-top-bar__title' }, title),
       h('div', { className: 'emcd-top-bar__slot' }, action));
   }
@@ -1612,7 +1614,7 @@ export function TopBar({ platform = 'mobile-web', level = 'root', title, onBack,
       h('span', { className: 'emcd-top-bar__name' }, account), h(Icon, { name: 'chevron-down', size: 'sm' })),
     showBalance && balance != null && h('button', { type: 'button', className: 'emcd-top-bar__balance', onClick: onBalance, 'aria-label': `Баланс ${balance}${cents ?? ''}` },
       h('span', { className: 'emcd-top-bar__amount' }, balance, cents != null && h('span', { className: 'emcd-top-bar__cents' }, cents)), h(Icon, { name: 'chevron-down', size: 'sm' })),
-    h(IconButton, { type: 'ghost', size: 'm', label: menuLabel, className: 'emcd-top-bar__menu', icon: h(Icon, { name: 'menu' }), onClick: onMenu }));
+    h(IconButton, { type: 'link', size: 'm', label: menuLabel, className: 'emcd-top-bar__menu', icon: h(Icon, { name: 'menu' }), onClick: onMenu }));
 }
 
 const SUMMARY = [{ tone: 'danger', label: 'Отключённые' }, { tone: 'warning', label: 'Нестабильные' }, { tone: 'neutral', label: 'Активные' }];
@@ -1626,7 +1628,7 @@ export function StatusSummary({ layout = 'column', offline, unstable, active, it
       ? h(StatCard, { key: i, tone: 'neutral', align: 'center', delta: false, skeleton: true, className: 'emcd-status-summary__tile' })
       : h(StatCard, { key: i, tone: it.tone, align: 'center', label: it.label, value: it.value, delta: false, info: false,
       link: true, linkLabel: `${it.label}, ${it.value ?? ''}`.replace(/, $/, ''), onLink: (e) => { if (onItem) onItem(it, e); }, className: 'emcd-status-summary__tile' }))),
-    layout === 'row' && showAllLink && h(Button, { type: 'text', size: 's', label: allLinkLabel, iconRight: h(Icon, { name: 'chevron-right', size: 'sm' }), onClick: onAllLink, className: 'emcd-status-summary__all' }));
+    layout === 'row' && showAllLink && h(Button, { type: 'link', size: 's', label: allLinkLabel, iconRight: h(Icon, { name: 'chevron-right', size: 'sm' }), onClick: onAllLink, className: 'emcd-status-summary__all' }));
 }
 
 /** Promo carousel (draft) — промо внизу мобильного дашборда: слайды (Promo card M, ширина 311, следующая подглядывает) с прокруткой scroll-snap + Page indicator, синхронный с прокруткой.
@@ -1817,12 +1819,12 @@ export function TooltipTour({ placement = 'top', tone = 'neutral', title, descri
     onKeyDown: (e) => { if (e.key === 'Escape') { const f = onSkip ?? onClose; if (f) { e.stopPropagation(); f(e); } } }, ...rest },
   showStep && h('span', { className: 'emcd-tour__step' }, stepLabel ?? `Шаг ${step} из ${total}`),
   h('div', { className: 'emcd-tour__header' }, h('p', { id: id + '-t', className: 'emcd-tour__title' }, title),
-    showClose && h(IconButton, { type: 'ghost', size: 's', label: closeLabel, className: 'emcd-tour__close', icon: CLOSE, onClick: onClose })),
+    showClose && h(IconButton, { type: 'link', size: 's', label: closeLabel, className: 'emcd-tour__close', icon: CLOSE, onClick: onClose })),
   description != null && h('p', { className: 'emcd-tour__desc' }, description),
   showMedia && h('div', { className: 'emcd-tour__media' }, media),
   h('div', { className: 'emcd-tour__footer' },
     showProgress && h(PageIndicator, { count: total, selected: step, label: 'Шаг', className: 'emcd-tour__progress' }),
-    showSkip && !last && h(Button, { type: 'text', size: 's', label: skipLabel, onClick: onSkip }),
+    showSkip && !last && h(Button, { type: 'link', size: 's', label: skipLabel, onClick: onSkip }),
     h('span', { className: 'emcd-tour__spacer' }),
     h(Button, { type: 'secondary', size: 's', label: last ? doneLabel : nextLabel, onClick: onNext })),
   TIP_ARROW);
@@ -1964,7 +1966,7 @@ export function ProfileBlock({ login, initials, avatarSrc, showInfo = true, info
     showSecurity && security && h('div', { className: 'emcd-profile__section' }, lab(securityLabel, true, security.onClick), h(Badge, { size: 'm', tone: security.tone ?? 'danger', label: security.label })),
     lastLogin != null && h('div', { className: 'emcd-profile__section' }, lab(lastLoginLabel, true, onLastLogin), h('span', { className: 'emcd-profile__value' }, lastLogin)),
     showAddress && address != null && h(Input, { size: 'l', labelPosition: 'above', state: 'readonly', label: addressLabel, value: address, readOnly: true,
-      trailing: h(IconButton, { type: 'ghost', size: 's', label: copyLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopy }) }));
+      trailing: h(IconButton, { type: 'link', size: 's', label: copyLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopy }) }));
 }
 
 /** Authorization widget (draft, виджет; Figma «Authorization widget», 1:1 по составу Geometria «AuthorizationWidget») — вход, регистрация и сброс пароля в Web, карточка по центру экрана.
@@ -1989,8 +1991,8 @@ export function AuthorizationWidget({ type, defaultType = 'sign-in', onTypeChang
   const actions = [h(Button, { key: 's', type: 'primary', size: 'xl', htmlType: 'submit', label: submit, className: 'emcd-auth__wide' })];
   if (!reset && showExternalLogin) actions.push(h('div', { key: 'a', className: 'emcd-auth__alt' }, h(Divider, { label: true, labelText: dividerLabel }),
     h(Button, { type: 'tertiary', size: 'xl', label: externalLabel, onClick: onExternalLogin, className: 'emcd-auth__wide' })));
-  if (cur === 'sign-in') actions.push(h(Button, { key: 'f', type: 'text', size: 'xl', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur('reset-password', e); } }));
-  if (reset && showResend) actions.push(h(Button, { key: 'r', type: 'text', size: 'xl', label: resendLabel, onClick: onResend }));
+  if (cur === 'sign-in') actions.push(h(Button, { key: 'f', type: 'link', size: 'xl', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur('reset-password', e); } }));
+  if (reset && showResend) actions.push(h(Button, { key: 'r', type: 'link', size: 'xl', label: resendLabel, onClick: onResend }));
   return h('form', { className: cx('emcd-auth', reset && 'emcd-auth--reset', className), noValidate: true, onSubmit: (e) => { e.preventDefault(); if (onSubmit) onSubmit(e, cur); }, ...rest },
     reset ? [
       h(IconButton, { key: 'b', type: 'tertiary', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: (e) => { if (onBack) onBack(e); setCur('sign-in', e); }, className: 'emcd-auth__back' }),
@@ -2005,9 +2007,50 @@ export function AuthorizationWidget({ type, defaultType = 'sign-in', onTypeChang
     h('div', { className: 'emcd-auth__actions' }, actions));
 }
 
+/** Table summary bar (draft, виджет; Мониторинг «Главная», 1:1 по составу 02.12) — итог под таблицей: слева label (Label/MD text/tertiary) + total, справа статусы — Legend item
+ *  с маркером Bar статусного цвета и значением. statuses: [{ tone: 'danger'|'warning'|'success'|'neutral', label, value }] (нет значения — «—»); showStatuses. */
+export function TableSummaryBar({ label = 'Всего устройств', total, statuses = [], showStatuses = true, className, ...rest }) {
+  return h('div', { role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, className: cx('emcd-tsb', className), ...rest },
+    h('div', { className: 'emcd-tsb__total' }, h('span', { className: 'emcd-tsb__label' }, label), h('span', { className: 'emcd-tsb__value' }, total)),
+    showStatuses && statuses.length > 0 && h('ul', { className: 'emcd-tsb__statuses' }, statuses.map((st, i) => h('li', { key: i },
+      h(LegendItem, { marker: 'bar', tone: st.tone, label: st.label, value: st.value ?? '—', showValue: true })))));
+}
+
+/** Stat strip (draft, виджет; WL B2C «Статистика», 1:1 по составу 02.12) — 2–4 показателя в ряд на равной ширине: label (Label/LG text/secondary), value (Heading/LG),
+ *  caption (Label/MD text/tertiary: ≈ фиат, пояснение). stats: [{ label, value, caption }]; showCaptions; showDivider — Divider Vertical перед последним (итоговым) показателем. */
+export function StatStrip({ stats = [], showCaptions = true, showDivider = true, label, className, ...rest }) {
+  const list = stats.slice(0, 4);
+  const stat = (st, i) => h('div', { key: 's' + i, className: 'emcd-stat-strip__stat' }, h('span', { className: 'emcd-stat-strip__label' }, st.label),
+    h('div', { className: 'emcd-stat-strip__body' }, h('span', { className: 'emcd-stat-strip__value' }, st.value),
+      showCaptions && st.caption != null && h('span', { className: 'emcd-stat-strip__caption' }, st.caption)));
+  return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-stat-strip', className), ...rest },
+    list.flatMap((st, i) => (showDivider && list.length > 1 && i === list.length - 1 ? [h(Divider, { key: 'd', orientation: 'vertical', className: 'emcd-stat-strip__divider' }), stat(st, i)] : [stat(st, i)])));
+}
+
+/** Fleet summary (draft, виджет; Мониторинг «Главная» — «Устройства» и «Мощность», 1:1 по составу 02.12). Три числа в ряд (metrics: [{ label, value, unit }]: Label/MD text/tertiary,
+ *  Heading/XL, единица text/tertiary) и под ними: type='statuses' — Status bar (caption, segments — как у StatusBar); type='capacity' — полоса занятости (control/track + used data/5,
+ *  radius/xs, высота 16): capacity = { caption: 'Мощность', used, total, usedLabel, restLabel, usedInfo, restInfo } — легенда «Используемая / Остаток» с «i» (пояснение в title). */
+export function FleetSummary({ type = 'statuses', metrics = [], caption, segments = [], capacity = {}, label, className, ...rest }) {
+  const c = { caption: 'Мощность', usedLabel: 'Используемая', restLabel: 'Остаток', ...capacity };
+  const share = Number(c.total) > 0 ? Math.min(1, Math.max(0, Number(c.used) / Number(c.total))) : 0;
+  const info = (text, k) => h('span', { key: k, className: 'emcd-fleet__info', role: 'img', 'aria-label': text || 'Пояснение', title: text || undefined }, h(Icon, { name: 'info', size: 'sm' }));
+  return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-fleet', className), 'data-type': type, ...rest },
+    h('div', { className: 'emcd-fleet__metrics' }, metrics.slice(0, 3).map((m, i) => h('div', { key: i, className: 'emcd-fleet__metric' },
+      h('span', { className: 'emcd-fleet__label' }, m.label),
+      h('span', { className: 'emcd-fleet__value' }, m.value, m.unit != null && h('span', { className: 'emcd-fleet__unit' }, m.unit))))),
+    type === 'capacity'
+      ? h('div', { className: 'emcd-fleet__capacity' },
+        c.caption != null && h('p', { className: 'emcd-fleet__caption' }, c.caption),
+        h('div', { className: 'emcd-fleet__track', role: 'img', 'aria-label': `${c.usedLabel} ${Math.round(share * 100)} %` }, h('span', { className: 'emcd-fleet__used', style: { width: share * 100 + '%' } })),
+        h('ul', { className: 'emcd-fleet__legend' },
+          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5 }), h('span', { className: 'emcd-fleet__item-label' }, c.usedLabel), info(c.usedInfo)),
+          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral' }), h('span', { className: 'emcd-fleet__item-label' }, c.restLabel), info(c.restInfo))))
+      : h(StatusBar, { caption, segments }));
+}
+
 export const components = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal,
   Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented,
   ListItem, Transaction, MenuItem, Menu, Select, PasswordField,
   Icon, Coin, CoinStack, AvatarGroup, NavItem, KeyValueRow, Search, SelectCompact, DateRangeField, DateCell, Calendar, DateRangePanel, PageIndicator, LegendSwatch, LegendItem, ChartMetric,
   TableHeaderCell, TableCell, TableRow, Table, PromoCard, Sidebar, ChartCrosshair, ChartTooltip, ChartPlot, ChartCard, TopBar, StatusSummary, PromoCarousel, ActionBar,
-  FloatingButton, TabBarItem, TabBar, TabBarDeprecated, SidebarNavItem, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, Sheet, ChartGauge, ChartAxis, TooltipTour };
+  FloatingButton, TabBarItem, TabBar, TabBarDeprecated, SidebarNavItem, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, TableSummaryBar, StatStrip, FleetSummary, Sheet, ChartGauge, ChartAxis, TooltipTour };

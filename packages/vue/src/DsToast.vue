@@ -39,7 +39,7 @@ onBeforeUnmount(() => clearTimeout(tm));
     <span v-if="icon" class="emcd-toast__snack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle v-if="(SNACK[tone] || SNACK.info)[1]" cx="12" cy="12" r="9"/><path :d="(SNACK[tone] || SNACK.info)[0]"/></svg></span>
     <p class="emcd-toast__title">{{ title }}</p>
     <slot />
-    <slot v-if="actions || $slots.actions" name="actions"><DsButton type="text" size="m" :label="actionLabel" class="emcd-toast__snack-action" @click="emit('action')" /></slot>
+    <slot v-if="actions || $slots.actions" name="actions"><DsButton type="link" size="m" :label="actionLabel" class="emcd-toast__snack-action" @click="emit('action')" /></slot>
   </div>
   <div v-else-if="open ?? shown" :role="tone === 'danger' ? 'alert' : 'status'" :aria-live="tone === 'danger' ? 'assertive' : 'polite'"
     :class="['emcd-toast', layout === 'informer' && 'emcd-toast--informer', tone !== 'info' && `emcd-toast--${tone}`, layout === 'informer' && safeArea && 'emcd-toast--safe-area']"
@@ -55,7 +55,7 @@ onBeforeUnmount(() => clearTimeout(tm));
     </div>
     <div v-if="close || (layout !== 'informer' && timer)" class="emcd-toast__tools">
       <svg v-if="layout !== 'informer' && timer" class="emcd-toast__timer" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="6"/></svg>
-      <DsIconButton v-if="close" type="ghost" size="s" :label="closeLabel" class="emcd-toast__close" @click="hide">
+      <DsIconButton v-if="close" type="link" size="s" :label="closeLabel" class="emcd-toast__close" @click="hide">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </DsIconButton>
     </div>

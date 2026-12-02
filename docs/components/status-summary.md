@@ -6,7 +6,7 @@
 ## 1. Identity
 - Набор: `Status summary`. Status: beta. Level: organism.
 - Figma: Components, страница «Status summary» (`2309:3033`), набор `2309:3299`. Платформы: Web, Mobile web, iOS, Android.
-- Страница «Status summary», конструкция (`docs/patterns.md`, раздел 0.2). Вложены Stat card (3 на вариант) и Button Text «Все воркеры» (Layout=Row). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
+- Страница «Status summary», конструкция (`docs/patterns.md`, раздел 0.2). Вложены Stat card (3 на вариант) и Button Link «Все воркеры» (Layout=Row). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
 
 ## 2. Intent
 - Сводка воркеров по статусам: три плитки Stat card Align=Center — Отключённые · Нестабильные · Активные; плитка ведёт в «Воркеры» с фильтром.
@@ -24,13 +24,13 @@
 - Корень — вертикальный стек, зазор `space/12` / `space/8`; ширина образца числом (Column 160, Row 343).
 - `tiles` — плитки, зазор `space/8`: Column — колонкой, Row — рядом поровну.
 - `tile · Отключённые` — Stat card Tone=Danger (`status/danger/subtle`); `tile · Нестабильные` — Warning (`status/warning/subtle`); `tile · Активные` — Neutral (`surface/next`, обводка `border/subtle`, `border/width/default`). У всех `radius/container`, отступы `card/padding` / `space/32` / `space/4` (у Center боковые поля `space/4`).
-- `all link` — Button Text S «Все воркеры» со стрелкой: `radius/control-xs`, min-width `size/button/min`, зазор `space/4` (Row).
+- `all link` — Button Link S «Все воркеры» со стрелкой: `radius/control-xs`, min-width `size/button/min`, зазор `space/4` (Row).
 - Вложено: `Stat card` ×6, `Button` ×1.
 - Служебные слои (вариантов из 2): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент; интерактивны вложенные Stat card (стрелка Link) и Button.
-- Оси State нет: Hover / Pressed / Focus — у стрелки Stat card (Icon button XS) и Button Text.
+- Оси State нет: Hover / Pressed / Focus — у стрелки Stat card (Icon button XS) и Button Link.
 - Skeleton — через вложенные Stat card State=Skeleton (в коде `skeleton`).
 
 ## 5. Properties

@@ -1,11 +1,15 @@
-/* Status bar — 🟠 draft (Figma «🟠 Status bar», 21.11). Полоса статусов парка: подпись (label/sm text/tertiary), дорожка из сегментов (высота 8, радиус 4, зазор space/4; порядок Danger → Warning → Success → Neutral; ширина — доля), легенда «Status + число» (зазор space/16, внутри space/4). Между частями — space/12. */
+/* Status bar — 🟠 draft (Figma «🟠 Status bar», 02.12 — вид как в Мониторинге 1:1). Подпись — Label/MD Medium `text/tertiary`; дорожка — высота 16, сегменты `radius/xs`, зазор space/4
+   (порядок Danger → Warning → Success → Neutral, ширина — доля, минимум 8); легенда — Marker Bar M (8, полоска 2) + подпись Label/SM Medium `text/tertiary` + число Body/SM `text/primary`,
+   внутри пункта space/6, между пунктами space/24, перенос строк space/4. Между частями — space/12. */
 .emcd-status-bar { display: flex; flex-direction: column; gap: var(--space-12, 12px); min-width: 0; }
-.emcd-status-bar__caption { margin: 0; font: 400 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); }
-.emcd-status-bar__track { display: flex; gap: var(--space-4, 4px); height: 8px; }
-.emcd-status-bar__segment { flex: 1 1 0; min-width: 8px; border-radius: 4px; background: var(--status-neutral-solid); }
+.emcd-status-bar__caption { margin: 0; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-tertiary); }
+.emcd-status-bar__track { display: flex; gap: var(--space-4, 4px); height: 16px; }
+.emcd-status-bar__segment { flex: 1 1 0; min-width: 8px; border-radius: var(--radius-xs, 4px); background: var(--status-neutral-solid); }
 .emcd-status-bar__segment--danger { background: var(--status-danger-solid); }
 .emcd-status-bar__segment--warning { background: var(--status-warning-solid); }
 .emcd-status-bar__segment--success { background: var(--status-success-solid); }
-.emcd-status-bar__legend { display: flex; flex-wrap: wrap; gap: var(--space-4, 4px) var(--space-16, 16px); margin: 0; padding: 0; list-style: none; }
-.emcd-status-bar__item { display: inline-flex; align-items: center; gap: var(--space-4, 4px); }
-.emcd-status-bar__value { font: 400 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.emcd-status-bar__segment--neutral { background: var(--status-neutral-solid); }
+.emcd-status-bar__legend { display: flex; flex-wrap: wrap; gap: var(--space-4, 4px) var(--space-24, 24px); margin: 0; padding: 0; list-style: none; }
+.emcd-status-bar__item { display: inline-flex; align-items: center; gap: var(--space-6, 6px); }
+.emcd-status-bar__label { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); }
+.emcd-status-bar__value { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }

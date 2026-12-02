@@ -65,7 +65,7 @@
         div('demo-web__header',
           h(E.Tabs, { size: 'page', label: 'Разделы майнинга', defaultValue: tab, className: 'demo-web__tabs',
             items: ['Дашборд', 'Воркеры', 'История', 'Настройки', 'Калькулятор', 'Watcher-link'].map(function (l) { return { value: l, label: l }; }) }),
-          h(E.Button, { type: 'text', size: 'l', label: 'Подключить', iconLeft: h(E.Icon, { name: 'plus' }), className: 'demo-web__action' })),
+          h(E.Button, { type: 'link', size: 'l', label: 'Подключить', iconLeft: h(E.Icon, { name: 'plus' }), className: 'demo-web__action' })),
         h('div', { className: 'demo-web__content', 'aria-busy': LOADING || undefined }, props.children)));
   }
 
@@ -113,7 +113,7 @@
               div('demo-fact', h(E.Coin, { coin: 'kas', size: 's', skeleton: LOADING }), text('demo-fact__key', 'KAS'), val('demo-fact__val', '$0.07', 40), val('demo-delta demo-delta--down', '−3.61 %', 48)),
               div('demo-fact', text('demo-fact__key', 'Дневной доход'), val('demo-fact__val', '0.2243 KAS', 80), text('demo-fact__key', 'за 1 TH/s')),
               div('demo-fact', text('demo-fact__key', 'Сложность сети'), val('demo-fact__val', '61.18 P', 56), val('demo-delta demo-delta--up', '+0.23 %', 48),
-                h(E.IconButton, { type: 'ghost', size: 's', label: 'Открыть в эксплорере', icon: h(E.Icon, { name: 'arrow-new-tab' }) })),
+                h(E.IconButton, { type: 'link', size: 's', label: 'Открыть в эксплорере', icon: h(E.Icon, { name: 'arrow-new-tab' }) })),
               div('demo-fact', text('demo-fact__key', 'Блоков до пересчёта'), val('demo-fact__val', '248', 32), val('demo-fact__key', '~1 д 11 ч 3 м', 88))))),
         div('demo-chart-row', chartCard(false), h(E.StatusSummary, { layout: 'column', offline: 9, unstable: 1, active: 40, skeleton: LOADING, className: 'demo-chart-row__summary' }))));
   }
@@ -146,7 +146,7 @@
               { value: 'on', label: 'Активные', counter: 2, statusDot: true, statusTone: 'success' },
               { value: 'unst', label: 'Нестабильные', counter: 1, statusDot: true, statusTone: 'warning' },
               { value: 'off', label: 'Отключённые', counter: 1, statusDot: true, statusTone: 'danger' }] }),
-            h(E.Button, { type: 'text', size: 'l', label: 'Создать группу', iconLeft: h(E.Icon, { name: 'folder-add' }) })),
+            h(E.Button, { type: 'link', size: 'l', label: 'Создать группу', iconLeft: h(E.Icon, { name: 'folder-add' }) })),
           h(E.Search, { size: 'm', text: 'Поиск воркеров' }),
           h(E.Table, { label: 'Воркеры', density: 'regular', columns: cols, rows: WORKERS, defaultSort: { key: 'name', dir: 'descending' } }))));
   }
@@ -207,7 +207,7 @@
           trailing: div('demo-two demo-two--end', val('demo-two__p', '$0.07', 40), val('demo-delta demo-delta--down', '−3.61 %', 48)) }),
         h(E.ListItem, { size: 'm', showDescription: false, divider: true, label: 'Дневной доход', trailing: div('demo-two demo-two--end', val('demo-two__p', '0.2243 KAS', 80), text('demo-two__s', 'за 1 TH/s')) }),
         h(E.ListItem, { size: 'm', showDescription: false, divider: true, label: 'Сложность сети', trailing: div('demo-fact',
-          h(E.IconButton, { type: 'ghost', size: 's', label: 'Открыть в эксплорере', icon: h(E.Icon, { name: 'arrow-new-tab' }) }),
+          h(E.IconButton, { type: 'link', size: 's', label: 'Открыть в эксплорере', icon: h(E.Icon, { name: 'arrow-new-tab' }) }),
           div('demo-two demo-two--end', val('demo-two__p', '61.18 P', 56), val('demo-delta demo-delta--up', '+0.23 %', 48))) }),
         h(E.ListItem, { size: 'm', showDescription: false, label: 'Блоков до пересчёта', trailing: div('demo-two demo-two--end', val('demo-two__p', '248', 32), val('demo-two__s', '~1 д 11 ч 3 м', 88)) })),
       chartCard(true),
@@ -372,8 +372,8 @@
           div('demo-two', text('demo-link__text', l.access), l.export && text('demo-two__s', 'С выгрузкой')),
           div('demo-link__actions',
             h(E.Toggle, { status: l.on, inputProps: { 'aria-label': 'Ссылка «' + l.name + '» активна' } }),
-            h(E.IconButton, { type: 'ghost', size: 's', label: 'Скопировать ссылку', icon: h(E.Icon, { name: 'link' }) }),
-            h(E.IconButton, { type: 'ghost', size: 's', label: 'Ещё', icon: h(E.Icon, { name: 'more-horizontal' }) })));
+            h(E.IconButton, { type: 'link', size: 's', label: 'Скопировать ссылку', icon: h(E.Icon, { name: 'link' }) }),
+            h(E.IconButton, { type: 'link', size: 's', label: 'Ещё', icon: h(E.Icon, { name: 'more-horizontal' }) })));
       })));
   }
 
@@ -400,7 +400,7 @@
           return h(F, { key: r.id }, h(E.Divider, null),
             div('demo-notify__row',
               div('demo-two', text('demo-notify__label', h('span', { id: 'row-' + r.id }, r.label)),
-                r.desc && div('demo-notify__desc', text('demo-two__s', r.desc), h(E.Button, { type: 'text', size: 'xs', label: r.action }))),
+                r.desc && div('demo-notify__desc', text('demo-two__s', r.desc), h(E.Button, { type: 'link', size: 'xs', label: r.action }))),
               cell(r, 'mail'), cell(r, 'tg')));
         })));
   }
@@ -408,7 +408,7 @@
   // ───────── История → Выплаты (patterns 3.6a) ─────────
   // те же строки, что «Начисления» (HISTORY), + направление выплаты
   var PAY_DIRS = ['На EMCD wallet', 'На внешний кошелёк', 'На внешний кошелёк', 'На EMCD wallet', 'На EMCD wallet'];
-  var explorer = function (size) { return h(E.Button, { type: 'text', size: size, label: 'В Explorer', iconRight: h(E.Icon, { name: 'arrow-new-tab' }) }); };
+  var explorer = function (size) { return h(E.Button, { type: 'link', size: size, label: 'В Explorer', iconRight: h(E.Icon, { name: 'arrow-new-tab' }) }); };
   function WebPayouts() {
     var cols = [
       { key: 'date', label: 'Дата и время', width: '24%', render: function (r) { return twoLines(r.date, r.time); } },
@@ -469,8 +469,8 @@
         return h(E.Card, { key: i, padding: 'l', className: 'demo-link demo-link--mw' + (l.on ? '' : ' demo-link--off') },
           div('demo-link__top',
             div('demo-two demo-grow', text('demo-link__name', l.name), text('demo-two__s', l.created)),
-            h(E.IconButton, { type: 'ghost', size: 's', label: 'Скопировать ссылку', icon: h(E.Icon, { name: 'link' }) }),
-            h(E.IconButton, { type: 'ghost', size: 's', label: 'Ещё', icon: h(E.Icon, { name: 'more-horizontal' }) })),
+            h(E.IconButton, { type: 'link', size: 's', label: 'Скопировать ссылку', icon: h(E.Icon, { name: 'link' }) }),
+            h(E.IconButton, { type: 'link', size: 's', label: 'Ещё', icon: h(E.Icon, { name: 'more-horizontal' }) })),
           div('demo-link__account', text('demo-link__text', l.account), l.main && h(E.Badge, { size: 's', label: 'Основной' })),
           div('demo-two', text('demo-link__text', l.access), l.export && text('demo-two__s', 'С выгрузкой')),
           div('demo-link__term', text('demo-link__text', l.until), l.pct != null && h(E.Progress, { size: 's', tone: l.tone, percent: l.pct, label: 'Срок ссылки', showLabel: false })));
@@ -660,8 +660,8 @@
     var card = function (name, access) {
       return h(E.Card, { key: name, padding: 'm', border: true, className: 'demo-wl-card' },
         div('demo-wl-card__top', text('demo-wl-card__name', name),
-          h(E.IconButton, { type: 'ghost', size: 's', label: 'Скопировать ссылку', icon: h(E.Icon, { name: 'link' }) }),
-          h(E.IconButton, { type: 'ghost', size: 's', label: 'Ещё', icon: h(E.Icon, { name: 'more-horizontal' }) })),
+          h(E.IconButton, { type: 'link', size: 's', label: 'Скопировать ссылку', icon: h(E.Icon, { name: 'link' }) }),
+          h(E.IconButton, { type: 'link', size: 's', label: 'Ещё', icon: h(E.Icon, { name: 'more-horizontal' }) })),
         field('Аккаунт', 'rruuff', 'Основной'), field('Создан', '10 декабря 2025'), field('Выгрузка', access), field('Срок действия', 'до 15 января'));
     };
     return h(AppShell, { tabs: true, over: h(E.FloatingButton, { layout: 'extended', size: 'm', label: 'Создать Watcher link', className: 'demo-app__fab' }) },
@@ -744,7 +744,7 @@
               div('demo-pm__legend', h(E.Status, { tone: 'info', label: 'Используемая' }), h(E.Status, { tone: 'neutral', label: 'Остаток' }))))),
         div('demo-pm__grid2', monChart('Средний хешрейт площадок', '100', 'TH/s', 'Хешрейт', MON_H, [0, 30, 60, 90, 120], true), monChart('Средняя температура площадок', '71.5', '°C', 'Температура', MON_T, [0, 20, 40, 60, 80]))),
       div('demo-pm__section',
-        h(E.SectionHeader, { size: 'l', level: 2, title: 'Площадки', trailing: h(E.Button, { type: 'text', size: 'm', label: 'К площадкам' }) }),
+        h(E.SectionHeader, { size: 'l', level: 2, title: 'Площадки', trailing: h(E.Button, { type: 'link', size: 'm', label: 'К площадкам' }) }),
         h(E.Card, { padding: 'l', className: 'demo-pm__table-card' },
           div('demo-pm__filters', h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Площадка', defaultValue: 'all', options: [{ value: 'all', label: 'Все площадки' }], className: 'demo-pm__select' }), periodChips('s')),
           h(E.Table, { label: 'Площадки', columns: [
@@ -754,7 +754,7 @@
             { key: 'op', label: 'Оператор', render: function (o) { return o.r[6]; } },
             { key: 'a', label: '', align: 'end', width: 80, render: function () { return h(E.IconButton, { type: 'tertiary', size: 's', label: 'Ещё', icon: h(E.Icon, { name: 'more-horizontal' }) }); } }], rows: SITES }))),
       div('demo-pm__section',
-        h(E.SectionHeader, { size: 'l', level: 2, title: 'Устройства', trailing: h(E.Button, { type: 'text', size: 'm', label: 'К устройствам' }) }),
+        h(E.SectionHeader, { size: 'l', level: 2, title: 'Устройства', trailing: h(E.Button, { type: 'link', size: 'm', label: 'К устройствам' }) }),
         h(E.Card, { padding: 'l', className: 'demo-pm__table-card' },
           div('demo-pm__filters', h(E.Tabs, { size: 'm', label: 'Статус устройств', defaultValue: 'a', items: [{ value: 'a', label: 'Активные', counter: 55 }, { value: 'w', label: 'Ожидание', counter: 12 }] }),
             div('demo-pm__legend demo-push', text('demo-caption', 'Всего устройств'), text('demo-pm__val', '120'), h(E.Status, { tone: 'danger', label: 'Сбой 2' }), h(E.Status, { tone: 'warning', label: 'Риск 3' }), h(E.Status, { tone: 'success', label: 'Норма —' }), h(E.Status, { tone: 'neutral', label: 'Выкл 12' }))),
@@ -776,7 +776,7 @@
             h(E.IconButton, { type: 'tertiary', size: 'm', label: 'Edit columns', icon: h(E.Icon, { name: 'edit' }) }), h(E.IconButton, { type: 'tertiary', size: 'm', label: 'Filters', icon: h(E.Icon, { name: 'filter' }) }),
             h(E.SelectCompact, { label: 'Coins', text: 'All coins', showLeading: false, options: [{ value: 'all', label: 'All coins' }] }))),
         h(E.Table, { label: 'Users', density: 'regular', rows: USERS, columns: [
-          { key: 'id', label: 'ID', width: 200, th: { selectAll: true, selectStatus: 'indeterminate', selectLabel: 'Select all' }, render: function (o) { return div('demo-pm__id', h(E.Checkbox, { status: o.r[4] ? 'on' : 'off', label: 'Select', className: 'demo-pm__row-check' }), h(E.Avatar, { size: 'xs', type: 'icon' }), text('demo-pm__val', 'ed9bf26b…'), h(E.IconButton, { type: 'ghost', size: 'xs', label: 'Copy ID', icon: h(E.Icon, { name: 'copy' }) })); } },
+          { key: 'id', label: 'ID', width: 200, th: { selectAll: true, selectStatus: 'indeterminate', selectLabel: 'Select all' }, render: function (o) { return div('demo-pm__id', h(E.Checkbox, { status: o.r[4] ? 'on' : 'off', label: 'Select', className: 'demo-pm__row-check' }), h(E.Avatar, { size: 'xs', type: 'icon' }), text('demo-pm__val', 'ed9bf26b…'), h(E.IconButton, { type: 'link', size: 'xs', label: 'Copy ID', icon: h(E.Icon, { name: 'copy' }) })); } },
           { key: 'u', label: 'User', width: 200, render: function () { return twoLines('maksimhulapovtlvt', 'maksimhulapovtlvt@yandex.ru'); } },
           { key: 'c', label: 'Coins', width: 110, render: function (o) { return h(E.CoinStack, { coins: COINS.slice(0, o.r[2]), size: 's', count: o.r[2], more: o.r[1] ? '+' + o.r[1] : undefined, showMore: !!o.r[1] }); } },
           { key: 'h24', label: '24h hashrate', align: 'end', width: 120, render: function () { return num('9 552', 'TH/s'); } }, { key: 'hc', label: 'Current hashrate', align: 'end', width: 140, render: function () { return num('9 552', 'TH/s'); } },

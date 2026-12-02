@@ -63,7 +63,7 @@ const onEsc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); emit('clos
       <DsCalendar v-model:month="view" mode="range" plain :months="months" :model-value="r" :today="t" :min="min" :max="max" :is-date-disabled="isDateDisabled" :locale="locale" :week-start="weekStart" @update:model-value="onCal" />
       <div class="emcd-date-panel__footer">
         <DsButton v-if="showToday" type="tertiary" size="s" :label="todayLabel" class="emcd-date-panel__today" @click="toToday" />
-        <DsButton v-if="showReset" type="text" size="s" :label="resetLabel" class="emcd-date-panel__reset" :disabled="!r.from && !r.to" @click="reset" />
+        <DsButton v-if="showReset" type="link" size="s" :label="resetLabel" class="emcd-date-panel__reset" :disabled="!r.from && !r.to" @click="reset" />
         <DsButton type="primary" size="s" :label="applyLabel" :disabled="!(r.from && r.to)" @click="emit('apply', r)" />
       </div>
     </div>

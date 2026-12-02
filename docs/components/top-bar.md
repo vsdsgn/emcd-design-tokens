@@ -15,10 +15,10 @@
 - Правило выбора варианта:
   - Platform: Mobile web — мобильный веб пула; App — приложение (iOS / Android). Размеры одинаковые: высота 56, поля `space/8` / `space/16`.
   - Level: Root — корневой экран раздела; Inner — вложенный экран, куда пришли из раздела.
-  - Mobile web · Root: слот Logo (по умолчанию Brand logo · Brand=EMCD, Type=Mark, 24) → аккаунт (имя + шеврон) → баланс (Show balance, копейки `text/tertiary`) → Icon button Ghost M «Меню» в конце; зазор `space/12`.
+  - Mobile web · Root: слот Logo (по умолчанию Brand logo · Brand=EMCD, Type=Mark, 24) → аккаунт (имя + шеврон) → баланс (Show balance, копейки `text/tertiary`) → Icon button Link M «Меню» в конце; зазор `space/12`.
   - App · Root: Select compact аккаунта (без leading) в начале → в конце Select compact монеты (leading — Coin stack) и Icon button Tertiary M «+» («Подключить»); без логотипа, баланса и меню; зазор `space/8`.
-  - Inner (обе Platform): Icon button Ghost M «Назад» (`chevron-left`) → Title по центру (Label/LG Medium, одна строка) → место 40 под одно действие; зазор `space/8`.
-  - Show action (Inner): Off по умолчанию; On — одно действие экрана, Icon button Ghost M. Место 40 справа остаётся и при Off — заголовок всегда по центру.
+  - Inner (обе Platform): Icon button Link M «Назад» (`chevron-left`) → Title по центру (Label/LG Medium, одна строка) → место 40 под одно действие; зазор `space/8`.
+  - Show action (Inner): Off по умолчанию; On — одно действие экрана, Icon button Link M. Место 40 справа остаётся и при Off — заголовок всегда по центру.
   - Show balance (Mobile web · Root): On по умолчанию.
 - Не делаем: Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; заголовок в две строки; логотип, баланс или «Меню» на App; «Назад» на корневом экране.
 
@@ -27,11 +27,11 @@
 - Слот `Logo` (Mobile web · Root) — Logo EMCD Mono 24.
 - `account` — Mobile web: кнопка-текст, `account name` (`type/label/lg`, Medium, `text/primary`) + шеврон 16, зазор `space/4`; App: Select compact (`size/row/compact`, `action/secondary/default`, `radius/control-sm`, max-width `size/select-compact/max`, отступ `space/8`).
 - `balance` — сумма `type/label/lg`, `text/primary` + `cents` (`text/tertiary`) + шеврон, зазор `space/4`.
-- `menu` — Icon button Ghost M (`control/height/md`, `radius/control`), прижат к концу.
+- `menu` — Icon button Link M (`control/height/md`, `radius/control`), прижат к концу.
 - `end` (App · Root, зазор `space/8`): `coin` — Select compact с Coin stack (те же токены, что у `account` App); `add` — Icon button Tertiary M (`action/secondary/default`, `control/height/md`, `radius/control`).
-- `back` — Icon button Ghost M (`control/height/md`, `radius/control`).
+- `back` — Icon button Link M (`control/height/md`, `radius/control`).
 - `title` — `type/label/lg`, Medium, `text/primary`, по центру, занимает остаток ширины.
-- `action` — место `control/height/md` (40) под Icon button Ghost M (Show action).
+- `action` — место `control/height/md` (40) под Icon button Link M (Show action).
 - Вложено: `Logo` ×1, иконки ×2, `Icon button` ×6, `Select compact` ×2.
 - Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 

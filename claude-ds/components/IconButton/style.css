@@ -3,11 +3,16 @@
 .emcd-icon-btn svg { width: 20px; height: 20px; }
 .emcd-icon-btn.emcd-btn--s svg, .emcd-icon-btn.emcd-btn--xs svg { width: 16px; height: 16px; }
 .emcd-icon-btn.emcd-btn--l svg { width: 24px; height: 24px; }
-/* Ghost — нейтральная, без подложки; подложка появляется слоем состояний на Hover / Pressed */
-.emcd-btn--ghost { --bg: transparent; --fg: var(--text-primary); }
-/* Text в иконочной кнопке — без подложки, цветом; квадрат и зона нажатия сохраняются */
-.emcd-icon-btn.emcd-btn--text { height: var(--h); padding: 0; }
-.emcd-icon-btn.emcd-btn--text:hover { text-decoration: none; }
+/* Цвет иконки (30.11): Primary — на заливке; Secondary — Default icon/primary · Accent icon/accent · Danger icon/danger; Tertiary — icon/primary. */
+.emcd-icon-btn.emcd-btn--secondary, .emcd-icon-btn.emcd-btn--tertiary { --fg: var(--icon-primary, var(--text-primary)); }
+.emcd-icon-btn.emcd-btn--secondary.emcd-btn--accent { --fg: var(--icon-accent, var(--text-accent)); }
+.emcd-icon-btn.emcd-btn--secondary.emcd-btn--danger { --fg: var(--icon-danger, var(--text-danger)); }
+/* Link (бывший Ghost) — самый частый: без подложки, нейтральная иконка icon/primary (Danger — icon/danger); подложка — только слоем состояний на Hover / Pressed; квадрат и зона нажатия сохраняются. */
+.emcd-icon-btn.emcd-btn--link { --fg: var(--icon-primary, var(--text-primary)); height: var(--h); padding: 0; }
+.emcd-icon-btn.emcd-btn--link.emcd-btn--danger { --fg: var(--icon-danger, var(--text-danger)); }
+.emcd-icon-btn.emcd-btn--link::before { display: block; }
+.emcd-icon-btn.emcd-btn--link:hover, .emcd-icon-btn.emcd-btn--link:active { color: var(--fg); }
+.emcd-icon-btn.emcd-btn--link:active { transform: scale(var(--motion-scale-press, 0.96)); }
 /* Тултип с Label — только Web (точный указатель); в приложении подпись — через aria-label.
    На наведении ::after (зона нажатия) становится тултипом — указатель уже над кнопкой. */
 @media (hover: hover) and (pointer: fine) {
@@ -18,3 +23,4 @@
     background: var(--surface-raised); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-default);
     font: 500 14px/20px var(--font-sans); white-space: nowrap; pointer-events: none; z-index: 2; }
 }
+.emcd-icon-btn.emcd-btn:disabled { --fg: var(--icon-disabled, var(--text-disabled)); }

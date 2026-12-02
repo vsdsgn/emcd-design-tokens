@@ -43,8 +43,8 @@ const close = (e) => { shown.value = false; emit('close', e); };
         <p v-if="showDescription && description != null" class="emcd-promo__desc">{{ description }}</p>
         <slot />
       </div>
-      <DsButton v-if="showAction" :type="size === 's' ? 'text' : tone === 'accent' ? 'primary' : 'secondary'" size="s" :label="actionLabel" class="emcd-promo__action" @click="emit('action', $event)" />
+      <DsButton v-if="showAction" :type="size === 's' ? 'link' : tone === 'accent' ? 'primary' : 'secondary'" size="s" :label="actionLabel" class="emcd-promo__action" @click="emit('action', $event)" />
     </div>
-    <DsIconButton v-if="showClose && align !== 'center'" type="ghost" size="s" :label="closeLabel" class="emcd-promo__close" @click="close"><DsIcon name="close" /></DsIconButton>
+    <DsIconButton v-if="showClose && align !== 'center'" type="link" size="s" :label="closeLabel" class="emcd-promo__close" @click="close"><DsIcon name="close" /></DsIconButton>
   </section>
 </template>

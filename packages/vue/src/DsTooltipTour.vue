@@ -34,7 +34,7 @@ const onEsc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); emit(props
     <span v-if="showStep" class="emcd-tour__step">{{ stepLabel ?? `Шаг ${step} из ${total}` }}</span>
     <div class="emcd-tour__header">
       <p :id="`${id}-t`" class="emcd-tour__title">{{ title }}</p>
-      <DsIconButton v-if="showClose" type="ghost" size="s" :label="closeLabel" class="emcd-tour__close" @click="emit('close', $event)">
+      <DsIconButton v-if="showClose" type="link" size="s" :label="closeLabel" class="emcd-tour__close" @click="emit('close', $event)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </DsIconButton>
     </div>
@@ -42,7 +42,7 @@ const onEsc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); emit(props
     <div v-if="showMedia" class="emcd-tour__media"><slot name="media" /></div>
     <div class="emcd-tour__footer">
       <DsPageIndicator v-if="showProgress" :count="total" :selected="step" label="Шаг" class="emcd-tour__progress" />
-      <DsButton v-if="showSkip && !last" type="text" size="s" :label="skipLabel" @click="emit('skip', $event)" />
+      <DsButton v-if="showSkip && !last" type="link" size="s" :label="skipLabel" @click="emit('skip', $event)" />
       <span class="emcd-tour__spacer" />
       <DsButton type="secondary" size="s" :label="last ? doneLabel : nextLabel" @click="emit('next', $event)" />
     </div>

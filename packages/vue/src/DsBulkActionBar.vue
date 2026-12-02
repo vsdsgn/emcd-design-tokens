@@ -24,6 +24,6 @@ const text = computed(() => props.label ?? `Выбрано ${props.count}${props
       <DsButton v-for="(a, i) in actions.slice(0, 2)" :key="i" type="tertiary" size="m" :label="a.label" :disabled="a.disabled" @click="emit('action', a, i)" />
       <DsIconButton v-if="showMore" type="tertiary" size="m" :label="moreLabel" @click="emit('more')"><DsIcon name="more-horizontal" /></DsIconButton>
     </span>
-    <DsIconButton type="ghost" size="m" :label="clearLabel" @click="emit('clear')"><DsIcon name="close" /></DsIconButton>
+    <DsIconButton type="link" size="m" :label="clearLabel" @click="emit('clear')"><DsIcon name="close" /></DsIconButton>
   </div>
 </template>

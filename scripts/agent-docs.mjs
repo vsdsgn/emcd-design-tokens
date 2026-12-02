@@ -145,7 +145,7 @@ L0 — страница; L1 — карточка / секция; L2 — влож
 | Группа | Hover | Pressed | Disabled | Selected |
 |---|---|---|---|---|
 | Плашка (Button, Icon button, Chip, Segment, строки списков) | слой \`state/layer\` × \`state/hover\` 6 % | слой × \`state/pressed\` 10 %; у кнопок ещё масштаб 0.96 | токены \`*/disabled\`, без Hover | \`accent/subtle\` + \`text/accent\` |
-| На тёмной или цветной плашке (Inverted, Primary, выбранный Chip) | слой \`state/layer-inverse\` | то же | как выше | — |
+| На тёмной или цветной плашке (Primary, выбранный Chip) | слой \`state/layer-inverse\` | то же | как выше | — |
 | Поле (Input, Textarea, Select …) | слой, обводка остаётся \`control/border/default\` | нет | как выше | Focus — \`control/border/focus\` + кольцо |
 | Контрол выбора (Checkbox, Radio, Toggle) | слой на глифе 6 % | 10 % + 0.96 | 8 % / ползунок 40 % | \`control/checked\` |
 | Навигация (Tab, Nav item, Tab bar item) | слой / цвет текста | — | \`*/disabled\` | индикатор \`border/accent\` |

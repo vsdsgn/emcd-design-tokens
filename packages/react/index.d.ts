@@ -9,9 +9,10 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   badge?: ReactNode;
   /** Иконка бейджа, по умолчанию history. */
   badgeIcon?: string;
-  /** primary — одно главное действие; secondary — вспомогательное в цвет бренда; tertiary — нейтральное; tertiary-outline — с обводкой; text — ссылка-действие; inverted — на тёмной / промо-подложке. */
-  type?: 'primary' | 'secondary' | 'tertiary' | 'tertiary-outline' | 'text' | 'inverted';
-  /** danger — разрушающее действие (удалить, отключить). */
+  /** Матрица Figma 30.11: primary — одно главное действие (тон только default); secondary — второе по важности, серая подложка, тон текстом (default · accent · danger);
+   *  tertiary — с обводкой, на L2–L3 и пёстрой подложке (тон только default); link — действие в строке или тексте, без подложки и полей (default · danger). */
+  type?: 'primary' | 'secondary' | 'tertiary' | 'link';
+  /** danger — разрушающее действие (только secondary и link); accent — только secondary. Тон вне матрицы не применяется. */
   tone?: 'default' | 'accent' | 'danger';
   /** xs 24 — мелкие действия в шапке сайдбара и плотных панелях (только Web, без min-width); s 32 — таблицы, тулбары, фильтры; m 40 — Web по умолчанию;
    *  l 48 — App и мобильный веб по умолчанию, футер Modal; xl 56 — только App: один главный CTA внизу экрана (на Web не используется). */
@@ -26,7 +27,9 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 }
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
-  type?: 'primary' | 'secondary' | 'tertiary' | 'tertiary-outline' | 'ghost' | 'text' | 'inverted';
+  /** link — самый частый (закрыть, «…», копировать): без подложки, нейтральная иконка; primary — главное действие иконкой; secondary — серая подложка; tertiary — обводка. */
+  type?: 'primary' | 'secondary' | 'tertiary' | 'link';
+  /** danger — только secondary и link; accent — только secondary. */
   tone?: 'default' | 'accent' | 'danger';
   /** Квадрат xs 24 (только Web) · s 32 · m 40 · l 48; иконка xs / s 16 · m 20 · l 24. XL снят 2026-11-17. */
   size?: 'xs' | 's' | 'm' | 'l';
@@ -1726,6 +1729,37 @@ export interface AuthorizationWidgetProps {
   onResend?: (e: unknown) => void;
   className?: string;
 }
+export type FleetStatusTone = 'danger' | 'warning' | 'success' | 'neutral';
+/** Table summary bar (draft, виджет) — итог под таблицей: «Всего устройств 120» + статусы со счётчиками (Legend item, маркер Bar статусного цвета). */
+export interface TableSummaryBarProps {
+  label?: ReactNode;
+  total?: ReactNode;
+  /** Нет значения — «—». */
+  statuses?: { tone: FleetStatusTone; label: ReactNode; value?: ReactNode }[];
+  showStatuses?: boolean;
+  className?: string;
+}
+/** Stat strip (draft, виджет) — 2–4 показателя в ряд на равной ширине; Divider перед последним (итоговым). */
+export interface StatStripProps {
+  stats?: { label: ReactNode; value: ReactNode; caption?: ReactNode }[];
+  showCaptions?: boolean;
+  showDivider?: boolean;
+  /** aria-label группы. */
+  label?: string;
+  className?: string;
+}
+/** Fleet summary (draft, виджет) — три числа + Status bar (statuses) или полоса занятости мощности (capacity). */
+export interface FleetSummaryProps {
+  type?: 'statuses' | 'capacity';
+  metrics?: { label: ReactNode; value: ReactNode; unit?: ReactNode }[];
+  /** statuses: подпись и сегменты Status bar. */
+  caption?: ReactNode;
+  segments?: StatusBarProps['segments'];
+  /** capacity: used / total — доля полосы (data/5 на control/track). */
+  capacity?: { caption?: ReactNode; used?: number; total?: number; usedLabel?: ReactNode; restLabel?: ReactNode; usedInfo?: string; restInfo?: string };
+  label?: string;
+  className?: string;
+}
 export declare function TextBlock(props: TextBlockProps): JSX.Element;
 export declare function StepperVertical(props: StepperVerticalProps): JSX.Element;
 export declare function StepTextVertical(props: StepTextVerticalProps): JSX.Element;
@@ -1736,3 +1770,6 @@ export declare function AccountWidget(props: AccountWidgetProps): JSX.Element;
 export declare function CurrencyItem(props: CurrencyItemProps): JSX.Element;
 export declare function ProfileBlock(props: ProfileBlockProps): JSX.Element;
 export declare function AuthorizationWidget(props: AuthorizationWidgetProps): JSX.Element;
+export declare function TableSummaryBar(props: TableSummaryBarProps): JSX.Element;
+export declare function StatStrip(props: StatStripProps): JSX.Element;
+export declare function FleetSummary(props: FleetSummaryProps): JSX.Element;

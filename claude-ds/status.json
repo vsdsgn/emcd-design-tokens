@@ -89,6 +89,9 @@
     "AccountWidget": "draft",
     "CurrencyItem": "draft",
     "ProfileBlock": "draft",
-    "AuthorizationWidget": "draft"
+    "AuthorizationWidget": "draft",
+    "TableSummaryBar": "draft",
+    "StatStrip": "draft",
+    "FleetSummary": "draft"
   }
 }

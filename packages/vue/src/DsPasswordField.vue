@@ -30,7 +30,7 @@ const met = computed(() => props.requirements.map((r) => !!r.test(model.value ||
     <DsInput v-model="model" :size="size" :label-position="labelPosition" :label="label" :placeholder="placeholder" :state="state" :error="error" :hint="hint" :type="visible ? 'text' : 'password'" :aria-label="ariaLabel"
       :autocomplete="autocomplete || (showRequirements ? 'new-password' : 'current-password')">
       <template #trailing>
-        <DsIconButton type="ghost" size="s" :label="visible ? 'Скрыть пароль' : 'Показать пароль'" :aria-pressed="visible" :disabled="state === 'disabled'" @click.prevent="visible = !visible">
+        <DsIconButton type="link" size="s" :label="visible ? 'Скрыть пароль' : 'Показать пароль'" :aria-pressed="visible" :disabled="state === 'disabled'" @click.prevent="visible = !visible">
           <svg v-if="visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61M9.88 9.88a3 3 0 1 0 4.24 4.24M3 3l18 18"/></svg>
           <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
         </DsIconButton>

@@ -1,7 +1,7 @@
-<!-- Status bar — полоса статусов парка (draft, 21.11): caption, segments [{ tone, label, value, count }] — порядок Danger → Warning → Success → Neutral, ширина — доля count. Контракт: docs/components/status-bar.md -->
+<!-- Status bar — полоса статусов парка (draft; 02.12 — 1:1 как в Мониторинге: подпись Label/MD, дорожка 16, легенда Marker Bar M + Label/SM + число Body/SM): caption, segments [{ tone, label, value, count }] — порядок Danger → Warning → Success → Neutral, ширина — доля count. Контракт: docs/components/status-bar.md -->
 <script setup>
 import { computed } from 'vue';
-import DsStatus from './DsStatus.vue';
+import DsLegendSwatch from './DsLegendSwatch.vue';
 const props = defineProps({
   caption: String,
   showCaption: { type: Boolean, default: true },
@@ -20,7 +20,7 @@ const summary = computed(() => segs.value.map((x) => `${x.label} ${x.value ?? x.
       <span v-for="(x, i) in segs.filter((s) => Number(s.count) > 0)" :key="i" :class="['emcd-status-bar__segment', `emcd-status-bar__segment--${x.tone}`]" :style="{ flexGrow: total ? Number(x.count) / total : 1 }" />
     </div>
     <ul v-if="showLegend" class="emcd-status-bar__legend" aria-hidden="true">
-      <li v-for="(x, i) in segs" :key="i" class="emcd-status-bar__item"><DsStatus :tone="x.tone" :label="x.label" /><span class="emcd-status-bar__value">{{ x.value ?? x.count }}</span></li>
+      <li v-for="(x, i) in segs" :key="i" class="emcd-status-bar__item"><DsLegendSwatch marker="bar" :tone="x.tone" /><span class="emcd-status-bar__label">{{ x.label }}</span><span class="emcd-status-bar__value">{{ x.value ?? x.count }}</span></li>
     </ul>
   </div>
 </template>

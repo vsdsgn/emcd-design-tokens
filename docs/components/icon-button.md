@@ -12,21 +12,22 @@
 - Когда использовать: частое узнаваемое действие без подписи; тулбары, строки таблиц, шапки.
 - Когда нет: действие, которое не читается по иконке, — Button с подписью.
 - Правило выбора варианта:
-  - Type: Ghost — самый частый (без подложки, подложка появляется слоем состояния); Primary — главное действие иконкой («+»), одна на группу; Secondary — второе по важности; Tertiary / Tertiary outline — нейтральное с подложкой / обводкой (L2–L3 — outline); Text — иконка цвета бренда; Inverted — на тёмных и цветных подложках.
-  - Tone=Danger — Primary, Secondary, Tertiary, Tertiary outline, Text; у Ghost и Inverted нет (отсюда 240 из 280).
+  - Матрица (30.11, состав как у Button): 140 вариантов — Primary (Default), Secondary (Default, Accent, Danger), Tertiary (Default), Link (Default, Danger); Loading = True только при State = Default. Прежние Ghost, Tertiary outline, Text, Inverted сняты.
+  - Type: Link — самый частый (бывший Ghost): иконка без подложки, подложка — только слоем состояния; Default — нейтральная `icon/primary` (закрыть, «…», копировать, тулбары), Danger — `icon/danger`; Primary — главное действие иконкой («+»), одна на группу; Secondary — серая подложка `action/secondary/*`, иконка Default `icon/primary` · Accent `icon/accent` · Danger `icon/danger`; Tertiary — обводка `control/border/default`, иконка `icon/primary`.
+  - Tone=Danger — только Secondary и Link; Accent — только Secondary.
   - Size: квадрат XS 24 · S 32 · M 40 · L 48 (XL снят 2026-11-17); иконка XS / S 16 · M 20 (касание 24) · L 24 (касание 28). Рядом с Button — того же размера.
   - Size=XS 24 (17.11) — свернуть сайдбар, действия в строке таблицы и плотных панелях; только Web с указателем, зона нажатия — служебный слой.
-- Не делаем: иконку без Label; две Primary рядом; Ghost на пёстрой подложке (там Inverted); размер иконки вне шкалы.
+- Не делаем: иконку без Label; две Primary рядом; Link на пёстрой подложке (там Tertiary); размер иконки вне шкалы.
 
 ## 3. Anatomy
 - Квадрат: `icon` (замена экземпляра) или `Spinner` (Loading); цвет спиннера — по тону (дорожка и дуга; у Danger — `text/danger` / `icon/danger`), Disabled — дуга `icon/disabled`.
 - `tooltip` с `_Tooltip arrow` — в Hover, только Web: `surface/raised`, обводка `border/default`, текст `text/primary` (у Danger тоже).
 - Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`.
-- Вложено: `Spinner` ×240, иконки ×240, `_Tooltip arrow` ×48.
-- Служебные слои (вариантов из 240): кольцо фокуса 240 · зона Web 240 · зона касания 240 · безопасное поле 240.
+- Вложено: `Progress circle` ×140, иконки ×140, `Tooltip` ×28.
+- Служебные слои (вариантов из 140): кольцо фокуса 140 · зона Web 140 · зона касания 140 · безопасное поле 140.
 
 ## 4. States
-- Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`; Pressed — масштаб 0.96; у Ghost и Text подложка — только слой состояния.
+- Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`; Pressed — масштаб 0.96; у Link подложка — только слой состояния.
 - Default, Hover, Pressed, Disabled — ось State. Loading — свойство False / True (спиннер вместо иконки, кнопка не нажимается); только при State = Default.
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо 2 px, зазор 2, повторяет скругление.
 
@@ -35,23 +36,23 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Primary · Secondary · Tertiary · Tertiary outline · Ghost · Text · Inverted | Ghost |
-| Tone | Default · Danger | Default |
+| Type | Primary · Secondary · Tertiary · Link | Primary |
+| Tone | Default · Danger · Accent | Default |
 | Size | S · M · L · XS | M |
 | Loading | False · True | False |
 | State | Default · Hover · Pressed · Disabled | Default |
 
-Матрица: 240 из 448.
+Матрица: 140 из 384.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Скопировать» | 48 из 240 |
-| Icon | замена экземпляра | `icon/plus` | 240 из 240 |
-| Focus ring | булево | выкл | 240 из 240 · служебное |
-| Show hit area | булево | выкл | 240 из 240 · служебное |
-| Safe margin | булево | выкл | 240 из 240 · служебное |
+| Label | текст | «Скопировать» | 0 из 140 |
+| Icon | замена экземпляра | `icon/plus` | 120 из 140 |
+| Focus ring | булево | выкл | 120 из 140 · служебное |
+| Show hit area | булево | выкл | 120 из 140 · служебное |
+| Safe margin | булево | выкл | 120 из 140 · служебное |
 
 ## 6. Content / slots
 - Label обязателен: действие, а не «Иконка» («Скопировать адрес», «Закрыть»). Показывается в тултипе (Web) и читается скринридером.
@@ -72,13 +73,12 @@
 - Тултип не заменяет имя: связан через `aria-describedby` только если текст отличается от Label.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `action/accent/default`, `action/danger-subtle/default`, `action/danger/default`, `action/disabled`, `action/inverse/default`, `action/primary/default`, `action/secondary/default`, `action/tertiary/default`; интервал `space/6`; высота `control/height/lg`, `control/height/md`, `control/height/sm`, `control/height/xs`; радиус `radius/container`, `radius/control`, `radius/control-sm`; обводка `control/border/default`, `control/border/error`; толщина обводки `border/width/default`; ширина `control/height/lg`, `control/height/md`, `control/height/sm`, `control/height/xs`.
+- `корень`: заливка / цвет `action/disabled`, `action/primary/default`, `action/secondary/default`, `action/tertiary/default`; интервал `space/6`; высота `control/height/lg`, `control/height/md`, `control/height/sm`, `control/height/xs`; радиус `radius/control`, `radius/control-xs`, `radius/sm`; обводка `control/border/default`; толщина обводки `border/width/default`; ширина `control/height/lg`, `control/height/md`, `control/height/sm`, `control/height/xs`.
 - `spinner`: высота `icon/size/lg`, `icon/size/md`, `icon/size/sm`; ширина `icon/size/lg`, `icon/size/md`, `icon/size/sm`.
 - `icon`: высота `icon/size/lg`, `icon/size/md`, `icon/size/sm`; ширина `icon/size/lg`, `icon/size/md`, `icon/size/sm`.
-- `tooltip`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/raised`; мин. ширина `size/tooltip/min`; отступы `space/10`, `space/16`; радиус `radius/container`; обводка `border/default`; толщина обводки `border/width/default`; видимость `touch/is-fine`.
-- `Скопировать`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- Служебные слои (общие правила — `service-layers.md`): `state layer`: заливка / цвет `state/layer`, `state/layer-inverse`; прозрачность `state/hover`, `state/pressed`; радиус `radius/container`, `radius/control`, `radius/control-sm` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid`; толщина обводки `border/width/default` · `hit area · app`: видимость `touch/is-coarse` · `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-lg`, `radius/focus-ring-sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `safe area · content`: заливка / цвет `status/success/solid` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.
-- Значений без переменной: 480 (напр. `hit area · web:w=40`, `hit area · web:h=40`, `hit area · web:w=32`, `hit area · web:h=32`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `tooltip`: maxw `size/tooltip/max`; мин. ширина `size/tooltip/min`; отступы `space/10`, `space/16`; радиус `radius/container`.
+- Служебные слои (общие правила — `service-layers.md`): `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`, `radius/control-xs`, `radius/sm` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid`; толщина обводки `border/width/default` · `hit area · app`: видимость `touch/is-coarse` · `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-inner`, `radius/sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `safe area · content`: заливка / цвет `status/success/solid` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.
+- Значений без переменной: 280 (напр. `hit area · web:w=40`, `hit area · web:h=40`, `hit area · web:w=24`, `hit area · web:h=24`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -86,17 +86,18 @@
 - Иконка крупнее на касании (режим Platform): M 20 → 24, L 24 → 28.
 
 ## 12. Figma projection
-- Набор `Icon button`, вариантов 240 из 448; оси: Type, Tone, Size, Loading, State.
+- Набор `Icon button`, вариантов 140 из 384; оси: Type, Tone, Size, Loading, State.
 - Борда: «Icon button — борда · шаблон v3», разделов 12.
-- Описание: 2646 знаков, разделы: Status: Level: Кнопка-иконка: Когда использовать: Матрица: • Ghost — • Primary — • Secondary — • Text — • Inverted — Квадрат: A11y:
+- Описание: 2866 знаков, разделы: Status: Level: Кнопка-иконка: Когда использовать: Матрица (30. • Link — • Primary — • Secondary — • Tertiary — • Tone = Danger — Квадрат: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`IconButton`), Vue `packages/vue/src/DsIconButton.vue`, CSS `claude-ds/components/IconButton/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsIconButton>`; Flutter: `DsIconButton`.
-- Props: `type`: primary | secondary | tertiary | tertiary-outline | ghost | text | inverted; `tone`: default | danger; `size`: s | m | l | xs; `loading`: boolean; `label`: string или слот.
+- Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: s | m | l | xs; `loading`: boolean; `label`: string или слот.
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 - `label` → `aria-label` и текст тултипа; `icon` — слот.
+- `type`: primary | secondary | tertiary | link (по умолчанию в коде — tertiary); `tone` вне матрицы код не применяет.
 
 ## 14. Acceptance (2026-12-02)
 - `audit.plugin.js` — 0 замечаний.
@@ -106,5 +107,5 @@
 - Не проверено: стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката).
 
 ## 15. Migration
-- DS Web `baseButton` (Has text=false) и `.button circle` → Icon button; типы — как у Button, плюс Ghost (самый частый).
+- DS Web `baseButton` (Has text=false) и `.button circle` → Icon button; типы — как у Button (матрица 30.11); бывший Ghost — Link (самый частый).
 - Строка Icon button в `docs/migration/components.csv` обновлена под типы Figma 2026-11-12.

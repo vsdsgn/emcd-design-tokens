@@ -1,0 +1,12 @@
+/* Stat strip — 🟠 draft (виджет; Figma «Stat strip», WL B2C «Статистика», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md, поля space/28, зазор space/20;
+   2–4 показателя на равной ширине: подпись Label/LG text/secondary, через space/8 — значение Heading/LG и подпись Label/MD text/tertiary (зазор space/2); Divider Vertical перед итоговым. */
+.emcd-stat-strip { box-sizing: border-box; display: flex; align-items: stretch; gap: var(--space-20, 20px); width: 100%; min-width: 0; padding: var(--space-28, 28px);
+  border-radius: var(--radius-md, 12px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
+.emcd-stat-strip__stat { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-stat-strip__label { color: var(--text-secondary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-stat-strip__body { display: flex; flex-direction: column; gap: var(--space-2, 2px); min-width: 0; }
+.emcd-stat-strip__value { color: var(--text-primary); font: 700 var(--type-heading-lg-size, 20px)/var(--type-heading-lg-line-height, 28px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.emcd-stat-strip__caption { color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-stat-strip__divider { align-self: stretch; height: auto; }
+/* Показатели — по верху (в Figma CENTER при равной высоте; длинное значение переносится — строки не съезжают). Узко (Compact): показатели в колонку, разделитель — горизонтальный */
+@media (max-width: 599px) { .emcd-stat-strip { flex-direction: column; align-items: stretch; } .emcd-stat-strip__divider { width: auto; height: var(--border-width-default, 1px); } }

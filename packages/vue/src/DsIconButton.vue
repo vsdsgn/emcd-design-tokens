@@ -2,15 +2,15 @@
 <script setup>
 import { computed } from 'vue';
 const props = defineProps({
-  type: { type: String, default: 'tertiary' }, // primary | secondary | tertiary | tertiary-outline | ghost | text | inverted
+  type: { type: String, default: 'tertiary' }, // primary | secondary | tertiary | link (Figma 30.11; бывший ghost)
   tone: { type: String, default: 'default' },
   size: { type: String, default: 'm' },        // xs 24 | s 32 | m 40 | l 48 (XL снят 17.11)
   label: { type: String, required: true },
   loading: Boolean,
   disabled: Boolean,
 });
-const TYPE = { primary: 'primary', secondary: 'secondary', tertiary: 'tertiary', 'tertiary-outline': 'outline', text: 'text', inverted: 'inverted', ghost: 'ghost' };
-const cls = computed(() => ['emcd-btn', 'emcd-icon-btn', `emcd-btn--${TYPE[props.type]}`, props.tone === 'danger' && 'emcd-btn--danger', props.tone === 'accent' && 'emcd-btn--accent', props.size !== 'm' && `emcd-btn--${props.size}`]);
+const TONES = { primary: [], secondary: ['accent', 'danger'], tertiary: [], link: ['danger'] }; // тон вне матрицы не применяется
+const cls = computed(() => ['emcd-btn', 'emcd-icon-btn', `emcd-btn--${TONES[props.type] ? props.type : 'primary'}`, (TONES[props.type] || []).includes(props.tone) && `emcd-btn--${props.tone}`, props.size !== 'm' && `emcd-btn--${props.size}`]);
 </script>
 <template>
   <button type="button" :class="cls" :disabled="disabled" :aria-label="label" :title="label" :aria-busy="loading || undefined">

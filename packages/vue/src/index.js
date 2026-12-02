@@ -94,3 +94,7 @@ export { default as DsStackedBarWidget } from './DsStackedBarWidget.vue';
 export { default as DsAccountWidget } from './DsAccountWidget.vue';
 export { default as DsCurrencyItem } from './DsCurrencyItem.vue';
 export { default as DsProfileBlock } from './DsProfileBlock.vue';
+export { default as DsAuthorizationWidget } from './DsAuthorizationWidget.vue';
+export { default as DsTableSummaryBar } from './DsTableSummaryBar.vue';
+export { default as DsStatStrip } from './DsStatStrip.vue';
+export { default as DsFleetSummary } from './DsFleetSummary.vue';

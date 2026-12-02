@@ -1,6 +1,6 @@
 # EMCD Design System 2.0
 
-> Дизайн-система EMCD: токены (Figma Foundations → W3C DTCG → CSS и Flutter-JSON) и компоненты (Figma Components) для Mining web app, мобильного приложения на Flutter, сайта, white-label и Geometria. Оси: Brand × Theme × Platform × Viewport × Style, уровни поверхностей L0–L3. Язык документации — русский. Состояние на 2026-12-02: beta 85 наборов, draft 26, stable 0.
+> Дизайн-система EMCD: токены (Figma Foundations → W3C DTCG → CSS и Flutter-JSON) и компоненты (Figma Components) для Mining web app, мобильного приложения на Flutter, сайта, white-label и Geometria. Оси: Brand × Theme × Platform × Viewport × Style, уровни поверхностей L0–L3. Язык документации — русский. Состояние на 2026-12-02: beta 85 наборов, draft 29, stable 0.
 
 Правда — репо и Figma. Ключи файлов Figma и ссылки на артефакты лежат в закрытом `docs/private/LINKS.md` и в git не попадают.
 Собрано `scripts/agent-docs.mjs` — править там, не здесь.
@@ -139,10 +139,10 @@
 - атом (2): Status bar, Cursor
 - молекула (4): Slider, Text block, Stepper vertical, Step text vertical
 - организм (13): Bulk action bar, File upload, Side panel, Sparkline, Chart gauge, Chart axis, Status screen · Fullscreen, Status screen · Fullscreen · Details, Period grid · Desktop, Period grid · Mobile, Period grid item · Desktop, Period grid item · Mobile, Time picker wheel
-- виджет (5): Stacked bar widget, Account widget, Currency item, Profile block, Authorization widget
+- виджет (8): Stacked bar widget, Account widget, Currency item, Profile block, Authorization widget, Table summary bar, Stat strip, Fleet summary
 - платформа (только макеты) (2): iOS Face ID prompt, iOS Permission alert
 - deprecated, не брать — замена в описании набора (1): Amount · deprecated
-- без статуса (4): _Sidebar avatar trigger, _Sidebar nav item, Keyboard, Home indicator
+- без статуса (2): _Sidebar avatar trigger, _Sidebar nav item
 - шаблоны экранов, не Base (1): Status screen
 
 ## Проверки

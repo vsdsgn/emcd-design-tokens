@@ -37,7 +37,7 @@ const emit = defineEmits(['security', 'last-login', 'copy']);
     <div v-if="showSecurity && security" class="emcd-profile__section"><button type="button" class="emcd-profile__label-row" @click="emit('security', $event)"><span class="emcd-profile__label">{{ securityLabel }}</span><DsIcon name="chevron-right" size="sm" class="emcd-profile__chevron" /></button><DsBadge size="m" :tone="security.tone || 'danger'" :label="security.label" /></div>
     <div v-if="lastLogin != null" class="emcd-profile__section"><button type="button" class="emcd-profile__label-row" @click="emit('last-login', $event)"><span class="emcd-profile__label">{{ lastLoginLabel }}</span><DsIcon name="chevron-right" size="sm" class="emcd-profile__chevron" /></button><span class="emcd-profile__value">{{ lastLogin }}</span></div>
     <DsInput v-if="showAddress && address != null" size="l" label-position="above" state="readonly" :label="addressLabel" :model-value="address">
-      <template #trailing><DsIconButton type="ghost" size="s" :label="copyLabel" @click="emit('copy', $event)"><DsIcon name="copy" /></DsIconButton></template>
+      <template #trailing><DsIconButton type="link" size="s" :label="copyLabel" @click="emit('copy', $event)"><DsIcon name="copy" /></DsIconButton></template>
     </DsInput>
   </section>
 </template>

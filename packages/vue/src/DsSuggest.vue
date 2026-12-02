@@ -43,10 +43,10 @@ const ICON = {
       <div v-if="primaryAction" class="emcd-suggest__actions">
         <!-- Действие (26.11): Secondary S у всех тонов; Primary внутри Suggest не используем -->
         <DsButton type="secondary" size="s" :label="primaryLabel" @click="emit('primary')" />
-        <DsButton v-if="secondaryAction" type="tertiary-outline" size="s" :label="secondaryLabel" @click="emit('secondary')" />
+        <DsButton v-if="secondaryAction" type="tertiary" size="s" :label="secondaryLabel" @click="emit('secondary')" />
       </div>
     </div>
-    <DsIconButton v-if="close" type="ghost" size="s" :label="closeLabel" class="emcd-suggest__close" @click="shown = false; emit('close')">
+    <DsIconButton v-if="close" type="link" size="s" :label="closeLabel" class="emcd-suggest__close" @click="shown = false; emit('close')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </DsIconButton>
   </section>

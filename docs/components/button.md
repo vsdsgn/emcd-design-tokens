@@ -12,28 +12,29 @@
 - Когда использовать: запуск действия: отправить, сохранить, отменить, удалить.
 - Когда нет: переход на другую страницу в тексте — ссылка; действие иконкой без подписи — Icon button; выбор варианта — Chip / Segmented.
 - Правило выбора варианта:
-  - Badge (22.11): состояние действия после подписи — Badge S «Авто» + `icon/history` (включена автовыгрузка; иконка — расписание, не `refresh`). На Primary / Inverted — Neutral Solid, на остальных — Accent Subtle. Бейдж не накладывается на край кнопки (в production — белая плашка поверх угла) и не заменяет счётчик.
+  - Badge (22.11): состояние действия после подписи — Badge S «Авто» + `icon/history` (включена автовыгрузка; иконка — расписание, не `refresh`). На Primary — Neutral Solid, на остальных — Accent Subtle. Бейдж не накладывается на край кнопки (в production — белая плашка поверх угла) и не заменяет счётчик.
   - Отступ с иконкой (26.11): с той стороны, где включена иконка (`Icon left` / `Icon right`), внешний отступ растёт на `space/4` (L: 12 → 16, XL: 16 → 20, S: 6 → 10) — спейсеры `edge L` / `edge R` 0.01 px, видимость привязана к свойству иконки; без иконки отступы прежние.
   - Зазор иконка — подпись (18.11): `space/4` у S–XL (с полями подписи — 10, как в продукте); XS — `space/2`; поля M — `space/12`
-  - Type: Primary — главное действие экрана или блока, одна на группу; Secondary — второе по важности (тонированная подложка), только на L0–L1; Tertiary — нейтральное (Отмена, Назад, Фильтры); Tertiary outline — нейтральное на L2–L3 или пёстрой подложке; Text — действие внутри строки, без подложки и отступов; Inverted — на тёмных, цветных и промо-подложках, на изображениях.
-  - Tone: Default — цвет типа; Danger — разрушающее действие, есть у всех типов, кроме Inverted (отсюда 176 из 192).
+  - Матрица (30.11, состав Стефана, как legacy): 140 вариантов — Primary (только Default), Secondary (Default, Accent, Danger), Tertiary (только Default), Link (Default, Danger) × 5 размеров × 4 состояния. Прежние Type Inverted, Tertiary outline, Text сняты.
+  - Type: Primary — главное действие экрана или блока, одна на группу, на L0–L2; Secondary — второе по важности: серая подложка `action/secondary/*`, тон только текстом (Default `text/primary` · Accent `text/accent` · Danger `text/danger`); Отмена, Назад, Фильтры — тоже Secondary; только на L0–L1; Tertiary — обводка `control/border/default`, текст `text/primary`: третье по важности и на L2–L3 / пёстрой подложке; Link — действие внутри строки или текста: без подложки и отступов, высота = строка.
+  - Tone: Default — цвет типа; Danger — разрушающее действие, только у Secondary и Link (необратимое действие в подтверждении — Secondary · Danger); Accent — только у Secondary.
   - Size: S 32 — таблицы, тулбары, фильтры; M 40 — по умолчанию в Web; L 48 — по умолчанию в App и мобильном вебе; XL 56 — только App: один главный CTA внизу экрана (решение 2026-11-17); на Web XL не используется, Modal — L 48.
   - Кнопки в группе — одного размера; рядом с полем — размер поля (Input M ↔ Button M). Primary — на L0–L2.
-  - Type=Text — без внутренних отступов (17.11): текст стоит по краю, как ссылка в продукте («Подробнее», «Создать группу»); зона нажатия — служебный слой.
+  - Type=Link — без внутренних отступов (17.11): текст стоит по краю, как ссылка в продукте («Подробнее», «Создать группу»); зона нажатия — служебный слой; Hover / Pressed — меняется сам текст, без подчёркивания.
   - Size=XS 24 (17.11, по продукту: «RU», мелкие действия в шапке сайдбара и плотных панелях) — `control/height/xs`, подпись `type/label/sm`, без min-width; только Web с указателем. Иконки кнопки — цвета подписи во всех вариантах (17.11, исправлено).
-  - Type=Text, Tone=Default (17.11, Стефан: брендовый): подпись и иконка — `action/primary/default` (#8f42ff в обеих темах); Hover / Pressed — `text/accent-hover` / `-pressed`. Было `text/accent` (#b678fd в Dark — бледно).
+  - Type=Link, Tone=Default (17.11, Стефан: брендовый): подпись и иконка — `action/primary/default` (#8f42ff в обеих темах); Hover / Pressed — `text/accent-hover` / `-pressed`. Link · Danger — `text/danger` во всех состояниях.
 - Не делаем: две Primary рядом; Tone=Danger для обычных действий; иконку без подписи; подпись в две строки.
 
 ## 3. Anatomy
 - Корень: подложка, радиус `radius/control` (12; 16.11 по продукту Web App, было `radius/container` 16), отступы, min-width 64.
 - `icon left`, `label`, `icon right`; `Spinner` (Loading) — вместо содержимого, ширина не меняется; цвет спиннера — по тону кнопки (дорожка и дуга; у Danger — `text/danger` / `icon/danger`), Disabled — дуга `icon/disabled`.
 - Служебные: `state layer`, `focus ring`, зоны `hit area · web` / `· app`, `safe area · outer`.
-- Ссылка-действие отдельной строкой («Подробнее», «Активировать промокод») — Type=Text; отдельного компонента Link нет (решение Стефана 26.11; legacy Links → Button Text). Заливку и цвет экземпляра не переопределяем: нужен другой вид — другой Type.
-- Вложено: `Progress circle` ×220, иконки ×440, `Badge` ×220.
-- Служебные слои (вариантов из 220): кольцо фокуса 220 · зона Web 220 · зона касания 220 · безопасное поле 220.
+- Ссылка-действие отдельной строкой («Подробнее», «Активировать промокод») — Type=Link; отдельного компонента Link нет (решение Стефана 26.11; legacy Links → Button Link). Заливку и цвет экземпляра не переопределяем: нужен другой вид — другой Type.
+- Вложено: `Progress circle` ×140, иконки ×280, `Badge` ×140.
+- Служебные слои (вариантов из 140): кольцо фокуса 140 · зона Web 140 · зона касания 140 · безопасное поле 140.
 
 ## 4. States
-- Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`; Pressed — ещё масштаб 0.96; у Inverted — `state/layer-inverse`; у Type=Text меняется цвет текста.
+- Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`; Pressed — ещё масштаб 0.96; у Type=Link меняется цвет текста.
 - Default, Hover, Pressed, Disabled — ось State. Loading — свойство (спиннер, кнопка не нажимается).
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
 - Disabled — не реагирует; причину объяснить рядом.
@@ -43,27 +44,27 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Primary · Inverted · Tertiary · Tertiary outline · Text · Secondary | Primary |
-| Tone | Default · Danger | Default |
+| Type | Primary · Secondary · Tertiary · Link | Primary |
+| Tone | Default · Danger · Accent | Default |
 | Size | S · M · L · XL · XS | M |
 | State | Default · Hover · Pressed · Disabled | Default |
 
-Матрица: 220 из 240.
+Матрица: 140 из 240.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Button» | 220 из 220 |
-| Icon left | булево | выкл | 220 из 220 |
-| Icon right | булево | выкл | 220 из 220 |
-| Icon left · swap | замена экземпляра | `icon/plus` | 220 из 220 |
-| Icon right · swap | замена экземпляра | `icon/arrow-right` | 220 из 220 |
-| Focus ring | булево | выкл | 220 из 220 · служебное |
-| Loading | булево | выкл | 220 из 220 |
-| Show hit area | булево | выкл | 220 из 220 · служебное |
-| Safe margin | булево | выкл | 220 из 220 · служебное |
-| Badge | булево | выкл | 220 из 220 |
+| Label | текст | «Button» | 120 из 140 |
+| Icon left | булево | выкл | 120 из 140 |
+| Icon right | булево | выкл | 120 из 140 |
+| Icon left · swap | замена экземпляра | `icon/plus` | 120 из 140 |
+| Icon right · swap | замена экземпляра | `icon/arrow-right` | 120 из 140 |
+| Focus ring | булево | выкл | 120 из 140 · служебное |
+| Loading | булево | выкл | 120 из 140 |
+| Show hit area | булево | выкл | 120 из 140 · служебное |
+| Safe margin | булево | выкл | 120 из 140 · служебное |
+| Badge | булево | выкл | 120 из 140 |
 
 ## 6. Content / slots
 - Подпись — одна строка, глагол действия. Длинная — усечение; ширина кнопки растёт до контейнера, min 64.
@@ -83,20 +84,20 @@
 ## 9. Accessibility
 - Нативный `<button>`, имя из подписи; Enter и Пробел.
 - Loading — `aria-busy`; Disabled — `aria-disabled`, фокус сохраняется.
-- Контраст: белый текст на заливке ≥ 4.5:1; цветной текст (Text, Secondary) ≥ 4.5:1 на L0; Primary на L3 в тёмной теме < 3:1 — не ставить.
+- Контраст: белый текст на заливке ≥ 4.5:1; цветной текст (Link, Secondary) ≥ 4.5:1 на L0; Primary на L3 в тёмной теме < 3:1 — не ставить.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `action/accent/default`, `action/danger-subtle/default`, `action/danger/default`, `action/disabled`, `action/inverse/default`, `action/primary/default`, `action/secondary/default`, `action/tertiary/default`; интервал `space/2`, `space/4`; высота `control/height/lg`, `control/height/md`, `control/height/sm`, `control/height/xl`, `control/height/xs`; мин. ширина `size/button/min`; отступы `space/12`, `space/16`, `space/4`, `space/6`; радиус `radius/control`, `radius/control-xs`, `radius/sm`, `radius/xs`; обводка `control/border/default`, `control/border/error`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `action/disabled`, `action/primary/default`, `action/secondary/default`, `action/tertiary/default`; интервал `space/2`, `space/4`; высота `control/height/lg`, `control/height/md`, `control/height/sm`, `control/height/xl`, `control/height/xs`; мин. ширина `size/button/min`; отступы `space/12`, `space/16`, `space/4`, `space/6`; радиус `radius/control`, `radius/control-xs`, `radius/sm`, `radius/xs`; обводка `control/border/default`; толщина обводки `border/width/default`.
 - `spinner`: высота `icon/size/control`, `icon/size/inline`, `icon/size/lg`, `icon/size/sm`; ширина `icon/size/control`, `icon/size/inline`, `icon/size/lg`, `icon/size/sm`.
 - `icon left`: высота `icon/size/control`, `icon/size/inline`, `icon/size/lg`, `icon/size/sm`; ширина `icon/size/control`, `icon/size/inline`, `icon/size/lg`, `icon/size/sm`.
 - `pad L`: ширина `space/2`.
-- `label`: заливка / цвет `action/primary/default`, `fixed/light`, `text/accent`, `text/accent-hover`, `text/accent-pressed`, `text/danger`, `text/disabled`, `text/inverse`, `text/on-accent`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`, `type/label/sm`.
+- `label`: заливка / цвет `action/primary/default`, `text/accent`, `text/accent-hover`, `text/accent-pressed`, `text/danger`, `text/disabled`, `text/on-accent`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`, `type/label/sm`.
 - `pad R`: ширина `space/2`.
-- `badge`: заливка / цвет `accent/subtle`, `action/inverse/default`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/xs`.
+- `badge`: заливка / цвет `accent/subtle`, `action/inverse/default`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
 - `icon right`: высота `icon/size/control`, `icon/size/inline`, `icon/size/lg`, `icon/size/sm`; ширина `icon/size/control`, `icon/size/inline`, `icon/size/lg`, `icon/size/sm`.
-- Служебные слои (общие правила — `service-layers.md`): `state layer`: заливка / цвет `state/layer`, `state/layer-inverse`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`, `radius/control-xs`, `radius/sm` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid`; толщина обводки `border/width/default` · `hit area · app`: видимость `touch/is-coarse` · `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-inner`, `radius/focus-ring-xs`, `radius/sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `safe area · content`: заливка / цвет `status/success/solid` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.
+- Служебные слои (общие правила — `service-layers.md`): `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`, `radius/control-xs`, `radius/sm` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid`; толщина обводки `border/width/default` · `hit area · app`: видимость `touch/is-coarse` · `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-inner`, `radius/focus-ring-xs`, `radius/sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `safe area · content`: заливка / цвет `status/success/solid` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.
 - Min / max корня: minWidth 64 size/button/min.
-- Значений без переменной: 440 (напр. `hit area · web:w=54`, `hit area · web:h=24`, `hit area · web:w=69`, `hit area · web:h=32`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 280 (напр. `hit area · web:w=81`, `hit area · web:h=40`, `hit area · web:w=54`, `hit area · web:h=24`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -104,18 +105,18 @@
 - Размер по умолчанию: Web — M, App и Mobile web — L.
 
 ## 12. Figma projection
-- Набор `Button`, вариантов 220 из 240; оси: Type, Tone, Size, State.
+- Набор `Button`, вариантов 140 из 240; оси: Type, Tone, Size, State.
 - Борда: «Button — борда · шаблон v3», разделов 12.
-- Описание: 4766 знаков, разделы: Status: Level: Badge (22. Кнопка действия. Когда использовать: Матрица: • Primary — • Secondary — • Tertiary — • Tertiary outline — • Text — • Inverted —
+- Описание: 4956 знаков, разделы: Status: Level: Badge (22. Кнопка действия. Когда использовать: Матрица (30. • Primary — • Secondary — • Tertiary — • Link — • Default — • Danger —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Button`), Vue `packages/vue/src/DsButton.vue`, CSS `claude-ds/components/Button/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsButton>`; Flutter: `DsButton`.
-- Props: `type`: primary | inverted | tertiary | tertiary-outline | text | secondary; `tone`: default | danger; `size`: s | m | l | xl | xs; `label`: string или слот; `iconLeft`: boolean = false; `iconRight`: boolean = false; `loading`: boolean = false; `badge`: boolean = false.
+- Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: s | m | l | xl | xs; `label`: string или слот; `iconLeft`: boolean = false; `iconRight`: boolean = false; `loading`: boolean = false; `badge`: boolean = false.
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `loading` — props.
 - `iconLeft` / `iconRight` в коде — слоты, а не boolean + swap.
-- Tone=Danger есть у Primary, Secondary, Tertiary, Tertiary outline, Text; сочетание Inverted + Danger отсекать типами.
+- `type`: primary | secondary | tertiary | link; `tone` вне матрицы (Primary · Danger, Tertiary · Accent) код не применяет — класс тона не ставится.
 
 ## 14. Acceptance (2026-12-02)
 - `audit.plugin.js` — 0 замечаний.
@@ -125,7 +126,7 @@
 - Не проверено: стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката).
 
 ## 15. Migration
-- DS Web `baseButton` Type: Primary → Primary; Secondary base → Tertiary; Secondary accent → Secondary; Stroke base → Tertiary outline; Text accent / Link → Text; Error → Primary + Tone=Danger; white → Inverted; Stroke accent, Success — не переносим.
+- DS Web `baseButton` Type: Primary → Primary; Secondary base → Secondary; Secondary accent → Secondary · Accent; Stroke base → Tertiary; Text accent / Link → Link; Error → Secondary · Danger; white, Stroke accent, Success — не переносим (матрица 30.11).
 - Size: Small 36 → S 32; Large 56 → XL 56; M 40 и L 48 — новые.
 - Has left icon / Has right icon / Has text → Icon left / Icon right / Label; без текста → Icon button.
 - Active No | Yes → State; Focus ring и Loading — новые.

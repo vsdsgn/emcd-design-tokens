@@ -11,11 +11,9 @@ const type = instance.getEnum('Type', {
   'Primary': 'primary',
   'Secondary': 'secondary',
   'Tertiary': 'tertiary',
-  'Tertiary outline': 'tertiary-outline',
-  'Text': 'text',
-  'Inverted': 'inverted',
+  'Link': 'link',
 })
-const tone = instance.getEnum('Tone', { 'Default': 'default', 'Danger': 'danger' })
+const tone = instance.getEnum('Tone', { 'Default': 'default', 'Danger': 'danger', 'Accent': 'accent' })
 const size = instance.getEnum('Size', { 'XS': 'xs', 'S': 's', 'M': 'm', 'L': 'l', 'XL': 'xl' })
 const disabled = instance.getEnum('State', { 'Default': false, 'Hover': false, 'Pressed': false, 'Disabled': true })
 const loading = instance.getBoolean('Loading')
@@ -31,7 +29,7 @@ if (left && left.type === 'INSTANCE') leftCode = left.executeTemplate().example
 if (right && right.type === 'INSTANCE') rightCode = right.executeTemplate().example
 
 export default {
-  example: figma.html`<DsButton type="${type}"${tone === 'danger' ? ' tone="danger"' : ''}${size !== 'm' ? figma.html` size="${size}"` : ''} label="${label}"${badge ? figma.html` badge="${badge}"` : ''}${loading ? ' loading' : ''}${disabled ? ' disabled' : ''}>${leftCode ? figma.html`
+  example: figma.html`<DsButton type="${type}"${tone !== 'default' ? figma.html` tone="${tone}"` : ''}${size !== 'm' ? figma.html` size="${size}"` : ''} label="${label}"${badge ? figma.html` badge="${badge}"` : ''}${loading ? ' loading' : ''}${disabled ? ' disabled' : ''}>${leftCode ? figma.html`
   <template #iconLeft>${leftCode}</template>` : ''}${rightCode ? figma.html`
   <template #iconRight>${rightCode}</template>` : ''}
 </DsButton>`,

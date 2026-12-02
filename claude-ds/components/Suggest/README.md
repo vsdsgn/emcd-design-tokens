@@ -8,7 +8,7 @@
 
 **Когда нет:** краткий отклик на действие — Toast; блокирующий вопрос — Modal; промо с картинкой — Promo card.
 
-**Правила:** 0, 1 или 2 кнопки (Button S); вторая без первой не включается. Действие — Button Secondary S у всех тонов (26.11; Primary внутри Suggest не используем). Вторая — Tertiary outline. Хотя бы одно из Title / Description. Close — если сообщение можно скрыть. Не делаем: больше двух кнопок, автоскрытие по таймеру.
+**Правила:** 0, 1 или 2 кнопки (Button S); вторая без первой не включается. Действие — Button Secondary S у всех тонов (26.11; Primary внутри Suggest не используем). Вторая — Tertiary (с обводкой). Хотя бы одно из Title / Description. Close — если сообщение можно скрыть. Не делаем: больше двух кнопок, автоскрытие по таймеру.
 
 **Декор Expressive (01.12, перенос legacy Banner 2.0):** только при `data-style="expressive"` — обводка цвета тона (`status/<тон>/solid`, Accent — `border/accent`; `decor/tint`) и свечение снизу `light/status/<тон>` с размытием `light/ambient/blur` (`decor/light`). В Base — нейтрально: `surface/level-2` + `border/subtle`, без свечения (Стефан 01.12). Заголовок Strip — цвета тона (как было; ждёт решения Стефана).
 

@@ -50,14 +50,14 @@ const ico = () => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, h('pat
 // Представительные props: каждое значение каждой оси хотя бы раз + новые свойства 17–19.11.
 const RC = {
   Button: [{ label: 'Выгрузить', type: 'secondary', badge: 'Авто' }, { label: 'Выгрузить', badge: 'Авто' }, 
-    ...['primary', 'secondary', 'tertiary', 'tertiary-outline', 'text', 'inverted'].map((type) => ({ type, label: 'Вывести' })),
+    ...['primary', 'secondary', 'tertiary', 'link'].map((type) => ({ type, label: 'Вывести' })), { type: 'secondary', tone: 'accent', label: 'Подключить' },
     ...['xs', 's', 'm', 'l', 'xl'].map((size) => ({ size, label: 'Вывести', iconLeft: ico(), iconRight: ico() })),
-    { tone: 'danger', label: 'Удалить' }, { type: 'text', tone: 'danger', label: 'Удалить' }, { loading: true, label: 'Вывести' }, { disabled: true, label: 'Вывести' },
+    { type: 'secondary', tone: 'danger', label: 'Удалить' }, { type: 'link', tone: 'danger', label: 'Удалить' }, { loading: true, label: 'Вывести' }, { disabled: true, label: 'Вывести' },
   ],
   IconButton: [
-    ...['primary', 'secondary', 'tertiary', 'tertiary-outline', 'ghost', 'text', 'inverted'].map((type) => ({ type, label: 'Закрыть', icon: ico() })),
+    ...['primary', 'secondary', 'tertiary', 'link'].map((type) => ({ type, label: 'Закрыть', icon: ico() })), { type: 'secondary', tone: 'accent', label: 'Обновить', icon: ico() },
     ...['xs', 's', 'm', 'l'].map((size) => ({ size, label: 'Закрыть', icon: ico() })),
-    { tone: 'danger', label: 'Удалить', icon: ico() }, { loading: true, label: 'Обновить' },
+    { type: 'link', tone: 'danger', label: 'Удалить', icon: ico() }, { loading: true, label: 'Обновить' },
   ],
   Badge: [{ content: 'number', size: 'xs', value: 12 }, { content: 'number', size: 's', tone: 'danger', value: 3 }, 
     ...['neutral', 'accent', 'success', 'warning', 'danger'].flatMap((tone) => ['subtle', 'solid'].map((style) => ({ tone, style, label: 'Активен' }))),
@@ -104,7 +104,7 @@ const RC = {
   Card: [{ children: 'Контент' }, { level: 0, radius: 'surface', padding: 'l', children: 'x' }, { level: 2, radius: 'inner', padding: 'm', border: false, children: 'x' }, { level: 3, href: '#', children: 'x' }, { onClick: () => {}, children: 'x' }, { level: 2, padding: 'l', ambientLight: true, children: 'Coinhold' }],
   SectionHeader: [{ title: 'Переводить на Coinhold', caption: 'Ещё больше дохода с намайненных монет', trailing: h(R.Toggle, { status: true, label: 'до 9% годовых' }) },
     { size: 's', title: 'Сколько переводить?' }, { size: 's', level: 4, title: 'Прогноз доходности', caption: 'скрыта', showCaption: false },
-    { level: 2, title: 'Типы уведомлений', children: h(R.Button, { type: 'text', size: 's', label: 'Отключить всё' }) }, { level: 5, title: 'x', trailing: 'y', showTrailing: false }],
+    { level: 2, title: 'Типы уведомлений', children: h(R.Button, { type: 'link', size: 's', label: 'Отключить всё' }) }, { level: 5, title: 'x', trailing: 'y', showTrailing: false }],
   Sparkline: [{ data: [3, 5, 4, 7, 6, 9] }, { type: 'stacked-bars', series: [{ data: [1, 2, 3] }, { data: [2, 1, 2] }], width: 96, label: 'Доход за неделю' }, { type: 'area', data: [1, 3, 2], width: 'fill' }],
   Slider: [{ label: 'Плечо', min: 1, max: 5, steps: 5, labels: true, defaultValue: 3, format: (v) => v + 'x' }, { type: 'range', label: 'Pool fee', min: 0, max: 3, step: 0.1, defaultValue: [1.1, 1.5], format: (v) => v.toFixed(1) + ' %', description: 'Комиссия пула' }, { type: 'range', disabled: true, defaultValue: [10, 90] }],
   Breadcrumbs: [{ items: [{ label: 'Устройства', href: '#' }, { label: 'Активные', href: '#' }, { label: 'Bitmain Antminer Z15 Pro 840' }] }, { items: ['Главная', 'Мониторинг', 'Площадки', 'Кодинск', 'Устройства', 'rig-01'].map((l) => ({ label: l, href: '#' })) }],
@@ -233,7 +233,7 @@ const RC = {
     { top: h('div', null, 'верх'), bottom: h('div', null, 'низ'), content: 'график' },
   ],
   Sheet: [{ title: 'Выгрузить историю', children: 'тело', footer: h(R.Button, { label: 'Сформировать' }) }, { title: 'x', fullHeight: true, scrim: false, showGrabber: false, showClose: false }, { open: false }],
-  TopBar: [{ level: 'inner', title: 'Калькулятор', onBack: () => {} }, { level: 'inner', platform: 'app', title: 'Настройки', action: h(R.IconButton, { type: 'ghost', label: 'Помощь', icon: h(R.Icon, { name: 'question' }) }) }, { account: 'Alexandrewang', balance: '$123 456', cents: '.78' }, { showBalance: false, account: 'x', logo: h('span', null, 'E') }, { onMenu: () => {}, onAccount: () => {}, onBalance: () => {}, balance: '$1' },
+  TopBar: [{ level: 'inner', title: 'Калькулятор', onBack: () => {} }, { level: 'inner', platform: 'app', title: 'Настройки', action: h(R.IconButton, { type: 'link', label: 'Помощь', icon: h(R.Icon, { name: 'question' }) }) }, { account: 'Alexandrewang', balance: '$123 456', cents: '.78' }, { showBalance: false, account: 'x', logo: h('span', null, 'E') }, { onMenu: () => {}, onAccount: () => {}, onBalance: () => {}, balance: '$1' },
     { platform: 'app', account: 'Alexandrewang', coin: 'BTC', onAdd: () => {}, onAccount: () => {}, onCoin: () => {} },
     { platform: 'app', account: 'a', accountOptions: [{ value: 'a', label: 'Alexandrewang' }, { value: 'b', label: 'farm-2' }], coin: 'BTC', coins: ['btc', 'kas', 'ltc'],
       coinOptions: [{ value: 'btc', label: 'BTC', coin: 'btc' }, { value: 'kas', label: 'KAS', coin: 'kas' }], coinValue: 'btc', onCoinChange: () => {}, addLabel: 'Подключить' }],
@@ -266,7 +266,7 @@ RC.ChartCard.push({ title: 'Чистая прибыль', value: '2.08792529 BTC
   { title: 'Доход', value: '1 BTC', showBottom: false });
 RC.TabBar = [{}, ...['mining', 'earn', 'assets'].map((selected) => ({ selected, onChange: () => {} })), { homeIndicator: true, onAction: () => {}, labels: { home: 'Главная' }, hrefs: { assets: '#' } }, { safeArea: false, defaultSelected: 'earn' }];
 RC.EmptyState = [{ title: 'Воркеров пока нет', text: 'Подключите первое устройство.', actions: [h(R.Button, { key: 1, size: 'm', label: 'Добавить' }), h(R.Button, { key: 2, size: 'm', type: 'secondary', label: 'Как подключить' })] },
-  { size: 'm', layout: 'horizontal', title: 'x', text: 'y', illustration: h('img', { src: 'a.png', alt: '' }), dashed: true }, { size: 's', title: 'Ничего не найдено', actions: h(R.Button, { type: 'text', size: 's', label: 'Сбросить фильтры' }) },
+  { size: 'm', layout: 'horizontal', title: 'x', text: 'y', illustration: h('img', { src: 'a.png', alt: '' }), dashed: true }, { size: 's', title: 'Ничего не найдено', actions: h(R.Button, { type: 'link', size: 's', label: 'Сбросить фильтры' }) },
   { layout: 'horizontal', title: 'x', showText: false, showIllustration: false, showActions: false, titleLevel: 2 }, { size: 'm', title: 'x' }];
 RC.SidebarNavItem = [{ label: 'Кошелёк' }, { label: 'Майнинг', icon: 'nav-mining', selected: true }, { label: 'P2P', icon: 'nav-p2p', badge: '0% Комиссия' }, { label: 'Стейкинг', badge: 'Новое', badgeTone: 'accent', lock: true, href: '#' }];
 RC.Sidebar.push({ layout: 'full', language: 'RU', onPlatform: () => {}, balance: { currency: '$', value: '123 456', cents: '.78' }, hotkeys: [{ icon: 'plus', label: 'Пополнить' }, { icon: 'exchange', label: 'Обменять' }, { icon: 'send', label: 'Отправить' }],
@@ -285,6 +285,11 @@ RC.ProfileBlock = [{ login: 'Alexandrewang', initials: 'R', lastLogin: 'Macbook 
   { login: 'x', showSecurity: true, security: { tone: 'danger', label: 'Слабая' }, verification: { tone: 'success', label: 'Верифицирован' }, showAddress: false, showInfo: false }];
 RC.AuthorizationWidget = [{}, { defaultType: 'registration', passwordProps: { defaultValue: 'Abc12345' } }, { type: 'reset-password', showResend: true, onTypeChange: () => {} },
   { type: 'sign-in', showExternalLogin: false, onTypeChange: () => {}, phoneProps: { state: 'error', error: 'Неверный номер' } }, { type: 'reset-password', description: null, onTypeChange: () => {} }];
+RC.TableSummaryBar = [{ total: '120', statuses: [{ tone: 'danger', label: 'Сбой', value: '2' }, { tone: 'warning', label: 'Риск', value: '3' }, { tone: 'success', label: 'Норма' }, { tone: 'neutral', label: 'Выкл', value: '12' }] }, { label: 'Всего площадок', total: 4, showStatuses: false }];
+RC.StatStrip = [{ label: 'Начисления', stats: [{ label: 'Время начислений', value: '10:00-12:00 (GMT+3)', caption: 'приходят ежедневно' }, { label: 'Уже добыто', value: '0.0624913 ETC', caption: '≈ $ 291.23' }, { label: 'Начислим за сегодня', value: '0.06 ETC', caption: '≈ $ 291.23' }, { label: 'Сумма к выплате', value: '42 592.58 ETC', caption: '≈ $ 191.23' }] },
+  { stats: [{ label: 'a', value: '1' }, { label: 'b', value: '2', caption: 'c' }], showCaptions: false, showDivider: false }];
+RC.FleetSummary = [{ metrics: [{ label: 'Всего устройств', value: '32 561' }, { label: 'Активные', value: '20 561' }, { label: 'Ожидание', value: '10 000' }], caption: 'Статусы активных устройств', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] },
+  { type: 'capacity', metrics: [{ label: 'Общая', value: '115', unit: 'kW' }, { label: 'Используемая', value: '69', unit: 'kW' }, { label: 'Остаток', value: '46', unit: 'kW' }], capacity: { used: 69, total: 115, usedInfo: 'Мощность работающих устройств' } }, { type: 'capacity', capacity: { used: 1, total: 0 } }];
 RC.ChartGauge = [{ segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }], value: '20 561', caption: 'Всего устройств' }, { state: 'empty', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] }, { segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }], value: '1', caption: 'x', showLegend: false, onSegment: () => {} }, { segments: [], value: '0' },
   { type: 'value', percent: 50, value: '20 561', badge: 'Низкий риск', scale: ['<50%', '>80%', '>90%', '>95%'] }, ...['warning', 'danger', 'neutral'].map((tone) => ({ type: 'value', tone, percent: 100, value: '1' })), { type: 'value', state: 'empty', scale: ['<50%', '>80%', '>90%', '>95%'] }];
 RC.ChartAxis = [{ labels: ['20 TH/s', '15 TH/s', '10 TH/s', '0 TH/s'] }, { position: 'right', labels: ['2.0%', '1.5%', '1.0%', '0%'], height: 200 }, { position: 'bottom', labels: ['00:00', '06:00', '12:00', '18:00', '24:00'] }, { labels: ['x'] }];
@@ -343,8 +348,8 @@ const vico = () => vh('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [v
 
 // Vue: [props, slots?]. Имена props — как в DsX.vue (Badge style → variant, Chip onRemove → removable).
 const VC = {
-  DsButton: [[{ label: 'Вывести' }], ...['xs', 's', 'l', 'xl'].map((size) => [{ size, label: 'x' }, { iconLeft: vico, iconRight: vico }]), [{ type: 'text', tone: 'danger', label: 'x' }], [{ loading: true, label: 'x' }]],
-  DsIconButton: [...['xs', 's', 'm', 'l'].map((size) => [{ size, label: 'Закрыть' }, { default: vico }]), [{ type: 'ghost', tone: 'danger', loading: true, label: 'x' }]],
+  DsButton: [[{ label: 'Вывести' }], ...['xs', 's', 'l', 'xl'].map((size) => [{ size, label: 'x' }, { iconLeft: vico, iconRight: vico }]), [{ type: 'link', tone: 'danger', label: 'x' }], [{ loading: true, label: 'x' }]],
+  DsIconButton: [...['xs', 's', 'm', 'l'].map((size) => [{ size, label: 'Закрыть' }, { default: vico }]), [{ type: 'link', tone: 'danger', loading: true, label: 'x' }]],
   DsBadge: [[{ content: 'number', value: 12 }], [{ label: 'Активен' }], [{ size: 'l', tone: 'success', variant: 'solid', label: 'x' }, { icon: vico }], [{ size: 's', tone: 'accent' }], [{ skeleton: true, label: 'x' }]],
   DsChip: [[{ label: '360 дней' }], [{ selected: true, label: 'Все', metaText: 20 }], [{ statusDot: true, statusTone: 'danger', label: 'Офлайн', metaText: 4 }], [{ removable: true, selected: true, label: 'BTC', statusDot: true }], [{ size: 'm', disabled: true, label: 'x' }], [{ skeleton: true, label: '7 дней', metaText: 3 }]],
   DsCheckbox: [[{ label: 'Согласен' }], [{ status: 'indeterminate', size: 's', label: 'x', description: 'y' }], [{ status: 'on', tone: 'danger', controlPosition: 'end', label: 'x' }]],
@@ -482,6 +487,9 @@ VC.DsAccountWidget = [[{ label: 'Основной счет', info: 'x', amount: 
 VC.DsCurrencyItem = [[{ name: 'Bitcoin', value: '20 961.10' }]];
 VC.DsProfileBlock = [[{ login: 'Alexandrewang', lastLogin: 'x', address: 'https://emcd.io' }], [{ login: 'x', showSecurity: true, security: { label: 'Слабая' }, showAddress: false }]];
 VC.DsAuthorizationWidget = [[{}], [{ defaultType: 'registration', password: 'Abc12345' }], [{ type: 'reset-password', showResend: true }], [{ type: 'sign-in', showExternalLogin: false }]];
+VC.DsTableSummaryBar = [[{ total: '120', statuses: [{ tone: 'danger', label: 'Сбой', value: '2' }, { tone: 'success', label: 'Норма' }] }], [{ total: 4, showStatuses: false }]];
+VC.DsStatStrip = [[{ stats: [{ label: 'a', value: '1', caption: 'x' }, { label: 'b', value: '2' }, { label: 'c', value: '3', caption: 'y' }] }], [{ stats: [{ label: 'a', value: '1' }], showDivider: false, showCaptions: false }]];
+VC.DsFleetSummary = [[{ metrics: [{ label: 'Всего', value: '32 561' }], caption: 'Статусы', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] }], [{ type: 'capacity', metrics: [{ label: 'Общая', value: '115', unit: 'kW' }], capacity: { used: 69, total: 115 } }]];
 VC.DsChartGauge = [[{ segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }], value: '20 561', caption: 'Всего устройств' }], [{ state: 'empty', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] }], [{ segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }], interactive: true }], [{ type: 'value', percent: 50, value: '20 561', badge: 'Низкий риск', scale: ['<50%', '>80%', '>90%', '>95%'] }], [{ type: 'value', state: 'empty', tone: 'danger' }]];
 VC.DsChartAxis = [[{ labels: ['20 TH/s', '0 TH/s'] }], [{ position: 'right', labels: ['2.0%', '0%'], height: '200px' }], [{ position: 'bottom', labels: ['00:00', '24:00'] }]];
 VC.DsTooltipTour = [[{ title: 'Подключи Watcher link', description: 'x' }, { media: () => vh('img', { src: 'a.png', alt: '' }) }], [{ tone: 'accent', placement: 'bottom', title: 'x', step: 4, total: 4, showStep: true, showSkip: true }], [{ title: 'x', showClose: false, showMedia: false, showProgress: false }]];

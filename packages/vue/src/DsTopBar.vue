@@ -32,7 +32,7 @@ const stack = computed(() => (props.coins && props.coins.length ? props.coins : 
 </script>
 <template>
   <header v-if="level === 'inner'" class="emcd-top-bar emcd-top-bar--inner" :data-platform-variant="platform">
-    <DsIconButton type="ghost" size="m" :label="backLabel" class="emcd-top-bar__back" @click="emit('back', $event)"><DsIcon name="chevron-left" /></DsIconButton>
+    <DsIconButton type="link" size="m" :label="backLabel" class="emcd-top-bar__back" @click="emit('back', $event)"><DsIcon name="chevron-left" /></DsIconButton>
     <h1 class="emcd-top-bar__title"><slot name="title">{{ title }}</slot></h1>
     <div class="emcd-top-bar__slot"><slot name="action" /></div>
   </header>
@@ -55,6 +55,6 @@ const stack = computed(() => (props.coins && props.coins.length ? props.coins : 
     <button v-if="showBalance && balance" type="button" class="emcd-top-bar__balance" :aria-label="`Баланс ${balance}${cents ?? ''}`" @click="emit('balance', $event)">
       <span class="emcd-top-bar__amount">{{ balance }}<span v-if="cents" class="emcd-top-bar__cents">{{ cents }}</span></span><DsIcon name="chevron-down" size="sm" />
     </button>
-    <DsIconButton type="ghost" size="m" :label="menuLabel" class="emcd-top-bar__menu" @click="emit('menu', $event)"><DsIcon name="menu" /></DsIconButton>
+    <DsIconButton type="link" size="m" :label="menuLabel" class="emcd-top-bar__menu" @click="emit('menu', $event)"><DsIcon name="menu" /></DsIconButton>
   </header>
 </template>

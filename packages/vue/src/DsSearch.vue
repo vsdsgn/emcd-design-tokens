@@ -21,7 +21,7 @@ const clear = (e) => { model.value = ''; emit('clear', e); };
     <DsIcon name="search" class="emcd-search__icon" />
     <input v-model="model" v-bind="$attrs" type="search" class="emcd-search__input" :placeholder="ph" :aria-label="label ?? ph" :disabled="disabled"
       @keydown.esc="model && ($event.preventDefault(), clear($event))" />
-    <DsIconButton v-if="model && !disabled" type="ghost" size="s" :label="clearLabel" class="emcd-search__clear" @click="clear"><DsIcon name="close" /></DsIconButton>
+    <DsIconButton v-if="model && !disabled" type="link" size="s" :label="clearLabel" class="emcd-search__clear" @click="clear"><DsIcon name="close" /></DsIconButton>
   </div>
 </template>
 <script>

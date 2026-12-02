@@ -15,7 +15,7 @@
   - State: Default — поле пустое, все требования с прочерком; Hover — указатель над полем; Focus — идёт ввод, выполненные требования отмечаются сразу; Filled — все требования выполнены; Error — пароль не прошёл проверку, показывается только после отправки или ухода из поля, не на каждый символ; Disabled — ввод недоступен.
   - Требования видны сразу, до ввода; «глаз» — всегда.
   - Show requirements: On — создание и смена пароля; Off — вход (только поле и «Забыли пароль?») (свойство с 2026-11-16).
-  - «Глаз» — вложенный Icon button Ghost S в слоте Trailing; пароль показан — иконка `eye` меняется на `eye-off` в экземпляре (отдельного варианта нет).
+  - «Глаз» — вложенный Icon button Link S в слоте Trailing; пароль показан — иконка `eye` меняется на `eye-off` в экземпляре (отдельного варианта нет).
   - Ширина — от `size/field/min` до `size/field/max`.
 - Не делаем: ошибка на каждый введённый символ; требования, которые появляются только после ошибки; запрет вставки и менеджеров паролей; выполнено / не выполнено только цветом.
 
@@ -115,4 +115,4 @@
 - Не проверено: полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; правки 13.11 («глаз» в слоте, перенос требований) стендом не перепроверены; код — HTML/CSS.
 
 ## 15. Migration
-- DS App `input / password` → Password field (State Default | Hover | Focus | Filled | Error | Disabled; прежние Empty / Typing / Valid → Default / Focus / Filled): база Input, «глаз» → Icon button Ghost S в слоте Trailing, список требований — под полем; DS Web — нет.
+- DS App `input / password` → Password field (State Default | Hover | Focus | Filled | Error | Disabled; прежние Empty / Typing / Valid → Default / Focus / Filled): база Input, «глаз» → Icon button Link S в слоте Trailing, список требований — под полем; DS Web — нет.

@@ -2,6 +2,13 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-02 (вечер) — Button / Icon button по матрице 30.11, Status bar, виджеты Мониторинга и WL B2C, Modal LG
+- **Button / Icon button:** в коде только типы Figma 30.11 — `primary` · `secondary` · `tertiary` · `link`; тон — Secondary (Default, Accent, Danger), Link (Default, Danger), у Primary и Tertiary только Default (тон вне матрицы не применяется). Сняты `tertiary-outline` (→ `tertiary`), `text` (→ `link`), `inverted`, у Icon button `ghost` (→ `link`): React, Vue, CSS, типы, контракты, превью, демо. Link — без подчёркивания на Hover (как Figma); Icon button Link — нейтральная иконка `icon/primary`, Danger `icon/danger`, подложка только слоем состояния; Secondary — иконка по тону.
+- **Status bar:** вид Мониторинга 1:1 — подпись Label/MD, дорожка 16 (`radius/xs`), легенда Marker Bar M + Label/SM `text/tertiary` + число Body/SM, зазоры 6 / 24.
+- **Новые виджеты (draft):** Table summary bar (`TableSummaryBar` / `DsTableSummaryBar`), Stat strip (`StatStrip` / `DsStatStrip`), Fleet summary (`FleetSummary` / `DsFleetSummary`, Type Statuses · Capacity) — из Legend item, Divider, Status bar, Legend swatch.
+- **Modal:** Size LG (`size/modal/lg` 720, `width="lg"`) в контракте и превью; правило вложенности — не больше 2 слоёв (окно + одно подтверждение Modal SM).
+- **Vue:** `DsAuthorizationWidget` добавлен в `packages/vue/src/index.js` (не экспортировался).
+
 ## 2026-12-02 — Authorization widget, Button Tertiary, синк Components
 - **Authorization widget (новый, draft, виджет):** React `AuthorizationWidget`, Vue `DsAuthorizationWidget`, CSS `emcd-auth` — Type Sign in · Registration · Reset password из Segmented L, Input L, Password field L, Button XL, Divider «Или», Icon button «назад»; Show external login, Show resend. По Figma Components (1:1 по составу Geometria).
 - **Button / Icon button · Tertiary:** обводка `control/border/default` (как в Figma, описание набора 30.11); подложка прозрачная, как было.

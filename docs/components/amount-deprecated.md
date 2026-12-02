@@ -72,7 +72,7 @@
 ## 12. Figma projection
 - Набор `Amount · deprecated`, вариантов 48 из 144; оси: Size, Sign, Align, State, Tone.
 - Борда: «Amount — борда · шаблон v3», разделов 12.
-- Описание: 397 знаков, разделы: DEPRECATED 26. Когда использовать:
+- Описание: 416 знаков, разделы: Status: DEPRECATED 26. Когда использовать:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Amount`), Vue `packages/vue/src/DsAmount.vue`, CSS `claude-ds/components/Amount/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -84,7 +84,7 @@
 ## 14. Acceptance (2026-12-02)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
-  - DESC: нет: Status: первой строкой, Правила:, A11y:
+  - DESC: нет: Правила:, A11y:
   - MATRIX: 48 из 144
 
 ## 15. Migration
