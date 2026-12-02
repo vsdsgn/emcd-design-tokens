@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EMCD","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Badge"},{"name":"Chip"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Modal"},{"name":"Counter"},{"name":"Status"},{"name":"Avatar"},{"name":"Divider"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"Progress"},{"name":"StatusBar"},{"name":"BulkActionBar"},{"name":"Amount"},{"name":"Card"},{"name":"SectionHeader"},{"name":"Slider"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"StatCard"},{"name":"Tooltip"},{"name":"Toast"},{"name":"Suggest"},{"name":"Tab"},{"name":"Tabs"},{"name":"Segment"},{"name":"Segmented"},{"name":"ListItem"},{"name":"Transaction"},{"name":"MenuItem"},{"name":"Menu"},{"name":"Select"},{"name":"PasswordField"},{"name":"Icon"},{"name":"Coin"},{"name":"AvatarGroup"},{"name":"CoinStack"},{"name":"NavItem"},{"name":"KeyValueRow"},{"name":"Search"},{"name":"SelectCompact"},{"name":"DateCell"},{"name":"Calendar"},{"name":"DateRangePanel"},{"name":"DateRangeField"},{"name":"PageIndicator"},{"name":"LegendSwatch"},{"name":"LegendItem"},{"name":"ChartMetric"},{"name":"TableHeaderCell"},{"name":"TableCell"},{"name":"TableRow"},{"name":"Table"},{"name":"PromoCard"},{"name":"SidebarNavItem"},{"name":"Sidebar"},{"name":"ChartCrosshair"},{"name":"ChartTooltip"},{"name":"Sparkline"},{"name":"ChartPlot"},{"name":"ChartCard"},{"name":"Sheet"},{"name":"TopBar"},{"name":"StatusSummary"},{"name":"PromoCarousel"},{"name":"ActionBar"},{"name":"FloatingButton"},{"name":"TabBarItem"},{"name":"TabBarDeprecated"},{"name":"TabBar"},{"name":"ChartGauge"},{"name":"ChartAxis"},{"name":"TooltipTour"},{"name":"EmptyState"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EMCD","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Badge"},{"name":"Chip"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Modal"},{"name":"Counter"},{"name":"Status"},{"name":"Avatar"},{"name":"Divider"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"Progress"},{"name":"StatusBar"},{"name":"BulkActionBar"},{"name":"Amount"},{"name":"Card"},{"name":"SectionHeader"},{"name":"Slider"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"StatCard"},{"name":"Tooltip"},{"name":"Toast"},{"name":"Suggest"},{"name":"Tab"},{"name":"Tabs"},{"name":"Segment"},{"name":"Segmented"},{"name":"ListItem"},{"name":"Transaction"},{"name":"MenuItem"},{"name":"Menu"},{"name":"Select"},{"name":"PasswordField"},{"name":"Icon"},{"name":"Coin"},{"name":"AvatarGroup"},{"name":"CoinStack"},{"name":"NavItem"},{"name":"KeyValueRow"},{"name":"Search"},{"name":"SelectCompact"},{"name":"DateCell"},{"name":"Calendar"},{"name":"DateRangePanel"},{"name":"DateRangeField"},{"name":"PageIndicator"},{"name":"LegendSwatch"},{"name":"LegendItem"},{"name":"ChartMetric"},{"name":"TableHeaderCell"},{"name":"TableCell"},{"name":"TableRow"},{"name":"Table"},{"name":"PromoCard"},{"name":"SidebarNavItem"},{"name":"Sidebar"},{"name":"ChartCrosshair"},{"name":"ChartTooltip"},{"name":"Sparkline"},{"name":"ChartPlot"},{"name":"ChartCard"},{"name":"Sheet"},{"name":"TopBar"},{"name":"StatusSummary"},{"name":"PromoCarousel"},{"name":"ActionBar"},{"name":"FloatingButton"},{"name":"TabBarItem"},{"name":"TabBarDeprecated"},{"name":"TabBar"},{"name":"ChartGauge"},{"name":"ChartAxis"},{"name":"TooltipTour"},{"name":"EmptyState"},{"name":"TextBlock"},{"name":"StepperVertical"},{"name":"StepTextVertical"},{"name":"PeriodGrid"},{"name":"TimePickerWheel"},{"name":"StackedBarWidget"},{"name":"AccountWidget"},{"name":"CurrencyItem"},{"name":"ProfileBlock"}]} */
 /* EMCD DS 2.0 — компоненты React 18. Генерируется scripts/code-build.mjs из packages/react/src/index.js — не править руками. */
 (function () {
 'use strict';
@@ -1846,5 +1846,129 @@ function EmptyState({ size = 'l', layout = 'vertical', title, text, showText = t
   return h('div', { className: cx('emcd-empty', 'emcd-empty--' + size, horiz && 'emcd-empty--horizontal', dashed && 'emcd-empty--dashed', className), ...rest },
     media, horiz ? h('div', { className: 'emcd-empty__column' }, ...body) : body);
 }
-window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState };
+
+// ───────────── Пачка 02.12 — новые draft-страницы (Text block, Stepper vertical, Period grid, Time picker wheel) и виджеты ─────────────
+/** Text block (draft, 1:1 legacy DS Web baseTextComp) — «заголовок + описание»: size m — Label/LG 16 + Body/MD 14; s — Label/MD 14 + Body/SM 12; зазор 2.
+ *  order: title-first | description-first (бывший invert). Заголовок text/primary, описание text/secondary; showDescription. */
+function TextBlock({ size = 'm', order = 'title-first', title, description, showDescription = true, className, children, ...rest }) {
+  const t = h('span', { key: 't', className: 'emcd-text-block__title' }, title ?? children);
+  const d = showDescription && description != null && h('span', { key: 'd', className: 'emcd-text-block__desc' }, description);
+  return h('div', { className: cx('emcd-text-block', size === 's' && 'emcd-text-block--s', className), ...rest }, order === 'description-first' ? [d, t] : [t, d]);
+}
+
+const STEP_GLYPH = { check: 'M5 10.5l3 3 7-7' };
+/** Stepper vertical (draft, 1:1 legacy DS Web «Stepper vertical» + «Step text vertical») — вертикальные шаги: символ 24 (circle) + подпись (showLabels — Leading Text) и линия между шагами.
+ *  steps: [{ label, state: default | active | success, icon }]; type: numbered (номер) | icon (узел icon шага) | bullet (точка 8) | checked (галочка на заливке);
+ *  trail: line | dotted; spacing — зазор 8 между символом и линией (линия 44 вместо 60). Активный шаг — aria-current="step". */
+function StepperVertical({ steps = [], type = 'numbered', showLabels = false, trail = 'line', spacing = false, label = 'Шаги', className, ...rest }) {
+  return h('ol', { 'aria-label': label, className: cx('emcd-stepper-v', trail === 'dotted' && 'emcd-stepper-v--dotted', spacing && 'emcd-stepper-v--spacing', className), ...rest },
+    steps.map((st, i) => h('li', { key: i, className: 'emcd-stepper-v__item', 'aria-current': st.state === 'active' ? 'step' : undefined },
+      h(StepTextVertical, { type, state: st.state, index: i + 1, label: st.label, icon: st.icon, showLabel: showLabels }),
+      i < steps.length - 1 && h('span', { className: 'emcd-stepper-v__trail', 'aria-hidden': true }))));
+}
+/** Step text vertical (draft) — символ шага 24 + подпись Label/MD (зазор 10): state default (surface/level-2, border/subtle, text/tertiary) | active (border/accent, подпись text/accent) | success (status/success/solid, подпись text/success). */
+function StepTextVertical({ type = 'numbered', state = 'default', index = 1, label, icon: ic, showLabel = true, className, ...rest }) {
+  const sym = type === 'checked' ? h('svg', { viewBox: '0 0 20 20', fill: 'none', 'aria-hidden': true }, h('path', { d: STEP_GLYPH.check, stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }))
+    : type === 'bullet' ? h('span', { className: 'emcd-step-v__dot' }) : type === 'icon' ? icon(ic ?? 'lightning') : index;
+  return h('span', { className: cx('emcd-step-v', 'emcd-step-v--' + state, 'emcd-step-v--' + type, className), ...rest },
+    h('span', { className: 'emcd-step-v__symbol', 'aria-hidden': type !== 'numbered' || undefined }, sym),
+    showLabel && label != null && h('span', { className: 'emcd-step-v__label' }, label),
+    state !== 'default' && h('span', { className: 'emcd-sr' }, state === 'success' ? ', выполнено' : ', текущий шаг'));
+}
+
+/** Period grid (draft, 1:1 legacy DS Web «Period grid» + «Period grid item») — сетка месяцев / кварталов / лет / часов для выбора периода.
+ *  items: [{ value, label, disabled }]; mode single (value) | range (value: { from, to } — подложка диапазона surface/level-1 с краями 12); today — обводка border/accent.
+ *  size: desktop (ячейка 36 в 40, Label/MD, radius/sm) | mobile (42 в 48, Label/LG, 10); columns — по умолчанию 4. onChange(value | { from, to }). role=grid. */
+function PeriodGrid({ items = [], mode = 'single', value, defaultValue, onChange, today, size = 'desktop', columns = 4, label = 'Период', className, ...rest }) {
+  const [cur, set] = useControllable(value, defaultValue ?? (mode === 'range' ? { from: null, to: null } : null), onChange);
+  const [anchor, setAnchor] = React.useState(null);
+  const idx = (v) => items.findIndex((it) => it.value === v);
+  const r = mode === 'range' && cur ? [idx(anchor ?? cur.from), idx(anchor ? anchor : cur.to)].sort((a, b) => a - b) : null;
+  const pick = (it, e) => {
+    if (it.disabled) return;
+    if (mode !== 'range') { set(it.value, e); return; }
+    if (!anchor) { setAnchor(it.value); set({ from: it.value, to: null }, e); return; }
+    const [a, b] = [idx(anchor), idx(it.value)].sort((x, y) => x - y); setAnchor(null); set({ from: items[a].value, to: items[b].value }, e);
+  };
+  const rows = []; for (let i = 0; i < items.length; i += columns) rows.push(items.slice(i, i + columns));
+  return h('div', { role: 'grid', 'aria-label': label, className: cx('emcd-period-grid', size === 'mobile' && 'emcd-period-grid--mobile', className), style: { '--cols': columns }, ...rest },
+    rows.map((row, ri) => h('div', { key: ri, role: 'row', className: 'emcd-period-grid__row' }, row.map((it, ci) => {
+      const i = ri * columns + ci;
+      const sel = mode === 'range' ? r && r[0] >= 0 && (i === r[0] || i === r[1]) : it.value === cur;
+      const inR = mode === 'range' && r && r[0] >= 0 && r[1] >= 0 && r[0] !== r[1] && i >= r[0] && i <= r[1];
+      const part = inR ? (i === r[0] || ci === 0 ? 'left' : i === r[1] || ci === row.length - 1 ? 'right' : 'center') : null;
+      return h('div', { key: it.value ?? i, role: 'gridcell', 'aria-selected': sel || undefined, className: cx('emcd-period-grid__cell', part && 'emcd-period-grid__cell--' + part, inR && i === r[0] && i === r[1] && 'emcd-period-grid__cell--single') },
+        h('button', { type: 'button', disabled: it.disabled, 'aria-current': it.value === today ? 'date' : undefined, className: cx('emcd-period-item', sel && 'emcd-period-item--selected', it.value === today && 'emcd-period-item--today'),
+          onClick: (e) => pick(it, e) }, it.label ?? it.value));
+    }))));
+}
+
+/** Time picker wheel (draft, 1:1 legacy DS Web) — выбор времени: две колонки (hours, minutes — массивы значений), выбранное — плашка text/primary с текстом surface/level-0.
+ *  value / defaultValue / onChange({ h, m }); 88 × 172, surface/level-2, обводка border/subtle, radius/control; колонки прокручиваются (scroll-snap), края гаснут. */
+function TimePickerWheel({ hours = Array.from({ length: 24 }, (_, i) => pad2(i)), minutes = ['00', '10', '20', '30', '40', '50'], value, defaultValue, onChange, label = 'Время', className, ...rest }) {
+  const [cur, set] = useControllable(value, defaultValue ?? { h: hours[0], m: minutes[0] }, onChange);
+  const col = (list, key, name) => h('div', { role: 'listbox', 'aria-label': name, className: 'emcd-time-wheel__col' }, list.map((v) => h('button', { key: v, type: 'button', role: 'option', 'aria-selected': cur[key] === v,
+    className: cx('emcd-period-item', 'emcd-time-wheel__item', cur[key] === v && 'emcd-period-item--selected'), onClick: (e) => set({ ...cur, [key]: v }, e) }, v)));
+  return h('div', { role: 'group', 'aria-label': label, className: cx('emcd-time-wheel', className), ...rest }, col(hours, 'h', 'Часы'), h('span', { className: 'emcd-time-wheel__sep', 'aria-hidden': true }), col(minutes, 'm', 'Минуты'));
+}
+
+/** Stacked bar widget (draft, виджет; 1:1 legacy DS Web «bar widget» type=horizont) — итоговая сумма и её разбивка: заголовок Label/LG, сумма Display/MD, подпись Body/MD text/tertiary,
+ *  полоса из сегментов (до 6, ширина — доля share, зазор 4, высота 16, radius/xs) и легенда Legend item с маркером Bar. segments: [{ label, share, series }] — series 1–8 (по умолчанию 4, 5, 8, 6, 7, 3 как Figma). */
+const SBW_SERIES = [4, 5, 8, 6, 7, 3];
+function StackedBarWidget({ title, value, caption, segments = [], label, className, ...rest }) {
+  const list = segments.slice(0, 6);
+  const total = list.reduce((a, sg) => a + (Number(sg.share) || 0), 0) || 1;
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-sbw', className), ...rest },
+    h('div', { className: 'emcd-sbw__top' }, h('div', { className: 'emcd-sbw__metric' }, h('span', { className: 'emcd-sbw__title' }, title), h('span', { className: 'emcd-sbw__value' }, value)),
+      caption != null && h('span', { className: 'emcd-sbw__caption' }, caption)),
+    h('div', { className: 'emcd-sbw__track', role: 'img', 'aria-label': list.map((sg) => `${sg.label} ${Math.round(((Number(sg.share) || 0) / total) * 100)} %`).join(', ') },
+      list.map((sg, i) => h('span', { key: i, className: cx('emcd-sbw__segment', 'emcd-legend-swatch--s' + (sg.series ?? SBW_SERIES[i])), style: { flexGrow: Number(sg.share) || 0 } }))),
+    h('ul', { className: 'emcd-legend emcd-sbw__legend' }, list.map((sg, i) => h('li', { key: i }, h(LegendItem, { label: sg.label, series: sg.series ?? SBW_SERIES[i] })))));
+}
+
+/** Account widget (draft, виджет; 1:1 по составу legacy «Account» Web App) — баланс счёта. type: main — сумма + панель счетов (rows: [{ label, value, lock, badge }], pending — «На выводе» под разделителем)
+ *  и три быстрых действия (actions: [{ label, icon, onClick }], первое — основное); trading — сумма + изменения (changes: [{ caption, value, decimals, tone }], showChanges) + кнопка «Перевести» (onTransfer);
+ *  mining — только сумма. label + info (пояснение у «i»), amount + decimals (дробная часть Heading/MD text/tertiary). */
+function AccountWidget({ type = 'main', label, info, amount, decimals, rows = [], pending, actions = [], changes = [], showChanges = true, transferLabel = 'Перевести', onTransfer, className, ...rest }) {
+  const head = h('div', { className: 'emcd-account__header' },
+    h('span', { className: 'emcd-account__label-row' }, h('span', { className: 'emcd-account__label' }, label), info != null && h('span', { className: 'emcd-account__info', title: typeof info === 'string' ? info : undefined, role: 'img', 'aria-label': typeof info === 'string' ? info : 'Пояснение' }, h(Icon, { name: 'info', size: 'sm' }))),
+    h('span', { className: 'emcd-account__amount' }, h('span', { className: 'emcd-account__value' }, amount), decimals != null && h('span', { className: 'emcd-account__decimals' }, decimals)));
+  const row = (r, k) => h('div', { key: k, className: 'emcd-account__row' }, r.lock && h(Icon, { name: 'lock', size: 'sm', className: 'emcd-account__lock' }), h('span', { className: 'emcd-account__row-label' }, r.label),
+    r.badge != null && h(Badge, { size: 's', tone: 'accent', style: 'solid', label: r.badge }), h('span', { className: 'emcd-account__row-value' }, r.value));
+  return h('section', { role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, className: cx('emcd-account', 'emcd-account--' + type, className), ...rest },
+    type === 'trading' ? h('div', { className: 'emcd-account__top' }, head,
+      showChanges && changes.length > 0 && h('div', { className: 'emcd-account__changes' }, changes.map((c, i) => h('div', { key: i, className: 'emcd-account__change' },
+        h('span', { className: 'emcd-account__label' }, c.caption), h('span', { className: cx('emcd-account__change-value', c.tone && 'emcd-account__change-value--' + c.tone) }, c.value, c.decimals != null && h('span', { className: 'emcd-account__change-decimals' }, c.decimals)))))) : head,
+    type === 'main' && h('div', { className: 'emcd-account__panel' },
+      h('div', { className: 'emcd-account__list' }, rows.map((r, i) => row(r, i)), pending && h(Divider, { key: 'd' }), pending && row(pending, 'p')),
+      actions.length > 0 && h('div', { className: 'emcd-account__actions' }, h('div', { className: 'emcd-account__action-group' }, actions.slice(0, 3).map((a, i) => h('button', { key: i, type: 'button', className: cx('emcd-account__action', i === 0 && 'emcd-account__action--primary'), onClick: a.onClick },
+        icon(a.icon ?? ['plus', 'exchange', 'send'][i]), h('span', { className: 'emcd-account__action-label' }, a.label)))))),
+    type === 'trading' && h('div', { className: 'emcd-account__footer' }, h(Button, { type: 'secondary', size: 'xl', label: transferLabel, iconLeft: h(Icon, { name: 'exchange' }), onClick: onTransfer, className: 'emcd-account__transfer' })));
+}
+
+/** Currency item (draft, виджет; 1:1 по составу Geometria «Currency Item») — курс или баланс одной монеты: монета (Coin XL 40) + название Label/LG, число Heading/XL; зазор 8. */
+function CurrencyItem({ coin = 'btc', name, value, className, ...rest }) {
+  return h('div', { className: cx('emcd-currency-item', className), ...rest },
+    h('span', { className: 'emcd-currency-item__title' }, h(Coin, { coin, size: 'xl' }), h('span', { className: 'emcd-currency-item__name' }, name)),
+    h('span', { className: 'emcd-currency-item__value' }, value));
+}
+
+/** Profile block (draft, виджет; 1:1 по составу Geometria «Profile block») — сводка профиля: Avatar XL + «Логин» (info) + логин Heading/XL; «Верификация личности» — Status M (verification: { tone, label });
+ *  showSecurity + security: { tone, label, onClick } — Badge M; «Последний вход» (lastLogin, onLastLogin); showAddress + address — ссылка наблюдателя: Input L Read-only + «копировать» (onCopy).
+ *  Карточка surface/level-1 + border/subtle, radius/sm, поля 16 · 16 · 20, зазор 24. */
+function ProfileBlock({ login, initials, avatarSrc, showInfo = true, infoLabel = 'Логин для входа', verification = { tone: 'danger', label: 'Не верифицирован' }, verificationLabel = 'Верификация личности',
+  showSecurity = false, security, securityLabel = 'Безопасность', lastLogin, lastLoginLabel = 'Последний вход', onLastLogin, showAddress = true, address, addressLabel = 'Ссылка наблюдателя', onCopy, copyLabel = 'Копировать',
+  loginLabel = 'Логин', className, ...rest }) {
+  const lab = (t, chevron, onClick) => h(onClick ? 'button' : 'span', { type: onClick ? 'button' : undefined, onClick, className: 'emcd-profile__label-row' }, h('span', { className: 'emcd-profile__label' }, t), chevron && h(Icon, { name: 'chevron-right', size: 'sm', className: 'emcd-profile__chevron' }));
+  return h('section', { className: cx('emcd-profile', className), ...rest },
+    h('div', { className: 'emcd-profile__user' }, h(Avatar, { size: 'xl', name: login, initials, src: avatarSrc }),
+      h('div', { className: 'emcd-profile__login' }, h('span', { className: 'emcd-profile__label-row' }, h('span', { className: 'emcd-profile__label' }, loginLabel), showInfo && h('span', { role: 'img', 'aria-label': infoLabel, title: infoLabel, className: 'emcd-profile__info' }, h(Icon, { name: 'info', size: 'sm' }))),
+        h('span', { className: 'emcd-profile__name' }, login))),
+    h('div', { className: 'emcd-profile__section' }, lab(verificationLabel), h(Status, { size: 'm', tone: verification.tone, label: verification.label })),
+    showSecurity && security && h('div', { className: 'emcd-profile__section' }, lab(securityLabel, true, security.onClick), h(Badge, { size: 'm', tone: security.tone ?? 'danger', label: security.label })),
+    lastLogin != null && h('div', { className: 'emcd-profile__section' }, lab(lastLoginLabel, true, onLastLogin), h('span', { className: 'emcd-profile__value' }, lastLogin)),
+    showAddress && address != null && h(Input, { size: 'l', labelPosition: 'above', state: 'readonly', label: addressLabel, value: address, readOnly: true,
+      trailing: h(IconButton, { type: 'ghost', size: 's', label: copyLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopy }) }));
+}
+window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock };
 })();

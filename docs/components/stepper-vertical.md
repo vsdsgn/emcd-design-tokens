@@ -67,7 +67,7 @@
 - Описание: 306 знаков, разделы: Status: Когда использовать:
 
 ## 13. Code projection
-Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
+Код в репо: React `packages/react/src/index.js` (`StepperVertical`), Vue `packages/vue/src/DsStepperVertical.vue`, CSS `claude-ds/components/StepperVertical/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStepperVertical>`; Flutter: `DsStepperVertical`.
 - Props: `spacing`: boolean; `leadingText`: boolean; `trailType`: line | dotted.

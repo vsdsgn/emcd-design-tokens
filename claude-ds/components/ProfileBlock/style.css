@@ -1,0 +1,15 @@
+/* Profile block — 🟠 draft (виджет; Figma «Profile block», 1:1 по составу Geometria «Profile block»). Карточка surface/level-1 + border/subtle, radius/sm, поля 16 · 16 · 20 · 16, зазор space/24.
+   Пользователь: Avatar XL 56 + «Логин» Label/MD text/tertiary + «i» и логин Heading/XL (зазор 16 / 4). Разделы (зазор 8): подпись Label/MD text/tertiary (+ шеврон 16 — переход) и значение:
+   Status M (верификация), Badge M (безопасность), Label/MD (последний вход). Ссылка наблюдателя — Input L Read-only, подпись над полем, «копировать» — Icon button в Trailing. */
+.emcd-profile { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-24, 24px); padding: var(--space-16, 16px) var(--space-16, 16px) var(--space-20, 20px);
+  border-radius: var(--radius-sm, 8px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
+.emcd-profile__user { display: flex; align-items: center; gap: var(--space-16, 16px); min-width: 0; }
+.emcd-profile__login { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4, 4px); }
+.emcd-profile__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); }
+.emcd-profile__section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8, 8px); }
+.emcd-profile__label-row { display: inline-flex; align-items: center; gap: var(--space-4, 4px); padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+button.emcd-profile__label-row { cursor: pointer; border-radius: var(--radius-xs, 4px); outline: none; }
+button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-profile__label { color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-profile__info, .emcd-profile__chevron { display: inline-flex; color: var(--icon-tertiary); }
+.emcd-profile__value { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }

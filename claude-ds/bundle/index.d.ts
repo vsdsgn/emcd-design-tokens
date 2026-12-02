@@ -1577,3 +1577,120 @@ export interface EmptyStateProps {
   className?: string;
 }
 export declare function EmptyState(props: EmptyStateProps): JSX.Element;
+
+// ───────────── Пачка 02.12 — новые draft-страницы и виджеты ─────────────
+/** Cursor (draft) — только CSS: классы emcd-cursor-pointer | -arrow | -grab | -grabbed (системные курсоры Web). */
+export interface TextBlockProps {
+  /** m — Label/LG 16 + Body/MD 14; s — Label/MD 14 + Body/SM 12. */
+  size?: 'm' | 's';
+  /** description-first — бывший invert. */
+  order?: 'title-first' | 'description-first';
+  title: ReactNode;
+  description?: ReactNode;
+  showDescription?: boolean;
+  className?: string;
+}
+export type StepState = 'default' | 'active' | 'success';
+export type StepType = 'numbered' | 'icon' | 'bullet' | 'checked';
+export interface StepTextVerticalProps { type?: StepType; state?: StepState; index?: number; label?: ReactNode; icon?: string | ReactNode; showLabel?: boolean; className?: string }
+export interface StepperVerticalProps {
+  steps: { label?: ReactNode; state?: StepState; icon?: string | ReactNode }[];
+  type?: StepType;
+  /** Leading Text — подписи справа от символов. */
+  showLabels?: boolean;
+  trail?: 'line' | 'dotted';
+  /** Зазор 8 между символом и линией (линия 44). */
+  spacing?: boolean;
+  label?: string;
+  className?: string;
+}
+export interface PeriodGridItem { value: string | number; label?: ReactNode; disabled?: boolean }
+export interface PeriodGridProps {
+  items: PeriodGridItem[];
+  /** range — value { from, to }, подложка диапазона. */
+  mode?: 'single' | 'range';
+  value?: string | number | { from: string | number | null; to: string | number | null } | null;
+  defaultValue?: PeriodGridProps['value'];
+  onChange?: (value: PeriodGridProps['value'], e?: unknown) => void;
+  /** Обводка border/accent. */
+  today?: string | number;
+  /** desktop — 36 в 40, Label/MD; mobile — 42 в 48, Label/LG. */
+  size?: 'desktop' | 'mobile';
+  columns?: number;
+  label?: string;
+  className?: string;
+}
+export interface TimePickerWheelProps {
+  hours?: string[];
+  minutes?: string[];
+  value?: { h: string; m: string };
+  defaultValue?: { h: string; m: string };
+  onChange?: (value: { h: string; m: string }, e?: unknown) => void;
+  label?: string;
+  className?: string;
+}
+export interface StackedBarWidgetProps {
+  title: ReactNode;
+  /** Сумма Display/MD. */
+  value: ReactNode;
+  /** Подпись Body/MD text/tertiary («Total»). */
+  caption?: ReactNode;
+  /** До 6 сегментов; share — доля (любые положительные числа); series — цвет 1–8 (по умолчанию 4, 5, 8, 6, 7, 3). */
+  segments: { label: ReactNode; share: number; series?: Series }[];
+  label?: string;
+  className?: string;
+}
+export interface AccountWidgetProps {
+  /** main — сумма + счета + три действия; trading — сумма + изменения + «Перевести»; mining — только сумма. */
+  type?: 'main' | 'trading' | 'mining';
+  label: ReactNode;
+  /** Пояснение у «i». */
+  info?: ReactNode;
+  amount: ReactNode;
+  /** Дробная часть (Heading/MD, text/tertiary). */
+  decimals?: ReactNode;
+  rows?: { label: ReactNode; value: ReactNode; lock?: boolean; badge?: ReactNode }[];
+  /** «На выводе» — под разделителем. */
+  pending?: { label: ReactNode; value: ReactNode };
+  /** До трёх: первое — основное (action/primary). */
+  actions?: { label: ReactNode; icon?: string | ReactNode; onClick?: (e: unknown) => void }[];
+  changes?: { caption: ReactNode; value: ReactNode; decimals?: ReactNode; tone?: 'success' | 'danger' }[];
+  showChanges?: boolean;
+  transferLabel?: string;
+  onTransfer?: (e: unknown) => void;
+  className?: string;
+}
+export interface CurrencyItemProps { coin?: string; name: ReactNode; value: ReactNode; className?: string }
+export interface ProfileBlockProps {
+  login: ReactNode;
+  initials?: string;
+  avatarSrc?: string;
+  showInfo?: boolean;
+  infoLabel?: string;
+  loginLabel?: string;
+  /** Status M: тон и слово. */
+  verification?: { tone: 'success' | 'warning' | 'danger' | 'info' | 'neutral'; label: ReactNode };
+  verificationLabel?: string;
+  showSecurity?: boolean;
+  security?: { tone?: 'success' | 'warning' | 'danger' | 'neutral'; label: ReactNode; onClick?: (e: unknown) => void };
+  securityLabel?: string;
+  lastLogin?: ReactNode;
+  lastLoginLabel?: string;
+  onLastLogin?: (e: unknown) => void;
+  /** Ссылка наблюдателя — Input L Read-only + «копировать». */
+  showAddress?: boolean;
+  address?: string;
+  addressLabel?: string;
+  onCopy?: (e: unknown) => void;
+  copyLabel?: string;
+  className?: string;
+}
+export declare function TextBlock(props: TextBlockProps): JSX.Element;
+export declare function StepperVertical(props: StepperVerticalProps): JSX.Element;
+export declare function StepTextVertical(props: StepTextVerticalProps): JSX.Element;
+export declare function PeriodGrid(props: PeriodGridProps): JSX.Element;
+export declare function TimePickerWheel(props: TimePickerWheelProps): JSX.Element;
+export declare function StackedBarWidget(props: StackedBarWidgetProps): JSX.Element;
+export declare function AccountWidget(props: AccountWidgetProps): JSX.Element;
+export declare function CurrencyItem(props: CurrencyItemProps): JSX.Element;
+export declare function ProfileBlock(props: ProfileBlockProps): JSX.Element;

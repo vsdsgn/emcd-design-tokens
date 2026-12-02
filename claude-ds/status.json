@@ -86,6 +86,8 @@
     "StepperVertical": "draft",
     "PeriodGrid": "draft",
     "StackedBarWidget": "draft",
-    "AccountWidget": "draft"
+    "AccountWidget": "draft",
+    "CurrencyItem": "draft",
+    "ProfileBlock": "draft"
   }
 }

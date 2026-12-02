@@ -84,3 +84,13 @@ export { default as DsChartAxis } from './DsChartAxis.vue';
 export { default as DsTooltipTour } from './DsTooltipTour.vue';
 export { default as DsSidebarNavItem } from './DsSidebarNavItem.vue';
 export { default as DsEmptyState } from './DsEmptyState.vue';
+// Пачка 02.12 — новые draft-страницы и виджеты
+export { default as DsTextBlock } from './DsTextBlock.vue';
+export { default as DsStepperVertical } from './DsStepperVertical.vue';
+export { default as DsStepTextVertical } from './DsStepTextVertical.vue';
+export { default as DsPeriodGrid } from './DsPeriodGrid.vue';
+export { default as DsTimePickerWheel } from './DsTimePickerWheel.vue';
+export { default as DsStackedBarWidget } from './DsStackedBarWidget.vue';
+export { default as DsAccountWidget } from './DsAccountWidget.vue';
+export { default as DsCurrencyItem } from './DsCurrencyItem.vue';
+export { default as DsProfileBlock } from './DsProfileBlock.vue';

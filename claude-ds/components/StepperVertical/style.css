@@ -1,0 +1,25 @@
+/* Stepper vertical + Step text vertical — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Символ 24 (круг): Default — surface/level-2 + border/subtle, text/tertiary;
+   Active — surface/level-0 + border/accent, номер text/primary, подпись text/accent; Success — surface/level-0 + status/success/solid, подпись text/success.
+   Checked — заливка: Default surface/level-3 (галочка icon/tertiary), Active action/primary/default, Success status/success/solid (галочка icon/primary). Bullet — точка 8. Подпись Label/MD, зазор 10.
+   Линия — 1 px surface/level-3, 60 между шагами (Spacing — зазор 8 и линия 44); Dotted — пунктир. */
+.emcd-stepper-v { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; --trail: 60px; --tgap: 0px; }
+.emcd-stepper-v--spacing { --trail: 44px; --tgap: var(--space-8, 8px); }
+.emcd-stepper-v__item { display: flex; flex-direction: column; align-items: flex-start; }
+.emcd-stepper-v__trail { display: block; width: 0; height: var(--trail); margin: var(--tgap) 0 var(--tgap) 11.5px; border-left: 1px solid var(--surface-level-3); }
+.emcd-stepper-v--dotted .emcd-stepper-v__trail { border-left-style: dashed; }
+.emcd-step-v { --bg: var(--surface-level-2); --bd: var(--border-subtle); --num: var(--text-tertiary); --fg: var(--text-tertiary);
+  display: inline-flex; align-items: center; gap: var(--space-10, 10px); min-width: 0; }
+.emcd-step-v__symbol { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border-radius: var(--radius-full, 999px); background: var(--bg);
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--bd); color: var(--num); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-step-v__symbol svg { width: 16px; height: 16px; }
+.emcd-step-v__dot { width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: currentColor; }
+.emcd-step-v__label { color: var(--fg); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-step-v--active { --bg: var(--surface-level-0); --bd: var(--border-accent); --num: var(--text-primary); --fg: var(--text-accent); }
+.emcd-step-v--success { --bg: var(--surface-level-0); --bd: var(--status-success-solid); --num: var(--text-primary); --fg: var(--text-success); }
+.emcd-step-v--checked { --bg: var(--surface-level-3); --bd: transparent; --num: var(--icon-tertiary); }
+.emcd-step-v--checked.emcd-step-v--active { --bg: var(--action-primary-default); --num: var(--icon-primary); }
+.emcd-step-v--checked.emcd-step-v--success { --bg: var(--status-success-solid); --num: var(--icon-primary); }
+.emcd-step-v--icon .emcd-step-v__symbol { color: var(--icon-tertiary); }
+.emcd-step-v--icon:is(.emcd-step-v--active, .emcd-step-v--success) .emcd-step-v__symbol { color: var(--icon-primary); }
+/* Маркеры типа и состояния без своих правил (цвета — от --default через переменные корня) */
+.emcd-step-v--default, .emcd-step-v--numbered, .emcd-step-v--bullet { --marker: 1; }

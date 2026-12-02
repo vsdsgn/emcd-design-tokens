@@ -1,0 +1,5 @@
+/* Currency item — 🟠 draft (виджет; Figma «Currency item», 1:1 по составу Geometria «Currency Item»). Монета Coin XL 40 (Avatar Coin L) + название Label/LG, число Heading/XL; зазор space/8. */
+.emcd-currency-item { display: inline-flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; color: var(--text-primary); }
+.emcd-currency-item__title { display: flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-currency-item__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-currency-item__value { font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; white-space: nowrap; }

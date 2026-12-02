@@ -5,7 +5,7 @@
   --font-display: var(--brand-font-family-display), "Inter", system-ui, sans-serif;
   --font-mono: var(--brand-font-family-mono), "IBM Plex Mono", ui-monospace, monospace;
   --radius-xs: var(--brand-radius-xs); --radius-sm: var(--brand-radius-sm); --radius-control-xs: var(--brand-radius-control-xs);
-  --radius-2xs: var(--brand-radius-2xs); --radius-full: var(--brand-radius-full); --radius-lg: var(--brand-radius-lg);
+  --radius-2xs: var(--brand-radius-2xs); --radius-full: var(--brand-radius-full); --radius-lg: var(--brand-radius-lg); --radius-md: var(--brand-radius-md);
 }
 
 /* Button — 🟡 beta (Figma «🟡 Button»: Type × Tone × Size × State; Loading — свойство).
@@ -1854,6 +1854,49 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-tab-bar--indicator::after { content: ""; display: block; height: 29px; } /* 56 + 5 + 29 = 90, как Figma (полоса сразу под рядом) */
 @media (prefers-reduced-motion: reduce) { .emcd-tab-bar__item::before { transition: none; } }
 
+/* Account widget — 🟠 draft (виджет; Figma «Account widget» Type Main · Trading · Mining; 1:1 по составу legacy «Account» Web App). Карточка surface/level-1 + border/subtle, radius/md 12, поля 20, зазор 20.
+   Шапка: подпись Label/MD text/tertiary + «i» 16; сумма Display/MD + дробная часть Heading/MD text/tertiary (зазор 4). Main: панель surface/level-2, radius/md, поля сверху 20, зазор 32 —
+   строки счетов Label/MD text/tertiary (зазор 12, поля 0 / 20; замок 16, Badge S Accent Solid), Divider, «На выводе»; действия — группа 64 (radius/sm, поля 0 · 8 · 8): основное action/primary (text/on-accent),
+   остальные surface/level-3; иконка 24 + подпись Label/SM; разделители 1 surface/level-2. Trading: изменения за день / за всё время (Label/MD + Heading/MD цвета знака, дробная — text/disabled), Button Secondary XL «Перевести». */
+.emcd-account { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-20, 20px); padding: var(--space-20, 20px); border-radius: var(--radius-md, 12px);
+  background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
+.emcd-account--trading { padding: 0; }
+.emcd-account__top { display: flex; flex-direction: column; gap: var(--space-20, 20px); padding: var(--space-20, 20px) var(--space-20, 20px) 0; }
+.emcd-account__header { display: flex; flex-direction: column; gap: var(--space-4, 4px); }
+.emcd-account__label-row { display: flex; align-items: center; gap: var(--space-4, 4px); }
+.emcd-account__label { flex: 1; min-width: 0; color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-account__info { display: inline-flex; color: var(--icon-tertiary); }
+.emcd-account__amount { display: flex; align-items: baseline; gap: var(--space-4, 4px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-account__value { font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); }
+.emcd-account__decimals { color: var(--text-tertiary); font: 700 var(--type-heading-md-size, 18px)/var(--type-heading-md-line-height, 24px) var(--font-display, var(--font-sans)); }
+.emcd-account__panel { display: flex; flex-direction: column; gap: var(--space-32, 32px); padding-top: var(--space-20, 20px); border-radius: var(--radius-md, 12px); background: var(--surface-level-2); }
+.emcd-account__list { display: flex; flex-direction: column; gap: var(--space-12, 12px); padding: 0 var(--space-20, 20px); }
+.emcd-account__row { display: flex; align-items: center; gap: var(--space-8, 8px); color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-account__row-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-account__row-value { flex: none; font-variant-numeric: tabular-nums; }
+.emcd-account__lock { color: var(--icon-tertiary); }
+.emcd-account__actions { padding: 0 var(--space-8, 8px) var(--space-8, 8px); }
+.emcd-account__action-group { display: flex; gap: 1px; border-radius: var(--radius-sm, 8px); overflow: hidden; background: var(--surface-level-2); }
+.emcd-account__action { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4, 4px); min-width: 0; min-height: 64px;
+  padding: var(--space-12, 12px) var(--space-8, 8px); margin: 0; border: 0; background: var(--surface-level-3); color: var(--text-primary); cursor: pointer; outline: none; font: inherit; }
+.emcd-account__action svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); color: var(--icon-primary); }
+.emcd-account__action--primary { background: var(--action-primary-default); color: var(--text-on-accent); }
+.emcd-account__action--primary svg { color: var(--icon-on-accent); }
+.emcd-account__action::after { content: ""; position: absolute; inset: 0; background: var(--state-layer, var(--text-primary)); opacity: 0; pointer-events: none; }
+.emcd-account__action:hover::after { opacity: var(--state-hover, .06); }
+.emcd-account__action:active::after { opacity: var(--state-pressed, .10); }
+.emcd-account__action:focus-visible { box-shadow: inset 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-account__action-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-account__changes { display: flex; gap: var(--space-20, 20px); }
+.emcd-account__change { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4, 4px); }
+.emcd-account__change-value { font: 700 var(--type-heading-md-size, 18px)/var(--type-heading-md-line-height, 24px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-account__change-value--success { color: var(--text-success); }
+.emcd-account__change-value--danger { color: var(--text-danger); }
+.emcd-account__change-decimals { color: var(--text-disabled); }
+.emcd-account__footer { padding: 0 var(--space-8, 8px) var(--space-8, 8px); }
+.emcd-account__transfer { width: 100%; }
+.emcd-account--main, .emcd-account--mining { --marker: 1; } /* Main / Mining — раскладка по умолчанию; Trading — поля у вложенных блоков */
+
 /* Chart axis — 🟠 draft (Figma «🟠 Chart axis»: Position Left · Right · Bottom). Подписи осей рядом с Chart plot: Body/SM, text/tertiary, табличные цифры.
    Left — ширина 48, текст по правому краю; Right — по левому краю; подпись Y центрирована на линии сетки (сверху вниз, равномерно). Bottom — ряд по краям и равномерно.
    Сборка в Chart card · Content: [Chart axis Left] [Chart plot] [Chart axis Right] + под ними Chart axis Bottom шириной Chart plot. Цвет подписей не красим в цвет серии. */
@@ -1904,6 +1947,19 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-gauge__tick--t1 { left: 22.9%; top: 17%; }
 .emcd-gauge__tick--t2 { left: 67%; top: 17%; }
 
+/* Currency item — 🟠 draft (виджет; Figma «Currency item», 1:1 по составу Geometria «Currency Item»). Монета Coin XL 40 (Avatar Coin L) + название Label/LG, число Heading/XL; зазор space/8. */
+.emcd-currency-item { display: inline-flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; color: var(--text-primary); }
+.emcd-currency-item__title { display: flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-currency-item__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-currency-item__value { font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Cursor — 🟠 draft (Figma «🟠 Cursor»: Type Pointer · Arrow · Grabbed; 1:1 legacy DS Web «Cursor»). Компонент только для макетов Web; в коде — системные CSS-курсоры (цвета ОС, не токены).
+   Pointer — кликабельная область (cursor: pointer); Arrow — обычная область (default); Grabbed — перетаскивание (grab — можно взять, grabbing — тянем). В App и Mobile web курсора нет (касание). */
+.emcd-cursor-pointer { cursor: pointer; }
+.emcd-cursor-arrow { cursor: default; }
+.emcd-cursor-grab { cursor: grab; }
+.emcd-cursor-grabbed, .emcd-cursor-grab:active { cursor: grabbing; }
+
 /* Empty state — 🟡 beta (Figma «🟡 Empty state»: Size L · M · S × Layout Vertical · Horizontal; Show text, Show illustration, Show actions, Dashed background; слоты Illustration, Actions).
    L — поля и зазор space/32, иллюстрация 200, заголовок Heading/LG + текст Body/LG (зазор 8), кнопки M (зазор 16, отступ сверху 8);
    M — поля и зазор space/16, иллюстрация 96, Heading/SM + Body/MD (зазор 4), кнопка S (зазор 12); S — поля 16, зазор 8, без иллюстрации, Label/MD + Body/SM, Button Link S.
@@ -1931,6 +1987,91 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-empty--m .emcd-empty__column { gap: var(--space-12, 12px); }
 .emcd-empty--horizontal .emcd-empty__actions { justify-content: flex-start; }
 
+/* Period grid · Desktop / Mobile + Period grid item + Time picker wheel — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Выбор месяца / квартала / года и времени в Date range panel.
+   Ячейка Desktop 40 (поле 2) — кнопка 36, radius/sm, Label/MD; Mobile 48 (поле 3) — 42, радиус 10, Label/LG. Item: Hover — control/track; Selected — text/primary, текст surface/level-0;
+   Today — обводка border/accent; Disable — text/disabled. Диапазон — подложка surface/level-1 высотой ячейки, края radius 12 (Left / Center / Right).
+   Time picker wheel: 88 × 172, surface/level-2, обводка border/subtle, radius 12; две колонки (поля 4, зазор 2, пункт 36 × 28), разделитель border/subtle; края колонок гаснут. */
+.emcd-period-grid { --cell: 40px; --item: 36px; --ir: var(--radius-sm, 8px); display: inline-flex; flex-direction: column; color: var(--text-primary); }
+.emcd-period-grid--mobile { --cell: 48px; --item: 42px; --ir: var(--radius-control-sm, 10px); }
+.emcd-period-grid__row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(var(--cell), 1fr)); }
+.emcd-period-grid__cell { position: relative; display: grid; place-items: center; height: var(--cell); }
+.emcd-period-grid__cell::before { content: ""; position: absolute; inset: 0; background: transparent; pointer-events: none; }
+.emcd-period-grid__cell--left::before, .emcd-period-grid__cell--center::before, .emcd-period-grid__cell--right::before { background: var(--surface-level-1); }
+.emcd-period-grid__cell--left::before { border-radius: var(--radius-control, 12px) 0 0 var(--radius-control, 12px); }
+.emcd-period-grid__cell--right::before { border-radius: 0 var(--radius-control, 12px) var(--radius-control, 12px) 0; }
+.emcd-period-grid__cell--single::before { border-radius: var(--radius-control, 12px); }
+.emcd-period-item { position: relative; box-sizing: border-box; min-width: var(--item, 36px); height: var(--item, 36px); padding: 0 var(--space-8, 8px); margin: 0; border: 0; border-radius: var(--ir, 8px);
+  background: none; color: var(--text-primary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; outline: none; }
+.emcd-period-grid--mobile .emcd-period-item { font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-period-item:hover:not(:disabled):not(.emcd-period-item--selected) { background: var(--control-track); }
+.emcd-period-item:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-period-item--today { box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-accent); }
+.emcd-period-item--selected { background: var(--text-primary); color: var(--surface-level-0); }
+.emcd-period-item:disabled { color: var(--text-disabled); cursor: not-allowed; }
+.emcd-time-wheel { position: relative; box-sizing: border-box; display: inline-flex; align-items: stretch; width: 88px; height: 172px; border-radius: var(--radius-control, 12px); background: var(--surface-level-2);
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); overflow: hidden; color: var(--text-primary); }
+.emcd-time-wheel__col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2, 2px); padding: var(--space-4, 4px); overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none;
+  -webkit-mask: linear-gradient(transparent, #000 20px, #000 calc(100% - 20px), transparent); mask: linear-gradient(transparent, #000 20px, #000 calc(100% - 20px), transparent); }
+.emcd-time-wheel__col::-webkit-scrollbar { display: none; }
+.emcd-time-wheel__item { flex: none; width: 36px; min-width: 36px; height: 28px; padding: 0; scroll-snap-align: center; }
+.emcd-time-wheel__sep { width: 1px; background: var(--border-subtle); }
+
+/* Profile block — 🟠 draft (виджет; Figma «Profile block», 1:1 по составу Geometria «Profile block»). Карточка surface/level-1 + border/subtle, radius/sm, поля 16 · 16 · 20 · 16, зазор space/24.
+   Пользователь: Avatar XL 56 + «Логин» Label/MD text/tertiary + «i» и логин Heading/XL (зазор 16 / 4). Разделы (зазор 8): подпись Label/MD text/tertiary (+ шеврон 16 — переход) и значение:
+   Status M (верификация), Badge M (безопасность), Label/MD (последний вход). Ссылка наблюдателя — Input L Read-only, подпись над полем, «копировать» — Icon button в Trailing. */
+.emcd-profile { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-24, 24px); padding: var(--space-16, 16px) var(--space-16, 16px) var(--space-20, 20px);
+  border-radius: var(--radius-sm, 8px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
+.emcd-profile__user { display: flex; align-items: center; gap: var(--space-16, 16px); min-width: 0; }
+.emcd-profile__login { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4, 4px); }
+.emcd-profile__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); }
+.emcd-profile__section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8, 8px); }
+.emcd-profile__label-row { display: inline-flex; align-items: center; gap: var(--space-4, 4px); padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+button.emcd-profile__label-row { cursor: pointer; border-radius: var(--radius-xs, 4px); outline: none; }
+button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-profile__label { color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-profile__info, .emcd-profile__chevron { display: inline-flex; color: var(--icon-tertiary); }
+.emcd-profile__value { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+
+/* Stacked bar widget — 🟠 draft (виджет; Figma «Stacked bar widget», 1:1 legacy DS Web «bar widget» type=horizont). Карточка surface/level-1 + border/subtle, radius/container, поля 16, зазор space/12.
+   Верх: заголовок Label/LG, сумма Display/MD (зазор 12), подпись Body/MD text/tertiary (зазор 8). Полоса 16: сегменты-серии (data/4 · data/5 · data/8 …, до 6), зазор 4, radius/xs, ширина — доля.
+   Легенда — Legend item с маркером Bar тех же серий, зазор 16, отступ сверху 8. Цвета Light ≥ 600 (L-053). */
+.emcd-sbw { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-12, 12px); padding: var(--space-16, 16px); border-radius: var(--radius-container, 16px);
+  background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
+.emcd-sbw__top { display: flex; flex-direction: column; gap: var(--space-8, 8px); }
+.emcd-sbw__metric { display: flex; flex-direction: column; gap: var(--space-12, 12px); }
+.emcd-sbw__title { font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-sbw__value { font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-sbw__caption { color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-sbw__track { display: flex; gap: var(--space-4, 4px); height: 16px; }
+.emcd-sbw__segment { flex: 1 1 0; min-width: 4px; border-radius: var(--radius-xs, 4px); background: var(--c); }
+.emcd-sbw__legend { padding-top: var(--space-8, 8px); }
+
+/* Stepper vertical + Step text vertical — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Символ 24 (круг): Default — surface/level-2 + border/subtle, text/tertiary;
+   Active — surface/level-0 + border/accent, номер text/primary, подпись text/accent; Success — surface/level-0 + status/success/solid, подпись text/success.
+   Checked — заливка: Default surface/level-3 (галочка icon/tertiary), Active action/primary/default, Success status/success/solid (галочка icon/primary). Bullet — точка 8. Подпись Label/MD, зазор 10.
+   Линия — 1 px surface/level-3, 60 между шагами (Spacing — зазор 8 и линия 44); Dotted — пунктир. */
+.emcd-stepper-v { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; --trail: 60px; --tgap: 0px; }
+.emcd-stepper-v--spacing { --trail: 44px; --tgap: var(--space-8, 8px); }
+.emcd-stepper-v__item { display: flex; flex-direction: column; align-items: flex-start; }
+.emcd-stepper-v__trail { display: block; width: 0; height: var(--trail); margin: var(--tgap) 0 var(--tgap) 11.5px; border-left: 1px solid var(--surface-level-3); }
+.emcd-stepper-v--dotted .emcd-stepper-v__trail { border-left-style: dashed; }
+.emcd-step-v { --bg: var(--surface-level-2); --bd: var(--border-subtle); --num: var(--text-tertiary); --fg: var(--text-tertiary);
+  display: inline-flex; align-items: center; gap: var(--space-10, 10px); min-width: 0; }
+.emcd-step-v__symbol { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border-radius: var(--radius-full, 999px); background: var(--bg);
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--bd); color: var(--num); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-step-v__symbol svg { width: 16px; height: 16px; }
+.emcd-step-v__dot { width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: currentColor; }
+.emcd-step-v__label { color: var(--fg); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-step-v--active { --bg: var(--surface-level-0); --bd: var(--border-accent); --num: var(--text-primary); --fg: var(--text-accent); }
+.emcd-step-v--success { --bg: var(--surface-level-0); --bd: var(--status-success-solid); --num: var(--text-primary); --fg: var(--text-success); }
+.emcd-step-v--checked { --bg: var(--surface-level-3); --bd: transparent; --num: var(--icon-tertiary); }
+.emcd-step-v--checked.emcd-step-v--active { --bg: var(--action-primary-default); --num: var(--icon-primary); }
+.emcd-step-v--checked.emcd-step-v--success { --bg: var(--status-success-solid); --num: var(--icon-primary); }
+.emcd-step-v--icon .emcd-step-v__symbol { color: var(--icon-tertiary); }
+.emcd-step-v--icon:is(.emcd-step-v--active, .emcd-step-v--success) .emcd-step-v__symbol { color: var(--icon-primary); }
+/* Маркеры типа и состояния без своих правил (цвета — от --default через переменные корня) */
+.emcd-step-v--default, .emcd-step-v--numbered, .emcd-step-v--bullet { --marker: 1; }
+
 /* Tab bar · deprecated — 🔴 (02.12: старый набор Figma 66:371 в архиве; код — TabBarDeprecated, для WL со своими пунктами; новый — Tab bar): Safe area, слот Items). Нижняя навигация Compact: 3–5 Tab bar item, ровно один Selected; Action — одна, по центру.
    Ширина экрана, линия сверху edge-hairline; поверхность material-thin (Expressive — стекло, Base — непрозрачная); поля пунктов space-8.
    Safe area (по умолчанию вкл.) — нижнее поле os-safe-area-bottom (в вебе — env(safe-area-inset-bottom)). Закреплён у низа, контент скроллится под ним; Toast — над таббаром. */
@@ -1941,6 +2082,14 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-tab-bar-deprecated--no-safe-area { padding-bottom: 0; }
 .emcd-tab-bar-deprecated__items { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-8, 8px); }
 @media (prefers-reduced-transparency: reduce) { .emcd-tab-bar-deprecated { background: var(--surface-raised); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Text block — 🟠 draft (Figma «🟠 Text block»: Size M · S × Order; 1:1 legacy DS Web baseTextComp / text with description). Заголовок text/primary, описание text/secondary, зазор 2.
+   M — Label/LG 16 + Body/MD 14; S — Label/MD 14 + Body/SM 12. Order: Title first | Description first. */
+.emcd-text-block { display: flex; flex-direction: column; gap: var(--space-2, 2px); min-width: 0; }
+.emcd-text-block__title { color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-text-block__desc { color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-text-block--s .emcd-text-block__title { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-text-block--s .emcd-text-block__desc { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); }
 
 /* Tooltip tour — 🟡 beta (Figma «🟡 Tooltip tour»: Placement Top · Bottom × Tone Neutral · Accent). Состав legacy base tooltip tour (01.12):
    ширина 320 (size/tooltip/max), поля surface/padding/md 12, зазор space/8, radius/container 16, surface/raised + обводка border/default, тени shadow/key + shadow/ambient.
