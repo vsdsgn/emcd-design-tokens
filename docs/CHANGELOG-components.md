@@ -2,6 +2,12 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-02 — Authorization widget, Button Tertiary, синк Components
+- **Authorization widget (новый, draft, виджет):** React `AuthorizationWidget`, Vue `DsAuthorizationWidget`, CSS `emcd-auth` — Type Sign in · Registration · Reset password из Segmented L, Input L, Password field L, Button XL, Divider «Или», Icon button «назад»; Show external login, Show resend. По Figma Components (1:1 по составу Geometria).
+- **Button / Icon button · Tertiary:** обводка `control/border/default` (как в Figma, описание набора 30.11); подложка прозрачная, как было.
+- **Password field:** первое требование — «Минимум 8 символов» (как в Figma и контракте; было «Не короче 8 символов»). Vue — `ariaLabel` для поля без видимой подписи.
+- **Манифест:** Tab bar → beta, Amount → deprecated (набор «Amount · deprecated»), Transaction Card — `surface/next`; Платформа, Stepper vertical, Period grid, Status screen · Fullscreen — на токенах DS 2.0 (чужих переменных нет).
+
 ## 2026-11-26 — Suggest, Toast Snack, заголовки Compact (по флоу регистрации)
 - **Suggest:** действие внутри — Tertiary S (было Primary). Полупрозрачная нейтральная подложка берёт оттенок сообщения и не спорит с тоном; 10 вариантов (Card и Strip × 5 тонов). Figma Components — ждёт Publish.
 - **Toast · Snack:** подложка `surface/raised` с тенью, как у Toast Card (было — яркая инверсная заливка); тон передаёт только иконка, у Danger и Neutral иконки перекрашены под новую подложку. Snack — только быстрое действие в моменте («Скопировано», «Удалено · Отменить», «Изменено»); состояния и ошибки — Toast Card (Web), Informer (мобильный веб), Card сверху экрана (App). Figma Components — ждёт Publish.

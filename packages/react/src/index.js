@@ -676,7 +676,7 @@ export function Select({ size = 'm', labelPosition = 'above', label, hint, error
 }
 
 const PASSWORD_RULES = [
-  { label: 'Не короче 8 символов', test: (v) => v.length >= 8 },
+  { label: 'Минимум 8 символов', test: (v) => v.length >= 8 },
   { label: 'Цифра', test: (v) => /\d/.test(v) },
   { label: 'Заглавная и строчная буквы', test: (v) => /\p{Lu}/u.test(v) && /\p{Ll}/u.test(v) },
   { label: 'Спецсимвол: ! @ # $ %', test: (v) => /[^\p{L}\p{N}\s]/u.test(v) },
@@ -1967,9 +1967,47 @@ export function ProfileBlock({ login, initials, avatarSrc, showInfo = true, info
       trailing: h(IconButton, { type: 'ghost', size: 's', label: copyLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopy }) }));
 }
 
+/** Authorization widget (draft, виджет; Figma «Authorization widget», 1:1 по составу Geometria «AuthorizationWidget») — вход, регистрация и сброс пароля в Web, карточка по центру экрана.
+ *  type: sign-in | registration | reset-password (управляемый: type + onTypeChange, или defaultType). Sign in · Registration — Segmented L «Вход / Регистрация», Input L (телефон),
+ *  Password field L (Registration — с требованиями + подтверждение), Button Primary XL; showExternalLogin — Divider «Или» + Button Tertiary XL (внешний сервис; логотип не в DS).
+ *  Sign in — Button Text «Забыли пароль?» (onForgot + переход на reset-password через onTypeChange). Reset password — Icon button «назад» (onBack + переход на sign-in), Heading/XL + Body/LG,
+ *  Input L (почта), Button Primary XL; showResend — Button Text «Отправить письмо снова». Поля без подписи — плейсхолдер и aria-label; свои props полей — phoneProps / passwordProps / confirmProps / emailProps.
+ *  Карточка surface/level-1 + border/subtle, radius/sm, поля 48, зазор 56 (Reset — 32); форма и поля — 32, действия — 16. onSubmit(e, type) — submit формы (preventDefault внутри). */
+export function AuthorizationWidget({ type, defaultType = 'sign-in', onTypeChange, showExternalLogin = true, showResend = false, onSubmit, submitLabel,
+  signInLabel = 'Вход', registrationLabel = 'Регистрация', tabsLabel = 'Вход или регистрация',
+  phonePlaceholder = 'Ваш номер телефона', passwordPlaceholder = 'Пароль', confirmPlaceholder = 'Подтверждение пароля', emailPlaceholder = 'Электронная почта',
+  phoneProps, passwordProps, confirmProps, emailProps, requirements,
+  dividerLabel = 'Или', externalLabel = 'Продолжить через Госуслуги', onExternalLogin, forgotLabel = 'Забыли пароль?', onForgot,
+  title = 'Восстановление пароля', description = 'Введите ваш адрес почты, на который мы отправим ссылку для сброса пароля', backLabel = 'Назад', onBack,
+  resendLabel = 'Отправить письмо снова', onResend, className, ...rest }) {
+  const [cur, setCur] = useControllable(type, defaultType, onTypeChange);
+  const reset = cur === 'reset-password';
+  const reg = cur === 'registration';
+  const submit = submitLabel ?? (reset ? 'Сбросить пароль' : reg ? 'Создать аккаунт' : 'Войти');
+  const field = (placeholder, inputType, autoComplete, extra) => h(Input, { size: 'l', placeholder, 'aria-label': placeholder, type: inputType, autoComplete, ...extra });
+  const pass = (placeholder, req, extra) => h(PasswordField, { size: 'l', label: null, placeholder, 'aria-label': placeholder, showRequirements: req, requirements, ...extra });
+  const actions = [h(Button, { key: 's', type: 'primary', size: 'xl', htmlType: 'submit', label: submit, className: 'emcd-auth__wide' })];
+  if (!reset && showExternalLogin) actions.push(h('div', { key: 'a', className: 'emcd-auth__alt' }, h(Divider, { label: true, labelText: dividerLabel }),
+    h(Button, { type: 'tertiary', size: 'xl', label: externalLabel, onClick: onExternalLogin, className: 'emcd-auth__wide' })));
+  if (cur === 'sign-in') actions.push(h(Button, { key: 'f', type: 'text', size: 'xl', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur('reset-password', e); } }));
+  if (reset && showResend) actions.push(h(Button, { key: 'r', type: 'text', size: 'xl', label: resendLabel, onClick: onResend }));
+  return h('form', { className: cx('emcd-auth', reset && 'emcd-auth--reset', className), noValidate: true, onSubmit: (e) => { e.preventDefault(); if (onSubmit) onSubmit(e, cur); }, ...rest },
+    reset ? [
+      h(IconButton, { key: 'b', type: 'tertiary', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: (e) => { if (onBack) onBack(e); setCur('sign-in', e); }, className: 'emcd-auth__back' }),
+      h('div', { key: 'h', className: 'emcd-auth__header' }, h('h2', { className: 'emcd-auth__title' }, title), description && h('p', { className: 'emcd-auth__desc' }, description)),
+      h('div', { key: 'e', className: 'emcd-auth__fields' }, field(emailPlaceholder, 'email', 'email', emailProps)),
+    ] : h('div', { className: 'emcd-auth__form' },
+      h(Segmented, { size: 'l', block: true, label: tabsLabel, value: reg ? 'registration' : 'sign-in', onChange: (v, e) => setCur(v, e),
+        items: [{ value: 'sign-in', label: signInLabel }, { value: 'registration', label: registrationLabel }] }),
+      h('div', { className: 'emcd-auth__fields' }, field(phonePlaceholder, 'tel', 'tel', phoneProps),
+        pass(passwordPlaceholder, reg, { autoComplete: reg ? 'new-password' : 'current-password', ...passwordProps }),
+        reg && pass(confirmPlaceholder, false, { autoComplete: 'new-password', ...confirmProps }))),
+    h('div', { className: 'emcd-auth__actions' }, actions));
+}
+
 export const components = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal,
   Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented,
   ListItem, Transaction, MenuItem, Menu, Select, PasswordField,
   Icon, Coin, CoinStack, AvatarGroup, NavItem, KeyValueRow, Search, SelectCompact, DateRangeField, DateCell, Calendar, DateRangePanel, PageIndicator, LegendSwatch, LegendItem, ChartMetric,
   TableHeaderCell, TableCell, TableRow, Table, PromoCard, Sidebar, ChartCrosshair, ChartTooltip, ChartPlot, ChartCard, TopBar, StatusSummary, PromoCarousel, ActionBar,
-  FloatingButton, TabBarItem, TabBar, TabBarDeprecated, SidebarNavItem, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, Sheet, ChartGauge, ChartAxis, TooltipTour };
+  FloatingButton, TabBarItem, TabBar, TabBarDeprecated, SidebarNavItem, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, Sheet, ChartGauge, ChartAxis, TooltipTour };

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EMCD","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Badge"},{"name":"Chip"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Modal"},{"name":"Counter"},{"name":"Status"},{"name":"Avatar"},{"name":"Divider"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"Progress"},{"name":"StatusBar"},{"name":"BulkActionBar"},{"name":"Amount"},{"name":"Card"},{"name":"SectionHeader"},{"name":"Slider"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"StatCard"},{"name":"Tooltip"},{"name":"Toast"},{"name":"Suggest"},{"name":"Tab"},{"name":"Tabs"},{"name":"Segment"},{"name":"Segmented"},{"name":"ListItem"},{"name":"Transaction"},{"name":"MenuItem"},{"name":"Menu"},{"name":"Select"},{"name":"PasswordField"},{"name":"Icon"},{"name":"Coin"},{"name":"AvatarGroup"},{"name":"CoinStack"},{"name":"NavItem"},{"name":"KeyValueRow"},{"name":"Search"},{"name":"SelectCompact"},{"name":"DateCell"},{"name":"Calendar"},{"name":"DateRangePanel"},{"name":"DateRangeField"},{"name":"PageIndicator"},{"name":"LegendSwatch"},{"name":"LegendItem"},{"name":"ChartMetric"},{"name":"TableHeaderCell"},{"name":"TableCell"},{"name":"TableRow"},{"name":"Table"},{"name":"PromoCard"},{"name":"SidebarNavItem"},{"name":"Sidebar"},{"name":"ChartCrosshair"},{"name":"ChartTooltip"},{"name":"Sparkline"},{"name":"ChartPlot"},{"name":"ChartCard"},{"name":"Sheet"},{"name":"TopBar"},{"name":"StatusSummary"},{"name":"PromoCarousel"},{"name":"ActionBar"},{"name":"FloatingButton"},{"name":"TabBarItem"},{"name":"TabBarDeprecated"},{"name":"TabBar"},{"name":"ChartGauge"},{"name":"ChartAxis"},{"name":"TooltipTour"},{"name":"EmptyState"},{"name":"TextBlock"},{"name":"StepperVertical"},{"name":"StepTextVertical"},{"name":"PeriodGrid"},{"name":"TimePickerWheel"},{"name":"StackedBarWidget"},{"name":"AccountWidget"},{"name":"CurrencyItem"},{"name":"ProfileBlock"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EMCD","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Badge"},{"name":"Chip"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Modal"},{"name":"Counter"},{"name":"Status"},{"name":"Avatar"},{"name":"Divider"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"Progress"},{"name":"StatusBar"},{"name":"BulkActionBar"},{"name":"Amount"},{"name":"Card"},{"name":"SectionHeader"},{"name":"Slider"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"StatCard"},{"name":"Tooltip"},{"name":"Toast"},{"name":"Suggest"},{"name":"Tab"},{"name":"Tabs"},{"name":"Segment"},{"name":"Segmented"},{"name":"ListItem"},{"name":"Transaction"},{"name":"MenuItem"},{"name":"Menu"},{"name":"Select"},{"name":"PasswordField"},{"name":"Icon"},{"name":"Coin"},{"name":"AvatarGroup"},{"name":"CoinStack"},{"name":"NavItem"},{"name":"KeyValueRow"},{"name":"Search"},{"name":"SelectCompact"},{"name":"DateCell"},{"name":"Calendar"},{"name":"DateRangePanel"},{"name":"DateRangeField"},{"name":"PageIndicator"},{"name":"LegendSwatch"},{"name":"LegendItem"},{"name":"ChartMetric"},{"name":"TableHeaderCell"},{"name":"TableCell"},{"name":"TableRow"},{"name":"Table"},{"name":"PromoCard"},{"name":"SidebarNavItem"},{"name":"Sidebar"},{"name":"ChartCrosshair"},{"name":"ChartTooltip"},{"name":"Sparkline"},{"name":"ChartPlot"},{"name":"ChartCard"},{"name":"Sheet"},{"name":"TopBar"},{"name":"StatusSummary"},{"name":"PromoCarousel"},{"name":"ActionBar"},{"name":"FloatingButton"},{"name":"TabBarItem"},{"name":"TabBarDeprecated"},{"name":"TabBar"},{"name":"ChartGauge"},{"name":"ChartAxis"},{"name":"TooltipTour"},{"name":"EmptyState"},{"name":"TextBlock"},{"name":"StepperVertical"},{"name":"StepTextVertical"},{"name":"PeriodGrid"},{"name":"TimePickerWheel"},{"name":"StackedBarWidget"},{"name":"AccountWidget"},{"name":"CurrencyItem"},{"name":"ProfileBlock"},{"name":"AuthorizationWidget"}]} */
 /* EMCD DS 2.0 — компоненты React 18. Генерируется scripts/code-build.mjs из packages/react/src/index.js — не править руками. */
 (function () {
 'use strict';
@@ -680,7 +680,7 @@ function Select({ size = 'm', labelPosition = 'above', label, hint, error, state
 }
 
 const PASSWORD_RULES = [
-  { label: 'Не короче 8 символов', test: (v) => v.length >= 8 },
+  { label: 'Минимум 8 символов', test: (v) => v.length >= 8 },
   { label: 'Цифра', test: (v) => /\d/.test(v) },
   { label: 'Заглавная и строчная буквы', test: (v) => /\p{Lu}/u.test(v) && /\p{Ll}/u.test(v) },
   { label: 'Спецсимвол: ! @ # $ %', test: (v) => /[^\p{L}\p{N}\s]/u.test(v) },
@@ -1970,5 +1970,43 @@ function ProfileBlock({ login, initials, avatarSrc, showInfo = true, infoLabel =
     showAddress && address != null && h(Input, { size: 'l', labelPosition: 'above', state: 'readonly', label: addressLabel, value: address, readOnly: true,
       trailing: h(IconButton, { type: 'ghost', size: 's', label: copyLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopy }) }));
 }
-window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock };
+
+/** Authorization widget (draft, виджет; Figma «Authorization widget», 1:1 по составу Geometria «AuthorizationWidget») — вход, регистрация и сброс пароля в Web, карточка по центру экрана.
+ *  type: sign-in | registration | reset-password (управляемый: type + onTypeChange, или defaultType). Sign in · Registration — Segmented L «Вход / Регистрация», Input L (телефон),
+ *  Password field L (Registration — с требованиями + подтверждение), Button Primary XL; showExternalLogin — Divider «Или» + Button Tertiary XL (внешний сервис; логотип не в DS).
+ *  Sign in — Button Text «Забыли пароль?» (onForgot + переход на reset-password через onTypeChange). Reset password — Icon button «назад» (onBack + переход на sign-in), Heading/XL + Body/LG,
+ *  Input L (почта), Button Primary XL; showResend — Button Text «Отправить письмо снова». Поля без подписи — плейсхолдер и aria-label; свои props полей — phoneProps / passwordProps / confirmProps / emailProps.
+ *  Карточка surface/level-1 + border/subtle, radius/sm, поля 48, зазор 56 (Reset — 32); форма и поля — 32, действия — 16. onSubmit(e, type) — submit формы (preventDefault внутри). */
+function AuthorizationWidget({ type, defaultType = 'sign-in', onTypeChange, showExternalLogin = true, showResend = false, onSubmit, submitLabel,
+  signInLabel = 'Вход', registrationLabel = 'Регистрация', tabsLabel = 'Вход или регистрация',
+  phonePlaceholder = 'Ваш номер телефона', passwordPlaceholder = 'Пароль', confirmPlaceholder = 'Подтверждение пароля', emailPlaceholder = 'Электронная почта',
+  phoneProps, passwordProps, confirmProps, emailProps, requirements,
+  dividerLabel = 'Или', externalLabel = 'Продолжить через Госуслуги', onExternalLogin, forgotLabel = 'Забыли пароль?', onForgot,
+  title = 'Восстановление пароля', description = 'Введите ваш адрес почты, на который мы отправим ссылку для сброса пароля', backLabel = 'Назад', onBack,
+  resendLabel = 'Отправить письмо снова', onResend, className, ...rest }) {
+  const [cur, setCur] = useControllable(type, defaultType, onTypeChange);
+  const reset = cur === 'reset-password';
+  const reg = cur === 'registration';
+  const submit = submitLabel ?? (reset ? 'Сбросить пароль' : reg ? 'Создать аккаунт' : 'Войти');
+  const field = (placeholder, inputType, autoComplete, extra) => h(Input, { size: 'l', placeholder, 'aria-label': placeholder, type: inputType, autoComplete, ...extra });
+  const pass = (placeholder, req, extra) => h(PasswordField, { size: 'l', label: null, placeholder, 'aria-label': placeholder, showRequirements: req, requirements, ...extra });
+  const actions = [h(Button, { key: 's', type: 'primary', size: 'xl', htmlType: 'submit', label: submit, className: 'emcd-auth__wide' })];
+  if (!reset && showExternalLogin) actions.push(h('div', { key: 'a', className: 'emcd-auth__alt' }, h(Divider, { label: true, labelText: dividerLabel }),
+    h(Button, { type: 'tertiary', size: 'xl', label: externalLabel, onClick: onExternalLogin, className: 'emcd-auth__wide' })));
+  if (cur === 'sign-in') actions.push(h(Button, { key: 'f', type: 'text', size: 'xl', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur('reset-password', e); } }));
+  if (reset && showResend) actions.push(h(Button, { key: 'r', type: 'text', size: 'xl', label: resendLabel, onClick: onResend }));
+  return h('form', { className: cx('emcd-auth', reset && 'emcd-auth--reset', className), noValidate: true, onSubmit: (e) => { e.preventDefault(); if (onSubmit) onSubmit(e, cur); }, ...rest },
+    reset ? [
+      h(IconButton, { key: 'b', type: 'tertiary', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: (e) => { if (onBack) onBack(e); setCur('sign-in', e); }, className: 'emcd-auth__back' }),
+      h('div', { key: 'h', className: 'emcd-auth__header' }, h('h2', { className: 'emcd-auth__title' }, title), description && h('p', { className: 'emcd-auth__desc' }, description)),
+      h('div', { key: 'e', className: 'emcd-auth__fields' }, field(emailPlaceholder, 'email', 'email', emailProps)),
+    ] : h('div', { className: 'emcd-auth__form' },
+      h(Segmented, { size: 'l', block: true, label: tabsLabel, value: reg ? 'registration' : 'sign-in', onChange: (v, e) => setCur(v, e),
+        items: [{ value: 'sign-in', label: signInLabel }, { value: 'registration', label: registrationLabel }] }),
+      h('div', { className: 'emcd-auth__fields' }, field(phonePlaceholder, 'tel', 'tel', phoneProps),
+        pass(passwordPlaceholder, reg, { autoComplete: reg ? 'new-password' : 'current-password', ...passwordProps }),
+        reg && pass(confirmPlaceholder, false, { autoComplete: 'new-password', ...confirmProps }))),
+    h('div', { className: 'emcd-auth__actions' }, actions));
+}
+window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget };
 })();

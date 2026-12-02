@@ -1685,6 +1685,47 @@ export interface ProfileBlockProps {
   copyLabel?: string;
   className?: string;
 }
+/** Authorization widget (draft, виджет): вход, регистрация, сброс пароля — карточка Web. */
+export type AuthorizationWidgetType = 'sign-in' | 'registration' | 'reset-password';
+export interface AuthorizationWidgetProps {
+  /** Управляемый вид (+ onTypeChange); без него — defaultType. Переходы: Segmented, «Забыли пароль?» → reset-password, «назад» → sign-in (вызывают onTypeChange). */
+  type?: AuthorizationWidgetType;
+  defaultType?: AuthorizationWidgetType;
+  onTypeChange?: (type: AuthorizationWidgetType, e?: unknown) => void;
+  /** Divider «Или» + Button Tertiary XL (вход через внешний сервис). Только Sign in и Registration. */
+  showExternalLogin?: boolean;
+  /** Button Text «Отправить письмо снова». Только Reset password. */
+  showResend?: boolean;
+  /** Submit формы (preventDefault уже вызван). */
+  onSubmit?: (e: unknown, type: AuthorizationWidgetType) => void;
+  /** По умолчанию: Войти · Создать аккаунт · Сбросить пароль. */
+  submitLabel?: ReactNode;
+  signInLabel?: ReactNode;
+  registrationLabel?: ReactNode;
+  tabsLabel?: string;
+  phonePlaceholder?: string;
+  passwordPlaceholder?: string;
+  confirmPlaceholder?: string;
+  emailPlaceholder?: string;
+  /** Свои props полей (value, onChange, state, error…). */
+  phoneProps?: Partial<InputProps>;
+  passwordProps?: Partial<PasswordFieldProps>;
+  confirmProps?: Partial<PasswordFieldProps>;
+  emailProps?: Partial<InputProps>;
+  requirements?: PasswordFieldProps['requirements'];
+  dividerLabel?: ReactNode;
+  externalLabel?: ReactNode;
+  onExternalLogin?: (e: unknown) => void;
+  forgotLabel?: ReactNode;
+  onForgot?: (e: unknown) => void;
+  title?: ReactNode;
+  description?: ReactNode;
+  backLabel?: string;
+  onBack?: (e: unknown) => void;
+  resendLabel?: ReactNode;
+  onResend?: (e: unknown) => void;
+  className?: string;
+}
 export declare function TextBlock(props: TextBlockProps): JSX.Element;
 export declare function StepperVertical(props: StepperVerticalProps): JSX.Element;
 export declare function StepTextVertical(props: StepTextVerticalProps): JSX.Element;
@@ -1694,3 +1735,4 @@ export declare function StackedBarWidget(props: StackedBarWidgetProps): JSX.Elem
 export declare function AccountWidget(props: AccountWidgetProps): JSX.Element;
 export declare function CurrencyItem(props: CurrencyItemProps): JSX.Element;
 export declare function ProfileBlock(props: ProfileBlockProps): JSX.Element;
+export declare function AuthorizationWidget(props: AuthorizationWidgetProps): JSX.Element;
