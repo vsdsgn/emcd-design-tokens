@@ -51,6 +51,36 @@ The concepts differ in metaphor, formation timing, materials, light, camera, typ
   - Look: a single signal on violet 950, with lime as the one live marker. Calm, technical.
   - Assumption: it was built around a brand platform whose documents were not available.
 
+### Round 2: 3D in the EMCD render language
+
+`src/creative/brandkit.ts` adds procedural stand-ins built from the existing EMCD renders. Their language is hard-lit black anodised metal with knurling or micro-perforation, chrome, a warm glow inside the ASIC, and pure black or white grounds. Objects:
+
+- ASIC with fan
+- black knurled coin stacks
+- dotted plinth
+- extruded numerals in Roobert PRO glyphs. They are generated at build time by `scripts/make-typeface.mjs` from the licensed font. The output is gitignored, and the build falls back to Helvetiker when it is missing.
+
+**3D backdrops.** Every concept now has a backdrop that follows the camera, with fog:
+
+- mining hall
+- studio with cyclorama
+- vault
+- void
+
+**Day modules change form by scene:**
+
+- rewards: one knurled coin per day, in 12 monthly stacks
+- scale: hashboard plates
+- calendar: status LEDs
+
+**New concepts:**
+
+- **E — Machine Room.** The year streams out of the ASIC fan, in an aisle of miners.
+- **F — Monument.** One data point per scene, cast as an extruded numeral on a black plinth. Based on the brand's "14%" render.
+- **G — Mint.** Rewards settle as coin stacks in a vault. The DNA becomes a silver medallion: knurled rim, fingerprint relief from the user's monthly profile, archetype emblem. No gold and no NFT.
+
+**Bloom.** Its threshold is high when a backdrop is on. Only particles and glow bloom; the metal stays black, as in the renders.
+
 Scenes can mix concepts. In Story, set the visual component per scene, or use the "Mix" preset.
 
 ## Data contract (proposed — not an existing API)

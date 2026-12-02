@@ -12,6 +12,7 @@ import { ShareSheet } from './Share';
 import { Summary } from './Summary';
 import { MARK_SVG } from '../creative/logo';
 import { shareFields } from '../engine/share';
+import { sceneContent } from '../engine/narrative';
 
 export interface PlayerHandle { engine: CreativeEngine | null }
 export interface PlayerProps {
@@ -64,7 +65,7 @@ export function Player(props: PlayerProps) {
       if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('WebGL unavailable');
       e = new CreativeEngine(host.current!, props.quality ?? 'auto');
       e.onFallback = r => setFallback(r);
-      eng.current = e; props.onEngine?.(e);
+      eng.current = e; props.onEngine?.(e); (window as any).__recapEngine = e;
     } catch (err) { setFallback(String((err as Error).message || err)); }
     return () => { e?.dispose(); eng.current = null; props.onEngine?.(null); };
   }, []);
@@ -92,6 +93,7 @@ export function Player(props: PlayerProps) {
   useEffect(() => {
     const e = eng.current; if (!e) return;
     e.setPublicMode(id === 'poster' && preset.share.variant === 'public');
+    e.setHeroText(heroTextFor(id, insight));
     e.show(id, phasesFor());
     track('recap_story_viewed', { story_id: id, index, recap_id: insight.recap.recap_id, user_segment: insight.lifecycle, archetype: insight.recap.archetype?.id ?? 'none', platform: 'web-prototype' });
   }, [id, index, cal3d, insight.recap.recap_id, preset.share.composition, preset.share.variant, look.concept.id]);
@@ -192,3 +194,13 @@ function PosterFrame({ insight, fields }: { insight: Insight; fields: ReturnType
   );
 }
 export { ARCHETYPES };
+
+/** The single number a Monument scene casts in metal (brand glyph subset only). */
+export function heroTextFor(id: SceneId, ins: Insight): string {
+  if (id === 'genesis' || id === 'onboarding' || id === 'poster' || id === 'dna') return '2026';
+  if (id === 'next') return '2027';
+  const h = sceneContent(id, ins).hero;
+  if (!h) return '2026';
+  const v = h.value + (h.unit === '%' ? '%' : '');
+  return v.replace(/[^0-9%+\-.,]/g, '').slice(0, 9) || '2026';
+}

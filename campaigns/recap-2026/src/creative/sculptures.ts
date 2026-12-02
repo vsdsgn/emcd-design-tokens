@@ -6,9 +6,11 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { MeshSurfaceSampler } from 'three/examples/jsm/math/MeshSurfaceSampler.js';
 import type { ArchetypeId } from '../data/types';
 import { mulberry32 } from '../data/rng';
+import { makeText, brandMaterials } from './brandkit';
 
 export interface SculptInput {
   archetype: ArchetypeId | 'journey';
+  form?: 'sculpture' | 'medal';
   seed: number;
   months: number[];      // 12 normalized 0..1 (own monthly profile)
   regularity: number;    // 0..1
@@ -28,6 +30,7 @@ export const ARCHETYPE_MOTION: Record<string, string> = {
   connector: 'Links: nodes light in sequence along edges, gentle tumble',
   veteran: 'Accrues: strata stack from the bottom, glacial rotation',
   journey: 'Neutral: soft ribbon with a slow turn',
+  medal: 'Mint: the medallion swings to show its knurled edge, relief catches the rim light',
 };
 
 export function buildSculpture(inp: SculptInput, mat: THREE.Material, accent: THREE.Material, detail = 1): Sculpture {
@@ -41,7 +44,37 @@ export function buildSculpture(inp: SculptInput, mat: THREE.Material, accent: TH
   const M = inp.months.length ? inp.months : new Array(12).fill(0.5);
   let motion: Sculpture['motion'] = (t, grp) => { grp.rotation.y = t * 0.15; };
 
-  switch (inp.archetype) {
+  if (inp.form === 'medal') {
+    // Personal medallion: knurled rim, fingerprint relief from the own monthly profile, archetype emblem.
+    const BM = brandMaterials(false);
+    const R = 4.4, T = 0.7;
+    add(new THREE.CylinderGeometry(R, R, T, 128, 1).rotateX(Math.PI / 2), BM.knurl);
+    add(new THREE.CylinderGeometry(R * 0.93, R * 0.93, T + 0.04, 128, 1).rotateX(Math.PI / 2), mat);
+    add(new THREE.TorusGeometry(R * 0.93, 0.07, 12, 160), mat, m => (m.position.z = T / 2 + 0.02));
+    for (let k = 0; k < 9; k++) {
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i < 96; i++) {
+        const t = i / 96, th = t * Math.PI * 2, m = t * 12, m0 = Math.floor(m) % 12, f = m - Math.floor(m);
+        const v = M[m0] * (1 - f) + M[(m0 + 1) % 12] * f;
+        const rr = 1.55 + k * 0.27 + v * 0.18 + Math.sin(th * (3 + (k % 3)) + inp.seed % 7) * 0.05 * (k + 1) * 0.3;
+        pts.push(new THREE.Vector3(Math.cos(th) * rr, Math.sin(th) * rr, T / 2 + 0.03));
+      }
+      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 192, 0.035, 6, true), k === 5 ? accent : mat);
+    }
+    const z = T / 2 + 0.25;
+    const em = (geo: THREE.BufferGeometry, tf?: (o: THREE.Mesh) => void) => add(geo, accent, o => { o.position.z = z; tf?.(o); });
+    switch (inp.archetype) {
+      case 'pioneer': em(new THREE.ConeGeometry(0.55, 1.4, 4), o => (o.rotation.y = Math.PI / 4)); break;
+      case 'architect': [0, 1, 2].forEach(i => em(new THREE.BoxGeometry(1.3 - i * 0.3, 0.34, 0.4), o => (o.position.y = -0.4 + i * 0.4))); break;
+      case 'guardian': em(new THREE.TorusGeometry(0.6, 0.16, 16, 64)); em(new THREE.SphereGeometry(0.3, 24, 16)); break;
+      case 'optimizer': em(new THREE.OctahedronGeometry(0.75, 0)); break;
+      case 'connector': [0, 1, 2, 3, 4].forEach(i => em(new THREE.SphereGeometry(0.17, 16, 12), o => o.position.set(Math.cos(i * 1.2566) * 0.7, Math.sin(i * 1.2566) * 0.7, z))); em(new THREE.SphereGeometry(0.28, 20, 14)); break;
+      case 'veteran': [0, 1, 2, 3].forEach(i => em(new THREE.CylinderGeometry(0.8 - i * 0.08, 0.8 - i * 0.08, 0.12, 48).rotateX(Math.PI / 2), o => (o.position.z = z - 0.15 + i * 0.13))); break;
+      default: em(new THREE.TorusKnotGeometry(0.45, 0.12, 96, 12));
+    }
+    const yr = makeText('2026', BM, 0.42, 0.12, mat); yr.mesh.position.set(0, -1.15, T / 2 + 0.05); g.add(yr.mesh); geos.push(stripToPos(yr.mesh.geometry.clone()));
+    motion = (t, grp) => { grp.rotation.y = Math.sin(t * 0.45) * 0.75; grp.rotation.x = Math.sin(t * 0.3) * 0.08; };
+  } else switch (inp.archetype) {
     case 'pioneer': {
       add(new THREE.SphereGeometry(1.3, 48 * detail, 32 * detail).scale(1, 1.25, 1), mat, m => m.position.set(0, -3.4, 0));
       const n = 14 + Math.round(inp.activeShare * 26);

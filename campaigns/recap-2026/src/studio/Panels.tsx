@@ -6,6 +6,7 @@ import { MOTION_SPEC } from '../engine/motion';
 import { PERSONAS } from '../data/fixtures';
 import { fmtHash, fmtNum } from '../data/derive';
 import { ARCHETYPE_MOTION } from '../creative/sculptures';
+import { FONT_IS_BRAND } from '../creative/brandkit';
 import { Color, Group, Select, Slider, Text, Toggle } from './controls';
 import { builtinPresets, makePreset, validatePreset, type StudioPreset } from './config';
 import type { DataOverrides } from '../data/types';
@@ -59,6 +60,11 @@ export function ThreeDPanel(p: PanelProps) {
   return (
     <div className="panel">
       <EditingNote p={p} />
+      <Group title="3D backdrop (EMCD render style)" note={`Procedural stand-ins in the language of EMCD renders: black anodised metal, knurling, chrome, warm glow. Numerals: ${FONT_IS_BRAND ? 'Roobert PRO glyphs' : 'Helvetiker fallback (brand font not built in)'}.`}>
+        <Select label="Backdrop" value={t.backdrop} options={[['farm', 'Mining hall — rows of ASICs'], ['studio', 'Studio — cyclorama + plinth'], ['vault', 'Vault — black coin stacks'], ['void', 'Void — black floor only'], ['none', 'None (shader field only)']]} onChange={v => s({ backdrop: v })} />
+        <Slider label="Backdrop depth (fog distance)" value={t.backdropDepth} min={0.2} max={2.5} onChange={v => s({ backdropDepth: v })} />
+        <Select label="Machine glow" value={t.glow} options={[['amber', 'Amber (ASIC render)'], ['violet', 'Violet 500'], ['lime', 'Lime (super-accent)']]} onChange={v => s({ glow: v })} />
+      </Group>
       <Group title="Layers" note="Opacity of each matter layer in this concept.">
         <Slider label="Particles" value={t.particles} min={0} max={1} onChange={v => s({ particles: v })} />
         <Slider label="Day modules" value={t.modules} min={0} max={1} onChange={v => s({ modules: v })} />
@@ -66,7 +72,8 @@ export function ThreeDPanel(p: PanelProps) {
         <Slider label="Particle density (per day)" value={t.particleDensity} min={4} max={48} step={4} onChange={v => s({ particleDensity: v })} hint="365 × N particles" />
       </Group>
       {t.sculpture > 0 && (
-        <Group title="Sculpture · geometry & material" note={`Data-assigned: ${arch ? ARCHETYPES[arch].name : 'My Mining Journey'}. Motion: ${ARCHETYPE_MOTION[t.sculptGeometry === 'auto' ? (arch ?? 'journey') : t.sculptGeometry]}`}>
+        <Group title="Sculpture · geometry & material" note={`Data-assigned: ${arch ? ARCHETYPES[arch].name : 'My Mining Journey'}. Motion: ${ARCHETYPE_MOTION[t.sculptForm === 'medal' ? 'medal' : t.sculptGeometry === 'auto' ? (arch ?? 'journey') : t.sculptGeometry]}`}>
+          <Select label="Form" value={t.sculptForm} options={[['sculpture', 'Sculpture'], ['medal', 'Medallion (Mint)']]} onChange={v => s({ sculptForm: v })} />
           <Select label="Geometry" value={t.sculptGeometry} options={[['auto', 'Auto (from data)'], ...Object.keys(ARCHETYPES).map(k => [k, `${ARCHETYPES[k as keyof typeof ARCHETYPES].name} (preview)`]), ['journey', 'My Mining Journey (neutral)']] as any} onChange={v => s({ sculptGeometry: v as any })} />
           <Select label="Material" value={t.material} options={[['anodised', 'Anodised black metal'], ['silver', 'Brushed silver'], ['glass', 'Clear glass'], ['violet-glass', 'Violet glass'], ['ceramic', 'Matte ceramic']]} onChange={v => s({ material: v })} />
           <Color label="Base colour" value={t.color} onChange={v => s({ color: v })} swatches={[BRAND.N[800], '#d8d8dc', BRAND.V[300], BRAND.V[500], '#ffffff']} />
@@ -80,7 +87,7 @@ export function ThreeDPanel(p: PanelProps) {
       )}
       {t.modules > 0 && (
         <Group title="Day modules">
-          <Select label="Module shape" value={t.moduleShape} options={['box', 'rounded', 'cylinder']} onChange={v => s({ moduleShape: v })} />
+          <Select label="Module shape" value={t.moduleShape} options={[['auto', 'Auto by scene (coins · plates · LEDs)'], ['box', 'Box'], ['rounded', 'Rounded'], ['cylinder', 'Cylinder'], ['coin', 'Knurled coin'], ['plate', 'Hashboard plate'], ['led', 'Status LED']]} onChange={v => s({ moduleShape: v })} />
         </Group>
       )}
       <Group title="Calendar & landscape">

@@ -4,20 +4,22 @@ import type { ArchetypeId } from '../data/types';
 import type { FormationId, CalendarLayout, Palette } from './formations';
 import type { SceneId } from '../engine/personalization';
 
-export type ConceptId = 'flow' | 'build' | 'dna' | 'signal';
+export type ConceptId = 'flow' | 'build' | 'dna' | 'signal' | 'machine' | 'monument' | 'mint';
 export type MaterialId = 'anodised' | 'silver' | 'glass' | 'violet-glass' | 'ceramic';
 export type Easing = 'standard' | 'out' | 'inOut' | 'expo' | 'back' | 'linear';
 export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut';
 
 export interface ThreeParams {
   sculptGeometry: 'auto' | ArchetypeId | 'journey';
+  sculptForm: 'sculpture' | 'medal';
+  backdrop: 'none' | 'farm' | 'studio' | 'vault' | 'void'; backdropDepth: number; glow: 'amber' | 'violet' | 'lime';
   material: MaterialId; color: string; accentColor: string;
   roughness: number; metalness: number; transmission: number; emission: number;
   keyLight: number; rimLight: number; envLight: number; shadows: number;
   cameraAngle: number; cameraTilt: number; fov: number; distance: number;
   depth: number; scale: number; rotation: number; particleDensity: number;
   particles: number; modules: number; sculpture: number; // layer opacity 0..1
-  moduleShape: 'box' | 'rounded' | 'cylinder';
+  moduleShape: 'auto' | 'box' | 'rounded' | 'cylinder' | 'coin' | 'plate' | 'led';
   calendarLayout: CalendarLayout;
 }
 export interface ShaderParams {
@@ -76,8 +78,8 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
     palette: { levels: [N[700], V[800], V[600], V[400], V[200]], missing: N[500], outside: N[850], accent: BRAND.lime, highlight: '#ffffff', dust: V[700] },
     formations: story(),
     defaults: {
-      three: { sculptGeometry: 'auto', material: 'violet-glass', color: V[300], accentColor: BRAND.lime, roughness: 0.15, metalness: 0.1, transmission: 0.85, emission: 0.25, keyLight: 1.2, rimLight: 2.2, envLight: 0.6, shadows: 0, cameraAngle: 0, cameraTilt: 0, fov: 38, distance: 1, depth: 1, scale: 1, rotation: 1, particleDensity: 24, particles: 1, modules: 0, sculpture: 0.45, moduleShape: 'box', calendarLayout: 'auto' },
-      shader: { preset: 'flow', noise: 0.18, distortion: 0.35, flow: 0.6, speed: 0.5, turbulence: 0.35, glow: 0.9, frequency: 0.22, amplitude: 0.55, colorMap: 'violet', seed: 7, particleShape: 'glow', additive: true, particleSize: 1 },
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'farm', backdropDepth: 1, glow: 'violet', material: 'violet-glass', color: V[300], accentColor: BRAND.lime, roughness: 0.15, metalness: 0.1, transmission: 0.85, emission: 0.25, keyLight: 1.2, rimLight: 2.2, envLight: 0.6, shadows: 0, cameraAngle: 0, cameraTilt: 0, fov: 38, distance: 1, depth: 1, scale: 1, rotation: 1, particleDensity: 24, particles: 1, modules: 0, sculpture: 0.45, moduleShape: 'box', calendarLayout: 'auto' },
+      shader: { preset: 'void', noise: 0.18, distortion: 0.35, flow: 0.6, speed: 0.5, turbulence: 0.35, glow: 0.8, frequency: 0.22, amplitude: 0.55, colorMap: 'violet', seed: 7, particleShape: 'glow', additive: true, particleSize: 1 },
       motion: { ...baseMotion, transition: 'burst', choreography: 'orbit' },
       layout: { ...baseLayout, weight: 400 },
     },
@@ -97,7 +99,7 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
     palette: { levels: [N[300], N[500], N[600], N[700], V[500]], missing: N[400], outside: N[200], accent: V[500], highlight: V[500], dust: N[400] },
     formations: story({ genesis: [{ f: 'cloud', at: 0 }, { f: 'logo', at: 0.2 }], dna: [{ f: 'landscape', at: 0 }, { f: 'sculpture', at: 2.2 }] }),
     defaults: {
-      three: { sculptGeometry: 'auto', material: 'anodised', color: N[800], accentColor: V[500], roughness: 0.32, metalness: 0.9, transmission: 0, emission: 0, keyLight: 2.4, rimLight: 1.6, envLight: 0.9, shadows: 0.7, cameraAngle: 35, cameraTilt: 12, fov: 24, distance: 1, depth: 1.1, scale: 1, rotation: 0.6, particleDensity: 8, particles: 0.35, modules: 1, sculpture: 1, moduleShape: 'box', calendarLayout: 'auto' },
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'studio', backdropDepth: 1, glow: 'violet', material: 'anodised', color: N[800], accentColor: V[500], roughness: 0.32, metalness: 0.9, transmission: 0, emission: 0, keyLight: 2.4, rimLight: 1.6, envLight: 0.9, shadows: 0.7, cameraAngle: 35, cameraTilt: 12, fov: 24, distance: 1, depth: 1.1, scale: 1, rotation: 0.6, particleDensity: 8, particles: 0.35, modules: 1, sculpture: 1, moduleShape: 'auto', calendarLayout: 'auto' },
       shader: { preset: 'grid', noise: 0.02, distortion: 0, flow: 0, speed: 0.2, turbulence: 0, glow: 0, frequency: 1, amplitude: 0.05, colorMap: 'mono', seed: 3, particleShape: 'square', additive: false, particleSize: 0.7 },
       motion: { ...baseMotion, transition: 'sweep', choreography: 'dolly', easing: 'expo', stagger: 0.6, duration: 2.6 },
       layout: { ...baseLayout, weight: 600, tracking: -0.03 },
@@ -118,7 +120,7 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
     palette: { levels: [N[700], N[500], N[400], N[200], '#ffffff'], missing: N[600], outside: N[850], accent: V[400], highlight: V[300], dust: N[600] },
     formations: story({ genesis: [{ f: 'seed', at: 0 }, { f: 'fingerprint', at: 0.6 }], dna: [{ f: 'fingerprint', at: 0 }, { f: 'sculpture', at: 2.0 }] }),
     defaults: {
-      three: { sculptGeometry: 'auto', material: 'silver', color: '#d8d8dc', accentColor: V[500], roughness: 0.22, metalness: 1, transmission: 0, emission: 0.05, keyLight: 2, rimLight: 3, envLight: 1, shadows: 0.4, cameraAngle: -20, cameraTilt: 4, fov: 30, distance: 1, depth: 0.8, scale: 1, rotation: 1, particleDensity: 16, particles: 0.9, modules: 0, sculpture: 1, moduleShape: 'cylinder', calendarLayout: 'auto' },
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'studio', backdropDepth: 1, glow: 'violet', material: 'silver', color: '#d8d8dc', accentColor: V[500], roughness: 0.22, metalness: 1, transmission: 0, emission: 0.05, keyLight: 2, rimLight: 3, envLight: 1, shadows: 0.4, cameraAngle: -20, cameraTilt: 4, fov: 30, distance: 1, depth: 0.8, scale: 1, rotation: 1, particleDensity: 16, particles: 0.9, modules: 0, sculpture: 1, moduleShape: 'cylinder', calendarLayout: 'auto' },
       shader: { preset: 'void', noise: 0.06, distortion: 0.1, flow: 0.15, speed: 0.3, turbulence: 0.1, glow: 0.35, frequency: 0.5, amplitude: 0.25, colorMap: 'silver', seed: 11, particleShape: 'square', additive: false, particleSize: 0.8 },
       motion: { ...baseMotion, transition: 'morph', choreography: 'drift', easing: 'standard', stagger: 0.3, duration: 2.4 },
       layout: { ...baseLayout, weight: 300, fontScale: 1.15, hierarchy: 'number', tracking: -0.04 },
@@ -131,6 +133,64 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
       { ref: 'Strava Year in Sport', url: 'https://www.strava.com/', principle: 'Personal records framed as moments. → best-moment scene isolates one day inside the structure.' },
     ],
   },
+  machine: {
+    id: 'machine', letter: 'E', name: 'Machine Room', emotion: 'Ownership of real infrastructure',
+    metaphor: 'NEW: the year as the output of your machine — hashes leave the fan and become rewards, calendar, DNA',
+    description: 'Built from EMCD’s own render language: a hard-lit black ASIC with a warm glow behind the fan, in an aisle of miners. The year streams out of the fan, lands as black coin stacks (one coin per day), racks up as hashboard plates, and lights a wall of 365 status LEDs.',
+    ground: { bg: '#050505', ink: '#ffffff', muted: 'rgba(255,255,255,.56)', light: false },
+    palette: { levels: ['#262626', '#4a2a00', '#8a4a00', '#d26d10', '#ff9b3d'], missing: '#4d4d4d', outside: '#1a1a1a', accent: '#8f42ff', highlight: '#ffffff', dust: '#3a2a1a' },
+    formations: story({ genesis: [{ f: 'cloud', at: 0 }, { f: 'machine', at: 0.3 }], journey: [{ f: 'machine', at: 0 }, { f: 'journey', at: 3.2 }], dna: [{ f: 'machine', at: 0 }, { f: 'sculpture', at: 2.4 }], next: [{ f: 'machine', at: 0 }] }),
+    defaults: {
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'farm', backdropDepth: 1, glow: 'amber', material: 'anodised', color: '#1a1a1c', accentColor: '#ff8a1e', roughness: 0.34, metalness: 0.9, transmission: 0, emission: 0, keyLight: 2.6, rimLight: 2.4, envLight: 0.8, shadows: 0.6, cameraAngle: 18, cameraTilt: 4, fov: 28, distance: 1, depth: 0.9, scale: 1, rotation: 0.5, particleDensity: 16, particles: 0.85, modules: 1, sculpture: 1, moduleShape: 'auto', calendarLayout: 'auto' },
+      shader: { preset: 'void', noise: 0.06, distortion: 0, flow: 0.5, speed: 0.6, turbulence: 0.1, glow: 0.55, frequency: 0.4, amplitude: 0.2, colorMap: 'mono', seed: 4, particleShape: 'glow', additive: true, particleSize: 0.8 },
+      motion: { ...baseMotion, transition: 'sweep', choreography: 'dolly', easing: 'standard', stagger: 0.55, duration: 2.4 },
+      layout: { ...baseLayout, weight: 500 },
+    },
+    moodboard: [
+      { ref: 'EMCD renders — ASIC with amber fan glow', url: 'https://claude.ai/artifact/K1sgM5Pj81gsZtHMAP2vNY', principle: 'Our own object language: black anodised metal, chrome, warm light inside the machine.' },
+      { ref: 'ManvsMachine — product as protagonist', url: 'https://manvsmachine.co.uk/', principle: 'One hero object, the camera serves it; data emerges from the object, not around it.' },
+      { ref: 'Microsoft Design — hardware films', url: 'https://www.microsoft.design/', principle: 'Engineered details (fins, shroud, ports) carry credibility for an infrastructure audience.' },
+      { ref: 'Data-centre aisles (photo reference)', url: 'https://www.shadertoy.com/', principle: 'Receding rows in fog give scale without numbers — “you are part of something big”.' },
+    ],
+  },
+  monument: {
+    id: 'monument', letter: 'F', name: 'Monument', emotion: 'Pride, made physical',
+    metaphor: 'NEW: each insight is cast in metal — one number per scene on a black plinth',
+    description: 'The “14%” render made personal. Every scene shows one data point as an extruded Roobert numeral standing on a micro-perforated black plinth, in a seamless studio. Slow turntable, hard key light, violet rim. The calendar rises from the plinth top; the DNA takes the numeral’s place.',
+    ground: { bg: '#070707', ink: '#ffffff', muted: 'rgba(255,255,255,.56)', light: false },
+    palette: { levels: ['#262626', '#4d4d4d', '#7a7a7a', '#d0d0d0', '#ffffff'], missing: '#4d4d4d', outside: '#1a1a1a', accent: '#8f42ff', highlight: '#ac65fb', dust: '#4d4d4d' },
+    formations: story({ genesis: [{ f: 'cloud', at: 0 }, { f: 'pedestal', at: 0.3 }], journey: [{ f: 'pedestal', at: 0 }], rewards: [{ f: 'pedestal', at: 0 }, { f: 'accumulate', at: 4 }], scale: [{ f: 'pedestal', at: 0 }, { f: 'structure', at: 4 }], consistency: [{ f: 'pedestal', at: 0 }, { f: 'landscape', at: 3.6 }], best: [{ f: 'pedestal', at: 0 }], dna: [{ f: 'pedestal', at: 0 }, { f: 'sculpture', at: 2 }], next: [{ f: 'pedestal', at: 0 }] }),
+    defaults: {
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'studio', backdropDepth: 1, glow: 'violet', material: 'silver', color: '#d9d9de', accentColor: '#8f42ff', roughness: 0.18, metalness: 1, transmission: 0, emission: 0, keyLight: 3, rimLight: 3.2, envLight: 0.8, shadows: 0.7, cameraAngle: -14, cameraTilt: 2, fov: 26, distance: 1, depth: 0.8, scale: 1, rotation: 0.6, particleDensity: 8, particles: 0.5, modules: 1, sculpture: 1, moduleShape: 'auto', calendarLayout: 'auto' },
+      shader: { preset: 'void', noise: 0.02, distortion: 0, flow: 0.1, speed: 0.2, turbulence: 0, glow: 0.3, frequency: 0.3, amplitude: 0.1, colorMap: 'silver', seed: 9, particleShape: 'square', additive: false, particleSize: 0.7 },
+      motion: { ...baseMotion, transition: 'morph', choreography: 'orbit', easing: 'expo', stagger: 0.3, duration: 2.2 },
+      layout: { ...baseLayout, weight: 500, hierarchy: 'copy', tracking: -0.03 },
+    },
+    moodboard: [
+      { ref: 'EMCD “14%” plinth render', url: 'https://claude.ai/artifact/K1sgM5Pj81gsZtHMAP2vNY', principle: 'Extruded numerals on a perforated black plinth — the brand already speaks this way.' },
+      { ref: 'Apple keynote stat moments', url: 'https://www.apple.com/', principle: 'One number, full stage, nothing else competes.' },
+      { ref: 'Tendril — material honesty', url: 'https://tendril.ca/', principle: 'Light reveals material: chrome bevel, anodised face, contact shadow.' },
+    ],
+  },
+  mint: {
+    id: 'mint', letter: 'G', name: 'Mint', emotion: 'Recognition you can keep',
+    metaphor: 'NEW: every hash mints your year — it ends as a personal medallion',
+    description: 'Collectible, but not a crypto coin and no gold: rewards settle as black knurled coin stacks in a dark vault; your DNA is struck as a silver medallion — rim knurling, fingerprint relief from your own monthly profile, archetype emblem, “2026”. No NFT mechanics.',
+    ground: { bg: '#060606', ink: '#ffffff', muted: 'rgba(255,255,255,.56)', light: false },
+    palette: { levels: ['#262626', '#4e228e', '#7a38db', '#c18afe', '#f9f4ff'], missing: '#4d4d4d', outside: '#1a1a1a', accent: '#8f42ff', highlight: '#ffffff', dust: '#351664' },
+    formations: story({ genesis: [{ f: 'cloud', at: 0 }, { f: 'accumulate', at: 0.3 }], poster: [{ f: 'sculpture', at: 0 }] }),
+    defaults: {
+      three: { sculptGeometry: 'auto', sculptForm: 'medal', backdrop: 'vault', backdropDepth: 1, glow: 'violet', material: 'silver', color: '#dcdce2', accentColor: '#8f42ff', roughness: 0.16, metalness: 1, transmission: 0, emission: 0.05, keyLight: 2.6, rimLight: 3.4, envLight: 1, shadows: 0.5, cameraAngle: 10, cameraTilt: 2, fov: 28, distance: 1, depth: 0.8, scale: 1, rotation: 1, particleDensity: 12, particles: 0.7, modules: 1, sculpture: 1, moduleShape: 'auto', calendarLayout: 'auto' },
+      shader: { preset: 'void', noise: 0.04, distortion: 0, flow: 0.2, speed: 0.3, turbulence: 0.05, glow: 0.45, frequency: 0.3, amplitude: 0.15, colorMap: 'violet', seed: 12, particleShape: 'glow', additive: true, particleSize: 0.7 },
+      motion: { ...baseMotion, transition: 'morph', choreography: 'drift', easing: 'standard', stagger: 0.35, duration: 2.4 },
+      layout: { ...baseLayout, weight: 400, fontScale: 1.05 },
+    },
+    moodboard: [
+      { ref: 'EMCD coin-stack renders', url: 'https://claude.ai/artifact/K1sgM5Pj81gsZtHMAP2vNY', principle: 'Black knurled stacks and silver %-coins — the brand’s neutral money language (no gold).' },
+      { ref: 'Commemorative medals / mint marks', url: 'https://onformative.com/', principle: 'Relief generated from data reads as earned, not decorative.' },
+      { ref: 'Duolingo / Strava badges', url: 'https://blog.duolingo.com/', principle: 'A keepable object at the end of the story drives sharing.' },
+    ],
+  },
   signal: {
     id: 'signal', letter: 'D', name: 'Continuity Line', emotion: 'Control and calm',
     metaphor: 'PROPOSED: the year as one unbroken signal — continuity you control',
@@ -140,7 +200,7 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
     palette: { levels: [V[900], V[700], V[500], V[300], '#ffffff'], missing: V[800], outside: V[900], accent: BRAND.lime, highlight: BRAND.lime, dust: V[700] },
     formations: story({ genesis: [{ f: 'seed', at: 0 }, { f: 'journey', at: 0.4 }], consistency: [{ f: 'journey', at: 0 }, { f: 'calendar', at: 2.6 }, { f: 'landscape', at: 5 }], dna: [{ f: 'fingerprint', at: 0 }] , poster: [{ f: 'fingerprint', at: 0 }] }),
     defaults: {
-      three: { sculptGeometry: 'auto', material: 'ceramic', color: V[200], accentColor: BRAND.lime, roughness: 0.5, metalness: 0, transmission: 0, emission: 0.1, keyLight: 1.4, rimLight: 1, envLight: 0.5, shadows: 0, cameraAngle: 0, cameraTilt: -4, fov: 34, distance: 1, depth: 0.6, scale: 1, rotation: 0.4, particleDensity: 16, particles: 1, modules: 0, sculpture: 0, moduleShape: 'box', calendarLayout: 'auto' },
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'void', backdropDepth: 1, glow: 'lime', material: 'ceramic', color: V[200], accentColor: BRAND.lime, roughness: 0.5, metalness: 0, transmission: 0, emission: 0.1, keyLight: 1.4, rimLight: 1, envLight: 0.5, shadows: 0, cameraAngle: 0, cameraTilt: -4, fov: 34, distance: 1, depth: 0.6, scale: 1, rotation: 0.4, particleDensity: 16, particles: 1, modules: 0, sculpture: 0, moduleShape: 'box', calendarLayout: 'auto' },
       shader: { preset: 'aurora', noise: 0.03, distortion: 0.15, flow: 0.25, speed: 0.25, turbulence: 0.15, glow: 0.5, frequency: 0.35, amplitude: 0.4, colorMap: 'violet', seed: 21, particleShape: 'glow', additive: true, particleSize: 0.8 },
       motion: { ...baseMotion, transition: 'sweep', choreography: 'static', easing: 'out', stagger: 0.8, duration: 2.8 },
       layout: { ...baseLayout, align: 'center', weight: 500, placement: 'top' },
@@ -152,4 +212,4 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
   },
 };
 
-export const CONCEPT_LIST: ConceptId[] = ['flow', 'build', 'dna', 'signal'];
+export const CONCEPT_LIST: ConceptId[] = ['flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'];

@@ -26,7 +26,7 @@ export function makePreset(base: ConceptId, name?: string, extra: Partial<Studio
 }
 
 export function builtinPresets(): StudioPreset[] {
-  const list = (['flow', 'build', 'dna', 'signal'] as ConceptId[]).map(c => ({ ...makePreset(c), id: `builtin-${c}`, builtin: true }));
+  const list = (['flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'] as ConceptId[]).map(c => ({ ...makePreset(c), id: `builtin-${c}`, builtin: true }));
   const mix = makePreset('flow', 'Mix — B intro · A scale · C DNA', { id: 'builtin-mix', builtin: true });
   mix.scenes = mix.scenes.map(s => ({ ...s, concept: s.id === 'scale' || s.id === 'consistency' ? 'build' : s.id === 'dna' || s.id === 'poster' ? 'dna' : null }));
   return [...list, mix];

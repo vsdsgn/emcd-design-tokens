@@ -7,7 +7,7 @@ import { mulberry32, toDate } from '../data/rng';
 import { publicFingerprint } from '../data/derive';
 import { LOGO_POINTS } from './logo';
 
-export type FormationId = 'cloud' | 'logo' | 'journey' | 'accumulate' | 'structure' | 'calendar' | 'landscape' | 'highlight' | 'fingerprint' | 'sculpture' | 'horizon' | 'seed';
+export type FormationId = 'pedestal' | 'machine' | 'cloud' | 'logo' | 'journey' | 'accumulate' | 'structure' | 'calendar' | 'landscape' | 'highlight' | 'fingerprint' | 'sculpture' | 'horizon' | 'seed';
 export type CalendarLayout = 'auto' | 'year' | 'halves' | 'months';
 
 export interface Palette {
@@ -158,12 +158,17 @@ export function build(id: FormationId, ctx: FormationCtx): Formation {
           const c = mixc(lv[1 + (m % 4)], lv[4], (band[1]) * 0.6);
           setP(i, offs(ci) + Math.cos(th) * rr, y, Math.sin(th) * rr * 0.6, c, 0.05 + r() * 0.03);
         }
-        // modules: stacked slabs, one per day, in month order
-        const ci = 0, band = cum[ci]?.[m];
-        if (band) { const y = -H / 2 + band[0] * H + ((d % 31) / 31) * (band[1] - band[0]) * H; setM(d, offs(ci) + ((d % 3) - 1) * (W / 3.2), y, 0, W / 3.4, Math.max(0.02, (band[1] - band[0]) * H / 11), W / 3.4, lv[1 + (m % 4)]); }
-        else setM(d, 0, -H, 0, 0.001, 0.001, 0.001, cDust);
+        // modules: one coin per day, 12 monthly stacks in an arc; coin thickness ∝ that day's accrual (primary coin)
+        const r0 = rw[0];
+        if (r0) {
+          const maxM = Math.max(1e-12, ...r0.monthly), v = r0.daily[d];
+          let below = 0; for (let j = d - 1; j >= 0 && toDate(insight.d.days[j]).getUTCMonth() === m; j--) below += r0.daily[j];
+          const SH = 9, th2 = (v / maxM) * SH, y = -H / 2 + (below / maxM) * SH;
+          const best = m === r0.bestMonth;
+          setM(d, (m - 5.5) * 2.25, y, -Math.abs(m - 5.5) * 0.45 - 3, 1.85, Math.max(0.001, th2 * 0.94), 1.85, best ? hex(P.accent) : [0.16, 0.16, 0.17]);
+        } else setM(d, 0, -H, 0, 0.001, 0.001, 0.001, cDust);
       }
-      frame = { center: [0, 0, 0], size: [nC * (W + gap), H + 4], dir: [0.25, 0.2, 1] };
+      frame = { center: [0, 0, -1], size: [Math.max(nC * (W + gap), 28), H + 4], dir: [0.25, 0.22, 1] };
       break;
     }
     case 'structure': {
@@ -263,6 +268,29 @@ export function build(id: FormationId, ctx: FormationCtx): Formation {
       // modules become a quiet plinth ring under the sculpture
       for (let d = 0; d < DAYS; d++) { const th = (d / DAYS) * Math.PI * 2; const v = norm?.[d] ?? 0; setM(d, Math.cos(th) * 8.2, -6.6, Math.sin(th) * 8.2, 0.2, 0.05 + v * 0.5, 0.2, mixc(lv[0], lv[3], v)); }
       frame = { center: [0, 0, 0], size: [16, 16], dir: [0.3, 0.15, 1] };
+      break;
+    }
+    case 'pedestal': {
+      // a black plinth with an extruded number (hero layer); matter becomes a slow orbit of dust coloured by day
+      for (let i = 0; i < N; i++) {
+        const d = Math.floor(i / K), th = (d / DAYS) * Math.PI * 2 + r() * 0.02, R = 10 + r() * 3.5 + (norm?.[d] ?? 0) * 1.5;
+        setP(i, Math.cos(th) * R, -1 + r() * 7, Math.sin(th) * R * 0.75, vis(d) ? mixc(dayColor(d), [1, 1, 1], 0.2) : cDust, vis(d) ? 0.03 + r() * 0.03 : (r() < 0.2 ? 0.02 : 0));
+      }
+      for (let d = 0; d < DAYS; d++) setM(d, 0, -1, 0, 0.001, 0.001, 0.001, cDust);
+      frame = { center: [0, 1.6, 0], size: [17, 12], dir: [0.38, 0.2, 1] };
+      break;
+    }
+    case 'machine': {
+      // the ASIC (hero layer) breathes the year out of its fan: day order = distance travelled
+      for (let i = 0; i < N; i++) {
+        const d = Math.floor(i / K), t = d / DAYS, a = r() * Math.PI * 2, rr = Math.sqrt(r()) * 1.15;
+        const spread = 1 + t * 5.5, z = 3.4 + t * 34 + r() * 0.6;
+        const tw = t * 9;
+        const x = Math.cos(a + tw) * rr * spread, y = Math.sin(a + tw) * rr * spread * 0.8;
+        setP(i, x, y, z, vis(d) ? dayColor(d) : cDust, vis(d) ? 0.04 + (levels?.[d] ?? 0) * 0.01 : (r() < 0.15 ? 0.02 : 0));
+      }
+      for (let d = 0; d < DAYS; d++) setM(d, 0, 0, 0, 0.001, 0.001, 0.001, cDust);
+      frame = { center: [0, 0.4, 1], size: [9, 7.5], dir: [0.85, 0.28, 1] };
       break;
     }
     case 'horizon': {

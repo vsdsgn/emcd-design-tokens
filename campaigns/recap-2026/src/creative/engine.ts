@@ -15,6 +15,7 @@ import type { Concept, ConceptParams, Easing } from './concepts';
 import type { Insight, SceneId } from '../engine/personalization';
 import { publicFingerprint } from '../data/derive';
 import { ease } from '../engine/motion';
+import { brandMaterials, makeAsic, makeBackdrop, makePlinth, makeText, maps, type BrandMats, type BackdropId } from './brandkit';
 
 export type Quality = 'auto' | 'low' | 'medium' | 'high';
 export interface Look { concept: Concept; params: ConceptParams }
@@ -40,6 +41,12 @@ export class CreativeEngine {
   private modMat: THREE.MeshPhysicalMaterial;
   private modUniforms = { uMix: { value: 0 }, uStagger: { value: 0.5 }, uOrder: { value: 0 }, uVis: { value: 0 }, uHiDay: { value: -1 }, uHi: { value: 0 }, uHiCol: { value: new THREE.Color('#8f42ff') }, uScale: { value: 1 } };
   private sculptGroup = new THREE.Group();
+  private bm: { dark: BrandMats; light: BrandMats } | null = null;
+  private backdrop = new THREE.Group(); private backdropKey = '';
+  private hero = { pedestal: new THREE.Group(), machine: new THREE.Group() };
+  private heroText = ''; private heroTextMesh: THREE.Mesh | null = null;
+  private modGeos = new Map<string, THREE.BufferGeometry>(); private modAttrs: Record<string, THREE.InstancedBufferAttribute> | null = null; private modShapeNow = '';
+  private ledU = { uLed: { value: 0 } };
   private sculpt: ReturnType<typeof buildSculpture> | null = null;
   private sculptKey = '';
   private sMat: THREE.MeshPhysicalMaterial;
@@ -106,7 +113,7 @@ export class CreativeEngine {
     // day modules
     this.modMat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0.9, roughness: 0.3, clearcoat: 0.4, clearcoatRoughness: 0.3 });
     this.modMat.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, this.modUniforms);
+      Object.assign(sh.uniforms, this.modUniforms, this.ledU);
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', `#include <common>
           uniform float uMix, uStagger, uOrder, uVis, uHiDay, uHi, uScale;
@@ -122,13 +129,14 @@ export class CreativeEngine {
           vModCol = mix(kFrom, kTo, mm); vModHi = isHi*uHi;`);
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', `#include <common>
-          varying vec3 vModCol; varying float vModHi; uniform vec3 uHiCol;`)
+          varying vec3 vModCol; varying float vModHi; uniform vec3 uHiCol; uniform float uLed;`)
         .replace('#include <color_fragment>', `#include <color_fragment>
           diffuseColor.rgb *= vModCol;`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-          totalEmissiveRadiance += uHiCol*vModHi*1.5;`);
+          totalEmissiveRadiance += uHiCol*vModHi*1.5 + vModCol*uLed*0.9;`);
     };
     this.setModuleShape('box');
+    this.modMat.addEventListener?.('dispose', () => {});
 
     // sculpture
     this.sMat = new THREE.MeshPhysicalMaterial({ color: '#d8d8dc', metalness: 1, roughness: 0.2, clearcoat: 1, transparent: true });
@@ -171,7 +179,7 @@ export class CreativeEngine {
     const prev = this.look; this.look = look;
     const p = look.params;
     if (!prev || prev.params.three.particleDensity !== p.three.particleDensity) this.ensureParticles(p.three.particleDensity);
-    if (!prev || prev.params.three.moduleShape !== p.three.moduleShape) this.setModuleShape(p.three.moduleShape);
+    if (!prev || prev.params.three.moduleShape !== p.three.moduleShape) { this.setModuleShape(this.resolveShape(this.toId)); }
     if (!prev || prev.params.three.calendarLayout !== p.three.calendarLayout || prev.params.three.depth !== p.three.depth || prev.concept.id !== look.concept.id) { this.cache.clear(); this.applied.phase = -2; }
     this.applyMaterials();
   }
@@ -241,15 +249,68 @@ export class CreativeEngine {
   }
 
   private setModuleShape(shape: string) {
-    const geo = shape === 'rounded' ? new RoundedBoxGeometry(1, 1, 1, 2, 0.12) : shape === 'cylinder' ? new THREE.CylinderGeometry(0.5, 0.5, 1, 18) : new THREE.BoxGeometry(1, 1, 1);
-    geo.translate(0, 0.5, 0);
-    const z3 = () => new THREE.InstancedBufferAttribute(new Float32Array(365 * 3), 3);
-    ['mFrom', 'mTo', 'dFrom', 'dTo', 'kFrom', 'kTo'].forEach(n => geo.setAttribute(n, z3()));
-    const meta = new Float32Array(365 * 2); for (let d = 0; d < 365; d++) { meta[d * 2] = fract(Math.sin(d * 78.233) * 43758.5453); meta[d * 2 + 1] = d / 364; }
-    geo.setAttribute('mMeta', new THREE.InstancedBufferAttribute(meta, 2));
-    if (this.mods) { this.scene.remove(this.mods); this.mods.geometry.dispose(); }
-    this.mods = new THREE.InstancedMesh(geo, this.modMat, 365); this.mods.frustumCulled = false;
-    this.scene.add(this.mods); this.applied.phase = -2;
+    if (!this.modAttrs) {
+      const z3 = () => new THREE.InstancedBufferAttribute(new Float32Array(365 * 3), 3);
+      const meta = new Float32Array(365 * 2); for (let d = 0; d < 365; d++) { meta[d * 2] = fract(Math.sin(d * 78.233) * 43758.5453); meta[d * 2 + 1] = d / 364; }
+      this.modAttrs = { mFrom: z3(), mTo: z3(), dFrom: z3(), dTo: z3(), kFrom: z3(), kTo: z3(), mMeta: new THREE.InstancedBufferAttribute(meta, 2) };
+    }
+    let geo = this.modGeos.get(shape);
+    if (!geo) {
+      geo = shape === 'rounded' || shape === 'led' ? new RoundedBoxGeometry(1, 1, 1, 2, shape === 'led' ? 0.2 : 0.12)
+        : shape === 'cylinder' ? new THREE.CylinderGeometry(0.5, 0.5, 1, 18)
+        : shape === 'coin' ? new THREE.CylinderGeometry(0.5, 0.5, 1, 40)
+        : shape === 'plate' ? new RoundedBoxGeometry(1, 1, 1, 1, 0.06) : new THREE.BoxGeometry(1, 1, 1);
+      geo.translate(0, 0.5, 0);
+      Object.entries(this.modAttrs).forEach(([n, a]) => geo!.setAttribute(n, a));
+      this.modGeos.set(shape, geo);
+    }
+    if (!this.mods) { this.mods = new THREE.InstancedMesh(geo, this.modMat, 365); this.mods.frustumCulled = false; this.scene.add(this.mods); }
+    else this.mods.geometry = geo;
+    this.modShapeNow = shape;
+    // brand surface per shape: knurled coin edges, grooved hashboard plates, glowing status LEDs
+    const m = maps();
+    this.modMat.normalMap = shape === 'coin' ? m.knurl : shape === 'plate' ? m.grooves : shape === 'box' || shape === 'rounded' ? m.dots : null;
+    if (this.modMat.normalMap) this.modMat.normalScale.set(0.7, 0.7);
+    this.ledU.uLed.value = shape === 'led' ? 0.5 : 0;
+    this.modMat.needsUpdate = true;
+  }
+  private resolveShape(f: string) {
+    const s = this.look?.params.three.moduleShape ?? 'box';
+    if (s !== 'auto') return s;
+    return f === 'accumulate' ? 'coin' : f === 'structure' ? 'plate' : f === 'calendar' || f === 'landscape' || f === 'highlight' ? 'led' : 'rounded';
+  }
+
+  // ---------- brand stage (backdrop + hero objects)
+  private brand() { if (!this.bm) this.bm = { dark: brandMaterials(false), light: brandMaterials(true) }; return this.bm; }
+  private glowMat(kind: string) {
+    const c = kind === 'amber' ? '#ff8a1e' : kind === 'lime' ? '#ebff00' : '#8f42ff';
+    return new THREE.MeshStandardMaterial({ color: '#100808', emissive: new THREE.Color(c), emissiveIntensity: kind === 'amber' ? 1.7 : 1.9, roughness: 0.4 });
+  }
+  private ensureBackdrop(light: boolean) {
+    const t = this.look!.params.three;
+    const key = `${t.backdrop}:${light}:${t.glow}:${this.quality}`;
+    if (key === this.backdropKey) return;
+    this.backdropKey = key;
+    this.scene.remove(this.backdrop);
+    this.backdrop = makeBackdrop(t.backdrop as BackdropId, light ? this.brand().light : this.brand().dark, light, this.glowMat(t.glow), this.quality === 'low' ? 0.5 : 1);
+    this.scene.add(this.backdrop);
+    // hero objects
+    this.scene.remove(this.hero.pedestal, this.hero.machine);
+    const M = light ? this.brand().light : this.brand().dark;
+    this.hero.pedestal = new THREE.Group(); this.hero.pedestal.add(makePlinth(M, 12, 3, 7));
+    this.hero.machine = new THREE.Group(); this.hero.machine.add(makeAsic(M, this.glowMat(t.glow)));
+    this.heroTextMesh = null; const txt = this.heroText; this.heroText = ''; this.setHeroText(txt);
+    this.scene.add(this.hero.pedestal, this.hero.machine);
+  }
+  /** Extruded number on the plinth (Monument). */
+  setHeroText(text: string) {
+    if (text === this.heroText) return; this.heroText = text;
+    if (this.heroTextMesh) { this.hero.pedestal.remove(this.heroTextMesh); this.heroTextMesh.geometry.dispose(); this.heroTextMesh = null; }
+    if (!text || !this.bm) return;
+    const M = this.look?.concept.ground.light ? this.brand().light : this.brand().dark;
+    const size = Math.min(4.4, 12.5 / Math.max(1, text.length * 0.64));
+    const t = makeText(text, M, size, 1.2, M.chrome);
+    t.mesh.position.set(0, 0.02, 0.6); this.hero.pedestal.add(t.mesh); this.heroTextMesh = t.mesh;
   }
 
   private formation(id: FormationId): Formation {
@@ -270,7 +331,7 @@ export class CreativeEngine {
     const a = ins.d.algos[ins.d.primary];
     const known = a ? a.activeDays + a.inactiveDays : 0;
     return {
-      archetype: p.sculptGeometry !== 'auto' ? p.sculptGeometry : (ins.recap.archetype?.id ?? 'journey'),
+      archetype: p.sculptGeometry !== 'auto' ? p.sculptGeometry : (ins.recap.archetype?.id ?? 'journey'), form: p.sculptForm ?? 'sculpture',
       seed: fp.seed, months: fp.months, regularity: known ? a!.activeDays / known : 0.5, growth: a?.growth ?? 0,
       referrals: ins.d.referrals?.activated ?? 0, years: (ins.d.tenureDays ?? 0) / 365, activeShare: a ? a.activeDays / Math.max(1, ins.d.periodDays) : 0,
     };
@@ -381,6 +442,7 @@ export class CreativeEngine {
     if (this.applied.phase !== pi || this.applied.to !== phase.f) {
       const to = this.formation(phase.f);
       const from: Snapshot | Formation = pi === 0 ? (this.entry && this.entry.pos.length === to.pos.length ? this.entry : to) : this.formation(this.phases[pi - 1].f);
+      { const sh = this.resolveShape(phase.f); if (sh !== this.modShapeNow) this.setModuleShape(sh); }
       this.upload(from, to);
       this.applied = { phase: pi, from: pi === 0 ? 'entry' : this.phases[pi - 1].f, to: phase.f };
       this.fromId = pi === 0 ? ((this.entry as Snapshot)?.id ?? phase.f) : this.phases[pi - 1].f; this.toId = phase.f;
@@ -418,7 +480,7 @@ export class CreativeEngine {
     bu.uPreset.value = PRESET_IDX[S.preset]; bu.uTime.value = this.time; bu.uNoise.value = S.noise; bu.uDist.value = S.distortion; bu.uFlow.value = S.flow; bu.uSpeed.value = reduced ? 0 : S.speed;
     bu.uTurb.value = S.turbulence; bu.uGlow.value = S.glow; bu.uFreq.value = S.frequency; bu.uAmp.value = S.amplitude; bu.uSeed.value = S.seed; bu.uLight.value = light ? 1 : 0;
     this.bloom.enabled = !light && S.glow > 0.02 && this.quality !== 'low';
-    this.bloom.strength = S.glow * 0.75; this.bloom.threshold = 0.42; this.bloom.radius = 0.5;
+    this.bloom.strength = S.glow * 0.7; this.bloom.threshold = T.backdrop !== 'none' ? 0.82 : 0.5; this.bloom.radius = 0.38;
 
     const sculptNow = this.toId === 'sculpture' ? e : this.fromId === 'sculpture' ? 1 - e : 0;
     this.looks.part += (T.particles * (sculptNow > 0.5 && T.sculpture > 0.7 ? 0.55 : 1) - this.looks.part) * k;
@@ -441,9 +503,28 @@ export class CreativeEngine {
 
     // lights
     this.key.intensity = T.keyLight; this.rim.intensity = T.rimLight; this.rim.color.set(c.palette.accent === '#ebff00' ? '#8f42ff' : c.palette.accent);
-    (this.scene as any).environmentIntensity = T.envLight; this.amb.intensity = light ? 0.6 : 0.15;
+    (this.scene as any).environmentIntensity = T.envLight * (light ? 1 : 0.55); this.amb.intensity = light ? 0.6 : 0.15;
     this.renderer.toneMappingExposure = light ? 1.0 : 1.05;
 
+    // brand stage: backdrop follows the camera target; hero objects rise in with their formation
+    this.ensureBackdrop(light);
+    {
+      const fr = this.currentFrame; const s = fr ? Math.max(0.7, Math.min(2.6, Math.max(fr.size[0], fr.size[1]) / 24)) : 1;
+      this.backdrop.position.copy(this.camTarget); this.backdrop.scale.setScalar(s);
+      this.backdrop.rotation.y = Math.atan2(this.camPos.x - this.camTarget.x, this.camPos.z - this.camTarget.z);
+      this.backdrop.visible = T.backdrop !== 'none';
+      const dist = this.camPos.distanceTo(this.camTarget);
+      const fogCol = this.looks.bg.clone();
+      if (T.backdrop !== 'none') { if (!(this.scene.fog instanceof THREE.Fog)) this.scene.fog = new THREE.Fog(fogCol, 1, 2); const f = this.scene.fog as THREE.Fog; f.color.copy(fogCol); f.near = dist * 1.05; f.far = dist * (1.9 + T.backdropDepth * 2.2); }
+      else this.scene.fog = null;
+      const hv = (kind: string) => (this.toId === kind ? e : 0) + (this.fromId === kind ? 1 - e : 0);
+      const pv = hv('pedestal'), mv = hv('machine');
+      this.hero.pedestal.visible = pv > 0.01; this.hero.pedestal.scale.setScalar(Math.max(0.001, Math.sqrt(pv)) * T.scale); this.hero.pedestal.position.y = -(1 - pv) * 4;
+      this.hero.machine.visible = mv > 0.01; this.hero.machine.scale.setScalar(Math.max(0.001, Math.sqrt(mv)) * T.scale); this.hero.machine.position.y = -(1 - mv) * 3;
+      const blades = this.hero.machine.getObjectByName('blades'); if (blades) blades.rotation.z -= dt * (reduced ? 0 : 6 + mv * 10);
+      this.hero.pedestal.rotation.y = reduced ? 0 : Math.sin(this.time * 0.25 * T.rotation) * 0.35;
+      this.backdrop.traverse(o => { if (o.name === 'blades') o.rotation.z -= dt * (reduced ? 0 : 4); });
+    }
     // contact shadow under the current object
     const sh = this.shadow; const shOp = T.shadows * (this.toId === 'sculpture' || this.toId === 'landscape' || this.toId === 'highlight' || this.toId === 'structure' || this.toId === 'accumulate' ? 1 : 0);
     (sh.material as THREE.MeshBasicMaterial).opacity += (shOp * (light ? 0.6 : 0.9) - (sh.material as THREE.MeshBasicMaterial).opacity) * k;
