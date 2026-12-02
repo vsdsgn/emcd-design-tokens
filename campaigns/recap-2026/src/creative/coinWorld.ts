@@ -5,6 +5,7 @@
 //   → DNA helix → hero coin on a plinth → stairs into 2027.
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeVertices, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -16,12 +17,13 @@ import type { Insight } from '../engine/personalization';
 import { cellOf } from './formations';
 import coinLoUrl from '../assets/models/coin_lo.stl?url';
 import coinHiUrl from '../assets/models/coin_hi.stl?url';
+import asicUrl from '../assets/models/asic.glb?url'; // hero ASIC from EMCD Miners/Farm-light.blend, fan = separate node
 import { mulberry32, toDate } from '../data/rng';
 
 const DAYS = 365;
 type Tint = 0 | 1 | 2 | 3; // black · chrome · violet · dim
 interface Slot { p: THREE.Vector3; q: THREE.Quaternion; s: number; tint: Tint }
-interface Shot { slots: Slot[]; target: THREE.Vector3; cam: THREE.Vector3; spin?: boolean; plinth?: number; hero?: { p: THREE.Vector3; s: number } }
+interface Shot { slots: Slot[]; target: THREE.Vector3; cam: THREE.Vector3; spin?: boolean; plinth?: number; hero?: { p: THREE.Vector3; s: number }; asic?: { p: THREE.Vector3; s: number } }
 
 const TINTS = [new THREE.Color('#1b1b1e'), new THREE.Color('#c9c9cf'), new THREE.Color('#7b4dff'), new THREE.Color('#0d0d0f')];
 const UP = new THREE.Vector3(0, 1, 0);
@@ -33,6 +35,7 @@ export class CoinWorld {
   private camera = new THREE.PerspectiveCamera(32, 1, 0.1, 400);
   private composer: EffectComposer; private bloom: UnrealBloomPass;
   private coins: THREE.InstancedMesh | null = null; private hero: THREE.Mesh | null = null;
+  private asic: THREE.Group | null = null; private fan: THREE.Object3D | null = null; private fanGlow = new THREE.PointLight('#8f42ff', 0, 6, 1.6);
   private plinth: THREE.Mesh; private glow: THREE.PointLight;
   private N: number; private S: number;
   private from: Slot[] = []; private to: Slot[] = []; private cur: Slot[] = [];
@@ -96,7 +99,16 @@ export class CoinWorld {
       m.computeBoundingBox(); const s2 = m.boundingBox!.getSize(new THREE.Vector3()); const k = 1 / Math.max(s2.x, s2.z); m.scale(k, k, k);
       this.T = s2.y * k; return m;
     };
-    const [lo, hi] = await Promise.all([loader.loadAsync(coinLoUrl), loader.loadAsync(coinHiUrl)]);
+    const [lo, hi, gl] = await Promise.all([loader.loadAsync(coinLoUrl), loader.loadAsync(coinHiUrl), new GLTFLoader().loadAsync(asicUrl).catch(() => null)]);
+    if (gl) {
+      // graphite body that catches the key + violet rim; the fan reads as a glowing violet rotor
+      const body = new THREE.MeshPhysicalMaterial({ color: '#2a2a30', metalness: 0.85, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+      const fanM = new THREE.MeshPhysicalMaterial({ color: '#141418', metalness: 0.5, roughness: 0.4, emissive: '#5b2bd6', emissiveIntensity: 0.55 });
+      gl.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = o.name === 'fan' ? fanM : body; m.castShadow = true; m.receiveShadow = true; } });
+      this.asic = new THREE.Group(); this.asic.add(gl.scene); this.asic.visible = false; this.scene.add(this.asic);
+      this.fan = gl.scene.getObjectByName('fan') ?? null;
+      if (this.fan) { this.fanGlow.position.copy(this.fan.position).add(new THREE.Vector3(0, 0, 0.35)); gl.scene.add(this.fanGlow); }
+    }
     const gLo = prep(lo), gHi = prep(hi);
     const mat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0.92, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.25 });
     this.coins = new THREE.InstancedMesh(gLo, mat, this.N); this.coins.castShadow = true; this.coins.receiveShadow = true;
@@ -136,7 +148,7 @@ export class CoinWorld {
       case 'genesis': case 'onboarding': {
         // a ring of the year's coins standing on edge around one hero coin
         for (let dd = 0; dd < DAYS; dd++) { const th = (dd / DAYS) * Math.PI * 2; const R = 6.5; put(idx(dd, 0), new THREE.Vector3(Math.cos(th) * R, 0.5, Math.sin(th) * R), qEdge(-th + Math.PI / 2), level(dd) || dd % 2 ? 1 : 0.7, level(dd) >= 3 ? 1 : 0); }
-        shot = { slots, target: new THREE.Vector3(0, 1.4, 0), cam: new THREE.Vector3(0, 3.2, 13.5), hero: { p: new THREE.Vector3(0, 1.6, 0), s: 3.0 }, spin: true };
+        shot = { slots, target: new THREE.Vector3(0, 1.4, 0), cam: new THREE.Vector3(0, 3.2, 13.5), ...(this.asic ? { asic: { p: new THREE.Vector3(0, 1.75, 0), s: 3.6 } } : { hero: { p: new THREE.Vector3(0, 1.6, 0), s: 3.0 } }), spin: true };
         break;
       }
       case 'journey': {
@@ -256,6 +268,16 @@ export class CoinWorld {
       const hp = (sh.hero ?? ps?.hero)!;
       if (hp) { this.hero.position.copy(hp.p).add(new THREE.Vector3(0, (1 - heroK) * 6, 0)); this.hero.scale.setScalar(hp.s * Math.max(0.001, heroK)); }
       this.hero.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, this.opts.reduced ? 0.4 : this.time * 0.6 + 0.4, 0, 'YXZ'));
+    }
+    // hero ASIC: drops in, shows its front three-quarters, fan spins up
+    const asK = sh.asic ? Math.min(1, pAll * 1.3) : ps?.asic ? Math.max(0, 1 - pAll * 2) : 0;
+    if (this.asic) {
+      this.asic.visible = asK > 0.01;
+      const ap = sh.asic ?? ps?.asic;
+      if (ap) { const e = 1 - Math.pow(1 - asK, 3); this.asic.position.copy(ap.p).add(new THREE.Vector3(0, (1 - e) * 7, 0)); this.asic.scale.setScalar(ap.s * Math.max(0.001, e)); }
+      this.asic.rotation.set(0.08, this.opts.reduced ? -0.55 : -0.55 + Math.sin(this.time * 0.25) * 0.4 - (1 - asK) * 1.2, 0);
+      if (this.fan && !this.opts.reduced) this.fan.rotation.z -= dt * (4 + 14 * asK);
+      this.fanGlow.intensity = 3.5 * asK;
     }
     const plK = sh.plinth ? Math.min(1, pAll * 1.5) : ps?.plinth ? Math.max(0, 1 - pAll * 2) : 0;
     this.plinth.position.y = -0.5 + plK * 0.71; this.plinth.visible = plK > 0.01;
