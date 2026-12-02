@@ -17,13 +17,17 @@ import type { Insight } from '../engine/personalization';
 import { cellOf } from './formations';
 import coinLoUrl from '../assets/models/coin_lo.stl?url';
 import coinHiUrl from '../assets/models/coin_hi.stl?url';
-import asicUrl from '../assets/models/asic.glb?url'; // hero ASIC from EMCD Miners/Farm-light.blend, fan = separate node
+import asicUrl from '../assets/models/asic.glb?url';
+// Scene props exported from the team's .blend sources on Stefan's Mac (see docs/RULES.md §2): trophy (best), spotlight (poster), hashboard (dna).
+// Any glb dropped into assets/models/props/ is picked up by name; a missing prop simply isn't shown.
+const PROP_URLS = import.meta.glob('../assets/models/props/*.glb', { query: '?url', import: 'default', eager: true }) as Record<string, string>; // hero ASIC from EMCD Miners/Farm-light.blend, fan = separate node
 import { mulberry32, toDate } from '../data/rng';
 
 const DAYS = 365;
 type Tint = 0 | 1 | 2 | 3; // black · chrome · violet · dim
 interface Slot { p: THREE.Vector3; q: THREE.Quaternion; s: number; tint: Tint }
-interface Shot { slots: Slot[]; target: THREE.Vector3; cam: THREE.Vector3; spin?: boolean; plinth?: number; hero?: { p: THREE.Vector3; s: number }; units?: Unit[]; heroUnit?: boolean }
+interface Shot { slots: Slot[]; target: THREE.Vector3; cam: THREE.Vector3; spin?: boolean; plinth?: number; hero?: { p: THREE.Vector3; s: number }; units?: Unit[]; heroUnit?: boolean; props?: PropPose[] }
+interface PropPose { name: string; p: THREE.Vector3; s: number; yaw: number }
 // one ASIC of the fleet: position (base on the floor unless lifted), yaw (front = +Z when yaw 0), uniform scale
 interface Unit { p: THREE.Vector3; yaw: number; s: number }
 const UNITS = 40;
@@ -42,6 +46,7 @@ export class CoinWorld {
   private bodies: THREE.InstancedMesh | null = null; private fans: THREE.InstancedMesh | null = null;
   private fanOff = new THREE.Vector3(); private fanAng = 0; private fanGlow = new THREE.PointLight('#8f42ff', 0, 7, 1.6);
   private uFrom: Unit[] = []; private uTo: Unit[] = []; private uCur: Unit[] = []; private uOrder = new Float32Array(UNITS).map((_, i) => (i * 0.6180339) % 1);
+  private props = new Map<string, { g: THREE.Group; k: number }>();
   private ASIC_H = 0.488; // body height when the longest side is 1
   private plinth: THREE.Mesh; private glow: THREE.PointLight;
   private N: number; private S: number;
@@ -121,6 +126,16 @@ export class CoinWorld {
       for (const m of [this.bodies, this.fans]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.scene.add(m); }
       this.scene.add(this.fanGlow);
     }
+    const gltf = new GLTFLoader();
+    await Promise.all(Object.entries(PROP_URLS).map(async ([path, url]) => {
+      const name = path.split('/').pop()!.replace(/\.glb$/, '');
+      const g = await gltf.loadAsync(url).catch(() => null); if (!g) return;
+      // normalise: longest side 1, base on y = 0, centred in x/z
+      const box = new THREE.Box3().setFromObject(g.scene), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+      const k = 1 / Math.max(size.x, size.y, size.z); g.scene.position.set(-c.x * k, -box.min.y * k, -c.z * k); g.scene.scale.setScalar(k);
+      g.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+      const holder = new THREE.Group(); holder.add(g.scene); holder.visible = false; this.scene.add(holder); this.props.set(name, { g: holder, k: 0 });
+    }));
     const gLo = prep(lo), gHi = prep(hi);
     const mat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0.92, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.25 });
     this.coins = new THREE.InstancedMesh(gLo, mat, this.N); this.coins.castShadow = true; this.coins.receiveShadow = true;
@@ -206,7 +221,9 @@ export class CoinWorld {
           const base = new THREE.Vector3(Math.sin(th) * 14, 0, -Math.cos(th) * 14 + 12);
           for (let k = 0; k < n && used < this.N; k++, used++) put(used, base.clone().add(new THREE.Vector3((rgen() - 0.5) * 0.03, T * 0.5 + k * T * 1.02, (rgen() - 0.5) * 0.03)), new THREE.Quaternion().setFromAxisAngle(UP, k * 0.7), 1, m === r0?.bestMonth ? (k === n - 1 ? 2 : 1) : 0);
         }
-        shot = { slots, target: new THREE.Vector3(0, 1.6, -1), cam: new THREE.Vector3(0.5, 5.5, 24) };
+        // rewards come out of the machine: the hero ASIC stands behind the arc of monthly stacks
+        const units = this.bodies ? this.hiddenUnits().map((u, i) => i === 0 ? { p: new THREE.Vector3(0, 2.4, -10), yaw: 0, s: 4 } : u) : undefined;
+        shot = { slots, target: new THREE.Vector3(0, 1.6, -1), cam: new THREE.Vector3(0.5, 5.5, 24), ...(units ? { units, heroUnit: true } : {}) };
         break;
       }
       case 'scale': {
@@ -246,7 +263,9 @@ export class CoinWorld {
           for (let k = 0; k < count; k++) put(idx(dd, k), p0.clone().setY(T * 0.5 + k * T * (hi ? 3.2 : 1.02)), new THREE.Quaternion().setFromAxisAngle(UP, k * 0.8 + dd), st === 'inactive' ? 0.75 : 1, hi ? 2 : id === 'best' ? 3 : level(dd) >= 4 ? 1 : 0);
         }
         shot = id === 'best' && peakDay >= 0
-          ? (() => { const [cx, cz] = cellOf(peakDay, 'halves'); const t = new THREE.Vector3(cx * 1.08, 0.4, cz * 1.08); return { slots, target: t, cam: t.clone().add(new THREE.Vector3(3.2, 3.4, 6.5)) }; })()
+          ? (() => { const [cx, cz] = cellOf(peakDay, 'halves'); const t = new THREE.Vector3(cx * 1.08, 0.4, cz * 1.08);
+              // the record day: the violet column, a trophy beside it (when exported)
+              return { slots, target: t, cam: t.clone().add(new THREE.Vector3(3.2, 3.4, 6.5)), props: [{ name: 'trophy', p: t.clone().add(new THREE.Vector3(-1.5, -0.4, 0.4)), s: 1.6, yaw: 0.45 }] }; })()
           : { slots, target: new THREE.Vector3(0, 0, 0), cam: new THREE.Vector3(5, 17, 17) };
         break;
       }
@@ -259,7 +278,7 @@ export class CoinWorld {
             put(i * 2 + s, p, qEdge(-a2 + Math.PI / 2), 0.7, s ? 1 : (i % 15 === 0 ? 2 : 0)); }
           if (i % 6 === 0) for (let k = 1; k < 4; k++) { const p = new THREE.Vector3(Math.cos(th) * 1.25 * (1 - k / 2), y, Math.sin(th) * 1.25 * (1 - k / 2)); put(n * 2 + i * 3 + k, p, qFlat(), 0.32, 1); }
         }
-        shot = { slots, target: new THREE.Vector3(0, 5.0, 0), cam: new THREE.Vector3(0, 6.5, 13), spin: true, plinth: 1 };
+        shot = { slots, target: new THREE.Vector3(0, 5.0, 0), cam: new THREE.Vector3(0, 6.5, 13), spin: true, plinth: 1, props: [{ name: 'hashboard', p: new THREE.Vector3(0, 0, -2.6), s: 4.5, yaw: 0 }] };
         break;
       }
       case 'poster': {
@@ -267,7 +286,7 @@ export class CoinWorld {
         const r0 = d.rewards[0]; const mm = r0 ? r0.monthly : new Array(12).fill(0); const max = Math.max(1e-12, ...mm); let used = 0;
         for (let m = 0; m < 12; m++) { const n = Math.round((mm[m] / max) * 10); const th = Math.PI * (0.15 + 0.7 * (m / 11)); const base = new THREE.Vector3(Math.cos(th) * 5, 0, -Math.sin(th) * 5);
           for (let k = 0; k < n; k++, used++) put(used, base.clone().setY(T * 0.5 + k * T * 1.02), new THREE.Quaternion().setFromAxisAngle(UP, k), 0.8, 0); }
-        shot = { slots, target: new THREE.Vector3(0, 1.6, 0), cam: new THREE.Vector3(0.6, 2.6, 10), hero: { p: new THREE.Vector3(0, 1.95, 0), s: 2.6 }, plinth: 1, spin: true };
+        shot = { slots, target: new THREE.Vector3(0, 1.6, 0), cam: new THREE.Vector3(0.6, 2.6, 10), hero: { p: new THREE.Vector3(0, 1.95, 0), s: 2.6 }, plinth: 1, spin: true, props: [{ name: 'spotlight', p: new THREE.Vector3(-2.6, 0, -1.5), s: 3.2, yaw: 0.7 }] };
         break;
       }
       case 'next': {
@@ -275,7 +294,9 @@ export class CoinWorld {
         let used = 0;
         for (let st = 0; st < 12; st++) { const n = 3 + st * 3; const z = 4 - st * 1.6, x = -2 + st * 0.35;
           for (let col = 0; col < 3; col++) for (let k = 0; k < n && used < this.N; k++, used++) put(used, new THREE.Vector3(x + (col - 1) * 1.02, T * 0.5 + k * T * 1.02, z), new THREE.Quaternion().setFromAxisAngle(UP, k * 0.6), 1, st > 7 ? 2 : st > 4 ? 1 : 0); }
-        shot = { slots, target: new THREE.Vector3(0.5, 1.4, -4), cam: new THREE.Vector3(-4.5, 2.2, 10) };
+        // the next machine waits on the top step
+        const top = 3 + 11 * 3; const units = this.bodies ? this.hiddenUnits().map((u, i) => i === 0 ? { p: new THREE.Vector3(1.85, T * top * 1.02 + 0.02, -13.6), yaw: -0.26, s: 2.2 } : u) : undefined;
+        shot = { slots, target: new THREE.Vector3(0.5, 1.4, -4), cam: new THREE.Vector3(-4.5, 2.2, 10), ...(units ? { units, heroUnit: true } : {}) };
         break;
       }
     }
@@ -338,6 +359,13 @@ export class CoinWorld {
       const h = this.uCur[0]; const hk = this.shot.heroUnit ? Math.min(1, pAll * 1.3) : Math.max(0, (this.fanGlow.intensity / 3.5) - dt * 2);
       this.fanGlow.position.copy(this.fanOff).multiplyScalar(h.s).setZ((this.fanOff.z + 0.35) * h.s).applyAxisAngle(UP, h.yaw).add(h.p);
       this.fanGlow.intensity = 3.5 * hk;
+    }
+    for (const [name, pr] of this.props) {
+      const want = sh.props?.find(x => x.name === name);
+      pr.k += ((want ? 1 : 0) - pr.k) * Math.min(1, dt * (this.opts.reduced ? 20 : 2.5));
+      pr.g.visible = pr.k > 0.01;
+      const pose = want ?? (pr.g.userData.pose as PropPose | undefined); if (want) pr.g.userData.pose = want;
+      if (pose) { const e = 1 - Math.pow(1 - pr.k, 3); pr.g.position.copy(pose.p).add(new THREE.Vector3(0, -(1 - e) * pose.s, 0)); pr.g.scale.setScalar(pose.s * Math.max(0.001, e)); pr.g.rotation.y = pose.yaw + (this.opts.reduced ? 0 : (1 - e) * 0.8); }
     }
     const plK = sh.plinth ? Math.min(1, pAll * 1.5) : ps?.plinth ? Math.max(0, 1 - pAll * 2) : 0;
     this.plinth.position.y = -0.5 + plK * 0.71; this.plinth.visible = plK > 0.01;
