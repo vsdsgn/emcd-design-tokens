@@ -5,7 +5,7 @@ import DsBadge from './DsBadge.vue';
 import DsIcon from './DsIcon.vue';
 const props = defineProps({
   type: { type: String, default: 'primary' }, // primary | secondary | tertiary | tertiary-outline | text | inverted
-  tone: { type: String, default: 'default' }, // default | danger
+  tone: { type: String, default: 'default' }, // default | accent | danger
   size: { type: String, default: 'm' },       // xs 24 (Web) | s | m | l | xl (только App: главный CTA внизу экрана)
   label: String,
   badge: String,                              // 22.11: состояние действия после подписи («Авто»)
@@ -15,7 +15,7 @@ const props = defineProps({
   htmlType: { type: String, default: 'button' },
 });
 const TYPE = { primary: 'primary', secondary: 'secondary', tertiary: 'tertiary', 'tertiary-outline': 'outline', text: 'text', inverted: 'inverted' };
-const cls = computed(() => ['emcd-btn', `emcd-btn--${TYPE[props.type]}`, props.tone === 'danger' && 'emcd-btn--danger', props.size !== 'm' && `emcd-btn--${props.size}`]);
+const cls = computed(() => ['emcd-btn', `emcd-btn--${TYPE[props.type]}`, props.tone === 'danger' && 'emcd-btn--danger', props.tone === 'accent' && 'emcd-btn--accent', props.size !== 'm' && `emcd-btn--${props.size}`]);
 </script>
 <template>
   <button :type="htmlType" :class="cls" :disabled="disabled" :aria-busy="loading || undefined">

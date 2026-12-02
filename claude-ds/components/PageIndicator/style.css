@@ -4,7 +4,7 @@
 .emcd-page-dot { position: relative; display: block; flex: none; box-sizing: border-box; width: var(--size-dot-sm, 6px); height: var(--size-dot-sm, 6px); padding: 0; margin: 0; border: 0;
   border-radius: var(--radius-chip, 999px); background: var(--icon-tertiary); outline: none;
   transition: width 200ms var(--motion-easing-standard, cubic-bezier(.2,0,0,1)), background-color 200ms var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
-.emcd-page-dot[aria-current="true"] { width: 16px; background: var(--control-checked); }
+.emcd-page-dot[aria-current="true"] { background: var(--icon-primary); } /* 01.12 Figma _Page dot: выбранная — 6 × 6, icon/primary (как legacy) */
 button.emcd-page-dot { cursor: pointer; }
 button.emcd-page-dot::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: var(--touch-min, 24px); height: var(--touch-min, 24px); }
 button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }

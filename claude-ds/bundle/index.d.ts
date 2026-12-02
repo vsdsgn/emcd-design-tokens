@@ -12,7 +12,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   /** primary — одно главное действие; secondary — вспомогательное в цвет бренда; tertiary — нейтральное; tertiary-outline — с обводкой; text — ссылка-действие; inverted — на тёмной / промо-подложке. */
   type?: 'primary' | 'secondary' | 'tertiary' | 'tertiary-outline' | 'text' | 'inverted';
   /** danger — разрушающее действие (удалить, отключить). */
-  tone?: 'default' | 'danger';
+  tone?: 'default' | 'accent' | 'danger';
   /** xs 24 — мелкие действия в шапке сайдбара и плотных панелях (только Web, без min-width); s 32 — таблицы, тулбары, фильтры; m 40 — Web по умолчанию;
    *  l 48 — App и мобильный веб по умолчанию, футер Modal; xl 56 — только App: один главный CTA внизу экрана (на Web не используется). */
   size?: 'xs' | 's' | 'm' | 'l' | 'xl';
@@ -27,7 +27,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
   type?: 'primary' | 'secondary' | 'tertiary' | 'tertiary-outline' | 'ghost' | 'text' | 'inverted';
-  tone?: 'default' | 'danger';
+  tone?: 'default' | 'accent' | 'danger';
   /** Квадрат xs 24 (только Web) · s 32 · m 40 · l 48; иконка xs / s 16 · m 20 · l 24. XL снят 2026-11-17. */
   size?: 'xs' | 's' | 'm' | 'l';
   /** Обязательно: доступное имя и тултип на Web. */

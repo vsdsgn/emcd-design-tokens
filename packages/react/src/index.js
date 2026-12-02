@@ -28,7 +28,7 @@ export const Button = React.forwardRef(function Button(
   const badgeNode = badge ? h(Badge, { size: 's', tone: onFill ? 'neutral' : 'accent', style: onFill ? 'solid' : 'subtle', className: 'emcd-btn__badge', label: badge, icon: badgeIcon ? h(Icon, { name: badgeIcon }) : null }) : null;
   return h('button', {
     ref, type: htmlType, disabled, 'aria-busy': loading || undefined,
-    className: cx('emcd-btn', 'emcd-btn--' + BTN_TYPE[type], tone === 'danger' && 'emcd-btn--danger', SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
+    className: cx('emcd-btn', 'emcd-btn--' + BTN_TYPE[type], tone === 'danger' && 'emcd-btn--danger', tone === 'accent' && 'emcd-btn--accent', SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
     ...rest,
   }, loading ? SPINNER() : iconLeft, h('span', null, label ?? children), badgeNode, !loading && iconRight);
 });
@@ -38,7 +38,7 @@ export const IconButton = React.forwardRef(function IconButton(
   { type = 'tertiary', tone = 'default', size = 'm', label, icon, children, loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
   return h('button', {
     ref, type: htmlType, disabled, 'aria-label': label, title: label, 'aria-busy': loading || undefined,
-    className: cx('emcd-btn', 'emcd-icon-btn', 'emcd-btn--' + BTN_TYPE[type], tone === 'danger' && 'emcd-btn--danger', SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
+    className: cx('emcd-btn', 'emcd-icon-btn', 'emcd-btn--' + BTN_TYPE[type], tone === 'danger' && 'emcd-btn--danger', tone === 'accent' && 'emcd-btn--accent', SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
     ...rest,
   }, loading ? SPINNER() : (icon ?? children));
 });

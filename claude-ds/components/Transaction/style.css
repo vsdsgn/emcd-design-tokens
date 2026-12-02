@@ -6,11 +6,11 @@
 .emcd-tx__icon svg { width: var(--icon-size-md, 20px); height: var(--icon-size-md, 20px); }
 .emcd-tx .emcd-list-item__trailing { gap: 2px; }
 
-/* Layout=Card (01.12, перенос legacy App txn-card-history): surface/level-2, radius/control, поля и зазор space/16 · space/12.
+/* Layout=Card (01.12, перенос legacy App txn-card-history; 02.12 — surface/next: на ступень выше подложки, в Light level-2 сливался с L0), radius/control, поля и зазор space/16 · space/12.
    Сверху — дата (body-sm, text-tertiary) и Badge S статуса; посередине — Coin M 24 (Avatar Coin S), название label-lg и сумма label-lg (тикер text-tertiary); снизу — название операции body-md.
    Hover / Pressed — слой state-layer 6 % / 10 %; нажимается вся карточка. */
 .emcd-tx-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-12, 12px); width: 100%; min-width: 0; margin: 0;
-  padding: var(--space-16, 16px); border: 0; border-radius: var(--radius-control, 12px); background: var(--surface-level-2); color: var(--text-primary);
+  padding: var(--space-16, 16px); border: 0; border-radius: var(--radius-control, 12px); background: var(--surface-next, var(--surface-level-1)); color: var(--text-primary);
   font: inherit; text-align: start; text-decoration: none; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .emcd-tx-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--state-layer, var(--text-primary)); opacity: 0; pointer-events: none;
   transition: opacity var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }

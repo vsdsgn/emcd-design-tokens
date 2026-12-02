@@ -10,7 +10,7 @@ const props = defineProps({
   disabled: Boolean,
 });
 const TYPE = { primary: 'primary', secondary: 'secondary', tertiary: 'tertiary', 'tertiary-outline': 'outline', text: 'text', inverted: 'inverted', ghost: 'ghost' };
-const cls = computed(() => ['emcd-btn', 'emcd-icon-btn', `emcd-btn--${TYPE[props.type]}`, props.tone === 'danger' && 'emcd-btn--danger', props.size !== 'm' && `emcd-btn--${props.size}`]);
+const cls = computed(() => ['emcd-btn', 'emcd-icon-btn', `emcd-btn--${TYPE[props.type]}`, props.tone === 'danger' && 'emcd-btn--danger', props.tone === 'accent' && 'emcd-btn--accent', props.size !== 'm' && `emcd-btn--${props.size}`]);
 </script>
 <template>
   <button type="button" :class="cls" :disabled="disabled" :aria-label="label" :title="label" :aria-busy="loading || undefined">

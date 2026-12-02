@@ -2,7 +2,7 @@
    подпись label-md Medium — несортированная text-tertiary, отсортированная text-primary; иконка сортировки 16 перед подписью — только у активной колонки (01.12): sort-line-down · sort-line-up, у None иконки нет.
    Select all (Checkbox) — перед подписью в первой колонке; «i» (Show info) — после подписи, отдельная кнопка (своя остановка Tab, кольцо фокуса radius/sm).
    Сортируемая — кнопка внутри th: Hover / Pressed — слой state/layer; клик None → Descending → Ascending. Skeleton — полоса skeleton/base. */
-.emcd-th { box-sizing: border-box; height: var(--size-table-header, 44px); min-width: var(--size-table-cell-min, 80px); padding: 0 var(--space-12, 12px); text-align: start; vertical-align: middle;
+.emcd-th { box-sizing: border-box; height: var(--size-row-min, 40px); min-width: var(--size-table-cell-min, 80px); padding: 0 var(--space-12, 12px); text-align: start; vertical-align: middle;
   color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); white-space: nowrap; }
 .emcd-th--end { text-align: end; }
 .emcd-th--sorted { color: var(--text-primary); }

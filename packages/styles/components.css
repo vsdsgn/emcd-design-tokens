@@ -45,9 +45,13 @@
 /* Type × Tone */
 .emcd-btn--primary { --bg: var(--action-primary-default); --fg: var(--fixed-light); }
 .emcd-btn--primary.emcd-btn--danger { --bg: var(--action-danger-default); --fg: var(--fixed-light); }
-.emcd-btn--secondary { --bg: var(--action-accent-default, var(--accent-subtle)); --fg: var(--text-accent); }
-.emcd-btn--secondary.emcd-btn--danger { --bg: var(--action-danger-subtle-default, var(--status-danger-subtle)); --fg: var(--text-danger); }
-.emcd-btn--tertiary { --bg: var(--action-secondary-default); --fg: var(--text-primary); }
+/* 30.11 (Figma): Secondary — серая подложка action/secondary, тон только текстом: Default text/primary · Accent text/accent · Danger text/danger; Tertiary — прозрачная (action/tertiary). */
+.emcd-btn--secondary { --bg: var(--action-secondary-default); --fg: var(--text-primary); }
+.emcd-btn--secondary.emcd-btn--accent { --fg: var(--text-accent); }
+.emcd-btn--secondary.emcd-btn--danger { --fg: var(--text-danger); }
+.emcd-btn--tertiary { --bg: var(--action-tertiary-default, transparent); --fg: var(--text-primary); }
+.emcd-btn--tertiary.emcd-btn--accent { --fg: var(--text-accent); }
+.emcd-btn--tertiary.emcd-btn--danger { --fg: var(--text-danger); }
 .emcd-btn--outline { --bg: transparent; --fg: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-default); }
 .emcd-btn--inverted { --bg: var(--action-inverse-default); --fg: var(--text-inverse); --layer: var(--state-layer-inverse, var(--text-inverse)); }
 /* Text — без внутренних отступов, текст по краю, как ссылка; Default — брендовый action/primary/default (17.11) */
@@ -911,11 +915,11 @@
 .emcd-tx__icon svg { width: var(--icon-size-md, 20px); height: var(--icon-size-md, 20px); }
 .emcd-tx .emcd-list-item__trailing { gap: 2px; }
 
-/* Layout=Card (01.12, перенос legacy App txn-card-history): surface/level-2, radius/control, поля и зазор space/16 · space/12.
+/* Layout=Card (01.12, перенос legacy App txn-card-history; 02.12 — surface/next: на ступень выше подложки, в Light level-2 сливался с L0), radius/control, поля и зазор space/16 · space/12.
    Сверху — дата (body-sm, text-tertiary) и Badge S статуса; посередине — Coin M 24 (Avatar Coin S), название label-lg и сумма label-lg (тикер text-tertiary); снизу — название операции body-md.
    Hover / Pressed — слой state-layer 6 % / 10 %; нажимается вся карточка. */
 .emcd-tx-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-12, 12px); width: 100%; min-width: 0; margin: 0;
-  padding: var(--space-16, 16px); border: 0; border-radius: var(--radius-control, 12px); background: var(--surface-level-2); color: var(--text-primary);
+  padding: var(--space-16, 16px); border: 0; border-radius: var(--radius-control, 12px); background: var(--surface-next, var(--surface-level-1)); color: var(--text-primary);
   font: inherit; text-align: start; text-decoration: none; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .emcd-tx-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--state-layer, var(--text-primary)); opacity: 0; pointer-events: none;
   transition: opacity var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
@@ -1113,7 +1117,7 @@
 .emcd-page-dot { position: relative; display: block; flex: none; box-sizing: border-box; width: var(--size-dot-sm, 6px); height: var(--size-dot-sm, 6px); padding: 0; margin: 0; border: 0;
   border-radius: var(--radius-chip, 999px); background: var(--icon-tertiary); outline: none;
   transition: width 200ms var(--motion-easing-standard, cubic-bezier(.2,0,0,1)), background-color 200ms var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
-.emcd-page-dot[aria-current="true"] { width: 16px; background: var(--control-checked); }
+.emcd-page-dot[aria-current="true"] { background: var(--icon-primary); } /* 01.12 Figma _Page dot: выбранная — 6 × 6, icon/primary (как legacy) */
 button.emcd-page-dot { cursor: pointer; }
 button.emcd-page-dot::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: var(--touch-min, 24px); height: var(--touch-min, 24px); }
 button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
@@ -1319,7 +1323,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
    подпись label-md Medium — несортированная text-tertiary, отсортированная text-primary; иконка сортировки 16 перед подписью — только у активной колонки (01.12): sort-line-down · sort-line-up, у None иконки нет.
    Select all (Checkbox) — перед подписью в первой колонке; «i» (Show info) — после подписи, отдельная кнопка (своя остановка Tab, кольцо фокуса radius/sm).
    Сортируемая — кнопка внутри th: Hover / Pressed — слой state/layer; клик None → Descending → Ascending. Skeleton — полоса skeleton/base. */
-.emcd-th { box-sizing: border-box; height: var(--size-table-header, 44px); min-width: var(--size-table-cell-min, 80px); padding: 0 var(--space-12, 12px); text-align: start; vertical-align: middle;
+.emcd-th { box-sizing: border-box; height: var(--size-row-min, 40px); min-width: var(--size-table-cell-min, 80px); padding: 0 var(--space-12, 12px); text-align: start; vertical-align: middle;
   color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); white-space: nowrap; }
 .emcd-th--end { text-align: end; }
 .emcd-th--sorted { color: var(--text-primary); }
