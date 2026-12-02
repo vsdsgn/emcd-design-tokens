@@ -98,10 +98,11 @@
 - Описание: 1575 знаков, разделы: Status: Level: Empty state: Когда использовать: Правила: A11y: Поиск: Legacy: Матрица: Иллюстрация (30.
 
 ## 13. Code projection
-Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
+Код в репо: React `packages/react/src/index.js` (`EmptyState`), Vue `packages/vue/src/DsEmptyState.vue`, CSS `claude-ds/components/EmptyState/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsEmptyState>`; Flutter: `DsEmptyState`.
 - Props: `size`: l | m | s; `layout`: horizontal | vertical; `title`: string или слот; `text`: string или слот; `showText`: boolean = true; `showIllustration`: boolean = true; `showActions`: boolean = true; `illustration`: string или слот; `actions`: string или слот; `dashedBackground`: boolean = false.
+- Код (02.12): `EmptyState` — `size` l | m | s, `layout` vertical | horizontal (L, M), `title`, `text` + `showText`, `illustration` — слот «media (заменить)» (без него — заглушка `surface/disabled` того же размера; `showIllustration=false` — без слота), `actions` + `showActions`, `dashed` (Dashed background), `titleLevel`.
 
 ## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.

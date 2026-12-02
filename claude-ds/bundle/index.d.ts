@@ -1111,7 +1111,36 @@ export interface PromoCardProps {
   className?: string;
 }
 export interface SidebarNavEntry extends Partial<NavItemProps> { divider?: boolean; key?: string | number }
+/** Пункт Sidebar layout="full" (служебный `_Sidebar nav item`, 1:1 legacy «Sidebar item»). */
+export interface SidebarNavItemProps {
+  label: ReactNode;
+  /** Имя иконки DS (nav-dashboard, nav-wallet, nav-card, nav-mining, nav-exchange, nav-p2p, nav-loan, nav-soon, nav-referrals, nav-faq…) или узел. */
+  icon?: string | ReactNode;
+  /** Текущий раздел: полоска и свечение слева, подложка surface/hover, иконка icon/accent; aria-current="page". */
+  selected?: boolean;
+  /** Замок после подписи (раздел недоступен). */
+  lock?: boolean;
+  lockLabel?: string;
+  /** Текст бейджа («0% Комиссия», «Новое»). */
+  badge?: ReactNode;
+  badgeTone?: 'neutral' | 'accent';
+  href?: string;
+  onClick?: (e: unknown) => void;
+  className?: string;
+}
 export interface SidebarProps {
+  /** sidebar — плавающая панель L1 (по умолчанию); full (30.11) — 1:1 legacy «sidebar / default»: баланс, круглые кнопки, Sidebar nav item. */
+  layout?: 'sidebar' | 'full';
+  /** full: чип «платформа» (шеврон) у логотипа; по умолчанию — когда есть onPlatform. */
+  showPlatform?: boolean;
+  onPlatform?: (e: unknown) => void;
+  platformLabel?: string;
+  /** full: баланс («Баланс», валюта, сумма 28 Bold, копейки text/tertiary, «Скрыть баланс»). */
+  balance?: { label?: ReactNode; currency?: ReactNode; value: ReactNode; cents?: ReactNode; hideLabel?: ReactNode; onHide?: (e: unknown) => void };
+  /** full: круглые кнопки 40 (пополнить, обменять, отправить). */
+  hotkeys?: { icon: string | ReactNode; label: string; onClick?: (e: unknown) => void }[];
+  /** full: вторая группа навигации под разделителем (items — первая; пункты — SidebarNavItemProps). */
+  secondaryItems?: SidebarNavItemProps[];
   /** Рейка 72: только иконки, подписи в Tooltip; промо скрыто. */
   collapsed?: boolean;
   /** Кнопка «свернуть / развернуть» (aria-expanded). */
@@ -1124,7 +1153,7 @@ export interface SidebarProps {
   /** Главное действие — Button Primary S на всю ширину. */
   cta?: ReactNode;
   nav?: ReactNode;
-  items?: SidebarNavEntry[];
+  items?: (SidebarNavEntry | SidebarNavItemProps)[];
   /** Promo card S; false — без промо. */
   promo?: boolean | ReactNode;
   footer?: ReactNode;
@@ -1358,7 +1387,8 @@ export interface TabBarItemProps {
   onClick?: (event: unknown) => void;
   className?: string;
 }
-export interface TabBarProps {
+/** @deprecated 02.12 — старый Tab bar (Figma 66:371, в архиве); новый — TabBarProps. */
+export interface TabBarDeprecatedProps {
   /** 3–5 пунктов, порядок как в Sidebar; action — одна, по центру. value — ключ раздела (по умолчанию label). */
   items?: (TabBarItemProps & { value?: string | number })[];
   value?: string | number;
@@ -1371,6 +1401,28 @@ export interface TabBarProps {
   /** aria-label nav. По умолчанию «Основная навигация». */
   label?: string;
   children?: ReactNode;
+  className?: string;
+}
+export type TabBarSection = 'home' | 'mining' | 'earn' | 'assets';
+/** Tab bar (02.12, Figma «Tab bar» 2681:1078 — 1:1 legacy App): Home · Mining · Earn · Assets + центральная кнопка со знаком EMCD. */
+export interface TabBarProps {
+  /** Выбранный раздел (Figma Selected). Без selected — неуправляемый (defaultSelected, по умолчанию home). */
+  selected?: TabBarSection;
+  defaultSelected?: TabBarSection;
+  onChange?: (value: TabBarSection, event?: unknown) => void;
+  /** Центральная кнопка (знак EMCD) — шит быстрых действий. */
+  onAction?: (event: unknown) => void;
+  /** Доступное имя центральной кнопки. По умолчанию «Быстрые действия». */
+  actionLabel?: string;
+  /** Подписи разделов (по умолчанию Home, Mining, Earn, Assets — как legacy). */
+  labels?: Partial<Record<TabBarSection, ReactNode>>;
+  /** Ссылки разделов — пункт рендерится как <a>. */
+  hrefs?: Partial<Record<TabBarSection, string>>;
+  /** Нижнее поле env(safe-area-inset-bottom). По умолчанию true. */
+  safeArea?: boolean;
+  /** Полоса Home indicator iOS (только для макетов: 56 + 34 = 90). */
+  homeIndicator?: boolean;
+  label?: string;
   className?: string;
 }
 
@@ -1428,6 +1480,9 @@ export declare function ActionBar(props: ActionBarProps): JSX.Element;
 export declare function FloatingButton(props: FloatingButtonProps): JSX.Element;
 export declare function TabBarItem(props: TabBarItemProps): JSX.Element;
 export declare function TabBar(props: TabBarProps): JSX.Element;
+export declare function SidebarNavItem(props: SidebarNavItemProps): JSX.Element;
+/** @deprecated 02.12 — старый Tab bar с произвольными пунктами (WL); новый — TabBar. */
+export declare function TabBarDeprecated(props: TabBarDeprecatedProps): JSX.Element;
 
 // ───────────── Пачка 02.12 — структурные пункты синка 01.12 ─────────────
 export interface ChartGaugeSegment { tone: 'danger' | 'warning' | 'success' | 'neutral' | 'info'; label?: ReactNode; count: number; value?: ReactNode }
@@ -1498,3 +1553,27 @@ export interface TooltipTourProps {
 export declare function ChartGauge(props: ChartGaugeProps): JSX.Element;
 export declare function ChartAxis(props: ChartAxisProps): JSX.Element;
 export declare function TooltipTour(props: TooltipTourProps): JSX.Element;
+export interface EmptyStateProps {
+  /** l — страница / раздел (иллюстрация 200, до двух кнопок M); m — в карточке / таблице (96, одна Secondary S); s — строка списка / поиска, без иллюстрации (Link S). */
+  size?: 'l' | 'm' | 's';
+  /** horizontal — иллюстрация слева (только L и M). */
+  layout?: 'vertical' | 'horizontal';
+  /** Что случилось. */
+  title: ReactNode;
+  /** Что сделать — одно предложение. */
+  text?: ReactNode;
+  showText?: boolean;
+  /** Слот «media (заменить)» (30.11): растр, вектор или видео продукта; без него — заглушка surface/disabled того же размера. */
+  illustration?: ReactNode;
+  showIllustration?: boolean;
+  /** Кнопки (слот Actions): L — Primary M + Secondary M; M — Secondary S; S — Button Link S. */
+  actions?: ReactNode;
+  showActions?: boolean;
+  /** Пунктирная рамка border/default (Dashed background). */
+  dashed?: boolean;
+  /** Уровень заголовка (h1–h6). По умолчанию 3. */
+  titleLevel?: number;
+  children?: ReactNode;
+  className?: string;
+}
+export declare function EmptyState(props: EmptyStateProps): JSX.Element;

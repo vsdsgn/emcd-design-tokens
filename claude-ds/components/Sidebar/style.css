@@ -36,3 +36,73 @@
 .emcd-sidebar__account-link { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-accent); }
 .emcd-sidebar__account-chevron { color: var(--icon-secondary); }
 @media (prefers-reduced-motion: reduce) { .emcd-sidebar__account::before { transition: none; } }
+
+/* Layout=Full (30.11 — перенос 1:1 legacy DS Web «sidebar / default»): корень 250 (поля 12 · 0 · 12 · 12), панель 238 — surface/level-1, radius/container, обводка edge/hairline.
+   Шапка 72 (поля 18 / 20): платформа (чип 20 × 24, surface/level-2, radius/control-xs, шеврон 12) + логотип, язык (чип 36 × 24, 12 Medium). Баланс (поля 24 · 20 · 12): «Баланс» 12 text/tertiary,
+   сумма 28 Bold (валюта и копейки 18, копейки text/tertiary), «Скрыть баланс» 12 text/accent. Круглые кнопки 40 (surface/level-2, иконка 24), зазор 16, поля 12 · 20 · 24.
+   Навигация — Sidebar nav item, поля 10, зазор 4; разделитель — линия surface/level-3 с полями 16. Низ (поля 16 · 0 · 8, зазор 12): промо Promo card S 222, аккаунт 220 × 58 (surface/level-2, radius/control). */
+.emcd-sidebar-full { box-sizing: border-box; display: flex; width: 250px; height: 100%; min-height: 0; padding: var(--space-12, 12px) 0 var(--space-12, 12px) var(--space-12, 12px); color: var(--text-primary); }
+.emcd-sidebar-full__panel { box-sizing: border-box; display: flex; flex-direction: column; width: 238px; min-height: 0; padding-bottom: var(--space-12, 12px); overflow: auto;
+  border-radius: var(--radius-container, 16px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--edge-hairline, var(--border-subtle)); }
+.emcd-sidebar-full__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); padding: 18px var(--space-20, 20px); }
+.emcd-sidebar-full__brand { display: inline-flex; align-items: center; gap: var(--space-12, 12px); min-width: 0; }
+.emcd-sidebar-full__logo { display: inline-flex; align-items: center; font: 700 var(--type-heading-sm-size, 16px)/var(--type-heading-sm-line-height, 24px) var(--font-display, var(--font-sans)); white-space: nowrap; }
+.emcd-sidebar-full__logo :is(svg, img) { display: block; height: 16px; width: auto; }
+.emcd-sidebar-full__chip { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 24px; margin: 0; border: 0; border-radius: var(--radius-control-xs, 6px);
+  background: var(--surface-level-2); color: var(--text-primary); cursor: pointer; outline: none; font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-sidebar-full__chip:focus-visible, .emcd-sidebar-full__hotkey:focus-visible, .emcd-sidebar-full__hide:focus-visible, .emcd-sidebar-full__account:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-sidebar-full__platform { width: 20px; padding: 0; }
+.emcd-sidebar-full__platform svg { width: 12px; height: 12px; }
+.emcd-sidebar-full__language { padding: 0 var(--space-10, 10px); }
+.emcd-sidebar-full__balance { display: flex; flex-direction: column; align-items: center; gap: var(--space-4, 4px); padding: var(--space-24, 24px) var(--space-20, 20px) var(--space-12, 12px); text-align: center; }
+.emcd-sidebar-full__balance-label { color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-sidebar-full__balance-value { display: inline-flex; align-items: flex-start; gap: var(--space-4, 4px); font-family: var(--font-display, var(--font-sans)); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-sidebar-full__currency, .emcd-sidebar-full__cents { font-size: 18px; line-height: 25px; }
+.emcd-sidebar-full__cents { color: var(--text-tertiary); }
+.emcd-sidebar-full__amount { font-size: 28px; line-height: 36px; } /* как legacy: 28 Bold на всех платформах */
+.emcd-sidebar-full__hide { margin: 0; padding: 0; border: 0; background: none; color: var(--text-accent); cursor: pointer; outline: none; border-radius: var(--radius-xs, 4px);
+  font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-sidebar-full__hotkeys { display: flex; justify-content: center; gap: var(--space-16, 16px); padding: var(--space-12, 12px) var(--space-20, 20px) var(--space-24, 24px); }
+.emcd-sidebar-full__hotkey { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; margin: 0; border: 0; border-radius: var(--radius-full, 999px);
+  background: var(--surface-level-2); color: var(--icon-primary); cursor: pointer; outline: none; }
+.emcd-sidebar-full__hotkey svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); }
+.emcd-sidebar-full__hotkey::after, .emcd-sidebar-full__account::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--state-layer, var(--text-primary)); opacity: 0; pointer-events: none; }
+.emcd-sidebar-full__hotkey:hover::after, .emcd-sidebar-full__account:hover::after { opacity: var(--state-hover, .06); }
+.emcd-sidebar-full__hotkey:active::after, .emcd-sidebar-full__account:active::after { opacity: var(--state-pressed, .10); }
+.emcd-sidebar-full__navs { display: flex; flex-direction: column; }
+.emcd-sidebar-full__nav { display: flex; flex-direction: column; gap: var(--space-4, 4px); padding: var(--space-10, 10px); }
+.emcd-sidebar-full__divider { height: 1px; margin: 0 var(--space-16, 16px); border: 0; background: var(--surface-level-3); }
+.emcd-sidebar-full__spacer { flex: 1 0 1px; }
+.emcd-sidebar-full__footer { display: flex; flex-direction: column; align-items: center; gap: var(--space-12, 12px); padding: var(--space-16, 16px) 0 var(--space-8, 8px); }
+.emcd-sidebar-full__footer > .emcd-promo { width: 222px; }
+.emcd-sidebar-full__account { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--space-4, 4px); width: 220px; min-height: 58px; margin: 0; padding: 0 var(--space-8, 8px);
+  border: 0; border-radius: var(--radius-control, 12px); background: var(--surface-level-2); color: var(--text-primary); text-align: start; cursor: pointer; outline: none; font: inherit; }
+.emcd-sidebar-full__account-icon { display: grid; place-items: center; width: 32px; height: 32px; color: var(--icon-primary); }
+.emcd-sidebar-full__account-text { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: var(--space-8, 8px) var(--space-6, 6px); }
+.emcd-sidebar-full__account-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-sidebar-full__account-link { color: var(--text-accent); font: 500 var(--type-label-sm-size, 12px)/18px var(--font-sans); }
+.emcd-sidebar-full__account-chevron { flex: none; color: var(--icon-primary); }
+
+/* Sidebar nav item (служебный `_Sidebar nav item`, 30.11 — 1:1 legacy «Sidebar item»): 218 × 36, поля 0 · 8 · 0 · 6, radius/control; иконка icon/nav 24 в рамке 32; подпись label/lg 16 (поля 0 / 6, зазор 8) + замок 16;
+   бейдж (поля 1 / 8, radius/control-xs, 12 Medium): Neutral — surface/level-2 + text/tertiary, Accent — action/primary + text/on-accent.
+   Selected — подложка surface/hover + обводка 0.5 border/subtle, radius/control-sm 10; полоска 2 × 20 action/primary и свечение (размытие 15) слева за краем на 10; иконка — icon/accent. Hover / Pressed — слой 6 / 10 %. */
+.emcd-side-item { position: relative; box-sizing: border-box; display: flex; align-items: center; width: 100%; min-height: 36px; margin: 0; padding: 0 var(--space-8, 8px) 0 var(--space-6, 6px);
+  border: 0; border-radius: var(--radius-control, 12px); background: none; color: var(--text-primary); text-align: start; text-decoration: none; font: inherit; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.emcd-side-item::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--state-layer, var(--text-primary)); opacity: 0; pointer-events: none;
+  transition: opacity var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
+.emcd-side-item:hover::after { opacity: var(--state-hover, .06); }
+.emcd-side-item:active::after { opacity: var(--state-pressed, .10); }
+.emcd-side-item:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-side-item__icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--icon-primary); }
+.emcd-side-item__icon svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); }
+.emcd-side-item__text { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: var(--space-8, 8px); padding: 0 var(--space-6, 6px); }
+.emcd-side-item__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-side-item__lock { flex: none; color: var(--icon-tertiary); }
+.emcd-side-item__badge { flex: none; padding: 1px var(--space-8, 8px); border-radius: var(--radius-control-xs, 6px); background: var(--surface-level-2); color: var(--text-tertiary);
+  font: 500 var(--type-label-sm-size, 12px)/18px var(--font-sans); white-space: nowrap; }
+.emcd-side-item__badge--accent { background: var(--action-primary-default); color: var(--text-on-accent); }
+.emcd-side-item--selected { border-radius: var(--radius-control-sm, 10px); background: var(--surface-hover); box-shadow: inset 0 0 0 0.5px var(--border-subtle); }
+.emcd-side-item--selected .emcd-side-item__icon { color: var(--icon-accent); }
+.emcd-side-item__mark { position: absolute; left: -10px; top: 8px; width: 2px; height: 20px; border-radius: 1px; background: var(--action-primary-default);
+  box-shadow: 0 0 15px 6px color-mix(in srgb, var(--action-primary-default) 60%, transparent); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .emcd-side-item::after { transition: none; } }

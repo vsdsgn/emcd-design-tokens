@@ -1,15 +1,17 @@
 # Tab bar
 
-Нижняя навигация Compact: 3–5 основных разделов, порядок как в Sidebar. App (iOS / Android) и мобильный веб — одна схема.
+Нижняя навигация App: четыре раздела Home · Mining · Earn · Assets и центральная кнопка со знаком EMCD. Перенос 1:1 legacy DS App «--2.0-- tabbar» (Figma, набор `Tab bar` на странице «Tab bar item», 30.11).
 
-**Свойства (как в Figma «🟡 Tab bar»):** Items — Tab bar item (3–5, ровно один Selected; Action — одна, по центру), Safe area (по умолчанию On). Ширина экрана, линия сверху `edge-hairline`, поверхность `material-thin` (Expressive — стекло, Base — непрозрачная), поля пунктов 8.
+**Ось (как в Figma «Tab bar»):** Selected Home · Mining · Earn · Assets (`selected`, `onChange`; Vue `v-model`).
 
-**Когда какой:** Safe area On — нижнее поле `os-safe-area-bottom` (iPhone с жестами 34; в вебе — `env(safe-area-inset-bottom)`); Off — только если safe area отдал родитель. Action — центральная мультикнопка App («E»): `{ type: 'action', label, icon }` в середине `items`, не выбирается (`onAction`).
+**Состав:** 375 × 90 — ряд 56 (5 слотов по 75) + Home indicator 34. Пункт — иконка 24 (`icon/nav`) и подпись overline 10/12; выбранный — иконка Active и подпись `text/primary`, остальные — подпись `text/tertiary`. Центр — кнопка 54 × 40 (`radius/control-sm`, `surface/level-1`, обводка 0.5 — градиент `border/accent` → `surface/level-1` → `border/accent`), знак EMCD — `onAction` (быстрые действия). Фон `surface/level-0`, сверху линия 1 px `surface/level-2`.
 
-**Когда нет:** Web Expanded+ — Sidebar; подразделы экрана — Tabs; больше 5 разделов — часть в «Профиль» / «Ещё».
+**Правила:** только корневые экраны App; вложенные — Top bar Inner без Tab bar; Web — Sidebar. Подписи — как legacy (`labels` — локализация), ссылки — `hrefs`. Safe area — `env(safe-area-inset-bottom)`; `homeIndicator` — полоса iOS только для макетов.
 
-**Правила:** закреплён у низа, контент скроллится под ним; Toast — над таббаром; Action bar на экранах с Tab bar не ставим. Смена раздела — без анимации таббара.
+**В коде пока:** иконка Active — форма Default цвета `icon/accent` (градиент Expressive — после тюнинга в Figma); иконки — `icons/nav` (экспорт `icon/nav` Default).
 
-**Доступность:** `nav` с `aria-label` «Основная навигация»; текущий пункт — `aria-current="page"`. Reduced transparency — сплошная подложка `surface-raised`.
+**Старый Tab bar** (3–5 своих пунктов + Action, WL) — `TabBarDeprecated`, @deprecated.
 
-Классы: `emcd-tab-bar [emcd-tab-bar--no-safe-area]`, `emcd-tab-bar__items`; пункты — Tab bar item.
+**Доступность:** `nav` «Основная навигация»; выбранный раздел — `aria-current="page"`; центральная кнопка — `aria-label` «Быстрые действия»; зона нажатия — весь слот.
+
+Классы: `emcd-tab-bar [--no-safe-area] [--indicator]`, `__items`, `__item [--selected]`, `__icon`, `__label`, `__slot`, `__action`, `__home-indicator`.

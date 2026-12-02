@@ -522,7 +522,7 @@
       h(E.TopBar, { platform: 'app', account: 'rruuff', coins: props.coins || ['btc', 'eth'], coin: props.coin || 'BTC + 1', addIcon: props.addIcon, addLabel: props.addLabel }),
       h(E.Card, { level: 1, radius: 'surface', padding: 'm', className: 'demo-app__sheet' + (props.tabs ? ' demo-app__sheet--tabs' : '') }, props.children),
       props.over,
-      h(E.TabBar, { className: 'demo-app__tabbar', defaultValue: 'Майнинг', items: APP_TABS }));
+      h(E.TabBarDeprecated, { className: 'demo-app__tabbar', defaultValue: 'Майнинг', items: APP_TABS }));
   }
   var appRow = function (label, desc, value, fiat, divider) {
     return h(E.ListItem, { size: 'm', inset: false, divider: !!divider, label: label, description: desc, showDescription: !!desc,
@@ -800,7 +800,7 @@
           bottom: div('demo-chips', PERIODS.map(function (p, i) { return h(E.Chip, { key: p.value, size: 'm', selected: i === 0, label: p.label }); })) },
           h(E.ChartPlot, { type: 'line-bars', labels: HOURS, xTicks: 5, series: [{ name: 'Хешрейт', data: HASH, unit: 'TH/s' }, { name: 'Реджекты', data: REJ }], yLeft: { ticks: [0, 5, 10, 15, 20] }, yRight: { ticks: [0, 0.5, 1, 1.5, 2] }, format: fmt, height: 160, label: 'Хешрейт и реджекты за 1 день' })),
         h(E.StatusSummary, { layout: 'row', offline: 9, unstable: 4, active: 90 })),
-      h(E.TabBar, { className: 'demo-app__tabbar', defaultValue: 'Статистика', items: [{ label: 'Статистика', icon: 'home' }, { label: 'Воркеры', icon: 'devices' }, { label: 'История', icon: 'history' }, { label: 'Watcher link', icon: 'link' }, { label: 'Профиль', icon: 'user' }] }));
+      h(E.TabBarDeprecated, { className: 'demo-app__tabbar', defaultValue: 'Статистика', items: [{ label: 'Статистика', icon: 'home' }, { label: 'Воркеры', icon: 'devices' }, { label: 'История', icon: 'history' }, { label: 'Watcher link', icon: 'link' }, { label: 'Профиль', icon: 'user' }] }));
   }
 
   // ───────── Цель 3 · H7 / H8 (23.11): Мониторинг · Площадки, Детали устройства; WL B2B · User profile ─────────

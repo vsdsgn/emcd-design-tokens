@@ -763,6 +763,18 @@ const ICONS = {
   "qr-scan": {"viewBox":"0 0 20 20","body":"<path d=\"M14.1667 10V13.3333C14.1667 13.5543 14.0789 13.7663 13.9226 13.9226C13.7663 14.0789 13.5543 14.1667 13.3333 14.1667H10M14.1667 2.5H15.8333C16.2754 2.5 16.6993 2.67559 17.0118 2.98816C17.3244 3.30072 17.5 3.72464 17.5 4.16667V5.83333M14.1667 6.66666V5.83333M17.5 14.1667V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H14.1667M2.5 5.83333V4.16667C2.5 3.72464 2.67559 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5H5.83333M5.83334 14.1667H5.84168M5.83333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V14.1667M6.66668 5.83333H9.16668C9.62691 5.83333 10 6.20642 10 6.66666V9.16666C10 9.6269 9.62691 9.99999 9.16668 9.99999H6.66668C6.20644 9.99999 5.83334 9.6269 5.83334 9.16666V6.66666C5.83334 6.20642 6.20644 5.83333 6.66668 5.83333Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" vector-effect=\"non-scaling-stroke\"/>"},
   "edit": {"viewBox":"0 0 20 20","body":"<path d=\"M12.5 4.16666L15.8333 7.5M17.645 5.67667C18.0856 5.23619 18.3332 4.63872 18.3333 4.01571C18.3333 3.3927 18.0859 2.79518 17.6454 2.35459C17.205 1.91399 16.6075 1.66643 15.9845 1.66635C15.3615 1.66627 14.764 1.91369 14.3234 2.35417L3.20169 13.4783C3.00821 13.6713 2.86512 13.9088 2.78503 14.17L1.68419 17.7967C1.66266 17.8687 1.66103 17.9453 1.67949 18.0182C1.69794 18.0911 1.73579 18.1577 1.78902 18.2108C1.84225 18.264 1.90888 18.3017 1.98183 18.3201C2.05477 18.3384 2.13133 18.3367 2.20336 18.315L5.83086 17.215C6.09183 17.1356 6.32934 16.9934 6.52253 16.8008L17.645 5.67667Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" vector-effect=\"non-scaling-stroke\"/>"},
   "file-csv": {"viewBox":"0 0 20 20","body":"<path d=\"M4.0083 9.47559V5.59636C4.04152 4.20642 5.18289 3.09832 6.57605 3.10429L12.4016 3.10427C12.7829 3.10427 13.1477 3.25878 13.4114 3.53332L16.0004 6.225C16.2502 6.4856 16.3904 6.83243 16.3904 7.19251V9.47559M12.2678 3.30883V5.41707C12.2678 6.41224 13.0745 7.21898 14.0697 7.21898H16.2087\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" vector-effect=\"non-scaling-stroke\"/><path d=\"M5.18667 16.8957C3.77453 16.8957 2.91669 15.9719 2.91669 14.4344C2.91669 12.9002 3.79103 11.973 5.16027 11.973C6.05111 11.973 6.74068 12.369 7.06732 13.0552C7.13331 13.1806 7.1663 13.3093 7.1663 13.4281C7.1663 13.6887 6.99144 13.857 6.72749 13.857C6.50313 13.857 6.36125 13.758 6.25237 13.5271C6.03461 13.042 5.64528 12.7979 5.17017 12.7979C4.41791 12.7979 3.9329 13.4281 3.9329 14.4311C3.9329 15.4473 4.41131 16.0742 5.17347 16.0742C5.67498 16.0742 6.05111 15.8465 6.26557 15.3681C6.36785 15.1438 6.49323 15.0547 6.70439 15.0547C6.98484 15.0547 7.1696 15.2328 7.1696 15.4968C7.1696 15.609 7.14321 15.7145 7.09372 15.83C6.79677 16.4899 6.0874 16.8957 5.18667 16.8957Z\" fill=\"currentColor\"/><path d=\"M10.0974 16.8957C9.11413 16.8957 8.48395 16.5031 8.29258 15.9818C8.25959 15.896 8.23979 15.8036 8.23979 15.7145C8.23979 15.4506 8.42126 15.2757 8.67861 15.2757C8.88318 15.2757 9.01845 15.3549 9.13723 15.5661C9.2923 15.929 9.66513 16.094 10.1204 16.094C10.655 16.094 11.0179 15.8366 11.0179 15.4869C11.0179 15.1734 10.7935 14.9953 10.1963 14.8732L9.69153 14.7742C8.7413 14.5862 8.27609 14.1308 8.27609 13.4215C8.27609 12.5504 9.03495 11.973 10.0941 11.973C10.9651 11.973 11.6217 12.3393 11.8328 12.9596C11.8559 13.0255 11.8691 13.0948 11.8691 13.1806C11.8691 13.4182 11.6976 13.5798 11.4435 13.5798C11.2191 13.5798 11.0806 13.4908 10.9684 13.2862C10.81 12.9266 10.5032 12.7781 10.0941 12.7781C9.60244 12.7781 9.2758 13.009 9.2758 13.3588C9.2758 13.6524 9.50346 13.8339 10.0677 13.9461L10.5692 14.0484C11.5788 14.2496 12.0143 14.6554 12.0143 15.378C12.0143 16.3084 11.2851 16.8957 10.0974 16.8957Z\" fill=\"currentColor\"/><path d=\"M14.9387 16.8792C14.5494 16.8792 14.3185 16.7077 14.1733 16.3018L12.8469 12.7418C12.8139 12.6494 12.7974 12.557 12.7974 12.4613C12.7974 12.1809 13.0086 11.9895 13.322 11.9895C13.5893 11.9895 13.7477 12.1116 13.8302 12.3822L14.9453 15.7904H14.9684L16.0803 12.3723C16.1628 12.105 16.3113 11.9895 16.5719 11.9895C16.8755 11.9895 17.0834 12.1776 17.0834 12.4482C17.0834 12.5372 17.0669 12.6263 17.0339 12.7154L15.7009 16.3051C15.5557 16.7077 15.3248 16.8792 14.9387 16.8792Z\" fill=\"currentColor\"/>"},
+  "nav-card": {"viewBox":"0 0 20 20","body":"<path d=\"M5.45524 15.5311H14.6984C16.2299 15.5311 17.4714 14.2896 17.4714 12.7581V7.21224C17.4714 5.68078 16.2299 4.43929 14.6984 4.43929H5.45524C3.92378 4.43929 2.68229 5.68078 2.68229 7.21224V12.7581C2.68229 14.2896 3.92378 15.5311 5.45524 15.5311Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M5.45492 7.67496H8.22787\" stroke-width=\"1.5\" stroke=\"currentColor\"/>"},
+  "nav-dashboard": {"viewBox":"0 0 20 20","body":"<path d=\"M6.6 15.9583C5.19167 15.9583 4.05 14.8167 4.05 13.4083V6.60834C4.05 5.20001 5.19167 4.05833 6.6 4.05833C8.00833 4.05833 9.15 5.20001 9.15 6.60833V13.4083C9.15 14.8167 8.00833 15.9583 6.6 15.9583Z\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linecap=\"square\" stroke-linejoin=\"round\"/><path d=\"M13.6125 10.8583C12.3215 10.8583 11.275 9.8118 11.275 8.52083V6.39583C11.275 5.10487 12.3215 4.05833 13.6125 4.05833C14.9035 4.05833 15.95 5.10487 15.95 6.39584V8.52083C15.95 9.8118 14.9035 10.8583 13.6125 10.8583Z\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linecap=\"square\" stroke-linejoin=\"round\"/><path d=\"M13.8249 17.6583V13.4083M15.95 15.5376L11.7 15.5376\" stroke-width=\"1.5\" stroke=\"currentColor\"/>"},
+  "nav-earn": {"viewBox":"0 0 20 20","body":"<path d=\"M13.7498 8.63092L9.99986 8.63092L6.24993 8.63092L2.5 8.63092L4.70786 4.16666L7.35386 4.16666L9.99986 4.16666L12.6461 4.16666M7.35386 4.16666L6.24993 8.63092M12.6461 4.16666L15.2924 4.16666L17.4997 8.63092L13.7498 8.63092M12.6461 4.16666L13.7498 8.63092M10.0001 16.6667L2.50027 8.63094L17.5 8.63094L10.0001 16.6667Z\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linecap=\"square\" stroke-linejoin=\"round\"/>"},
+  "nav-exchange": {"viewBox":"0 0 20 20","body":"<path d=\"M14.689 17.084V11.7118V9.59867M8.06613 17.0839V8.70361M11.3779 17.0834V10.9412M4.6582 17.0834V12.2838\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M15.9055 3.33334L10.9242 8.25594L7.79153 5.12302L6.00142 6.91314L4.43507 8.47949L3.31624 9.59831M15.9055 6.46583V3.33334H12.8977\" stroke-width=\"1.5\" stroke=\"currentColor\"/>"},
+  "nav-faq": {"viewBox":"0 0 20 20","body":"<path d=\"M9.24999 11.2599L9.25984 12.0099L10.7597 11.9902L10.7499 11.2402L9.99993 11.2501L9.24999 11.2599ZM11.1675 9.9065L10.8056 9.24952L10.796 9.255L11.1675 9.9065ZM7.4637 8.2865V9.0365H8.9637V8.2865H8.2137H7.4637ZM9.31673 13.7044C9.31673 14.1186 9.65252 14.4544 10.0667 14.4544C10.4809 14.4544 10.8167 14.1186 10.8167 13.7044H10.0667H9.31673ZM10.8167 13.6809C10.8167 13.2667 10.4809 12.9309 10.0667 12.9309C9.65252 12.9309 9.31673 13.2667 9.31673 13.6809H10.0667H10.8167ZM9.99993 11.2501L10.7499 11.2402C10.7486 11.1412 10.7766 11.0698 10.8935 10.9647C11.0466 10.8269 11.2404 10.7283 11.5391 10.558L11.1675 9.9065L10.796 9.255C10.5927 9.37091 10.1978 9.57281 9.89021 9.84955C9.54634 10.1589 9.24154 10.6163 9.24999 11.2599L9.99993 11.2501ZM11.1675 9.9065L11.5294 10.5634C12.3223 10.1266 12.944 9.36604 12.944 8.2865H12.194H11.444C11.444 8.69729 11.2371 9.01189 10.8056 9.24959L11.1675 9.9065ZM12.194 8.2865H12.944C12.944 6.76658 11.7141 5.54599 10.2043 5.54599V6.29599V7.04599C10.8885 7.04599 11.444 7.59784 11.444 8.2865H12.194ZM10.2043 6.29599V5.54599C8.68573 5.54599 7.4637 6.76798 7.4637 8.2865H8.2137H8.9637C8.9637 7.59643 9.51413 7.04599 10.2043 7.04599V6.29599ZM10.0667 13.7044H10.8167V13.6809H10.0667H9.31673V13.7044H10.0667Z\" fill=\"currentColor\"/><path d=\"M11.4504 3.06674C12.7008 3.32832 13.8572 3.9232 14.7971 4.78836C15.7371 5.65353 16.4255 6.75678 16.7896 7.98129C17.1537 9.20579 17.1798 10.506 16.8652 11.7441C16.5507 12.9823 15.9072 14.1123 15.0028 15.0146C14.0984 15.9168 12.9668 16.5577 11.728 16.8693C10.4891 17.181 9.18896 17.1518 7.96531 16.7848C6.74167 16.4178 5.64004 15.7268 4.77709 14.7848C3.91414 13.8429 3.32199 12.6851 3.06335 11.4341\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M2.93727 9.45636C3.06705 7.76992 3.79602 6.18559 4.99235 4.98989C6.18868 3.79418 7.77339 3.06604 9.45989 2.93713\" stroke-width=\"1.5\" stroke=\"currentColor\"/>"},
+  "nav-home": {"viewBox":"0 0 20 20","body":"<path d=\"M3.75 8.74997L3.85112 8.79987C4.17091 8.95768 4.37337 9.28336 4.37337 9.63997V15.1469C4.37337 15.6643 4.7928 16.0837 5.31019 16.0837H14.6784C15.1958 16.0837 15.6152 15.6643 15.6152 15.1469V9.64463C15.6152 9.2856 15.8204 8.95815 16.1435 8.80158L16.25 8.74997\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M8.1209 15.6155V12.3366C8.1209 11.8192 8.54033 11.3998 9.05772 11.3998H10.9314C11.4488 11.3998 11.8682 11.8192 11.8682 12.3366V15.6155\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M2.91666 9.16656L9.31955 3.71404C9.66661 3.41849 10.176 3.41566 10.5263 3.70734L17.0833 9.16656\" stroke-width=\"1.5\" stroke=\"currentColor\"/>"},
+  "nav-loan": {"viewBox":"0 0 20 20","body":"<path d=\"M9.9998 5.97204L9.9998 9.86093M9.9998 9.86093L9.9998 13.7498M9.9998 9.86093H13.8887M9.9998 9.86093H6.11091\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M11.4504 3.06677C12.7008 3.32835 13.8572 3.92323 14.7971 4.78839C15.7371 5.65356 16.4255 6.75681 16.7896 7.98132C17.1537 9.20582 17.1798 10.506 16.8652 11.7441C16.5507 12.9823 15.9072 14.1123 15.0028 15.0146C14.0984 15.9168 12.9668 16.5577 11.728 16.8694C10.4891 17.181 9.18896 17.1518 7.96531 16.7848C6.74167 16.4179 5.64004 15.7268 4.77709 14.7849C3.91414 13.8429 3.32199 12.6851 3.06335 11.4341\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M2.97154 9.11764C3.16595 7.56881 3.86654 6.12758 4.96442 5.01793C6.0623 3.90828 7.49599 3.19237 9.04265 2.98146\" stroke-width=\"1.5\" stroke=\"currentColor\"/>"},
+  "nav-mining": {"viewBox":"0 0 20 20","body":"<circle cx=\"10.0412\" cy=\"10.0411\" r=\"6.66667\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M10.0407 3.37482C13.3957 3.37482 14.3626 6.58423 12.2778 8.37482\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M4.12354 13.1111C2.57881 10.1329 4.98267 7.79693 7.53205 8.82318\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M15.3979 14.0088C13.4009 16.7048 10.2465 15.5714 10.0486 12.8303\" stroke-width=\"1.5\" stroke=\"currentColor\"/><circle cx=\"2.5\" cy=\"2.5\" r=\"0.833333\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"2.5\" r=\"0.833333\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"0.833333\" fill=\"currentColor\"/><circle cx=\"2.5\" cy=\"17.5\" r=\"0.833333\" fill=\"currentColor\"/>"},
+  "nav-p2p": {"viewBox":"0 0 20 20","body":"<path d=\"M4.58333 8.75008H10.0001L10 10.4168L15 6.36171L9.99997 2.91669L10 4.58342H5H2.5\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M17.5 11.25L10 11.25L10.0001 9.58336L5.00024 13.75L10 17.0833L10.0001 15.4166L12.9167 15.4167L15.8333 15.4166\" stroke-width=\"1.5\" stroke=\"currentColor\"/>"},
+  "nav-referrals": {"viewBox":"0 0 20 20","body":"<path d=\"M8.9309 12.1596C9.40917 12.7515 10.0712 13.1724 10.8036 13.3163C11.5403 13.4611 12.2936 13.3126 12.8995 12.8752C13.504 12.4389 13.8865 11.7697 13.9997 11.0256C14.1126 10.2844 13.9538 9.51213 13.5728 8.85232\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M6.86151 13.8936C7.89711 15.0693 9.1153 15.9754 10.3796 16.4706C11.6452 16.9662 12.9379 17.0394 14.0651 16.5839C15.2015 16.1246 16.0263 15.1854 16.4674 13.9619C16.9046 12.7493 16.9524 11.3029 16.6553 9.81745C16.3575 8.32805 15.7198 6.8294 14.8272 5.50236C13.9351 4.17612 12.8135 3.05876 11.5892 2.3019C10.3681 1.54702 9.06096 1.16249 7.83333 1.27935C6.58565 1.39812 5.52819 2.02692 4.82225 3.06589\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M2.77081 8.13511L5.44279 8.92724L7.61944 7.1868L7.69176 9.97279L10.0196 11.5051L7.39236 12.4348L6.65442 15.1222L4.95835 12.9108L2.17439 13.0395L3.75345 10.7431L2.77081 8.13511Z\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linejoin=\"round\"/>"},
+  "nav-soon": {"viewBox":"0 0 20 20","body":"<path d=\"M5.83333 13.3333L4.88095 13.6328L4.16667 16.1328L6.66667 15.4185L6.97282 14.4661\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linejoin=\"round\"/><path d=\"M2.91632 9.16627L5.1179 7.16566L7.91679 6.66647\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linejoin=\"round\"/><path d=\"M11.662 17.537L13.5483 15.4662L13.8045 12.5\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linejoin=\"round\"/><path d=\"M12.9167 8.75C12.9167 9.44036 12.357 10 11.6667 10C10.9763 10 10.4167 9.44036 10.4167 8.75C10.4167 8.05964 10.9763 7.5 11.6667 7.5C12.357 7.5 12.9167 8.05964 12.9167 8.75Z\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linejoin=\"round\"/><path d=\"M8.12353 15.8039L4.58351 12.2639L6.49811 8.91341C7.10703 7.84781 7.85531 6.86814 8.72314 6.0003C10.6304 4.09305 13.2781 3.11818 15.9668 3.33325L16.9736 3.41379L17.0542 4.42079C17.2693 7.10939 16.2944 9.75709 14.3872 11.6643C13.5194 12.5322 12.5396 13.2805 11.474 13.8894L8.12353 15.8039Z\" stroke-width=\"1.5\" stroke=\"currentColor\" stroke-linejoin=\"round\"/>"},
+  "nav-wallet": {"viewBox":"0 0 20 20","body":"<path d=\"M16.6663 12.9168H13.1356C11.985 12.9168 11.0522 11.984 11.0522 10.8334V9.01326C11.0522 7.86267 11.985 6.92993 13.1356 6.92993L16.6663 6.92993C17.1265 6.92993 17.4996 7.30303 17.4996 7.76326V12.0834C17.4996 12.5437 17.1265 12.9168 16.6663 12.9168Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M2.76286 10.1535V6.25002C2.76286 5.09943 3.6956 4.16669 4.84619 4.16669H15.4164C16.567 4.16669 17.4997 5.09943 17.4997 6.25002V14.0573C17.4997 15.2078 16.567 16.1406 15.4164 16.1406H4.84619C3.6956 16.1406 2.76286 15.2078 2.76286 14.0572V10.1535Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M14.7694 9.90988C14.7694 10.4186 14.357 10.8309 13.8483 10.8309C13.3396 10.8309 12.9272 10.4186 12.9272 9.90988C12.9272 9.4012 13.3396 8.98883 13.8483 8.98883C14.357 8.98883 14.7694 9.4012 14.7694 9.90988Z\" fill=\"currentColor\"/>"},
   "logo-emcd": {"viewBox":"0 0 24 24","body":"<path d=\"M16.7539 21.1553H1.72949L2.99707 17.2539H18.0264L16.7539 21.1553Z\" fill=\"currentColor\"/><path d=\"M21.7344 5.74707H11.5557L10.2549 9.55664H16.8281L15.5059 13.458H8.92285L8.92188 13.4609H4.20215L7.97559 1.8457H23L21.7344 5.74707Z\" fill=\"currentColor\"/>"},
 };
 const COINS = {
@@ -1264,11 +1276,58 @@ export function PromoCard({ size = 's', tone = 'neutral', align = 'start', title
   showClose && !center && h(IconButton, { type: 'ghost', size: 's', label: closeLabel, className: 'emcd-promo__close', icon: h(Icon, { name: 'close' }), onClick: (e) => { setShown(false); if (onClose) onClose(e); } }));
 }
 
-/** Sidebar — основная навигация Web (Large+): плавающая панель L1. collapsed — рейка 72 (только иконки, подписи в Tooltip), иначе 240.
+/** Sidebar nav item (служебный `_Sidebar nav item`, 30.11 — перенос 1:1 legacy DS Web «Sidebar item») — пункт Sidebar layout="full": 36, иконка icon/nav 24 в рамке 32, подпись label/lg,
+ *  lock — замок 16 после подписи; badge — текст бейджа (badgeTone neutral — surface/level-2 + text/tertiary, accent — action/primary + text/on-accent).
+ *  selected — как legacy: полоска 2 × 20 и фиолетовое свечение слева за краем, подложка surface/hover с обводкой 0.5 border/subtle, radius/control-sm; иконка — icon/accent (Active — позже).
+ *  Hover / Pressed — слой state/layer 6 / 10 %. href — ссылка, иначе кнопка (onClick). Только внутри Sidebar layout="full"; в layout="sidebar" — Nav item. */
+export function SidebarNavItem({ label, children, icon: ic = 'nav-wallet', selected = false, lock = false, lockLabel = 'недоступно', badge, badgeTone = 'neutral', href, onClick, className, ...rest }) {
+  const tag = href ? 'a' : 'button';
+  return h(tag, { href, type: tag === 'button' ? 'button' : undefined, onClick, 'aria-current': selected ? 'page' : undefined,
+    className: cx('emcd-side-item', selected && 'emcd-side-item--selected', className), ...rest },
+  selected && h('span', { className: 'emcd-side-item__mark', 'aria-hidden': true }),
+  h('span', { className: 'emcd-side-item__icon', 'aria-hidden': true }, icon(ic)),
+  h('span', { className: 'emcd-side-item__text' }, h('span', { className: 'emcd-side-item__label' }, label ?? children),
+    lock && h(Icon, { name: 'lock', size: 'sm', className: 'emcd-side-item__lock', label: lockLabel })),
+  badge != null && h('span', { className: cx('emcd-side-item__badge', badgeTone === 'accent' && 'emcd-side-item__badge--accent') }, badge));
+}
+
+/** Sidebar layout="full" (30.11 — перенос 1:1 legacy DS Web «sidebar / default»): панель 250, шапка (платформа onPlatform, логотип, язык), баланс (balance: { label, currency, value, cents, hideLabel, onHide }),
+ *  круглые кнопки (hotkeys: [{ icon, label, onClick }]), основная навигация items и вторая secondaryItems ([{ label, icon, selected, lock, badge, badgeTone, href, onClick }] → Sidebar nav item), промо, аккаунт. */
+function SidebarFull({ logo, platformLabel = 'Платформа', showPlatform, onPlatform, language, onLanguage, balance, hotkeys = [], items = [], secondaryItems = [], promo, account, label = 'Основная навигация', className, ...rest }) {
+  const navList = (list, k) => h('div', { key: k, className: 'emcd-sidebar-full__nav' }, list.map((it, i) => h(SidebarNavItem, { key: it.key ?? i, ...it })));
+  return h('aside', { className: cx('emcd-sidebar-full', className), ...rest },
+    h('div', { className: 'emcd-sidebar-full__panel' },
+      h('div', { className: 'emcd-sidebar-full__header' },
+        h('span', { className: 'emcd-sidebar-full__brand' },
+          (showPlatform ?? !!onPlatform) && h('button', { type: 'button', className: 'emcd-sidebar-full__chip emcd-sidebar-full__platform', 'aria-label': platformLabel, onClick: onPlatform }, h(Icon, { name: 'chevron-down', size: 'sm' })),
+          h('span', { className: 'emcd-sidebar-full__logo' }, logo ?? 'EMCD')),
+        language != null && h('button', { type: 'button', className: 'emcd-sidebar-full__chip emcd-sidebar-full__language', onClick: onLanguage }, language)),
+      balance && h('div', { className: 'emcd-sidebar-full__balance' },
+        h('span', { className: 'emcd-sidebar-full__balance-label' }, balance.label ?? 'Баланс'),
+        h('span', { className: 'emcd-sidebar-full__balance-value' }, balance.currency != null && h('span', { className: 'emcd-sidebar-full__currency' }, balance.currency),
+          h('span', { className: 'emcd-sidebar-full__amount' }, balance.value), balance.cents != null && h('span', { className: 'emcd-sidebar-full__cents' }, balance.cents)),
+        h('button', { type: 'button', className: 'emcd-sidebar-full__hide', onClick: balance.onHide }, balance.hideLabel ?? 'Скрыть баланс')),
+      hotkeys.length > 0 && h('div', { className: 'emcd-sidebar-full__hotkeys' }, hotkeys.map((k, i) => h('button', { key: i, type: 'button', className: 'emcd-sidebar-full__hotkey', 'aria-label': k.label, title: k.label, onClick: k.onClick }, icon(k.icon)))),
+      h('nav', { className: 'emcd-sidebar-full__navs', 'aria-label': label }, navList(items, 'p'),
+        secondaryItems.length > 0 && h('hr', { key: 'd', className: 'emcd-sidebar-full__divider' }), secondaryItems.length > 0 && navList(secondaryItems, 's')),
+      h('span', { className: 'emcd-sidebar-full__spacer' }),
+      (promo || account) && h('div', { className: 'emcd-sidebar-full__footer' }, promo && promo !== true ? promo : null,
+        account && h('button', { type: 'button', className: 'emcd-sidebar-full__account', onClick: account.onClick },
+          h('span', { className: 'emcd-sidebar-full__account-icon', 'aria-hidden': true }, h(Icon, { name: 'user', size: 'lg' })),
+          h('span', { className: 'emcd-sidebar-full__account-text' }, h('span', { className: 'emcd-sidebar-full__account-name' }, account.name), h('span', { className: 'emcd-sidebar-full__account-link' }, account.link ?? 'Профиль')),
+          h(Icon, { name: 'chevron-down', size: 'sm', className: 'emcd-sidebar-full__account-chevron' })))));
+}
+
+/** Sidebar — основная навигация Web (Large+). layout: sidebar — плавающая панель L1 (ниже); full (30.11) — перенос 1:1 legacy «sidebar / default» (SidebarFull выше: баланс, круглые кнопки, Sidebar nav item).
+ *  layout=sidebar: плавающая панель L1. collapsed — рейка 72 (только иконки, подписи в Tooltip), иначе 240.
  *  Header: header (свой узел) или logo + language (Button Tertiary XS, onLanguage) + cta (узел, Button Primary S); onCollapsedChange — кнопка «свернуть» (aria-expanded).
  *  Nav: nav (узел) или items — [{ label, icon, href, selected, counter, badge, badgeLabel, badgeTone, onClick } | { divider: true }]; Selected — ровно один.
  *  promo — true / false или узел (Promo card S с картинкой); при collapsed скрыт. Footer: footer (узел) + account — { name, link: 'Профиль', src, onClick } (Avatar M + имя + ссылка + шеврон). */
-export function Sidebar({ collapsed = false, onCollapsedChange, collapseLabel = 'Свернуть меню', expandLabel = 'Развернуть меню', header, logo, language, onLanguage, cta,
+export function Sidebar({ layout = 'sidebar', ...all }) {
+  if (layout === 'full') return h(SidebarFull, all);
+  return h(SidebarPanel, all);
+}
+function SidebarPanel({ collapsed = false, onCollapsedChange, collapseLabel = 'Свернуть меню', expandLabel = 'Развернуть меню', header, logo, language, onLanguage, cta,
   nav, items, promo = true, footer, account, label = 'Основная навигация', className, ...rest }) {
   const head = header ?? [
     h('div', { key: 'b', className: 'emcd-sidebar__brand' },
@@ -1647,10 +1706,11 @@ export function TabBarItem({ type = 'item', selected = false, label, icon: icPro
       badgeDot && h('span', { key: 'b', className: 'emcd-sr' }, ', ' + badgeLabel)]);
 }
 
-/** Tab bar — нижняя навигация Compact: 3–5 Tab bar item (порядок как в Sidebar), ровно один selected; Action — одна, по центру (items[].type = 'action').
+/** @deprecated 02.12 — старый набор «Tab bar · deprecated» (Figma 66:371, в архиве); новый — TabBar (Home · Mining · Earn · Assets, 1:1 legacy App). Оставлен для WL-экранов со своими пунктами.
+ *  TabBarDeprecated — нижняя навигация Compact: 3–5 Tab bar item (порядок как в Sidebar), ровно один selected; Action — одна, по центру (items[].type = 'action').
  *  items: [{ value, label, icon, badgeDot, href, type }]; value / defaultValue / onChange(value) — выбранный раздел (Action не выбирается: onAction(item)).
  *  safeArea (по умолчанию вкл.) — нижнее поле os-safe-area-bottom / env(safe-area-inset-bottom). nav aria-label «Основная навигация». */
-export function TabBar({ items, value, defaultValue, onChange, onAction, safeArea = true, label = 'Основная навигация', children, className, ...rest }) {
+export function TabBarDeprecated({ items, value, defaultValue, onChange, onAction, safeArea = true, label = 'Основная навигация', children, className, ...rest }) {
   const first = items && items.find((it) => it.type !== 'action');
   const [own, setOwn] = React.useState(defaultValue ?? (first ? first.value ?? first.label : undefined));
   const cur = value !== undefined ? value : own;
@@ -1660,8 +1720,29 @@ export function TabBar({ items, value, defaultValue, onChange, onAction, safeAre
     if (it.type === 'action') return h(TabBarItem, { key: i, ...p, onClick: (e) => { if (it.onClick) it.onClick(e); if (onAction) onAction(it); } });
     return h(TabBarItem, { key: i, ...p, selected: v === cur, onClick: (e) => { if (value === undefined) setOwn(v); if (onChange) onChange(v); if (it.onClick) it.onClick(e); } });
   }) : children;
-  return h('nav', { 'aria-label': label, className: cx('emcd-tab-bar', !safeArea && 'emcd-tab-bar--no-safe-area', className), ...rest },
-    h('div', { className: 'emcd-tab-bar__items' }, body));
+  return h('nav', { 'aria-label': label, className: cx('emcd-tab-bar-deprecated', !safeArea && 'emcd-tab-bar-deprecated--no-safe-area', className), ...rest },
+    h('div', { className: 'emcd-tab-bar-deprecated__items' }, body));
+}
+
+const TAB_BAR = [['home', 'Home', 'nav-dashboard'], ['mining', 'Mining', 'nav-mining'], ['earn', 'Earn', 'nav-earn'], ['assets', 'Assets', 'nav-wallet']];
+/** Tab bar (02.12; Figma «Tab bar», набор 2681:1078, перенос 1:1 legacy DS App «--2.0-- tabbar») — нижняя навигация App: 375 × 90 — ряд 56 (5 слотов) + Home indicator 34.
+ *  Четыре раздела Home · Mining · Earn · Assets (selected / defaultSelected / onChange(value)) и центральная кнопка со знаком EMCD (onAction, actionLabel — доступное имя).
+ *  Выбранный — иконка Active (в коде пока форма Default цвета icon/accent) и подпись text/primary; остальные — подпись text/tertiary. labels / hrefs — { home, mining, earn, assets }.
+ *  safeArea — нижнее поле env(safe-area-inset-bottom); homeIndicator — полоса iOS (только для макетов). nav aria-label «Основная навигация». */
+export function TabBar({ selected, defaultSelected = 'home', onChange, onAction, actionLabel = 'Быстрые действия', labels = {}, hrefs = {}, safeArea = true, homeIndicator = false,
+  label = 'Основная навигация', className, ...rest }) {
+  const [cur, set] = useControllable(selected, defaultSelected, onChange);
+  const item = ([v, word, ic]) => {
+    const on = v === cur; const tag = hrefs[v] ? 'a' : 'button';
+    return h(tag, { key: v, href: hrefs[v], type: tag === 'button' ? 'button' : undefined, 'aria-current': on ? 'page' : undefined, className: cx('emcd-tab-bar__item', on && 'emcd-tab-bar__item--selected'),
+      onClick: (e) => set(v, e) },
+    h('span', { className: 'emcd-tab-bar__icon', 'aria-hidden': true }, h(Icon, { name: ic, size: 'lg' })), h('span', { className: 'emcd-tab-bar__label' }, labels[v] ?? word));
+  };
+  return h('nav', { 'aria-label': label, className: cx('emcd-tab-bar', !safeArea && 'emcd-tab-bar--no-safe-area', homeIndicator && 'emcd-tab-bar--indicator', className), ...rest },
+    h('div', { className: 'emcd-tab-bar__items' }, item(TAB_BAR[0]), item(TAB_BAR[1]),
+      h('span', { className: 'emcd-tab-bar__slot' }, h('button', { type: 'button', className: 'emcd-tab-bar__action', 'aria-label': actionLabel, onClick: onAction }, h(Icon, { name: 'logo-emcd', size: 'lg' }))),
+      item(TAB_BAR[2]), item(TAB_BAR[3])),
+    homeIndicator && h('span', { className: 'emcd-tab-bar__home-indicator', 'aria-hidden': true }));
 }
 
 // ───────────── Пачка 02.12 — новые наборы (Chart gauge, Chart axis, Tooltip tour, Empty state, …) ─────────────
@@ -1747,9 +1828,24 @@ export function TooltipTour({ placement = 'top', tone = 'neutral', title, descri
   TIP_ARROW);
 }
 
+/** Empty state — пустое состояние: иллюстрация (слот), заголовок, текст, действия. size: l — страница / раздел (иллюстрация 200, до двух кнопок Primary M + Secondary M);
+ *  m — внутри карточки / таблицы (96, одна Secondary S); s — строка списка / поиска, без иллюстрации (Button Link S). layout: vertical | horizontal (только L и M).
+ *  illustration — слот «media (заменить)» (30.11): растр, вектор или видео передаёт продукт; без него — заглушка surface/disabled того же размера (showIllustration=false — без слота).
+ *  actions — узлы кнопок (слот Actions); showText / showActions; dashed — пунктирная рамка border/default. Заголовок — уровень раздела (titleLevel, по умолчанию 3). */
+export function EmptyState({ size = 'l', layout = 'vertical', title, text, showText = true, illustration, showIllustration = true, actions, showActions = true, dashed = false,
+  titleLevel = 3, className, children, ...rest }) {
+  const horiz = layout === 'horizontal' && size !== 's';
+  const media = size !== 's' && showIllustration && h('div', { className: 'emcd-empty__media', 'aria-hidden': true }, illustration ?? h('span', { className: 'emcd-empty__placeholder' }));
+  const body = [h('div', { key: 't', className: 'emcd-empty__text' }, h('h' + Math.min(6, Math.max(1, titleLevel)), { className: 'emcd-empty__title' }, title),
+    showText && text != null && h('p', { className: 'emcd-empty__desc' }, text)), children,
+    showActions && actions != null && h('div', { key: 'a', className: 'emcd-empty__actions' }, actions)];
+  return h('div', { className: cx('emcd-empty', 'emcd-empty--' + size, horiz && 'emcd-empty--horizontal', dashed && 'emcd-empty--dashed', className), ...rest },
+    media, horiz ? h('div', { className: 'emcd-empty__column' }, ...body) : body);
+}
+
 export const components = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal,
   Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented,
   ListItem, Transaction, MenuItem, Menu, Select, PasswordField,
   Icon, Coin, CoinStack, AvatarGroup, NavItem, KeyValueRow, Search, SelectCompact, DateRangeField, DateCell, Calendar, DateRangePanel, PageIndicator, LegendSwatch, LegendItem, ChartMetric,
   TableHeaderCell, TableCell, TableRow, Table, PromoCard, Sidebar, ChartCrosshair, ChartTooltip, ChartPlot, ChartCard, TopBar, StatusSummary, PromoCarousel, ActionBar,
-  FloatingButton, TabBarItem, TabBar, Sheet, ChartGauge, ChartAxis, TooltipTour };
+  FloatingButton, TabBarItem, TabBar, TabBarDeprecated, SidebarNavItem, EmptyState, Sheet, ChartGauge, ChartAxis, TooltipTour };

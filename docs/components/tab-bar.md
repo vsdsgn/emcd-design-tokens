@@ -5,61 +5,52 @@
 
 ## 1. Identity
 - Набор: `Tab bar`. Status: draft. Level: atom.
-- Figma: Components, страница «Tab bar item» (`2093:1272`), набор `2681:1078`. Платформы: iOS, Android, Mobile web.
-- Страница «Tab bar», организм (один вариант, без осей). В слоте Items — 4–5 Tab bar item; служебный слой `safe area` с `home indicator`.
+- Figma: Components, страница «Tab bar item» (`2093:1272`), набор `2681:1078`. Платформы: iOS, Android.
+- Страница «Tab bar item», набор `Tab bar` (2681:1078, 30.11) — перенос 1:1 legacy DS App «--2.0-- tabbar»: ось Selected = Home · Mining · Earn · Assets. Старый набор «Tab bar · deprecated» (66:371) — в 🗄 Archive.
 
 ## 2. Intent
-- Нижняя навигация на Compact: 4–5 основных разделов. App (iOS / Android) и мобильный веб — одна схема.
-- Когда использовать: основная навигация на Compact, 3–5 разделов, порядок как в сайдбаре.
-- Когда нет: Web Expanded+ — Sidebar; подразделы экрана — Tabs; больше 5 разделов — часть в «Профиль» / «Ещё».
+- Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets и центральная кнопка со знаком EMCD.
+- Когда использовать: корневые экраны App (EMCD).
+- Когда нет: вложенные экраны — Top bar Inner без Tab bar; Web — Sidebar; WL со своими разделами — пока старый Tab bar (TabBarDeprecated).
 - Правило выбора варианта:
-  - Items: 4–5 Tab bar item, порядок как в Sidebar; остальное — в «Профиль» / «Ещё». Selected — ровно один пункт.
-  - Safe area: On — по умолчанию, нижнее поле `os/safe-area/bottom` (iPhone с жестами — 34, в вебе — `env(safe-area-inset-bottom)`); Off — только если safe area уже отдал родитель.
-  - Контент скроллится под таббаром; Toast — над таббаром.
-- Не делаем: больше 5 пунктов; таббар на Web Expanded+; Disabled-пункты (недоступный раздел скрывается); таббар без safe area на устройстве с жестами.
+  - Selected — выбранный раздел: иконка Active (Expressive), подпись `text/primary`; остальные — иконка Default, подпись `text/tertiary`. Ровно один выбран.
+  - Центральная кнопка — знак EMCD (54 × 40, `radius/control-sm`, `surface/level-1`, обводка 0.5 — градиент `border/accent` → `surface/level-1` → `border/accent`), открывает быстрые действия; не выбирается.
+  - Иконки — `icon/nav` (Default / Active); пока legacy ic-emcd-icon → после Publish Icons — набор Icons.
+- Не делаем: больше четырёх разделов; второй выбранный раздел; Tab bar на вложенных экранах и на Web.
 
 ## 3. Anatomy
-- Корень — ширина экрана (на стенде 375 числом); линия сверху — кромка `edge/hairline` × `border/width/default`.
-- Поверхность: Expressive — `material/thin/fill` + `material/thin/blur`; Base — непрозрачная поверхность без блюра.
-- Items (отступ `space/8`): Tab bar item `size/tab-bar-item/width` × `control/height/xl`, зазор иконки и подписи `space/2`.
-- `safe area` — в потоке под пунктами (было вынесено за низ абсолютом — исправлено 2026-11-15), высота `os/safe-area/bottom`; `home indicator` — `icon/primary`, `radius/chip`.
+- Корень 375 × 90: `items` (ряд 56, 5 слотов по 75) + `Home indicator` 34. Фон `surface/level-0`, сверху линия 1 px `surface/level-2` (тень y −1, как legacy).
+- Пункт: `content` (иконка 24 + подпись overline 10/12 Medium, зазор `space/4`, отступ сверху 8). Центр — `center button` со знаком `logo/Brand logo` (Mark) 24 `icon/primary`.
 - Вложено: иконки ×16, `logo/Brand logo` ×4, `Home indicator` ×4.
 - Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
-- Группа модели состояний (`docs/components.md`): Контейнер: своих состояний нет; Pressed / Selected / Focus — у вложенных Tab bar item.
-- Оси State нет. Selected / Pressed — у Tab bar item: выбранный — `icon/accent` + `text/accent`, остальные — `text/secondary`; Badge dot — у пункта.
+- Группа модели состояний (`docs/components.md`): Пункт: Pressed — слой `state/layer` 10 %; Hover нет (касание); Disabled не используется.
+- Ось Selected — выбранный раздел (данные навигации). Тюнинг (состояния нажатия, фокус, светлая тема Active) — следующим шагом в Figma; в коде Pressed — слой 10 %, фокус — кольцо `border/focus-ring`.
 
 ## 5. Properties
 Оси (варианты):
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Selected | Home · Mining · Earn · Assets | — |
+| Selected | Home · Mining · Earn · Assets | Home |
 
 Матрица полная: 4 вариантов.
 
-- Items — слот (Tab bar item); Safe area — по умолчанию On.
-- Текстовых свойств нет: подписи — во вложенных Tab bar item.
-
 ## 6. Content / slots
-- Подписи — по правилу Tab bar item: одно слово, одна строка, многоточие по ширине пункта 72.
-- RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Порядок пунктов зеркалится. На стенде направление не переключается: ar проверен только на обрезку.
-- Языки без обрезки по высоте на стенде: de, ar, hi, th, ja, kk; подписи соседних пунктов стоят вплотную.
-- Текст 200 %: подписи помещаются по высоте впритык, высота таббара не растёт, усечение по ширине.
+- Подписи разделов — как legacy (Home, Mining, Earn, Assets); локализация — `labels`.
+- Длинная подпись — многоточие в ширине слота 75.
 
 ## 7. Events
-- `click` по Tab bar item → смена раздела; повторное нажатие на текущий — прокрутка к началу (App).
+- Нажатие на раздел — переход (`onChange` / ссылка `hrefs`); центральная кнопка — шит быстрых действий (`onAction`).
 
 ## 8. Behavior
-- Закреплён у низа экрана; контент скроллится под ним.
-- Смена раздела — без анимации таббара; Pressed и хаптик — у Tab bar item.
-- Expressive: `material/thin` (стекло над контентом).
+- Закреплён у низа экрана, контент скроллится под ним; Toast — над таббаром.
+- Safe area — нижнее поле `env(safe-area-inset-bottom)` (Home indicator — у ОС).
 
 ## 9. Accessibility
-- `nav` с `aria-label` «Основная навигация»; текущий пункт — `aria-current="page"`.
-- При reduced transparency — сплошная подложка `surface/raised` вместо стекла.
-- Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у Tab bar item.
+- `nav` с именем «Основная навигация»; выбранный раздел — `aria-current="page"`; центральная кнопка — `aria-label` «Быстрые действия».
+- Зона нажатия пункта — весь слот 75 × 56 (≥ 44).
 
 ## 10. Tokens
 - `корень`: эффект `surface/level-2`; заливка / цвет `surface/level-0`.
@@ -72,9 +63,8 @@
 - Значений без переменной: 12 (напр. `(root):w=375`, `(root):h=90`, `center button:sw=0.5`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
-- Только Compact: iOS, Android, Mobile web — одна схема.
-- Нижний отступ — `os/safe-area/bottom` (iOS 34, Android 24, веб — `env(safe-area-inset-bottom)`).
-- Web Expanded+ — Sidebar.
+- Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
+- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
 - Набор `Tab bar`, вариантов 4 из 4; оси: Selected.
@@ -86,19 +76,19 @@
 
 - Vue: `<DsTabBar>`; Flutter: `DsTabBar`.
 - Props: `selected`: home | mining | earn | assets.
-- `items`: массив Tab bar item (3–5, лишние отсекаются) + `value` / `defaultValue` / `onChange` (Vue `v-model`); пункт `type: 'action'` не выбирается — `onAction` (Vue событие `action`).
-- Safe area — нижнее поле `max(os/safe-area/bottom, env(safe-area-inset-bottom))`; `label` — `aria-label` nav (по умолчанию «Основная навигация»).
+- Код (02.12): `TabBar` — новый набор: `selected` / `defaultSelected` / `onChange` (home | mining | earn | assets; Vue `v-model`), `onAction` — центральная кнопка (`actionLabel` — доступное имя), `labels` и `hrefs` по разделам, `safeArea` (env(safe-area-inset-bottom)), `homeIndicator` — полоса iOS только для макетов. Иконки — `nav-dashboard`, `nav-mining`, `nav-earn`, `nav-wallet` (icons/nav из Figma `icon/nav` Default); Active — пока та же форма цвета `icon/accent`.
+- Старый набор (66:371, «Tab bar · deprecated») в коде — `TabBarDeprecated` / `DsTabBarDeprecated` (`items` 3–5 Tab bar item + Action): помечен @deprecated, оставлен для WL-экранов со своими пунктами; новые экраны — `TabBar`.
 
 ## 14. Acceptance (2026-12-01)
-- `audit.plugin.js` — 0 замечаний.
-- `variables-check.plugin.js` — ширина корня 375 — числом.
-- `audit-parity.plugin.js` — 0 (2026-11-13).
+- `audit.plugin.js` — не прогонялся (набор 30.11).
+- `variables-check.plugin.js` — не прогонялся.
+- `audit-parity.plugin.js` — не прогонялся.
 - `npm run parity` — токены набора есть в репо или ждут Publish (`docs/parity-baseline.json`); сверка props с кодом продукта — по манифесту кода, когда он будет; код в репо проверяет `npm run test:code`.
-- Не проверено: полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; Expressive (стекло) не снят — только Base; RTL на стенде не зеркалится; кода нет — parity props пропущена.
+- Не проверено: стенд и плагины для нового набора не прогонялись; код (02.12) — SSR React / Vue и превью Light / Dark.
 
 ## 15. Migration
-- DS App: нижняя навигация → Tab bar (слот Items с Tab bar item, Safe area).
-- Мобильный веб пула: меню-бургер → Tab bar, как в App и WL (решение 2026-11-16, `docs/patterns.md`).
+- MAJOR 30.11: старый Tab bar (66:371, слот Items с Tab bar item + Action) → новый набор `Tab bar` (Selected × 4) 1:1 legacy App; экземпляры в макетах App переназначить.
+- Код: `TabBar` с `items` → `TabBarDeprecated` (02.12); новые экраны — `TabBar selected="…"`.
 
 Осталось доделать (после пакета правок beta 2026-11-13):
-- Base-поверхность сверить с «`surface/raised`» в A11y (reduced transparency).
+- Active-иконки Expressive (градиент) в коде; состояния и фокус — после тюнинга в Figma.

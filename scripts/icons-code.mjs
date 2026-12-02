@@ -48,6 +48,8 @@ for (const n of LIST) {
   if (!fs.existsSync(path.join(ROOT, f))) throw new Error(`icons-code: нет ${f}`);
   icons[n] = parse(read(f), f);
 }
+// Навигация icon/nav (02.12, Components icon/nav State=Default → icons/nav): имя nav-<name> — Tab bar, Sidebar Layout=Full
+for (const f of fs.readdirSync(path.join(ROOT, 'icons/nav')).filter((x) => x.endsWith('.svg')).sort()) icons['nav-' + f.slice(0, -4)] = parse(read(`icons/nav/${f}`), `icons/nav/${f}`);
 // Логотипы (Media · Logo, Mono — заливка currentColor): имя иконки → файл icons/symbols/logo
 const LOGO_FILES = { 'logo-emcd': 'emcd' };
 for (const [n, file] of Object.entries(LOGO_FILES)) icons[n] = parse(read(`icons/symbols/logo/${file}.svg`), file);
