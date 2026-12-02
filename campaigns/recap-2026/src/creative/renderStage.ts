@@ -29,7 +29,7 @@ export const SHOTS: Record<string, ShotDef> = {
 /** Shots that have a rendered loop (Blender, real 3D motion). Stills are used for the rest. */
 // Cycles loops rendered from the team's asic.glb (scratchpad Blender script asic_scenes.py): fans spin, coins orbit, camera glides.
 export const VIDEOS: Record<string, string> = {
-  journey: 'renders/journey.mp4', scale: 'renders/scale.mp4', fleet: 'renders/scale.mp4',
+  genesis: 'renders/genesis.mp4', journey: 'renders/journey.mp4', scale: 'renders/scale.mp4', fleet: 'renders/scale.mp4',
 };
 // a different transition for each cut, chosen for what the two shots share
 export const CUTS: Record<string, RTrans> = {
