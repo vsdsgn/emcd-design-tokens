@@ -4,7 +4,7 @@ import type { ArchetypeId } from '../data/types';
 import type { FormationId, CalendarLayout, Palette } from './formations';
 import type { SceneId } from '../engine/personalization';
 
-export type ConceptId = 'world' | 'cinematic' | 'flow' | 'build' | 'dna' | 'signal' | 'machine' | 'monument' | 'mint';
+export type ConceptId = 'film' | 'world' | 'cinematic' | 'flow' | 'build' | 'dna' | 'signal' | 'machine' | 'monument' | 'mint';
 export type MaterialId = 'anodised' | 'silver' | 'glass' | 'violet-glass' | 'ceramic';
 export type Easing = 'standard' | 'out' | 'inOut' | 'expo' | 'back' | 'linear';
 export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut' | 'auto' | 'zoom' | 'light' | 'liquid' | 'blinds';
@@ -12,7 +12,7 @@ export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut' | 'aut
 export interface ThreeParams {
   sculptGeometry: 'auto' | ArchetypeId | 'journey';
   sculptForm: 'sculpture' | 'medal';
-  backdrop: 'world' | 'render' | 'none' | 'farm' | 'studio' | 'vault' | 'void'; backdropDepth: number; glow: 'amber' | 'violet' | 'lime';
+  backdrop: 'film' | 'world' | 'render' | 'none' | 'farm' | 'studio' | 'vault' | 'void'; backdropDepth: number; glow: 'amber' | 'violet' | 'lime';
   material: MaterialId; color: string; accentColor: string;
   roughness: number; metalness: number; transmission: number; emission: number;
   keyLight: number; rimLight: number; envLight: number; shadows: number;
@@ -73,6 +73,24 @@ const story = (over: Concept['formations'] = {}): Concept['formations'] => ({
 });
 
 export const CONCEPTS: Record<ConceptId, Concept> = {
+  film: {
+    id: 'film', letter: 'J', name: 'One Scene', emotion: 'Your year as one journey',
+    metaphor: 'NEW: the whole recap is one continuous Blender scene; every slide is a place in it and the camera flies between them',
+    description: 'One Cycles-rendered space built on Stefan’s Mac from the team .blend sources and props: the hero ASIC, the farm aisle, the wallet catching coins, the miner tower with the chrome bull, a calendar field of coin stacks, the TOP1 trophy under a spotlight, the heart lock with the violet fingerprint (Mining DNA), the share card, stairs into 2027. Each slide is a seamless loop of its place; Next plays the camera flight to the next place, so the story never cuts. The user’s numbers sit in the calm lower part of the frame.',
+    ground: { bg: '#000000', ink: '#ffffff', muted: 'rgba(255,255,255,.6)', light: false },
+    palette: { levels: ['#262626', '#4e228e', '#7a38db', '#ac65fb', '#ecdbff'], missing: '#4d4d4d', outside: '#1a1a1a', accent: '#8f42ff', highlight: '#ffffff', dust: '#351664' },
+    formations: story(),
+    defaults: {
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'film', backdropDepth: 1, glow: 'violet', material: 'silver', color: '#d9d9de', accentColor: '#8f42ff', roughness: 0.2, metalness: 1, transmission: 0, emission: 0, keyLight: 2, rimLight: 2, envLight: 0.8, shadows: 0, cameraAngle: 0, cameraTilt: 0, fov: 36, distance: 1, depth: 1, scale: 1, rotation: 1, particleDensity: 8, particles: 0, modules: 0, sculpture: 0, moduleShape: 'auto', calendarLayout: 'auto' },
+      shader: { preset: 'none', noise: 0, distortion: 0, flow: 0, speed: 0.4, turbulence: 0, glow: 0.5, frequency: 0.25, amplitude: 0.3, colorMap: 'violet', seed: 1, particleShape: 'glow', additive: true, particleSize: 0.75 },
+      motion: { ...baseMotion, transition: 'auto', choreography: 'orbit', easing: 'inOut', stagger: 0.55, duration: 2.4 },
+      layout: { ...baseLayout, weight: 500 },
+    },
+    moodboard: [
+      { ref: 'EMCD Mac renders (genesis, journey, scale)', url: 'https://claude.ai/artifact/LxJ68ELQnJbFZAwZ8oAHWJ', principle: 'The quality bar: Cycles, black ground, hard key, violet rim and fan glow.' },
+      { ref: 'Lusion / Active Theory', url: 'https://lusion.co/', principle: 'One continuous world: the camera travels, the space never cuts.' },
+    ],
+  },
   world: {
     id: 'world', letter: 'I', name: 'Coin World', emotion: 'Every hash, made physical',
     metaphor: 'NEW: one live 3D scene; the year is ~1,500 real EMCD coins that fly and restack into each insight',
@@ -253,4 +271,4 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
   },
 };
 
-export const CONCEPT_LIST: ConceptId[] = ['world', 'cinematic', 'flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'];
+export const CONCEPT_LIST: ConceptId[] = ['film', 'world', 'cinematic', 'flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'];

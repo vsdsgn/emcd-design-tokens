@@ -27,7 +27,7 @@ export function ShareSheet({ preset, insight, engine, stage, onClose, onLanding,
     const F = FORMATS[s.format];
     let visual: HTMLCanvasElement | null = null;
     try { if (engine && s.composition !== 'calendar') visual = engine.capture(Math.round(F.w / 2), Math.round(F.h / 2)); } catch { visual = null; }
-    if (stage && look.params.three.backdrop === 'render' && s.composition !== 'calendar') { try { visual = stage.capture(Math.round(F.w / 2), Math.round(F.h / 2)); } catch { /* keep */ } }
+    if (stage && ['render', 'film', 'world'].includes(look.params.three.backdrop) && s.composition !== 'calendar') { try { visual = stage.capture(Math.round(F.w / 2), Math.round(F.h / 2)); } catch { /* keep */ } }
     else if (visual && look.params.three.backdrop === 'render') {
       // composite: hero render underneath, the live matter screen-blended on top (same as on screen)
       const img = new Image(); img.src = renderFor(s.composition === 'fingerprint' ? 'dna' : 'poster');

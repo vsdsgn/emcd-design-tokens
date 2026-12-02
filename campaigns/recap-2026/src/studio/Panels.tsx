@@ -61,7 +61,7 @@ export function ThreeDPanel(p: PanelProps) {
     <div className="panel">
       <EditingNote p={p} />
       <Group title="3D backdrop (EMCD render style)" note={`Procedural stand-ins in the language of EMCD renders: black anodised metal, knurling, chrome, warm glow. Numerals: ${FONT_IS_BRAND ? 'Roobert PRO glyphs' : 'Helvetiker fallback (brand font not built in)'}.`}>
-        <Select label="Backdrop" value={t.backdrop} options={[['world', 'Coin World: one live 3D scene (EMCD coin model)'], ['render', 'Render per scene (stills)'], ['farm', 'Mining hall — rows of ASICs'], ['studio', 'Studio — cyclorama + plinth'], ['vault', 'Vault — black coin stacks'], ['void', 'Void — black floor only'], ['none', 'None (shader field only)']]} onChange={v => s({ backdrop: v })} />
+        <Select label="Backdrop" value={t.backdrop} options={[['film', 'One Scene: Blender film (loops + camera flights)'], ['world', 'Coin World: one live 3D scene (EMCD coin model)'], ['render', 'Render per scene (stills)'], ['farm', 'Mining hall — rows of ASICs'], ['studio', 'Studio — cyclorama + plinth'], ['vault', 'Vault — black coin stacks'], ['void', 'Void — black floor only'], ['none', 'None (shader field only)']]} onChange={v => s({ backdrop: v })} />
         <Slider label="Backdrop depth (fog distance)" value={t.backdropDepth} min={0.2} max={2.5} onChange={v => s({ backdropDepth: v })} />
         <Select label="Machine glow" value={t.glow} options={[['amber', 'Amber (ASIC render)'], ['violet', 'Violet 500'], ['lime', 'Lime (super-accent)']]} onChange={v => s({ glow: v })} />
       </Group>
