@@ -137,7 +137,8 @@ for (const c of fs.readdirSync(repoComp)) {
     // «ListItem» ↔ «List item», «Select» ↔ «Select (native)»
     const spaced = c.replace(/([a-z])([A-Z])/g, '$1 $2');
     const start = css.search(new RegExp(`^/\\* (${c}|${spaced})( \\([^)]*\\))?( &[^*]*)? \\*/`, 'mi'));
-    if (start < 0) css += '\n' + block;
+    // новый блок — в конец через одну пустую строку (02.12: '\n' + block копил пустые строки, второй прогон давал изменение)
+    if (start < 0) css = (css ? css.replace(/\n*$/, '\n\n') : '') + block;
     else {
       const after = css.slice(start + 1).search(/^\/\* (@claude-ds:begin )?[A-Z][A-Za-z &()]* \*\/$/m);
       const end = after < 0 ? css.length : start + 1 + after;
