@@ -17,14 +17,14 @@
   - Placement: Top — подсказка над элементом (стрелка снизу); Bottom — под элементом (стрелка сверху). Выбирается по месту на экране.
   - Tone: Neutral — по умолчанию (`surface/raised`, обводка `border/default`); Accent — шаг, который надо выделить на нагруженном экране (`surface/accent`, текст `text/on-accent`).
   - Один шаг — одна подсказка; ширина до 320 (`size/tooltip/max`).
-  - Show step — номер шага («Шаг 1 из 4») в туре из 2 и более шагов; Off — одиночная подсказка.
-  - «Пропустить» доступен на каждом шаге; Show skip = Off — только на последнем шаге, где «Далее» меняется на «Готово».
+  - Состав как legacy (01.12): по умолчанию — заголовок с крестиком, текст, картинка, точки шагов и «Далее»; «Шаг N из M» (Show step) и «Пропустить» (Show skip) выключены, свойства сохранены.
+  - Show progress — точки шагов (Page indicator) в туре из 2 и более шагов; на последнем шаге «Далее» меняется на «Готово».
 - Не делаем: больше одной подсказки тура на экране; Show skip = Off не на последнем шаге; повторный показ пройденного тура; подсказка без затемнения (`surface/overlay`).
 
 ## 3. Anatomy
-- Корень: `surface/raised` (Accent — `surface/accent`), обводка `border/default` / `border/width/default`, `radius/container`, тени `shadow/key` + `shadow/ambient`, отступы `space/16`, зазор `space/8`, ширина от `size/tooltip/min` до `size/tooltip/max`.
-- `step` (`type/label/md`, `text/tertiary`, без прозрачности) → `title` (`type/label/lg`, `text/primary`) → `description` (`type/label/md`, `text/secondary`). В Accent весь текст — `text/on-accent`.
-- `footer` (`space/8`): `skip` (вложенная Button, текстовая) — распорка — `next` (вложенная Button `control/height/sm`; Accent — `action/inverse/default`). «Далее» всегда у конца строки, в том числе при Show skip = Off.
+- Состав legacy base tooltip tour (01.12): корень `surface/raised` (Accent — `surface/accent`), обводка `border/default`, `radius/container`, тени `shadow/key` + `shadow/ambient`, поля `surface/padding/md` 12, зазор `space/8`, ширина 320.
+- `step` (скрыт по умолчанию, `type/label/md`, `text/tertiary`) → `header`: `title` (Heading/SM, до 2 строк) + `close` (Icon button S, Show close) → `description` (`type/label/md`, `text/secondary`, до 3 строк) → `media` (120, `radius/inner`, заглушка `surface/level-2`; Accent — `text/on-accent` 12 %; Show media).
+- `footer` (`space/8`): `progress` (Page indicator, Show progress) — `skip` (Button Link S, скрыт по умолчанию) — распорка — `next` (Button Secondary S; Accent — тоже Secondary: контраст на бренде). В Accent текст — `text/on-accent`, точки и крестик — `icon/on-accent`.
 - Стрелка — `_Tooltip arrow`.
 - Вложено: `Icon button` ×4, `Page indicator` ×4, `Button` ×8, `_Tooltip arrow` ×4.
 - Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
@@ -101,10 +101,11 @@
 - Описание: 1452 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Title — Слой (z-index):
 
 ## 13. Code projection
-Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
+Код в репо: React `packages/react/src/index.js` (`TooltipTour`), Vue `packages/vue/src/DsTooltipTour.vue`, CSS `claude-ds/components/TooltipTour/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTooltipTour>`; Flutter: `DsTooltipTour`.
 - Props: `placement`: top | bottom; `tone`: neutral | accent; `step`: string или слот; `title`: string или слот; `description`: string или слот; `showStep`: boolean = false; `showSkip`: boolean = false; `showClose`: boolean = true; `showMedia`: boolean = true; `showProgress`: boolean = true.
+- Код (02.12): `TooltipTour` — `title`, `description`, `step` / `total` (точки Page indicator и «Шаг N из M»), `showStep` / `showSkip` (по умолчанию false), `showClose` + `onClose`, `showMedia` + `media` (узел картинки), `showProgress`, `onNext` (на последнем шаге — `doneLabel` «Готово»), `onSkip`; `placement` top | bottom, `tone` neutral | accent; Esc — `onSkip` ?? `onClose`. В Accent «Далее» — `action/secondary/default` + `text/primary`, как в Figma.
 
 ## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.

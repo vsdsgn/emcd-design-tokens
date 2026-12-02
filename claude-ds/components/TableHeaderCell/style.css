@@ -1,5 +1,6 @@
 /* Table header cell — 🟡 beta (Figma «🟡 Table header cell»: Align × Sort × State; Sortable, Show filter, Show info). th: высота size/table/header 44, поля space/12, min-width size/table-cell/min 80;
-   подпись label-md Medium — несортированная text-tertiary, отсортированная text-primary; иконка сортировки 16 перед подписью: sort (None) · sort-line-down · sort-line-up.
+   подпись label-md Medium — несортированная text-tertiary, отсортированная text-primary; иконка сортировки 16 перед подписью — только у активной колонки (01.12): sort-line-down · sort-line-up, у None иконки нет.
+   Select all (Checkbox) — перед подписью в первой колонке; «i» (Show info) — после подписи, отдельная кнопка (своя остановка Tab, кольцо фокуса radius/sm).
    Сортируемая — кнопка внутри th: Hover / Pressed — слой state/layer; клик None → Descending → Ascending. Skeleton — полоса skeleton/base. */
 .emcd-th { box-sizing: border-box; height: var(--size-table-header, 44px); min-width: var(--size-table-cell-min, 80px); padding: 0 var(--space-12, 12px); text-align: start; vertical-align: middle;
   color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); white-space: nowrap; }
@@ -19,7 +20,10 @@
 .emcd-th--sorted .emcd-th__sort { color: var(--icon-primary, var(--text-primary)); }
 .emcd-th__bone { display: inline-block; width: 64px; height: 12px; border-radius: var(--radius-chip, 999px); background: var(--skeleton-base); vertical-align: middle; }
 @media (prefers-reduced-motion: reduce) { .emcd-th__button::before { transition: none; } }
-.emcd-th__select-row { display: inline-flex; align-items: center; gap: var(--space-4, 4px); } /* как в Figma: зазор шапки space/4 */
+.emcd-th__row { display: inline-flex; align-items: center; gap: var(--space-4, 4px); max-width: 100%; min-width: 0; vertical-align: middle; } /* как в Figma: зазор шапки space/4 */
+.emcd-th__info { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; margin: 0; border: 0; border-radius: var(--radius-sm, 8px); background: none; color: var(--icon-tertiary); cursor: pointer; outline: none; }
+.emcd-th__info:hover { color: var(--icon-primary, var(--text-primary)); }
+.emcd-th__info:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
 .emcd-th__select { flex: none; }
 /* подпись «Выбрать все» — только для читалки */
 .emcd-th__select .emcd-check__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

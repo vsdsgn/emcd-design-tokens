@@ -77,3 +77,7 @@ export { ICONS, COINS } from './icons.js';
 export { default as DsFloatingButton } from './DsFloatingButton.vue';
 export { default as DsTabBarItem } from './DsTabBarItem.vue';
 export { default as DsTabBar } from './DsTabBar.vue';
+// Пачка 02.12 — структурные пункты синка 01.12
+export { default as DsChartGauge } from './DsChartGauge.vue';
+export { default as DsChartAxis } from './DsChartAxis.vue';
+export { default as DsTooltipTour } from './DsTooltipTour.vue';

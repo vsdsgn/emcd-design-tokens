@@ -480,14 +480,16 @@ export function Suggest({ layout = 'card', tone = 'neutral', title, showTitle = 
   // Strip (17.11, по продукту) — без иконки: левый блок только если явно передан leading или showLeading
   const lead = showLeading ?? (strip ? leading != null : true);
   return h('section', { className: cx('emcd-suggest', strip && 'emcd-suggest--strip', tone !== 'neutral' && 'emcd-suggest--' + tone, !close && 'emcd-suggest--no-close', className), ...rest },
+    // Декор Expressive (01.12, legacy Banner 2.0): обводка цвета тона (decor/tint) + свечение снизу light/status/<тон> (decor/light); в Base не рисуется
+    h('span', { className: 'emcd-suggest__decor', 'aria-hidden': true }, h('span', { className: 'emcd-suggest__light' })),
     lead && h('span', { className: 'emcd-suggest__leading' }, leading ?? (SUGGEST_ICON[tone] || I.info)()),
     h('div', { className: 'emcd-suggest__content' },
       h('div', { className: 'emcd-suggest__text' },
         showTitle && title != null && h('p', { className: 'emcd-suggest__title' }, title),
         showDescription && description != null && h('p', { className: 'emcd-suggest__desc' }, description), children),
       primaryAction && h('div', { className: 'emcd-suggest__actions' },
-        // Основная: на Neutral — Secondary, на Accent и тонах — Primary (на тонированной подложке Secondary сливается)
-        h(Button, { type: tone === 'neutral' ? 'secondary' : 'primary', size: 's', label: primaryLabel, onClick: onPrimary }),
+        // Действие (26.11, Figma): Secondary S у всех тонов — подложка нейтральная (surface/level-2), Primary внутри Suggest не используем
+        h(Button, { type: 'secondary', size: 's', label: primaryLabel, onClick: onPrimary }),
         secondaryAction && h(Button, { type: 'tertiary-outline', size: 's', label: secondaryLabel, onClick: onSecondary }))),
     close && h(IconButton, { type: 'ghost', size: 's', label: closeLabel, className: 'emcd-suggest__close', icon: CLOSE, onClick: () => { setShown(false); if (onClose) onClose(); } }));
 }
@@ -1181,22 +1183,26 @@ const SORT_NEXT = { none: 'descending', descending: 'ascending', ascending: 'des
 const SORT_ICON = { none: 'sort', descending: 'sort-line-down', ascending: 'sort-line-up' };
 /** Table header cell — заголовок колонки (`th scope=col`, `aria-sort`). align: start (текст) | end (числа). sortable — кнопка сортировки: None → Descending → Ascending (onSort(sort)).
  *  sort: none | ascending | descending (без sort — неуправляемый от defaultSort). showFilter / showInfo — иконки перед / после подписи. skeleton — полоса. */
-export function TableHeaderCell({ align = 'start', sort, defaultSort = 'none', onSort, sortable = true, label, children, showFilter = false, showInfo = false, infoLabel = 'Пояснение',
+export function TableHeaderCell({ align = 'start', sort, defaultSort = 'none', onSort, sortable = true, label, children, showFilter = false, showInfo = false, infoLabel = 'Пояснение', onInfo,
   selectAll = false, selectStatus = 'off', onSelectAll, selectLabel = 'Выбрать все', skeleton = false, width, className, style, ...rest }) {
   const [cur, set] = useControllable(sort, defaultSort, onSort);
   const text = label ?? children;
+  const active = sortable && cur && cur !== 'none';
+  // 27.11 / 01.12: стрелка — только у активной колонки (Descending / Ascending); у Sort=None иконки нет, колонка сортируется по клику на подпись
   const inner = [
     showFilter && h(Icon, { key: 'f', name: 'filter', size: 'sm', className: 'emcd-th__filter' }),
-    sortable && h(Icon, { key: 's', name: SORT_ICON[cur] || 'sort', size: 'sm', className: 'emcd-th__sort' }),
-    h('span', { key: 'l', className: 'emcd-th__label', title: typeof text === 'string' ? text : undefined }, text),
-    showInfo && h(Icon, { key: 'i', name: 'info', size: 'sm', label: infoLabel, className: 'emcd-th__info' })];
+    active && h(Icon, { key: 's', name: SORT_ICON[cur], size: 'sm', className: 'emcd-th__sort' }),
+    h('span', { key: 'l', className: 'emcd-th__label', title: typeof text === 'string' ? text : undefined }, text)];
+  // «i» (Show info) — отдельная остановка Tab после кнопки сортировки: открывает Tooltip (onInfo / title)
+  const info = showInfo && h('button', { type: 'button', className: 'emcd-th__info', 'aria-label': infoLabel, title: infoLabel, onClick: onInfo }, h(Icon, { name: 'info', size: 'sm' }));
   return h('th', { scope: 'col', 'aria-sort': sortable && !skeleton ? cur : undefined, style: width != null ? { width, ...style } : style,
-    className: cx('emcd-th', align === 'end' && 'emcd-th--end', sortable && cur !== 'none' && 'emcd-th--sorted', skeleton && 'emcd-th--skeleton', className), ...rest },
+    className: cx('emcd-th', align === 'end' && 'emcd-th--end', active && 'emcd-th--sorted', skeleton && 'emcd-th--skeleton', className), ...rest },
   skeleton ? h('span', { className: 'emcd-th__bone', 'aria-hidden': true })
-    : h('span', { className: cx(selectAll && 'emcd-th__select-row') },
+    : h('span', { className: 'emcd-th__row' },
       selectAll && h(Checkbox, { status: selectStatus, onChange: onSelectAll, label: selectLabel, className: 'emcd-th__select' }),
       sortable ? h('button', { type: 'button', className: 'emcd-th__button', onClick: (e) => set(SORT_NEXT[cur] || 'descending', e) }, ...inner)
-        : h('span', { className: 'emcd-th__content' }, ...inner)));
+        : h('span', { className: 'emcd-th__content' }, ...inner),
+      info));
 }
 
 /** Table cell — ячейка (`td`). align: start | end (числа, суммы, действия). Содержимое — children (атом DS: Coin, Amount, Status, Icon button…) или primary + secondary (две строки текста).
@@ -1658,9 +1664,92 @@ export function TabBar({ items, value, defaultValue, onChange, onAction, safeAre
     h('div', { className: 'emcd-tab-bar__items' }, body));
 }
 
+// ───────────── Пачка 02.12 — новые наборы (Chart gauge, Chart axis, Tooltip tour, Empty state, …) ─────────────
+const GAUGE_LABEL = { danger: 'Сбой', warning: 'Риск', success: 'Норма', neutral: 'Выкл', info: 'Инфо' };
+// Доли дуги: доля от суммы, но не меньше min (8 % дуги, иначе малое значение не видно); остальное — пропорционально
+function gaugeShares(counts, min = 0.08) {
+  const total = counts.reduce((a, c) => a + c, 0);
+  if (!total) return counts.map(() => 0);
+  let sh = counts.map((c) => (c > 0 ? c / total : 0));
+  for (let k = 0; k < 4; k++) {
+    const small = sh.map((x) => x > 0 && x < min); const fixed = small.filter(Boolean).length * min;
+    const rest = sh.reduce((a, x, i) => a + (small[i] ? 0 : x), 0);
+    sh = sh.map((x, i) => (x <= 0 ? 0 : small[i] ? min : (x / rest) * (1 - fixed)));
+  }
+  return sh;
+}
+const arcPt = (cx, cy, r, f) => { const a = Math.PI * (1 - f); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }; // f: 0 — слева, 1 — справа, через верх
+const arcPath = (cx, cy, r, f0, f1) => { const [x0, y0] = arcPt(cx, cy, r, f0); const [x1, y1] = arcPt(cx, cy, r, f1); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+
+/** Chart gauge (draft) — полукольцо. type: segments — распределение одного множества по 2–5 статусам с итогом в центре (segments: [{ tone, label, count, value }],
+ *  порядок — от плохого к хорошему: danger → warning → success → neutral; линия 16, скруглённые концы, зазор 10°, сегмент не меньше 8 % дуги; легенда — Legend item со значением, 2 колонки (showLegend);
+ *  onSegment(segment) — клик по пункту легенды (фильтр списка ниже)); value — одно значение на шкале (percent 0–100, tone — статус, badge — подпись Badge, scale — до 4 подписей порогов: [min, t1, t2, max]).
+ *  state: default | empty — серая дуга control/track, «—», emptyCaption, значения 0. label — доступное имя (role=img / group). */
+export function ChartGauge({ type = 'segments', state = 'default', segments = [], value, caption, showLegend = true, tone = 'success', percent = 0, badge, scale = [], emptyCaption = 'Нет данных',
+  label, onSegment, className, ...rest }) {
+  const empty = state === 'empty';
+  if (type === 'value') {
+    const p = empty ? 0 : Math.min(100, Math.max(0, Number(percent) || 0)) / 100;
+    const [min, t1, t2, max] = scale;
+    return h('div', { role: 'img', 'aria-label': label ?? [caption, value, badge].filter((x) => typeof x === 'string').join(', '), className: cx('emcd-gauge', 'emcd-gauge--value', 'emcd-gauge--' + tone, empty && 'emcd-gauge--empty', className), ...rest },
+      h('svg', { className: 'emcd-gauge__svg', viewBox: '0 0 306 217', 'aria-hidden': true, focusable: 'false' },
+        h('path', { className: 'emcd-gauge__track', d: arcPath(153, 189, 138, 0, 1) }),
+        p > 0 && h('path', { className: 'emcd-gauge__value-arc', d: arcPath(153, 189, 138, 0, Math.min(p, 0.9999)) })),
+      t1 != null && h('span', { className: 'emcd-gauge__tick emcd-gauge__tick--t1' }, t1), t2 != null && h('span', { className: 'emcd-gauge__tick emcd-gauge__tick--t2' }, t2),
+      h('span', { className: 'emcd-gauge__center' }, h('span', { className: 'emcd-gauge__number' }, empty ? '—' : value),
+        !empty && badge != null && h(Badge, { size: 's', tone, label: badge })),
+      min != null && h('span', { className: 'emcd-gauge__tick emcd-gauge__tick--min' }, min), max != null && h('span', { className: 'emcd-gauge__tick emcd-gauge__tick--max' }, max));
+  }
+  const counts = segments.map((sg) => (empty ? 0 : Math.max(0, Number(sg.count) || 0)));
+  const live = segments.map((sg, i) => [sg, i]).filter(([, i]) => counts[i] > 0);
+  const GAP = 10 / 180; const avail = 1 - GAP * Math.max(0, live.length - 1);
+  const shares = gaugeShares(live.map(([, i]) => counts[i]));
+  let f = 0;
+  const arcs = live.map(([sg, i], j) => { const f0 = f; const f1 = f + shares[j] * avail; f = f1 + GAP; return h('path', { key: i, className: 'emcd-gauge__segment emcd-gauge__segment--' + (sg.tone || 'neutral'), d: arcPath(153, 153, 137, f0, f1) }); });
+  const legend = showLegend && segments.length > 0 && h('ul', { className: 'emcd-gauge__legend', style: { gridTemplateRows: `repeat(${Math.ceil(segments.length / 2)}, auto)` } }, segments.map((sg, i) => h('li', { key: i },
+    h(LegendItem, { label: sg.label ?? GAUGE_LABEL[sg.tone] ?? '', tone: sg.tone || 'neutral', value: empty ? '0' : sg.value ?? String(counts[i]), showValue: true, onClick: onSegment ? () => onSegment(sg) : undefined }))));
+  return h('div', { role: 'group', 'aria-label': label ?? caption, className: cx('emcd-gauge', empty && 'emcd-gauge--empty', className), ...rest },
+    h('div', { className: 'emcd-gauge__arc' },
+      h('svg', { className: 'emcd-gauge__svg', viewBox: '0 0 306 161', 'aria-hidden': true, focusable: 'false' }, empty || !arcs.length ? h('path', { className: 'emcd-gauge__track emcd-gauge__track--round', d: arcPath(153, 153, 137, 0, 1) }) : arcs),
+      h('span', { className: 'emcd-gauge__center' }, h('span', { className: 'emcd-gauge__total' }, empty ? '—' : value), h('span', { className: 'emcd-gauge__caption' }, empty ? emptyCaption : caption))),
+    legend);
+}
+
+/** Chart axis (draft) — подписи осей графика рядом с Chart plot. position: left — ось Y основной серии (текст по правому краю), right — вторая ось Y (по левому краю),
+ *  bottom — ось X (подписи по краям и равномерно). labels — сверху вниз (Y) или слева направо (X); подпись Y центрирована на линии сетки. height — высота оси Y (как у Chart plot, по умолчанию 140).
+ *  Body/SM, text/tertiary, табличные цифры; единицы — у каждой подписи. Декоративна (aria-hidden): значения озвучивает график. */
+export function ChartAxis({ position = 'left', labels = [], height = 140, className, style, ...rest }) {
+  const y = position !== 'bottom'; const n = labels.length;
+  return h('div', { 'aria-hidden': true, className: cx('emcd-chart-axis', 'emcd-chart-axis--' + position, className), style: y ? { height, ...style } : style, ...rest },
+    labels.map((t, i) => h('span', { key: i, className: 'emcd-chart-axis__label', style: y ? { top: (n > 1 ? (i / (n - 1)) * 100 : 50) + '%' } : undefined }, t)));
+}
+
+/** Tooltip tour — подсказка онбординга (состав legacy base tooltip tour, 01.12): заголовок + крестик (showClose, onClose), текст, картинка (media — узел 120 по высоте; showMedia),
+ *  внизу точки шагов (Page indicator: step из total; showProgress) и «Далее» (Button Secondary S, onNext; на последнем шаге — doneLabel «Готово»).
+ *  «Шаг N из M» (showStep) и «Пропустить» (showSkip, onSkip) — по умолчанию выключены. placement: top — уголок снизу (подсказка над элементом) | bottom — уголок сверху.
+ *  tone: neutral | accent (бренд-подложка, «Далее» — Secondary). role=dialog с именем по заголовку; Esc — onSkip ?? onClose. */
+export function TooltipTour({ placement = 'top', tone = 'neutral', title, description, step = 1, total = 4, stepLabel, showStep = false, showSkip = false, skipLabel = 'Пропустить', onSkip,
+  showClose = true, onClose, closeLabel = 'Закрыть', showMedia = true, media, showProgress = true, nextLabel = 'Далее', doneLabel = 'Готово', onNext, className, ...rest }) {
+  const id = useId();
+  const last = Number(step) >= Number(total);
+  return h('div', { role: 'dialog', 'aria-labelledby': id + '-t', className: cx('emcd-tour', 'emcd-tour--' + placement, tone === 'accent' && 'emcd-tour--accent', className),
+    onKeyDown: (e) => { if (e.key === 'Escape') { const f = onSkip ?? onClose; if (f) { e.stopPropagation(); f(e); } } }, ...rest },
+  showStep && h('span', { className: 'emcd-tour__step' }, stepLabel ?? `Шаг ${step} из ${total}`),
+  h('div', { className: 'emcd-tour__header' }, h('p', { id: id + '-t', className: 'emcd-tour__title' }, title),
+    showClose && h(IconButton, { type: 'ghost', size: 's', label: closeLabel, className: 'emcd-tour__close', icon: CLOSE, onClick: onClose })),
+  description != null && h('p', { className: 'emcd-tour__desc' }, description),
+  showMedia && h('div', { className: 'emcd-tour__media' }, media),
+  h('div', { className: 'emcd-tour__footer' },
+    showProgress && h(PageIndicator, { count: total, selected: step, label: 'Шаг', className: 'emcd-tour__progress' }),
+    showSkip && !last && h(Button, { type: 'text', size: 's', label: skipLabel, onClick: onSkip }),
+    h('span', { className: 'emcd-tour__spacer' }),
+    h(Button, { type: 'secondary', size: 's', label: last ? doneLabel : nextLabel, onClick: onNext })),
+  TIP_ARROW);
+}
+
 export const components = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal,
   Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented,
   ListItem, Transaction, MenuItem, Menu, Select, PasswordField,
   Icon, Coin, CoinStack, AvatarGroup, NavItem, KeyValueRow, Search, SelectCompact, DateRangeField, DateCell, Calendar, DateRangePanel, PageIndicator, LegendSwatch, LegendItem, ChartMetric,
   TableHeaderCell, TableCell, TableRow, Table, PromoCard, Sidebar, ChartCrosshair, ChartTooltip, ChartPlot, ChartCard, TopBar, StatusSummary, PromoCarousel, ActionBar,
-  FloatingButton, TabBarItem, TabBar, Sheet };
+  FloatingButton, TabBarItem, TabBar, Sheet, ChartGauge, ChartAxis, TooltipTour };

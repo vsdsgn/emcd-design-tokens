@@ -86,3 +86,26 @@ export function placeTooltip(box, tip, xPct, yPct) {
   const top = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
   tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.visibility = 'visible';
 }
+
+// Chart gauge (02.12) — та же геометрия, что ChartGauge в packages/react/src/index.js: доли дуги (≥ 8 %), дуга через верх (f: 0 — слева, 1 — справа)
+export function gaugeShares(counts, min = 0.08) {
+  const total = counts.reduce((a, c) => a + c, 0);
+  if (!total) return counts.map(() => 0);
+  let sh = counts.map((c) => (c > 0 ? c / total : 0));
+  for (let k = 0; k < 4; k++) {
+    const small = sh.map((x) => x > 0 && x < min); const fixed = small.filter(Boolean).length * min;
+    const rest = sh.reduce((a, x, i) => a + (small[i] ? 0 : x), 0);
+    sh = sh.map((x, i) => (x <= 0 ? 0 : small[i] ? min : (x / rest) * (1 - fixed)));
+  }
+  return sh;
+}
+const arcPt = (cx, cy, r, f) => { const a = Math.PI * (1 - f); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+export const arcPath = (cx, cy, r, f0, f1) => { const [x0, y0] = arcPt(cx, cy, r, f0); const [x1, y1] = arcPt(cx, cy, r, f1); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+export function gaugeArcs(segments, empty) {
+  const counts = segments.map((sg) => (empty ? 0 : Math.max(0, Number(sg.count) || 0)));
+  const live = segments.map((sg, i) => [sg, i]).filter(([, i]) => counts[i] > 0);
+  const GAP = 10 / 180; const avail = 1 - GAP * Math.max(0, live.length - 1);
+  const shares = gaugeShares(live.map(([, i]) => counts[i]));
+  let f = 0;
+  return { counts, arcs: live.map(([sg, i], j) => { const f0 = f; const f1 = f + shares[j] * avail; f = f1 + GAP; return { key: i, tone: sg.tone || 'neutral', d: arcPath(153, 153, 137, f0, f1) }; }) };
+}

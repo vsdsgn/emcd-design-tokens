@@ -106,6 +106,7 @@
 - Vue: `<DsTableHeaderCell>`; Flutter: `DsTableHeaderCell`.
 - Props: `align`: start | end; `sort`: none | ascending | descending; `label`: string или слот; `showInfo`: boolean = false; `selectAll`: boolean = false; `focusRingInfo`: boolean = false.
 - Состояния (Skeleton, Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Сортировка (01.12): иконка — только у активной колонки (`sort` descending | ascending → `sort-line-down` / `sort-line-up`); у `none` — без иконки, клик по подписи сортирует. `selectAll` + `selectStatus` (off | on | indeterminate) + `onSelectAll` — Checkbox перед подписью; `showInfo` — «i» отдельной кнопкой после подписи (своя остановка Tab, `onInfo` / Vue `info` — открыть Tooltip, `infoLabel` — имя). `showFilter` — устарело (фильтр — в шапке блока).
 
 ## 14. Acceptance (2026-12-01)
 - `audit.plugin.js` — 0 замечаний.

@@ -1,0 +1,109 @@
+# Chart gauge — контракт (2026-12-01)
+
+Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
+Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
+
+## 1. Identity
+- Набор: `Chart gauge`. Status: draft. Level: organism.
+- Figma: Components, страница «Chart gauge» (`2617:2`), набор `2617:113`. Платформы: Web, Mobile web, iOS, Android.
+- Страница «Chart gauge» (раздел ОРГАНИЗМЫ), draft с 28.11; Type Value — 01.12 (как legacy bar widget circle). Вложены Legend item (Marker Bar Size M) и Badge.
+
+## 2. Intent
+- Полукольцо: распределение одного множества по 2–5 статусам с итогом в центре (Segments) или одно значение на шкале с порогами (Value).
+- Когда использовать: распределение устройств, воркеров, пулов по статусам с общим итогом (Monitoring «Устройства», «pool status»); одно значение риска (LTV) на шкале.
+- Когда нет: динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — список или Stacked bars; доли статусов строкой — Status bar.
+- Правило выбора варианта:
+  - Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям.
+  - State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», значения легенды 0.
+  - Легенда — Legend item со значением, 2 колонки (Show legend); клик по сегменту или пункту легенды — фильтр списка ниже.
+  - Сборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom не нужен). Ширина 306 по умолчанию; дуга растягивается.
+- Не делаем: цвета не из статусов; больше 5 сегментов; сегмент тоньше 8 % дуги; число без подписи (Caption).
+
+## 3. Anatomy
+- Segments: `gauge` — сегменты (векторы с обводкой 16, `status/danger|warning|success|neutral/solid`) и `center` (`value` Heading/XL `text/primary`, `caption` Body/MD `text/secondary`, зазор 4) → `legend` (зазор 24 между колонками, 8 между строками; отступ от дуги 16).
+- Value: `track` и `value` — дуги толщиной 14.5 (`control/track`, `status/success/solid`), `value` Display/MD `text/success`, `status` Badge S, `min` / `max` / `t1` / `t2` — Body/SM `text/tertiary`.
+- Вложено: `Legend item` ×8, `Badge` ×1.
+- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+
+## 4. States
+- Группа модели состояний (`docs/components.md`): нет у самого набора: данные, не контрол; пункты легенды — Legend item со своими состояниями.
+- State: Default · Empty (данных нет). Загрузка — Skeleton карточки (Chart card).
+
+## 5. Properties
+Оси (варианты):
+
+| Ось | Значения | По умолчанию |
+|---|---|---|
+| Type | Segments · Value | Segments |
+| State | Default · Empty | Default |
+
+Матрица полная: 4 вариантов.
+
+Свойства:
+
+| Свойство | Тип | По умолчанию | Привязано в вариантах |
+|---|---|---|---|
+| Value | текст | «20 561» | 2 из 4 |
+| Caption | текст | «Всего устройств» | 1 из 4 |
+| Show legend | булево | вкл | 2 из 4 |
+
+## 6. Content / slots
+- Value — итог числом с разделителем тысяч («20 561»); Caption — что считаем («Всего устройств»).
+- Длинная подпись легенды — многоточие (Legend item, до 160).
+- RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Дуга не зеркалится: шкала — слева направо от плохого к хорошему.
+
+## 7. Events
+- Клик по пункту легенды (или сегменту) — фильтр списка ниже (`onSegment`).
+
+## 8. Behavior
+- Смена данных — без анимации дуги (пока); «Уменьшить движение» не требуется.
+
+## 9. Accessibility
+- Segments — `role=group` с именем (Caption); легенда — список, значения словами. Value — `role=img` с именем «подпись, значение, статус».
+- Цвет не единственный носитель: у каждого сегмента — подпись и число в легенде.
+
+## 10. Tokens
+- `segment · Сбой`: обводка `status/danger/solid`.
+- `segment · Риск`: обводка `status/warning/solid`.
+- `segment · Норма`: обводка `status/success/solid`.
+- `segment · Выкл`: обводка `status/neutral/solid`.
+- `value`: заливка / цвет `status/success/solid`, `text/primary`, `text/success`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`, `type/heading/xl`.
+- `caption`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- `Legend item`: интервал `space/6`; maxw `size/legend-item/max`.
+- `track`: заливка / цвет `control/track`; обводка `control/track`.
+- `status`: заливка / цвет `status/success/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
+- `min`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `max`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `t1`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `t2`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- Значений без переменной: 27 (напр. `(root):gap=16`, `(root):w=306`, `segment · Сбой:sw=16`, `segment · Риск:sw=16`) — размеры слоёв зон и то, что перечислено в разделе 14.
+
+## 11. Platforms
+- Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
+- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
+
+## 12. Figma projection
+- Набор `Chart gauge`, вариантов 4 из 4; оси: Type, State.
+- Борда: шаблона v3 нет.
+- Описание: 1400 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Правила: Type (01.
+
+## 13. Code projection
+Код в репо: React `packages/react/src/index.js` (`ChartGauge`), Vue `packages/vue/src/DsChartGauge.vue`, CSS `claude-ds/components/ChartGauge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
+
+- Vue: `<DsChartGauge>`; Flutter: `DsChartGauge`.
+- Props: `type`: segments | value; `value`: string или слот; `caption`: string или слот; `showLegend`: boolean = true.
+- Состояния (Default, Empty) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине.
+
+## 14. Acceptance (2026-12-01)
+- `audit.plugin.js` — не прогонялся (draft).
+- `variables-check.plugin.js` — не прогонялся (draft).
+- `audit-parity.plugin.js` — не прогонялся (draft).
+- `npm run parity` — токены набора есть в репо или ждут Publish (`docs/parity-baseline.json`); сверка props с кодом продукта — по манифесту кода, когда он будет; код в репо проверяет `npm run test:code`.
+- Не проверено: набор draft: плагины и стенд не прогонялись; код (02.12) — SSR React / Vue и превью Light / Dark.
+
+## 15. Migration
+- Monitoring «Устройства», «pool status» (полукольцо статусов) → Type=Segments; legacy bar widget type=circle (LTV-риск) → Type=Value.
+
+Осталось доделать (после пакета правок beta 2026-11-13):
+- Перевести в beta: стенд, плагины; Value — пороги как свойства (сейчас текстовые слои).

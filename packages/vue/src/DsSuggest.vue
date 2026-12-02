@@ -29,6 +29,8 @@ const ICON = {
 </script>
 <template>
   <section v-if="shown" :class="['emcd-suggest', layout === 'strip' && 'emcd-suggest--strip', tone !== 'neutral' && `emcd-suggest--${tone}`, !close && 'emcd-suggest--no-close']">
+    <!-- Декор Expressive (01.12): обводка цвета тона + свечение снизу; в Base не рисуется -->
+    <span class="emcd-suggest__decor" aria-hidden="true"><span class="emcd-suggest__light" /></span>
     <span v-if="lead" class="emcd-suggest__leading">
       <slot name="leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle v-if="(ICON[tone] || ICON.neutral)[1]" cx="12" cy="12" r="9"/><path :d="(ICON[tone] || ICON.neutral)[0]"/></svg></slot>
     </span>
@@ -39,8 +41,8 @@ const ICON = {
         <slot />
       </div>
       <div v-if="primaryAction" class="emcd-suggest__actions">
-        <!-- Основная: на Neutral — Secondary, на Accent и тонах — Primary -->
-        <DsButton :type="tone === 'neutral' ? 'secondary' : 'primary'" size="s" :label="primaryLabel" @click="emit('primary')" />
+        <!-- Действие (26.11): Secondary S у всех тонов; Primary внутри Suggest не используем -->
+        <DsButton type="secondary" size="s" :label="primaryLabel" @click="emit('primary')" />
         <DsButton v-if="secondaryAction" type="tertiary-outline" size="s" :label="secondaryLabel" @click="emit('secondary')" />
       </div>
     </div>

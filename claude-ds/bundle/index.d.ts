@@ -509,7 +509,7 @@ export interface SuggestProps {
   showLeading?: boolean;
   /** Слот Leading: по умолчанию иконка тона; логотип продукта или Coin. */
   leading?: ReactNode;
-  /** Основная кнопка: на neutral — Secondary, на остальных тонах — Primary. */
+  /** Действие — Button Secondary S у всех тонов (26.11; Primary внутри Suggest не используем). Декор Expressive (обводка тона + свечение) — только при data-style="expressive". */
   primaryAction?: boolean;
   primaryLabel?: ReactNode;
   onPrimary?: () => void;
@@ -1038,6 +1038,8 @@ export interface TableHeaderCellProps {
   showFilter?: boolean;
   showInfo?: boolean;
   infoLabel?: string;
+  /** «i» — отдельная кнопка после подписи (своя остановка Tab): открыть Tooltip с пояснением. */
+  onInfo?: (e: unknown) => void;
   /** Checkbox «выбрать все» перед подписью — первая колонка таблицы с выбором строк (22.11). */
   selectAll?: boolean;
   /** off | on | indeterminate (выбрана часть строк). */
@@ -1426,3 +1428,73 @@ export declare function ActionBar(props: ActionBarProps): JSX.Element;
 export declare function FloatingButton(props: FloatingButtonProps): JSX.Element;
 export declare function TabBarItem(props: TabBarItemProps): JSX.Element;
 export declare function TabBar(props: TabBarProps): JSX.Element;
+
+// ───────────── Пачка 02.12 — структурные пункты синка 01.12 ─────────────
+export interface ChartGaugeSegment { tone: 'danger' | 'warning' | 'success' | 'neutral' | 'info'; label?: ReactNode; count: number; value?: ReactNode }
+export interface ChartGaugeProps {
+  /** segments — распределение по 2–5 статусам с итогом и легендой; value — одно значение на шкале (как legacy bar widget circle). */
+  type?: 'segments' | 'value';
+  /** empty — серая дуга, «—», «Нет данных», значения 0. */
+  state?: 'default' | 'empty';
+  /** От плохого к хорошему: danger → warning → success → neutral. Сегмент не меньше 8 % дуги. */
+  segments?: ChartGaugeSegment[];
+  /** Итог в центре (segments, Heading/XL) или значение (value, Display/MD цвета статуса). */
+  value?: ReactNode;
+  caption?: ReactNode;
+  showLegend?: boolean;
+  /** value: статус дуги, значения и Badge. */
+  tone?: 'success' | 'warning' | 'danger' | 'neutral';
+  /** value: заполнение 0–100. */
+  percent?: number;
+  /** value: подпись Badge S статуса («Низкий риск»). */
+  badge?: ReactNode;
+  /** value: подписи порогов [min, t1, t2, max] (Body/SM, text/tertiary). */
+  scale?: ReactNode[];
+  emptyCaption?: ReactNode;
+  label?: string;
+  /** Клик по пункту легенды — фильтр списка ниже. */
+  onSegment?: (segment: ChartGaugeSegment) => void;
+  className?: string;
+}
+export interface ChartAxisProps {
+  /** left — ось Y основной серии (по правому краю); right — вторая ось Y (по левому краю); bottom — ось X. */
+  position?: 'left' | 'right' | 'bottom';
+  /** Y — сверху вниз (по линиям сетки Chart plot); X — слева направо. С единицами («20 TH/s»). */
+  labels?: ReactNode[];
+  /** Высота оси Y — как у Chart plot. По умолчанию 140. */
+  height?: number | string;
+  className?: string;
+  style?: Record<string, unknown>;
+}
+export interface TooltipTourProps {
+  /** top — подсказка над элементом (уголок снизу); bottom — под элементом. */
+  placement?: 'top' | 'bottom';
+  tone?: 'neutral' | 'accent';
+  title: ReactNode;
+  description?: ReactNode;
+  /** Текущий шаг (с 1) и всего шагов — точки Page indicator и «Шаг N из M». */
+  step?: number;
+  total?: number;
+  stepLabel?: ReactNode;
+  /** «Шаг N из M» над заголовком. По умолчанию false (01.12, как legacy). */
+  showStep?: boolean;
+  /** «Пропустить» (Link S). По умолчанию false. */
+  showSkip?: boolean;
+  skipLabel?: string;
+  onSkip?: (e: unknown) => void;
+  showClose?: boolean;
+  onClose?: (e: unknown) => void;
+  closeLabel?: string;
+  /** Картинка 120 (radius/inner); содержимое — продукт. */
+  showMedia?: boolean;
+  media?: ReactNode;
+  showProgress?: boolean;
+  nextLabel?: string;
+  /** Подпись «Далее» на последнем шаге. */
+  doneLabel?: string;
+  onNext?: (e: unknown) => void;
+  className?: string;
+}
+export declare function ChartGauge(props: ChartGaugeProps): JSX.Element;
+export declare function ChartAxis(props: ChartAxisProps): JSX.Element;
+export declare function TooltipTour(props: TooltipTourProps): JSX.Element;

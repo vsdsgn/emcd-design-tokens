@@ -1,0 +1,53 @@
+<!-- Chart gauge (draft) — полукольцо. type: segments — распределение по 2–5 статусам (segments: [{ tone, label, count, value }], от плохого к хорошему) с итогом в центре (value, caption) и легендой в 2 колонки (showLegend; событие segment по пункту легенды);
+     value — одно значение на шкале (percent 0–100, tone, badge, scale — до 4 подписей порогов [min, t1, t2, max]). state: default | empty («—», emptyCaption, значения 0). Контракт: docs/components/chart-gauge.md -->
+<script setup>
+import { computed } from 'vue';
+import DsLegendItem from './DsLegendItem.vue';
+import DsBadge from './DsBadge.vue';
+import { arcPath, gaugeArcs } from './chart.js';
+const props = defineProps({
+  type: { type: String, default: 'segments' }, // segments | value
+  state: { type: String, default: 'default' }, // default | empty
+  segments: { type: Array, default: () => [] },
+  value: [String, Number],
+  caption: String,
+  showLegend: { type: Boolean, default: true },
+  tone: { type: String, default: 'success' },  // value: success | warning | danger | neutral
+  percent: { type: Number, default: 0 },
+  badge: String,
+  scale: { type: Array, default: () => [] },
+  emptyCaption: { type: String, default: 'Нет данных' },
+  interactive: Boolean,                         // пункты легенды — кнопки (событие segment)
+  label: String,
+});
+const emit = defineEmits(['segment']);
+const LABEL = { danger: 'Сбой', warning: 'Риск', success: 'Норма', neutral: 'Выкл', info: 'Инфо' };
+const empty = computed(() => props.state === 'empty');
+const model = computed(() => gaugeArcs(props.segments, empty.value));
+const p = computed(() => (empty.value ? 0 : Math.min(100, Math.max(0, Number(props.percent) || 0)) / 100));
+const track = arcPath(153, 153, 137, 0, 1);
+const vTrack = arcPath(153, 189, 138, 0, 1);
+const vArc = computed(() => arcPath(153, 189, 138, 0, Math.min(p.value, 0.9999)));
+</script>
+<template>
+  <div v-if="type === 'value'" role="img" :aria-label="label ?? [caption, value, badge].filter((x) => x != null).join(', ')" :class="['emcd-gauge', 'emcd-gauge--value', `emcd-gauge--${tone}`, empty && 'emcd-gauge--empty']">
+    <svg class="emcd-gauge__svg" viewBox="0 0 306 217" aria-hidden="true" focusable="false"><path class="emcd-gauge__track" :d="vTrack" /><path v-if="p > 0" class="emcd-gauge__value-arc" :d="vArc" /></svg>
+    <span v-if="scale[1] != null" class="emcd-gauge__tick emcd-gauge__tick--t1">{{ scale[1] }}</span><span v-if="scale[2] != null" class="emcd-gauge__tick emcd-gauge__tick--t2">{{ scale[2] }}</span>
+    <span class="emcd-gauge__center"><span class="emcd-gauge__number">{{ empty ? '—' : value }}</span><DsBadge v-if="!empty && badge != null" size="s" :tone="tone" :label="badge" /></span>
+    <span v-if="scale[0] != null" class="emcd-gauge__tick emcd-gauge__tick--min">{{ scale[0] }}</span><span v-if="scale[3] != null" class="emcd-gauge__tick emcd-gauge__tick--max">{{ scale[3] }}</span>
+  </div>
+  <div v-else role="group" :aria-label="label ?? caption" :class="['emcd-gauge', empty && 'emcd-gauge--empty']">
+    <div class="emcd-gauge__arc">
+      <svg class="emcd-gauge__svg" viewBox="0 0 306 161" aria-hidden="true" focusable="false">
+        <path v-if="empty || !model.arcs.length" class="emcd-gauge__track emcd-gauge__track--round" :d="track" />
+        <path v-for="a in model.arcs" v-else :key="a.key" :class="['emcd-gauge__segment', `emcd-gauge__segment--${a.tone}`]" :d="a.d" />
+      </svg>
+      <span class="emcd-gauge__center"><span class="emcd-gauge__total">{{ empty ? '—' : value }}</span><span class="emcd-gauge__caption">{{ empty ? emptyCaption : caption }}</span></span>
+    </div>
+    <ul v-if="showLegend && segments.length" class="emcd-gauge__legend" :style="{ gridTemplateRows: `repeat(${Math.ceil(segments.length / 2)}, auto)` }">
+      <li v-for="(sg, i) in segments" :key="i">
+        <DsLegendItem :label="sg.label ?? LABEL[sg.tone] ?? ''" :tone="sg.tone || 'neutral'" :value="empty ? '0' : sg.value ?? String(model.counts[i])" show-value :interactive="interactive" @click="interactive && emit('segment', sg)" />
+      </li>
+    </ul>
+  </div>
+</template>

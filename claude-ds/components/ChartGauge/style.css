@@ -1,0 +1,38 @@
+/* Chart gauge — 🟠 draft (Figma «🟠 Chart gauge»: Type Segments · Value × State Default · Empty). Полукольцо 306 (растягивается по ширине, SVG viewBox).
+   Segments: сегменты status/…/solid, линия 16, скруглённые концы, зазор 10°, сегмент ≥ 8 % дуги; центр — итог Heading/XL + подпись Body/MD text/secondary;
+   легенда — Legend item с маркером Bar Size M и значением, 2 колонки (зазор 24 / 8), отступ от дуги 16.
+   Value (как legacy bar widget circle): трек control/track 14, дуга status/…/solid (без скругления), значение Display/MD цвета статуса, Badge S статуса, пороги Body/SM text/tertiary по краям.
+   Empty: серая дуга control/track, «—» (Value — text/tertiary), «Нет данных», значения 0. */
+.emcd-gauge { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16, 16px); width: 100%; max-width: 306px; min-width: 0; color: var(--text-primary); }
+.emcd-gauge__arc { position: relative; }
+.emcd-gauge__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.emcd-gauge__svg path { fill: none; }
+.emcd-gauge__track { stroke: var(--control-track); stroke-width: 14; }
+.emcd-gauge__track--round { stroke-width: 16; stroke-linecap: round; }
+.emcd-gauge__segment { stroke-width: 16; stroke-linecap: round; stroke: var(--status-neutral-solid); }
+.emcd-gauge__segment--neutral { stroke: var(--status-neutral-solid); }
+.emcd-gauge__segment--danger { stroke: var(--status-danger-solid); }
+.emcd-gauge__segment--warning { stroke: var(--status-warning-solid); }
+.emcd-gauge__segment--success { stroke: var(--status-success-solid); }
+.emcd-gauge__segment--info { stroke: var(--status-info-solid); }
+.emcd-gauge__center { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--space-4, 4px); max-width: 60%; text-align: center; }
+.emcd-gauge__total { font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-gauge__caption { color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-gauge__legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; /* по колонкам: Сбой, Риск | Норма, Выкл */ gap: var(--space-8, 8px) var(--space-24, 24px); margin: 0; padding: 0; list-style: none; }
+.emcd-gauge__legend > li { display: flex; min-width: 0; }
+/* Type=Value: 306 × 217 — дуга (центр 153 / 189, радиус 138), значение и Badge в центре, пороги: min / max — у концов дуги снизу, t1 / t2 — над дугой */
+.emcd-gauge--value { --tone: var(--status-success-solid); --tone-text: var(--text-success); position: relative; display: block; height: auto; aspect-ratio: 306 / 217; }
+.emcd-gauge--value .emcd-gauge__svg { position: absolute; inset: 0; height: 100%; }
+.emcd-gauge__value-arc { stroke: var(--tone); stroke-width: 14; }
+.emcd-gauge--value.emcd-gauge--success { --tone: var(--status-success-solid); --tone-text: var(--text-success); }
+.emcd-gauge--value.emcd-gauge--danger { --tone: var(--status-danger-solid); --tone-text: var(--text-danger); }
+.emcd-gauge--value.emcd-gauge--warning { --tone: var(--status-warning-solid); --tone-text: var(--text-warning); }
+.emcd-gauge--value.emcd-gauge--neutral { --tone: var(--status-neutral-solid); --tone-text: var(--text-primary); }
+.emcd-gauge--value .emcd-gauge__center { bottom: auto; top: 59.4%; gap: var(--space-8, 8px); }
+.emcd-gauge__number { color: var(--tone-text); font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-gauge--empty .emcd-gauge__number { color: var(--text-tertiary); }
+.emcd-gauge__tick { position: absolute; color: var(--text-tertiary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-gauge__tick--min { left: 0; bottom: 1.8%; }
+.emcd-gauge__tick--max { right: 0; bottom: 1.8%; }
+.emcd-gauge__tick--t1 { left: 22.9%; top: 17%; }
+.emcd-gauge__tick--t2 { left: 67%; top: 17%; }
