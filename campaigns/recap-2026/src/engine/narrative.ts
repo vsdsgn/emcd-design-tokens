@@ -20,88 +20,92 @@ export const SCENE_DEFS: Record<SceneId, SceneDef> = {
 };
 
 export interface Stat { label: string; value: string; unit?: string; hint?: string; count?: number; decimals?: number }
-export interface SceneContent { headline: string; body?: string; kicker?: string; hero?: Stat; stats: Stat[]; footnote?: string; empty?: string }
+export interface CoinLine { coin: string; value: string }
+/**
+ * One idea per scene: a hero number, a short headline, at most 2 small facts.
+ * Methodology and caveats go to `info` (shown behind an ⓘ), never inline.
+ */
+export interface SceneContent { headline: string; body?: string; kicker?: string; hero?: Stat; stats: Stat[]; coins?: { lines: CoinLine[]; more: number }; info?: string; footnote?: string; empty?: string }
+
+const yrs = (days: number) => { const y = days / 365; return y >= 1 ? `${y < 2 ? y.toFixed(1) : Math.floor(y)} years` : `${Math.max(1, Math.round(days / 30))} months`; };
+const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MOCK_USD: Record<string, number> = { BTC: 94000, LTC: 96, DOGE: 0.21, KAS: 0.09 };
 
 export function sceneContent(id: SceneId, ins: Insight, override?: { headline?: string; body?: string }): SceneContent {
   const d = ins.d, a = d.algos[d.primary], def = SCENE_DEFS[id];
-  const soFar = d.isSimulation ? 'Full-year SIMULATION' : `Your 2026 so far · data to ${fmtDate(d.periodEnd)}`;
-  let c: SceneContent = { headline: def.headline, body: def.body, stats: [] };
+  const subs = (d.subaccounts ?? 1) > 1 ? `${d.subaccounts} subaccounts` : null;
+  const algos = d.algos.length;
+  const c: SceneContent = { headline: def.headline, body: def.body, stats: [] };
   switch (id) {
     case 'genesis':
-      c.kicker = ins.lifecycle === 'never_mined' ? 'EMCD Mining · 2026' : soFar;
+      c.kicker = d.isSimulation ? 'Mining 2026 · simulation' : 'Your 2026 so far';
       if (ins.lifecycle === 'never_mined') c.body = 'Your story begins here.';
+      c.info = d.isSimulation ? 'Full-year simulation with mock data.' : `Data up to ${fmtDate(d.periodEnd)}. Figures are illustrative (prototype).`;
       break;
     case 'onboarding':
-      c.stats = [{ label: 'Step 1', value: 'Create a worker' }, { label: 'Step 2', value: 'Point your ASIC to EMCD' }, { label: 'Step 3', value: 'Watch your first hash land' }];
-      c.footnote = 'No personal recap is shown — there is no mining history on this account.';
+      c.stats = [{ label: 'Step 1', value: 'Add a worker' }, { label: 'Step 2', value: 'Point your ASIC to EMCD' }];
+      c.info = 'No mining history on this account, so there is no personal recap.';
       break;
     case 'journey': {
       const since = d.miningStartedAt!;
-      const newcomer = ins.lifecycle === 'new';
-      c.kicker = newcomer ? 'Your first chapter' : `With EMCD since ${monthName(toDate(since).getUTCMonth())} ${toDate(since).getUTCFullYear()}`;
-      c.hero = { label: 'Active days in 2026', value: String(d.accountActiveDays ?? '—'), count: d.accountActiveDays ?? undefined, unit: 'days' };
-      c.body = newcomer ? `Your first hash landed on ${fmtDate(since)}. These are your first marks.` : `${(d.tenureDays! / 365).toFixed(1)} years of mining with EMCD. This year alone you were active on ${d.accountActiveDays} of ${d.periodDays} days.`;
-      c.stats = [{ label: 'First hash', value: fmtDate(since) }, { label: 'Days with EMCD', value: fmtNum(d.tenureDays ?? 0) }];
-      if (ins.lifecycle === 'dormant' && a) c.body = `You mined on ${d.accountActiveDays} days this year — your last confirmed activity was ${fmtDate(lastActive(ins) ?? d.periodEnd)}.`;
+      c.kicker = ins.lifecycle === 'new' ? 'Your first chapter' : `${yrs(d.tenureDays ?? 0)} with EMCD`;
+      c.hero = { label: 'active days in 2026', value: String(d.accountActiveDays ?? '—'), count: d.accountActiveDays ?? undefined };
+      c.body = ins.lifecycle === 'new' ? `First hash on ${fmtDate(since, false)}.` : `Since ${MONTH_FULL[toDate(since).getUTCMonth()]} ${toDate(since).getUTCFullYear()}${subs ? `, across ${subs}` : ''}.`;
+      if (ins.lifecycle === 'dormant') c.body = `Last active ${fmtDate(lastActive(ins) ?? d.periodEnd, false)}.`;
+      c.info = `Active day = at least one algorithm confirmed hashing that day.${subs ? ` All ${subs} combined.` : ''} Days without data are not counted.`;
       break;
     }
     case 'rewards': {
-      const r = d.rewards;
-      c.kicker = 'Accrued rewards, by coin';
-      c.hero = r[0] ? { label: `${r[0].coin} accrued in 2026`, value: fmtNum(r[0].amount, r[0].decimals), count: r[0].amount, decimals: r[0].decimals, unit: r[0].coin } : undefined;
-      c.stats = [
-        ...r.slice(1).map(x => ({ label: `${x.coin} accrued`, value: fmtNum(x.amount, x.decimals), unit: x.coin })),
-        ...d.payouts.slice(0, 2).map(p => ({ label: `${p.coin} payouts`, value: String(p.count), unit: 'payouts', hint: `${fmtNum(p.amount, p.decimals)} ${p.coin} paid out` })),
-        ...(r[0] ? [{ label: 'Best month', value: monthName(r[0].bestMonth), hint: `${fmtNum(r[0].bestMonthAmount, r[0].decimals)} ${r[0].coin}` }] : []),
-      ];
-      if (d.fiat) c.stats.push({ label: 'Approx. value', value: `$${fmtNum(d.fiat.amount)}`, hint: 'MOCK rate' });
-      c.footnote = `Accruals, not net profit; payouts are counted separately. Coins are never summed.${d.fiat ? ` Fiat: ${d.fiat.method}, rate date ${fmtDate(d.fiat.rate_date)}.` : ''}`;
+      const usd = (coin: string, amt: number) => amt * (MOCK_USD[coin] ?? 0);
+      const r = [...d.rewards].sort((x, y) => usd(y.coin, y.amount) - usd(x.coin, x.amount));
+      if (r.length === 1) c.hero = { label: 'mined in 2026', value: fmtNum(r[0].amount, r[0].decimals), count: r[0].amount, decimals: r[0].decimals, unit: r[0].coin };
+      else if (r.length > 1) { c.coins = { lines: r.slice(0, 3).map(x => ({ coin: x.coin, value: fmtNum(x.amount, x.decimals) })), more: Math.max(0, r.length - 3) }; c.kicker = `${r.length} coins mined`; }
+      if (r[0] && r.length === 1) c.stats = [{ label: 'Best month', value: MONTH_FULL[r[0].bestMonth] }];
+      c.info = `Accrued rewards, not net profit. Payouts are counted separately${d.payouts[0] ? ` (${d.payouts[0].count} ${d.payouts[0].coin} payouts)` : ''}. Coins are never added together.${d.fiat ? ` Approx. $${fmtNum(d.fiat.amount)} at a MOCK rate on ${fmtDate(d.fiat.rate_date)}.` : ''}`;
       break;
     }
     case 'scale': {
       if (!a) break;
       const avg = fmtHash(a.average, a.series.unit), peak = fmtHash(a.peak?.value ?? null, a.series.unit);
-      c.kicker = `${a.series.algorithm} · ${a.series.coins.join(' + ')}`;
-      const declining = (a.growth ?? 0) < -0.05;
-      if (ins.lifecycle === 'dormant' || declining) c.headline = 'Look what you built.';
-      c.hero = a.growth != null && a.growth > 0.05 && !declining
-        ? { label: 'Hashrate growth, first vs last 30 active days', value: `+${Math.round(a.growth * 100)}`, count: Math.round(a.growth * 100), unit: '%' }
-        : { label: `Average ${a.series.algorithm} hashrate`, value: avg.value, unit: avg.unit };
-      c.stats = [
-        { label: 'Average', value: avg.value, unit: avg.unit },
-        { label: 'Peak day', value: peak.value, unit: peak.unit, hint: a.peak ? fmtDate(a.peak.date, false) : undefined },
-        ...(a.startAvg && a.endAvg ? [{ label: 'Start → now', value: `${fmtHash(a.startAvg, a.series.unit).value} → ${fmtHash(a.endAvg, a.series.unit).value}`, unit: fmtHash(a.endAvg, a.series.unit).unit }] : []),
-        ...(d.workersPeak ? [{ label: 'Peak active workers', value: fmtNum(d.workersPeak) }] : []),
-      ];
-      c.footnote = `Weekly towers = average daily ${a.series.algorithm} hashrate. Algorithms are never added together. Workers ≠ physical devices.${d.algos.length > 1 ? ' Switch algorithm in the summary.' : ''}`;
+      const growing = a.growth != null && a.growth > 0.05;
+      if (ins.lifecycle === 'dormant' || (a.growth ?? 0) < -0.05) c.headline = 'Look what you built.';
+      c.kicker = algos > 1 ? `${a.series.algorithm} · 1 of ${algos} algorithms` : a.series.coins.join(' + ');
+      c.hero = growing ? { label: 'hashrate growth', value: `+${Math.round(a.growth! * 100)}`, count: Math.round(a.growth! * 100), unit: '%' } : { label: 'average hashrate', value: avg.value, unit: avg.unit };
+      c.stats = growing && a.startAvg && a.endAvg
+        ? [{ label: 'From → to', value: `${fmtHash(a.startAvg, a.series.unit).value} → ${fmtHash(a.endAvg, a.series.unit).value}`, unit: fmtHash(a.endAvg, a.series.unit).unit }]
+        : [{ label: 'Peak', value: peak.value, unit: peak.unit }];
+      if (subs) c.stats.push({ label: 'Across', value: subs });
+      else if (d.workersPeak) c.stats.push({ label: 'Peak workers', value: fmtNum(d.workersPeak) });
+      c.info = `${a.series.algorithm} only: different algorithms are never added together${algos > 1 ? ' (switch algorithm in “View all results”)' : ''}. Growth compares your first and last 30 active days. Peak ${peak.value} ${peak.unit}${a.peak ? ` on ${fmtDate(a.peak.date, false)}` : ''}. Workers are not physical devices.`;
       break;
     }
     case 'consistency': {
       if (!a) break;
-      c.kicker = `${a.series.algorithm} activity calendar`;
-      c.hero = { label: 'Active days', value: String(a.activeDays), count: a.activeDays, unit: 'days' };
-      c.stats = [{ label: 'Longest streak', value: String(a.longestStreak.length), unit: 'days' }, { label: 'Confirmed pauses', value: String(a.inactiveDays), unit: 'days' }];
-      if (a.missingDays) c.stats.push({ label: 'No data', value: String(a.missingDays), unit: 'days', hint: 'not counted as active or paused' });
-      c.footnote = `Colour & height = your own daily ${a.series.algorithm} hashrate vs your ${a.normMethod === 'p95' ? '95th-percentile day' : 'best day (fallback: few data points)'}. Not a comparison with other miners. Active days ≠ uptime.`;
+      c.hero = { label: 'active days', value: String(a.activeDays), count: a.activeDays };
+      c.stats = [{ label: 'Longest streak', value: String(a.longestStreak.length), unit: 'days' }];
+      c.info = `Each square is a day of ${a.series.algorithm}. Brightness and height compare the day with your own typical day (${a.normMethod === 'p95' ? '95th percentile' : 'best day'}), not with other miners. ${a.inactiveDays} confirmed pauses${a.missingDays ? `, ${a.missingDays} days without data (not counted)` : ''}. Active days are not uptime.`;
       break;
     }
     case 'best': {
       const b = ins.best; if (!b) break;
       c.headline = b.title; c.kicker = 'Your best moment';
-      c.hero = { label: b.kind === 'referrals' ? 'Miners joined' : b.kind === 'streak' ? 'Days in a row' : 'Daily hashrate', value: b.value, unit: b.unit };
-      c.body = b.caption;
+      c.hero = { label: b.kind === 'referrals' ? 'miners joined' : b.kind === 'streak' ? 'days in a row' : 'in one day', value: b.value, unit: b.kind === 'referrals' || b.kind === 'streak' ? undefined : b.unit };
+      c.body = b.date ? fmtDate(b.date) : undefined;
+      c.info = b.caption;
       break;
     }
     case 'dna': {
       const arch = ins.recap.archetype;
       if (!arch) {
         c.headline = 'My Mining Journey'; c.kicker = 'Your digital artifact';
-        c.body = ins.lifecycle === 'unknown' ? 'Part of your telemetry is missing, so we don’t assign an archetype. Your sculpture is drawn from the data we can confirm.' : 'Your sculpture is drawn from your confirmed data.';
+        c.body = 'Drawn from the data we can confirm.';
+        c.info = ins.lifecycle === 'unknown' ? 'Part of the telemetry is missing, so no archetype is assigned.' : 'Not enough history for an archetype yet.';
       } else {
         const A = ARCHETYPES[arch.id];
-        c.kicker = arch.override ? 'Mining DNA · DESIGN OVERRIDE (not data-assigned)' : 'Your Mining DNA';
+        c.kicker = arch.override ? 'Mining DNA · design override' : 'Your Mining DNA';
         c.headline = A.name; c.body = A.line;
-        c.stats = arch.evidence.map(e => ({ label: 'Proof', value: e }));
+        c.stats = arch.evidence.slice(0, 2).map(e => ({ label: 'Proof', value: e }));
+        c.info = 'Assigned from your data by provisional rules (to be confirmed by EMCD analytics).';
       }
       break;
     }

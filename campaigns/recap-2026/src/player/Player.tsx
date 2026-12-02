@@ -181,7 +181,7 @@ export function Player(props: PlayerProps) {
         onShare={() => { setShare(true); track('recap_share_previewed', { story_id: id }); }} onSummary={() => setSummary(true)}
         onReplay={() => setIndex(0)} onDone={exit}
         onCta={() => { track('recap_cta_clicked', { cta_type: insight.recap.primary_cta?.type ?? 'none', user_segment: insight.lifecycle }); setToast(`MOCK destination → ${insight.recap.primary_cta?.destination}`); }}
-        posterSlot={<PosterFrame insight={insight} fields={fields} />} />
+        posterSlot={<PosterFrame insight={insight} fields={fields} />} renderMode={renderMode} />
       <nav className="player__nav" aria-label="Story navigation">
         <button className="navbtn" onClick={prev} disabled={index === 0}>Back</button>
         <span className="navcount">{index + 1}/{scenes.length}</span>
@@ -201,7 +201,7 @@ function PosterFrame({ insight, fields }: { insight: Insight; fields: ReturnType
       <div className="poster__year" aria-hidden="true">2026</div>
       <div className="poster__foot">
         {fields.archetype && <div className="poster__arch"><small>Mining DNA</small><b>{fields.archetype}</b>{insight.recap.archetype?.override && <em>Design override</em>}</div>}
-        <dl className="poster__ach">{fields.achievements.map(a => <div key={a.id}><dd><span className="num">{a.value}</span><small>{a.unit === '%' ? '%' : ' ' + a.unit}</small></dd><dt>{a.label}</dt></div>)}</dl>
+        <dl className="poster__ach">{fields.achievements.slice(0, 4).map(a => <div key={a.id}><dd><span className="num">{a.value}</span><small>{a.unit === '%' ? '%' : ' ' + a.unit}</small></dd><dt>{a.label}</dt></div>)}</dl>
         <p className="poster__tag">Every hash leaves a mark.</p>
       </div>
     </div>

@@ -341,3 +341,22 @@ table.spec th, table.spec td { text-align: left; vertical-align: top; padding: 6
 .player__stage { position: absolute; inset: 0; background: #000; }
 .is-reduced .render img { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .render img { animation: none !important; } }
+
+/* compact copy: one hero, ≤ 2 facts, caveats behind ⓘ */
+.kicker { display: flex; align-items: center; gap: 8px; }
+.align--center .kicker { justify-content: center; }
+.info { width: 20px; height: 20px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: transparent; color: var(--muted); font: 600 11px/1 var(--font); font-style: italic; display: inline-grid; place-items: center; padding: 0; pointer-events: auto; }
+.info[aria-expanded=true] { background: var(--ink); color: var(--bg); }
+.infobox { margin: 0; font-size: 13px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 80%, transparent); background: color-mix(in srgb, var(--bg) 80%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 12px; padding: 10px 12px; backdrop-filter: blur(19px); max-width: 34em; }
+.scene__copy { gap: calc(8px * var(--sp)); }
+.stats { grid-template-columns: repeat(2, minmax(0, max-content)); gap: 8px 28px; margin-top: 2px; }
+.stat { border-top: 0; padding-top: 0; }
+.stat dd { font-size: calc(clamp(16px, 4.4cqw, 20px) * var(--fs)); }
+.hero__label { margin-top: 2px; }
+.coins { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.coins li { display: flex; align-items: baseline; gap: 8px; font-weight: calc(var(--fw) - 100); line-height: 1; letter-spacing: -0.03em; font-size: calc(clamp(30px, min(10cqw, 6cqh), 64px) * var(--fs)); }
+.coins li.is-lead { font-size: calc(clamp(40px, min(14cqw, 8.5cqh), 96px) * var(--fs)); }
+.coins li small { font-size: .34em; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.coins__more { font-size: 14px !important; letter-spacing: 0 !important; margin-top: 4px; }
+.next__row { gap: 6px 20px; }
+.proofs li { font-size: calc(14px * var(--fs)); color: color-mix(in srgb, var(--ink) 85%, transparent); }
