@@ -6,7 +6,7 @@ import type { ShareSettings, StudioPreset } from '../studio/config';
 import { CONCEPTS } from '../creative/concepts';
 import { createLink, drawPoster, FORMATS, listLinks, NEVER_PUBLIC, revokeLink, shareFields, type PublicLink } from '../engine/share';
 import { track } from '../engine/narrative';
-import { lookFor } from './Player';
+import { lookFor, renderFor } from './Player';
 
 export const FONT = '"Roobert PRO", Inter, system-ui, sans-serif';
 const STEPS = ['Poster', 'Customize', 'Privacy', 'Export'] as const;
@@ -23,10 +23,17 @@ export function ShareSheet({ preset, insight, engine, onClose, onLanding, onPres
   const fields = useMemo(() => shareFields(insight, s), [insight, s]);
   useEffect(() => { onPreset?.({ ...preset, share: s }); }, [s]);
 
-  const render = () => {
+  const render = async () => {
     const F = FORMATS[s.format];
     let visual: HTMLCanvasElement | null = null;
     try { if (engine && s.composition !== 'calendar') visual = engine.capture(Math.round(F.w / 2), Math.round(F.h / 2)); } catch { visual = null; }
+    if (visual && look.params.three.backdrop === 'render') {
+      // composite: hero render underneath, the live matter screen-blended on top (same as on screen)
+      const img = new Image(); img.src = renderFor(s.composition === 'fingerprint' ? 'dna' : 'poster');
+      try { await img.decode(); const c = document.createElement('canvas'); c.width = visual.width; c.height = visual.height; const g = c.getContext('2d')!;
+        const sc = Math.max(c.width / img.width, c.height / img.height); g.drawImage(img, (c.width - img.width * sc) / 2, 0, img.width * sc, img.height * sc);
+        g.globalCompositeOperation = 'screen'; g.drawImage(visual, 0, 0); visual = c; } catch { /* keep canvas only */ }
+    }
     const cv = drawPoster(insight, s, CONCEPTS[look.concept.id], visual, FONT);
     setImg(cv.toDataURL('image/png'));
   };

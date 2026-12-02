@@ -327,3 +327,16 @@ table.spec th, table.spec td { text-align: left; vertical-align: top; padding: 6
   .insp__body { overflow: visible; }
   .tabs { position: sticky; top: 0; z-index: 3; background: var(--s-1); }
 }
+
+/* hero render layer (Cinematic / backdrop: render) */
+.render { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.render img { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; object-position: 50% 0%; transform-origin: 50% 30%; }
+.render img.is-in { animation: rin 1s var(--ease) both, kb 26s linear both; }
+.render img.is-out { animation: rout .9s var(--ease) both; }
+@keyframes rin { from { opacity: 0; } }
+@keyframes rout { to { opacity: 0; } }
+@keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.12) translateY(1.5%); } }
+@container (min-aspect-ratio: 5/4) { .render img { object-fit: contain; object-position: 100% 50%; inset: 0; width: 100%; height: 100%; } }
+.player__canvas.is-screen { mix-blend-mode: screen; }
+.is-reduced .render img { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .render img { animation: none !important; } }

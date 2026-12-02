@@ -81,6 +81,13 @@ The concepts differ in metaphor, formation timing, materials, light, camera, typ
 
 **Bloom.** Its threshold is high when a backdrop is on. Only particles and glow bloom; the metal stays black, as in the renders.
 
+### Round 3 — renders (H — Cinematic)
+The procedural brand objects didn't reach brand quality (see `docs/LESSONS.md` L-054). The `.blend` sources live on the corporate Google Drive (Asics, Farm, coin stacks, spotlight, Awards…).
+- **Blender** (`bpy` 4.2) runs in this environment. What's missing is a way to get the files here: they are 100–500 MB, and the Drive connector returns file content into the conversation context, which can't hold files that size. Direct Drive download is blocked here. Next step: a Remote Control folder on a computer that has Drive for desktop.
+- Meanwhile there are 9 hero renders, one per scene. They were generated with gpt-image in Figma (file "Recap 2026 — 3D backgrounds (gpt-image)"), with prompts written from the EMCD render language. They live in `public/renders/*.jpg`.
+- `backdrop: 'render'` puts the scene render under the WebGL canvas. The canvas is screen-blended, so the particles add light on top of the render. The render slowly pushes in and cross-fades between scenes; the motion turns off under reduced motion. On wide screens the render is contained on the right.
+- Share PNG: the render and the live matter are composited the same way.
+
 Scenes can mix concepts. In Story, set the visual component per scene, or use the "Mix" preset.
 
 ## Data contract (proposed — not an existing API)

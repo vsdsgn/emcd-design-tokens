@@ -477,10 +477,11 @@ export class CreativeEngine {
     this.looks.b.lerp(bTarget, k); this.looks.c.lerp(new THREE.Color(cm2), k);
     const bu = this.bgMat.uniforms;
     bu.uA.value.copy(this.looks.bg); bu.uB.value.copy(this.looks.b); bu.uC.value.copy(this.looks.c); bu.uInk.value.set(light ? '#000000' : '#ffffff');
-    bu.uPreset.value = PRESET_IDX[S.preset]; bu.uTime.value = this.time; bu.uNoise.value = S.noise; bu.uDist.value = S.distortion; bu.uFlow.value = S.flow; bu.uSpeed.value = reduced ? 0 : S.speed;
+    const renderMode = T.backdrop === 'render';
+    bu.uPreset.value = renderMode ? 9 : PRESET_IDX[S.preset]; if (renderMode) bu.uA.value.set('#000000'); bu.uTime.value = this.time; bu.uNoise.value = S.noise; bu.uDist.value = S.distortion; bu.uFlow.value = S.flow; bu.uSpeed.value = reduced ? 0 : S.speed;
     bu.uTurb.value = S.turbulence; bu.uGlow.value = S.glow; bu.uFreq.value = S.frequency; bu.uAmp.value = S.amplitude; bu.uSeed.value = S.seed; bu.uLight.value = light ? 1 : 0;
     this.bloom.enabled = !light && S.glow > 0.02 && this.quality !== 'low';
-    this.bloom.strength = S.glow * 0.7; this.bloom.threshold = T.backdrop !== 'none' ? 0.82 : 0.5; this.bloom.radius = 0.38;
+    this.bloom.strength = S.glow * 0.7; this.bloom.threshold = T.backdrop !== 'none' && T.backdrop !== 'render' ? 0.82 : 0.5; this.bloom.radius = 0.38;
 
     const sculptNow = this.toId === 'sculpture' ? e : this.fromId === 'sculpture' ? 1 - e : 0;
     this.looks.part += (T.particles * (sculptNow > 0.5 && T.sculpture > 0.7 ? 0.55 : 1) - this.looks.part) * k;
@@ -512,10 +513,10 @@ export class CreativeEngine {
       const fr = this.currentFrame; const s = fr ? Math.max(0.7, Math.min(2.6, Math.max(fr.size[0], fr.size[1]) / 24)) : 1;
       this.backdrop.position.copy(this.camTarget); this.backdrop.scale.setScalar(s);
       this.backdrop.rotation.y = Math.atan2(this.camPos.x - this.camTarget.x, this.camPos.z - this.camTarget.z);
-      this.backdrop.visible = T.backdrop !== 'none';
+      this.backdrop.visible = T.backdrop !== 'none' && T.backdrop !== 'render';
       const dist = this.camPos.distanceTo(this.camTarget);
       const fogCol = this.looks.bg.clone();
-      if (T.backdrop !== 'none') { if (!(this.scene.fog instanceof THREE.Fog)) this.scene.fog = new THREE.Fog(fogCol, 1, 2); const f = this.scene.fog as THREE.Fog; f.color.copy(fogCol); f.near = dist * 1.05; f.far = dist * (1.9 + T.backdropDepth * 2.2); }
+      if (T.backdrop !== 'none' && T.backdrop !== 'render') { if (!(this.scene.fog instanceof THREE.Fog)) this.scene.fog = new THREE.Fog(fogCol, 1, 2); const f = this.scene.fog as THREE.Fog; f.color.copy(fogCol); f.near = dist * 1.05; f.far = dist * (1.9 + T.backdropDepth * 2.2); }
       else this.scene.fog = null;
       const hv = (kind: string) => (this.toId === kind ? e : 0) + (this.fromId === kind ? 1 - e : 0);
       const pv = hv('pedestal'), mv = hv('machine');

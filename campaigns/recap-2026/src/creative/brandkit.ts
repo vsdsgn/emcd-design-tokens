@@ -117,11 +117,11 @@ export function makeText(text: string, M: BrandMats, size = 3, depth = 1.1, mat?
 }
 
 // ---------- backdrops (behind the matter, follow the camera target)
-export type BackdropId = 'none' | 'farm' | 'studio' | 'vault' | 'void';
+export type BackdropId = 'render' | 'none' | 'farm' | 'studio' | 'vault' | 'void';
 
 export function makeBackdrop(id: BackdropId, M: BrandMats, light: boolean, glow: THREE.Material, detail = 1): THREE.Group {
   const g = new THREE.Group(); g.name = 'backdrop:' + id;
-  if (id === 'none') return g;
+  if (id === 'none' || id === 'render') return g;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), M.floor); floor.position.y = -9; g.add(floor);
   if (id === 'farm') {
     // two receding rows of miners, fans glowing — the aisle of a mining hall

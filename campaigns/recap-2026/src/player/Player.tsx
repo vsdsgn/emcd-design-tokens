@@ -141,13 +141,15 @@ export function Player(props: PlayerProps) {
     ['--dur' as any]: reduced ? '0ms' : '640ms',
   };
   const fields = shareFields(insight, preset.share);
+  const renderMode = look.params.three.backdrop === 'render';
 
   return (
     <div className={`player ${ground.light ? 'is-light' : 'is-dark'} concept--${look.concept.id} ${reduced ? 'is-reduced' : ''}`} style={style} ref={root} tabIndex={0} onKeyDown={onKey}
       onTouchStart={e => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={e => { const t0 = touch.current; if (!t0) return; const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next() : prev()); touch.current = null; }}
       aria-label="EMCD Mining 2026 recap">
-      <div className="player__canvas" ref={host} />
+      {renderMode && <RenderLayer src={renderFor(id)} />}
+      <div className={`player__canvas ${renderMode ? 'is-screen' : ''}`} ref={host} />
       {fallback && <div className="player__fallback" role="status"><span>Static mode — {fallback}</span></div>}
       <div className="player__progress" role="progressbar" aria-valuemin={1} aria-valuemax={scenes.length} aria-valuenow={index + 1} aria-label={`Story ${index + 1} of ${scenes.length}`}>
         {scenes.map((s, i) => <button key={s + i} className={`seg ${i < index ? 'is-done' : i === index ? 'is-on' : ''}`} onClick={() => setIndex(i)} aria-label={`Go to ${SCENE_DEFS[s].title}`}><i /></button>)}
@@ -203,4 +205,18 @@ export function heroTextFor(id: SceneId, ins: Insight): string {
   if (!h) return '2026';
   const v = h.value + (h.unit === '%' ? '%' : '');
   return v.replace(/[^0-9%+\-.,]/g, '').slice(0, 9) || '2026';
+}
+
+/** Per-scene hero renders (gpt-image, EMCD render language) — stand-ins for Blender renders of the team's .blend sources. */
+export const RENDERS: Record<string, string> = { genesis: 'genesis', onboarding: 'genesis', journey: 'journey', rewards: 'rewards', scale: 'scale', consistency: 'consistency', best: 'best', dna: 'dna', poster: 'poster', next: 'next' };
+export const renderFor = (id: string) => `renders/${RENDERS[id] ?? 'genesis'}.jpg`;
+
+function RenderLayer({ src }: { src: string }) {
+  const [layers, setLayers] = useState<Array<{ src: string; key: number }>>([{ src, key: 0 }]);
+  useEffect(() => { setLayers(l => (l[l.length - 1].src === src ? l : [...l.slice(-1), { src, key: Date.now() }])); }, [src]);
+  return (
+    <div className="render" aria-hidden="true">
+      {layers.map((l, i) => <img key={l.key} src={l.src} alt="" className={i === layers.length - 1 ? 'is-in' : 'is-out'} onAnimationEnd={() => i < layers.length - 1 && setLayers(x => x.slice(-1))} />)}
+    </div>
+  );
 }
