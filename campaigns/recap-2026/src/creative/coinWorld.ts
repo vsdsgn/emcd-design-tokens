@@ -18,7 +18,7 @@ import { cellOf } from './formations';
 import coinLoUrl from '../assets/models/coin_lo.stl?url';
 import coinHiUrl from '../assets/models/coin_hi.stl?url';
 import asicUrl from '../assets/models/asic.glb?url';
-// Scene props exported from the team's .blend sources on Stefan's Mac (see docs/RULES.md §2): trophy (best), spotlight (poster), hashboard (dna).
+// Scene props exported from the team's .blend sources on Stefan's Mac (see docs/RULES.md §2): trophy (best), wallet (rewards), lock (consistency), bull (scale), card (poster).
 // Any glb dropped into assets/models/props/ is picked up by name; a missing prop simply isn't shown.
 const PROP_URLS = import.meta.glob('../assets/models/props/*.glb', { query: '?url', import: 'default', eager: true }) as Record<string, string>; // hero ASIC from EMCD Miners/Farm-light.blend, fan = separate node
 import { mulberry32, toDate } from '../data/rng';
@@ -223,7 +223,7 @@ export class CoinWorld {
         }
         // rewards come out of the machine: the hero ASIC stands behind the arc of monthly stacks
         const units = this.bodies ? this.hiddenUnits().map((u, i) => i === 0 ? { p: new THREE.Vector3(0, 2.4, -10), yaw: 0, s: 4 } : u) : undefined;
-        shot = { slots, target: new THREE.Vector3(0, 1.6, -1), cam: new THREE.Vector3(0.5, 5.5, 24), ...(units ? { units, heroUnit: true } : {}) };
+        shot = { slots, target: new THREE.Vector3(0, 1.6, -1), cam: new THREE.Vector3(0.5, 5.5, 24), ...(units ? { units, heroUnit: true } : {}), props: [{ name: 'wallet', p: new THREE.Vector3(0, 0, 2.2), s: 2.6, yaw: 0 }] };
         break;
       }
       case 'scale': {
@@ -235,8 +235,8 @@ export class CoinWorld {
           const wk = a?.weekly ?? []; const wmax = Math.max(1e-9, ...wk.map(v => v ?? 0)); let used = 0;
           for (let w = 0; w < 53; w++) { const n = Math.round(((wk[w] ?? 0) / wmax) * 12); const th = (w / 53) * Math.PI * 2; const R = 3.4;
             for (let k = 0; k < n && used < this.N; k++, used++) put(used, new THREE.Vector3(Math.cos(th) * R, T * 0.5 + k * T * 1.02, Math.sin(th) * R), new THREE.Quaternion().setFromAxisAngle(UP, k * 0.9 + w), 0.62, w > 40 ? 1 : 0); }
-          const top = Math.max(2, y);
-          shot = { slots, units, target: new THREE.Vector3(0, top * 0.72, 0), cam: new THREE.Vector3(4, top * 0.3, 10 + top * 1.25), spin: true };
+          const top = Math.max(2, y + (this.props.has('bull') ? 1.25 : 0));
+          shot = { slots, units, target: new THREE.Vector3(0, top * 0.72, 0), cam: new THREE.Vector3(4, top * 0.3, 10 + top * 1.25), spin: true, props: [{ name: 'bull', p: new THREE.Vector3(0, y, 0), s: 1.7, yaw: -0.4 }] };
           break;
         }
         // weekly stacks in a row receding into depth: a skyline of growth
@@ -265,8 +265,8 @@ export class CoinWorld {
         shot = id === 'best' && peakDay >= 0
           ? (() => { const [cx, cz] = cellOf(peakDay, 'halves'); const t = new THREE.Vector3(cx * 1.08, 0.4, cz * 1.08);
               // the record day: the violet column, a trophy beside it (when exported)
-              return { slots, target: t, cam: t.clone().add(new THREE.Vector3(3.2, 3.4, 6.5)), props: [{ name: 'trophy', p: t.clone().add(new THREE.Vector3(-1.5, -0.4, 0.4)), s: 1.6, yaw: 0.45 }] }; })()
-          : { slots, target: new THREE.Vector3(0, 0, 0), cam: new THREE.Vector3(5, 17, 17) };
+              return { slots, target: t, cam: t.clone().add(new THREE.Vector3(3.2, 3.4, 6.5)), props: [{ name: 'trophy', p: t.clone().add(new THREE.Vector3(0.8, -0.4, 0.35)), s: 1.05, yaw: 0.46 }] }; })()
+          : { slots, target: new THREE.Vector3(0, 0, 0), cam: new THREE.Vector3(5, 17, 17), props: [{ name: 'lock', p: new THREE.Vector3(0, 1.2, 2), s: 2.5, yaw: -0.3 }] };
         break;
       }
       case 'dna': {
@@ -278,7 +278,7 @@ export class CoinWorld {
             put(i * 2 + s, p, qEdge(-a2 + Math.PI / 2), 0.7, s ? 1 : (i % 15 === 0 ? 2 : 0)); }
           if (i % 6 === 0) for (let k = 1; k < 4; k++) { const p = new THREE.Vector3(Math.cos(th) * 1.25 * (1 - k / 2), y, Math.sin(th) * 1.25 * (1 - k / 2)); put(n * 2 + i * 3 + k, p, qFlat(), 0.32, 1); }
         }
-        shot = { slots, target: new THREE.Vector3(0, 5.0, 0), cam: new THREE.Vector3(0, 6.5, 13), spin: true, plinth: 1, props: [{ name: 'hashboard', p: new THREE.Vector3(0, 0, -2.6), s: 4.5, yaw: 0 }] };
+        shot = { slots, target: new THREE.Vector3(0, 5.0, 0), cam: new THREE.Vector3(0, 6.5, 13), spin: true, plinth: 1 };
         break;
       }
       case 'poster': {
@@ -286,7 +286,7 @@ export class CoinWorld {
         const r0 = d.rewards[0]; const mm = r0 ? r0.monthly : new Array(12).fill(0); const max = Math.max(1e-12, ...mm); let used = 0;
         for (let m = 0; m < 12; m++) { const n = Math.round((mm[m] / max) * 10); const th = Math.PI * (0.15 + 0.7 * (m / 11)); const base = new THREE.Vector3(Math.cos(th) * 5, 0, -Math.sin(th) * 5);
           for (let k = 0; k < n; k++, used++) put(used, base.clone().setY(T * 0.5 + k * T * 1.02), new THREE.Quaternion().setFromAxisAngle(UP, k), 0.8, 0); }
-        shot = { slots, target: new THREE.Vector3(0, 1.6, 0), cam: new THREE.Vector3(0.6, 2.6, 10), hero: { p: new THREE.Vector3(0, 1.95, 0), s: 2.6 }, plinth: 1, spin: true, props: [{ name: 'spotlight', p: new THREE.Vector3(-2.6, 0, -1.5), s: 3.2, yaw: 0.7 }] };
+        shot = { slots, target: new THREE.Vector3(0, 1.6, 0), cam: new THREE.Vector3(0.6, 2.6, 10), hero: { p: new THREE.Vector3(0, 1.95, 0), s: 2.6 }, plinth: 1, spin: true, props: [{ name: 'card', p: new THREE.Vector3(-2.5, 0, -1.4), s: 2.6, yaw: 0.55 }] };
         break;
       }
       case 'next': {
