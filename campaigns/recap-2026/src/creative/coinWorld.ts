@@ -97,7 +97,7 @@ export class CoinWorld {
 
     const r = mulberry32(2026); this.order = new Float32Array(this.N).map(() => r());
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(host); this.resize();
-    this.load();
+    this.load().catch(e => console.error('[CoinWorld] load failed', e));
     const loop = () => { this.raf = requestAnimationFrame(loop); this.frame(); }; loop();
   }
 
@@ -111,7 +111,10 @@ export class CoinWorld {
       m.computeBoundingBox(); const s2 = m.boundingBox!.getSize(new THREE.Vector3()); const k = 1 / Math.max(s2.x, s2.z); m.scale(k, k, k);
       this.T = s2.y * k; return m;
     };
-    const [lo, hi, gl] = await Promise.all([loader.loadAsync(coinLoUrl), loader.loadAsync(coinHiUrl), new GLTFLoader().loadAsync(asicUrl).catch(() => null)]);
+    // models are inlined as data: URLs; decode them directly — the artifact sandbox may block fetch() of data: URLs (CSP connect-src)
+    const gl0 = new GLTFLoader();
+    const parseGlb = async (url: string) => { try { return await gl0.parseAsync(await bytes(url), ''); } catch (e) { console.error('[CoinWorld] glb failed', e); return null; } };
+    const [lo, hi, gl] = await Promise.all([bytes(coinLoUrl).then(b => loader.parse(b)), bytes(coinHiUrl).then(b => loader.parse(b)), parseGlb(asicUrl)]);
     if (gl) {
       // graphite body that catches the key + violet rim; fans glow violet from inside the shroud
       const bodyM = new THREE.MeshPhysicalMaterial({ color: '#3a3a44', metalness: 0.8, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.3 });
@@ -126,10 +129,9 @@ export class CoinWorld {
       for (const m of [this.bodies, this.fans]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.scene.add(m); }
       this.scene.add(this.fanGlow);
     }
-    const gltf = new GLTFLoader();
     await Promise.all(Object.entries(PROP_URLS).map(async ([path, url]) => {
       const name = path.split('/').pop()!.replace(/\.glb$/, '');
-      const g = await gltf.loadAsync(url).catch(() => null); if (!g) return;
+      const g = await parseGlb(url); if (!g) return;
       // normalise: longest side 1, base on y = 0, centred in x/z
       const box = new THREE.Box3().setFromObject(g.scene), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
       const k = 1 / Math.max(size.x, size.y, size.z); g.scene.position.set(-c.x * k, -box.min.y * k, -c.z * k); g.scene.scale.setScalar(k);
@@ -402,6 +404,10 @@ export class CoinWorld {
   dispose() { cancelAnimationFrame(this.raf); this.ro.disconnect(); this.composer.dispose(); this.renderer.dispose(); this.renderer.domElement.remove(); }
 }
 
+async function bytes(url: string): Promise<ArrayBuffer> {
+  if (url.startsWith('data:')) { const b64 = url.slice(url.indexOf(',') + 1); const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
+  return (await fetch(url)).arrayBuffer();
+}
 function cloneSlot(s: Slot): Slot { return { p: s.p.clone(), q: s.q.clone(), s: s.s, tint: s.tint }; }
 function cloneUnit(u: Unit): Unit { return { p: u.p.clone(), yaw: u.yaw, s: u.s }; }
 export { toDate };

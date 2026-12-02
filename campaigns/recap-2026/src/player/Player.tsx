@@ -150,7 +150,7 @@ export function Player(props: PlayerProps) {
   const renderMode = look.params.three.backdrop === 'render' || worldMode;
   // Render stage (H — Cinematic): animated hero renders + designed cuts, its own WebGL context
   useEffect(() => {
-    if (worldMode && !world.current && stageHost.current) { try { if (stage.current) { stage.current.dispose(); stage.current = null; } world.current = new CoinWorld(stageHost.current); world.current.setInsight(insight); world.current.show(id, true); } catch { world.current = null; } }
+    if (worldMode && !world.current && stageHost.current) { try { if (stage.current) { stage.current.dispose(); stage.current = null; } world.current = new CoinWorld(stageHost.current); world.current.setInsight(insight); world.current.show(id, true); (window as any).__world = world.current; } catch (e) { console.error('[Player] CoinWorld failed', e); world.current = null; } }
     if (!worldMode && world.current) { world.current.dispose(); world.current = null; }
     if (renderMode && !worldMode && !stage.current && stageHost.current) { try { stage.current = new RenderStage(stageHost.current, renderFor); stage.current.show(id, { instant: true }); } catch { stage.current = null; } }
     if (!renderMode && stage.current) { stage.current.dispose(); stage.current = null; }
