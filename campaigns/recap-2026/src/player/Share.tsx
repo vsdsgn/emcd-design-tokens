@@ -11,7 +11,7 @@ import { lookFor, renderFor } from './Player';
 export const FONT = '"Roobert PRO", Inter, system-ui, sans-serif';
 const STEPS = ['Poster', 'Customize', 'Privacy', 'Export'] as const;
 
-export function ShareSheet({ preset, insight, engine, onClose, onLanding, onPreset }: { preset: StudioPreset; insight: Insight; engine: CreativeEngine | null; onClose: () => void; onLanding?: (url: string) => void; onPreset?: (p: StudioPreset) => void }) {
+export function ShareSheet({ preset, insight, engine, stage, onClose, onLanding, onPreset }: { preset: StudioPreset; insight: Insight; engine: CreativeEngine | null; stage?: import('../creative/renderStage').RenderStage | null; onClose: () => void; onLanding?: (url: string) => void; onPreset?: (p: StudioPreset) => void }) {
   const [s, setS] = useState<ShareSettings>(preset.share);
   const [step, setStep] = useState(0);
   const [img, setImg] = useState<string | null>(null);
@@ -27,7 +27,8 @@ export function ShareSheet({ preset, insight, engine, onClose, onLanding, onPres
     const F = FORMATS[s.format];
     let visual: HTMLCanvasElement | null = null;
     try { if (engine && s.composition !== 'calendar') visual = engine.capture(Math.round(F.w / 2), Math.round(F.h / 2)); } catch { visual = null; }
-    if (visual && look.params.three.backdrop === 'render') {
+    if (stage && look.params.three.backdrop === 'render' && s.composition !== 'calendar') { try { visual = stage.capture(Math.round(F.w / 2), Math.round(F.h / 2)); } catch { /* keep */ } }
+    else if (visual && look.params.three.backdrop === 'render') {
       // composite: hero render underneath, the live matter screen-blended on top (same as on screen)
       const img = new Image(); img.src = renderFor(s.composition === 'fingerprint' ? 'dna' : 'poster');
       try { await img.decode(); const c = document.createElement('canvas'); c.width = visual.width; c.height = visual.height; const g = c.getContext('2d')!;

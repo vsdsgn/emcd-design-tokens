@@ -34,7 +34,7 @@ export function StoryPanel(p: PanelProps & { onJump: (id: SceneId) => void }) {
         <Group title={`Scene · ${def.title}`} note={`Emotion: ${def.emotion}. ${p.insight.stories.includes(p.scene) ? 'Available for this dataset.' : 'Skipped for this dataset (no reliable data).'}`}>
           {def.optional ? <Toggle label="Include scene (optional)" value={sc.enabled} onChange={v => setScene({ enabled: v })} /> : <p className="muted">Core scene — always shown when data allows.</p>}
           <Select label="Visual component (concept)" value={(sc.concept ?? 'base') as any} options={[['base', `Base (${CONCEPTS[p.preset.base].letter})`], ...CONCEPT_LIST.map(c => [c, `${CONCEPTS[c].letter} · ${CONCEPTS[c].name}`])] as any} onChange={(v: string) => setScene({ concept: v === 'base' ? null : (v as ConceptId) })} />
-          <Select label="Transition into scene" value={(sc.transition ?? 'concept') as any} options={[['concept', 'Concept default'], 'morph', 'sweep', 'burst', 'fade', 'cut'] as any} onChange={(v: string) => setScene({ transition: v === 'concept' ? null : (v as any) })} />
+          <Select label="Transition into scene" value={(sc.transition ?? 'concept') as any} options={[['concept', 'Concept default'], 'auto', 'zoom', 'light', 'liquid', 'blinds', 'morph', 'sweep', 'burst', 'fade', 'cut'] as any} onChange={(v: string) => setScene({ transition: v === 'concept' ? null : (v as any) })} />
           <Text label="Headline override" value={sc.headline ?? ''} placeholder={def.headline} onChange={v => setScene({ headline: v || undefined })} />
           <Text label="Body override" value={sc.body ?? ''} placeholder={def.body ?? '(data-driven)'} onChange={v => setScene({ body: v || undefined })} multiline />
           <p className="muted">Formation sequence: {(CONCEPTS[p.concept].formations[p.scene] ?? []).map(f => `${f.f} @${f.at}s`).join(' → ')}</p>
@@ -65,6 +65,12 @@ export function ThreeDPanel(p: PanelProps) {
         <Slider label="Backdrop depth (fog distance)" value={t.backdropDepth} min={0.2} max={2.5} onChange={v => s({ backdropDepth: v })} />
         <Select label="Machine glow" value={t.glow} options={[['amber', 'Amber (ASIC render)'], ['violet', 'Violet 500'], ['lime', 'Lime (super-accent)']]} onChange={v => s({ glow: v })} />
       </Group>
+      {t.backdrop === 'render' && (
+        <Group title="Render stage" note="Animates the renders themselves: a camera move per shot, a specular glint over the metal; cuts are set in Motion → Transition (Auto = a designed cut per scene pair).">
+          <Slider label="Camera move amount" value={t.rotation} min={0} max={2} onChange={v => s({ rotation: v })} />
+          <Slider label="Specular glint" value={p.preset.params[p.concept].shader.glow} min={0} max={1.5} onChange={v => setParam(p, 'shader', { glow: v })} />
+        </Group>
+      )}
       <Group title="Layers" note="Opacity of each matter layer in this concept.">
         <Slider label="Particles" value={t.particles} min={0} max={1} onChange={v => s({ particles: v })} />
         <Slider label="Day modules" value={t.modules} min={0} max={1} onChange={v => s({ modules: v })} />
@@ -144,7 +150,7 @@ export function MotionPanel(p: PanelProps) {
     <div className="panel">
       <EditingNote p={p} />
       <Group title="Transitions" note="Scrub, play/pause and replay live in the timeline under the preview.">
-        <Select label="Transition type" value={t.transition} options={[['morph', 'Morph'], ['sweep', 'Sweep (by date)'], ['burst', 'Burst'], ['fade', 'Fade'], ['cut', 'Cut']]} onChange={v => s({ transition: v })} />
+        <Select label="Transition type" value={t.transition} options={[['auto', 'Auto — designed cut per scene pair (renders)'], ['zoom', 'Fly-through zoom (renders)'], ['light', 'Light seam (renders)'], ['liquid', 'Liquid metal (renders)'], ['blinds', 'Flipping plates (renders)'], ['morph', 'Morph'], ['sweep', 'Sweep (by date)'], ['burst', 'Burst'], ['fade', 'Fade'], ['cut', 'Cut']]} onChange={v => s({ transition: v })} />
         <Select label="Easing" value={t.easing} options={[['standard', 'DS standard (0.2,0,0,1)'], ['out', 'DS out (0,0,.58,1)'], ['inOut', 'In-out cubic'], ['expo', 'Expo out'], ['back', 'Back out'], ['linear', 'Linear']]} onChange={v => s({ easing: v })} />
         <Slider label="Duration" value={t.duration} min={0.3} max={5} unit="s" onChange={v => s({ duration: v })} />
         <Slider label="Delay" value={t.delay} min={0} max={2} unit="s" onChange={v => s({ delay: v })} />

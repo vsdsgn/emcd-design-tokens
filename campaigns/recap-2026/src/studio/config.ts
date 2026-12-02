@@ -33,6 +33,8 @@ export function builtinPresets(): StudioPreset[] {
 }
 
 const KEY = 'emcd-recap-studio-v1';
+// bump when built-in concept defaults change: saved copies of built-ins are then dropped (custom presets are kept)
+const DEFAULTS_VERSION = 4;
 export function loadState(): { presets: StudioPreset[]; activeId: string } {
   const builtins = builtinPresets();
   try {
@@ -41,14 +43,15 @@ export function loadState(): { presets: StudioPreset[]; activeId: string } {
       const s = JSON.parse(raw);
       const user = (s.presets as unknown[]).map(p => validatePreset(p).preset).filter(Boolean) as StudioPreset[];
       const saved = new Map(user.map(p => [p.id, p]));
-      const merged = [...builtins.map(b => saved.get(b.id) ?? b), ...user.filter(p => !p.id.startsWith('builtin-'))];
+      const keepBuiltins = s.ver === DEFAULTS_VERSION;
+      const merged = [...builtins.map(b => (keepBuiltins && saved.get(b.id)) || b), ...user.filter(p => !p.id.startsWith('builtin-'))];
       return { presets: merged, activeId: merged.some(p => p.id === s.activeId) ? s.activeId : builtins[0].id };
     }
   } catch { /* storage unavailable → defaults */ }
   return { presets: builtins, activeId: builtins[0].id };
 }
 export function saveState(presets: StudioPreset[], activeId: string) {
-  try { localStorage.setItem(KEY, JSON.stringify({ presets, activeId })); return true; } catch { return false; }
+  try { localStorage.setItem(KEY, JSON.stringify({ ver: DEFAULTS_VERSION, presets, activeId })); return true; } catch { return false; }
 }
 
 /** Validate untrusted JSON: known keys only, numbers clamped, enums checked, defaults filled. */
@@ -65,7 +68,7 @@ export function validatePreset(input: unknown): { preset: StudioPreset | null; e
     const sc = o.scenes.filter((s: any) => s && ALL_SCENES.includes(s.id) && !seen.has(s.id) && seen.add(s.id)).map((s: any) => ({
       id: s.id, enabled: s.enabled !== false, concept: CONCEPT_LIST.includes(s.concept) ? s.concept : null,
       headline: typeof s.headline === 'string' ? s.headline.slice(0, 140) : undefined, body: typeof s.body === 'string' ? s.body.slice(0, 280) : undefined,
-      transition: ['morph', 'sweep', 'burst', 'fade', 'cut'].includes(s.transition) ? s.transition : null,
+      transition: ['morph', 'sweep', 'burst', 'fade', 'cut', 'auto', 'zoom', 'light', 'liquid', 'blinds'].includes(s.transition) ? s.transition : null,
     }));
     ALL_SCENES.forEach(id => { if (!seen.has(id)) { sc.push({ id, enabled: true, concept: null }); errors.push(`scene ${id} missing → added`); } });
     p.scenes = sc;

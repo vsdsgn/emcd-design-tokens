@@ -2,6 +2,7 @@
 // User controls pacing (no financial data under a timer); autoplay only for the short intro.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CreativeEngine, type Quality } from '../creative/engine';
+import { RenderStage } from '../creative/renderStage';
 import { CONCEPTS, type ConceptParams } from '../creative/concepts';
 import type { Insight, SceneId } from '../engine/personalization';
 import { ARCHETYPES } from '../engine/personalization';
@@ -41,6 +42,8 @@ export function Player(props: PlayerProps) {
   const host = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const eng = useRef<CreativeEngine | null>(null);
+  const stageHost = useRef<HTMLDivElement>(null);
+  const stage = useRef<RenderStage | null>(null);
   const [fallback, setFallback] = useState<string | null>(null);
   const scenes = useMemo(() => playableScenes(preset, insight), [preset, insight]);
   const [own, setOwn] = useState(0);
@@ -142,13 +145,22 @@ export function Player(props: PlayerProps) {
   };
   const fields = shareFields(insight, preset.share);
   const renderMode = look.params.three.backdrop === 'render';
+  // Render stage (H — Cinematic): animated hero renders + designed cuts, its own WebGL context
+  useEffect(() => {
+    if (renderMode && !stage.current && stageHost.current) { try { stage.current = new RenderStage(stageHost.current, renderFor); stage.current.show(id, { instant: true }); } catch { stage.current = null; } }
+    if (!renderMode && stage.current) { stage.current.dispose(); stage.current = null; }
+    eng.current?.setActive(!(renderMode && look.params.three.particles <= 0.01));
+  }, [renderMode, look.params.three.particles]);
+  useEffect(() => () => { stage.current?.dispose(); stage.current = null; }, []);
+  useEffect(() => { const t = look.params.motion.transition; stage.current?.show(id, { transition: (['zoom', 'light', 'liquid', 'blinds', 'fade', 'cut'].includes(t) ? t : 'auto') as any }); }, [id]);
+  useEffect(() => { if (stage.current) Object.assign(stage.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, glint: look.params.shader.glow, reduced, paused: isPaused, scrub: props.scrub ?? null, moveAmount: look.params.three.rotation }); });
 
   return (
     <div className={`player ${ground.light ? 'is-light' : 'is-dark'} concept--${look.concept.id} ${reduced ? 'is-reduced' : ''}`} style={style} ref={root} tabIndex={0} onKeyDown={onKey}
       onTouchStart={e => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={e => { const t0 = touch.current; if (!t0) return; const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next() : prev()); touch.current = null; }}
       aria-label="EMCD Mining 2026 recap">
-      {renderMode && <RenderLayer src={renderFor(id)} />}
+      <div className="player__stage" ref={stageHost} hidden={!renderMode} />
       <div className={`player__canvas ${renderMode ? 'is-screen' : ''}`} ref={host} />
       {fallback && <div className="player__fallback" role="status"><span>Static mode — {fallback}</span></div>}
       <div className="player__progress" role="progressbar" aria-valuemin={1} aria-valuemax={scenes.length} aria-valuenow={index + 1} aria-label={`Story ${index + 1} of ${scenes.length}`}>
@@ -175,7 +187,7 @@ export function Player(props: PlayerProps) {
         <span className="navcount">{index + 1}/{scenes.length}</span>
         <button className="navbtn navbtn--next" onClick={next} disabled={index === scenes.length - 1}>Next</button>
       </nav>
-      {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
+      {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} stage={stage.current} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
       {summary && <Summary insight={insight} preset={preset} onClose={() => setSummary(false)} />}
       {toast && <div className="toast" role="status" onAnimationEnd={() => setToast(null)}>{toast}</div>}
     </div>
@@ -211,12 +223,3 @@ export function heroTextFor(id: SceneId, ins: Insight): string {
 export const RENDERS: Record<string, string> = { genesis: 'genesis', onboarding: 'genesis', journey: 'journey', rewards: 'rewards', scale: 'scale', consistency: 'consistency', best: 'best', dna: 'dna', poster: 'poster', next: 'next' };
 export const renderFor = (id: string) => `renders/${RENDERS[id] ?? 'genesis'}.jpg`;
 
-function RenderLayer({ src }: { src: string }) {
-  const [layers, setLayers] = useState<Array<{ src: string; key: number }>>([{ src, key: 0 }]);
-  useEffect(() => { setLayers(l => (l[l.length - 1].src === src ? l : [...l.slice(-1), { src, key: Date.now() }])); }, [src]);
-  return (
-    <div className="render" aria-hidden="true">
-      {layers.map((l, i) => <img key={l.key} src={l.src} alt="" className={i === layers.length - 1 ? 'is-in' : 'is-out'} onAnimationEnd={() => i < layers.length - 1 && setLayers(x => x.slice(-1))} />)}
-    </div>
-  );
-}

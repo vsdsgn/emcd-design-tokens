@@ -7,7 +7,7 @@ import type { SceneId } from '../engine/personalization';
 export type ConceptId = 'cinematic' | 'flow' | 'build' | 'dna' | 'signal' | 'machine' | 'monument' | 'mint';
 export type MaterialId = 'anodised' | 'silver' | 'glass' | 'violet-glass' | 'ceramic';
 export type Easing = 'standard' | 'out' | 'inOut' | 'expo' | 'back' | 'linear';
-export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut';
+export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut' | 'auto' | 'zoom' | 'light' | 'liquid' | 'blinds';
 
 export interface ThreeParams {
   sculptGeometry: 'auto' | ArchetypeId | 'journey';
@@ -73,14 +73,14 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
   cinematic: {
     id: 'cinematic', letter: 'H', name: 'Cinematic', emotion: 'Premium recognition',
     metaphor: 'NEW: every scene is a hero render in the EMCD 3D language; your data moves through it as light',
-    description: 'A full-bleed render per scene, in the brand’s own render language: the ASIC with an amber glow, the mining-hall aisle, black knurled coin stacks, the hashboard tower, a skyline of days, one violet pillar for the record day, the DNA sculpture, a medallion, stairs to 2027. The renders move slowly (push-in, cross-fade), and the day particles drift over them as light. The renders are generated with gpt-image and kept in Figma; they stand in for Blender renders from the team’s .blend sources.',
+    description: 'A full-bleed render per scene, in the brand’s own render language: the ASIC with an amber glow, the mining-hall aisle, black knurled coin stacks, the hashboard tower, a skyline of days, one violet pillar for the record day, the DNA sculpture, a medallion, stairs to 2027. Nothing is laid over the renders: they move by themselves (each shot has its own camera move and a specular glint over the metal), and every cut is a designed transition: a fly-through into the focal point, a light seam, liquid metal, or flipping plates. The renders are generated with gpt-image and kept in Figma; they stand in for Blender renders from the team’s .blend sources.',
     ground: { bg: '#000000', ink: '#ffffff', muted: 'rgba(255,255,255,.6)', light: false },
     palette: { levels: ['#262626', '#4e228e', '#7a38db', '#ac65fb', '#ecdbff'], missing: '#4d4d4d', outside: '#1a1a1a', accent: '#8f42ff', highlight: '#ffffff', dust: '#351664' },
     formations: story(),
     defaults: {
-      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'render', backdropDepth: 1, glow: 'violet', material: 'silver', color: '#d9d9de', accentColor: '#8f42ff', roughness: 0.2, metalness: 1, transmission: 0, emission: 0, keyLight: 2, rimLight: 2, envLight: 0.8, shadows: 0, cameraAngle: 0, cameraTilt: 0, fov: 36, distance: 1, depth: 1, scale: 1, rotation: 1, particleDensity: 16, particles: 0.55, modules: 0, sculpture: 0, moduleShape: 'auto', calendarLayout: 'auto' },
-      shader: { preset: 'none', noise: 0.12, distortion: 0, flow: 0.6, speed: 0.4, turbulence: 0.2, glow: 0.6, frequency: 0.25, amplitude: 0.3, colorMap: 'violet', seed: 1, particleShape: 'glow', additive: true, particleSize: 0.75 },
-      motion: { ...baseMotion, transition: 'morph', choreography: 'static', easing: 'standard', stagger: 0.4, duration: 2.2 },
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'render', backdropDepth: 1, glow: 'violet', material: 'silver', color: '#d9d9de', accentColor: '#8f42ff', roughness: 0.2, metalness: 1, transmission: 0, emission: 0, keyLight: 2, rimLight: 2, envLight: 0.8, shadows: 0, cameraAngle: 0, cameraTilt: 0, fov: 36, distance: 1, depth: 1, scale: 1, rotation: 1, particleDensity: 8, particles: 0, modules: 0, sculpture: 0, moduleShape: 'auto', calendarLayout: 'auto' },
+      shader: { preset: 'none', noise: 0.12, distortion: 0, flow: 0.6, speed: 0.4, turbulence: 0.2, glow: 0.5, frequency: 0.25, amplitude: 0.3, colorMap: 'violet', seed: 1, particleShape: 'glow', additive: true, particleSize: 0.75 },
+      motion: { ...baseMotion, transition: 'auto', choreography: 'static', easing: 'standard', stagger: 0.4, duration: 1.6 },
       layout: { ...baseLayout, weight: 500 },
     },
     moodboard: [

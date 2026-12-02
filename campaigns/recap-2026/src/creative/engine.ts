@@ -409,9 +409,12 @@ export class CreativeEngine {
     set('mFrom', from.mod.pos); set('mTo', to.mod.pos); set('dFrom', from.mod.dim); set('dTo', to.mod.dim); set('kFrom', from.mod.col); set('kTo', to.mod.col);
   }
 
+  active = true;
+  setActive(v: boolean) { this.active = v; this.renderer.domElement.style.visibility = v ? 'visible' : 'hidden'; }
   private loop() {
     if (this.disposed) return;
     this.raf = requestAnimationFrame(this.loop);
+    if (!this.active) { this.clock.getDelta(); return; }
     const dt = Math.min(0.1, this.clock.getDelta());
     this.frameMs = this.frameMs * 0.95 + dt * 1000 * 0.05;
     this.stats.fps = Math.round(1000 / Math.max(1, this.frameMs));

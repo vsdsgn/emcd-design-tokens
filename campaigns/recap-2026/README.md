@@ -85,6 +85,14 @@ The concepts differ in metaphor, formation timing, materials, light, camera, typ
 The procedural brand objects didn't reach brand quality (see `docs/LESSONS.md` L-054). The `.blend` sources live on the corporate Google Drive (Asics, Farm, coin stacks, spotlight, Awards…).
 - **Blender** (`bpy` 4.2) runs in this environment. What's missing is a way to get the files here: they are 100–500 MB, and the Drive connector returns file content into the conversation context, which can't hold files that size. Direct Drive download is blocked here. Next step: a Remote Control folder on a computer that has Drive for desktop.
 - Meanwhile there are 9 hero renders, one per scene. They were generated with gpt-image in Figma (file "Recap 2026 — 3D backgrounds (gpt-image)"), with prompts written from the EMCD render language. They live in `public/renders/*.jpg`.
+- **Round 3b (Cinematic):** nothing is laid over the renders any more. `src/creative/renderStage.ts` animates the renders themselves:
+  - each shot has its own camera move: push, dolly, pan, tilt, drift or orbit;
+  - a specular glint travels over the metal;
+  - every cut is a designed transition, chosen per scene pair (`CUTS`): fly-through zoom into the focal point, light seam, liquid metal, or flipping plates;
+  - an interrupted cut continues from whichever shot is on screen;
+  - reduced motion → a 0.35 s fade with no camera move.
+  - In the studio: Motion → Transition (Auto / per type), 3D → Render stage (camera move amount, glint).
+- **Built-in preset versioning:** `DEFAULTS_VERSION` in `config.ts`. When it changes, saved copies of the built-in presets are dropped so they pick up the new defaults; custom presets are kept.
 - `backdrop: 'render'` puts the scene render under the WebGL canvas. The canvas is screen-blended, so the particles add light on top of the render. The render slowly pushes in and cross-fades between scenes; the motion turns off under reduced motion. On wide screens the render is contained on the right.
 - Share PNG: the render and the live matter are composited the same way.
 
