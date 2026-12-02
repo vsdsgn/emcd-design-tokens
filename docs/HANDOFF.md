@@ -1,6 +1,6 @@
 # DS 2.0 — передача контекста (handoff)
 
-Документ для нового чата / нового исполнителя. Обновлено: 2026-11-19.
+Документ для нового чата / нового исполнителя. Обновлено: 2026-12-02.
 
 ## Где работать (решение Стефана 2026-10-17)
 
@@ -51,6 +51,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 Репо — источник правды по состоянию; чат может обрываться. После каждого заметного шага: обновить этот файл / OPEN-QUESTIONS, `npm run all`, commit, push.
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
+
+## 02.12 (вечер) — Publish виджетов, старт P3
+
+- Стефан опубликовал Components (Table summary bar, Stat strip, Fleet summary, Status bar, описания). Синк после Publish (манифест с Button / Icon button по матрице 30.11, код новых виджетов, Claude DS) — отдельным агентом, отчёт в `docs/migration/sync-2026-12-01.md` «Синк 02.12 · вечер».
+- P3: `docs/patterns.md` §7 — карта покрытия «блок × продукт» и конструкции WL B2C / Geometria (Stat strip, Fleet summary — один способ на задачу, калькулятор в модалке, рефералы, настройки в модалке, API-ключ / субаккаунты, верификация, доступ закрыт, таблица виджетов). Источник — экраны общего файла миграции (страницы WL B2C, Geometria Web / App).
+- Дальше P3: страница «Конструкции» в Components с образцами 7.x из DS-частей, затем P4 (каркасы и экраны).
 
 ## 01.12 (вечер) — виджеты, этап P2
 - Publish Components сделан: 13 наборов legacy без пары добавлены строками в таблицу v3 (Text block, Stepper vertical, Period grid · Time picker, Cursor, iOS Face ID · Permission; Success screen → Status screen · Fullscreen).
