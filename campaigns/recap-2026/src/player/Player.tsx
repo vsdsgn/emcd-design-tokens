@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CreativeEngine, type Quality } from '../creative/engine';
 import { RenderStage } from '../creative/renderStage';
+import { CoinWorld } from '../creative/coinWorld';
 import { CONCEPTS, type ConceptParams } from '../creative/concepts';
 import type { Insight, SceneId } from '../engine/personalization';
 import { ARCHETYPES } from '../engine/personalization';
@@ -44,6 +45,7 @@ export function Player(props: PlayerProps) {
   const eng = useRef<CreativeEngine | null>(null);
   const stageHost = useRef<HTMLDivElement>(null);
   const stage = useRef<RenderStage | null>(null);
+  const world = useRef<CoinWorld | null>(null);
   const [fallback, setFallback] = useState<string | null>(null);
   const scenes = useMemo(() => playableScenes(preset, insight), [preset, insight]);
   const [own, setOwn] = useState(0);
@@ -144,16 +146,21 @@ export function Player(props: PlayerProps) {
     ['--dur' as any]: reduced ? '0ms' : '640ms',
   };
   const fields = shareFields(insight, preset.share);
-  const renderMode = look.params.three.backdrop === 'render';
+  const worldMode = look.params.three.backdrop === 'world';
+  const renderMode = look.params.three.backdrop === 'render' || worldMode;
   // Render stage (H — Cinematic): animated hero renders + designed cuts, its own WebGL context
   useEffect(() => {
-    if (renderMode && !stage.current && stageHost.current) { try { stage.current = new RenderStage(stageHost.current, renderFor); stage.current.show(id, { instant: true }); } catch { stage.current = null; } }
+    if (worldMode && !world.current && stageHost.current) { try { if (stage.current) { stage.current.dispose(); stage.current = null; } world.current = new CoinWorld(stageHost.current); world.current.setInsight(insight); world.current.show(id, true); } catch { world.current = null; } }
+    if (!worldMode && world.current) { world.current.dispose(); world.current = null; }
+    if (renderMode && !worldMode && !stage.current && stageHost.current) { try { stage.current = new RenderStage(stageHost.current, renderFor); stage.current.show(id, { instant: true }); } catch { stage.current = null; } }
     if (!renderMode && stage.current) { stage.current.dispose(); stage.current = null; }
     eng.current?.setActive(!(renderMode && look.params.three.particles <= 0.01));
-  }, [renderMode, look.params.three.particles]);
-  useEffect(() => () => { stage.current?.dispose(); stage.current = null; }, []);
-  useEffect(() => { const t = look.params.motion.transition; stage.current?.show(id, { transition: (['zoom', 'light', 'liquid', 'blinds', 'fade', 'cut'].includes(t) ? t : 'auto') as any }); }, [id]);
-  useEffect(() => { if (stage.current) Object.assign(stage.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, glint: look.params.shader.glow, reduced, paused: isPaused, scrub: props.scrub ?? null, moveAmount: look.params.three.rotation }); });
+  }, [renderMode, worldMode, look.params.three.particles]);
+  useEffect(() => () => { stage.current?.dispose(); stage.current = null; world.current?.dispose(); world.current = null; }, []);
+  useEffect(() => { world.current?.setInsight(insight); }, [insight]);
+  useEffect(() => { world.current?.show(id); const t = look.params.motion.transition; stage.current?.show(id, { transition: (['zoom', 'light', 'liquid', 'blinds', 'fade', 'cut'].includes(t) ? t : 'auto') as any }); }, [id]);
+  useEffect(() => { if (world.current) Object.assign(world.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, reduced, paused: isPaused, scrub: props.scrub ?? null });
+    if (stage.current) Object.assign(stage.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, glint: look.params.shader.glow, reduced, paused: isPaused, scrub: props.scrub ?? null, moveAmount: look.params.three.rotation }); });
 
   return (
     <div className={`player ${ground.light ? 'is-light' : 'is-dark'} concept--${look.concept.id} ${reduced ? 'is-reduced' : ''}`} style={style} ref={root} tabIndex={0} onKeyDown={onKey}
@@ -187,7 +194,7 @@ export function Player(props: PlayerProps) {
         <span className="navcount">{index + 1}/{scenes.length}</span>
         <button className="navbtn navbtn--next" onClick={next} disabled={index === scenes.length - 1}>Next</button>
       </nav>
-      {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} stage={stage.current} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
+      {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} stage={(world.current ?? stage.current) as any} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
       {summary && <Summary insight={insight} preset={preset} onClose={() => setSummary(false)} />}
       {toast && <div className="toast" role="status" onAnimationEnd={() => setToast(null)}>{toast}</div>}
     </div>

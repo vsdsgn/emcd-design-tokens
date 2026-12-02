@@ -4,7 +4,7 @@ import type { ArchetypeId } from '../data/types';
 import type { FormationId, CalendarLayout, Palette } from './formations';
 import type { SceneId } from '../engine/personalization';
 
-export type ConceptId = 'cinematic' | 'flow' | 'build' | 'dna' | 'signal' | 'machine' | 'monument' | 'mint';
+export type ConceptId = 'world' | 'cinematic' | 'flow' | 'build' | 'dna' | 'signal' | 'machine' | 'monument' | 'mint';
 export type MaterialId = 'anodised' | 'silver' | 'glass' | 'violet-glass' | 'ceramic';
 export type Easing = 'standard' | 'out' | 'inOut' | 'expo' | 'back' | 'linear';
 export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut' | 'auto' | 'zoom' | 'light' | 'liquid' | 'blinds';
@@ -12,7 +12,7 @@ export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut' | 'aut
 export interface ThreeParams {
   sculptGeometry: 'auto' | ArchetypeId | 'journey';
   sculptForm: 'sculpture' | 'medal';
-  backdrop: 'render' | 'none' | 'farm' | 'studio' | 'vault' | 'void'; backdropDepth: number; glow: 'amber' | 'violet' | 'lime';
+  backdrop: 'world' | 'render' | 'none' | 'farm' | 'studio' | 'vault' | 'void'; backdropDepth: number; glow: 'amber' | 'violet' | 'lime';
   material: MaterialId; color: string; accentColor: string;
   roughness: number; metalness: number; transmission: number; emission: number;
   keyLight: number; rimLight: number; envLight: number; shadows: number;
@@ -70,6 +70,25 @@ const story = (over: Concept['formations'] = {}): Concept['formations'] => ({
 });
 
 export const CONCEPTS: Record<ConceptId, Concept> = {
+  world: {
+    id: 'world', letter: 'I', name: 'Coin World', emotion: 'Every hash, made physical',
+    metaphor: 'NEW: one live 3D scene; the year is ~1,500 real EMCD coins that fly and restack into each insight',
+    description: 'A single realtime scene built from the team EMCD coin model (Coin.stl from the 3D library). The same coins form every beat from the user data: a ring around the hero coin, the year as a spiral path, monthly reward stacks, a skyline of weeks, the calendar as a city, the record column lit in violet, a DNA helix, the hero coin on a plinth, and stairs into 2027. Between beats they fly, flip and restack. Hard key light, violet rim, mirror-black floor.',
+    ground: { bg: '#000000', ink: '#ffffff', muted: 'rgba(255,255,255,.6)', light: false },
+    palette: { levels: ['#262626', '#4e228e', '#7a38db', '#ac65fb', '#ecdbff'], missing: '#4d4d4d', outside: '#1a1a1a', accent: '#8f42ff', highlight: '#ffffff', dust: '#351664' },
+    formations: story(),
+    defaults: {
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'world', backdropDepth: 1, glow: 'violet', material: 'silver', color: '#d9d9de', accentColor: '#8f42ff', roughness: 0.2, metalness: 1, transmission: 0, emission: 0, keyLight: 2, rimLight: 2, envLight: 0.8, shadows: 0, cameraAngle: 0, cameraTilt: 0, fov: 36, distance: 1, depth: 1, scale: 1, rotation: 1, particleDensity: 8, particles: 0, modules: 0, sculpture: 0, moduleShape: 'auto', calendarLayout: 'auto' },
+      shader: { preset: 'none', noise: 0, distortion: 0, flow: 0, speed: 0.4, turbulence: 0, glow: 0.5, frequency: 0.25, amplitude: 0.3, colorMap: 'violet', seed: 1, particleShape: 'glow', additive: true, particleSize: 0.75 },
+      motion: { ...baseMotion, transition: 'auto', choreography: 'orbit', easing: 'inOut', stagger: 0.55, duration: 2.4 },
+      layout: { ...baseLayout, weight: 500 },
+    },
+    moodboard: [
+      { ref: 'EMCD coin (3D library, Coin.stl)', url: 'https://claude.ai/artifact/K1sgM5Pj81gsZtHMAP2vNY', principle: 'The real brand object, not a stand-in. One coin per day (x4 slots) carries the data.' },
+      { ref: 'Team Blender renders (coin stacks, skyline, DNA, stairs)', url: 'https://claude.ai/artifact/LxJ68ELQnJbFZAwZ8oAHWJ', principle: 'The stills define the formations; the realtime scene moves between them.' },
+      { ref: 'Lusion / Active Theory', url: 'https://lusion.co/', principle: 'One continuous world: the camera glides, objects re-arrange instead of cutting.' },
+    ],
+  },
   cinematic: {
     id: 'cinematic', letter: 'H', name: 'Cinematic', emotion: 'Premium recognition',
     metaphor: 'NEW: every scene is a hero render in the EMCD 3D language; your data moves through it as light',
@@ -231,4 +250,4 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
   },
 };
 
-export const CONCEPT_LIST: ConceptId[] = ['cinematic', 'flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'];
+export const CONCEPT_LIST: ConceptId[] = ['world', 'cinematic', 'flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'];
