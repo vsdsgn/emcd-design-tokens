@@ -63,7 +63,7 @@
 
 ## 12. Figma projection
 - Набор `Stepper vertical`, вариантов 8 из 8; оси: Spacing, Leading Text, Trail Type.
-- Борда: шаблона v3 нет.
+- Борда: «Stepper vertical — борда · шаблон v3», разделов 6.
 - Описание: 322 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
@@ -79,7 +79,6 @@
   - AXES: `Spacing` — булева ось (False | True)
   - AXES: `Leading Text` — булева ось (False | True)
   - RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Step Trail:gap=3`
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

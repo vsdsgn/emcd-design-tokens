@@ -58,7 +58,7 @@
 
 ## 12. Figma projection
 - Набор `Step text vertical`, вариантов 24 из 24; оси: Leading Text, Type, State.
-- Борда: шаблона v3 нет.
+- Борда: «Stepper vertical — борда · шаблон v3», разделов 6.
 - Описание: 165 знаков, разделы: Status: Level:
 
 ## 13. Code projection
@@ -74,7 +74,6 @@
   - DESC: нет: Когда использовать:, Правила:, A11y:
   - AXES: `Leading Text` — булева ось (True | False)
   - RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13` и ещё 1
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

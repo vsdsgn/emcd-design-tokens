@@ -60,7 +60,7 @@
 
 ## 12. Figma projection
 - Компонент `Bulk action bar`; оси: нет.
-- Борда: шаблона v3 нет.
+- Борда: «Bulk action bar — борда · шаблон v3», разделов 7.
 - Описание: 918 знаков, разделы: Status: Level: Когда использовать: Когда нет: Правила: A11y:
 
 ## 13. Code projection
@@ -71,8 +71,7 @@
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` прогнаны после замены (2026-11-13): `audit` 0, OVERLAY и SERVICE 0; остаток (числа min / max и др.) — в замечаниях ниже и в `docs/components/overlay-surface.md`, раздел 14. Стенд — на пилоте базы.
-- Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
-  - BOARD: нет борды v3
+- Замечаний по манифесту нет.
 
 ## 15. Migration
 - Legacy: Мониторинг: панель справа снизу «Выбрано N из M» + кнопки столбиком.

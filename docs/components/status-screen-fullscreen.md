@@ -61,7 +61,7 @@
 
 ## 12. Figma projection
 - Набор `Status screen · Fullscreen`, вариантов 3 из 3; оси: Color.
-- Борда: шаблона v3 нет.
+- Борда: «Status screen · Fullscreen — борда · шаблон v3», разделов 7.
 - Описание: 473 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
@@ -75,7 +75,6 @@
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
   - RAW: `(root):f=#4db051`, `Frame 2085653597:p=40`, `Frame 2085653597:gap=40`, `Frame 2085653596:gap=12` и ещё 24
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

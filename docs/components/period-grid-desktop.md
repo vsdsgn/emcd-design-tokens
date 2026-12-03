@@ -56,7 +56,7 @@
 
 ## 12. Figma projection
 - Набор `Period grid · Desktop`, вариантов 4 из 4; оси: Property 1.
-- Борда: шаблона v3 нет.
+- Борда: «Period grid · Desktop — борда · шаблон v3», разделов 7.
 - Описание: 282 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
@@ -71,7 +71,6 @@
   - DESC: нет: Правила:, A11y:
   - AXES: `Property 1` — Left / Right вместо Start / End
   - RAW: `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7`, `(root):gap=8`
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

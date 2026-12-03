@@ -21,6 +21,11 @@ const BOARD_SETS = {
   Tooltip: () => ['Tooltip'],
   // 22.11: слияния — борды под старыми именами
   'Legend swatch': () => ['Marker'], 'Checkbox group': () => ['Selection group'],
+  // 03.12: новые борды на страницу из нескольких наборов (собраны `--only` одной бордой на страницу)
+  'Status screen · Fullscreen': () => ['Status screen · Fullscreen', 'Status screen · Fullscreen · Details'],
+  'Stepper vertical': () => ['Stepper vertical', 'Step text vertical'],
+  'Period grid · Desktop': () => ['Period grid · Desktop', 'Period grid · Mobile', 'Time picker wheel'],
+  'Period grid item · Desktop': () => ['Period grid item · Desktop', 'Period grid item · Mobile'],
 };
 
 function parse(name) {
@@ -89,12 +94,20 @@ for (const p of manifest.pages) for (const b of p.boards || []) {
 }
 // Новая борда: набор из --only без борды v3, но с контрактом (черновики) — данные без D.board, генератор ставит борду справа от содержимого страницы. Файл — new-<id набора>.json.
 const withBoard = new Set(manifest.pages.flatMap((p) => (p.boards || []).filter((b) => b.v3).map((b) => b.name.replace(/ — борда.*/, ''))));
-if (only) for (const p of manifest.pages) for (const s of p.sets) {
-  if (!only.has(s.name) || withBoard.has(s.name)) continue;
-  const c = parse(s.name); if (!c) { skipped.push(`${s.name}: контракта нет`); continue; }
-  const D = { boardName: `${s.name} — борда · шаблон v3`, pageId: p.pageId, page: p.page, name: s.name, generated: manifest.generated, sets: [{ id: s.id, name: s.name, ...c, codeName: `Ds${pascal(s.name)}` }], usedIn: (usedIn[s.name] || []).filter((x) => x.name !== s.name).slice(0, 4) };
-  fs.writeFileSync(`${out}/new-${s.id.replace(':', '-')}.json`, JSON.stringify(D));
-  done.push(`новая ${s.name} · ${c.status}`);
+// Наборы одной страницы — одна борда (03.12): первый набор главный, остальные — блоки «Наборы страницы», как у BOARD_SETS.
+if (only) for (const p of manifest.pages) {
+  const sets = [];
+  for (const s of p.sets) {
+    if (!only.has(s.name) || withBoard.has(s.name)) continue;
+    const c = parse(s.name); if (!c) { skipped.push(`${s.name}: контракта нет`); continue; }
+    sets.push({ id: s.id, name: s.name, ...c, codeName: `Ds${pascal(s.name)}` });
+  }
+  if (!sets.length) continue;
+  for (let i = 1; i < sets.length; i++) { const { id, name, what, rule, tokens } = sets[i]; sets[i] = { id, name, what, rule, tokens }; }
+  const main = sets[0];
+  const D = { boardName: `${main.name} — борда · шаблон v3`, pageId: p.pageId, page: p.page, name: main.name, generated: manifest.generated, sets, usedIn: (usedIn[main.name] || []).filter((x) => !sets.some((s) => s.name === x.name)).slice(0, 4) };
+  fs.writeFileSync(`${out}/new-${main.id.replace(':', '-')}.json`, JSON.stringify(D));
+  done.push(`новая ${sets.map((s) => s.name).join(' + ')} · ${main.status}`);
 }
 console.log(done.join('\n'));
 if (skipped.length) console.log('ПРОПУЩЕНО:\n' + skipped.join('\n'));

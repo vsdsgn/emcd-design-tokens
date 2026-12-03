@@ -79,7 +79,7 @@
 
 ## 12. Figma projection
 - Набор `Notification`, вариантов 24 из 24; оси: Status, State, Actions.
-- Борда: «Notification — борда · шаблон v3», разделов 11.
+- Борда: «Notification — борда · шаблон v3», разделов 12.
 - Описание: 1636 знаков, разделы: Status: Level: Status: State: A11y: Когда использовать: Правила: Actions (30.
 
 ## 13. Code projection

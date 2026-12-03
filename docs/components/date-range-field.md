@@ -79,7 +79,7 @@
 
 ## 12. Figma projection
 - Набор `Date range field`, вариантов 9 из 9; оси: State.
-- Борда: «Date range field — борда · шаблон v3», разделов 11.
+- Борда: «Date range field — борда · шаблон v3», разделов 12.
 - Описание: 1174 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Read-only —
 
 ## 13. Code projection

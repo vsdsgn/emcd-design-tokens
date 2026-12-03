@@ -62,7 +62,7 @@
 
 ## 12. Figma projection
 - Компонент `Table summary bar`; оси: нет.
-- Борда: шаблона v3 нет.
+- Борда: «Table summary bar — борда · шаблон v3», разделов 5.
 - Описание: 798 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
 
 ## 13. Code projection
@@ -75,7 +75,6 @@
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

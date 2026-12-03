@@ -51,7 +51,7 @@
 
 ## 12. Figma projection
 - Компонент `Time picker wheel`; оси: нет.
-- Борда: шаблона v3 нет.
+- Борда: «Period grid · Desktop — борда · шаблон v3», разделов 7.
 - Описание: 262 знаков, разделы: Status: Когда использовать:
 
 ## 13. Code projection
@@ -65,7 +65,6 @@
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
   - RAW: `(root):r=12`, `(root):sw=1`, `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7` и ещё 1
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

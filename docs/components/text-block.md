@@ -61,7 +61,7 @@
 
 ## 12. Figma projection
 - Набор `Text block`, вариантов 4 из 4; оси: Size, Order.
-- Борда: шаблона v3 нет.
+- Борда: «Text block — борда · шаблон v3», разделов 5.
 - Описание: 528 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
@@ -75,7 +75,6 @@
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
   - RAW: `(root):gap=2`
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

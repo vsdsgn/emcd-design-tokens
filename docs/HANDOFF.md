@@ -1,6 +1,6 @@
 # DS 2.0 — передача контекста (handoff)
 
-Документ для нового чата / нового исполнителя. Обновлено: 2026-12-02.
+Документ для нового чата / нового исполнителя. Обновлено: 2026-12-03.
 
 ## Где работать (решение Стефана 2026-10-17)
 
@@ -51,6 +51,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 Репо — источник правды по состоянию; чат может обрываться. После каждого заметного шага: обновить этот файл / OPEN-QUESTIONS, `npm run all`, commit, push.
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
+
+## 03.12 — борды v3 после пересъёма манифеста (этап 2)
+
+- Пересобраны генератором 41 v3-борда, у которых изменились данные (контракт, токены, оси, свойства): старые узлы заменены, новые id — в манифесте. Сверка на каждой: «Вариантов» в шапке = вариантам набора, строк 03 = свойствам набора — 41/41.
+- Новые борды (18): 8 виджетов (Stacked bar widget, Account widget, Currency item, Profile block, Authorization widget, Table summary bar, Stat strip, Fleet summary), Status bar, Bulk action bar, Chart axis, Chart gauge, Cursor, Text block и 4 страницы из нескольких наборов — одна борда на страницу (Status screen · Fullscreen, Stepper vertical, Period grid, Period grid item). BOARD в `audit-draft` 25 → 2.
+- Не трогали: Side panel (ручная борда), Search / Select compact / Amount (deprecated), Status screen (шаблон), служебные «_…».
+- Контракты отстают от наборов (борда честно показывает текст контракта): Notification («6 вариантов», «без кнопок» — при оси Actions), Avatar group (Show more в правиле Type), Select (анатомия перечисляет свойства, ушедшие в `_Field base`).
 
 ## 02.12 (вечер) — Publish виджетов, старт P3
 

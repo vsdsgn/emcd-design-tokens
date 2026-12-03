@@ -84,7 +84,7 @@
 
 ## 12. Figma projection
 - Набор `Chart gauge`, вариантов 4 из 4; оси: Type, State.
-- Борда: шаблона v3 нет.
+- Борда: «Chart gauge — борда · шаблон v3», разделов 11.
 - Описание: 1400 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Правила: Type (01.
 
 ## 13. Code projection

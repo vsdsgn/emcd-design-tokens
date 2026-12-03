@@ -75,7 +75,7 @@
 
 ## 12. Figma projection
 - Набор `Pagination`, вариантов 4 из 4; оси: Type, Size.
-- Борда: «Pagination — борда · шаблон v3», разделов 11.
+- Борда: «Pagination — борда · шаблон v3», разделов 12.
 - Описание: 928 знаков, разделы: Status: Level: Когда использовать: Pages — Prev/next — A11y: Хаптик: Правила:
 
 ## 13. Code projection

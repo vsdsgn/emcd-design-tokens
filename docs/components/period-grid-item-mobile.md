@@ -52,7 +52,7 @@
 
 ## 12. Figma projection
 - Набор `Period grid item · Mobile`, вариантов 6 из 6; оси: State.
-- Борда: шаблона v3 нет.
+- Борда: «Period grid item · Desktop — борда · шаблон v3», разделов 7.
 - Описание: 286 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
@@ -68,7 +68,6 @@
   - DESC: нет: Правила:, A11y:
   - RAW: `(root):p=3`, `(root):p=2`, `(root):r=10`, `(root):sw=1`
   - SERVICE: нет кольца фокуса, зоны нажатия, безопасного поля
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

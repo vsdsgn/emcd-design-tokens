@@ -51,7 +51,7 @@
 
 ## 12. Figma projection
 - Набор `Cursor`, вариантов 3 из 3; оси: Type.
-- Борда: шаблона v3 нет.
+- Борда: «Cursor — борда · шаблон v3», разделов 6.
 - Описание: 507 знаков, разделы: Status: Level: Курсоры Web — Когда использовать: Цвета —
 
 ## 13. Code projection
@@ -65,7 +65,6 @@
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
   - RAW: `Shape:f=#ffffff`, `Shape:s=#000000`, `Shape:sw=0.75`, `Shape:f=#000000` и ещё 2
-  - BOARD: нет борды v3
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах
