@@ -55,7 +55,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 ## 03.12 — Authorization widget по решению 03.12 (P2, шаг 1)
 - Figma: набор расширен (ключ прежний) — Container × Step × Switch × State, 36 вариантов = 18 пар из продуктов × Default / Error; слот Providers, 8 булевых; борда v3 пересобрана, стенды 560 с длинной почтой и паролем. Ворота: lint-lite 0, симметрия 36/36 (38 путей), свойства 36/36, `contracts:check` и api-diff — 0 ломающих.
-- Код: новые props только добавлены; прежний вид card — до major (NM-09). Claude DS: preview и README компонента обновлены в репо — синхронизация артефакта по «обнови Claude DS».
+- Код: новые props только добавлены; прежний вид card — до major (NM-09). **Claude DS синхронизирован 03.12 (версия 107, `613c538`):** AuthorizationWidget README + preview, `bundle.css`, `bundle.js`, `index.d.ts`, индекс `lastChange`.
 - Дальше по плану P2: Stat strip (шаг 2), Currency item, Account widget, Transaction, Profile block, Fleet summary / Table summary bar, Stacked bar deprecated.
 
 ## 03.12 — мягкая миграция кода: ломающее → «следующий major» (L-081)
