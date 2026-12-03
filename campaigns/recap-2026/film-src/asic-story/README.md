@@ -30,3 +30,21 @@ glowing hex digits.
 ## Later (after OK)
 Same player contract (`src/creative/filmStage.ts`): loops of 72 frames, morphs `<a>__<b>.mp4` whose last frame equals the next loop's first frame, stills,
 and `manifest.json`. Unwrapped loop phase, fixed encoder frame count. Match each still against its reference before the full render.
+
+## Round 2 of the style frames (Stefan, 03.12): "why are the renders and light flat?" (L-058)
+The look of e5c26b3 (`journey.jpg`, `genesis.jpg`) is defined by these checks, all of which are required:
+1. **Lit by lights, not only emission.** Forms are shaped by a key light, a violet rim, and a light source deep in the scene (the glow at the aisle end).
+   Emission is an accent (fans, pulses), not the only light.
+2. **Materials with highlights.** Chips = black anodised metal / ceramic with bevelled edges catching the rim light. Traces = copper/chrome with
+   specular. Blocks = glass with refraction. Each surface shows a gradient from dark to light.
+3. **A big object in the foreground.** Like the racks in `journey.jpg`, which fill the frame edges. Depth comes from perspective and repetition, not from
+   tiny dots far away.
+4. **Mirror floor** that reflects the forms (glossy, roughness ~0.1–0.2), plus a lit pool / glow on it.
+5. **Full tonal range**, from pure black to light lavender/white on edges. No frame should be "dark grey cubes on black".
+Plus composition fixes:
+- **consistency:** a FLAT 52×7 grid of chips seen at a low angle (calendar), not a tower.
+- **dna:** the helix bigger (fills ~70 % of frame height in the upper part), denser, with thicker 3D characters
+  in chrome/violet glass.
+- **scale:** a large chip block in the foreground, and light columns with volume (glass rods lit from inside, with reflections).
+- **journey:** good direction. Make the traces 3D copper/chrome rails with highlights, and add a lit die at the vanishing point.
+Deliver: the 4 frames again plus a sheet with the reference `journey.jpg` / `genesis.jpg` next to each, and a 1-line self-check of the 5 points per frame.
