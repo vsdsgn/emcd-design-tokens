@@ -35,21 +35,15 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Type | Person · Coin | Person |
-| Size | XS · M · L · S | M |
+| Size | XS · S · M · L | M |
 | Count | 4 · 2 · 3 | 2 |
 | More | Off · On | Off |
 
 Матрица: 42 из 48.
 
-Свойства:
-
-| Свойство | Тип | По умолчанию | Привязано в вариантах |
-|---|---|---|---|
-| More text | текст | «+2» | 21 из 42 |
-
 ## 6. Content / slots
-- Своих текстовых свойств нет: инициалы — у вложенных Avatar (1 буква, длиннее — обрезается кругом), число — в `count` в виде «+N», одна строка, не усекается; больше 99 — «99+» (03.12).
-- Языки (стенд): de, ar, hi, th, ja, kk — инициалы вложенных Avatar обрезаются кругом, как у Avatar.
+- Своих текстовых свойств нет: инициалы — у вложенных Avatar (1–2 символа, ширина ≤ круга, дальше «…»), число — в `count` в виде «+N», одна строка, не усекается; больше 99 — «99+» (03.12).
+- Языки (стенд): de, ar, hi, th, ja, kk — инициалы вложенных Avatar — 1–2 символа, «…» по ширине круга, как у Avatar.
 - Текст 200 %: круги и текст в них не масштабируются с системным размером (как иконки; в коде кегль в px). Стенд с удвоенным кеглем (буквы выходят за круг) — проверка Figma, не поведение кода (решение 15.11).
 - RTL: порядок аватаров зеркалится (в коде — по `dir`), «+N» — у конца строки; цифры не зеркалятся.
 
@@ -87,7 +81,7 @@
 Код в репо: React `packages/react/src/index.js` (`AvatarGroup`), Vue `packages/vue/src/DsAvatarGroup.vue`, CSS `claude-ds/components/AvatarGroup/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsAvatarGroup>`; Flutter: `DsAvatarGroup`.
-- Props: `type`: person | coin; `size`: xs | m | l | s; `count`: 4 | 2 | 3; `more`: boolean; `moreText`: string или слот.
+- Props: `type`: person | coin; `size`: xs | s | m | l; `count`: 4 | 2 | 3; `more`: boolean.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

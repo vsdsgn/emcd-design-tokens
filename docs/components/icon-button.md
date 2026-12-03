@@ -38,7 +38,7 @@
 |---|---|---|
 | Type | Primary · Secondary · Tertiary · Link | Primary |
 | Tone | Default · Danger · Accent | Default |
-| Size | S · M · L · XS | M |
+| Size | XS · S · M · L | M |
 | Loading | False · True | False |
 | State | Default · Hover · Pressed · Disabled | Default |
 
@@ -78,7 +78,7 @@
 - `icon`: высота `icon/size/lg`, `icon/size/md`, `icon/size/sm`; ширина `icon/size/lg`, `icon/size/md`, `icon/size/sm`.
 - `tooltip`: maxw `size/tooltip/max`; мин. ширина `size/tooltip/min`; отступы `space/10`, `space/16`; радиус `radius/container`.
 - Служебные слои (общие правила — `service-layers.md`): `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`, `radius/control-xs`, `radius/sm` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid`; толщина обводки `border/width/default` · `hit area · app`: видимость `touch/is-coarse` · `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-inner`, `radius/sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `safe area · content`: заливка / цвет `status/success/solid` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.
-- Значений без переменной: 280 (напр. `hit area · web:w=40`, `hit area · web:h=40`, `hit area · web:w=24`, `hit area · web:h=24`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 280 (напр. `hit area · web:w=24`, `hit area · web:h=24`, `hit area · web:w=32`, `hit area · web:h=32`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -94,7 +94,7 @@
 Код в репо: React `packages/react/src/index.js` (`IconButton`), Vue `packages/vue/src/DsIconButton.vue`, CSS `claude-ds/components/IconButton/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsIconButton>`; Flutter: `DsIconButton`.
-- Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: s | m | l | xs; `loading`: boolean; `label`: string или слот; `disabled`: boolean.
+- Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: xs | s | m | l; `loading`: boolean; `label`: string или слот; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 - `label` → `aria-label` и текст тултипа; `icon` — слот.
 - `type`: primary | secondary | tertiary | link (по умолчанию — primary, как в Figma; 03.12, было tertiary); `tone` вне матрицы код не применяет.

@@ -37,7 +37,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | M · S · L | M |
+| Size | S · M · L | M |
 
 Матрица полная: 3 вариантов.
 
@@ -88,7 +88,7 @@
 Код в репо: React `packages/react/src/index.js` (`SectionHeader`), Vue `packages/vue/src/DsSectionHeader.vue`, CSS `claude-ds/components/SectionHeader/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSectionHeader>`; Flutter: `DsSectionHeader`.
-- Props: `size`: m | s | l; `trailing`: string или слот; `title`: string или слот; `caption`: string или слот; `showCaption`: boolean = false; `showTrailing`: boolean = false.
+- Props: `size`: s | m | l; `trailing`: string или слот; `title`: string или слот; `caption`: string или слот; `showCaption`: boolean = false; `showTrailing`: boolean = false.
 - `level` — уровень заголовка 2–4 (по умолчанию `h3`); `trailing` или `children` — слот; `showCaption` / `showTrailing` по умолчанию — есть ли содержимое.
 
 ## 14. Acceptance (2026-12-03)

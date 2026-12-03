@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | M · S | — |
+| Size | S · M | — |
 | Order | Title first · Description first | — |
 
 Матрица полная: 4 вариантов.
@@ -61,14 +61,14 @@
 
 ## 12. Figma projection
 - Набор `Text block`, вариантов 4 из 4; оси: Size, Order.
-- Борда: «Text block — борда · шаблон v3», разделов 5.
+- Борда: «Text block — борда · шаблон v3», разделов 6.
 - Описание: 528 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TextBlock`), Vue `packages/vue/src/DsTextBlock.vue`, CSS `claude-ds/components/TextBlock/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTextBlock>`; Flutter: `DsTextBlock`.
-- Props: `size`: m | s; `order`: title-first | description-first; `title`: string или слот; `description`: string или слот; `showDescription`: boolean = true.
+- Props: `size`: s | m; `order`: title-first | description-first; `title`: string или слот; `description`: string или слот; `showDescription`: boolean = true.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

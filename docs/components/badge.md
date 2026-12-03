@@ -35,7 +35,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | S · M · L · XS | M |
+| Size | XS · S · M · L | M |
 | Tone | Neutral · Accent · Success · Warning · Danger | Neutral |
 | Style | Subtle · Solid | Subtle |
 | State | Skeleton · Default | Default |
@@ -87,7 +87,7 @@
 Код в репо: React `packages/react/src/index.js` (`Badge`), Vue `packages/vue/src/DsBadge.vue`, CSS `claude-ds/components/Badge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsBadge>`; Flutter: `DsBadge`.
-- Props: `size`: s | m | l | xs; `tone`: neutral | accent | success | warning | danger; `style`: subtle | solid; `content`: text | number; `label`: string или слот; `icon`: boolean = false; `value`: string или слот; `skeleton`: boolean.
+- Props: `size`: xs | s | m | l; `tone`: neutral | accent | success | warning | danger; `style`: subtle | solid; `content`: text | number; `label`: string или слот; `icon`: boolean = false; `value`: string или слот; `skeleton`: boolean.
 - Состояния (Skeleton, Default): `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)

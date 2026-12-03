@@ -40,7 +40,7 @@
 | Steps | 3 · 5 · 10 · Continuous | — |
 | Labels | On · Off | — |
 | State | Default · Disabled · Hover · Pressed | — |
-| Size | M · S | — |
+| Size | S · M | — |
 
 Матрица: 56 из 128.
 
@@ -104,7 +104,7 @@
 Код в репо: React `packages/react/src/index.js` (`Slider`), Vue `packages/vue/src/DsSlider.vue`, CSS `claude-ds/components/Slider/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSlider>`; Flutter: `DsSlider`.
-- Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `size`: m | s; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = true; `disabled`: boolean.
+- Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `size`: s | m; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = true; `disabled`: boolean.
 - Состояния (Default, Disabled, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)

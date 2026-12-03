@@ -49,7 +49,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | M · L · S | M |
+| Size | S · M · L | M |
 | Label position | On border · Above | On border |
 | State | Default · Hover · Focus · Filled · Error · Disabled · Read-only · Loading · Skeleton | Default |
 
@@ -103,7 +103,7 @@
 Код в репо: React `packages/react/src/index.js` (`Input`), Vue `packages/vue/src/DsInput.vue`, CSS `claude-ds/components/Input/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsInput>`; Flutter: `DsInput`.
-- Props: `size`: m | l | s; `labelPosition`: on-border | above; `error`: boolean; `disabled`: boolean; `readonly`: boolean; `loading`: boolean; `skeleton`: boolean.
+- Props: `size`: s | m | l; `labelPosition`: on-border | above; `error`: boolean; `disabled`: boolean; `readonly`: boolean; `loading`: boolean; `skeleton`: boolean.
 - Состояния (Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `readonly`, `loading`, `skeleton` — props.
 - Vue `Input` (DSP) — сверка не сделана, код недоступен.
 - Свойства базы (слой `Field`) — props: `label`, `showLabel`, `value` (v-model), `helper`, `showHelper`, `counter`, `showCounter`, слоты `leading` / `inline` / `trailing`; `readonly`, `disabled`, `loading`, `skeleton`.

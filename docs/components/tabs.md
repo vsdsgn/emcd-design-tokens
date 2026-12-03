@@ -36,7 +36,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | M · L · Page · S | M |
+| Size | S · M · L · Page | M |
 
 Матрица полная: 4 вариантов.
 
@@ -95,7 +95,7 @@
 Код в репо: React `packages/react/src/index.js` (`Tabs`), Vue `packages/vue/src/DsTabs.vue`, CSS `claude-ds/components/Tabs/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTabs>`; Flutter: `DsTabs`.
-- Props: `size`: m | l | page | s; `tab3`: boolean = true; `tab4`: boolean = true; `tab5`: boolean = false; `tab6`: boolean = false.
+- Props: `size`: s | m | l | page; `tab3`: boolean = true; `tab4`: boolean = true; `tab5`: boolean = false; `tab6`: boolean = false.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

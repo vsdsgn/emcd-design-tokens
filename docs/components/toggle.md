@@ -36,7 +36,7 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Status | Off · On | Off |
-| Size | M · S | M |
+| Size | S · M | M |
 | Control position | End · Start | End |
 | State | Default · Hover · Pressed · Disabled | Default |
 
@@ -44,7 +44,7 @@
 
 ## 6. Content / slots
 - Label — что включается («Автовывод»), а не действие («Включить автовывод»).
-- Длинный текст (03.12): Label — одна строка, «…» (max-width строки 480, подписи 436), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2), дальше «…». Текст 200 % и языки — те же пределы строк.
+- Длинный текст (03.12): ширина — по содержимому до 480 (`size/field/max`): корень и вложенный `_Selection control` HUG, длинная подпись занимает до 480 и дальше «…» (предел подписи = 480 − контрол − зазор: Box M 448, S 452; Toggle M 420, S 432), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2) той же ширины, дальше «…». В колонке фиксированной ширины (Selection group Vertical) экземпляр FILL, слои `_Selection control` → `text` → `label row` FILL — подпись усекается по колонке. Текст 200 % и языки — те же пределы строк.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Ползунок в On — у конца строки.
 
 ## 7. Events
@@ -74,13 +74,13 @@
 - Борда: «Toggle — борда · шаблон v3», разделов 12.
 - Описание: 2427 знаков, разделы: Status: Level: Переключатель: Когда использовать: • M — • Hover / Pressed — • Переключение — • Кликается вся строка. • В прототипе Figma: • Label — Правила: Сборка:
 - Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.
-- Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине — слою `_Selection control` поставить Fill.
+- Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG и растут до 480 (03.12).
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Toggle`), Vue `packages/vue/src/DsToggle.vue`, CSS `claude-ds/components/Toggle/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsToggle>`; Flutter: `DsToggle`.
-- Props: `status`: boolean; `size`: m | s; `controlPosition`: end | start; `disabled`: boolean.
+- Props: `status`: boolean; `size`: s | m; `controlPosition`: end | start; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)

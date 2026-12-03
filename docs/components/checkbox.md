@@ -38,7 +38,7 @@
 |---|---|---|
 | Status | Off · On · Indeterminate | Off |
 | Tone | Default · Danger | Default |
-| Size | M · S | M |
+| Size | S · M | M |
 | Control position | Start · End | Start |
 | State | Default · Hover · Pressed · Disabled | Default |
 
@@ -46,7 +46,7 @@
 
 ## 6. Content / slots
 - Label — что выбирают, коротко; Description — уточнение второй строкой.
-- Длинный текст (03.12): Label — одна строка, «…» (max-width строки 480, подписи 436), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2), дальше «…». Текст 200 % и языки — те же пределы строк.
+- Длинный текст (03.12): ширина — по содержимому до 480 (`size/field/max`): корень и вложенный `_Selection control` HUG, длинная подпись занимает до 480 и дальше «…» (предел подписи = 480 − контрол − зазор: Box M 448, S 452; Toggle M 420, S 432), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2) той же ширины, дальше «…». В колонке фиксированной ширины (Selection group Vertical) экземпляр FILL, слои `_Selection control` → `text` → `label row` FILL — подпись усекается по колонке. Текст 200 % и языки — те же пределы строк.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Control position = Start в RTL — справа.
 
 ## 7. Events
@@ -75,13 +75,13 @@
 - Борда: «Checkbox — борда · шаблон v3», разделов 12.
 - Описание: 2416 знаков, разделы: Status: Level: Чекбокс: Когда использовать: • Tone = Danger — • M — • Hover / Pressed — • Кольцо фокуса — • Label — Правила: Сборка: A11y:
 - Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.
-- Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине — слою `_Selection control` поставить Fill.
+- Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG и растут до 480 (03.12).
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Checkbox`), Vue `packages/vue/src/DsCheckbox.vue`, CSS `claude-ds/components/Checkbox/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsCheckbox>`; Flutter: `DsCheckbox`.
-- Props: `status`: off | on | indeterminate; `tone`: default | danger; `size`: m | s; `controlPosition`: start | end; `disabled`: boolean.
+- Props: `status`: off | on | indeterminate; `tone`: default | danger; `size`: s | m; `controlPosition`: start | end; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)

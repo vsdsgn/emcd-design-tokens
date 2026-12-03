@@ -15,7 +15,7 @@
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | l \| m | по правилу контракта | ось Size |
+| `size` | m \| l | по правилу контракта | ось Size |
 | `open` | off \| on | по правилу контракта | ось Open |
 | `label` | string | — | свойство Label |
 | `divider` | boolean | true | свойство Divider |
@@ -55,7 +55,7 @@
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | xs \| m \| l \| xl \| 2xs \| s | по правилу контракта | ось Size |
+| `size` | 2xs \| xs \| s \| m \| l \| xl | по правилу контракта | ось Size |
 | `type` | text \| icon \| image \| coin | по правилу контракта | ось Type |
 | `network` | off \| on | по правилу контракта | ось Network |
 | `initials` | string | — | свойство Initials |
@@ -74,10 +74,9 @@
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `type` | person \| coin | по правилу контракта | ось Type |
-| `size` | xs \| m \| l \| s | по правилу контракта | ось Size |
+| `size` | xs \| s \| m \| l | по правилу контракта | ось Size |
 | `count` | 4 \| 2 \| 3 | по правилу контракта | ось Count |
 | `more` | off \| on | по правилу контракта | ось More |
-| `moreText` | string | — | свойство More text |
 
 ## Badge
 
@@ -87,7 +86,7 @@
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | s \| m \| l \| xs | по правилу контракта | ось Size |
+| `size` | xs \| s \| m \| l | по правилу контракта | ось Size |
 | `tone` | neutral \| accent \| success \| warning \| danger | по правилу контракта | ось Tone |
 | `style` | subtle \| solid | по правилу контракта | ось Style |
 | `content` | text \| number | по правилу контракта | ось Content |
@@ -245,7 +244,7 @@
 |---|---|---|---|
 | `status` | off \| on \| indeterminate | по правилу контракта | ось Status |
 | `tone` | default \| danger | по правилу контракта | ось Tone |
-| `size` | m \| s | по правилу контракта | ось Size |
+| `size` | s \| m | по правилу контракта | ось Size |
 | `controlPosition` | start \| end | по правилу контракта | ось Control position |
 | `label` | string | — | свойство Label (слой `_Selection control`, база `_Selection control`) |
 | `showLabel` | boolean | true | свойство Show label (слой `_Selection control`, база `_Selection control`) |
@@ -284,7 +283,7 @@
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | l \| m | по правилу контракта | ось Size |
+| `size` | m \| l | по правилу контракта | ось Size |
 | `digit` | string | — | свойство Digit |
 
 Состояния в Figma: Empty · Focus · Filled · Error · Success · Disabled — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error` — boolean props.
@@ -372,7 +371,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | l \| m \| s | по правилу контракта | ось Size |
+| `size` | s \| m \| l | по правилу контракта | ось Size |
 | `layout` | horizontal \| vertical | по правилу контракта | ось Layout |
 | `title` | string | — | свойство Title |
 | `text` | string | — | свойство Text |
@@ -393,7 +392,7 @@ Props нет.
 |---|---|---|---|
 | `layout` | icon \| extended | по правилу контракта | ось Layout |
 | `loading` | false \| true | по правилу контракта | ось Loading |
-| `size` | l \| m | по правилу контракта | ось Size |
+| `size` | m \| l | по правилу контракта | ось Size |
 | `type` | primary \| secondary | по правилу контракта | ось Type |
 | `label` | string | — | свойство Label |
 
@@ -429,7 +428,7 @@ Props нет.
 |---|---|---|---|
 | `type` | primary \| secondary \| tertiary \| link | по правилу контракта | ось Type |
 | `tone` | default \| danger \| accent | по правилу контракта | ось Tone |
-| `size` | s \| m \| l \| xs | по правилу контракта | ось Size |
+| `size` | xs \| s \| m \| l | по правилу контракта | ось Size |
 | `loading` | false \| true | по правилу контракта | ось Loading |
 | `label` | string | — | свойство Label |
 
@@ -445,7 +444,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | m \| l \| s | по правилу контракта | ось Size |
+| `size` | s \| m \| l | по правилу контракта | ось Size |
 | `labelPosition` | on-border \| above | по правилу контракта | ось Label position |
 | `label` | string | — | свойство Label (слой `Field`, база `_Field base`) |
 | `showLabel` | boolean | true | свойство Show label (слой `Field`, база `_Field base`) |
@@ -521,7 +520,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | l \| m \| s | по правилу контракта | ось Size |
+| `size` | s \| m \| l | по правилу контракта | ось Size |
 | `content` | text-first \| description-first \| big-value \| description-only | по правилу контракта | ось Content |
 | `label` | string | — | свойство Label (слой `_List row`, база `_List row`) |
 | `description` | string | — | свойство Description (слой `_List row`, база `_List row`) |
@@ -547,7 +546,7 @@ Props нет.
 |---|---|---|---|
 | `shape` | dot \| line \| bar | по правилу контракта | ось Shape |
 | `color` | series-1 \| series-2 \| series-3 \| series-4 \| series-5 \| series-6 \| series-7 \| series-8 \| success \| warning \| danger \| info \| neutral | по правилу контракта | ось Color |
-| `size` | l \| s \| m | по правилу контракта | ось Size |
+| `size` | s \| m \| l | по правилу контракта | ось Size |
 
 ## Menu
 
@@ -613,7 +612,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | l \| m | по правилу контракта | ось Size |
+| `size` | m \| l | по правилу контракта | ось Size |
 | `labelPosition` | above \| on-border | по правилу контракта | ось Label position |
 | `display` | count \| chips | по правилу контракта | ось Display |
 
@@ -771,7 +770,7 @@ Props нет.
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `mode` | determinate \| indeterminate \| timer | по правилу контракта | ось Mode |
-| `size` | m \| l \| xl \| xs \| s | по правилу контракта | ось Size |
+| `size` | xs \| s \| m \| l \| xl | по правилу контракта | ось Size |
 | `progress` |  \| 100 \| 75 \| 50 \| 25 \| 0 | по правилу контракта | ось Progress |
 | `value` | string | — | свойство Value |
 
@@ -814,7 +813,7 @@ Props нет.
 |---|---|---|---|
 | `status` | off \| on | по правилу контракта | ось Status |
 | `tone` | default \| danger | по правилу контракта | ось Tone |
-| `size` | m \| s | по правилу контракта | ось Size |
+| `size` | s \| m | по правилу контракта | ось Size |
 | `controlPosition` | start \| end | по правилу контракта | ось Control position |
 | `label` | string | — | свойство Label (слой `_Selection control`, база `_Selection control`) |
 | `showLabel` | boolean | true | свойство Show label (слой `_Selection control`, база `_Selection control`) |
@@ -858,7 +857,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | m \| s \| l | по правилу контракта | ось Size |
+| `size` | s \| m \| l | по правилу контракта | ось Size |
 | `trailing` | slot | — | свойство Trailing |
 | `title` | string | — | свойство Title |
 | `caption` | string | — | свойство Caption |
@@ -931,7 +930,7 @@ Props нет.
 |---|---|---|---|
 | `type` | checkbox \| radio \| toggle | по правилу контракта | ось Type |
 | `direction` | vertical \| horizontal | по правилу контракта | ось Direction |
-| `size` | m \| s | по правилу контракта | ось Size |
+| `size` | s \| m | по правилу контракта | ось Size |
 | `showLabel` | boolean | true | свойство Show label |
 | `showHelper` | boolean | true | свойство Show helper |
 | `label` | string | — | свойство Label |
@@ -1092,7 +1091,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | m \| l \| page \| s | по правилу контракта | ось Size |
+| `size` | s \| m \| l \| page | по правилу контракта | ось Size |
 | `selected` | off \| on | по правилу контракта | ось Selected |
 | `label` | string | — | свойство Label |
 | `counter` | boolean | false | свойство Counter |
@@ -1182,7 +1181,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | m \| l \| page \| s | по правилу контракта | ось Size |
+| `size` | s \| m \| l \| page | по правилу контракта | ось Size |
 | `tab3` | boolean | true | свойство Tab 3 |
 | `tab4` | boolean | true | свойство Tab 4 |
 | `tab5` | boolean | false | свойство Tab 5 |
@@ -1243,7 +1242,7 @@ Props нет.
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `status` | off \| on | по правилу контракта | ось Status |
-| `size` | m \| s | по правилу контракта | ось Size |
+| `size` | s \| m | по правилу контракта | ось Size |
 | `controlPosition` | end \| start | по правилу контракта | ось Control position |
 | `label` | string | — | свойство Label (слой `_Selection control`, база `_Selection control`) |
 | `showLabel` | boolean | true | свойство Show label (слой `_Selection control`, база `_Selection control`) |

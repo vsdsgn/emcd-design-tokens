@@ -80,7 +80,7 @@
 
 ## 12. Figma projection
 - Набор `Authorization widget`, вариантов 3 из 3; оси: Type.
-- Борда: «Authorization widget — борда · шаблон v3», разделов 6.
+- Борда: «Authorization widget — борда · шаблон v3», разделов 7.
 - Описание: 1109 знаков, разделы: Status: Level: Источник: Type: Когда использовать: Когда нет: Отличия от legacy:
 
 ## 13. Code projection

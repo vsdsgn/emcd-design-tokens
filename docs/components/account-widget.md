@@ -96,7 +96,7 @@
 
 ## 12. Figma projection
 - Набор `Account widget`, вариантов 3 из 3; оси: Type.
-- Борда: «Account widget — борда · шаблон v3», разделов 6.
+- Борда: «Account widget — борда · шаблон v3», разделов 7.
 - Описание: 964 знаков, разделы: Status: Level: Источник: Type: Когда использовать: Когда нет:
 
 ## 13. Code projection

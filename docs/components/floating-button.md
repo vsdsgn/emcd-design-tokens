@@ -45,7 +45,7 @@
 | Layout | Icon · Extended | Extended |
 | Loading | False · True | False |
 | State | Default · Hover · Pressed · Disabled | Default |
-| Size | L · M | M |
+| Size | M · L | M |
 | Type | Primary · Secondary | Primary |
 
 Матрица: 25 из 64.
@@ -105,7 +105,7 @@
 Код в репо: React `packages/react/src/index.js` (`FloatingButton`), Vue `packages/vue/src/DsFloatingButton.vue`, CSS `claude-ds/components/FloatingButton/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsFloatingButton>`; Flutter: `DsFloatingButton`.
-- Props: `layout`: icon | extended; `loading`: boolean; `size`: l | m; `type`: primary | secondary; `label`: string или слот; `disabled`: boolean.
+- Props: `layout`: icon | extended; `loading`: boolean; `size`: m | l; `type`: primary | secondary; `label`: string или слот; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 - `layout`: icon | extended (по умолчанию — extended, как в Figma; 03.12, было icon); `size` (l | m) и `type` (primary | secondary) действуют только при `layout="extended"` — Icon всегда L 56 Primary.
 - `label` обязателен: подпись Extended или `aria-label` Icon; `icon` — имя иконки DS (по умолчанию `plus`) или узел; позиция справа снизу — у продукта.

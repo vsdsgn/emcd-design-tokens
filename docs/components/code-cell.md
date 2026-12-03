@@ -38,7 +38,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | L · M | M |
+| Size | M · L | M |
 | State | Empty · Focus · Filled · Error · Success · Disabled | Empty |
 
 Матрица полная: 12 вариантов.
@@ -87,7 +87,7 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsCodeCell>`; Flutter: `DsCodeCell`.
-- Props: `size`: l | m; `digit`: string или слот; `empty`: boolean; `error`: boolean; `success`: boolean; `disabled`: boolean.
+- Props: `size`: m | l; `digit`: string или слот; `empty`: boolean; `error`: boolean; `success`: boolean; `disabled`: boolean.
 - Состояния (Empty, Focus, Filled, Error, Success, Disabled): Focus — из платформы, не props; Filled — из значения или внутреннее, не props; `empty`, `error`, `success`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)

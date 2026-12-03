@@ -53,6 +53,17 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — Figma, волна 7: рост до 480, вложенные переопределения, порядок размеров
+- `_Selection control`: 16 скрытых описаний — FILL / HUG → HUG + `maxWidth`, 2 строки «…» (через показ слоя, L-067; чтение скрытого всегда FIXED). `text` и `label row` — HUG, `maxWidth` = 480 − контрол − зазор (Box M 448 · S 452, Toggle M 420 · S 432).
+- Toggle / Checkbox / Radio: экземпляр базы HUG — корень растёт по подписи до 480, дальше «…» (L-070). Selection group Vertical: во вложенных пунктах `_Selection control` → `text` → `label row` FILL (подпись усекается по колонке). Стенды Checkbox / Radio — экземпляр HUG (не растянут).
+- Вложенные переопределения выровнены с главными: Profile block (circle/initials, status/label), Authorization widget (divider/label ×2), Account widget (badge/label).
+- Avatar: initials `maxWidth` = размер круга (16…56), «…»; контракт — 1–2 символа (Avatar, Avatar group).
+- Chart card: пункты вложенных Tabs FILL — табы делят ширину и не выходят за карточку (стенд 560: 4 таба = 526).
+- Порядок значений Size XS · S · M · L · XL (L-068 + дополнение): Accordion, Avatar (2XS…XL), Avatar group, Badge, Checkbox, Code cell, Empty state, Floating button, Icon button, Input, List item, Marker, Multiselect, Progress circle, Radio, Section header, Selection group, Slider, Toggle, Text block, Tab и Tabs (S, M, L, Page), базы `_Field base`, `_Toggle control`, `_Selection control`, `_List row`. Умолчания прежние. Select compact (deprecated) не трогал.
+- Avatar group: свойство More text снято (ось More осталась). Badge / Tab State=Skeleton: скрытая подпись — HEIGHT, ENDING, `maxLines` 1.
+- Борды v3 пересобраны (25): Button (таблица размеров XS–L), Toggle, Selection group, Chart card, Avatar, Avatar group, Marker, Progress circle, Icon button, Badge, Tab, Tabs, Profile block, Authorization widget, Account widget, Text block, Section header, Code cell, Slider, Empty state, List item, Floating button, Multiselect, Accordion, Input. Манифест — дельта 27 страниц + базы.
+- lint-lite: пачки страниц (`ARGS.pages`, по одному вызову подряд; узел «lint-lite» 2917:2 на «⚑ Генератор · временный»), во вложенных — и ширина (FILL ↔ HUG), новое `noWidthLimit` (ENDING у HUG без maxWidth), счётчики просмотренных. Прогон 116 страниц: своих текстов 2055, вложенных 2482; noTruncate 0, noTruncateNested 0, defaultNotM 0.
+
 ## 03.12 — код и контракты догнали Figma: умолчания, подписи контролов, Chart card
 - Умолчания кода = Figma: Icon button `type` primary, Floating button `layout` extended, Spinner `size` m (React, Vue, типы, README); демо и превью задают тип явно — вид прежний. Имена размеров Spinner сдвинуты к Figma (код s · m · l = Figma XS · S · M): `m` = 20, а умолчание Figma Progress circle — M 24 (вопрос в OPEN-QUESTIONS).
 - Checkbox / Radio / Toggle: подпись — одна строка «…» (`.emcd-check__label`, полный текст в `title`), описание — 2 строки, подпись Radio group — 1 строка; превью — стенд длинного текста.

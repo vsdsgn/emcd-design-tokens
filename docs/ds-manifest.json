@@ -26,14 +26,14 @@
   },
   "variants": 1915,
   "incompleteMatrix": 26,
-  "propsNotBoundEverywhere": 27,
+  "propsNotBoundEverywhere": 26,
   "rawMinMax": 1,
   "withRawValues": 104,
   "withFocusRing": 25,
   "withHitArea": 21,
   "withSafeMargin": 22,
   "pagesWithoutV3Board": 1,
-  "pagesWithFullBoard": 21,
+  "pagesWithFullBoard": 20,
   "baseSets": 11
  },
  "pages": [
@@ -45,7 +45,7 @@
    "boards": [
     {
      "name": "Accordion — борда · шаблон v3",
-     "id": "2896:24199",
+     "id": "2915:50102",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -89,8 +89,8 @@
      "inBoard": false,
      "axes": {
       "Size": [
-       "L",
-       "M"
+       "M",
+       "L"
       ],
       "Open": [
        "Off",
@@ -704,7 +704,7 @@
    "boards": [
     {
      "name": "Avatar — борда · шаблон v3",
-     "id": "2896:15719",
+     "id": "2915:298",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -745,12 +745,12 @@
      "inBoard": false,
      "axes": {
       "Size": [
+       "2XS",
        "XS",
+       "S",
        "M",
        "L",
-       "XL",
-       "2XS",
-       "S"
+       "XL"
       ],
       "Type": [
        "Text",
@@ -921,7 +921,7 @@
    "boards": [
     {
      "name": "Avatar group — борда · шаблон v3",
-     "id": "2896:25980",
+     "id": "2915:1695",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -965,9 +965,9 @@
       ],
       "Size": [
        "XS",
+       "S",
        "M",
-       "L",
-       "S"
+       "L"
       ],
       "Count": [
        "4",
@@ -981,14 +981,7 @@
      },
      "variants": 42,
      "full": 48,
-     "props": [
-      {
-       "name": "More text",
-       "type": "TEXT",
-       "def": "+2",
-       "bound": 21
-      }
-     ],
+     "props": [],
      "nested": {
       "Avatar": 72,
       "symbol/coin/bitcoin-btc": 18,
@@ -1069,7 +1062,7 @@
    "boards": [
     {
      "name": "Badge — борда · шаблон v3",
-     "id": "2896:16725",
+     "id": "2915:8338",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -1114,10 +1107,10 @@
      "inBoard": false,
      "axes": {
       "Size": [
+       "XS",
        "S",
        "M",
-       "L",
-       "XS"
+       "L"
       ],
       "Tone": [
        "Neutral",
@@ -1637,7 +1630,7 @@
    "boards": [
     {
      "name": "Button — борда · шаблон v3",
-     "id": "2886:2681",
+     "id": "2914:2657",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -2219,7 +2212,7 @@
    "boards": [
     {
      "name": "Chart card — борда · шаблон v3",
-     "id": "2896:13177",
+     "id": "2914:18636",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -3164,8 +3157,8 @@
        "Danger"
       ],
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ],
       "Control position": [
        "Start",
@@ -3474,7 +3467,7 @@
    "boards": [
     {
      "name": "Code cell — борда · шаблон v3",
-     "id": "2896:19914",
+     "id": "2915:33676",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -3513,8 +3506,8 @@
      "inBoard": false,
      "axes": {
       "Size": [
-       "L",
-       "M"
+       "M",
+       "L"
       ],
       "State": [
        "Empty",
@@ -4428,7 +4421,7 @@
    "boards": [
     {
      "name": "Empty state — борда · шаблон v3",
-     "id": "2896:10091",
+     "id": "2915:37547",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -4471,9 +4464,9 @@
      "inBoard": false,
      "axes": {
       "Size": [
-       "L",
+       "S",
        "M",
-       "S"
+       "L"
       ],
       "Layout": [
        "Horizontal",
@@ -4543,11 +4536,11 @@
      },
      "rawCount": 5,
      "raw": [
-      "(root):w=560",
       "(root):w=320",
       "(root):w=280",
       "(root):w=720",
-      "(root):w=520"
+      "(root):w=520",
+      "(root):w=560"
      ],
      "tokens": {
       "(root)": [
@@ -4797,7 +4790,7 @@
    "boards": [
     {
      "name": "Floating button — борда · шаблон v3",
-     "id": "2896:8409",
+     "id": "2915:42637",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -4856,8 +4849,8 @@
        "Disabled"
       ],
       "Size": [
-       "L",
-       "M"
+       "M",
+       "L"
       ],
       "Type": [
        "Primary",
@@ -5179,7 +5172,7 @@
    "boards": [
     {
      "name": "Icon button — борда · шаблон v3",
-     "id": "2885:2028",
+     "id": "2915:5927",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -5233,10 +5226,10 @@
        "Accent"
       ],
       "Size": [
+       "XS",
        "S",
        "M",
-       "L",
-       "XS"
+       "L"
       ],
       "Loading": [
        "False",
@@ -5298,12 +5291,12 @@
      },
      "rawCount": 280,
      "raw": [
-      "hit area · web:w=40",
-      "hit area · web:h=40",
       "hit area · web:w=24",
       "hit area · web:h=24",
       "hit area · web:w=32",
       "hit area · web:h=32",
+      "hit area · web:w=40",
+      "hit area · web:h=40",
       "hit area · web:w=48",
       "hit area · web:h=48"
      ],
@@ -5396,7 +5389,7 @@
    "boards": [
     {
      "name": "Input — борда · шаблон v3",
-     "id": "2894:1959",
+     "id": "2916:1983",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -5439,9 +5432,9 @@
      "inBoard": false,
      "axes": {
       "Size": [
+       "S",
        "M",
-       "L",
-       "S"
+       "L"
       ],
       "Label position": [
        "On border",
@@ -6089,7 +6082,7 @@
    "boards": [
     {
      "name": "List item — борда · шаблон v3",
-     "id": "2896:29011",
+     "id": "2915:40885",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -6134,9 +6127,9 @@
      "inBoard": false,
      "axes": {
       "Size": [
-       "L",
+       "S",
        "M",
-       "S"
+       "L"
       ],
       "Content": [
        "Text first",
@@ -6195,7 +6188,7 @@
    "boards": [
     {
      "name": "Marker — борда · шаблон v3",
-     "id": "2896:7312",
+     "id": "2915:2524",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -6254,9 +6247,9 @@
        "Neutral"
       ],
       "Size": [
-       "L",
        "S",
-       "M"
+       "M",
+       "L"
       ]
      },
      "variants": 44,
@@ -6285,6 +6278,17 @@
        "w:size/dot/sm",
        "w:size/legend-swatch"
       ],
+      "dot": [
+       "f:status/danger/solid",
+       "f:status/info/solid",
+       "f:status/neutral/solid",
+       "f:status/success/solid",
+       "f:status/warning/solid",
+       "h:size/dot/md",
+       "h:size/dot/sm",
+       "w:size/dot/md",
+       "w:size/dot/sm"
+      ],
       "marker": [
        "f:border/accent",
        "f:data/2",
@@ -6304,17 +6308,6 @@
        "s:data/6",
        "s:data/7",
        "s:data/8"
-      ],
-      "dot": [
-       "f:status/danger/solid",
-       "f:status/info/solid",
-       "f:status/neutral/solid",
-       "f:status/success/solid",
-       "f:status/warning/solid",
-       "h:size/dot/md",
-       "h:size/dot/sm",
-       "w:size/dot/md",
-       "w:size/dot/sm"
       ]
      },
      "statusFirstLine": true
@@ -6808,7 +6801,7 @@
    "boards": [
     {
      "name": "Multiselect — борда · шаблон v3",
-     "id": "2821:12192",
+     "id": "2915:47824",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -6849,8 +6842,8 @@
      "inBoard": false,
      "axes": {
       "Size": [
-       "L",
-       "M"
+       "M",
+       "L"
       ],
       "Label position": [
        "Above",
@@ -8603,7 +8596,7 @@
    "boards": [
     {
      "name": "Progress circle — борда · шаблон v3",
-     "id": "2829:1046",
+     "id": "2915:3317",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -8652,11 +8645,11 @@
        "Timer"
       ],
       "Size": [
+       "XS",
+       "S",
        "M",
        "L",
-       "XL",
-       "XS",
-       "S"
+       "XL"
       ],
       "Progress": [
        "—",
@@ -9115,8 +9108,8 @@
        "Danger"
       ],
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ],
       "Control position": [
        "Start",
@@ -9574,7 +9567,7 @@
    "boards": [
     {
      "name": "Section header — борда · шаблон v3",
-     "id": "2895:18259",
+     "id": "2915:32975",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -9616,8 +9609,8 @@
      "inBoard": false,
      "axes": {
       "Size": [
-       "M",
        "S",
+       "M",
        "L"
       ]
      },
@@ -10338,7 +10331,7 @@
    "boards": [
     {
      "name": "Selection group — борда · шаблон v3",
-     "id": "2894:8135",
+     "id": "2914:12971",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -10391,8 +10384,8 @@
        "Horizontal"
       ],
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ],
       "State": [
        "Default",
@@ -10968,7 +10961,7 @@
    "boards": [
     {
      "name": "Slider — борда · шаблон v3",
-     "id": "2843:1066",
+     "id": "2915:35408",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -11032,8 +11025,8 @@
        "Pressed"
       ],
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ]
      },
      "variants": 56,
@@ -12785,7 +12778,7 @@
    "boards": [
     {
      "name": "Tab — борда · шаблон v3",
-     "id": "2297:4790",
+     "id": "2915:9916",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -12828,10 +12821,10 @@
      "inBoard": false,
      "axes": {
       "Size": [
+       "S",
        "M",
        "L",
-       "Page",
-       "S"
+       "Page"
       ],
       "Selected": [
        "Off",
@@ -13812,25 +13805,27 @@
    "boards": [
     {
      "name": "Tabs — борда · шаблон v3",
-     "id": "2820:5081",
+     "id": "2915:13752",
      "v3": true,
      "sections": [
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "04 · Состояния",
-      "05 · Зоны",
       "06 · На поверхностях",
       "07 · Примеры в составе",
       "08 · Движение",
       "09 · Правила",
       "10 · Доступность",
       "11 · Код и токены",
-      "12 · Локали и RTL"
+      "12 · Локали и RTL",
+      "— · Не собрано в этой версии"
      ]
     }
    ],
-   "boardMissing": [],
+   "boardMissing": [
+    "05"
+   ],
    "sets": [
     {
      "name": "Tabs",
@@ -13853,10 +13848,10 @@
      "inBoard": false,
      "axes": {
       "Size": [
+       "S",
        "M",
        "L",
-       "Page",
-       "S"
+       "Page"
       ]
      },
      "variants": 4,
@@ -14318,7 +14313,7 @@
    "boards": [
     {
      "name": "Toggle — борда · шаблон v3",
-     "id": "2896:5768",
+     "id": "2914:7221",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -14365,8 +14360,8 @@
        "On"
       ],
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ],
       "Control position": [
        "End",
@@ -15488,30 +15483,26 @@
    "boards": [
     {
      "name": "Text block — борда · шаблон v3",
-     "id": "2821:17914",
+     "id": "2915:32644",
      "v3": true,
      "sections": [
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "06 · На поверхностях",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
-    "10",
-    "11",
-    "12"
+    "10"
    ],
    "sets": [
     {
@@ -15528,8 +15519,8 @@
      "inBoard": false,
      "axes": {
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ],
       "Order": [
        "Title first",
@@ -17088,7 +17079,7 @@
    "boards": [
     {
      "name": "Account widget — борда · шаблон v3",
-     "id": "2821:25187",
+     "id": "2915:30968",
      "v3": true,
      "sections": [
       "02 · Превью и анатомия",
@@ -17096,6 +17087,7 @@
       "04 · Варианты облика",
       "06 · На поверхностях",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
@@ -17106,8 +17098,7 @@
     "07",
     "08",
     "09",
-    "10",
-    "12"
+    "10"
    ],
    "sets": [
     {
@@ -17868,13 +17859,14 @@
    "boards": [
     {
      "name": "Profile block — борда · шаблон v3",
-     "id": "2821:27128",
+     "id": "2915:16578",
      "v3": true,
      "sections": [
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "06 · На поверхностях",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
@@ -17886,8 +17878,7 @@
     "07",
     "08",
     "09",
-    "10",
-    "12"
+    "10"
    ],
    "sets": [
     {
@@ -18047,7 +18038,7 @@
    "boards": [
     {
      "name": "Authorization widget — борда · шаблон v3",
-     "id": "2821:28780",
+     "id": "2915:23744",
      "v3": true,
      "sections": [
       "02 · Превью и анатомия",
@@ -18055,6 +18046,7 @@
       "04 · Варианты облика",
       "06 · На поверхностях",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
@@ -18065,8 +18057,7 @@
     "07",
     "08",
     "09",
-    "10",
-    "12"
+    "10"
    ],
    "sets": [
     {
@@ -18685,9 +18676,9 @@
      "variants": 90,
      "axes": {
       "Size": [
+       "S",
        "M",
-       "L",
-       "S"
+       "L"
       ],
       "Label position": [
        "On border",
@@ -18944,8 +18935,8 @@
        "On"
       ],
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ],
       "State": [
        "Default",
@@ -18989,8 +18980,8 @@
        "Toggle"
       ],
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ],
       "Control position": [
        "Start",
@@ -19059,9 +19050,9 @@
        "List"
       ],
       "Size": [
+       "S",
        "M",
-       "L",
-       "S"
+       "L"
       ],
       "Content": [
        "Text first",

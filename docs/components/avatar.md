@@ -12,11 +12,11 @@
 - Когда использовать: пользователь, субаккаунт, контрагент — в шапке, списках, карточках.
 - Когда нет: устройство и раздел — Icon; несколько аватаров или монет стопкой — Avatar group.
 - Правило выбора варианта:
-  - Type: Image — есть фото; Text — фото нет, известно имя (1 заглавная буква — первая буква имени); Icon — нет ни фото, ни имени.
+  - Type: Image — есть фото; Text — фото нет, известно имя (1–2 заглавные буквы — имя и фамилия, 03.12); Icon — нет ни фото, ни имени.
   - Type=Coin — монета (свойство Coin) и бейдж сети (Network On + Network coin); от темы не зависит.
   - Size — одна шкала для людей и монет (22.11): 2XS 16 — монета в тексте и чипах; XS 20 — строки таблиц, Select compact; S 24 — списки App, поля; M 32 — списки и шапка; L 40 — карточки; XL 56 — профиль.
   - Status — точка «в сети» (`status/success/solid`); только там, где присутствие имеет смысл (чат поддержки, команда).
-- Не делаем: две и более буквы в инициалах; цвет фона как носитель смысла; квадратная форма; нажатие без обёртки-кнопки.
+- Не делаем: три и более символа в инициалах; цвет фона как носитель смысла; квадратная форма; нажатие без обёртки-кнопки.
 
 ## 3. Anatomy
 - `circle` (обрезает содержимое, `radius/full`; фон `status/neutral/subtle`, у Icon — `accent/subtle`) → `initials` (`text/tertiary`, как legacy — 24.11; было `accent/on-subtle`) | `icon` (`icon/size/md`) | `image (заменить)` + `placeholder`. Type=Text — все 6 размеров (2XS и S добавлены 24.11 по production).
@@ -34,7 +34,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | XS · M · L · XL · 2XS · S | M |
+| Size | 2XS · XS · S · M · L · XL | M |
 | Type | Text · Icon · Image · Coin | Text |
 | Network | Off · On | — |
 | State | Default · Skeleton | Default |
@@ -51,7 +51,7 @@
 | Network coin | замена экземпляра | `symbol/coin/tether-usdt` | 18 из 46 |
 
 ## 6. Content / slots
-- Initials — 1 буква, одна строка (`maxLines` 1, усечение «…»); вмещается в самый малый размер 2XS. Длиннее не передавать: сокращает код до передачи.
+- Initials — 1–2 символа (решение 03.12), одна строка (`maxLines` 1, усечение «…»), ширина текста ≤ круга (`maxWidth` = размер: 2XS 16 · XS 20 · S 24 · M 32 · L 40 · XL 56). Длиннее 2 не передавать: код берёт первые буквы имени и фамилии до передачи.
 - Изображение — заполняет круг (cover), центр кадра; не загрузилось — Type=Text или Icon.
 - Текст 200 %: круг и инициал не растут — размер фиксирован осью Size.
 - RTL: точка статуса — у конца строки (зеркалится), содержимое круга — нет.
@@ -91,7 +91,7 @@
 Код в репо: React `packages/react/src/index.js` (`Avatar`), Vue `packages/vue/src/DsAvatar.vue`, CSS `claude-ds/components/Avatar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsAvatar>`; Flutter: `DsAvatar`.
-- Props: `size`: xs | m | l | xl | 2xs | s; `type`: text | icon | image | coin; `network`: boolean; `initials`: string или слот; `status`: boolean = false; `skeleton`: boolean.
+- Props: `size`: 2xs | xs | s | m | l | xl; `type`: text | icon | image | coin; `network`: boolean; `initials`: string или слот; `status`: boolean = false; `skeleton`: boolean.
 - Состояния (Default, Skeleton): `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)

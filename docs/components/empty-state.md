@@ -39,7 +39,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | L · M · S | M |
+| Size | S · M · L | M |
 | Layout | Horizontal · Vertical | Vertical |
 
 Матрица: 5 из 6.
@@ -87,7 +87,7 @@
 - `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`, `control/height/sm`; мин. ширина `size/button/min`; отступы `space/12`, `space/6`; радиус `radius/control`, `radius/sm`.
 - `link`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - `column`: интервал `space/12`, `space/16`.
-- Значений без переменной: 5 (напр. `(root):w=560`, `(root):w=320`, `(root):w=280`, `(root):w=720`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 5 (напр. `(root):w=320`, `(root):w=280`, `(root):w=720`, `(root):w=520`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -101,7 +101,7 @@
 Код в репо: React `packages/react/src/index.js` (`EmptyState`), Vue `packages/vue/src/DsEmptyState.vue`, CSS `claude-ds/components/EmptyState/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsEmptyState>`; Flutter: `DsEmptyState`.
-- Props: `size`: l | m | s; `layout`: horizontal | vertical; `title`: string или слот; `text`: string или слот; `showText`: boolean = true; `showIllustration`: boolean = true; `showActions`: boolean = true; `illustration`: string или слот; `actions`: string или слот; `dashedBackground`: boolean = false.
+- Props: `size`: s | m | l; `layout`: horizontal | vertical; `title`: string или слот; `text`: string или слот; `showText`: boolean = true; `showIllustration`: boolean = true; `showActions`: boolean = true; `illustration`: string или слот; `actions`: string или слот; `dashedBackground`: boolean = false.
 - Код (02.12): `EmptyState` — `size` l | m | s, `layout` vertical | horizontal (L, M), `title`, `text` + `showText`, `illustration` — слот «media (заменить)» (без него — заглушка `surface/disabled` того же размера; `showIllustration=false` — без слота), `actions` + `showActions`, `dashed` (Dashed background), `titleLevel`.
 
 ## 14. Acceptance (2026-12-03)

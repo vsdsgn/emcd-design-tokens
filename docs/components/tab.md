@@ -34,7 +34,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | M · L · Page · S | M |
+| Size | S · M · L · Page | M |
 | Selected | Off · On | Off |
 | State | Default · Hover · Pressed · Disabled · Skeleton | Default |
 
@@ -95,7 +95,7 @@
 Код в репо: React `packages/react/src/index.js` (`Tab`), Vue `packages/vue/src/DsTab.vue`, CSS `claude-ds/components/Tab/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTab>`; Flutter: `DsTab`.
-- Props: `size`: m | l | page | s; `selected`: boolean; `label`: string или слот; `counter`: boolean = false; `icon`: boolean = false; `statusDot`: boolean = false; `disabled`: boolean; `skeleton`: boolean.
+- Props: `size`: s | m | l | page; `selected`: boolean; `label`: string или слот; `counter`: boolean = false; `icon`: boolean = false; `statusDot`: boolean = false; `disabled`: boolean; `skeleton`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled, Skeleton): Focus, Hover, Pressed — из платформы, не props; `disabled`, `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)

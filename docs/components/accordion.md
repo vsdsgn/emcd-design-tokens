@@ -38,7 +38,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | L · M | M |
+| Size | M · L | M |
 | Open | Off · On | Off |
 | State | Default · Hover · Skeleton · Disabled · Pressed | Default |
 
@@ -102,7 +102,7 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsAccordion>`; Flutter: `DsAccordion`.
-- Props: `size`: l | m; `open`: boolean; `label`: string или слот; `divider`: boolean = true; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean.
+- Props: `size`: m | l; `open`: boolean; `label`: string или слот; `divider`: boolean = true; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean.
 - Состояния (Default, Hover, Skeleton, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; `skeleton`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)

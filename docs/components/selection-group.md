@@ -44,7 +44,7 @@
 |---|---|---|
 | Type | Checkbox · Radio · Toggle | — |
 | Direction | Vertical · Horizontal | Vertical |
-| Size | M · S | M |
+| Size | S · M | M |
 | State | Default · Error · Disabled | Default |
 
 Матрица: 28 из 36.
@@ -103,7 +103,7 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsSelectionGroup>`; Flutter: `DsSelectionGroup`.
-- Props: `type`: checkbox | radio | toggle; `direction`: vertical | horizontal; `size`: m | s; `showLabel`: boolean = true; `showHelper`: boolean = true; `label`: string или слот; `helper`: string или слот; `error`: boolean; `disabled`: boolean.
+- Props: `type`: checkbox | radio | toggle; `direction`: vertical | horizontal; `size`: s | m; `showLabel`: boolean = true; `showHelper`: boolean = true; `label`: string или слот; `helper`: string или слот; `error`: boolean; `disabled`: boolean.
 - Состояния (Default, Error, Disabled): `error`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
