@@ -6,6 +6,7 @@
     "scale",
     "consistency",
     "best",
+    "efficiency",
     "dna",
     "poster",
     "next"
@@ -17,19 +18,30 @@
     "scale": "scale.mp4",
     "consistency": "consistency.mp4",
     "best": "best.mp4",
+    "efficiency": "efficiency.mp4",
     "dna": "dna.mp4",
     "poster": "poster.mp4",
     "next": "next.mp4"
   },
   "transitions": {
     "genesis__journey": "genesis__journey.mp4",
+    "journey__genesis": "journey__genesis.mp4",
     "journey__rewards": "journey__rewards.mp4",
+    "rewards__journey": "rewards__journey.mp4",
     "rewards__scale": "rewards__scale.mp4",
+    "scale__rewards": "scale__rewards.mp4",
     "scale__consistency": "scale__consistency.mp4",
+    "consistency__scale": "consistency__scale.mp4",
     "consistency__best": "consistency__best.mp4",
-    "best__dna": "best__dna.mp4",
+    "best__consistency": "best__consistency.mp4",
+    "best__efficiency": "best__efficiency.mp4",
+    "efficiency__best": "efficiency__best.mp4",
+    "efficiency__dna": "efficiency__dna.mp4",
+    "dna__efficiency": "dna__efficiency.mp4",
     "dna__poster": "dna__poster.mp4",
-    "poster__next": "poster__next.mp4"
+    "poster__dna": "poster__dna.mp4",
+    "poster__next": "poster__next.mp4",
+    "next__poster": "next__poster.mp4"
   },
   "fps": 24
 }
