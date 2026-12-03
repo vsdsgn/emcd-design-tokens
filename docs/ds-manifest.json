@@ -6104,6 +6104,10 @@
        "Skeleton"
       ]
      },
+     "defaultVariant": {
+      "Selected": "Off",
+      "State": "Default"
+     },
      "variants": 4,
      "full": 6,
      "props": [
@@ -6210,11 +6214,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Selected": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -9036,6 +9036,11 @@
        "Center"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Neutral",
+      "Align": "Start"
+     },
      "variants": 12,
      "full": 12,
      "props": [
@@ -9178,12 +9183,7 @@
        "w:control/height/sm"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Tone": "Neutral",
-      "Align": "Start"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -11555,6 +11555,9 @@
        "Stacked bars"
       ]
      },
+     "defaultVariant": {
+      "Type": "Line"
+     },
      "variants": 7,
      "full": 7,
      "props": [
@@ -11582,11 +11585,6 @@
       "area:o=0.45"
      ],
      "tokens": {
-      "bar": [
-       "f:border/accent",
-       "f:data/4",
-       "r:radius/2xs"
-      ],
       "line": [
        "s:border/accent",
        "sw:chart/stroke"
@@ -11598,6 +11596,11 @@
        "f:border/accent",
        "s:surface/current",
        "sw:border/width/focus"
+      ],
+      "bar": [
+       "f:border/accent",
+       "f:data/4",
+       "r:radius/2xs"
       ],
       "area": [
        "f:border/accent",
@@ -11637,10 +11640,7 @@
        "r:radius/2xs"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Bars"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -14479,6 +14479,10 @@
        "Neutral"
       ]
      },
+     "defaultVariant": {
+      "Layout": "Card",
+      "Tone": "Danger"
+     },
      "variants": 15,
      "full": 15,
      "props": [
@@ -14656,11 +14660,7 @@
        "r:radius/xs"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Layout": "Card",
-      "Tone": "Danger"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -16646,7 +16646,29 @@
        "fontWeight:font-weight/bold",
        "lineHeight:type/display/md/line-height"
       ],
-      "Text": [
+      "type": [
+       "f:text/on-accent",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "separator": [
+       "f:text/inverse",
+       "f:text/on-accent",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "term": [
+       "f:text/on-accent",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "share": [
        "f:text/inverse",
        "f:text/on-accent",
        "fontFamily:font/family/text",
@@ -16670,6 +16692,14 @@
        "fontWeight:font-weight/bold",
        "lineHeight:type/heading/lg/line-height"
       ],
+      "remaining": [
+       "f:text/inverse",
+       "f:text/on-accent",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
       "Vector": [
        "s:border/subtle",
        "s:icon/primary"
@@ -16692,6 +16722,27 @@
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/lg/line-height"
       ],
+      "from currency": [
+       "f:text/inverse",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "arrow": [
+       "f:text/inverse",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "to currency": [
+       "f:text/inverse",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
       "Обменять еще": [
        "f:text/primary",
        "fontFamily:font/family/text",
@@ -16706,12 +16757,11 @@
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/lg/line-height"
       ],
-      "We couldn't process": [
-       "f:text/on-accent",
-       "fontFamily:font/family/display",
-       "fontSize:type/heading/lg/size",
-       "fontWeight:font-weight/bold",
-       "lineHeight:type/heading/lg/line-height"
+      "description": [
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "Хорошо, я попробую позже": [
        "f:surface/level-0",

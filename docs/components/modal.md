@@ -122,7 +122,7 @@
 Код в репо: React `packages/react/src/index.js` (`Modal`), Vue `packages/vue/src/DsModal.vue`, CSS `claude-ds/components/Modal/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsModal>`; Flutter: `DsModal`.
-- Props: `size`: sm | md | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот; `description`: string или слот; `illustration`: string или слот.
+- Props: `width`: sm | md | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `children` (React) / слот по умолчанию (Vue); `actions` (React) / слот `footer` (Vue); `description`: string или слот (описание под заголовком показывается, когда передано); `illustration`: узел (React) / слот `illustration` (Vue).
 - Пределы строк в CSS (03.12): `.emcd-modal__title` — 2 строки «…»; Header=Coin — заголовок и `description` («тикер · сеть») по одной строке «…». Header=Illustration (03.12): `header="illustration"` + слот `illustration` (React prop, Vue `#illustration`) — крестик в строке шапки, ниже иллюстрация, заголовок и описание по центру; описание — до 3 строк «…» (`-webkit-line-clamp: 3`). Size — prop `width` sm · md (по умолчанию) · lg.
 
 ## 14. Acceptance (2026-12-03)

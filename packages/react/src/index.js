@@ -345,7 +345,7 @@ export function SectionHeader({ size = 'm', level = 3, title, caption, showCapti
  *  Больше 4 уровней (или collapsed) — первый · «…» · два последних; «…» — кнопка, открывает Menu со скрытыми уровнями (Esc — закрыть). Разделитель «/» — CSS, скрыт от читалки. */
 /** Slider — 🟠 draft. type: single — значение (steps — число шагов 3 / 5 / 10, точки на треке; labels — подписи шагов) | range — диапазон [от, до] на непрерывной шкале.
  *  value / defaultValue — число (single) или [a, b] (range); onChange(next). format(v) — подпись значения; valueText — своя строка вместо format. Нативные input[type=range]. */
-export function Slider({ type = 'single', size = 'm', label, showLabel = true, info, value, defaultValue, onChange, min = 0, max = 100, step, steps, labels = false, format, valueText,
+export function Slider({ type = 'single', size = 'm', label, showLabel = true, info, value, defaultValue, onChange, min = 0, max = 100, step, steps, labels = true, format, valueText,
   description, disabled = false, startLabel = 'От', endLabel = 'До', className, ...rest }) {
   const range = type === 'range';
   const st = step ?? (steps ? (max - min) / (steps - 1) : 1);

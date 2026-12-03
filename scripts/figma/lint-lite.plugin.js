@@ -5,7 +5,7 @@
 // Исключение (03.12): усечение текста — базы (_*) проверяются, во вложенных экземплярах ловятся переопределения, снявшие усечение или поднявшие предел строк.
 // 03.12 (волна 7): запуск пачками страниц — ARGS = { pages: ['id', …] } (без ARGS — все страницы); пачки гнать последовательно, по одному use_figma: параллельные вызовы видят неполное содержимое экземпляров (См. docs/LESSONS.md#l-069).
 // noTruncateNested — и ширина: текст во вложенном экземпляре с другим layoutSizingHorizontal, чем в главном (FILL ↔ HUG) — переопределение размера; noWidthLimit — ENDING у текста HUG (WIDTH_AND_HEIGHT) без maxWidth не усекает никогда.
-// 03.12 (волна 8): скрытые слои читаются (усечение, предел строк, maxWidth; размеры у скрытых не судим — L-067); во вложенных — и maxWidth (расхождение = устаревшая копия главного); числа с minWidth не считаются noWidthLimit; счётчики seen.own / ownHidden / nested / nestedHidden.
+// 03.12 (волна 8): скрытые слои читаются (усечение, предел строк, maxWidth; размеры у скрытых не судим — L-067); во вложенных — и maxWidth (расхождение = устаревшая копия главного); числа с minWidth не считаются noWidthLimit; финальная волна: скрытые HUG-тексты тоже в noWidthLimit, число (minWidth + DISABLED) — не noTruncate; счётчики seen.own / ownHidden / nested / nestedHidden.
 figma.skipInvisibleInstanceChildren = false;
 const ONLY = (typeof ARGS !== 'undefined' && ARGS && ARGS.pages) ? new Set(ARGS.pages) : null;
 const SKIP = /^(🗄|🧪|🔍|⚑|📖|📋|📐|---|━━)/u;
@@ -56,8 +56,11 @@ for (const p of figma.root.children) {
         // 03.12 (волна 8): скрытые слои тоже читаются — усечение, предел строк и maxWidth; размеры (FILL / HUG) у скрытых не судим: чтение даёт FIXED (См. docs/LESSONS.md#l-067)
         let hid = false; for (let q = n; q && q !== v; q = q.parent) if (q.visible === false) { hid = true; break; }
         if (own(n)) {
-          if (hid) { res.seen.ownHidden++; if (n.textTruncation !== 'ENDING') nt++; continue; }
-          res.seen.own++; if (n.textTruncation !== 'ENDING' || (n.maxLines == null && n.layoutSizingVertical === 'FILL')) nt++;
+          // 03.12 (финальная волна): число / сумма — HUG, minWidth, без усечения (DISABLED): не «нет усечения» и не «нет предела»
+          const num = n.minWidth != null && n.textTruncation === 'DISABLED' && n.textAutoResize === 'WIDTH_AND_HEIGHT';
+          // скрытый HUG-текст без maxWidth / minWidth — тоже noWidthLimit (textAutoResize и maxWidth у скрытых читаются верно; См. docs/LESSONS.md#l-077)
+          if (hid) { res.seen.ownHidden++; if (num) continue; if (n.textTruncation !== 'ENDING') nt++; else if (n.textAutoResize === 'WIDTH_AND_HEIGHT' && n.maxWidth == null && n.minWidth == null) nw++; continue; }
+          res.seen.own++; if (num) continue; if (n.textTruncation !== 'ENDING' || (n.maxLines == null && n.layoutSizingVertical === 'FILL')) nt++;
           // числа и суммы не усекаются, но держат minWidth — это не «нет предела» (BUILD-RULES «Всё умещается»)
           else if (n.textAutoResize === 'WIDTH_AND_HEIGHT' && n.maxWidth == null && n.minWidth == null) nw++;
           continue;

@@ -1,3 +1,13 @@
+## После Publish · на усмотрение (финальная волна 03.12; не блокирует Publish)
+1. **Chart card:** табы при 5–6 пунктах — проверить на экземпляре (ширина, «…», без переноса).
+2. **Avatar group:** ширины «+N» (`more/count` — HUG без min / max, lint-lite noWidthLimit 12) и порядок значений Count 4, 2, 3 → 2, 3, 4 (L-068).
+3. **Progress circle:** стенд Size L со значением 100 %.
+4. **Radio card:** у Status=Off слой details без привязки к Show details (Show details привязан в 4 из 8 вариантов).
+5. **Avatar 2XS / XS:** один инициал (сейчас поле допускает 2, «…»).
+6. **noWidthLimit — числа и даты вне волн:** Transaction 108, Chart tooltip 34, Calendar 14, Pagination item 14, Avatar group 12, Chart gauge 12, Time picker wheel 12, Account widget 10, Date cell 10, Fleet summary 9, Breadcrumbs 9, Code cell 8… (числам — `minWidth` + DISABLED, подписям — `maxWidth`).
+7. **Table summary bar в коде:** «+N» по ширине (ResizeObserver) вместо `maxStatuses`.
+8. **Решения финальной волны — посмотреть:** Legend item — подпись ≤ 96 всегда (160 − маркер − зазоры − место значения 40), без значения подпись тоже 96, а не 148; Selection group Horizontal — описания вложенных оставлены HUG + max (FILL в HUG-ряду сжимает описание до ширины подписи — проверено на экземпляре), FILL — только Vertical (48 из 84); Sparkline — умолчание Figma теперь Line (как в коде); Slider — `labels` в коде по умолчанию true (как Figma Labels = On).
+
 ## Волна 8 (03.12, «всё умещается») — хвосты
 1. **Код Avatar:** сделано 03.12 — до 2 инициалов (React / Vue), на 2XS / XS — 1 символ, CSS `max-width` = круг − 2 × `space/4`, «…» внутри. Открыто: **S 24** — два кириллических инициала в 12 px (≈ 19–22 px) не помещаются в поле 16 → «М…» (рендер превью, шрифт запасной; в Inter тоже ≈ 19). Нужен ответ: S — 1 символ, как 2XS / XS, или кегль меньше.
 2. **Код Table summary bar:** сделано 03.12 — без переноса, подпись ≤ 120 «…», «+N» по `maxStatuses` (React / Vue, `showMore` / `more` = Figma Show more / More). Открыто: автоматический счёт «+N» по ширине (ResizeObserver) — пока число статусов задаёт продукт.

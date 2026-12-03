@@ -21,7 +21,7 @@
 - Корень 80 × 24 по умолчанию, без осей, сетки и подписей; растягивается (слои Scale).
 - Серии: `line`, `area`, `bar`, `line N`, `segment N` — цвета серий Chart plot (серия 1 — `border/accent`, далее `data/2…8`), толщина линии — `chart/stroke`.
 - End point: `point` 8 + `halo` 16 (24 %) на последнем значении.
-- Слои с токенами: `bar`, `line`, `halo`, `point`, `area`, `line 1`, `line 2`, `line 3`, `line 4`, `segment 1`, `segment 2`, `segment 3`, `segment 4`.
+- Слои с токенами: `line`, `halo`, `point`, `bar`, `area`, `line 1`, `line 2`, `line 3`, `line 4`, `segment 1`, `segment 2`, `segment 3`, `segment 4`.
 - Служебные слои (вариантов из 7): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -32,7 +32,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars | Bars |
+| Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars | Line |
 
 Матрица полная: 7 вариантов.
 
@@ -56,10 +56,10 @@
 - рядом с числом — aria-hidden; если несёт смысл — role=img + aria-label («Хешрейт за 7 дней: рост на 12 %»).
 
 ## 10. Tokens
-- `bar`: заливка / цвет `border/accent`, `data/4`; радиус `radius/2xs`.
 - `line`: обводка `border/accent`; толщина обводки `chart/stroke`.
 - `halo`: заливка / цвет `border/accent`.
 - `point`: заливка / цвет `border/accent`; обводка `surface/current`; толщина обводки `border/width/focus`.
+- `bar`: заливка / цвет `border/accent`, `data/4`; радиус `radius/2xs`.
 - `area`: заливка / цвет `border/accent`, `data/4`.
 - `line 1`: обводка `border/accent`; толщина обводки `chart/stroke`.
 - `line 2`: обводка `data/2`, `data/4`; толщина обводки `chart/stroke`.

@@ -31,6 +31,11 @@ const list = (a) => (a && a.length ? a.map((x) => `- ${x}`).join('\n') : '- —'
 const code = (a) => a.map((x) => `\`${x}\``).join(', ');
 
 const SERVICE_PROPS = new Set(['Focus ring', 'Show hit area', 'Safe margin']);
+// Строка Props раздела 13 — по коду, когда имя или форма prop в коде другие, чем свойство Figma (финальная волна 03.12, Modal: `width`, не `size`).
+// Ключ — ось или свойство Figma; значение — текст для строки Props, null — свойства в коде нет (строка не пишется). Сверка умолчаний — scripts/defaults-check.mjs (CODE).
+const CODE_PROPS = {
+  Modal: { Size: '`width`: sm | md | lg', 'Header description': null, Body: '`children` (React) / слот по умолчанию (Vue)', 'Footer slot': '`actions` (React) / слот `footer` (Vue)', Description: '`description`: string или слот (описание под заголовком показывается, когда передано)', Illustration: '`illustration`: узел (React) / слот `illustration` (Vue)' },
+};
 const SERVICE_LAYERS = /^(focus ring|state layer|hit area|safe area)/;
 const ROLE = { f: 'заливка / цвет', s: 'обводка', sw: 'толщина обводки', r: 'радиус', p: 'отступы', gap: 'интервал', h: 'высота', w: 'ширина', minw: 'мин. ширина', o: 'прозрачность', visible: 'видимость', effects: 'эффект' };
 const TYPO = new Set(['fontFamily', 'fontSize', 'fontWeight', 'lineHeight']);
@@ -98,8 +103,9 @@ function codeBlock(s, d) {
     : `Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (\`docs/dsp-check-2026-11-12.md\`). Ожидаемый API по правилам имён \`scripts/parity.mjs\`.`, ''];
   const name = pascal(s.name);
   const props = [];
-  for (const [a, v] of Object.entries(s.axes || {})) { if (a === 'State') continue; const bool = v.length <= 2 && v.every((x) => /^(on|off|true|false)$/i.test(x)); props.push(`\`${camel(a)}\`: ${bool ? 'boolean' : sortSizes(v).map(val).join(' | ')}`); }
-  for (const p of s.props || []) { if (SERVICE_PROPS.has(p.name) || p.type === 'INSTANCE_SWAP') continue; props.push(`\`${camel(p.name)}\`: ${p.type === 'BOOLEAN' ? `boolean = ${p.def}` : 'string или слот'}`); }
+  const cp = CODE_PROPS[s.name] || {};
+  for (const [a, v] of Object.entries(s.axes || {})) { if (a === 'State') continue; if (a in cp) { if (cp[a]) props.push(cp[a]); continue; } const bool = v.length <= 2 && v.every((x) => /^(on|off|true|false)$/i.test(x)); props.push(`\`${camel(a)}\`: ${bool ? 'boolean' : sortSizes(v).map(val).join(' | ')}`); }
+  for (const p of s.props || []) { if (SERVICE_PROPS.has(p.name) || p.type === 'INSTANCE_SWAP') continue; if (p.name in cp) { if (cp[p.name]) props.push(cp[p.name]); continue; } props.push(`\`${camel(p.name)}\`: ${p.type === 'BOOLEAN' ? `boolean = ${p.def}` : 'string или слот'}`); }
   // Состояния State делятся по источнику (ревью борд 03.12, Period grid item): платформа — не props; из значения / внутреннее — не props;
   // данные (Selected, Today, Error, Disabled…) — props и входят в строку Props, иначе «Props: нет» спорит со строкой состояний. См. docs/LESSONS.md#l-059
   const st = (s.axes || {}).State;

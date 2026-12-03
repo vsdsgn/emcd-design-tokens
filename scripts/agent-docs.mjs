@@ -56,6 +56,10 @@ const bases = fs.readdirSync('docs/components').filter((f) => f.endsWith('.md'))
   .filter((k) => !beta.some((s) => kebab(s.name) === k) && !draft.concat(other, service).some((s) => kebab(s.name) === k)).sort();
 
 // ---------- docs/api.md ----------
+// Имя / форма prop в коде отличается от свойства Figma (финальная волна 03.12, Modal). [имя, тип] или null — prop в коде нет. Держать вместе с CODE_PROPS scripts/contract-build.mjs.
+const CODE_API = {
+  Modal: { Size: ['width', 'sm \\| md \\| lg'], 'Header description': null, Body: ['children', 'node (React) / слот по умолчанию (Vue)'], 'Footer slot': ['actions', 'node (React) / слот `footer` (Vue)'], Illustration: ['illustration', 'node (React) / слот `illustration` (Vue)'] },
+};
 function api(s) {
   const L = [`## ${s.name}`, ''];
   const i = intent(s.name);
@@ -64,11 +68,17 @@ function api(s) {
   const rows = [];
   for (const [a, v] of Object.entries(s.axes || {})) {
     if (a === 'State') continue;
+    const ca = (CODE_API[s.name] || {})[a];
+    if (ca === null) continue;
+    if (ca) { rows.push(`| \`${ca[0]}\` | ${ca[1]} | по правилу контракта | ось ${a} |`); continue; }
     rows.push(`| \`${camel(a)}\` | ${v.map(val).join(' \\| ')} | по правилу контракта | ось ${a} |`);
   }
   const base = baseOf(s);
   for (const p of (s.props || []).concat(base ? BASE_PROPS[base] : [])) {
     if (SERVICE_PROPS.has(p.name) || p.type === 'INSTANCE_SWAP') continue;
+    const cp = (CODE_API[s.name] || {})[p.name];
+    if (cp === null) continue;
+    if (cp) { rows.push(`| \`${cp[0]}\` | ${cp[1]} | — | свойство ${p.name} |`); continue; }
     const t = { TEXT: 'string', BOOLEAN: 'boolean', SLOT: 'slot' }[p.type] || p.type;
     const d = p.type === 'BOOLEAN' ? String(p.def === true) : '—';
     rows.push(`| \`${camel(p.name)}\` | ${t} | ${d} | свойство ${p.name}${base ? ` (слой \`${BASE_LAYER[base]}\`, база \`${base}\`)` : ''} |`);

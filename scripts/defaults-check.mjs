@@ -49,6 +49,8 @@ const CODE = {
   'Chart tooltip': { logic: { Rows: DATA_COUNT } },
   Textarea: { logic: { 'Label position': 'только Above — prop нет' } },
   'Table header cell': { props: { Sort: { react: 'defaultSort' } }, logic: { Sort: { vue: 'v-model:sort; без него — своё состояние, начальное none' } } },
+  Slider: { logic: { Steps: 'по данным: steps — число делений (3 / 5 / 10), без steps — Continuous (step 1)' } },
+  'Authorization widget': { props: { Type: 'defaultType' } },
   'Tab bar': { props: { Selected: { react: 'defaultSelected', vue: 'modelValue' } }, logic: { Selected: { vue: 'v-model; без него — своё состояние, начальное home' } } },
 };
 
@@ -107,6 +109,27 @@ for (const d of DATA) {
   contractDef.set(d.name, { s, def });
   if (s.status !== 'deprecated') for (const [a, v] of Object.entries(s.axes)) if (/^(Size|Padding)$/.test(a) && !sizeSorted(v)) warns.push(`Figma ${d.name}: порядок ${a} ${v.join(', ')} — нужен XS → XL`);
 }
+
+// 3а. Draft-наборы (и служебные «_…» с кодом) без записи в contract-data: умолчание контракта-заготовки = defaultVariant Figma;
+// сверяются с кодом так же, как beta, если у набора есть код (React-функция или Vue-файл). Без кода — только счётчик.
+// Финальная волна 03.12 (координатор): Slider, Sparkline, Text block… выпадали из проверки. См. docs/LESSONS.md#l-078
+const inData = new Set(DATA.map((d) => d.name));
+const NOT_DRAFT = new Set(['beta', 'stable', 'service', 'template', 'deprecated']);
+let draftNoCode = 0; const draftChecked = [];
+const hasReact = (fn) => new RegExp(`function ${fn}\\(`).test(rd('packages/react/src/index.js'));
+for (const s of new Set(sets.values())) {
+  if (NOT_DRAFT.has(s.status) || s.level === 'platform' || inData.has(s.name) || contractDef.has(s.name)) continue;
+  if (!Object.keys(s.axes || {}).length) continue;
+  const c = CODE[s.name] || {};
+  const fn = pascal(s.name.replace(/^_/, ''));
+  const rFns = c.react || [fn];
+  const vue = c.vue || 'Ds' + fn;
+  if (!rFns.some(hasReact) && !fs.existsSync(path.join(ROOT, `packages/vue/src/${vue}.vue`))) { draftNoCode++; continue; }
+  if (!s.defaultVariant) { errors.push(`${s.name}: в манифесте нет defaultVariant — node scripts/manifest-defaults.mjs`); continue; }
+  if (!CODE[s.name] && s.name.startsWith('_')) CODE[s.name] = { react: [fn], vue };
+  contractDef.set(s.name, { s, def: { ...s.defaultVariant } }); draftChecked.push(s.name);
+}
+console.log(`draft с кодом (сверяются): ${draftChecked.length} — ${draftChecked.join(', ')}; draft без кода: ${draftNoCode}`);
 
 // 4. Код. Каждая ось (кроме State) по каждой стороне (React, Vue): сверена, или объяснена в CODE (inherit / logic), или в списке «пропущено».
 // Пропуск без объяснения — не молча: печатается списком, prop без умолчания в коде — ошибка. См. docs/LESSONS.md#l-075

@@ -10,7 +10,7 @@ const props = defineProps({
   max: { type: Number, default: 100 },
   step: Number,
   steps: Number,
-  labels: Boolean,
+  labels: { type: Boolean, default: true },
   format: Function,
   valueText: String,
   description: String,

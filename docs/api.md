@@ -592,17 +592,16 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | md \| sm \| lg | по правилу контракта | ось Size |
+| `width` | sm \| md \| lg | по правилу контракта | ось Size |
 | `header` | title \| coin \| empty \| illustration | по правилу контракта | ось Header |
 | `footer` | single \| stacked \| horizontal \| none | по правилу контракта | ось Footer |
 | `title` | string | — | свойство Title |
 | `divider` | boolean | false | свойство Divider |
 | `showClose` | boolean | true | свойство Show close |
-| `headerDescription` | boolean | true | свойство Header description |
-| `body` | slot | — | свойство Body |
-| `footerSlot` | slot | — | свойство Footer slot |
+| `children` | node (React) / слот по умолчанию (Vue) | — | свойство Body |
+| `actions` | node (React) / слот `footer` (Vue) | — | свойство Footer slot |
 | `description` | string | — | свойство Description |
-| `illustration` | slot | — | свойство Illustration |
+| `illustration` | node (React) / слот `illustration` (Vue) | — | свойство Illustration |
 
 ## Multiselect
 
@@ -853,7 +852,7 @@ Props нет.
 
 молекула · beta · Vue `<DsSectionHeader>` · Flutter `DsSectionHeader` · контракт `docs/components/section-header.md`
 
-Заголовок раздела страницы (L) или секции внутри карточки / формы (M, S): Title, необязательная Caption, слот Trailing справа.
+Заголовок раздела страницы (L) или секции внутри карточки / формы (S, M): Title, необязательная Caption, слот Trailing справа.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|

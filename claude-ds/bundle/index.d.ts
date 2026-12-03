@@ -373,7 +373,7 @@ export interface SliderProps {
   step?: number;
   /** Число шагов 3 / 5 / 10 — точки на треке (single). */
   steps?: 3 | 5 | 10;
-  /** Подписи шагов под треком. */
+  /** Подписи шагов под треком (видны при steps). По умолчанию true — как Figma Labels = On (финальная волна 03.12). */
   labels?: boolean;
   /** Подпись значения (и aria-valuetext). */
   format?: (v: number) => string;

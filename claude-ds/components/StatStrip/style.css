@@ -8,7 +8,7 @@
 .emcd-stat-strip__value { color: var(--text-primary); font: 700 var(--type-heading-lg-size, 20px)/var(--type-heading-lg-line-height, 28px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .emcd-stat-strip__caption { color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 .emcd-stat-strip__divider { align-self: stretch; height: auto; }
-/* Показатели — по верху (в Figma CENTER при равной высоте; длинное значение переносится — строки не съезжают). Узко (Compact): показатели в колонку, разделитель — горизонтальный */
+/* Показатели — по верху (в Figma CENTER при равной высоте; значение — одна строка, nowrap; длинное число сокращает код — K / M, «…» ниже — только страховка). Узко (Compact): показатели в колонку, разделитель — горизонтальный */
 @media (max-width: 599px) { .emcd-stat-strip { flex-direction: column; align-items: stretch; } .emcd-stat-strip__divider { width: auto; height: var(--border-width-default, 1px); } }
 /* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
 :is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
