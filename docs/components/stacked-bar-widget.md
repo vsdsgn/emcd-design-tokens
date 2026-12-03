@@ -39,7 +39,9 @@
 | Show segment 6 | булево | выкл | 1 из 1 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Title и Caption — одна строка, «…» (03.12)
+- Value — сумма, одна строка, не усекается: длиннее ширины — код сокращает (до 4 знаков после запятой, затем K / M)
+- подписи легенды — Legend item, до 160 (`size/legend-item/max`), «…»
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -51,7 +53,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/12`; отступы `surface/padding/lg`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/12`; мин. ширина `size/card/min`; отступы `surface/padding/lg`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `top`: интервал `space/8`.
 - `metric`: интервал `space/12`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
@@ -71,6 +73,7 @@
 - `legend · Label 4`: интервал `space/6`; maxw `size/legend-item/max`.
 - `legend · Label 5`: интервал `space/6`; maxw `size/legend-item/max`.
 - `legend · Label 6`: интервал `space/6`; maxw `size/legend-item/max`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 1 (напр. `(root):w=580`).
 
 ## 11. Platforms

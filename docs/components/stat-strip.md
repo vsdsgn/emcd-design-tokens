@@ -35,7 +35,9 @@
 | Show stat 3 | булево | вкл | 1 из 1 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Label, Value, Caption — одна строка, «…» (03.12)
+- Value — сумма: код сокращает до передачи (до 4 знаков после запятой, затем K / M); «…» у значения — последняя защита, не норма
+- min ширины — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -47,7 +49,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`; отступы `space/28`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`; мин. ширина `size/card/min`; отступы `space/28`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `stat 1`: интервал `space/8`.
 - `label`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`; интервал `space/2`.
@@ -55,6 +57,7 @@
 - `stat 2`: интервал `space/8`.
 - `stat 3`: интервал `space/8`.
 - `stat 4`: интервал `space/8`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 2 (напр. `(root):w=1096`, `(root):h=145`).
 
 ## 11. Platforms

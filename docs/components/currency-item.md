@@ -33,7 +33,8 @@
 | Value | текст | «20 961.10» | 1 из 1 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Name — одна строка, до 192 (корень — `size/chart-metric/max` 240), «…» (03.12)
+- Value — одна строка, не усекается: до 2 знаков после запятой, больше 6 цифр — K / M
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -45,11 +46,12 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: интервал `space/8`.
+- `корень`: интервал `space/8`; maxw `size/chart-metric/max`.
 - `title`: интервал `space/8`.
 - `coin`: высота `size/media/lg`; ширина `size/media/lg`.
 - `name`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`.
+- Min / max корня: maxWidth 240 size/chart-metric/max.
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.

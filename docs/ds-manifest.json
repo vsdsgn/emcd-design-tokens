@@ -24,7 +24,7 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1943,
+  "variants": 1915,
   "incompleteMatrix": 26,
   "propsNotBoundEverywhere": 29,
   "rawMinMax": 1,
@@ -1686,7 +1686,6 @@
        "S",
        "M",
        "L",
-       "XL",
        "XS"
       ],
       "State": [
@@ -1696,86 +1695,86 @@
        "Disabled"
       ]
      },
-     "variants": 140,
-     "full": 240,
+     "variants": 112,
+     "full": 192,
      "props": [
       {
        "name": "Label",
        "type": "TEXT",
        "def": "Button",
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Icon left",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Icon right",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Icon left · swap",
        "type": "INSTANCE_SWAP",
        "def": "icon/plus",
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Icon right · swap",
        "type": "INSTANCE_SWAP",
        "def": "icon/arrow-right",
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Focus ring",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Loading",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Show hit area",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Safe margin",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 140
+       "bound": 112
       },
       {
        "name": "Badge",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 140
+       "bound": 112
       }
      ],
      "nested": {
-      "Progress circle": 140,
-      "(icons)": 280,
-      "Badge": 140
+      "Progress circle": 112,
+      "(icons)": 224,
+      "Badge": 112
      },
      "minmax": [
       "minw=64 size/button/min"
      ],
      "layers": {
-      "ring": 140,
-      "hitWeb": 140,
-      "hitApp": 140,
-      "hit": 140,
-      "safe": 140
+      "ring": 112,
+      "hitWeb": 112,
+      "hitApp": 112,
+      "hit": 112,
+      "safe": 112
      },
-     "rawCount": 280,
+     "rawCount": 224,
      "raw": [
       "hit area · web:w=81",
       "hit area · web:h=40",
@@ -1785,8 +1784,6 @@
       "hit area · web:h=32",
       "hit area · web:w=87",
       "hit area · web:h=48",
-      "hit area · web:w=95",
-      "hit area · web:h=56",
       "hit area · web:w=46",
       "hit area · web:w=64"
      ],
@@ -1801,11 +1798,9 @@
        "h:control/height/lg",
        "h:control/height/md",
        "h:control/height/sm",
-       "h:control/height/xl",
        "h:control/height/xs",
        "minw:size/button/min",
        "p:space/12",
-       "p:space/16",
        "p:space/4",
        "p:space/6",
        "r:radius/control",
@@ -1826,21 +1821,17 @@
       "spinner": [
        "h:icon/size/control",
        "h:icon/size/inline",
-       "h:icon/size/lg",
        "h:icon/size/sm",
        "w:icon/size/control",
        "w:icon/size/inline",
-       "w:icon/size/lg",
        "w:icon/size/sm"
       ],
       "icon left": [
        "h:icon/size/control",
        "h:icon/size/inline",
-       "h:icon/size/lg",
        "h:icon/size/sm",
        "w:icon/size/control",
        "w:icon/size/inline",
-       "w:icon/size/lg",
        "w:icon/size/sm"
       ],
       "pad L": [
@@ -1879,11 +1870,9 @@
       "icon right": [
        "h:icon/size/control",
        "h:icon/size/inline",
-       "h:icon/size/lg",
        "h:icon/size/sm",
        "w:icon/size/control",
        "w:icon/size/inline",
-       "w:icon/size/lg",
        "w:icon/size/sm"
       ],
       "hit area · web": [
@@ -4187,8 +4176,7 @@
     }
    ],
    "boardMissing": [
-    "05",
-    "07"
+    "05"
    ],
    "sets": [
     {
@@ -14387,8 +14375,7 @@
     }
    ],
    "boardMissing": [
-    "05",
-    "07"
+    "05"
    ],
    "sets": [
     {
@@ -15097,7 +15084,9 @@
       "Badge": 36,
       "Avatar": 36
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -15118,6 +15107,7 @@
       "(root)": [
        "f:surface/next",
        "gap:space/12",
+       "minw:size/card/min",
        "p:space/16",
        "r:radius/control"
       ],
@@ -16831,16 +16821,12 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -16915,7 +16901,9 @@
      "nested": {
       "Legend item": 6
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -16931,6 +16919,7 @@
       "(root)": [
        "f:surface/level-1",
        "gap:space/12",
+       "minw:size/card/min",
        "p:surface/padding/lg",
        "r:radius/container",
        "s:border/subtle",
@@ -17046,16 +17035,11 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
-    "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -17121,7 +17105,9 @@
       "Divider": 1,
       "Button": 1
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -17137,6 +17123,7 @@
       "(root)": [
        "f:surface/level-1",
        "gap:space/20",
+       "minw:size/card/min",
        "p:space/20",
        "r:radius/md",
        "s:border/subtle",
@@ -17285,9 +17272,9 @@
       "button": [
        "f:action/secondary/default",
        "gap:space/4",
-       "h:control/height/xl",
+       "h:control/height/lg",
        "minw:size/button/min",
-       "p:space/16",
+       "p:space/12",
        "r:radius/control"
       ]
      },
@@ -17720,16 +17707,12 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -17767,7 +17750,9 @@
      "nested": {
       "Avatar": 1
      },
-     "minmax": [],
+     "minmax": [
+      "maxw=240 size/chart-metric/max"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -17779,7 +17764,8 @@
      "raw": [],
      "tokens": {
       "(root)": [
-       "gap:space/8"
+       "gap:space/8",
+       "maxw:size/chart-metric/max"
       ],
       "title": [
        "gap:space/8"
@@ -17828,16 +17814,12 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -17897,7 +17879,9 @@
       "Badge": 1,
       "Input": 1
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -17913,6 +17897,7 @@
       "(root)": [
        "f:surface/level-1",
        "gap:space/24",
+       "minw:size/card/min",
        "p:space/16",
        "p:space/20",
        "r:radius/sm",
@@ -18009,16 +17994,11 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
-    "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -18069,7 +18049,9 @@
       "Divider": 2,
       "Icon button": 1
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -18086,6 +18068,7 @@
        "f:surface/level-1",
        "gap:space/32",
        "gap:space/56",
+       "minw:size/card/min",
        "p:space/48",
        "r:radius/sm",
        "s:border/subtle",
@@ -18116,9 +18099,9 @@
       "submit": [
        "f:action/primary/default",
        "gap:space/4",
-       "h:control/height/xl",
+       "h:control/height/lg",
        "minw:size/button/min",
-       "p:space/16",
+       "p:space/12",
        "r:radius/control"
       ],
       "alternative": [
@@ -18130,9 +18113,9 @@
       "external login": [
        "f:action/tertiary/default",
        "gap:space/4",
-       "h:control/height/xl",
+       "h:control/height/lg",
        "minw:size/button/min",
-       "p:space/16",
+       "p:space/12",
        "r:radius/control",
        "s:control/border/default",
        "sw:border/width/default"
@@ -18206,16 +18189,12 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -18259,7 +18238,9 @@
      "nested": {
       "Legend item": 4
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -18275,6 +18256,8 @@
      "tokens": {
       "(root)": [
        "f:surface/level-1",
+       "gap2:space/8",
+       "minw:size/card/min",
        "p:space/16",
        "p:space/20",
        "r:radius/md",
@@ -18343,16 +18326,12 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -18402,7 +18381,9 @@
      "nested": {
       "Divider": 1
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -18419,6 +18400,7 @@
       "(root)": [
        "f:surface/level-1",
        "gap:space/20",
+       "minw:size/card/min",
        "p:space/28",
        "r:radius/md",
        "s:border/subtle",
@@ -18485,16 +18467,11 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
-    "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -18526,7 +18503,9 @@
       "Marker": 2,
       "(icons)": 2
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -18543,6 +18522,7 @@
       "(root)": [
        "f:surface/level-1",
        "gap:space/40",
+       "minw:size/card/min",
        "p:space/20",
        "r:radius/md",
        "s:border/subtle",
@@ -18603,7 +18583,8 @@
        "gap:space/24"
       ],
       "item · Используемая": [
-       "gap:space/6"
+       "gap:space/6",
+       "maxw:size/legend-item/max"
       ],
       "marker": [
        "h:size/dot/md",
@@ -18616,7 +18597,8 @@
        "w:icon/size/sm"
       ],
       "item · Остаток": [
-       "gap:space/6"
+       "gap:space/6",
+       "maxw:size/legend-item/max"
       ]
      },
      "statusFirstLine": true

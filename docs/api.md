@@ -131,7 +131,7 @@
 |---|---|---|---|
 | `type` | primary \| secondary \| tertiary \| link | по правилу контракта | ось Type |
 | `tone` | default \| danger \| accent | по правилу контракта | ось Tone |
-| `size` | s \| m \| l \| xl \| xs | по правилу контракта | ось Size |
+| `size` | s \| m \| l \| xs | по правилу контракта | ось Size |
 | `label` | string | — | свойство Label |
 | `iconLeft` | boolean | false | свойство Icon left |
 | `iconRight` | boolean | false | свойство Icon right |

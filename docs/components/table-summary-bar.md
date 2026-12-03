@@ -34,7 +34,9 @@
 | Show statuses | булево | вкл | 1 из 1 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Label — одна строка, «…»; Total — число, не усекается (03.12)
+- при нехватке ширины группа статусов переходит строкой ниже (wrap, зазор `space/8`)
+- min ширины — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -46,7 +48,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; отступы `space/16`, `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; gap2 `space/8`; мин. ширина `size/card/min`; отступы `space/16`, `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `total`: интервал `space/8`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
@@ -55,6 +57,7 @@
 - `status · Риск`: интервал `space/6`; maxw `size/legend-item/max`.
 - `status · Норма`: интервал `space/6`; maxw `size/legend-item/max`.
 - `status · Выкл`: интервал `space/6`; maxw `size/legend-item/max`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 2 (напр. `(root):w=1096`, `(root):h=53`).
 
 ## 11. Platforms

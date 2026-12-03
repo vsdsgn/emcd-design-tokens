@@ -42,7 +42,10 @@
 | Show changes | булево | выкл | 1 из 3 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Заголовок счёта и подписи строк — одна строка, «…»; значение справа не сжимается (03.12)
+- Amount + Decimals — одна строка, не усекаются: длиннее ширины — код сокращает до K / M («$ 12.4K»)
+- подписи действий — одна строка по центру колонки, «…» по её ширине
+- min ширины — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -54,7 +57,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`; отступы `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`; мин. ширина `size/card/min`; отступы `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `header`: интервал `space/4`.
 - `label row`: интервал `space/4`.
 - `label`: заливка / цвет `text/on-accent`, `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
@@ -84,7 +87,8 @@
 - `change · Изменение за день`: интервал `space/4`.
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `change · За все время`: интервал `space/4`.
-- `button`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/xl`; мин. ширина `size/button/min`; отступы `space/16`; радиус `radius/control`.
+- `button`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 3 (напр. `(root):w=355`).
 
 ## 11. Platforms

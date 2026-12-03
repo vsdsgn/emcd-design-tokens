@@ -36,7 +36,9 @@
 | Show info | булево | вкл | 1 из 1 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Login, Last login и подписи разделов — одна строка, «…» (03.12)
+- подпись «Логин» с иконкой — max 221 числом (ширина колонки при 343), токена нет
+- min ширины — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -48,7 +50,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/24`; отступы `space/16`, `space/20`; радиус `radius/sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/24`; мин. ширина `size/card/min`; отступы `space/16`, `space/20`; радиус `radius/sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `user`: интервал `space/16`.
 - `avatar`: высота `size/media/xl`; ширина `size/media/xl`.
 - `login`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`; интервал `space/4`.
@@ -63,6 +65,7 @@
 - `last login`: интервал `space/8`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `watcher link`: мин. ширина `size/field/min`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 1 (напр. `(root):w=343`).
 
 ## 11. Platforms

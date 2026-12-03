@@ -32,7 +32,9 @@
 Матрица полная: 2 вариантов.
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Label и Caption — одна строка, «…» (03.12)
+- Value — число, одна строка, не усекается: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать
+- подписи легенды — до 160 (`size/legend-item/max`), «…»; min ширины — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -44,7 +46,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/40`; отступы `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/40`; мин. ширина `size/card/min`; отступы `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `metrics`: интервал `space/16`.
 - `metric`: интервал `space/8`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
@@ -56,10 +58,11 @@
 - `track`: заливка / цвет `control/track`; радиус `radius/xs`.
 - `used`: заливка / цвет `data/5`; радиус `radius/xs`.
 - `legend`: интервал `space/24`.
-- `item · Используемая`: интервал `space/6`.
+- `item · Используемая`: интервал `space/6`; maxw `size/legend-item/max`.
 - `marker`: высота `size/dot/md`, `size/legend-swatch`; ширина `size/dot/md`, `size/legend-swatch`.
 - `icon/info-tooltip`: высота `icon/size/sm`; ширина `icon/size/sm`.
-- `item · Остаток`: интервал `space/6`.
+- `item · Остаток`: интервал `space/6`; maxw `size/legend-item/max`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 3 (напр. `(root):w=540`, `track:h=16`).
 
 ## 11. Platforms

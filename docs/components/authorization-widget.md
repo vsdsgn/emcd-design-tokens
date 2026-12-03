@@ -39,7 +39,9 @@
 | Show resend | булево | выкл | 1 из 3 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Title — одна строка, «…»; Description — до 3 строк (`maxLines` 3), дальше «…» (03.12)
+- поля, кнопки, Segmented — по своим контрактам
+- min ширины — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -51,17 +53,17 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/32`, `space/56`; отступы `space/48`; радиус `radius/sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/32`, `space/56`; мин. ширина `size/card/min`; отступы `space/48`; радиус `radius/sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `form`: интервал `space/32`.
 - `tabs`: заливка / цвет `control/segment-track`; интервал `space/2`; отступы `space/4`; радиус `radius/lg`.
 - `fields`: интервал `space/32`.
 - `phone`: мин. ширина `size/field/min`.
 - `password`: интервал `space/10`; мин. ширина `size/field/min`.
 - `actions`: интервал `space/16`.
-- `submit`: заливка / цвет `action/primary/default`; интервал `space/4`; высота `control/height/xl`; мин. ширина `size/button/min`; отступы `space/16`; радиус `radius/control`.
+- `submit`: заливка / цвет `action/primary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - `alternative`: интервал `space/16`.
 - `divider`: интервал `space/12`.
-- `external login`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/xl`; мин. ширина `size/button/min`; отступы `space/16`; радиус `radius/control`; обводка `control/border/default`; толщина обводки `border/width/default`.
+- `external login`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`; обводка `control/border/default`; толщина обводки `border/width/default`.
 - `forgot`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/control-xs`.
 - `password confirm`: интервал `space/10`; мин. ширина `size/field/min`.
 - `back`: заливка / цвет `action/tertiary/default`; интервал `space/6`; высота `control/height/md`; радиус `radius/control`; обводка `control/border/default`; толщина обводки `border/width/default`; ширина `control/height/md`.
@@ -70,6 +72,7 @@
 - `description`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/lg`.
 - `email`: мин. ширина `size/field/min`.
 - `resend`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/control-xs`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 3 (напр. `(root):w=436`).
 
 ## 11. Platforms

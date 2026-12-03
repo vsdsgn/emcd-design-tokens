@@ -55,7 +55,7 @@
 - Длинный текст: Label и Description — одна строка, многоточие (правила `_List row`); Trailing (Amount + Status) не сжимается и виден всегда.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде зеркалирование не проверено.
 - Языки: de, ar, hi, th, ja, kk — без обрезки по высоте.
-- Текст 200 % (стенд 16.11): заголовок переносится, сумма не усекается; в строке 400 сумма шире места — в коде при нехватке ширины сумма и статус переходят под заголовок (Trailing слота `_List row` — до 240).
+- Текст 200 %: заголовок и описание — одна строка с «…» (03.12, без переносов); сумма не усекается: до 8 знаков после запятой, при нехватке ширины в коде сумма и статус переходят под заголовок (Trailing слота `_List row` — до 240).
 
 ## 7. Events
 - `click` по строке — открыть детали операции (Side panel / Sheet).
@@ -72,7 +72,7 @@
 - Клавиатура: Tab — фокус, Enter (+ Пробел у кнопки) — открыть детали.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/next`; интервал `space/12`; отступы `space/16`; радиус `radius/control`.
+- `корень`: заливка / цвет `surface/next`; интервал `space/12`; мин. ширина `size/card/min`; отступы `space/16`; радиус `radius/control`.
 - `_List row`: интервал `space/12`; отступы `control/padding-x/lg`, `space/12`.
 - `date`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `status`: заливка / цвет `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
@@ -82,6 +82,7 @@
 - `ticker`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - Служебные слои (общие правила — `service-layers.md`): `state layer`: заливка / цвет `text/primary`; радиус `radius/control`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 168 (напр. `(root):w=400`, `(root):w=343`, `main:gap=8`, `amount:gap=4`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
