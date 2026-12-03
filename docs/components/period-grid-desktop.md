@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Property 1 | Default · Left · Center · Right | — |
+| Range | Default · Left · Center · Right | — |
 
 Матрица полная: 4 вариантов.
 
@@ -55,21 +55,21 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Period grid · Desktop`, вариантов 4 из 4; оси: Property 1.
+- Набор `Period grid · Desktop`, вариантов 4 из 4; оси: Range.
 - Борда: «Period grid · Desktop — борда · шаблон v3», разделов 7.
-- Описание: 282 знаков, разделы: Status: Level: Когда использовать:
+- Описание: 416 знаков, разделы: Status: Level: Когда использовать: Range (03.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsPeriodGridDesktop>`; Flutter: `DsPeriodGridDesktop`.
-- Props: `property1`: default | left | center | right.
+- Props: `range`: default | left | center | right.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
-  - AXES: `Property 1` — Left / Right вместо Start / End
+  - AXES: `Range` — Left / Right вместо Start / End
   - RAW: `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7`, `(root):gap=8`
 
 ## 15. Migration

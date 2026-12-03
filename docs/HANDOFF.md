@@ -52,6 +52,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — волна 3, раунд 1 (лист `docs/review/boards-2026-12-03.md`, раздел «Волна 3»)
+- Button и Icon button: у Secondary · Accent (по 20 вариантов) восстановлены привязки свойств (L-056), манифест `bound` 140 / 140.
+- Генератор борд: комментарий съедал код в 12 (L-058, `scripts/plugin-comments-check.mjs`); 06 — 4 в ряд до 400. Узел генератора = файл (длина 29592, сумма 304041187). Узел «manifest» обновлён до текущего `manifest.plugin.js` (ARGS).
+- Draft-контракты: столбцы 7–11 в `contract-draft-data.txt`; Slider и Sparkline пересобраны (2843:1066, 2843:3107).
+- Оси: Period grid item Disabled, Period grid Range, Status screen Details Status. На решение: Chart gauge — усечение текста, Search — умолчание S против среза M, Button XL / Icon button L; Slider — привязки свойств в 6 из 56.
+
 ## 03.12 — ручные правки бордов (этап 3, лист `docs/review/boards-2026-12-03.md`)
 
 - Все 128 находок листа размечены строкой «→ статус»: исправлено 76, генератором этапа 2 — 42, пропущено 10 (причины в листе).

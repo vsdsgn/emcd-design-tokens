@@ -47,8 +47,8 @@
 | Bulk action bar | Bulk action bar | 1 | — |
 | Chart gauge | Chart gauge | 4 | DESC: нет: A11y:<br>RAW: `(root):gap=16`, `segment · Сбой:sw=16`, `segment · Риск:sw=16`, `segment · Норма:sw=16` и ещё 8 |
 | File upload | File upload | 6 | — |
-| Period grid · Desktop | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Property 1` — Left / Right вместо Start / End<br>RAW: `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7`, `(root):gap=8` |
-| Period grid · Mobile | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Property 1` — Left / Right вместо Start / End<br>RAW: `(root):p=3`, `PeriodGridItem.Mobile:p=3`, `PeriodGridItem.Mobile:p=2`, `PeriodGridItem.Mobile:r=10` и ещё 1 |
+| Period grid · Desktop | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Range` — Left / Right вместо Start / End<br>RAW: `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7`, `(root):gap=8` |
+| Period grid · Mobile | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Range` — Left / Right вместо Start / End<br>RAW: `(root):p=3`, `PeriodGridItem.Mobile:p=3`, `PeriodGridItem.Mobile:p=2`, `PeriodGridItem.Mobile:r=10` и ещё 1 |
 | Side panel | Side panel | 2 | — |
 | Status screen | Шаблоны экранов (не Base) | 3 | — |
 | Status screen · Fullscreen | Status screen · Fullscreen | 3 | DESC: нет: Правила:, A11y:<br>RAW: `(root):f=#4db051`, `Frame 2085653597:p=40`, `Frame 2085653597:gap=40`, `Frame 2085653596:gap=12` и ещё 24 |

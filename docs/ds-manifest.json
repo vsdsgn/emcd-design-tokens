@@ -26,13 +26,13 @@
   },
   "variants": 1943,
   "incompleteMatrix": 26,
-  "propsNotBoundEverywhere": 32,
+  "propsNotBoundEverywhere": 31,
   "rawMinMax": 1,
   "withRawValues": 103,
   "withFocusRing": 25,
   "withHitArea": 21,
   "withSafeMargin": 22,
-  "pagesWithoutV3Board": 19,
+  "pagesWithoutV3Board": 1,
   "pagesWithFullBoard": 21,
   "baseSets": 11
  },
@@ -1703,61 +1703,61 @@
        "name": "Label",
        "type": "TEXT",
        "def": "Button",
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Icon left",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Icon right",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Icon left · swap",
        "type": "INSTANCE_SWAP",
        "def": "icon/plus",
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Icon right · swap",
        "type": "INSTANCE_SWAP",
        "def": "icon/arrow-right",
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Focus ring",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Loading",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Show hit area",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Safe margin",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Badge",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       }
      ],
      "nested": {
@@ -5255,25 +5255,25 @@
        "name": "Icon",
        "type": "INSTANCE_SWAP",
        "def": "icon/plus",
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Focus ring",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Show hit area",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       },
       {
        "name": "Safe margin",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 120
+       "bound": 140
       }
      ],
      "nested": {
@@ -7733,7 +7733,6 @@
     }
    ],
    "boardMissing": [
-    "05",
     "07"
    ],
    "sets": [
@@ -10928,7 +10927,7 @@
    "boards": [
     {
      "name": "Slider — борда · шаблон v3",
-     "id": "2830:1020",
+     "id": "2843:1066",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -10937,17 +10936,17 @@
       "04 · Состояния",
       "05 · Зоны",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
       "10 · Доступность",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
    ],
    "boardMissing": [
-    "07",
-    "08",
-    "09",
-    "12"
+    "07"
    ],
    "sets": [
     {
@@ -11178,7 +11177,7 @@
    "boards": [
     {
      "name": "Sparkline — борда · шаблон v3",
-     "id": "2820:23444",
+     "id": "2843:3107",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -11186,18 +11185,18 @@
       "03 · Свойства и варианты",
       "04 · Варианты облика",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
       "10 · Доступность",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
    ],
    "boardMissing": [
     "05",
-    "07",
-    "08",
-    "09",
-    "12"
+    "07"
    ],
    "sets": [
     {
@@ -16093,16 +16092,11 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
-    "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -16262,7 +16256,7 @@
      ],
      "inBoard": false,
      "axes": {
-      "status": [
+      "Status": [
        "success",
        "danger",
        "warning",
@@ -16450,16 +16444,12 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -16468,15 +16458,16 @@
      "id": "2731:2730",
      "type": "SET",
      "status": "draft",
-     "descLen": 282,
+     "descLen": 416,
      "descHeads": [
       "Status:",
       "Level:",
-      "Когда использовать:"
+      "Когда использовать:",
+      "Range (03."
      ],
      "inBoard": false,
      "axes": {
-      "Property 1": [
+      "Range": [
        "Default",
        "Left",
        "Center",
@@ -16535,15 +16526,16 @@
      "id": "2731:2801",
      "type": "SET",
      "status": "draft",
-     "descLen": 281,
+     "descLen": 415,
      "descHeads": [
       "Status:",
       "Level:",
-      "Когда использовать:"
+      "Когда использовать:",
+      "Range (03."
      ],
      "inBoard": false,
      "axes": {
-      "Property 1": [
+      "Range": [
        "Default",
        "Left",
        "Center",
@@ -16686,16 +16678,11 @@
    ],
    "boardMissing": [
     "01",
-    "02",
-    "03",
-    "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
     "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -16717,7 +16704,7 @@
        "Hover",
        "Selected",
        "Today",
-       "Disable",
+       "Disabled",
        "Empty"
       ]
      },
@@ -16778,7 +16765,7 @@
        "Hover",
        "Selected",
        "Today",
-       "Disable",
+       "Disabled",
        "Empty"
       ]
      },

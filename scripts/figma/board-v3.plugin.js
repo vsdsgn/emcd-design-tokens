@@ -148,9 +148,9 @@ try {
   // 06
   { const r = sec('06', 'На поверхностях', 'Компонент на уровнях L0–L3 в обеих темах: фон — `surface/current`.');
     const reps = [def]; const ax = roles(L).look[0]; if (ax) for (const o of ax.options) { if (reps.length >= 3) break; const v = pickV(L, { [ax.name]: o }); if (v && !reps.includes(v)) reps.push(v); }
-    const mw = Math.max(...reps.map(v => v.width)); const cols = mw <= 344 ? 4 : mw <= 768 ? 2 : 1; const cw = (RW - (cols - 1) * 16) / cols;
+    const mw = Math.max(...reps.map(v => v.width)); const cols = mw <= 400 ? 4 : mw <= 768 ? 2 : 1; const cw = (RW - (cols - 1) * 16) / cols; const pad6 = mw > cw - 48 ? Math.max(4, Math.floor((cw - mw) / 2)) : 24; // 4 в ряд до 400 (Side panel; волна 3): отступ карточки ужимается до 4
     for (const [t, name] of [['Light', 'Светлая тема'], ['Dark', 'Тёмная тема']]) { const b = block(r, name); const w = wrap(RW, 16); add(b, w);
-      for (const l of ['L0', 'L1', 'L2', 'L3']) { const st = stage({ ...BASE, Theme: t, 'Surface context': l }, cw, 24); st.itemSpacing = 16; add(w, st); add(st, cap(l)); for (const v of reps) add(st, inst(v, cw - 48)); } } }
+      for (const l of ['L0', 'L1', 'L2', 'L3']) { const st = stage({ ...BASE, Theme: t, 'Surface context': l }, cw, pad6); st.paddingTop = st.paddingBottom = 24; st.itemSpacing = 16; add(w, st); add(st, cap(l)); for (const v of reps) add(st, inst(v, cw - 2 * pad6)); } } }
   // 07
   if ((D.usedIn || []).length) { const r = sec('07', 'Примеры в составе', 'Где компонент вложен в другие компоненты Base: вариант по умолчанию родителя.');
     const us = []; for (const u of D.usedIn) { const ps = await figma.getNodeByIdAsync(u.id); if (!ps) { errors.push('07 нет ' + u.name); continue; } const pd = ps.type === 'COMPONENT_SET' ? (ps.defaultVariant || ps.children[0]) : ps; us.push([u, pd]); }
@@ -177,7 +177,7 @@ try {
   // 12
   if (S.content.length) { const r = sec('12', 'Локали и RTL', 'Длинный текст, языки, RTL, масштаб текста.'); bullets(r, S.content);
     const tp = Object.keys(defs).filter(k => defs[k].type === 'TEXT');
-    if (tp.length) { const b = block(r, 'Длинный текст в контейнере 560'); const st = stage(BASE, RW); add(b, st); const box = fixW(F('VERTICAL', 0), 560); box.clipsContent = false; // без обрезки: вылет за 560 должен быть виден (ревью 03.12) add(st, box); const i = inst(def, 560); add(box, i);
+    if (tp.length) { const b = block(r, 'Длинный текст в контейнере 560'); const st = stage(BASE, RW); add(b, st); const box = fixW(F('VERTICAL', 0), 560); box.clipsContent = false; add(st, box); const i = inst(def, 560); add(box, i); // без обрезки: вылет за 560 должен быть виден (ревью 03.12; волна 3: комментарий съедал вставку — см. docs/LESSONS.md#l-058)
       try { await loadFonts(i); i.setProperties(Object.fromEntries(tp.map(k => [k, 'Очень длинный текст, который не помещается в одну строку и должен усечься или перенестись по правилу компонента']))); } catch (e) { errors.push('12: ' + String(e.message || e).slice(0, 80)); } }
   } else skip('12 · Локали и RTL');
   // Остальные наборы страницы

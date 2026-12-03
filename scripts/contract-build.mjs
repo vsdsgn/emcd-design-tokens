@@ -157,7 +157,7 @@ function build(d) {
 // ---------- draft ----------
 const TBD = '- Не описано: заполнить при переводе в beta.';
 const DRAFT = new Map(fs.readFileSync('scripts/contract-draft-data.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#'))
-  .map((l) => { const [name, what, use, dont, a11y, legacy] = l.split(' | ').map((x) => x.trim()); return [name, { what, use, dont, a11y, legacy }]; }));
+  .map((l) => { const [name, what, use, dont, a11y, legacy, rule, anatomy, never, behavior, content] = l.split(' | ').map((x) => x.trim()); return [name, { what, use, dont, a11y, legacy, rule, anatomy, never, behavior, content }]; }));
 
 // Базы, над которыми собраны draft-наборы (замена на месте). Новая база — добавить сюда и в BASE_PROPS scripts/agent-docs.mjs.
 const DRAFT_BASE = {
@@ -192,8 +192,12 @@ function buildDraft(s) {
   L.push(`- ${d.what || 'Не описано.'}`);
   L.push(`- Когда использовать: ${d.use || 'не описано'}`);
   L.push(`- Когда нет: ${d.dont || 'не описано'}`);
-  L.push('- Правило выбора варианта: не описано — заполнить при переводе в beta.');
+  // Необязательные столбцы 7–11 (волна 3, 03.12: Slider, Sparkline): правило выбора, анатомия, «не делаем», поведение, длинный текст / локали; пункты — через « ;; ».
+  const many = (x) => (x || '').split(' ;; ').map((y) => y.trim()).filter(Boolean);
+  if (many(d.rule).length) { L.push('- Правило выбора варианта:'); for (const x of many(d.rule)) L.push(`  - ${x}`); } else L.push('- Правило выбора варианта: не описано — заполнить при переводе в beta.');
+  if (d.never) L.push(`- Не делаем: ${d.never}`);
   L.push('', '## 3. Anatomy');
+  for (const x of many(d.anatomy)) L.push(`- ${x}`);
   L.push(`- Слои с токенами: ${code(Object.keys(s.tokens || {}).filter((k) => k !== '(root)' && !SERVICE_LAYERS.test(k))) || '—'}.`);
   if (nested) L.push(`- Вложено: ${nested}.`);
   L.push(`- Служебные слои (вариантов из ${s.variants}): ${svc}.`);
@@ -201,9 +205,9 @@ function buildDraft(s) {
   L.push(st ? `- Ось State: ${st.join(' · ')}. Группа модели состояний (\`docs/components.md\`) — определить при переводе в beta.` : '- Оси State нет.');
   L.push('', '## 5. Properties', propsBlock(s));
   if (base && B.props) L.push('', `Свойства — на раскрытом экземпляре базы \`${base}\` (слой \`${base}\`): ${DRAFT_BASE[base].props}. Таблица — \`${DRAFT_BASE[base].doc}\`, раздел 5.`);
-  L.push('', '## 6. Content / slots', TBD);
+  L.push('', '## 6. Content / slots', many(d.content).length ? list(many(d.content)) : TBD);
   L.push('', '## 7. Events', TBD);
-  L.push('', '## 8. Behavior', TBD);
+  L.push('', '## 8. Behavior', many(d.behavior).length ? list(many(d.behavior)) : TBD);
   L.push('', '## 9. Accessibility', d.a11y ? `- ${d.a11y}` : TBD);
   L.push('', '## 10. Tokens', tokensBlock(s));
   if (s.rawCount) L.push(`- Значений без переменной: ${s.rawCount}${s.raw && s.raw.length ? ` (напр. ${s.raw.slice(0, 4).map((x) => `\`${x}\``).join(', ')})` : ''}.`);

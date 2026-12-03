@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| status | success · danger · warning · waiting | — |
+| Status | success · danger · warning · waiting | — |
 
 Матрица полная: 4 вариантов.
 
@@ -74,7 +74,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Status screen · Fullscreen · Details`, вариантов 4 из 4; оси: status.
+- Набор `Status screen · Fullscreen · Details`, вариантов 4 из 4; оси: Status.
 - Борда: «Status screen · Fullscreen — борда · шаблон v3», разделов 7.
 - Описание: 472 знаков, разделы: Status: Level: Когда использовать:
 

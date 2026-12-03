@@ -696,3 +696,10 @@ Monitoring, WL B2B, WL B2C, Web App, legacy DS Web (секция «вся инф
 - Стефан 30.11: решать на живых интерфейсах — проверить на пересобранных экранах (Web App, App, Monitoring) в светлой теме, потом править токены.
 
 - [ ] **Top bar — высота по правилам платформ (Стефан 01.12).** Сейчас «как legacy» 48 (ждёт смены `size/top-bar/height` 56 → 48). Дальше — значения по режимам Platform: iOS 44 (UINavigationBar), Android 64 (Top app bar), Mobile web 48, Web — не используется.
+
+## Парковка волны 3 (03.12, раунд 1)
+- Chart gauge: тексты без усечения и переноса — длинный заголовок / значение выходят за компонент (12 на борде). Решить: усечение или перенос.
+- Search (deprecated): умолчание набора Size = S, срез 04 — M. Как Button XL / Icon button L: менять умолчание набора или правило среза.
+- Slider: Label, Value, Description, Show label, Show description, Info icon, Focus ring привязаны в 6 вариантах из 56 — восстановить по L-056.
+- Icon button: свойство Label (TEXT) не привязано ни в одном варианте — удалить или привязать (подпись тултипа?).
+- Status screen · Fullscreen · Details: значения оси Status в нижнем регистре (success · danger · warning · waiting).

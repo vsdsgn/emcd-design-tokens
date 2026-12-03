@@ -19,14 +19,14 @@
 - Служебные слои (вариантов из 6): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
-- Ось State: Default · Hover · Selected · Today · Disable · Empty. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
+- Ось State: Default · Hover · Selected · Today · Disabled · Empty. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
 
 ## 5. Properties
 Оси (варианты):
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| State | Default · Hover · Selected · Today · Disable · Empty | — |
+| State | Default · Hover · Selected · Today · Disabled · Empty | — |
 
 Матрица полная: 6 вариантов.
 
@@ -60,7 +60,7 @@
 
 - Vue: `<DsPeriodGridItemDesktop>`; Flutter: `DsPeriodGridItemDesktop`.
 - Props: нет.
-- Состояния (Default, Hover, Selected, Today, Disable, Empty) — не props: Hover / Pressed / Focus из платформы.
+- Состояния (Default, Hover, Selected, Today, Disabled, Empty) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
