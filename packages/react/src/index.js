@@ -1984,7 +1984,9 @@ export function TimePickerWheel({ hours = Array.from({ length: 24 }, (_, i) => p
 /** Stacked bar widget (draft, виджет; 1:1 legacy DS Web «bar widget» type=horizont) — итоговая сумма и её разбивка: заголовок Label/LG, сумма Display/MD, подпись Body/MD text/tertiary,
  *  полоса из сегментов (до 6, ширина — доля share, зазор 4, высота 16, radius/xs) и легенда Legend item с маркером Bar. segments: [{ label, share, series }] — series 1–8 (по умолчанию 4, 5, 8, 6, 7, 3 как Figma). */
 const SBW_SERIES = [4, 5, 8, 6, 7, 3];
+/** @deprecated 03.12 — доли одного итога собирать из частей (docs/patterns.md §7.10: Card + Section header + сумма + StatusBar + LegendItem); удаление — следующий major (NM-14). */
 export function StackedBarWidget({ title, value, caption, segments = [], label, className, ...rest }) {
+  nextMajor('StackedBarWidget', 'компонент устарел (03.12) и будет удалён в следующем major — соберите Card + SectionHeader + сумму + StatusBar + LegendItem (docs/patterns.md §7.10).');
   const list = segments.slice(0, 6);
   const total = list.reduce((a, sg) => a + (Number(sg.share) || 0), 0) || 1;
   return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-sbw', className), ...rest },
@@ -2239,14 +2241,26 @@ export function TableSummaryBar({ label = 'Всего устройств', total
 }
 
 /** Stat strip (draft, виджет; WL B2C «Статистика», 1:1 по составу 02.12) — 2–4 показателя в ряд на равной ширине: label (Label/LG text/secondary), value (Heading/LG),
- *  caption (Label/MD text/tertiary: ≈ фиат, пояснение). stats: [{ label, value, caption }]; showCaptions; showDivider — Divider Vertical перед последним (итоговым) показателем. */
-export function StatStrip({ stats = [], showCaptions = true, showDivider = true, label, className, ...rest }) {
-  const list = stats.slice(0, 4);
+ *  caption (Label/MD text/tertiary: ≈ фиат, пояснение). stats: [{ label, value, caption }]; showCaptions; showDivider — Divider перед последним (итоговым) показателем.
+ *  03.12 (только добавлено): layout — row (по умолчанию, прежний вид) | stack (Compact, мобильный веб: столбиком, итог последним за Divider Horizontal)
+ *  | hero (Compact, App: stats[0] — крупное значение сверху по центру, ниже 2–3 ячейки через Divider Vertical); showHeader + title + headerTrailing —
+ *  шапка с ровно одним элементом (селектор — Button Tertiary + chevron-down, Button или Segmented). */
+export function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout = 'row', showHeader = false, title, headerTrailing, label, className, ...rest }) {
+  const lay = layout === 'stack' || layout === 'hero' ? layout : 'row';
+  const all = stats.slice(0, 4);
+  const hero = lay === 'hero' ? all[0] : null;
+  const list = lay === 'hero' ? all.slice(1) : all;
+  const header = showHeader && (title != null || headerTrailing != null);
   const stat = (st, i) => h('div', { key: 's' + i, className: 'emcd-stat-strip__stat' }, h('span', { className: 'emcd-stat-strip__label' }, st.label),
     h('div', { className: 'emcd-stat-strip__body' }, h('span', { className: 'emcd-stat-strip__value' }, st.value),
       showCaptions && st.caption != null && h('span', { className: 'emcd-stat-strip__caption' }, st.caption)));
-  return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-stat-strip', className), ...rest },
-    list.flatMap((st, i) => (showDivider && list.length > 1 && i === list.length - 1 ? [h(Divider, { key: 'd', orientation: 'vertical', className: 'emcd-stat-strip__divider' }), stat(st, i)] : [stat(st, i)])));
+  const cells = list.flatMap((st, i) => (showDivider && list.length > 1 && i === list.length - 1 ? [h(Divider, { key: 'd', orientation: lay === 'stack' ? 'horizontal' : 'vertical', className: 'emcd-stat-strip__divider' }), stat(st, i)] : [stat(st, i)]));
+  if (lay === 'row' && !header) return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-stat-strip', className), ...rest }, cells);
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-stat-strip', 'emcd-stat-strip--' + lay, header && 'emcd-stat-strip--header', className), ...rest },
+    header && h('div', { className: 'emcd-stat-strip__header' }, title != null && h('h3', { className: 'emcd-stat-strip__title' }, title), headerTrailing != null && h('div', { className: 'emcd-stat-strip__trailing' }, headerTrailing)),
+    hero && h('div', { className: 'emcd-stat-strip__hero' }, h('span', { className: 'emcd-stat-strip__hero-label' }, hero.label), h('span', { className: 'emcd-stat-strip__hero-value' }, hero.value)),
+    hero && h(Divider, { className: 'emcd-stat-strip__hero-divider' }),
+    h('div', { className: 'emcd-stat-strip__stats' }, cells));
 }
 
 /** Fleet summary (draft, виджет; Мониторинг «Главная» — «Устройства» и «Мощность», 1:1 по составу 02.12). Три числа в ряд (metrics: [{ label, value, unit }]: Label/MD text/tertiary,

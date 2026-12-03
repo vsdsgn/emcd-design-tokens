@@ -6,6 +6,10 @@
 
 **Когда:** сводка 2–4 чисел над графиком или таблицей (доход, начисления, к выплате; мощность и устройства). **Когда нет:** отдельные плитки — Stat card в ряд; одно число с действием — Stat card / Account widget; статусы со счётчиками — Table summary bar / Status bar.
 
-**Код:** React `StatStrip` (`stats: [{ label, value, caption }]`, `showCaptions`, `showDivider`, `label` — имя группы), Vue `DsStatStrip`. Узко (< 600) — показатели в колонку.
+**Layout (03.12, решение «ок, пробуем»):** `row` — Web (по умолчанию, вид выше); `stack` — Compact, мобильный веб основного майнинга: ячейки столбиком, итог последним за горизонтальной линией (подпись Label/MD, зазоры 12 · 4, поля 20, `radius-container`); `hero` — Compact, App: `stats[0]` — крупное значение по центру (Label/SM `text-tertiary` + Display/MD), линия, ниже 2 ячейки через Divider Vertical (Label/SM + Label/MD Bold). Layout — по вьюпорту.
 
-Классы: `emcd-stat-strip`, `__stat`, `__label`, `__body`, `__value`, `__caption`, `__divider`.
+**Шапка:** `showHeader` (по умолчанию выкл) + `title` (Heading/MD) + `headerTrailing` — ровно один элемент: селектор (Button Tertiary + chevron-down), Button или Segmented.
+
+**Код:** React `StatStrip` (`stats: [{ label, value, caption }]`, `showCaptions`, `showDivider`, `layout`, `showHeader`, `title`, `headerTrailing`, `label` — имя группы), Vue `DsStatStrip` (слот `#header-trailing`). Без `layout` и шапки — прежняя разметка. Узко (< 600) — Row в колонку.
+
+Классы: `emcd-stat-strip`, `--row` / `--stack` / `--hero`, `--header`, `__header`, `__title`, `__trailing`, `__hero`, `__hero-label`, `__hero-value`, `__hero-divider`, `__stats`, `__stat`, `__label`, `__body`, `__value`, `__caption`, `__divider`.

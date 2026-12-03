@@ -1649,6 +1649,7 @@ export interface TimePickerWheelProps {
   label?: string;
   className?: string;
 }
+/** @deprecated 03.12 — рецепт из частей (docs/patterns.md §7.10); удаление — следующий major (NM-14). */
 export interface StackedBarWidgetProps {
   title: ReactNode;
   /** Сумма Display/MD. */
@@ -1838,6 +1839,12 @@ export interface StatStripProps {
   stats?: { label: ReactNode; value: ReactNode; caption?: ReactNode }[];
   showCaptions?: boolean;
   showDivider?: boolean;
+  /** 03.12: row — Web (по умолчанию, прежний вид); stack — Compact, мобильный веб (столбиком, итог последним); hero — Compact, App (stats[0] — крупное значение сверху, ниже ячейки). */
+  layout?: 'row' | 'stack' | 'hero';
+  /** Шапка: title + ровно один элемент в headerTrailing (селектор — Button Tertiary + chevron-down, Button или Segmented). По умолчанию false (Figma Show header = Off). */
+  showHeader?: boolean;
+  title?: ReactNode;
+  headerTrailing?: ReactNode;
   /** aria-label группы. */
   label?: string;
   className?: string;
@@ -1862,6 +1869,7 @@ export declare function StepperVertical(props: StepperVerticalProps): JSX.Elemen
 export declare function StepTextVertical(props: StepTextVerticalProps): JSX.Element;
 export declare function PeriodGrid(props: PeriodGridProps): JSX.Element;
 export declare function TimePickerWheel(props: TimePickerWheelProps): JSX.Element;
+/** @deprecated 03.12 — Card + SectionHeader + сумма + StatusBar + LegendItem (docs/patterns.md §7.10); удаление — следующий major (NM-14). */
 export declare function StackedBarWidget(props: StackedBarWidgetProps): JSX.Element;
 export declare function AccountWidget(props: AccountWidgetProps): JSX.Element;
 export declare function CurrencyItem(props: CurrencyItemProps): JSX.Element;

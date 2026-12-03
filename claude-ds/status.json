@@ -85,7 +85,7 @@
     "TextBlock": "draft",
     "StepperVertical": "draft",
     "PeriodGrid": "draft",
-    "StackedBarWidget": "draft",
+    "StackedBarWidget": "deprecated",
     "AccountWidget": "draft",
     "CurrencyItem": "draft",
     "ProfileBlock": "draft",

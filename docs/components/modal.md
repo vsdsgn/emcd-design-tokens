@@ -21,6 +21,7 @@
   - Header description — только у Header=Coin: строка «тикер · сеть»; Off — когда сеть не важна.
   - Ширина — ось Size (SM 400 · MD 560 · LG 720) по содержимому; одна задача и одно главное действие на окно.
   - Вложенность (02.12): не больше 2 слоёв — окно (Modal / Side panel / Sheet) и поверх него одно подтверждение (Modal SM: «Удалить?», 2FA, Code input). Третий слой не открываем: следующий шаг — сменой содержимого того же окна (шаги, «Назад») или переходом на страницу; из подтверждения новых окон не открываем; Toast не слой.
+  - Высота и прокрутка (03.12, по песочнице «Настройки вывода»): формы и выгрузка — Size MD (560); макс. высота окна = высота экрана − 2 × `layout/margin`; Body прокручивается (в Figma слот Body — clip + overflow Vertical во всех 48 вариантах), Header и Footer закреплены. Новых токенов нет; 480 / 600 не используем. Правка настройки с порогом (липкая панель порога основного майнинга) — Modal / Sheet с закреплённым Footer «Сохранить изменения», не третий способ сохранения (patterns §3.9).
   - На Compact модалка открывается как Sheet.
   - Детали объекта: Web — отдельная страница (Side panel — после выхода из парковки); Compact — экран Inner с «назад», быстрый просмотр — Sheet (patterns 6.3); широкий Modal для деталей не используем (решение 2026-11-16).
 - Не делаем: третий слой (окно поверх подтверждения) и новые окна из подтверждения; два главных действия; длинная форма или детали объекта в модалке; закрытие фоном и Esc на необратимом шаге; Header=Empty с Show close = Off.
@@ -116,13 +117,14 @@
 ## 12. Figma projection
 - Набор `Modal`, вариантов 48 из 48; оси: Size, Header, Footer.
 - Борда: «Modal — борда · шаблон v3», разделов 11.
-- Описание: 3388 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
+- Описание: 3677 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Modal`), Vue `packages/vue/src/DsModal.vue`, CSS `claude-ds/components/Modal/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsModal>`; Flutter: `DsModal`.
 - Props: `width`: sm | md | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `children` (React) / слот по умолчанию (Vue); `actions` (React) / слот `footer` (Vue); `description`: string или слот (описание под заголовком показывается, когда передано); `illustration`: узел (React) / слот `illustration` (Vue).
+- Прокрутка (03.12, только добавлено, API прежний): `.emcd-modal` — `max-height: calc(100dvh - 2 × var(--layout-margin))`, колонка flex; `.emcd-modal__body` — `overflow-y: auto`, `min-height: 0`; шапка и Footer не прокручиваются.
 - Пределы строк в CSS (03.12): `.emcd-modal__title` — 2 строки «…»; Header=Coin — заголовок и `description` («тикер · сеть») по одной строке «…». Header=Illustration (03.12): `header="illustration"` + слот `illustration` (React prop, Vue `#illustration`) — крестик в строке шапки, ниже иллюстрация, заголовок и описание по центру; описание — до 3 строк «…» (`-webkit-line-clamp: 3`). Size — prop `width` sm · md (по умолчанию) · lg.
 
 ## 14. Acceptance (2026-12-03)

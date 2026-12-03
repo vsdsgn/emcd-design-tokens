@@ -1,7 +1,10 @@
-<!-- Stacked bar widget (draft, виджет) — итог и разбивка: title, value, caption, segments [{ label, share, series }] (до 6; series по умолчанию 4, 5, 8, 6, 7, 3), легенда Legend item (Bar). Контракт: виджет, docs/patterns.md -->
+<!-- @deprecated 03.12 — доли одного итога собирать из частей (docs/patterns.md §7.10: Card + Section header + сумма + Status bar + Legend item); удаление — следующий major (NM-14).
+     Stacked bar widget (draft, виджет) — итог и разбивка: title, value, caption, segments [{ label, share, series }] (до 6; series по умолчанию 4, 5, 8, 6, 7, 3), легенда Legend item (Bar). Контракт: виджет, docs/patterns.md -->
 <script setup>
 import { computed } from 'vue';
 import DsLegendItem from './DsLegendItem.vue';
+import { nextMajor } from './nextMajor.js';
+nextMajor('DsStackedBarWidget', 'компонент устарел (03.12) и будет удалён в следующем major — соберите Card + Section header + сумму + Status bar + Legend item (docs/patterns.md §7.10).');
 const props = defineProps({
   title: String,
   value: String,

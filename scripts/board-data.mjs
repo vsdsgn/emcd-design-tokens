@@ -10,7 +10,7 @@ const only = arg('only') ? new Set(arg('only').split(',').map((x) => x.trim())) 
 if (!out) { console.error('board-data: нужен --out=<папка>'); process.exit(1); }
 const manifest = JSON.parse(fs.readFileSync('docs/ds-manifest.json', 'utf8'));
 const kebab = (s) => s.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
-const pascal = (s) => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+const pascal = (s) => s.replace(/ · deprecated$/i, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 const EMPTY = /^(—|не описано|Не описано|Нет\.?$)/;
 
 // Наборы, у которых борда названа иначе, и борды на несколько наборов. Ключ — имя борды без « — борда · шаблон v3».
@@ -29,7 +29,7 @@ const BOARD_SETS = {
 };
 
 function parse(name) {
-  const file = `docs/components/${kebab(name)}.md`;
+  const file = `docs/components/${kebab(name.replace(/ · deprecated$/i, ''))}.md`; // 03.12: контракт устаревшего набора — без суффикса (как contract-build)
   if (!fs.existsSync(file)) return null;
   const md = fs.readFileSync(file, 'utf8');
   const sec = {};

@@ -1,26 +1,31 @@
-# Stacked bar widget — контракт · draft (2026-12-03)
+# Stacked bar widget · deprecated — контракт (2026-12-03)
 
-Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
-Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
-При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
+Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
+Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Stacked bar widget`. Status: draft. Level: widget.
+- Набор: `Stacked bar widget · deprecated`. Status: deprecated. Level: widget.
 - Figma: Components, страница «Bar widget» (`2736:799`), компонент `2736:1037`. Платформы: Web, Mobile web, iOS, Android.
+- Страница «Bar widget», виджет, один компонент `Stacked bar widget · deprecated` (без осей).
 
 ## 2. Intent
-- Не описано.
-- Когда использовать: не описано
-- Когда нет: не описано
-- Правило выбора варианта: не описано — заполнить при переводе в beta.
+- Устаревший виджет: заголовок, сумма, подпись и полоса долей одного итога с легендой (до 6 сегментов).
+- Когда использовать: не использовать в новых макетах. Доли одного итога — рецепт из частей: `Card` + `Section header` (селектор периода / монеты — Button Tertiary с chevron-down) + сумма текстом (Heading) + `Status bar` с пропорциональными сегментами + `Legend item`.
+- Когда нет: новые экраны — рецепт §7.10; одна величина — Chart card; доли статусов строкой — Status bar; динамика во времени — Chart card.
+- Правило выбора варианта:
+  - Замена (03.12): `Card` → `Section header` (Title + один селектор) → сумма Heading + подпись `text/tertiary` → `Status bar` (ширина сегмента — доля итога) → `Legend item` в ряд с переносом.
+  - Существующие экземпляры — оставить до пересборки экрана; при пересборке — рецепт §7.10.
+- Не делаем: новые экземпляры; новые свойства и варианты; доли разных итогов в одной полосе.
 
 ## 3. Anatomy
-- Слои с токенами: `top`, `metric`, `title`, `value`, `caption`, `track`, `segment 1`, `segment 2`, `segment 3`, `segment 4`, `segment 5`, `segment 6`, `legend`, `legend · Income`, `legend · Payouts`, `legend · Mining account`, `legend · Label 4`, `legend · Label 5`, `legend · Label 6`.
+- Корень — `surface/level-1`, обводка `border/subtle`, `radius/container`, отступ `surface/padding/lg`, зазор `space/12`; min ширины `size/card/min` 280.
+- `top` → `metric` (`title` Label/LG, `value` Display/MD bold, `caption` Body/MD `text/tertiary`); `track` — сегменты `data/*` с `radius/xs`, зазор `space/4`; `legend` — Legend item ×6 (`size/legend-item/max`).
 - Вложено: `Legend item` ×6.
 - Служебные слои (вариантов из 1): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
-- Оси State нет.
+- Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент.
+- Своих состояний нет.
 
 ## 5. Properties
 Осей нет: один компонент.
@@ -39,18 +44,17 @@
 | Show segment 6 | булево | выкл | 1 из 1 |
 
 ## 6. Content / slots
-- Title и Caption — одна строка, «…» (03.12)
-- Value — сумма, одна строка, не усекается: длиннее ширины — код сокращает (до 4 знаков после запятой, затем K / M)
-- подписи легенды — Legend item, до 160 (`size/legend-item/max`), «…»
+- Title и Caption — одна строка, «…» (03.12); Value — сумма, одна строка, не усекается: длиннее ширины — код сокращает (до 4 знаков после запятой, затем K / M); подписи легенды — Legend item, до 160 (`size/legend-item/max`), «…».
+- RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.
 
 ## 7. Events
-- Не описано: заполнить при переводе в beta.
+- Нет.
 
 ## 8. Behavior
-- Не описано: заполнить при переводе в beta.
+- Статичен.
 
 ## 9. Accessibility
-- Не описано: заполнить при переводе в beta.
+- `section` с именем по заголовку; доли — текстом в легенде (процент или сумма), не только цветом.
 
 ## 10. Tokens
 - `корень`: заливка / цвет `surface/level-1`; интервал `space/12`; мин. ширина `size/card/min`; отступы `surface/padding/lg`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
@@ -74,26 +78,29 @@
 - `legend · Label 5`: интервал `space/6`; maxw `size/legend-item/max`.
 - `legend · Label 6`: интервал `space/6`; maxw `size/legend-item/max`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 1 (напр. `(root):w=580`).
+- Значений без переменной: 1 (напр. `(root):w=580`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
-- Не описано: заполнить при переводе в beta.
+- Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Компонент `Stacked bar widget`; оси: нет.
-- Борда: «Stacked bar widget — борда · шаблон v3», разделов 5.
-- Описание: 823 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет: Ширина сегмента —
+- Компонент `Stacked bar widget · deprecated`; оси: нет.
+- Борда: «Stacked bar widget · deprecated — борда · шаблон v3», разделов 11.
+- Описание: 1381 знаков, разделы: DEPRECATED 03. Status: Level: Источник: Когда использовать: Когда нет: Ширина сегмента —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StackedBarWidget`), Vue `packages/vue/src/DsStackedBarWidget.vue`, CSS `claude-ds/components/StackedBarWidget/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStackedBarWidget>`; Flutter: `DsStackedBarWidget`.
 - Props: `title`: string или слот; `value`: string или слот; `caption`: string или слот; `showCaption`: boolean = true; `showLegend`: boolean = true; `showSegment4`: boolean = false; `showSegment5`: boolean = false; `showSegment6`: boolean = false.
+- React `StackedBarWidget` / Vue `DsStackedBarWidget` — `@deprecated` (03.12), в разработке одно предупреждение `[EMCD DS next-major] StackedBarWidget: …` (console.warn); API не менялся; удаление — следующий major (NM-14, `docs/migration/next-major.md`).
 
 ## 14. Acceptance (2026-12-03)
-- Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
-- Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
-  - DESC: нет: Правила:, A11y:
+- `audit.plugin.js` — не прогонялся: набор deprecated (03.12).
+- `variables-check.plugin.js` — не прогонялся.
+- `audit-parity.plugin.js` — не прогонялся.
+- `npm run parity` — токены набора есть в репо или ждут Publish (`docs/parity-baseline.json`); сверка props с кодом продукта — по манифесту кода, когда он будет; код в репо проверяет `npm run test:code`.
+- Не проверено: стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката).
 
 ## 15. Migration
-- Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах
+- legacy DS Web «bar widget» type=horizont → Stacked bar widget (01.12) → deprecated 03.12: рецепт из частей (§7.10).

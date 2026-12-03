@@ -22,6 +22,10 @@
 .emcd-modal__footer .emcd-btn { width: 100%; max-width: none; }
 .emcd-modal__footer--horizontal { flex-direction: row; gap: var(--space-16); }
 .emcd-modal__footer--horizontal .emcd-btn { flex: 1; width: auto; }
+/* Прокрутка (03.12, только добавлено): окно не выше экрана − 2 × layout/margin; Body прокручивается, шапка и Footer закреплены (песочница «Настройки вывода»). См. docs/patterns.md §6.3 */
+.emcd-modal { max-height: calc(100vh - 2 * var(--layout-margin, 24px)); max-height: calc(100dvh - 2 * var(--layout-margin, 24px)); }
+.emcd-modal > :not(.emcd-modal__body) { flex: none; }
+.emcd-modal__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .emcd-modal--no-footer .emcd-modal__body { padding-bottom: var(--surface-padding-lg, 24px); }
 @media (prefers-reduced-motion: no-preference) { .emcd-modal[data-open] { animation: emcd-modal-in 200ms cubic-bezier(0.2, 0, 0, 1); } }
 @keyframes emcd-modal-in { from { opacity: 0; transform: scale(0.96); } }

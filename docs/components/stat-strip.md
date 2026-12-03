@@ -6,33 +6,50 @@
 
 ## 1. Identity
 - Набор: `Stat strip`. Status: draft. Level: widget.
-- Figma: Components, страница «Stat strip» (`2771:9036`), компонент `2771:9037`. Платформы: Web, Mobile web, iOS, Android.
+- Figma: Components, страница «Stat strip» (`2771:9036`), набор `3032:545`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
-- Не описано.
-- Когда использовать: не описано
-- Когда нет: не описано
-- Правило выбора варианта: не описано — заполнить при переводе в beta.
+- Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12).
+- Когда использовать: сводка дохода / начислений / к выплате над графиком или таблицей; хешрейт и реджекты в App; мощность и устройства в Мониторинге.
+- Когда нет: отдельные плитки-метрики — Stat card в ряд; одно число с действием — Stat card / Account widget; статусы со счётчиками — Table summary bar / Status bar; больше 5 чисел — вторая строка или таблица.
+- Правило выбора варианта:
+  - Layout — по вьюпорту: Row — Web (Expanded и шире); Stack — Compact, мобильный веб; Hero — Compact, App, когда одно число главное (текущий хешрейт)
+  - Show header Off по умолчанию; On — Title + ровно один элемент в Header trailing: селектор (Button Tertiary + chevron-down, бывший Select compact), Button или Segmented
+  - Show divider — итог отделён линией; Show stat 3 / 4 — 2–4 ячейки (в Hero ячейки — stat 3 и stat 4)
+- Не делаем: два и больше элементов в шапке; действия в ячейках; Layout не по вьюпорту; итог не последним
 
 ## 3. Anatomy
-- Слои с токенами: `stat 1`, `label`, `value`, `caption`, `stat 2`, `stat 3`, `stat 4`.
-- Вложено: `Divider` ×1.
-- Служебные слои (вариантов из 1): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- header (title · Header trailing — слот)
+- hero (label · value; только Hero)
+- hero divider (Divider Horizontal; только Hero)
+- stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption)
+- Слои с токенами: `header`, `title`, `Button`, `hero`, `label`, `value`, `stats`, `stat 1`, `caption`, `stat 2`, `stat 3`, `stat 4`.
+- Вложено: `Button` ×3, `Divider` ×6.
+- Служебные слои (вариантов из 3): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Оси State нет.
 
 ## 5. Properties
-Осей нет: один компонент.
+Оси (варианты):
+
+| Ось | Значения | По умолчанию |
+|---|---|---|
+| Layout | Row · Stack · Hero | Row |
+
+Матрица полная: 3 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show captions | булево | вкл | 1 из 1 |
-| Show divider | булево | вкл | 1 из 1 |
-| Show stat 4 | булево | вкл | 1 из 1 |
-| Show stat 3 | булево | вкл | 1 из 1 |
+| Show captions | булево | вкл | 3 из 3 |
+| Show divider | булево | вкл | 3 из 3 |
+| Show stat 4 | булево | вкл | 3 из 3 |
+| Show stat 3 | булево | вкл | 3 из 3 |
+| Header trailing | слот | — | 3 из 3 |
+| Show header | булево | выкл | 3 из 3 |
+| Title | текст | «Доход» | 3 из 3 |
 
 ## 6. Content / slots
 - Label, Value, Caption — одна строка, «…» (03.12)
@@ -43,36 +60,41 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 8. Behavior
-- Не описано: заполнить при переводе в beta.
+- статичен; выбор в шапке (монета, период) меняет значения ячеек
 
 ## 9. Accessibility
-- Не описано: заполнить при переводе в beta.
+- section role=group с именем (aria-label или Title); каждая ячейка — подпись + значение, читаются парой; Divider декоративный; элемент шапки — свой a11y (Button / Segmented).
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`; мин. ширина `size/card/min`; отступы `space/28`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
-- `stat 1`: интервал `space/8`.
-- `label`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`; интервал `space/2`.
-- `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `stat 2`: интервал `space/8`.
-- `stat 3`: интервал `space/8`.
-- `stat 4`: интервал `space/8`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`; мин. ширина `size/card/min`; отступы `space/20`, `space/28`; радиус `radius/container`, `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `header`: интервал `space/16`.
+- `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/md`.
+- `Button`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`; обводка `control/border/default`; толщина обводки `border/width/default`.
+- `hero`: интервал `space/4`.
+- `label`: заливка / цвет `text/secondary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`, `type/label/sm`.
+- `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`, `type/heading/lg`, `type/label/md`; интервал `space/2`, `space/4`.
+- `stats`: интервал `space/20`.
+- `stat 1`: интервал `space/12`, `space/4`, `space/8`.
+- `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
+- `stat 2`: интервал `space/12`, `space/4`, `space/8`.
+- `stat 3`: интервал `space/12`, `space/4`, `space/8`.
+- `stat 4`: интервал `space/12`, `space/4`, `space/8`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 2 (напр. `(root):w=1096`, `(root):h=145`).
+- Значений без переменной: 3 (напр. `(root):w=1096`, `(root):w=343`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Компонент `Stat strip`; оси: нет.
-- Борда: «Stat strip — борда · шаблон v3», разделов 5.
-- Описание: 827 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
+- Набор `Stat strip`, вариантов 3 из 3; оси: Layout.
+- Борда: «Stat strip — борда · шаблон v3», разделов 10.
+- Описание: 1861 знаков, разделы: Status: Level: Источник: Layout (решение 03. Отличия от источников — Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatStrip`), Vue `packages/vue/src/DsStatStrip.vue`, CSS `claude-ds/components/StatStrip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatStrip>`; Flutter: `DsStatStrip`.
-- Props: `showCaptions`: boolean = true; `showDivider`: boolean = true; `showStat4`: boolean = true; `showStat3`: boolean = true.
+- Props: `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showStat4`: boolean = true; `showStat3`: boolean = true; `headerTrailing`: string или слот; `showHeader`: boolean = false; `title`: string или слот.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
@@ -80,4 +102,4 @@
   - DESC: нет: Правила:, A11y:
 
 ## 15. Migration
-- Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах
+- Legacy: Row — WL B2C «Статистика» (02.12); Stack — основной майнинг mobile web 127811:87013; Hero — основной майнинг App 112802:82270

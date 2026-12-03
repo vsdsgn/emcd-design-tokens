@@ -18,13 +18,13 @@
   },
   "status": {
    "beta": 87,
-   "deprecated": 3,
-   "draft": 29,
+   "deprecated": 4,
+   "draft": 28,
    "нет": 3,
    "service": 3,
    "template": 1
   },
-  "variants": 1963,
+  "variants": 1965,
   "incompleteMatrix": 29,
   "propsNotBoundEverywhere": 24,
   "rawMinMax": 2,
@@ -6723,7 +6723,7 @@
    "boards": [
     {
      "name": "Modal — борда · шаблон v3",
-     "id": "2930:2719",
+     "id": "3036:2728",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -6750,7 +6750,7 @@
      "id": "81:829",
      "type": "SET",
      "status": "beta",
-     "descLen": 3388,
+     "descLen": 3677,
      "descHeads": [
       "Status:",
       "Level:",
@@ -17370,36 +17370,37 @@
    "pageMark": "🟠",
    "boards": [
     {
-     "name": "Stacked bar widget — борда · шаблон v3",
-     "id": "2821:23917",
+     "name": "Stacked bar widget · deprecated — борда · шаблон v3",
+     "id": "3035:976",
      "v3": true,
      "sections": [
+      "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
+      "04 · Состояния",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
+      "10 · Доступность",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
    ],
    "boardMissing": [
-    "01",
-    "04",
     "05",
-    "07",
-    "08",
-    "09",
-    "10",
-    "12"
+    "07"
    ],
    "sets": [
     {
-     "name": "Stacked bar widget",
+     "name": "Stacked bar widget · deprecated",
      "id": "2736:1037",
      "type": "COMPONENT",
-     "status": "draft",
-     "descLen": 823,
+     "status": "deprecated",
+     "descLen": 1381,
      "descHeads": [
+      "DEPRECATED 03.",
       "Status:",
       "Level:",
       "Источник:",
@@ -17572,7 +17573,7 @@
        "maxw:size/legend-item/max"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": false
     }
    ]
   },
@@ -19402,73 +19403,102 @@
    "boards": [
     {
      "name": "Stat strip — борда · шаблон v3",
-     "id": "2821:35402",
+     "id": "3034:551",
      "v3": true,
      "sections": [
+      "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
+      "10 · Доступность",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
    ],
    "boardMissing": [
-    "01",
     "04",
     "05",
-    "07",
-    "08",
-    "09",
-    "10",
-    "12"
+    "07"
    ],
    "sets": [
     {
      "name": "Stat strip",
-     "id": "2771:9037",
-     "type": "COMPONENT",
+     "id": "3032:545",
+     "type": "SET",
      "status": "draft",
-     "descLen": 827,
+     "descLen": 1861,
      "descHeads": [
       "Status:",
       "Level:",
       "Источник:",
+      "Layout (решение 03.",
+      "Отличия от источников —",
       "Когда использовать:",
       "Когда нет:"
      ],
      "inBoard": false,
-     "axes": {},
-     "variants": 1,
-     "full": 1,
+     "axes": {
+      "Layout": [
+       "Row",
+       "Stack",
+       "Hero"
+      ]
+     },
+     "defaultVariant": {
+      "Layout": "Row"
+     },
+     "variants": 3,
+     "full": 3,
      "props": [
       {
        "name": "Show captions",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show divider",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show stat 4",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show stat 3",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
+      },
+      {
+       "name": "Header trailing",
+       "type": "SLOT",
+       "bound": 3
+      },
+      {
+       "name": "Show header",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 3
+      },
+      {
+       "name": "Title",
+       "type": "TEXT",
+       "def": "Доход",
+       "bound": 3
       }
      ],
      "nested": {
-      "Divider": 1
+      "Button": 3,
+      "Divider": 6
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -19480,53 +19510,101 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 2,
+     "rawCount": 3,
      "raw": [
       "(root):w=1096",
-      "(root):h=145"
+      "(root):w=343"
      ],
      "tokens": {
       "(root)": [
        "f:surface/level-1",
        "gap:space/20",
        "minw:size/card/min",
+       "p:space/20",
        "p:space/28",
+       "r:radius/container",
        "r:radius/md",
        "s:border/subtle",
        "sw:border/width/default"
       ],
-      "stat 1": [
-       "gap:space/8"
+      "header": [
+       "gap:space/16"
+      ],
+      "title": [
+       "f:text/primary",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/md/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/md/line-height"
+      ],
+      "Button": [
+       "f:action/tertiary/default",
+       "gap:space/4",
+       "h:control/height/sm",
+       "minw:size/button/min",
+       "p:space/6",
+       "r:radius/sm",
+       "s:control/border/default",
+       "sw:border/width/default"
+      ],
+      "hero": [
+       "gap:space/4"
       ],
       "label": [
        "f:text/secondary",
+       "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/label/lg/size",
+       "fontSize:type/label/md/size",
+       "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "lineHeight:type/label/lg/line-height",
+       "lineHeight:type/label/md/line-height",
+       "lineHeight:type/label/sm/line-height"
       ],
       "value": [
        "f:text/primary",
        "fontFamily:font/family/display",
+       "fontSize:type/display/md/size",
        "fontSize:type/heading/lg/size",
+       "fontSize:type/label/md/size",
        "fontWeight:font-weight/bold",
        "gap:space/2",
-       "lineHeight:type/heading/lg/line-height"
+       "gap:space/4",
+       "lineHeight:type/display/md/line-height",
+       "lineHeight:type/heading/lg/line-height",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "stats": [
+       "gap:space/20"
+      ],
+      "stat 1": [
+       "gap:space/12",
+       "gap:space/4",
+       "gap:space/8"
       ],
       "caption": [
        "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/label/md/size",
+       "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+       "lineHeight:type/label/md/line-height",
+       "lineHeight:type/label/sm/line-height"
       ],
       "stat 2": [
+       "gap:space/12",
+       "gap:space/4",
        "gap:space/8"
       ],
       "stat 3": [
+       "gap:space/12",
+       "gap:space/4",
        "gap:space/8"
       ],
       "stat 4": [
+       "gap:space/12",
+       "gap:space/4",
        "gap:space/8"
       ]
      },

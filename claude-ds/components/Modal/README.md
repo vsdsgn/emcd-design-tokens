@@ -15,3 +15,5 @@
 **Доступность:** `role="dialog"`, `aria-modal="true"`, `aria-labelledby` на заголовок; фокус заперт внутри; Esc и клик по затемнению закрывают (кроме необратимых шагов); фокус возвращается на кнопку вызова; крестик — Icon button «Закрыть».
 
 Классы: `emcd-modal [emcd-modal--{sm|lg}]` → `__header [__header--illustration]` (`__title`, `__heading` + `__coin` + `__desc` для Coin, `__close`) → `[__hero` (`__media`, `__hero-text` → `__title` + `__desc`) для Illustration`]` → `[__divider]` → `__body` → `__footer [__footer--horizontal]`.
+
+**Высота и прокрутка (03.12):** формы и выгрузка — `width="md"` (560). Окно не выше экрана − 2 × `layout-margin`; тело (`emcd-modal__body`) прокручивается, шапка и Footer («Сохранить изменения») закреплены. API прежний.

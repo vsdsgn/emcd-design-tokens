@@ -40,6 +40,9 @@
       "api": [] },
     { "id": "NM-13", "title": "Profile block: layout по умолчанию stack, showSecurity по умолчанию true (Figma 03.12: Layout=Stack, Show security = On); без layout — прежний вид Geometria",
       "contract": [["Profile block", "Layout"]],
-      "api": [] }
+      "api": [] },
+    { "id": "NM-14", "title": "Stacked bar widget: удалён (deprecated 03.12)",
+      "contract": [],
+      "api": ["StackedBarWidget", "DsStackedBarWidget", ".emcd-sbw"] }
   ]
 }

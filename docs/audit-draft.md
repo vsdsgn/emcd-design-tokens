@@ -5,9 +5,9 @@
 
 ## Сводка
 
-- Наборов не в beta: 39 (draft 29, другой статус 10: Amount · deprecated (deprecated), _Sidebar avatar trigger (нет), _Sidebar nav item (нет), _Page dot (service), Search · deprecated (deprecated), Select compact · deprecated (deprecated), _Step segment (service), _Tooltip arrow (service), _Top bar trigger (нет), Status screen (template)).
-- Без замечаний по манифесту: 10 (Bulk action bar, File upload, _Page dot, Side panel, Status bar, _Step segment, _Tooltip arrow, Status screen, Currency item, Profile block).
-- Наборов с замечанием: DESC — 27, RAW — 19, SERVICE — 7, AXES — 6, MATRIX — 3, BOARD — 2, MINMAX — 1.
+- Наборов не в beta: 39 (draft 28, другой статус 11: Amount · deprecated (deprecated), _Sidebar avatar trigger (нет), _Sidebar nav item (нет), _Page dot (service), Search · deprecated (deprecated), Select compact · deprecated (deprecated), _Step segment (service), _Tooltip arrow (service), _Top bar trigger (нет), Status screen (template), Stacked bar widget · deprecated (deprecated)).
+- Без замечаний по манифесту: 9 (Bulk action bar, File upload, _Page dot, Side panel, Status bar, _Step segment, _Tooltip arrow, Status screen, Profile block).
+- Наборов с замечанием: DESC — 27, RAW — 19, SERVICE — 7, AXES — 6, MATRIX — 4, BOARD — 2, MINMAX — 1.
 
 Коды: DESC — разделы описания; MATRIX — неполная матрица осей; AXES — булева ось (кроме осей выбора Status / Selected и списка BOOL_OK) или Left / Right; PROPS — свойство не привязано ни в одном варианте; MINMAX — min / max числом; RAW — значения без переменной (без размеров образца на корне и зоны нажатия; строки реестра docs/exceptions.md — в списке RAW_OK); SERVICE — у набора с Hover / Pressed / Focus нет служебных слоёв; BOARD — нет борды v3 или её разделов (разделы, которых у набора нет по смыслу, перечисляет блок «Не собрано в этой версии» на самой борде).
 
@@ -61,11 +61,11 @@
 |---|---|---|---|
 | Account widget | Account widget | 6 | RAW: `dot:w=6`, `dot:h=6` |
 | Authorization widget | Authorization widget | 36 | MATRIX: 36 из 168<br>MINMAX: minh=812 |
-| Currency item | Currency item | 4 | — |
+| Currency item | Currency item | 5 | MATRIX: 5 из 6 |
 | Fleet summary | Fleet summary | 3 | DESC: нет: Правила:, A11y:<br>RAW: `track:h=16` |
 | Profile block | Profile block | 2 | — |
-| Stacked bar widget | Bar widget | 1 | DESC: нет: Правила:, A11y: |
-| Stat strip | Stat strip | 1 | DESC: нет: Правила:, A11y: |
+| Stacked bar widget · deprecated | Bar widget | 1 | DESC: нет: Status: первой строкой, Правила:, A11y: |
+| Stat strip | Stat strip | 3 | DESC: нет: Правила:, A11y: |
 | Table summary bar | Table summary bar | 1 | DESC: нет: Правила:, A11y: |
 
 ## Платформа (только макеты) (2)

@@ -11,6 +11,32 @@
 /* Показатели — по верху (в Figma CENTER при равной высоте; длинное значение переносится — строки не съезжают). Узко (Compact): показатели в колонку, разделитель — горизонтальный */
 @media (max-width: 599px) { .emcd-stat-strip { flex-direction: column; align-items: stretch; } .emcd-stat-strip__divider { width: auto; height: var(--border-width-default, 1px); } }
 
+/* 03.12 (только добавлено): шапка и раскладки Stack / Hero. Без layout и шапки — прежний вид выше.
+   Шапка — Title (Heading/MD) + ровно один элемент справа (селектор — Button Tertiary + chevron-down, Button или Segmented). */
+.emcd-stat-strip--row, .emcd-stat-strip--stack, .emcd-stat-strip--hero { flex-direction: column; align-items: stretch; }
+.emcd-stat-strip__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); min-width: 0; }
+.emcd-stat-strip__title { margin: 0; flex: 1 1 auto; min-width: 0; color: var(--text-primary); font: 700 var(--type-heading-md-size, 18px)/var(--type-heading-md-line-height, 24px) var(--font-display, var(--font-sans)); }
+.emcd-stat-strip__trailing { flex: none; display: flex; align-items: center; }
+.emcd-stat-strip__stats { display: flex; align-items: stretch; gap: var(--space-20, 20px); min-width: 0; }
+.emcd-stat-strip--row .emcd-stat-strip__stats { flex-direction: row; }
+/* Stack — основной майнинг mobile web (127811:87013): поля 20, ячейки столбиком через 20, подпись Label/MD, зазоры 12 · 4, итог последним за линией */
+.emcd-stat-strip--stack, .emcd-stat-strip--hero { padding: var(--space-20, 20px); border-radius: var(--radius-container, 16px); }
+.emcd-stat-strip--stack .emcd-stat-strip__stats { flex-direction: column; }
+.emcd-stat-strip--stack .emcd-stat-strip__stat { gap: var(--space-12, 12px); }
+.emcd-stat-strip--stack .emcd-stat-strip__label { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
+.emcd-stat-strip--stack .emcd-stat-strip__body { gap: var(--space-4, 4px); }
+.emcd-stat-strip--stack .emcd-stat-strip__divider { width: auto; height: var(--border-width-default, 1px); }
+/* Hero — основной майнинг App (112802:82270): крупное значение по центру (Label/SM tertiary + Display/MD), линия, ниже ячейки по центру через Divider Vertical */
+.emcd-stat-strip__hero { display: flex; flex-direction: column; align-items: center; gap: var(--space-4, 4px); min-width: 0; text-align: center; }
+.emcd-stat-strip__hero-label { color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-stat-strip__hero-value { color: var(--text-primary); font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
+.emcd-stat-strip--hero .emcd-stat-strip__stats { flex-direction: row; }
+.emcd-stat-strip--hero .emcd-stat-strip__stat { align-items: center; gap: var(--space-4, 4px); text-align: center; }
+.emcd-stat-strip--hero .emcd-stat-strip__body { align-items: center; }
+.emcd-stat-strip--hero .emcd-stat-strip__label, .emcd-stat-strip--hero .emcd-stat-strip__caption { color: var(--text-tertiary); font-size: var(--type-label-sm-size, 12px); line-height: var(--type-label-sm-line-height, 16px); }
+.emcd-stat-strip--hero .emcd-stat-strip__value { font: 700 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-display, var(--font-sans)); }
+@media (max-width: 599px) { .emcd-stat-strip--row .emcd-stat-strip__stats { flex-direction: column; } .emcd-stat-strip--hero .emcd-stat-strip__divider { width: var(--border-width-default, 1px); height: auto; } }
+
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
-:where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption, .emcd-stat-strip__title, .emcd-stat-strip__hero-label, .emcd-stat-strip__hero-value) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
