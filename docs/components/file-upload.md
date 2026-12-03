@@ -40,7 +40,8 @@
 | Safe margin | булево | выкл | 6 из 6 · служебное |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Заголовок — одна строка, «…»; подсказка (форматы, размер) — до 2 строк (`maxLines` 2), дальше «…» (03.12)
+- min ширины — `size/field/min`
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -52,11 +53,12 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `accent/subtle`; интервал `space/8`; отступы `space/16`, `space/24`; радиус `radius/container`; обводка `border/accent`, `control/border/default`, `control/border/disabled`, `control/border/error`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `accent/subtle`; интервал `space/8`; мин. ширина `size/field/min`; отступы `space/16`, `space/24`; радиус `radius/container`; обводка `border/accent`, `control/border/default`, `control/border/disabled`, `control/border/error`; толщина обводки `border/width/default`.
 - `icon/download`: высота `icon/size/md`; ширина `icon/size/md`.
 - `title`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `hint`: заливка / цвет `text/danger`, `text/disabled`, `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring-lg`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/container`.
+- Min / max корня: minWidth 160 size/field/min.
 - Значений без переменной: 18 (напр. `(root):w=360`, `hit area · web:w=360`, `hit area · web:h=122`).
 
 ## 11. Platforms

@@ -44,7 +44,9 @@
 | Show header actions | булево | выкл | 2 из 2 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Заголовок — одна строка, «…» (03.12)
+- заглушка Body — до 6 строк; содержимое слота — по правилам вложенных компонентов
+- ширина M — `size/side-panel` (400), L — 480 (числом, токена нет)
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -56,7 +58,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/16`; отступы `surface/padding/lg`; обводка `border/subtle`.
+- `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/16`; отступы `surface/padding/lg`; обводка `border/subtle`; ширина `size/side-panel`.
 - `header`: интервал `space/12`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/md`.
 - `Header actions`: интервал `space/4`.
@@ -65,7 +67,7 @@
 - `Хешрейт, история, настройки воркера. Контент — в слот Body.`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `Footer`: интервал `space/8`.
 - `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
-- Значений без переменной: 4 (напр. `(root):w=400`, `(root):h=720`, `(root):w=480`).
+- Значений без переменной: 3 (напр. `(root):h=720`, `(root):w=480`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.

@@ -61,7 +61,7 @@
 - Illustration, Actions — слоты; текст стенда в содержимое слотов не попадает.
 
 ## 6. Content / slots
-- Заголовок и текст переносятся, не усекаются; в Vertical — по центру, в Horizontal — влево.
+- Длинный текст (03.12): заголовок — до 2 строк, текст — до 3 строк (`maxLines`), дальше «…»; блок текста не шире `size/text/measure`; в Vertical — по центру, в Horizontal — влево. Текст — одно предложение.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.
 - Языки без обрезки по высоте на стенде: de, ar, hi, th, ja, kk (вариант L · Vertical 560 шире ячейки 360 — видна часть).
 - Текст 200 %: заголовок и текст растут и переносятся, обрезки по высоте нет; кнопки в слоте масштабируются вразнобой (? артефакт стенда).
@@ -81,7 +81,7 @@
 - `корень`: интервал `space/16`, `space/32`, `space/8`; отступы `control/padding-x/lg`, `space/16`, `space/32`.
 - `dashed background`: радиус `radius/container`; обводка `border/default`; толщина обводки `border/width/default`.
 - `media (заменить)`: заливка / цвет `surface/disabled`; радиус `radius/container`.
-- `text`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/lg`, `type/body/md`, `type/body/sm`; интервал `space/4`, `space/8`.
+- `text`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/lg`, `type/body/md`, `type/body/sm`; интервал `space/4`, `space/8`; maxw `size/text/measure`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/lg`, `type/heading/sm`, `type/label/md`.
 - `Actions`: интервал `space/12`, `space/16`, `space/8`; отступы `space/8`.
 - `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`, `control/height/sm`; мин. ширина `size/button/min`; отступы `space/12`, `space/6`; радиус `radius/control`, `radius/sm`.

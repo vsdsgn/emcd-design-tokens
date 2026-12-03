@@ -4574,7 +4574,8 @@
        "gap:space/8",
        "lineHeight:type/body/lg/line-height",
        "lineHeight:type/body/md/line-height",
-       "lineHeight:type/body/sm/line-height"
+       "lineHeight:type/body/sm/line-height",
+       "maxw:size/text/measure"
       ],
       "title": [
        "f:text/primary",
@@ -4643,9 +4644,12 @@
     }
    ],
    "boardMissing": [
-    "05",
+    "01",
     "07",
-    "08"
+    "08",
+    "09",
+    "10",
+    "12"
    ],
    "sets": [
     {
@@ -4701,7 +4705,9 @@
       "_Hit area": 12,
       "_Safe margin": 6
      },
-     "minmax": [],
+     "minmax": [
+      "minw=160 size/field/min"
+     ],
      "layers": {
       "ring": 6,
       "hitWeb": 6,
@@ -4719,6 +4725,7 @@
       "(root)": [
        "f:accent/subtle",
        "gap:space/8",
+       "minw:size/field/min",
        "p:space/16",
        "p:space/24",
        "r:radius/container",
@@ -10687,9 +10694,14 @@
     }
    ],
    "boardMissing": [
+    "01",
+    "04",
     "05",
     "07",
-    "08"
+    "08",
+    "09",
+    "10",
+    "12"
    ],
    "sets": [
     {
@@ -10774,9 +10786,8 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 4,
+     "rawCount": 3,
      "raw": [
-      "(root):w=400",
       "(root):h=720",
       "(root):w=480"
      ],
@@ -10788,7 +10799,8 @@
        "f:material/thick/fill",
        "gap:space/16",
        "p:surface/padding/lg",
-       "s:border/subtle"
+       "s:border/subtle",
+       "w:size/side-panel"
       ],
       "header": [
        "gap:space/12"
