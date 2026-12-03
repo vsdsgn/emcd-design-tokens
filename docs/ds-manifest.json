@@ -146,7 +146,9 @@
      "nested": {
       "(icons)": 16
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 20,
       "hitWeb": 20,
@@ -231,6 +233,9 @@
       "skeleton": [
        "f:skeleton/base",
        "r:radius/chip"
+      ],
+      "(root)": [
+       "minw:size/card/min"
       ]
      },
      "statusFirstLine": true
@@ -428,7 +433,9 @@
      "nested": {
       "Icon button": 8
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -442,7 +449,8 @@
      ],
      "tokens": {
       "(root)": [
-       "gap:space/6"
+       "gap:space/6",
+       "minw:size/card/min"
       ],
       "label": [
        "f:text/secondary",
@@ -5835,7 +5843,9 @@
      "nested": {
       "Skeleton": 6
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -5850,6 +5860,7 @@
      "tokens": {
       "(root)": [
        "gap:space/16",
+       "minw:size/card/min",
        "p:space/12",
        "p:space/8",
        "s:border/subtle",
@@ -6135,7 +6146,9 @@
      "nested": {
       "_List row": 48
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -6154,6 +6167,9 @@
        "p:space/12",
        "p:space/16",
        "p:space/8"
+      ],
+      "(root)": [
+       "minw:size/card/min"
       ]
      },
      "statusFirstLine": true
@@ -6501,7 +6517,10 @@
      "nested": {
       "_List row": 16
      },
-     "minmax": [],
+     "minmax": [
+      "minw=160 size/menu/min",
+      "maxw=320 size/menu/max"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -6520,6 +6539,10 @@
        "p:space/12",
        "p:space/16",
        "r:radius/sm"
+      ],
+      "(root)": [
+       "maxw:size/menu/max",
+       "minw:size/menu/min"
       ]
      },
      "statusFirstLine": true
@@ -9230,7 +9253,9 @@
       "_Hit area": 16,
       "_Safe margin": 8
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 8,
       "hitWeb": 8,
@@ -9249,6 +9274,7 @@
       "(root)": [
        "f:surface/next",
        "gap:space/8",
+       "minw:size/card/min",
        "p:surface/padding/md",
        "r:radius/container",
        "s:border/accent",
@@ -9617,7 +9643,9 @@
       }
      ],
      "nested": {},
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -9631,7 +9659,8 @@
      ],
      "tokens": {
       "(root)": [
-       "gap:space/16"
+       "gap:space/16",
+       "minw:size/card/min"
       ],
       "text": [
        "gap:space/2",
@@ -11032,7 +11061,9 @@
      "nested": {
       "(icons)": 56
      },
-     "minmax": [],
+     "minmax": [
+      "minw=160 size/field/min"
+     ],
      "layers": {
       "ring": 56,
       "hitWeb": 0,
@@ -11056,7 +11087,8 @@
      ],
      "tokens": {
       "(root)": [
-       "gap:space/16"
+       "gap:space/16",
+       "minw:size/field/min"
       ],
       "label row": [
        "gap:space/8"
@@ -11435,7 +11467,9 @@
       "Icon button": 8,
       "Skeleton": 6
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -11454,6 +11488,7 @@
        "f:status/warning/subtle",
        "f:surface/next",
        "gap:space/8",
+       "minw:size/card/min",
        "p:space/32",
        "p:space/4",
        "p:surface/padding/md",
@@ -11778,7 +11813,9 @@
      "nested": {
       "Marker": 4
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -11792,7 +11829,8 @@
      ],
      "tokens": {
       "(root)": [
-       "gap:space/12"
+       "gap:space/12",
+       "minw:size/card/min"
       ],
       "caption": [
        "f:text/tertiary",
@@ -12609,7 +12647,9 @@
       "Icon button": 10,
       "(icons)": 2
      },
-     "minmax": [],
+     "minmax": [
+      "minw=280 size/card/min"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -12626,6 +12666,7 @@
       "(root)": [
        "f:surface/level-2",
        "gap:space/16",
+       "minw:size/card/min",
        "p:space/16",
        "p:space/48",
        "p:surface/padding/md",
@@ -15654,7 +15695,8 @@
        "gap:space/8"
       ],
       "Step Text - Vertical": [
-       "gap:space/10"
+       "gap:space/10",
+       "maxw:size/text/measure"
       ],
       "Step Symbol": [
        "f:surface/level-2",
@@ -15708,7 +15750,9 @@
      "full": 24,
      "props": [],
      "nested": {},
-     "minmax": [],
+     "minmax": [
+      "maxw=640 size/text/measure"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -15734,7 +15778,8 @@
        "lineHeight:type/label/md/line-height"
       ],
       "(root)": [
-       "gap:space/10"
+       "gap:space/10",
+       "maxw:size/text/measure"
       ],
       "Step Symbol": [
        "f:action/primary/default",

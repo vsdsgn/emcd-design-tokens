@@ -57,8 +57,10 @@
 | Focus ring | булево | выкл | 56 из 56 · служебное |
 
 ## 6. Content / slots
-- Подпись — одна строка, значение — в той же строке справа, по локали (разделители, единицы).
-- Подписи шагов — число или одно слово: длинные не помещаются под точкой шага.
+- Подпись — одна строка, «…» (FILL, `maxLines` 1); значение — в той же строке справа, одна строка, не усекается, по локали (разделители, единицы) (03.12)
+- Подписи шагов — число или одно слово, одна строка: длинные не помещаются под точкой шага
+- Описание — до 2 строк, дальше «…»
+- min ширины — `size/field/min`
 - RTL: шкала зеркалится (минимум справа), ←/→ следуют направлению; цифры не зеркалятся.
 
 ## 7. Events
@@ -73,7 +75,7 @@
 - role=slider, aria-valuemin / max / now / valuetext; у Range два ползунка с именами «от» / «до»; ←/→ — шаг, Home / End — края.
 
 ## 10. Tokens
-- `корень`: интервал `space/16`.
+- `корень`: интервал `space/16`; мин. ширина `size/field/min`.
 - `label row`: интервал `space/8`.
 - `label`: интервал `space/4`.
 - `label text`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
@@ -87,6 +89,7 @@
 - `thumb · start`: заливка / цвет `control/knob`, `control/knob-disabled`; высота `icon/size/2xs`; обводка `control/checked`; ширина `icon/size/2xs`.
 - `thumb · end`: заливка / цвет `control/knob`, `control/knob-disabled`; высота `icon/size/2xs`; обводка `control/checked`; ширина `icon/size/2xs`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/chip`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · fine`: видимость `touch/is-fine` · `hit area · coarse`: видимость `touch/is-coarse` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
+- Min / max корня: minWidth 160 size/field/min.
 - Значений без переменной: 348 (напр. `(root):w=343`, `track:h=18`, `thumb:sw=3`, `thumb:w=18`).
 
 ## 11. Platforms

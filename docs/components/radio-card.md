@@ -60,10 +60,10 @@
 
 ## 6. Content / slots
 - Label — название варианта; Details — пояснение, строки через перенос («День недели…», «Время отправки…», «Период выгрузки…»).
-- Длинный текст: подпись и детали переносятся, не усекаются, карточка растёт по высоте; круг радио — у первой строки подписи.
+- Длинный текст: подпись — одна строка, «…»; детали — до 3 строк (`maxLines` 3, строка на параметр), дальше «…» (03.12); круг радио — у подписи. Min ширины — `size/card/min`.
 - Языки (de, ar, hi, th, ja, kk) — без обрезки по высоте.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.
-- Текст 200 %: карточка растёт по высоте, детали переносятся, обрезки и наложений нет; круг остаётся 20.
+- Текст 200 %: карточка растёт по высоте, детали держат 3 строки, обрезки и наложений нет; круг остаётся 20.
 
 ## 7. Events
 - `change` (значение группы) — нажатие в любом месте карточки. У Disabled событий нет.
@@ -80,12 +80,13 @@
 - Выбор виден не только цветом обводки: точка в радио.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/next`; интервал `space/8`; отступы `surface/padding/md`; радиус `radius/container`; обводка `border/accent`, `border/subtle`, `control/border/disabled`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/next`; интервал `space/8`; мин. ширина `size/card/min`; отступы `surface/padding/md`; радиус `radius/container`; обводка `border/accent`, `border/subtle`, `control/border/disabled`; толщина обводки `border/width/default`.
 - `header`: интервал `space/12`.
 - `radio`: maxw `size/field/max`.
 - `label`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `details`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring-lg`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/container`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 24 (напр. `(root):w=400`, `hit area · web:w=400`, `hit area · web:h=50`, `hit area · web:h=118`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms

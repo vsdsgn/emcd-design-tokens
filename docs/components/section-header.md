@@ -54,7 +54,7 @@
 - Title, Caption — текст; Show caption, Show trailing — по умолчанию Off; Trailing — слот.
 
 ## 6. Content / slots
-- Title и Caption переносятся, не усекаются (в коде `overflow-wrap: anywhere`); Trailing не сжимается.
+- Title и Caption — одна строка, «…» (03.12; в коде `text-overflow: ellipsis`), полный текст — в тултипе; Trailing не сжимается. Min ширины — `size/card/min`.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.
 
 ## 7. Events
@@ -68,11 +68,12 @@
 - Контрол в Trailing подписан своим текстом (Toggle — с именем секции).
 
 ## 10. Tokens
-- `корень`: интервал `space/16`.
+- `корень`: интервал `space/16`; мин. ширина `size/card/min`.
 - `text`: интервал `space/2`, `space/4`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/lg`, `type/label/lg`, `type/label/md`.
 - `caption`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `Trailing`: интервал `space/12`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 3 (напр. `(root):w=360`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms

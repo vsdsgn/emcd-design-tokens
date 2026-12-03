@@ -49,7 +49,7 @@
 - Своих свойств у набора нет: Label, Description, Subvalue, слоты Leading и Trailing, Divider, Focus ring, Show hit area, Safe margin — на раскрытом экземпляре базы `_List row` (слой `_List row`). Таблица — `list-row.md`, раздел 5.
 
 ## 6. Content / slots
-- Label и Description — до 2 строк, дальше многоточие (правка `_List row` 13.11).
+- Label — одна строка, Description — до 2 строк, дальше многоточие (`_List row`, 03.12). Сумма в Trailing (value, ticker, fiat) — одна строка, не усекается: до 8 знаков после запятой, длиннее — код сокращает (K / M). Min ширины — `size/card/min`.
 - Trailing — до 240 по ширине, текст — одна строка с многоточием (слот `_List row`, 2026-11-16).
 - Big value при 200 % — многоточие в пределах 240 (тот же предел Trailing, 2026-11-16).
 - Языки (de, ar, hi, th, ja, kk): по высоте не обрезано; de и th переносятся внутри слова.
@@ -70,6 +70,8 @@
 
 ## 10. Tokens
 - `_List row`: интервал `space/12`; отступы `control/padding-x/lg`, `space/12`, `space/16`, `space/8`.
+- `корень`: мин. ширина `size/card/min`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 48 (напр. `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms

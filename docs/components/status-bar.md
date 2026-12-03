@@ -43,7 +43,9 @@
 | Track | слот | — | 1 из 1 |
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Подпись — одна строка, «…» (03.12)
+- Значения легенды — числа, одна строка, не усекаются: больше 5 цифр — код сокращает до K («32.6K»)
+- min ширины — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -55,7 +57,7 @@
 - дорожка — role=img с текстом всех статусов; легенда — текст, не только цвет.
 
 ## 10. Tokens
-- `корень`: интервал `space/12`.
+- `корень`: интервал `space/12`; мин. ширина `size/card/min`.
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `Track`: интервал `space/4`.
 - `segment · Danger`: заливка / цвет `status/danger/solid`; радиус `radius/xs`.
@@ -70,6 +72,7 @@
 - `item · Warning`: интервал `space/6`.
 - `item · Success`: интервал `space/6`.
 - `item · Neutral`: интервал `space/6`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 1 (напр. `(root):w=480`).
 
 ## 11. Platforms

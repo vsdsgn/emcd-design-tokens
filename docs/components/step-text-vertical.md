@@ -33,7 +33,8 @@
 Матрица полная: 24 вариантов.
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Подпись — одна строка, «…» (FILL), корень не шире `size/text/measure` (03.12)
+- номер — одна строка, 1–2 цифры
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -46,11 +47,12 @@
 
 ## 10. Tokens
 - `1`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `корень`: интервал `space/10`.
+- `корень`: интервал `space/10`; maxw `size/text/measure`.
 - `Step Symbol`: заливка / цвет `action/primary/default`, `status/success/solid`, `surface/level-0`, `surface/level-2`, `surface/level-3`; обводка `border/accent`, `border/subtle`, `status/success/solid`.
 - `Text`: заливка / цвет `text/accent`, `text/success`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `Solid`: заливка / цвет `icon/primary`, `icon/tertiary`.
 - `Circle`: заливка / цвет `text/primary`, `text/tertiary`.
+- Min / max корня: maxWidth 640 size/text/measure.
 - Значений без переменной: 94 (напр. `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13`).
 
 ## 11. Platforms

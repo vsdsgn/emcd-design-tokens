@@ -475,3 +475,10 @@
 - **Правило:** порядок записи текста — сначала размеры (`layoutSizingHorizontal`, `textAutoResize`, `maxWidth`), последним — `textTruncation` и `maxLines`; после правки — повторное чтение обоих полей по всем слоям набора.
 - **Проверка:** `scripts/figma/lint-lite.plugin.js` (`noTruncate`) и чтение после записи. Статус: `скрипт`.
 - **Источник:** своя находка 03.12.
+
+### L-063 · Предел строк не встал: текст с высотой FILL
+- **Симптом:** 03.12 (молекулы) Suggest и Tooltip tour: заголовку записал `textAutoResize` HEIGHT, `textTruncation` ENDING, `maxLines` 2 — на снимке с длинным текстом заголовок в 4–5 строк; чтение: `maxLines` null, `textAutoResize` TRUNCATE, `layoutSizingVertical` FILL.
+- **Причина:** у текста высота FILL (растянут по высоте родителя); в этом режиме Figma держит `textAutoResize` TRUNCATE и не сохраняет `maxLines`. Отчёт записи («set: N») проверял только факт записи, не прочитанные значения.
+- **Правило:** перед записью предела строк — `layoutSizingVertical` = HUG, затем `textAutoResize` HEIGHT, последним — ENDING и `maxLines` (L-062); после — чтение `maxLines` у всех слоёв набора (null = ошибка) и снимок на длинном тексте.
+- **Проверка:** `scripts/figma/lint-lite.plugin.js` (`noTruncate` считает ENDING без `maxLines` при высоте FILL). Статус: `скрипт`.
+- **Источник:** своя находка 03.12.

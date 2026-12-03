@@ -57,9 +57,9 @@
 
 ## 6. Content / slots
 - Title — суть одной фразой; Description — что изменилось и что делать; подпись кнопки — глагол.
-- Длинный текст: заголовок и описание переносятся по словам, блок растёт по высоте, усечения нет.
+- Длинный текст: заголовок — до 2 строк, описание — до 3 (`maxLines`), дальше «…» (03.12); блок растёт по высоте в этих пределах; min ширины — `size/card/min`.
 - Языки (de, ar, hi, th, ja, kk): переносы и высота строк без обрезки.
-- Текст 200 %: текст переносится, блок растёт, обрезки нет; иконка, крестик и высота кнопок не масштабируются.
+- Текст 200 %: текст держит пределы строк, блок растёт, обрезки нет; иконка, крестик и высота кнопок не масштабируются.
 - RTL: иконка, текст и кнопки зеркалятся; стенд RTL не проверяет.
 
 ## 7. Events
@@ -76,7 +76,7 @@
 - Кнопки достижимы по Tab в порядке чтения. Кольцо фокуса и зоны нажатия — у вложенных Button и крестика.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-2`; интервал `space/16`; отступы `space/16`, `space/48`, `surface/padding/md`, `surface/padding/sm`; радиус `radius/control`, `radius/control-sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-2`; интервал `space/16`; мин. ширина `size/card/min`; отступы `space/16`, `space/48`, `surface/padding/md`, `surface/padding/sm`; радиус `radius/control`, `radius/control-sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `light`: эффект `light/ambient/blur`; заливка / цвет `light/status/attention`, `light/status/brand`, `light/status/error`, `light/status/neutral`, `light/status/success`; видимость `decor/light`.
 - `content`: интервал `space/12`.
 - `text`: интервал `space/4`.
@@ -88,6 +88,7 @@
 - `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `colored border`: радиус `radius/control`, `radius/control-sm`; обводка `border/accent`, `status/danger/solid`, `status/success/solid`, `status/warning/solid`; толщина обводки `border/width/default`; видимость `decor/tint`.
 - `icon/info`: высота `icon/size/md`; ширина `icon/size/md`.
+- Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 10 (напр. `(root):w=480`, `(root):w=960`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms

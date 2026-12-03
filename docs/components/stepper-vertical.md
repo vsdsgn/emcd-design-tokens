@@ -33,7 +33,8 @@
 Матрица полная: 8 вариантов.
 
 ## 6. Content / slots
-- Не описано: заполнить при переводе в beta.
+- Подпись шага — одна строка, «…» (FILL), строка не шире `size/text/measure` (03.12)
+- номер шага — одна строка, 1–2 цифры
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -51,7 +52,7 @@
 - `4`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `5`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `корень`: интервал `space/8`.
-- `Step Text - Vertical`: интервал `space/10`.
+- `Step Text - Vertical`: интервал `space/10`; maxw `size/text/measure`.
 - `Step Symbol`: заливка / цвет `surface/level-2`; обводка `border/subtle`.
 - `Rect`: заливка / цвет `surface/level-3`.
 - `Text`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
