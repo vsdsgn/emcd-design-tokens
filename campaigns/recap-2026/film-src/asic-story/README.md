@@ -60,3 +60,18 @@ area lights, fan point light, ring orbit, camera) as the base, at Mac quality (m
 - Round 3 of the stills: scale (big foreground chip, fill the lower half), consistency (calendar read: clearly lit active cells vs dark
   missed, not a runway), dna (bring back big 3D hex characters 0–9 a–f as the helix, brighter chrome, not a generic DNA molecule).
 - PREVIEW: `genesis` loop (as the ref) + `genesis__journey` morph (dive through the fan into the tunnel), low spp, in `public/film-preview/`.
+
+## Full render: additions from Stefan (03.12)
+1. **Every slide stays alive until the next one starts.** Each loop must have clearly visible motion for its whole duration: fans,
+   pulses running, light sweeping, a slow camera drift, particles. There must be no near-static loop. The player keeps the loop running under the morph start.
+2. **Going back must be good.** For every morph `<a>__<b>.mp4`, also encode the **reverse** `<b>__<a>.mp4`. This is the same frames
+   reversed (`ffmpeg -vf reverse` on the PNG sequence) with no re-render. Its last frame = frame 0 of loop `<a>`. The player plays it on Back.
+   Add both directions to `manifest.json` `transitions`.
+3. **Calendar (consistency) = a contribution graph** like the GitHub, Claude and ChatGPT activity heatmaps, made physical:
+   - 53 columns (weeks) × 7 rows (Mon–Sun) of rounded-square chips with even gaps;
+   - 5 intensity levels: dark chip (no activity), then 4 steps of violet glow up to near-white;
+   - `outside` days (not in the year range): no chip, or a barely visible outline;
+   - seen at a low three-quarter angle, so the grid reads instantly as "my activity year";
+   - the data is in `calendar.json`: `states[365]` (active, inactive, outside) and `levels[365]` (0–4), for 2026 from Jan 1 (Thursday).
+     Map inactive → level 0 (dark), active → its level.
+4. Story order now includes efficiency: genesis, journey, rewards, scale, consistency, best, efficiency, dna, poster, next.

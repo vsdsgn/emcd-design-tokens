@@ -1,11 +1,11 @@
 // Film Stage (concept J — One Scene): the whole recap is ONE continuous Blender scene rendered on Stefan's Mac.
 // Every slide is a place in that space with a seamless loop (film/<id>.mp4); moving forward plays the camera
-// flight between the two places (film/<a>__<b>.mp4, its last frame = the next loop's first frame), so there are no cuts.
+// morph between the two slides (film/<a>__<b>.mp4, its last frame = the next loop's first frame), so there are no cuts.
+// Going back plays the reverse morph (film/<b>__<a>.mp4, the same frames reversed). Every slide keeps looping until the next morph starts.
 // Missing files degrade gracefully: no transition → short crossfade; no loop → the slide's still (film/<id>.jpg, then renders/*.jpg).
-export const FILM_ORDER = ['genesis', 'journey', 'rewards', 'scale', 'consistency', 'best', 'dna', 'poster', 'next'] as const;
-// Optional slides (fleet, network, efficiency) sit between best and dna in the story; they have no station of their own yet,
-// so the camera holds at the trophy instead of flying back — the film only ever moves forward (see docs/OPEN-QUESTIONS.md).
-const PLACE: Record<string, string> = { onboarding: 'genesis', fleet: 'best', network: 'best', efficiency: 'best' };
+export const FILM_ORDER = ['genesis', 'journey', 'rewards', 'scale', 'consistency', 'best', 'efficiency', 'dna', 'poster', 'next'] as const;
+// Optional fleet / network have no picture of their own yet: they hold on best, so the film never jumps backwards (docs/OPEN-QUESTIONS.md).
+const PLACE: Record<string, string> = { onboarding: 'genesis', fleet: 'best', network: 'best' };
 export const filmPlace = (id: string) => PLACE[id] ?? ((FILM_ORDER as readonly string[]).includes(id) ? id : 'genesis');
 
 export class FilmStage {
@@ -36,19 +36,21 @@ export class FilmStage {
     back.loop = true; back.poster = `${this.base}${next}.jpg`; back.src = `${this.base}${next}.mp4`; back.currentTime = 0;
     let loopOk = true;
     back.onerror = () => { loopOk = false; if (tok === this.token) this.showStill(next); };
-    const fwd = prev && FILM_ORDER.indexOf(next as any) === FILM_ORDER.indexOf(prev as any) + 1;
+    const step = prev ? FILM_ORDER.indexOf(next as any) - FILM_ORDER.indexOf(prev as any) : 0;
+    const adjacent = step === 1 || step === -1; // forward morph, or the reverse morph when going back
     const reveal = () => {
       if (tok !== this.token || !loopOk) return;
       back.style.opacity = '1'; this.front.style.opacity = '0'; this.still.style.opacity = '0';
       const old = this.front; this.front = back; setTimeout(() => { if (old !== this.front) old.pause(); }, 500);
       this.play(back); this.trans.style.transition = 'opacity .2s'; this.trans.style.opacity = '0';
     };
-    if (fwd && !o.instant && !this.opts.reduced) {
+    if (adjacent && !o.instant && !this.opts.reduced) {
       // camera flight between the two places; when it ends, the next loop starts exactly where the flight stopped
       const t = this.trans; t.loop = false; t.src = `${this.base}${prev}__${next}.mp4`; t.currentTime = 0; t.style.transition = 'none';
       t.onerror = () => { if (tok === this.token) reveal(); };
       t.onended = () => { if (tok === this.token) { back.style.transition = 'none'; reveal(); requestAnimationFrame(() => { back.style.transition = 'opacity .45s ease'; }); } };
-      t.oncanplay = () => { if (tok !== this.token) return; t.style.opacity = '1'; this.play(t); t.oncanplay = null; };
+      // short dissolve into the morph hides the loop's phase; the current loop keeps playing underneath until then
+      t.oncanplay = () => { if (tok !== this.token) return; t.oncanplay = null; t.style.transition = 'opacity .18s ease'; t.style.opacity = '1'; this.play(t); };
     } else {
       back.oncanplay = () => { back.oncanplay = null; reveal(); };
       if (o.instant) back.style.transition = 'none';
