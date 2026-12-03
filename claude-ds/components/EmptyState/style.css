@@ -1,4 +1,4 @@
-/* Empty state — 🟡 beta (Figma «🟡 Empty state»: Size S · M · L × Layout Vertical · Horizontal; Show text, Show illustration, Show actions, Dashed background; слоты Illustration, Actions).
+/* Empty state — 🟡 beta (Figma «🟡 Empty state»: Size L · M · S × Layout Vertical · Horizontal; Show text, Show illustration, Show actions, Dashed background; слоты Illustration, Actions).
    L — поля и зазор space/32, иллюстрация 200, заголовок Heading/LG + текст Body/LG (зазор 8), кнопки M (зазор 16, отступ сверху 8);
    M — поля и зазор space/16, иллюстрация 96, Heading/SM + Body/MD (зазор 4), кнопка S (зазор 12); S — поля 16, зазор 8, без иллюстрации, Label/MD + Body/SM, Button Link S.
    Vertical — по центру; Horizontal (L, M) — иллюстрация слева, текст и кнопки по левому краю. Иллюстрация — слот «media (заменить)» (30.11): заглушка surface/disabled, radius/container.
@@ -24,7 +24,9 @@
 .emcd-empty__column { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-16, 16px); }
 .emcd-empty--m .emcd-empty__column { gap: var(--space-12, 12px); }
 .emcd-empty--horizontal .emcd-empty__actions { justify-content: flex-start; }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-empty__text { max-width: min(100%, var(--size-text-measure, 640px)); min-width: 0; }
-.emcd-empty__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.emcd-empty__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-empty__text { max-width: min(100%, var(--size-text-measure, 640px)); min-width: 0; }
+:where(.emcd-fit) .emcd-empty__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:where(.emcd-fit) .emcd-empty__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

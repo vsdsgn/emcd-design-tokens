@@ -10,10 +10,10 @@
 
 **Правила:** одна на экран; справа снизу (в RTL — слева) над Tab bar и safe area, отступ `space-md` — позиционирует продукт; у контента отступ снизу, чтобы кнопка не перекрывала последний элемент. Подпись — глагол до 20 знаков, одна строка (многоточие по 200). При прокрутке вниз Extended сворачивается в Icon (продукт меняет `layout`).
 
-**Состояния:** Hover / Pressed — слой `state-layer-inverse` (Secondary — `state-layer`) 6 % / 10 %; Disabled — `action-disabled`, `text-disabled`, без тени; Loading — Spinner M 24 вместо иконки, нажатие блокируется.
+**Состояния:** Hover / Pressed — слой `state-layer-inverse` (Secondary — `state-layer`) 6 % / 10 %; Disabled — `action-disabled`, `text-disabled`, без тени; Loading — Spinner L 24 вместо иконки, нажатие блокируется.
 
 **Доступность:** `<button>`; у Icon `label` → `aria-label`; Loading — `aria-busy`. Зона касания ≥ 44.
 
-По умолчанию (как в Figma, 03.12): `layout="extended"`, `size="m"`, `type="primary"`; было `icon` — для круга 56 передайте `layout="icon"`.
+По умолчанию в коде: `layout="icon"`, `size="l"`, `type="primary"`. **Следующий major (NM-04):** `layout="extended"`, `size="m"` (как Figma); без них в разработке — предупреждение — задавайте явно. `docs/migration/next-major.md`.
 
 Классы: `emcd-fab [emcd-fab--extended] [emcd-fab--m] [emcd-fab--secondary] [emcd-fab--loading]`; внутри `emcd-fab__icon`, `emcd-fab__label`.

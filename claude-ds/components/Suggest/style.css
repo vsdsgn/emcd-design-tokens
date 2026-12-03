@@ -26,7 +26,7 @@
 /* Strip (17.11, по продукту; радиус 01.12 — legacy App banner) — плашка radius/control-sm на всю ширину вверху страницы: без иконки, заголовок label/md цвета тона, центр по вертикали, кнопки и крестик в строку справа */
 .emcd-suggest--strip { width: 100%; align-items: center; padding: var(--surface-padding-sm, 12px) var(--surface-padding-md, 16px); border-radius: var(--radius-control-sm, 10px); }
 .emcd-suggest--strip .emcd-suggest__content { flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--space-16, 16px); }
-.emcd-suggest--strip .emcd-suggest__text { flex: 1 1 160px; } /* 19.11: в колонке 400 (Калькулятор) и на 375 текст и кнопка в одну строку, заголовок — до 2 строк «…» (line-clamp ниже) */
+.emcd-suggest--strip .emcd-suggest__text { flex: 1 1 160px; } /* 19.11: в колонке 400 (Калькулятор) и на 375 текст и кнопка в одну строку, заголовок переносится */
 .emcd-suggest--strip .emcd-suggest__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); color: var(--text-primary); } /* 02.12 Стефан, вариант A: заголовок Strip — text/primary, как legacy Banner 2.0; тон — обводкой и иконкой */
 .emcd-suggest--strip .emcd-suggest__close.emcd-btn { position: static; flex: none; }
 /* Tone */
@@ -34,6 +34,8 @@
 .emcd-suggest--success { --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); --tone-border: var(--status-success-solid); --light: var(--light-status-success); }
 .emcd-suggest--warning { --icon: var(--icon-warning); --tone-fg: var(--status-warning-on-subtle); --tone-border: var(--status-warning-solid); --light: var(--light-status-attention); }
 .emcd-suggest--danger { --icon: var(--icon-danger); --tone-fg: var(--status-danger-on-subtle); --tone-border: var(--status-danger-solid); --light: var(--light-status-error); }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-suggest__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.emcd-suggest__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-suggest__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:where(.emcd-fit) .emcd-suggest__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

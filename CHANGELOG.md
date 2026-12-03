@@ -10,7 +10,7 @@ One version covers all libraries released together. In the Figma *Publish* dialo
 
 ## [Unreleased]
 
-- **Code (MAJOR, 03.12) — Spinner, для потребителей:** имена `size` = Figma Progress circle: `xs` 16 · `s` 20 · `m` 24 (было `s` 16 · `m` 20 · `l` 24); умолчание `size="m"` = 24 (было 16). Замена при обновлении: `size="s"` → `"xs"`, `"m"` → `"s"`, `"l"` → `"m"`; без `size` спиннер станет 24 — передать `size="xs"`, чтобы сохранить 16. CSS: `emcd-spinner--m` → `--s`, `--l` → `--m`. React, Vue и `components.css` меняются вместе. Подробно — `docs/CHANGELOG-components.md`.
+- **Code (03.12, L-081) — ломающих изменений в этой версии нет:** правки кода 03.12 (Spinner — имена размеров, LegendSwatch и Icon / Floating button — умолчания, размер по умолчанию M, Button XL, текст без переноса) возвращены к прежнему поведению и стоят в очереди следующего major — `docs/migration/next-major.md` (NM-01…NM-08) с путём миграции; в разработке без свойства — предупреждение `[EMCD DS next-major]`. Button `size="xl"` — deprecated (рисуется 56). Spinner `xs` — синоним `s` (MINOR). «Всё умещается» — по согласию, класс `emcd-fit`. Проверка API — `npm run api-diff`.
 
 - **Code (MINOR, 03.12):** Avatar — до 2 инициалов (имя и фамилия; 2xs / xs — 1), «…» внутри круга; Modal — `header="illustration"` (слот `illustration`, описание до 3 строк); Table summary bar — без переноса, лишние статусы — «+N» (`maxStatuses`, `showMore`, `more`).
 

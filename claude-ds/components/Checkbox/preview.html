@@ -1,4 +1,4 @@
-<!-- @dsCard group="🟡 Beta" subtitle="Selection · Status × Tone × Size × Control" height=470 -->
+<!-- @dsCard group="🟡 Beta" subtitle="Selection · Status × Tone × Size × Control" height=540 -->
 <div class="emcd" style="display:flex;flex-direction:column;gap:16px;padding:20px;background:var(--surface-level-0, var(--bg-base))">
   <div style="display:flex;flex-wrap:wrap;gap:16px 40px">
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -17,7 +17,8 @@
   <div style="display:flex;flex-direction:column;gap:12px;max-width:360px">
     <label class="emcd-check emcd-check--end"><input type="checkbox" checked><span class="emcd-check__text"><span class="emcd-check__label">Скрывать мелкие остатки</span><span class="emcd-check__desc">Control position = End — строки настроек</span></span></label>
     <label class="emcd-check emcd-check--end"><input type="checkbox"><span class="emcd-check__text"><span class="emcd-check__label">Показывать сумму в долларах</span></span></label>
-    <label class="emcd-check"><input type="checkbox"><span class="emcd-check__text"><span class="emcd-check__label" title="Получать уведомления о каждой выплате, смене хешрейта и отключении воркеров">Получать уведомления о каждой выплате, смене хешрейта и отключении воркеров</span><span class="emcd-check__desc">Длинный текст: подпись — одна строка «…», описание — не больше двух строк, всё остальное уходит в многоточие и не ломает строку</span></span></label>
+    <label class="emcd-check"><input type="checkbox"><span class="emcd-check__text"><span class="emcd-check__label" title="Получать уведомления о каждой выплате, смене хешрейта и отключении воркеров">Получать уведомления о каждой выплате, смене хешрейта и отключении воркеров</span><span class="emcd-check__desc">Длинный текст сейчас: подпись и описание переносятся, как раньше</span></span></label>
+    <div class="emcd-fit"><label class="emcd-check"><input type="checkbox"><span class="emcd-check__text"><span class="emcd-check__label" title="Получать уведомления о каждой выплате, смене хешрейта и отключении воркеров">Получать уведомления о каждой выплате, смене хешрейта и отключении воркеров</span><span class="emcd-check__desc">С классом emcd-fit (по умолчанию — в следующем major): подпись — одна строка «…», описание — не больше двух строк, остальное уходит в многоточие</span></span></label></div>
   </div>
 </div>
 <script>document.getElementById("cb-all").indeterminate = true;</script>

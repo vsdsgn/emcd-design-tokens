@@ -22,13 +22,28 @@ const CLOSE = h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentCol
 // 02.12: Inverted, Tertiary outline, Text, Ghost сняты (Text / Ghost → link, Tertiary outline → tertiary). Тон вне матрицы не применяется.
 const BTN_TONES = { primary: [], secondary: ['accent', 'danger'], tertiary: [], link: ['danger'] };
 const btnCls = (type, tone) => ['emcd-btn--' + (BTN_TONES[type] ? type : 'primary'), (BTN_TONES[type] || []).includes(tone) && 'emcd-btn--' + tone];
-const SIZE_MOD = { xs: 'xs', s: 's', m: '', l: 'l', xl: 'l' }; // xl снят 03.12: старое значение рисуется как l
+const SIZE_MOD = { xs: 'xs', s: 's', m: '', l: 'l', xl: 'xl' }; // xl 56 — устарел 03.12 (в Figma снят), рисуется как раньше; удаление — следующий major
+
+// Следующий major (docs/migration/next-major.md, docs/LESSONS.md#l-081): ломающие изменения API — не молча.
+// В разработке (NODE_ENV ≠ production) — одно предупреждение на компонент и свойство; в production и без process (Claude DS) — тишина.
+const DEV = typeof process !== 'undefined' && !!process.env && process.env.NODE_ENV !== 'production';
+const warnedNext = new Set();
+function nextMajor(key, msg) {
+  if (!DEV || warnedNext.has(key)) return;
+  warnedNext.add(key);
+  console.warn(`[EMCD DS next-major] ${key}: ${msg} См. docs/migration/next-major.md`);
+}
+// Свойство не передано, а его умолчание сменится в следующем major: подсказать задать его явно.
+function pendingDefault(comp, props, prop, now, next) {
+  if (props && props[prop] === undefined) nextMajor(`${comp}.${prop}`, `без ${prop} сейчас «${now}», в следующем major будет «${next}» — задайте ${prop} явно.`);
+}
 // Точка статуса _Dot S (Status dot у Tab и Chip): success | warning | danger | neutral
 const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone), 'aria-hidden': true });
 
-/** Button — действие. Одна главная (primary) на экран или блок. size: xs 24 (Web) · s 32 · m 40 (Web, по умолчанию) · l 48 (App, главный CTA внизу экрана); xl снят 03.12. Иконки — цвета подписи. */
+/** Button — действие. Одна главная (primary) на экран или блок. size: xs 24 (Web) · s 32 · m 40 (Web, по умолчанию) · l 48 (App, главный CTA внизу экрана); xl 56 — устарел (предупреждение), удаление в следующем major. Иконки — цвета подписи. */
 const Button = React.forwardRef(function Button(
   { type = 'primary', tone = 'default', size = 'm', label, children, iconLeft, iconRight, badge, badgeIcon = 'history', loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
+  if (size === 'xl') nextMajor('Button.size', 'size="xl" (56) устарел и будет удалён в следующем major — используйте "l" (48).');
   // 22.11: badge — состояние действия после подписи («Авто» + history); Primary — Neutral Solid, остальные — Accent Subtle
   const onFill = type === 'primary';
   const badgeNode = badge ? h(Badge, { size: 's', tone: onFill ? 'neutral' : 'accent', style: onFill ? 'solid' : 'subtle', className: 'emcd-btn__badge', label: badge, icon: badgeIcon ? h(Icon, { name: badgeIcon }) : null }) : null;
@@ -41,7 +56,8 @@ const Button = React.forwardRef(function Button(
 
 /** Icon button — действие иконкой; `label` обязателен (доступное имя и тултип на Web). size: xs 24 · s 32 · m 40 · l 48 (XL снят). */
 const IconButton = React.forwardRef(function IconButton(
-  { type = 'primary', tone = 'default', size = 'm', label, icon, children, loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
+  { type = 'tertiary', tone = 'default', size = 'm', label, icon, children, loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
+  pendingDefault('IconButton', arguments[0], 'type', 'tertiary', 'primary');
   return h('button', {
     ref, type: htmlType, disabled, 'aria-label': label, title: label, 'aria-busy': loading || undefined,
     className: cx('emcd-btn', 'emcd-icon-btn', ...btnCls(type, tone), SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
@@ -61,7 +77,8 @@ function Badge({ size = 'm', tone = 'neutral', style = 'subtle', content = 'text
 
 /** Chip — фильтр или выбор; `selected` → aria-pressed (инверсная белая плашка). `statusDot` — точка статуса перед подписью (statusTone). `onRemove` — крестик удаления.
  *  skeleton — плашка skeleton/base того же размера (подпись задаёт ширину, скрыта), не нажимается и скрыта от читалки. */
-function Chip({ size = 'm', selected = false, label, children, metaText, icon, statusDot = false, statusTone = 'success', onRemove, removeLabel = 'Убрать', trailingIcon, disabled, skeleton = false, onClick, className, ...rest }) {
+function Chip({ size = 's', selected = false, label, children, metaText, icon, statusDot = false, statusTone = 'success', onRemove, removeLabel = 'Убрать', trailingIcon, disabled, skeleton = false, onClick, className, ...rest }) {
+  pendingDefault('Chip', arguments[0], 'size', 's', 'm');
   if (skeleton) {
     return h('span', { className: cx('emcd-chip', size === 'm' && 'emcd-chip--m', 'emcd-chip--skeleton', className), 'aria-hidden': true, ...rest },
       h('span', { className: 'emcd-chip__label' }, label ?? children), metaText != null && h('span', { className: 'emcd-chip__meta' }, metaText));
@@ -214,7 +231,8 @@ function Counter({ size = 's', tone = 'neutral', value, children, className, ...
 }
 
 /** Status — точка + подпись: состояние, которое обновляется само. showLabel=false — только с aria-label (подпись уходит в него). */
-function Status({ size = 'm', tone = 'success', label, children, showLabel = true, className, ...rest }) {
+function Status({ size = 's', tone = 'success', label, children, showLabel = true, className, ...rest }) {
+  pendingDefault('Status', arguments[0], 'size', 's', 'm');
   const text = label ?? children;
   return h('span', { className: cx('emcd-status', size === 'm' && 'emcd-status--m', tone !== 'success' && 'emcd-status--' + tone, className),
     role: showLabel ? undefined : 'img', 'aria-label': showLabel ? undefined : (typeof text === 'string' ? text : undefined), ...rest },
@@ -228,7 +246,8 @@ function avatarInitials(initials, name, size) {
 }
 
 /** Avatar — круг: инициалы (Text, до 2 букв; 2xs / xs — 1), иконка (Icon) или фото (Image). status — точка «в сети». */
-function Avatar({ size = 'm', type, initials, name, src, alt = '', icon, status = false, skeleton = false, className, ...rest }) {
+function Avatar({ size = 'xs', type, initials, name, src, alt = '', icon, status = false, skeleton = false, className, ...rest }) {
+  pendingDefault('Avatar', arguments[0], 'size', 'xs', 'm');
   const kind = type ?? (src ? 'image' : (initials || name) ? 'text' : 'icon');
   const letter = avatarInitials(initials, name, size);
   const inner = kind === 'image' ? h('img', { src, alt }) : kind === 'text' ? h('span', { 'aria-hidden': !!name || undefined }, letter) : (icon ?? I.user());
@@ -245,9 +264,13 @@ function Divider({ orientation = 'horizontal', label = false, labelText = 'ил�
   return h('hr', { className: cls, ...rest });
 }
 
-/** Spinner (Figma Progress circle · Mode=Indeterminate) — неизвестная длительность; цвет от родителя. size = Figma: xs 16 · s 20 · m 24 (по умолчанию, как Figma M; 03.12). В блоке — с подписью для скринридера. */
-function Spinner({ size = 'm', label = 'Загрузка', className, ...rest }) {
-  return h('svg', { className: cx('emcd-spinner', size !== 'xs' && 'emcd-spinner--' + size, className), viewBox: '0 0 24 24', fill: 'none', role: 'status', 'aria-label': label, ...rest },
+/** Spinner (Figma Progress circle · Mode=Indeterminate) — неизвестная длительность; цвет от родителя. В блоке — с подписью для скринридера.
+ *  size: s 16 (по умолчанию) · m 20 (как иконка в контроле) · l 24; xs — синоним s (16, имя Figma).
+ *  Следующий major: имена = Figma — xs 16 · s 20 · m 24, по умолчанию m 24 (docs/migration/next-major.md). */
+const SPIN_MOD = { xs: '', s: '', m: 'm', l: 'l' };
+function Spinner({ size = 's', label = 'Загрузка', className, ...rest }) {
+  pendingDefault('Spinner', arguments[0], 'size', 's (16)', 'm (24)');
+  return h('svg', { className: cx('emcd-spinner', SPIN_MOD[size] && 'emcd-spinner--' + SPIN_MOD[size], className), viewBox: '0 0 24 24', fill: 'none', role: 'status', 'aria-label': label, ...rest },
     h('circle', { cx: 12, cy: 12, r: 9, stroke: 'currentColor', strokeOpacity: 0.2, strokeWidth: 2 }),
     h('path', { d: 'M21 12a9 9 0 0 0-9-9', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }));
 }
@@ -260,7 +283,8 @@ function Skeleton({ shape = 'text', width, height, className, style, ...rest }) 
 }
 
 /** Progress — доля выполненного. percent 0–100 — ширина fill; value — текст справа («6 000 / 10 000 USDT»). Indeterminate — только Accent. */
-function Progress({ size = 'm', tone = 'accent', mode = 'determinate', label, value, percent = 0, showLabel = true, className, ...rest }) {
+function Progress({ size = 's', tone = 'accent', mode = 'determinate', label, value, percent = 0, showLabel = true, className, ...rest }) {
+  pendingDefault('Progress', arguments[0], 'size', 's', 'm');
   const ind = mode === 'indeterminate';
   const pct = Math.max(0, Math.min(100, Number(percent) || 0));
   return h('div', { className: cx('emcd-progress', size === 'm' && 'emcd-progress--m', !ind && tone !== 'accent' && 'emcd-progress--' + tone, ind && 'emcd-progress--indeterminate', className), ...rest },
@@ -283,7 +307,7 @@ function StatusBar({ caption, showCaption = true, showLegend = true, segments = 
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
       segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), style: { flexGrow: total ? Number(x.count) / total : 1 } }))),
     showLegend && h('ul', { className: 'emcd-status-bar__legend', 'aria-hidden': true },
-      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone }), h('span', { className: 'emcd-status-bar__label' }, x.label), h('span', { className: 'emcd-status-bar__value' }, x.value ?? x.count)))));
+      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label' }, x.label), h('span', { className: 'emcd-status-bar__value' }, x.value ?? x.count)))));
 }
 
 /** Bulk action bar — полоса массовых действий над выбранными строками (draft, 22.11): «Выбрано N из M», до двух действий (Button Tertiary M),
@@ -349,8 +373,9 @@ function SectionHeader({ size = 'm', level = 3, title, caption, showCaption, tra
  *  Больше 4 уровней (или collapsed) — первый · «…» · два последних; «…» — кнопка, открывает Menu со скрытыми уровнями (Esc — закрыть). Разделитель «/» — CSS, скрыт от читалки. */
 /** Slider — 🟠 draft. type: single — значение (steps — число шагов 3 / 5 / 10, точки на треке; labels — подписи шагов) | range — диапазон [от, до] на непрерывной шкале.
  *  value / defaultValue — число (single) или [a, b] (range); onChange(next). format(v) — подпись значения; valueText — своя строка вместо format. Нативные input[type=range]. */
-function Slider({ type = 'single', size = 'm', label, showLabel = true, info, value, defaultValue, onChange, min = 0, max = 100, step, steps, labels = true, format, valueText,
+function Slider({ type = 'single', size = 'm', label, showLabel = true, info, value, defaultValue, onChange, min = 0, max = 100, step, steps, labels = false, format, valueText,
   description, disabled = false, startLabel = 'От', endLabel = 'До', className, ...rest }) {
+  if (steps) pendingDefault('Slider', arguments[0], 'labels', 'false', 'true');
   const range = type === 'range';
   const st = step ?? (steps ? (max - min) / (steps - 1) : 1);
   const init = defaultValue ?? (range ? [min, max] : min);
@@ -555,7 +580,8 @@ function Segment({ size, selected, value, tone, label, children, showLabel = tru
   icon, showLabel && h('span', { className: 'emcd-segment__label' }, text));
 }
 /** Segmented — один из 2–4, применяется сразу. items: [{ value, label, icon, disabled }] или дети Segment. label — aria-label группы. */
-function Segmented({ size = 'm', items, value, defaultValue, onChange, tone = 'neutral', label, block = false, children, className, ...rest }) {
+function Segmented({ size = 's', items, value, defaultValue, onChange, tone = 'neutral', label, block = false, children, className, ...rest }) {
+  pendingDefault('Segmented', arguments[0], 'size', 's', 'm');
   const kids = React.Children.toArray(children).filter(React.isValidElement);
   const first = items ? (items[0] && (items[0].value ?? 0)) : kids[0] && kids[0].props.value;
   const [cur, set] = useControllable(value, defaultValue ?? first, onChange);
@@ -566,7 +592,8 @@ function Segmented({ size = 'm', items, value, defaultValue, onChange, tone = 'n
 
 /** List item — строка списка. content: text-first | description-first | big-value | description-only; showDescription=false — без описания. href / onClick — строка открывает детали (Hover / Pressed). */
 /** List item — строка списка. inset=false (19.11) — без боковых полей и мин. высоты: список внутри Card (край текста = край заголовка карточки; M в одну строку — 48). */
-function ListItem({ size = 'm', content = 'text-first', label, description, showDescription = true, value, subvalue, leading, trailing, divider = false, inset = true, disabled = false, href, onClick, as, className, children, ...rest }) {
+function ListItem({ size = 'l', content = 'text-first', label, description, showDescription = true, value, subvalue, leading, trailing, divider = false, inset = true, disabled = false, href, onClick, as, className, children, ...rest }) {
+  pendingDefault('ListItem', arguments[0], 'size', 'l', 'm');
   const interactive = !!(href || onClick);
   const tag = as ?? (href ? 'a' : onClick ? 'button' : 'div');
   const L = label != null && h('span', { key: 'l', className: 'emcd-list-item__label' }, label);
@@ -839,7 +866,8 @@ function Coin({ coin = 'btc', size = 'xs', network = false, networkCoin = 'usdt'
 
 /** Avatar group (Person, 26.11) — аватары внахлёст 20 % размера. people — [{ name, src, initials }]; size: xs (20) · s (24) · m (32) · l (40);
  *  count — сколько показать (2–4, по умолчанию все до 4); showMore + more — «+N» (по умолчанию, когда людей больше count). label — имя группы («Участники, 8»). Монеты — CoinStack. */
-function AvatarGroup({ people = [], size = 'm', count, showMore, more, label, className, ...rest }) {
+function AvatarGroup({ people = [], size = 'xs', count, showMore, more, label, className, ...rest }) {
+  pendingDefault('AvatarGroup', arguments[0], 'size', 'xs', 'm');
   const shown = people.slice(0, Math.max(1, Math.min(4, count ?? people.length)));
   const hidden = people.length - shown.length;
   const moreOn = showMore ?? hidden > 0;
@@ -1176,9 +1204,13 @@ const seriesN = (s) => Math.min(8, Math.max(1, Number(s) || 1));
  *  marker: dot — точка (статусы, столбцы, области) · bar — вертикальная полоска (легенда и тултип, как legacy) · line (линии; серии 5–8 пунктиром).
  *  series 1 — `border/accent` (основная, бренд), 2–8 — `data/2…8`; tone (success | warning | danger | info | neutral) — `status/<tone>/solid`; без series и tone — success.
  *  size = Figma Size: s 6 · m 8 (по умолчанию) · l 12 (легенда и тултип графика: точка 8 в поле 12). Декоративен. */
-function LegendSwatch({ marker = 'dot', series, tone, size = 'm', className, ...rest }) {
-  const s = seriesN(series); const t = tone ?? (series == null ? 'success' : undefined);
-  return h('span', { className: cx('emcd-legend-swatch', 'emcd-legend-swatch--size-' + size, marker === 'line' && 'emcd-legend-swatch--line', marker === 'bar' && 'emcd-legend-swatch--bar', t ? 'emcd-legend-swatch--' + t : 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
+function LegendSwatch({ marker = 'bar', series = 1, tone, size, className, ...rest }) {
+  const p = arguments[0];
+  pendingDefault('LegendSwatch', p, 'marker', 'bar', 'dot');
+  if (p && p.series === undefined && p.tone === undefined) nextMajor('LegendSwatch.series', 'без series и tone сейчас серия 1 (border/accent), в следующем major будет tone «success» — задайте series явно.');
+  if (p && p.size === undefined && !tone) nextMajor('LegendSwatch.size', 'без size сейчас поле 12 (как l), в следующем major будет «m» (8) — задайте size явно.');
+  const s = seriesN(series);
+  return h('span', { className: cx('emcd-legend-swatch', size && 'emcd-legend-swatch--size-' + size, marker === 'line' && 'emcd-legend-swatch--line', marker === 'bar' && 'emcd-legend-swatch--bar', tone ? 'emcd-legend-swatch--' + tone : 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
     marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: SERIES_DASH[s] })) : h('span', { className: 'emcd-legend-swatch__dot' }));
 }
 
@@ -1276,8 +1308,9 @@ function Table({ columns = [], rows = [], density = 'compact', sort, defaultSort
 /** Promo card — промо: заголовок, описание, одно действие, картинка справа. size: s (сайдбар 222) · m (мобильный, 335) · l (дашборд Web, 545); tone: neutral | accent (главная акция: градиентная обводка, Primary);
  *  align: start | center (анонс без картинки и закрытия, бейдж над заголовком). Действие — Button S: в S — Text, в M / L — Primary (Accent) / Secondary (Neutral).
  *  showMedia + media (src или узел) — картинка со свечением, обрезается краем; showClose — крестик (onClose), закрытая не возвращается; showBadge — Badge S Accent («Новое»). */
-function PromoCard({ size = 'm', tone = 'neutral', align = 'start', title, description, showDescription = true, showAction = true, actionLabel = 'Подробнее', onAction,
+function PromoCard({ size = 's', tone = 'neutral', align = 'start', title, description, showDescription = true, showAction = true, actionLabel = 'Подробнее', onAction,
   showMedia = false, media, showClose = true, onClose, closeLabel = 'Скрыть', showBadge = false, badgeLabel = 'Новое', className, children, ...rest }) {
+  pendingDefault('PromoCard', arguments[0], 'size', 's', 'm');
   const [shown, setShown] = React.useState(true);
   if (!shown) return null;
   const center = align === 'center';
@@ -1699,14 +1732,16 @@ function ActionBar({ actions, badge = false, badgeText = 'A', badgeLabel = 'Ав
 /** Floating button — плавающая кнопка главного действия Compact (одна на экран; справа снизу над Tab bar — позиционирует продукт).
  *  layout: icon — круг 56, только Primary, label → aria-label; extended — иконка + подпись. size (только extended): l 56 (поля 20, зазор 8) · m 40 (поля 16, зазор 6).
  *  type (только extended): primary — главное; secondary — нейтральное («Выгрузить»: action-secondary-default, text-primary, icon-primary). loading — Spinner M 24, нажатие блокируется. */
-const FloatingButton = React.forwardRef(function FloatingButton({ layout = 'extended', size = 'm', type = 'primary', label, icon: ic = 'plus', loading = false, disabled, htmlType = 'button', onClick, className, ...rest }, ref) {
+const FloatingButton = React.forwardRef(function FloatingButton({ layout = 'icon', size = 'l', type = 'primary', label, icon: ic = 'plus', loading = false, disabled, htmlType = 'button', onClick, className, ...rest }, ref) {
+  pendingDefault('FloatingButton', arguments[0], 'layout', 'icon', 'extended');
+  if (layout === 'extended') pendingDefault('FloatingButton', arguments[0], 'size', 'l', 'm');
   const ext = layout === 'extended';
   const m = ext && size === 'm';
   const sec = ext && type === 'secondary';
   return h('button', { ref, type: htmlType, disabled, 'aria-busy': loading || undefined, 'aria-label': ext ? undefined : label,
     className: cx('emcd-fab', ext && 'emcd-fab--extended', m && 'emcd-fab--m', sec && 'emcd-fab--secondary', loading && 'emcd-fab--loading', className),
     onClick: loading ? undefined : onClick, ...rest },
-  loading ? h(Spinner, { size: 'm', label: typeof label === 'string' ? label : 'Загрузка', className: 'emcd-fab__icon' }) : h('span', { className: 'emcd-fab__icon', 'aria-hidden': true }, icon(ic)),
+  loading ? h(Spinner, { size: 'l', label: typeof label === 'string' ? label : 'Загрузка', className: 'emcd-fab__icon' }) : h('span', { className: 'emcd-fab__icon', 'aria-hidden': true }, icon(ic)),
   ext && h('span', { className: 'emcd-fab__label' }, label));
 });
 
@@ -1852,8 +1887,9 @@ function TooltipTour({ placement = 'top', tone = 'neutral', title, description, 
  *  m — внутри карточки / таблицы (96, одна Secondary S); s — строка списка / поиска, без иллюстрации (Button Link S). layout: vertical | horizontal (только L и M).
  *  illustration — слот «media (заменить)» (30.11): растр, вектор или видео передаёт продукт; без него — заглушка surface/disabled того же размера (showIllustration=false — без слота).
  *  actions — узлы кнопок (слот Actions); showText / showActions; dashed — пунктирная рамка border/default. Заголовок — уровень раздела (titleLevel, по умолчанию 3). */
-function EmptyState({ size = 'm', layout = 'vertical', title, text, showText = true, illustration, showIllustration = true, actions, showActions = true, dashed = false,
+function EmptyState({ size = 'l', layout = 'vertical', title, text, showText = true, illustration, showIllustration = true, actions, showActions = true, dashed = false,
   titleLevel = 3, className, children, ...rest }) {
+  pendingDefault('EmptyState', arguments[0], 'size', 'l', 'm');
   const horiz = layout === 'horizontal' && size !== 's';
   const media = size !== 's' && showIllustration && h('div', { className: 'emcd-empty__media', 'aria-hidden': true }, illustration ?? h('span', { className: 'emcd-empty__placeholder' }));
   const body = [h('div', { key: 't', className: 'emcd-empty__text' }, h('h' + Math.min(6, Math.max(1, titleLevel)), { className: 'emcd-empty__title' }, title),
@@ -1959,7 +1995,7 @@ function AccountWidget({ type = 'main', label, info, amount, decimals, rows = []
       h('div', { className: 'emcd-account__list' }, rows.map((r, i) => row(r, i)), pending && h(Divider, { key: 'd' }), pending && row(pending, 'p')),
       actions.length > 0 && h('div', { className: 'emcd-account__actions' }, h('div', { className: 'emcd-account__action-group' }, actions.slice(0, 3).map((a, i) => h('button', { key: i, type: 'button', className: cx('emcd-account__action', i === 0 && 'emcd-account__action--primary'), onClick: a.onClick },
         icon(a.icon ?? ['plus', 'exchange', 'send'][i]), h('span', { className: 'emcd-account__action-label' }, a.label)))))),
-    type === 'trading' && h('div', { className: 'emcd-account__footer' }, h(Button, { type: 'secondary', size: 'l', label: transferLabel, iconLeft: h(Icon, { name: 'exchange' }), onClick: onTransfer, className: 'emcd-account__transfer' })));
+    type === 'trading' && h('div', { className: 'emcd-account__footer' }, h(Button, { type: 'secondary', size: 'l', label: transferLabel, iconLeft: h(Icon, { name: 'exchange' }), onClick: onTransfer, className: 'emcd-btn--xl emcd-account__transfer' })));
 }
 
 /** Currency item (draft, виджет; 1:1 по составу Geometria «Currency Item») — курс или баланс одной монеты: монета (Coin XL 40) + название Label/LG, число Heading/XL; зазор 8. */
@@ -2006,11 +2042,11 @@ function AuthorizationWidget({ type, defaultType = 'sign-in', onTypeChange, show
   const submit = submitLabel ?? (reset ? 'Сбросить пароль' : reg ? 'Создать аккаунт' : 'Войти');
   const field = (placeholder, inputType, autoComplete, extra) => h(Input, { size: 'l', placeholder, 'aria-label': placeholder, type: inputType, autoComplete, ...extra });
   const pass = (placeholder, req, extra) => h(PasswordField, { size: 'l', label: null, placeholder, 'aria-label': placeholder, showRequirements: req, requirements, ...extra });
-  const actions = [h(Button, { key: 's', type: 'primary', size: 'l', htmlType: 'submit', label: submit, className: 'emcd-auth__wide' })];
+  const actions = [h(Button, { key: 's', type: 'primary', size: 'l', htmlType: 'submit', label: submit, className: 'emcd-btn--xl emcd-auth__wide' })];
   if (!reset && showExternalLogin) actions.push(h('div', { key: 'a', className: 'emcd-auth__alt' }, h(Divider, { label: true, labelText: dividerLabel }),
-    h(Button, { type: 'tertiary', size: 'l', label: externalLabel, onClick: onExternalLogin, className: 'emcd-auth__wide' })));
-  if (cur === 'sign-in') actions.push(h(Button, { key: 'f', type: 'link', size: 'l', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur('reset-password', e); } }));
-  if (reset && showResend) actions.push(h(Button, { key: 'r', type: 'link', size: 'l', label: resendLabel, onClick: onResend }));
+    h(Button, { type: 'tertiary', size: 'l', label: externalLabel, onClick: onExternalLogin, className: 'emcd-btn--xl emcd-auth__wide' })));
+  if (cur === 'sign-in') actions.push(h(Button, { key: 'f', type: 'link', size: 'l', className: 'emcd-btn--xl', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur('reset-password', e); } }));
+  if (reset && showResend) actions.push(h(Button, { key: 'r', type: 'link', size: 'l', className: 'emcd-btn--xl', label: resendLabel, onClick: onResend }));
   return h('form', { className: cx('emcd-auth', reset && 'emcd-auth--reset', className), noValidate: true, onSubmit: (e) => { e.preventDefault(); if (onSubmit) onSubmit(e, cur); }, ...rest },
     reset ? [
       h(IconButton, { key: 'b', type: 'tertiary', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: (e) => { if (onBack) onBack(e); setCur('sign-in', e); }, className: 'emcd-auth__back' }),
@@ -2067,7 +2103,7 @@ function FleetSummary({ type = 'statuses', metrics = [], caption, segments = [],
         h('div', { className: 'emcd-fleet__track', role: 'img', 'aria-label': `${c.usedLabel} ${Math.round(share * 100)} %` }, h('span', { className: 'emcd-fleet__used', style: { width: share * 100 + '%' } })),
         h('ul', { className: 'emcd-fleet__legend' },
           h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.usedLabel), info(c.usedInfo)),
-          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral' }), h('span', { className: 'emcd-fleet__item-label' }, c.restLabel), info(c.restInfo))))
+          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'm' }), h('span', { className: 'emcd-fleet__item-label' }, c.restLabel), info(c.restInfo))))
       : h(StatusBar, { caption, segments }));
 }
 window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, TableSummaryBar, StatStrip, FleetSummary };

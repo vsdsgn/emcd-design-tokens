@@ -60,6 +60,13 @@ Components            кнопки, инпуты, карточки… — тол
 Веб: атрибуты на `<html>` — `data-brand`, `data-theme`, `data-platform` (web · mobile-web), `data-style`, `data-perf`; CSS в проде — `build/css/ds.min.css` (один файл, ~8 КБ gzip), для разработки — `build/css/index.css`; в `<head>` до CSS — перф-гард `build/js/perf.js` (docs/performance.md). `perf-low.css` сам откатывает Expressive в Base при слабом рендере.
 Flutter: `build/json/<brand>.<theme>.<ios|android>.json` (Base) и `….expressive.json`.
 
+### Совместимость кода (03.12, L-081)
+
+Порядок для компонента: 1) копия legacy 1:1 → 2) токены DS 2.0 → 3) докрутка. В коде пакетов (`packages/*`, бандл Claude DS) умолчание, имя или значение prop, CSS-класс меняются **только через очередь следующего major** — `docs/migration/next-major.md` + `next-major.json`: в текущей версии прежнее поведение (алиас / прежнее умолчание, без свойства — `console.warn` `[EMCD DS next-major]` в разработке), в очереди — что, было → станет, кого касается, шаг миграции. Новое (prop, значение, класс) — можно сразу. Новые правила вида текста («всё умещается») — по согласию под классом `emcd-fit`, безусловно — в major.
+
+- `npm run api-diff` (`scripts/api-diff.mjs`, в `npm run contracts:check` и CI): публичный API — умолчания и props React / Vue, значения из типов, классы `emcd-*` — против снимка текущего major `docs/migration/api-snapshot.json`; ломающее отличие вне `next-major.json` → код 1. Снимок переснимается только при выпуске major (`--snapshot <rev>`). Смысл класса (например, `--m` стал другого размера) скрипт не видит — это ловят превью Light / Dark.
+- `npm run defaults`: расхождение кода с контрактом / Figma по оси из очереди (`contract`) — «ждёт major», не ошибка; ось в очереди, а код уже = контракт — предупреждение «снять из очереди?».
+
 ## Поток изменений
 
 Figma Foundations → публикация (вручную) → экспорт переменных в `figma/export-*.json` → `npm run all` → `tokens/**` (DTCG) → `build/**` → git push → «обнови Claude DS» (артефакт для Claude Design, docs/claude-ds.md). Компоненты получают изменения после публикации Foundations и принятия обновлений в Components.

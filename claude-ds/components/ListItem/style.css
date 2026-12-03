@@ -37,6 +37,8 @@
 :is(.emcd-list-item:disabled, .emcd-list-item--disabled) .emcd-list-item__leading { color: var(--icon-disabled); opacity: .64; }
 .emcd-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .emcd-list-item--interactive::before { transition: none; } }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-list-item__desc { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.emcd-list-item:not(.emcd-tx) > .emcd-list-item__trailing { max-width: 240px; min-width: 0; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-list-item__desc { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:where(.emcd-fit) .emcd-list-item:not(.emcd-tx) > .emcd-list-item__trailing { max-width: 240px; min-width: 0; }

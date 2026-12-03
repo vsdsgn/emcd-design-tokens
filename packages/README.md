@@ -35,14 +35,20 @@ Vue: `import { DsButton } from '…/packages/vue/src'` → `<DsButton type="prim
 
 Новый компонент — добавить представительные props в `tests/code/ssr.mjs` (без них стенд падает).
 
-## 03.12 — всё умещается, размер по умолчанию M
+## 03.12 — совместимость: ломающее только через следующий major (L-081)
 
-| Что | Изменение |
-|---|---|
-| Button | `size="xl"` снят (Figma 03.12): в коде старое значение рисуется как `l`; виджеты Authorization / Account и превью — на `l`; типы — `xs` · `s` · `m` · `l` |
-| Размер по умолчанию `m` | Chip, Status, Avatar, Avatar group, Progress, Segmented, List item, Promo card, Floating button, Empty state (React и Vue; было `s` / `xs` / `l`) — как Figma. Нужен прежний размер — передайте `size` явно |
-| Текст | подписи — одна строка с «…» (`white-space: nowrap; text-overflow: ellipsis`), описания — `-webkit-line-clamp` по контракту: поле — подпись 1, подсказка 2; Modal — заголовок 2 (Header=Coin — 1); Toast — 1 / 2; Suggest — 2 / 3; Tooltip — 3; Empty state — 2 / 3; Sheet — 2; Text block — 1 / 3; Menu item и List item — описание 2 (Transaction — 1); Key-value row — название 1 (было 2); Section header, Page header, Chart card, виджеты — подписи 1 |
-| Разметка | Tooltip — текст в `.emcd-tooltip__text`; Divider с подписью — `.emcd-divider__label`; Slider — `.emcd-slider__label-text` |
+Текущий major держит прежний API. Изменения умолчаний, имён и классов — в очереди `docs/migration/next-major.md` (NM-01…NM-08): в разработке без свойства — одно предупреждение в консоли `[EMCD DS next-major] …` с будущим значением. Проверка — `npm run api-diff` (снимок API `docs/migration/api-snapshot.json`) и `npm run defaults` («ждёт major»).
+
+| Что | Сейчас | Следующий major |
+|---|---|---|
+| Button | `size="xl"` — 56, как раньше, с предупреждением (в Figma XL снят); виджеты Authorization / Account — 56 | `xl` удалён → `l` (NM-07) |
+| Spinner | `s` 16 (по умолчанию) · `m` 20 · `l` 24; `xs` — синоним `s` | `xs` 16 · `s` 20 · `m` 24, по умолчанию `m` (NM-01) |
+| LegendSwatch | `marker="bar"`, `series=1`, без `size` — поле 12; новый `size` s 6 · m 8 · l 12 | Dot · Success · M (NM-02) |
+| Icon button / Floating button | `type="tertiary"` / `layout="icon"`, `size="l"` | `primary` / `extended`, `m` (NM-03, NM-04) |
+| Размер по умолчанию | Chip, Status, Progress, Segmented, Promo card — `s`; Avatar, Avatar group — `xs`; List item, Empty state — `l` | `m` (NM-05) |
+| Slider | `labels` по умолчанию `false` | `true` (NM-06) |
+| Текст | переносится, как раньше; одна строка «…» и line-clamp — по согласию: класс `emcd-fit` на `<html>` или контейнере | без `emcd-fit` (NM-08) |
+| Новое (не ломает) | Avatar — до 2 инициалов (`m` и крупнее), Modal `header="illustration"`, Table summary bar `maxStatuses` / «+N», разметка: Tooltip `.emcd-tooltip__text`, Divider `.emcd-divider__label`, Slider `.emcd-slider__label-text`, Checkbox / Radio / Toggle `.emcd-check__label` | — |
 
 ## Приведено к контрактам 17–19.11
 

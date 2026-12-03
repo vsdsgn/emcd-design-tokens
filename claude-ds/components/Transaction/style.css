@@ -27,5 +27,7 @@
 .emcd-tx-card__ticker { color: var(--text-tertiary); }
 .emcd-tx-card__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 @media (prefers-reduced-motion: reduce) { .emcd-tx-card::before { transition: none; } }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-tx .emcd-list-item__desc { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Transaction: описание — одна строка (контракт) */
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-tx .emcd-list-item__desc { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

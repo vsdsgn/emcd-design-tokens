@@ -14,5 +14,7 @@
 .emcd-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* «Глаз» — Icon button Ghost: в Disabled без подложки, только погашенная иконка */
 .emcd-password .emcd-input__trailing .emcd-btn:disabled { --bg: transparent; }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-password__req > span:not(.emcd-sr) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-password__req > span:not(.emcd-sr) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,8 +1,9 @@
 <!-- Avatar — круг: инициалы (text, до 2 букв; 2xs / xs — 1), иконка (icon) или фото (image); status — точка «в сети». Контракт: docs/components/avatar.md -->
 <script setup>
+import { pendingDefault } from './nextMajor.js';
 import { computed } from 'vue';
 const props = defineProps({
-  size: { type: String, default: 'm' }, // 2xs 16 | xs 20 | s 24 | m 32 | l 40 | xl 56 (24.11)
+  size: { type: String, default: 'xs' }, // 2xs 16 | xs 20 | s 24 | m 32 | l 40 | xl 56 (24.11)
   type: String,                          // text | icon | image; по умолчанию — по данным
   initials: String,
   name: String,                          // доступное имя; без initials — первые буквы имени и фамилии
@@ -11,6 +12,7 @@ const props = defineProps({
   status: Boolean,
   skeleton: Boolean,
 });
+pendingDefault('Avatar', 'size', 'xs', 'm');
 const kind = computed(() => props.type || (props.src ? 'image' : (props.initials || props.name) ? 'text' : 'icon'));
 // До 2 заглавных: initials или первые буквы имени и фамилии; 2xs и xs — 1 (03.12, как React avatarInitials)
 const letter = computed(() => {

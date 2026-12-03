@@ -1,8 +1,9 @@
 <!-- List item — строка списка. content: text-first | description-first | big-value | description-only. href / interactive — строка открывает детали (Hover / Pressed). Контракт: docs/components/list-item.md -->
 <script setup>
+import { pendingDefault } from './nextMajor.js';
 import { computed } from 'vue';
 const props = defineProps({
-  size: { type: String, default: 'm' },               // l — Web | m — Compact
+  size: { type: String, default: 'l' },               // l — Web | m — Compact
   content: { type: String, default: 'text-first' },
   label: String,
   description: String,
@@ -15,6 +16,7 @@ const props = defineProps({
   href: String,
   interactive: Boolean,
 });
+pendingDefault('ListItem', 'size', 'l', 'm');
 defineEmits(['click']);
 const tag = computed(() => (props.href ? 'a' : props.interactive ? 'button' : 'div'));
 </script>

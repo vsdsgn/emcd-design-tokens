@@ -38,7 +38,9 @@
 .emcd-slider--s.emcd-slider--disabled .emcd-slider__track::before { background: var(--control-track-disabled); }
 .emcd-slider--s .emcd-slider__fill { top: 50%; bottom: auto; height: var(--size-track-sm, 4px); transform: translateY(-50%); }
 .emcd-slider--s .emcd-slider__dot { display: none; }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-slider__label-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.emcd-slider__value { white-space: nowrap; }
-.emcd-slider__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-slider__label-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.emcd-fit) .emcd-slider__value { white-space: nowrap; }
+:where(.emcd-fit) .emcd-slider__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

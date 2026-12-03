@@ -31,5 +31,7 @@
 .emcd-tour--accent .emcd-btn--secondary { --bg: var(--action-secondary-default); --fg: var(--text-primary); }
 .emcd-tour--accent .emcd-page-dot { background: color-mix(in srgb, var(--icon-on-accent) 40%, transparent); }
 .emcd-tour--accent .emcd-page-dot[aria-current="true"] { background: var(--icon-on-accent); }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-tour__step { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-tour__step { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

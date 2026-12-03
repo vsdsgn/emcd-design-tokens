@@ -64,13 +64,13 @@ const reqProps = computed(() => (props.requirements ? { requirements: props.requ
       </div>
     </div>
     <div class="emcd-auth__actions">
-      <DsButton type="primary" size="l" html-type="submit" :label="submit" class="emcd-auth__wide" />
+      <DsButton type="primary" size="l" html-type="submit" :label="submit" class="emcd-btn--xl emcd-auth__wide" />
       <div v-if="!reset && showExternalLogin" class="emcd-auth__alt">
         <DsDivider label :label-text="dividerLabel" />
-        <DsButton type="tertiary" size="l" :label="externalLabel" class="emcd-auth__wide" @click="emit('external-login', $event)" />
+        <DsButton type="tertiary" size="l" :label="externalLabel" class="emcd-btn--xl emcd-auth__wide" @click="emit('external-login', $event)" />
       </div>
-      <DsButton v-if="cur === 'sign-in'" type="link" size="l" :label="forgotLabel" @click="emit('forgot', $event); go('reset-password')" />
-      <DsButton v-if="reset && showResend" type="link" size="l" :label="resendLabel" @click="emit('resend', $event)" />
+      <DsButton v-if="cur === 'sign-in'" type="link" size="l" class="emcd-btn--xl" :label="forgotLabel" @click="emit('forgot', $event); go('reset-password')" />
+      <DsButton v-if="reset && showResend" type="link" size="l" class="emcd-btn--xl" :label="resendLabel" @click="emit('resend', $event)" />
     </div>
   </form>
 </template>

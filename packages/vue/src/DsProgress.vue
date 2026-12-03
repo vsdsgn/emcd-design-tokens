@@ -1,8 +1,9 @@
 <!-- Progress — доля выполненного. percent 0–100 — ширина fill; value — текст справа. Indeterminate — только Accent. Контракт: docs/components/progress.md -->
 <script setup>
+import { pendingDefault } from './nextMajor.js';
 import { computed } from 'vue';
 const props = defineProps({
-  size: { type: String, default: 'm' },             // s — дорожка 4 | m — 8
+  size: { type: String, default: 's' },             // s — дорожка 4 | m — 8
   tone: { type: String, default: 'accent' },        // accent | success | warning | danger
   mode: { type: String, default: 'determinate' },   // determinate | indeterminate
   label: String,
@@ -10,6 +11,7 @@ const props = defineProps({
   percent: { type: Number, default: 0 },
   showLabel: { type: Boolean, default: true },
 });
+pendingDefault('Progress', 'size', 's', 'm');
 const ind = computed(() => props.mode === 'indeterminate');
 const pct = computed(() => Math.max(0, Math.min(100, props.percent || 0)));
 </script>

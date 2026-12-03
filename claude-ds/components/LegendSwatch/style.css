@@ -22,6 +22,8 @@
 .emcd-legend-swatch--danger { --c: var(--status-danger-solid); }
 .emcd-legend-swatch--info { --c: var(--status-info-solid); }
 .emcd-legend-swatch--neutral { --c: var(--status-neutral-solid); }
+
+/* 03.12 — совместимо с текущей версией (исправление выхода текста за компонент или новое свойство): */
 /* Size = Figma Marker (03.12): s 6 · m 8 (умолчание) · l 12 (поле легенды; точка внутри — 8). Классы размера идут после тона — тон не меняет размер. */
 .emcd-legend-swatch--size-s { width: 6px; height: 6px; }
 .emcd-legend-swatch--size-m { width: 8px; height: 8px; }

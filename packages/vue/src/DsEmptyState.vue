@@ -1,9 +1,10 @@
 <!-- Empty state — пустое состояние: слот illustration («media (заменить)», L 200 / M 96; без слота — заглушка surface/disabled; showIllustration=false — без неё), title, text (showText),
-     слот actions (showActions). size: s | m | l (S — без иллюстрации); layout: vertical | horizontal (M, L); dashed — пунктирная рамка; titleLevel — уровень заголовка. Контракт: docs/components/empty-state.md -->
+     слот actions (showActions). size: l | m | s (S — без иллюстрации); layout: vertical | horizontal (L, M); dashed — пунктирная рамка; titleLevel — уровень заголовка. Контракт: docs/components/empty-state.md -->
 <script setup>
+import { pendingDefault } from './nextMajor.js';
 import { computed } from 'vue';
 const props = defineProps({
-  size: { type: String, default: 'm' },
+  size: { type: String, default: 'l' },
   layout: { type: String, default: 'vertical' },
   title: String,
   text: String,
@@ -13,6 +14,7 @@ const props = defineProps({
   dashed: Boolean,
   titleLevel: { type: Number, default: 3 },
 });
+pendingDefault('EmptyState', 'size', 'l', 'm');
 const horiz = computed(() => props.layout === 'horizontal' && props.size !== 's');
 const tag = computed(() => 'h' + Math.min(6, Math.max(1, props.titleLevel)));
 </script>

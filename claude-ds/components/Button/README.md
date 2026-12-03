@@ -2,7 +2,7 @@
 
 Кнопка запускает действие: отправить, сохранить, перейти к шагу.
 
-**Оси (как в Figma «🟡 Button», матрица 30.11):** Type — Primary · Secondary · Tertiary · Link; Tone — Default · Accent · Danger: Primary — только Default, Secondary — Default · Accent · Danger, Tertiary — только Default, Link — Default · Danger; Size — XS 24 · S 32 · M 40 · L 48 (XL 56 снят 03.12 → L); State — Default · Hover · Pressed · Disabled. Loading — свойство, а не состояние оси.
+**Оси (как в Figma «🟡 Button», матрица 30.11):** Type — Primary · Secondary · Tertiary · Link; Tone — Default · Accent · Danger: Primary — только Default, Secondary — Default · Accent · Danger, Tertiary — только Default, Link — Default · Danger; Size — XS 24 · S 32 · M 40 · L 48 (XL 56 в Figma снят 03.12; в коде `size="xl"` пока рисуется 56 с предупреждением, удаление — следующий major, NM-07); State — Default · Hover · Pressed · Disabled. Loading — свойство, а не состояние оси.
 
 **Когда какой:** Primary — одно главное действие на экране. Secondary — второе по важности: серая подложка `action-secondary-default`, тон только текстом (Default `text-primary` · Accent `text-accent` · Danger `text-danger`); Отмена, Назад, Фильтры — тоже Secondary. Tertiary — с обводкой `control-border-default`: третье по важности и на L2–L3 / пёстрой подложке. Link — действие в строке или внутри текста, без подложки и отступов. Danger — разрушающее действие (удалить, отключить), только Secondary и Link; необратимое в подтверждении — Secondary · Danger.
 

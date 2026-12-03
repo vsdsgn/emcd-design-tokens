@@ -16,6 +16,6 @@
 
 **Состояния, фокус, движение:** как у Button — слой `state-layer` 6 % / 10 %, нейтральное кольцо 2 px с зазором 2 px, нажатие 0.96 за 120 мс, зона нажатия ≥ `touch-min` (Web 24, касание 44), `haptic/press` на касании.
 
-По умолчанию (как в Figma, 03.12): `type="primary"`, `size="m"`; было `tertiary` — нужен прежний вид, передайте `type` явно.
+По умолчанию в коде: `type="tertiary"`, `size="m"`. **Следующий major (NM-03):** `type` по умолчанию `primary` (как Figma); без `type` в разработке — предупреждение — задавайте `type` явно. `docs/migration/next-major.md`.
 
 Классы: `emcd-btn emcd-icon-btn emcd-btn--{primary|secondary|tertiary|link} [emcd-btn--{accent|danger}] [emcd-btn--{xs|s|l}]` + `aria-label` (+ `data-tooltip` на Web). Сняты 02.12: `ghost` / `text` → `link`, `tertiary-outline` → `tertiary`, `inverted` — нет.

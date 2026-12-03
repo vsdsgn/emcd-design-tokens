@@ -1,15 +1,17 @@
 <!-- Avatar group (Person) — аватары внахлёст 20 %. people — [{ name, src, initials }]; size: xs (20) · s (24) · m (32) · l (40); count — 2–4; showMore + more — «+N». Контракт: docs/components/avatar-group.md -->
 <script setup>
+import { pendingDefault } from './nextMajor.js';
 import { computed } from 'vue';
 import DsAvatar from './DsAvatar.vue';
 const props = defineProps({
   people: { type: Array, default: () => [] },
-  size: { type: String, default: 'm' },           // xs | s | m | l
+  size: { type: String, default: 'xs' },           // xs | s | m | l
   count: Number,                                    // 2 | 3 | 4; по умолчанию — все до 4
   showMore: { type: Boolean, default: undefined },  // по умолчанию — когда людей больше count
   more: String,                                     // «+N»
   label: String,                                    // имя группы для читалки
 });
+pendingDefault('AvatarGroup', 'size', 'xs', 'm');
 const shown = computed(() => props.people.slice(0, Math.max(1, Math.min(4, props.count ?? props.people.length))));
 const hidden = computed(() => props.people.length - shown.value.length);
 </script>

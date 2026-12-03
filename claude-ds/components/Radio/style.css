@@ -4,5 +4,9 @@
 .emcd-check input[type="radio"]:checked::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--icon-on-accent, var(--text-on-accent)); transform: none; }
 .emcd-check input[type="radio"]:disabled:checked::after { background: var(--text-disabled); }
 .emcd-radio-group { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; max-width: 480px; }
-.emcd-radio-group > legend { padding: 0; margin-bottom: 12px; font: 500 14px/20px var(--font-sans); color: var(--text-secondary);
-  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* подпись группы — одна строка «…» (03.12) */
+.emcd-radio-group > legend { padding: 0; margin-bottom: 12px; font: 500 14px/20px var(--font-sans); color: var(--text-secondary); }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-radio-group > legend { padding: 0; margin-bottom: 12px; font: 500 14px/20px var(--font-sans); color: var(--text-secondary);
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

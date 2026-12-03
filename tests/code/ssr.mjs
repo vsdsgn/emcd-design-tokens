@@ -35,7 +35,9 @@ function checkClasses(html, where) {
 const captured = [];
 const orig = { error: console.error, warn: console.warn };
 console.error = (...a) => captured.push(a.map(String).join(' '));
-console.warn = (...a) => captured.push(a.map(String).join(' '));
+// Предупреждения «следующий major» (docs/migration/next-major.md, L-081) — ожидаемы и не провал; ключи собираются и сверяются в конце.
+const nextMajorKeys = new Set();
+console.warn = (...a) => { const m = a.map(String).join(' '); const k = m.match(/^\[EMCD DS next-major\] ([\w.]+):/); if (k) nextMajorKeys.add(k[1]); else captured.push(m); };
 const restore = () => { console.error = orig.error; console.warn = orig.warn; };
 
 // ───────────── React ─────────────
@@ -52,7 +54,7 @@ const RC = {
   Button: [{ label: 'Выгрузить', type: 'secondary', badge: 'Авто' }, { label: 'Выгрузить', badge: 'Авто' }, 
     ...['primary', 'secondary', 'tertiary', 'link'].map((type) => ({ type, label: 'Вывести' })), { type: 'secondary', tone: 'accent', label: 'Подключить' },
     ...['xs', 's', 'm', 'l'].map((size) => ({ size, label: 'Вывести', iconLeft: ico(), iconRight: ico() })),
-    { type: 'secondary', tone: 'danger', label: 'Удалить' }, { type: 'link', tone: 'danger', label: 'Удалить' }, { loading: true, label: 'Вывести' }, { disabled: true, label: 'Вывести' },
+    { type: 'secondary', tone: 'danger', label: 'Удалить' }, { type: 'link', tone: 'danger', label: 'Удалить' }, { loading: true, label: 'Вывести' }, { disabled: true, label: 'Вывести' }, { size: 'xl', label: 'XL — устарел' },
   ],
   IconButton: [
     ...['primary', 'secondary', 'tertiary', 'link'].map((type) => ({ type, label: 'Закрыть', icon: ico() })), { type: 'secondary', tone: 'accent', label: 'Обновить', icon: ico() },
@@ -89,7 +91,7 @@ const RC = {
   Status: ['success', 'warning', 'danger', 'info', 'neutral'].flatMap((tone) => [{ tone, label: 'Активен' }, { tone, size: 'm', label: 'Активен' }]).concat([{ showLabel: false, label: 'Онлайн' }]),
   Avatar: [{ name: 'Иван' }, { name: 'Иван Петров' }, { size: 'xs', name: 'Иван Петров' }, { initials: 'abc' }, { size: 's', initials: 'И', status: true }, { size: 'm', src: 'a.png', alt: 'Фото' }, { size: 'l', type: 'icon' }, { skeleton: true }],
   Divider: [{}, { label: true }, { orientation: 'vertical' }, { style: 'dotted' }],
-  Spinner: [{}, { size: 'xs' }, { size: 's', label: 'Загружаем' }],
+  Spinner: [{}, { size: 'xs' }, { size: 's', label: 'Загружаем' }, { size: 'm' }, { size: 'l' }],
   Skeleton: [{}, { shape: 'title', width: 200 }, { shape: 'circle', width: 24, height: 24 }, { shape: 'rect', height: 80, style: { marginTop: 4 } }],
   BulkActionBar: [{ count: 2, total: 120, actions: [{ label: 'Перевести в ожидание' }, { label: 'Сменить площадку' }], onMore: () => {}, onClear: () => {} }, { label: 'Выбраны все 120', onClear: () => {} }],
   StatusBar: [{ caption: 'Статусы активных устройств', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'success', label: 'Норма', count: 16500 }, { tone: 'neutral', label: 'Выкл', count: 0, value: '—' }] }, { showCaption: false, showLegend: false, segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'success', label: 'Норма', count: 16500 }, { tone: 'neutral', label: 'Выкл', count: 0, value: '—' }] }],
@@ -184,7 +186,7 @@ const RC = {
   DateRangePanel: [{ today: '2026-11-19' }, { today: '2026-11-19', defaultValue: { from: '2026-11-13', to: '2026-11-19' }, onApply: () => {}, onClose: () => {} },
     { presets: false, showReset: false, today: '2026-11-19', value: { from: '2026-11-01', to: null }, onChange: () => {} }, { preset: 'custom', onPresetChange: () => {}, presetItems: [{ value: 'w', label: 'Неделя', days: 7 }, { value: 'custom', label: 'Свой период' }], applyOnSelect: true }],
   PageIndicator: [2, 3, 4, 5].flatMap((count) => [1, count].map((selected) => ({ count, selected }))).concat([{ count: 3, selected: 2, onSelect: () => {} }]),
-  LegendSwatch: ['dot', 'line'].flatMap((marker) => [1, 2, 3, 4, 5, 6, 7, 8].map((series) => ({ marker, series }))),
+  LegendSwatch: ['bar', 'dot', 'line'].flatMap((marker) => [1, 2, 3, 4, 5, 6, 7, 8].map((series) => ({ marker, series }))),
   LegendItem: [{ label: 'Хешрейт, TH/s' }, { label: 'Реджекты, %', series: 4, selected: true, value: '1.2 %', showValue: true }, { label: 'Линия', marker: 'line', series: 5, onClick: () => {} }, { skeleton: true }],
   ChartMetric: [...['default', 'danger', 'warning', 'success'].map((tone) => ({ tone, label: 'Текущий хешрейт', value: '30.15', unit: 'TH/s', icon: true })), { label: 'Текущий хешрейт', skeleton: true, tone: 'danger', icon: true },
     { label: 'Реджекты за 1 день', value: '5.05', unit: '%' }, { label: 'x', value: '1', showUnit: false, unit: 'TH/s', icon: 'chart-bar' }, { label: 'x', value: '1', icon: ico() }],
@@ -326,7 +328,7 @@ for (const name of exported) {
 }
 for (const name of Object.keys(RC)) if (!exported.includes(name)) failures.push(`React ${name}: в тестах есть, в экспорте нет`);
 // Avatar: до 2 инициалов (03.12), 2xs / xs — 1
-for (const [props, want] of [[{ name: 'Иван Петров' }, 'ИП'], [{ name: 'иван' }, 'И'], [{ initials: 'abc' }, 'AB'], [{ size: 'xs', name: 'Иван Петров' }, 'И'], [{ size: '2xs', initials: 'ИП' }, 'И']]) {
+for (const [props, want] of [[{ size: 'm', name: 'Иван Петров' }, 'ИП'], [{ name: 'Иван Петров' }, 'И'], [{ name: 'иван' }, 'И'], [{ size: 'm', initials: 'abc' }, 'AB'], [{ size: 'xs', name: 'Иван Петров' }, 'И'], [{ size: '2xs', initials: 'ИП' }, 'И']]) {
   const got = (renderToString(h(R.Avatar, props)).match(/emcd-avatar__circle"><span[^>]*>([^<]*)</) || [])[1];
   if (got !== want) failures.push(`React Avatar ${JSON.stringify(props)}: инициалы «${got}», нужно «${want}»`);
 }
@@ -376,7 +378,7 @@ const VC = {
   DsStatus: ['success', 'warning', 'danger', 'info', 'neutral'].map((tone) => [{ tone, size: 'm', label: 'Активен' }]).concat([[{ showLabel: false, label: 'x' }]]),
   DsAvatar: [[{ name: 'Иван' }], [{ name: 'Иван Петров' }], [{ size: 'xs', name: 'Иван Петров' }], [{ size: 's', initials: 'И', status: true }], [{ size: 'm', src: 'a.png' }], [{ size: 'l', type: 'icon' }], [{ skeleton: true }]],
   DsDivider: [[{}], [{ label: true }], [{ orientation: 'vertical' }], [{ variant: 'dotted' }]],
-  DsSpinner: [[{}], [{ size: 'xs', label: 'x' }]],
+  DsSpinner: [[{}], [{ size: 'xs', label: 'x' }], [{ size: 'm' }], [{ size: 'l' }]],
   DsSkeleton: [[{}], [{ shape: 'title', width: 200 }], [{ shape: 'circle', width: 24, height: 24 }], [{ shape: 'rect', height: '80px' }]],
   DsBulkActionBar: [[{ count: 2, total: 120, actions: [{ label: 'Перевести' }] }]],
   DsStatusBar: [[{ caption: 'Статусы', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'success', label: 'Норма', count: 16500 }, { tone: 'neutral', label: 'Выкл', count: 0, value: '—' }] }]],
@@ -432,7 +434,7 @@ const VC = {
   DsDateRangePanel: [[{ today: '2026-11-19' }], [{ today: '2026-11-19', modelValue: { from: '2026-11-13', to: '2026-11-19' } }], [{ presets: false, showReset: false, today: '2026-11-19', modelValue: { from: '2026-11-01', to: null } }],
     [{ preset: 'custom', presetItems: [{ value: 'w', label: 'Неделя', days: 7 }, { value: 'custom', label: 'Свой период' }], applyOnSelect: true }]],
   DsPageIndicator: [2, 3, 4, 5].map((count) => [{ count, selected: count }]).concat([[{ count: 3, selected: 2, interactive: true }]]),
-  DsLegendSwatch: ['dot', 'line'].flatMap((marker) => [1, 4, 5, 8].map((series) => [{ marker, series }])),
+  DsLegendSwatch: ['bar', 'dot', 'line'].flatMap((marker) => [1, 4, 5, 8].map((series) => [{ marker, series }])),
   DsLegendItem: [[{ label: 'Хешрейт, TH/s' }], [{ label: 'Реджекты, %', series: 4, selected: true, value: '1.2 %', showValue: true }], [{ label: 'x', marker: 'line', series: 6, interactive: true }], [{ skeleton: true }]],
   DsChartMetric: ['default', 'danger', 'warning', 'success'].map((tone) => [{ tone, label: 'Текущий хешрейт', value: '30.15', unit: 'TH/s', icon: true }])
     .concat([[{ label: 'x', value: 1, showUnit: false, icon: 'chart-bar' }], [{ label: 'x', value: 1 }, { icon: vico }], [{ label: 'Текущий хешрейт', skeleton: true, tone: 'danger' }]]),
@@ -541,6 +543,10 @@ for (const f of vueFiles) {
   }
 }
 for (const name of Object.keys(VC)) if (!vueFiles.includes(name + '.vue')) failures.push(`Vue ${name}: в тестах есть, файла нет`);
+
+// Предупреждения следующего major срабатывают (модули React и Vue держат свой «один раз», ключи общие): хотя бы эти — из представительных props без свойства.
+for (const k of ['Button.size', 'Chip.size', 'Status.size', 'IconButton.type', 'LegendSwatch.marker', 'Spinner.size']) if (!nextMajorKeys.has(k)) failures.push(`next-major: нет предупреждения ${k} (свойство не передано — должно быть)`);
+console.log(`next-major: предупреждений ${nextMajorKeys.size} — ${[...nextMajorKeys].sort().join(', ')}`);
 
 for (const [c, where] of missingClasses) failures.push(`Класс ${c} (${where}) — нет в packages/styles/components.css`);
 

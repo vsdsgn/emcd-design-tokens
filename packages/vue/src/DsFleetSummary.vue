@@ -30,7 +30,7 @@ const share = computed(() => (Number(c.value.total) > 0 ? Math.min(1, Math.max(0
       <ul class="emcd-fleet__legend">
         <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" :series="5" size="l" /><span class="emcd-fleet__item-label">{{ c.usedLabel }}</span>
           <span class="emcd-fleet__info" role="img" :aria-label="c.usedInfo || 'Пояснение'" :title="c.usedInfo"><DsIcon name="info" size="sm" /></span></li>
-        <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" tone="neutral" /><span class="emcd-fleet__item-label">{{ c.restLabel }}</span>
+        <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" tone="neutral" size="m" /><span class="emcd-fleet__item-label">{{ c.restLabel }}</span>
           <span class="emcd-fleet__info" role="img" :aria-label="c.restInfo || 'Пояснение'" :title="c.restInfo"><DsIcon name="info" size="sm" /></span></li>
       </ul>
     </div>

@@ -2,7 +2,7 @@
 
 Вход, регистрация и сброс пароля в Web — перенос 1:1 по составу Geometria «AuthorizationWidget». 🟠 draft: в макеты не брать.
 
-**Type:** Sign in — Segmented L «Вход / Регистрация», Input L (телефон), Password field L, Button Primary L «Войти», Button Text «Забыли пароль?» · Registration — Password field с требованиями + подтверждение пароля, «Создать аккаунт» · Reset password — Icon button «назад», заголовок Heading/XL + описание Body/LG `text/tertiary`, Input L (почта), «Сбросить пароль».
+**Type:** Sign in — Segmented L «Вход / Регистрация», Input L (телефон), Password field L, Button Primary «Войти» (кнопки виджета — 56, как раньше; L 48 — в следующем major, NM-07), Button Text «Забыли пароль?» · Registration — Password field с требованиями + подтверждение пароля, «Создать аккаунт» · Reset password — Icon button «назад», заголовок Heading/XL + описание Body/LG `text/tertiary`, Input L (почта), «Сбросить пароль».
 
 **Свойства:** `showExternalLogin` (Sign in, Registration) — Divider «Или» + Button Tertiary L (вход через внешний сервис; логотип сервиса не в DS); `showResend` (Reset password) — Button Text «Отправить письмо снова». Поля без подписи — плейсхолдер и `aria-label`.
 

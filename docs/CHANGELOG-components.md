@@ -2,25 +2,39 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-03 — мягкая миграция: ломающее в коде → «Следующий major» (L-081)
+- **Код возвращён к прежнему API** (текущий major): Spinner `s` 16 · `m` 20 · `l` 24, по умолчанию `s` (`xs` — синоним `s`); LegendSwatch — Bar · серия 1 · поле 12 (новый `size` — по желанию); Icon button `tertiary`; Floating button `icon` · `l`; размеры по умолчанию — Chip / Status / Progress / Segmented / Promo card `s`, Avatar / Avatar group `xs`, List item / Empty state `l`; Slider `labels=false`; Button `xl` — 56 с предупреждением, виджеты Authorization / Account — 56.
+- **Текст:** перенос, как до 03.12; одна строка «…» и line-clamp — под `:where(.emcd-fit)` (класс на `<html>` или контейнере). Оставлено: подпись Button и Divider («…» — текст раньше выходил за компонент), значение Progress ≤ 200, бейдж Sidebar, инициалы Avatar, Modal Illustration, Table summary bar «+N».
+- **Предупреждения:** без свойства, чьё умолчание сменится, — одно `console.warn` `[EMCD DS next-major] …` в разработке (React `NODE_ENV`, Vue `import.meta.env.DEV` / `NODE_ENV`).
+- **Проверки:** `npm run api-diff` (снимок `docs/migration/api-snapshot.json` ← 0e32f3f^, очередь `next-major.json`; в `contracts:check` и CI); `npm run defaults` — «ждёт major» для осей из очереди; `test:code` — предупреждения next-major ожидаемы и сверяются.
+
+### Следующий major (перенесено из записей 03.12 ниже; подробно — `docs/migration/next-major.md`)
+- NM-01 **Spinner:** имена `size` = Figma `xs` 16 · `s` 20 · `m` 24, по умолчанию `m`; классы `--m` → `--s`, `--l` → `--m`.
+- NM-02 **LegendSwatch:** умолчание Dot · Success · M.
+- NM-03 **Icon button:** `type="primary"` по умолчанию. NM-04 **Floating button:** `layout="extended"`, `size="m"`.
+- NM-05 **Размер по умолчанию `m`:** Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state.
+- NM-06 **Slider:** `labels=true`. NM-07 **Button:** `xl` удалён → `l`, виджеты — L 48.
+- NM-08 **Всё умещается** без `emcd-fit`: подписи 1 строка «…», описания line-clamp, Key-value row название 1, пресеты Date range panel 1, Table summary bar без переноса (зазор 12, подпись ≤ 96), Chart card итог без предела 200.
+
 ## 2026-12-03 — код после волны 8: Avatar, Modal, Table summary bar, проверка умолчаний
 - **Avatar (код):** до 2 инициалов — `initials` или первые буквы имени и фамилии; `2xs` / `xs` — 1; CSS — `max-width` круг − 2 × `space/4`, «…» внутри круга. Превью — «ST», «АС».
 - **Modal (код):** `header="illustration"` + слот `illustration` (React prop, Vue `#illustration`): иллюстрация, заголовок и описание по центру, описание до 3 строк; классы `__hero`, `__media`, `__hero-text`, `__header--illustration`. Превью — пример SM.
-- **Table summary bar (код):** строка без переноса; подпись ≤ 120 «…», число не усекается; `maxStatuses` → «+N» (`showMore`, `more`, `moreLabel`).
+- **Table summary bar (код):** [→ NM-08, `emcd-fit`] строка без переноса; подпись ≤ 120 «…», число не усекается; `maxStatuses` → «+N» (`showMore`, `more`, `moreLabel`).
 - **Контракты:** Menu item «Не делаем» — описание длиннее 2 строк (было «длиннее строки» при пределе 2); размеры в прозе и в строках миграции — S → L (Accordion, Page header, Section header, Empty state, List item, Badge, Chip, Checkbox, Radio, Toggle, Segment, Tab, `_Selection control`); комментарии Vue и типы — тоже.
-- **Spinner:** MAJOR-заметка для потребителей — `CHANGELOG.md`, README Spinner.
+- **Spinner:** MAJOR-заметка для потребителей — `CHANGELOG.md`, README Spinner. → перенесено в «Следующий major» (NM-01), код прежний.
 - **Проверка умолчаний (L-075):** `forwardRef` с переносом, оси «объяснено / пропущено» печатаются, prop без умолчания — ошибка; сверено 221 (было 188).
 
 ## 2026-12-03 — умолчания = Figma во всех контрактах, «Текст 200 % / Языки» без роста
-- **MAJOR Spinner:** имена `size` = Figma: `xs` 16 · `s` 20 · `m` 24 (по умолчанию = Figma M); было `s · m · l`. Классы `--m` → `--s`, `--l` → `--m`. Floating button в Loading — Spinner `m` (вид прежний).
-- **MAJOR LegendSwatch:** умолчание = Figma Marker Dot · Success · M (точка 8 `status/success/solid`); новый `size` s 6 · m 8 · l 12. Legend item, Chart tooltip, Fleet summary задают `bar` / `series` / `size="l"` явно — вид прежний.
-- **Date range panel:** пресеты — одна строка «…» (перенос на 2 строки снят), полный текст — `title`.
+- **[→ Следующий major, NM-01] Spinner:** имена `size` = Figma: `xs` 16 · `s` 20 · `m` 24 (по умолчанию = Figma M); было `s · m · l`. Классы `--m` → `--s`, `--l` → `--m`. Floating button в Loading — Spinner `m` (вид прежний).
+- **[→ Следующий major, NM-02] LegendSwatch:** умолчание = Figma Marker Dot · Success · M (точка 8 `status/success/solid`); новый `size` s 6 · m 8 · l 12. Legend item, Chart tooltip, Fleet summary задают `bar` / `series` / `size="l"` явно — вид прежний.
+- **[→ NM-08, `emcd-fit`] Date range panel:** пресеты — одна строка «…» (перенос на 2 строки снят), полный текст — `title`.
 - **Контракты:** у каждой оси — умолчание из Figma (манифест `defaultVariant`); размеры XS → XL; базы `_Field base`, `_Selection control`, `_List row` — «по умолчанию», подпись 1 строка, описание 2; «Текст 200 % / Языки» — те же пределы строк, полный текст в Tooltip / деталях (без «растёт / переносится / обрезки нет»).
 - **Проверка:** `npm run defaults` (L-071).
 
 ## 2026-12-03 — код и контракты: умолчания как в Figma, подписи контролов в одну строку
-- **Умолчания кода = Figma:** Icon button `type="primary"` (было tertiary), Floating button `layout="extended"` (было icon), Spinner `size="m"` (было s); демо и превью передают тип / раскладку явно — вид не изменился.
-- **Checkbox, Radio, Toggle:** подпись — одна строка «…» (`.emcd-check__label`, полный текст в `title`), описание — до 2 строк, бейдж не переносится; подпись Radio group — одна строка.
-- **Chart card:** значение и итог — числа в одну строку без «…» (итог больше не режется на 200); сокращение K / M — до передачи.
+- **[→ Следующий major, NM-03 / NM-04 / NM-01] Умолчания кода = Figma:** Icon button `type="primary"` (было tertiary), Floating button `layout="extended"` (было icon), Spinner `size="m"` (было s); демо и превью передают тип / раскладку явно — вид не изменился.
+- **[→ NM-08, `emcd-fit`] Checkbox, Radio, Toggle:** подпись — одна строка «…» (`.emcd-check__label`, полный текст в `title`), описание — до 2 строк, бейдж не переносится; подпись Radio group — одна строка.
+- **[→ NM-08, `emcd-fit`] Chart card:** значение и итог — числа в одну строку без «…» (итог больше не режется на 200); сокращение K / M — до передачи.
 - **Контракты:** Chart card, Tooltip (200 %), Modal (код), Progress circle (умолчание M, код Spinner), Icon button, Floating button.
 - **lint-lite:** усечение проверяется и в базах `_*`, и в переопределениях вложенных экземпляров (`noTruncateNested`).
 
@@ -33,9 +47,9 @@
 - **Борды:** 26 пересобраны (раздел 12 — длинный текст без масштабирования, вложенные подписи), Checkbox и Radio — стенд длинного текста.
 
 ## 2026-12-03 — код: Button XL снят, умолчание M, усечение текста
-- **Button:** `xl` снят из кода (React, Vue, CSS, типы, превью); виджеты Authorization / Account и превью Modal — `l`.
-- **Умолчание `size="m"`** в коде: Chip, Status, Avatar, Avatar group, Progress, Segmented, List item, Promo card, Floating button, Empty state.
-- **CSS по контрактам «Длинный текст»:** подписи — одна строка «…», описания — line-clamp; Key-value row — название в одну строку (было 2); новые обёртки текста у Tooltip, Divider, Slider.
+- **[→ Следующий major, NM-07] Button:** `xl` снят из кода (React, Vue, CSS, типы, превью); виджеты Authorization / Account и превью Modal — `l`.
+- **[→ Следующий major, NM-05] Умолчание `size="m"`** в коде: Chip, Status, Avatar, Avatar group, Progress, Segmented, List item, Promo card, Floating button, Empty state.
+- **[→ Следующий major, NM-08, сейчас — класс `emcd-fit`] CSS по контрактам «Длинный текст»:** подписи — одна строка «…», описания — line-clamp; Key-value row — название в одну строку (было 2); новые обёртки текста у Tooltip, Divider, Slider.
 
 ## 2026-12-03 — размер по умолчанию M, Button XL снят во всех файлах
 - **Умолчание Size=M** у 18 наборов с осью Size (контракты: `defaults`); Marker — Dot · Success · M, Floating button — Extended · M · Primary, Empty state — M · Vertical, Pagination item — M.

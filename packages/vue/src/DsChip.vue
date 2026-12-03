@@ -1,7 +1,8 @@
 <!-- Chip — фильтр или выбор (aria-pressed; Selected — инверсная белая плашка). statusDot — точка статуса. removable → крестик, событие remove. Контракт: docs/components/chip.md -->
 <script setup>
+import { pendingDefault } from './nextMajor.js';
 defineProps({
-  size: { type: String, default: 'm' }, // s | m
+  size: { type: String, default: 's' }, // s | m
   selected: Boolean,
   label: String,
   metaText: [String, Number],
@@ -12,6 +13,7 @@ defineProps({
   disabled: Boolean,
   skeleton: Boolean, // загрузка: плашка skeleton/base того же размера, не нажимается
 });
+pendingDefault('Chip', 'size', 's', 'm');
 defineEmits(['click', 'remove']);
 </script>
 <template>

@@ -38,7 +38,9 @@
 :is(.emcd-menu-item:disabled, .emcd-menu-item[aria-disabled="true"])::before { display: none; }
 :is(.emcd-menu-item:disabled, .emcd-menu-item[aria-disabled="true"]) .emcd-menu-item__desc { color: var(--text-disabled); }
 @media (prefers-reduced-motion: reduce) { .emcd-menu-item::before { transition: none; } }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-menu__group { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.emcd-menu-item__desc { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.emcd-menu-item__trailing { max-width: 240px; min-width: 0; overflow: hidden; white-space: nowrap; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-menu__group { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.emcd-fit) .emcd-menu-item__desc { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:where(.emcd-fit) .emcd-menu-item__trailing { max-width: 240px; min-width: 0; overflow: hidden; white-space: nowrap; }

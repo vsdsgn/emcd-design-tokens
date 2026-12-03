@@ -106,6 +106,10 @@
 .emcd-side-item__mark { position: absolute; left: -10px; top: 8px; width: 2px; height: 20px; border-radius: 1px; background: var(--action-primary-default);
   box-shadow: 0 0 15px 6px color-mix(in srgb, var(--action-primary-default) 60%, transparent); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .emcd-side-item::after { transition: none; } }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-:is(.emcd-sidebar__account-link, .emcd-sidebar-full__account-link) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 03.12 — совместимо с текущей версией (исправление выхода текста за компонент или новое свойство): */
 .emcd-side-item__badge { max-width: var(--size-badge-max, 160px); overflow: hidden; text-overflow: ellipsis; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) :is(.emcd-sidebar__account-link, .emcd-sidebar-full__account-link) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

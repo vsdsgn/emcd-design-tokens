@@ -1,13 +1,14 @@
 <!-- Promo card — промо: заголовок, описание, одно действие (событие action), картинка справа. size: s (сайдбар) · m (мобильный) · l (дашборд Web); tone: neutral | accent; align: start | center (анонс).
      Действие — Button S: в S — Text, в M / L — Primary (Accent) / Secondary (Neutral). showMedia + media (src) или слот media; showClose — крестик (событие close), закрытая скрывается; showBadge — Badge S Accent. Контракт: docs/components/promo-card.md -->
 <script setup>
+import { pendingDefault } from './nextMajor.js';
 import { ref } from 'vue';
 import DsBadge from './DsBadge.vue';
 import DsButton from './DsButton.vue';
 import DsIconButton from './DsIconButton.vue';
 import DsIcon from './DsIcon.vue';
 defineProps({
-  size: { type: String, default: 'm' },          // s | m | l
+  size: { type: String, default: 's' },          // s | m | l
   tone: { type: String, default: 'neutral' },    // neutral | accent
   align: { type: String, default: 'start' },     // start | center
   title: String,
@@ -22,6 +23,7 @@ defineProps({
   showBadge: Boolean,
   badgeLabel: { type: String, default: 'Новое' },
 });
+pendingDefault('PromoCard', 'size', 's', 'm');
 const emit = defineEmits(['action', 'close']);
 const shown = ref(true);
 const close = (e) => { shown.value = false; emit('close', e); };

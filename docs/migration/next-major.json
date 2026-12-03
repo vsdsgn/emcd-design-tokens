@@ -1,0 +1,30 @@
+{
+  "about": "Очередь «следующий major» (docs/migration/next-major.md, docs/LESSONS.md#l-081). Читают scripts/defaults-check.mjs (contract — «ждёт major» вместо ошибки) и scripts/api-diff.mjs (api — разрешённые отличия от docs/migration/api-snapshot.json). Править вместе с next-major.md.",
+  "items": [
+    { "id": "NM-01", "title": "Spinner: имена размеров = Figma, по умолчанию 24",
+      "contract": [["Progress circle", "Size"]],
+      "api": ["Spinner.size", "DsSpinner.size", ".emcd-spinner--s", ".emcd-spinner--l"] },
+    { "id": "NM-02", "title": "LegendSwatch: умолчание = Figma Marker (Dot · Success · M)",
+      "contract": [["Marker", "Shape"], ["Marker", "Size"], ["Marker", "Color"]],
+      "api": ["LegendSwatch.marker", "LegendSwatch.series", "LegendSwatch.size", "DsLegendSwatch.marker", "DsLegendSwatch.series", "DsLegendSwatch.size"] },
+    { "id": "NM-03", "title": "Icon button: type по умолчанию primary",
+      "contract": [["Icon button", "Type"]],
+      "api": ["IconButton.type", "DsIconButton.type"] },
+    { "id": "NM-04", "title": "Floating button: layout по умолчанию extended, size m",
+      "contract": [["Floating button", "Layout"], ["Floating button", "Size"]],
+      "api": ["FloatingButton.layout", "FloatingButton.size", "DsFloatingButton.layout", "DsFloatingButton.size"] },
+    { "id": "NM-05", "title": "Размер по умолчанию M: Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state",
+      "contract": [["Chip", "Size"], ["Status", "Size"], ["Progress", "Size"], ["Segmented", "Size"], ["Promo card", "Size"], ["Avatar", "Size"], ["Avatar group", "Size"], ["List item", "Size"], ["Empty state", "Size"]],
+      "api": ["Chip.size", "Status.size", "Progress.size", "Segmented.size", "PromoCard.size", "Avatar.size", "AvatarGroup.size", "ListItem.size", "EmptyState.size",
+              "DsChip.size", "DsStatus.size", "DsProgress.size", "DsSegmented.size", "DsPromoCard.size", "DsAvatar.size", "DsAvatarGroup.size", "DsListItem.size", "DsEmptyState.size"] },
+    { "id": "NM-06", "title": "Slider: labels по умолчанию true",
+      "contract": [["Slider", "Labels"]],
+      "api": ["Slider.labels", "DsSlider.labels"] },
+    { "id": "NM-07", "title": "Button: size xl (56) удаляется → l (48)",
+      "contract": [],
+      "api": ["Button.size", "DsButton.size", ".emcd-btn--xl"] },
+    { "id": "NM-08", "title": "Всё умещается: одна строка «…» / line-clamp вместо переноса (сейчас — по согласию, класс emcd-fit)",
+      "contract": [],
+      "api": [".emcd-fit"] }
+  ]
+}

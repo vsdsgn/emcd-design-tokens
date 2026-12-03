@@ -1,14 +1,16 @@
 <!-- Icon button — действие иконкой; label обязателен (доступное имя). Контракт: docs/components/icon-button.md -->
 <script setup>
+import { pendingDefault } from './nextMajor.js';
 import { computed } from 'vue';
 const props = defineProps({
-  type: { type: String, default: 'primary' }, // primary | secondary | tertiary | link (Figma 30.11; бывший ghost)
+  type: { type: String, default: 'tertiary' }, // primary | secondary | tertiary | link (Figma 30.11; бывший ghost)
   tone: { type: String, default: 'default' },
   size: { type: String, default: 'm' },        // xs 24 | s 32 | m 40 | l 48 (XL снят 17.11)
   label: { type: String, required: true },
   loading: Boolean,
   disabled: Boolean,
 });
+pendingDefault('IconButton', 'type', 'tertiary', 'primary');
 const TONES = { primary: [], secondary: ['accent', 'danger'], tertiary: [], link: ['danger'] }; // тон вне матрицы не применяется
 const cls = computed(() => ['emcd-btn', 'emcd-icon-btn', `emcd-btn--${TONES[props.type] ? props.type : 'primary'}`, (TONES[props.type] || []).includes(props.tone) && `emcd-btn--${props.tone}`, props.size !== 'm' && `emcd-btn--${props.size}`]);
 </script>

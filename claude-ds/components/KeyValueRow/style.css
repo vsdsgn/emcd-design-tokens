@@ -1,11 +1,11 @@
-/* Key-value row — 🟡 beta (Figma «🟡 Key-value row»: Emphasis × Leader). «Название — значение» в сводке: dt (text-secondary, body-md, одна строка «…» — 03.12) и dd (text-primary, одна строка до 200);
+/* Key-value row — 🟡 beta (Figma «🟡 Key-value row»: Emphasis × Leader). «Название — значение» в сводке: dt (text-secondary, body-md, до 2 строк) и dd (text-primary, одна строка до 200);
    зазор space/16, поля space/8 сверху и снизу. Total — итог: линия сверху border-subtle, поле space/12, оба Label/MD Medium. Muted — значение text-secondary. Leader — точечная линия border-strong.
    Ряд строк — в <dl class="emcd-kv-list">. Числа — шрифт текста с табличными цифрами. */
 .emcd-kv-list { display: flex; flex-direction: column; margin: 0; padding: 0; }
 .emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: 0; padding: var(--space-8, 8px) 0; }
 .emcd-kv__key { flex: 1 1 auto; display: flex; align-items: baseline; min-width: 0; margin: 0; color: var(--text-secondary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
-.emcd-kv__key-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* 03.12: название — одна строка (было до 2) */
+.emcd-kv__key-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }
 .emcd-kv__value { flex: none; max-width: 200px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; color: var(--text-primary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; }
 .emcd-kv--muted .emcd-kv__value { color: var(--text-secondary); }
@@ -19,3 +19,7 @@
 .emcd-kv--skeleton .emcd-kv__value { align-self: center; }
 .emcd-kv__bone { display: block; width: 96px; height: var(--type-body-md-line-height, 20px); border-radius: var(--radius-container, 12px); background: var(--skeleton-base); }
 .emcd-kv--total .emcd-kv__bone { height: var(--type-label-md-line-height, 20px); }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-kv__key-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; -webkit-line-clamp: none; }

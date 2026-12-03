@@ -21,6 +21,8 @@ jobs:
         run: npm run parity
       - name: Component contracts match manifest + contract-data (docs/components)
         run: npm run contracts -- --check
+      - name: Public API = current major snapshot; breaking changes only via docs/migration/next-major.md (L-081)
+        run: npm run api-diff
       - name: Agent layer (llms.txt, design.md, docs/api.md) matches manifest
         run: npm run agent-docs -- --check
       - name: Draft sets audit matches manifest (docs/audit-draft.md)

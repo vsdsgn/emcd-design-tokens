@@ -40,5 +40,7 @@
 .emcd-calendar-pair--plain { padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .emcd-calendar__nav--hidden { visibility: hidden; }
 .emcd-calendar__month-block { display: contents; }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-calendar__weekday { white-space: nowrap; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-calendar__weekday { white-space: nowrap; }

@@ -35,5 +35,7 @@
 .emcd-tooltip-anchor > :is(.emcd-tooltip--top, .emcd-tooltip--bottom).emcd-tooltip--arrow-end { left: auto; right: 50%; transform: translateX(29px); }
 @media (prefers-reduced-motion: reduce) { .emcd-tooltip-anchor > .emcd-tooltip { transition: none; } }
 .emcd-tooltip-anchor[data-hidden] > .emcd-tooltip { opacity: 0; visibility: hidden; }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-tooltip__text { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-tooltip__text { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

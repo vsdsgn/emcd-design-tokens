@@ -11,5 +11,7 @@
 .emcd-sbw__track { display: flex; gap: var(--space-4, 4px); height: 16px; }
 .emcd-sbw__segment { flex: 1 1 0; min-width: 4px; border-radius: var(--radius-xs, 4px); background: var(--c); }
 .emcd-sbw__legend { padding-top: var(--space-8, 8px); }
-/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-:is(.emcd-sbw__title, .emcd-sbw__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) :is(.emcd-sbw__title, .emcd-sbw__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

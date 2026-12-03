@@ -15,8 +15,9 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   /** danger — разрушающее действие (только secondary и link); accent — только secondary. Тон вне матрицы не применяется. */
   tone?: 'default' | 'accent' | 'danger';
   /** xs 24 — мелкие действия в шапке сайдбара и плотных панелях (только Web, без min-width); s 32 — таблицы, тулбары, фильтры; m 40 — по умолчанию (Web);
-   *  l 48 — App и мобильный веб, главный CTA внизу экрана, футер Modal. XL 56 снят 03.12 → l. */
-  size?: 'xs' | 's' | 'm' | 'l';
+   *  l 48 — App и мобильный веб, главный CTA внизу экрана, футер Modal.
+   *  xl 56 — @deprecated 03.12 (в Figma снят): рисуется как раньше, в разработке — предупреждение; удаление в следующем major → l (docs/migration/next-major.md). */
+  size?: 'xs' | 's' | 'm' | 'l' | 'xl';
   label?: ReactNode;
   /** Иконка слева — цвета подписи (currentColor); зазор до подписи 4 (XS — 2). */
   iconLeft?: ReactNode;
@@ -27,7 +28,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 }
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
-  /** По умолчанию primary (как вариант по умолчанию в Figma, 03.12). link — самый частый (закрыть, «…», копировать): без подложки, нейтральная иконка; primary — главное действие иконкой; secondary — серая подложка; tertiary — обводка. */
+  /** По умолчанию tertiary; в следующем major — primary (как Figma) (docs/migration/next-major.md). link — самый частый (закрыть, «…», копировать): без подложки, нейтральная иконка; primary — главное действие иконкой; secondary — серая подложка; tertiary — обводка. */
   type?: 'primary' | 'secondary' | 'tertiary' | 'link';
   /** danger — только secondary и link; accent — только secondary. */
   tone?: 'default' | 'accent' | 'danger';
@@ -57,6 +58,7 @@ export interface BadgeProps {
 }
 
 export interface ChipProps {
+  /** По умолчанию s; в следующем major — m (docs/migration/next-major.md). */
   size?: 's' | 'm';
   /** Инверсная белая плашка (action-inverse-default), подпись text-inverse, metaText — text-inverse-secondary. */
   selected?: boolean;
@@ -184,7 +186,7 @@ export interface CounterProps {
 }
 
 export interface StatusProps {
-  /** s — таблицы (12); m — карточки и шапки (14). Точка 6 у обоих. */
+  /** s — таблицы (12); m — карточки и шапки (14). Точка 6 у обоих. По умолчанию s; в следующем major — m (docs/migration/next-major.md). */
   size?: 's' | 'm';
   /** success — работает; warning — нестабилен; danger — не работает; info — в процессе; neutral — выключен, нет данных. */
   tone?: 'success' | 'warning' | 'danger' | 'info' | 'neutral';
@@ -194,7 +196,7 @@ export interface StatusProps {
 }
 
 export interface AvatarProps {
-  /** 2xs 16 — в тексте и чипах; xs 20 — таблицы; s 24 — списки App, поля; m 32 — списки, шапка; l 40 — карточки; xl 56 — профиль (шкала 22.11). */
+  /** 2xs 16 — в тексте и чипах; xs 20 — таблицы; s 24 — списки App, поля; m 32 — списки, шапка; l 40 — карточки; xl 56 — профиль (шкала 22.11). По умолчанию xs; в следующем major — m (docs/migration/next-major.md). */
   size?: '2xs' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** image — есть фото; text — инициалы; icon — нет ни фото, ни имени. По умолчанию — по данным. */
   type?: 'text' | 'icon' | 'image';
@@ -220,8 +222,9 @@ export interface DividerProps {
 }
 
 export interface SpinnerProps {
-  /** Как Figma Progress circle (Indeterminate): xs 16 · s 20 (как иконка в контроле) · m 24 (по умолчанию, = Figma M) — по соседней иконке или тексту. */
-  size?: 'xs' | 's' | 'm';
+  /** s 16 (по умолчанию) · m 20 (как иконка в контроле) · l 24 — по соседней иконке или тексту; xs — синоним s (16, имя Figma).
+   *  Следующий major: имена = Figma Progress circle — xs 16 · s 20 · m 24, по умолчанию m 24 (s → xs, m → s, l → m) (docs/migration/next-major.md). */
+  size?: 'xs' | 's' | 'm' | 'l';
   /** aria-label; дольше 10 с — добавить видимый текст. */
   label?: string;
 }
@@ -271,7 +274,7 @@ export interface BulkActionBarProps {
   className?: string;
 }
 export interface ProgressProps {
-  /** s — дорожка 4 (строки, карточки); m — 8 (отдельный блок). */
+  /** s — дорожка 4 (строки, карточки); m — 8 (отдельный блок). По умолчанию s; в следующем major — m (docs/migration/next-major.md). */
   size?: 's' | 'm';
   /** accent — нейтральный; success — цель достигнута; warning — ≥ 80 % лимита; danger — лимит превышен. */
   tone?: 'accent' | 'success' | 'warning' | 'danger';
@@ -373,7 +376,7 @@ export interface SliderProps {
   step?: number;
   /** Число шагов 3 / 5 / 10 — точки на треке (single). */
   steps?: 3 | 5 | 10;
-  /** Подписи шагов под треком (видны при steps). По умолчанию true — как Figma Labels = On (финальная волна 03.12). */
+  /** Подписи шагов под треком (видны при steps). По умолчанию false; в следующем major — true (Figma Labels = On) (docs/migration/next-major.md). */
   labels?: boolean;
   /** Подпись значения (и aria-valuetext). */
   format?: (v: number) => string;
@@ -569,7 +572,7 @@ export interface SegmentProps {
   disabled?: boolean;
 }
 export interface SegmentedProps extends Controlled<string | number> {
-  /** = размер соседнего поля или кнопки: s 32 · m 48 · l 56 (01.12, ближе к legacy; Web — m, App — l). Сегмент не уже s 64 · m 80 · l 96. */
+  /** = размер соседнего поля или кнопки: s 32 · m 48 · l 56 (01.12, ближе к legacy; Web — m, App — l). Сегмент не уже s 64 · m 80 · l 96. По умолчанию s; в следующем major — m (docs/migration/next-major.md). */
   size?: 's' | 'm' | 'l';
   /** 2–4 значения (в Figma — Items 2 · 3 · 4). Больше 4 — Select. Или дети Segment. */
   items?: Array<SegmentProps & { value?: string | number }>;
@@ -582,7 +585,7 @@ export interface SegmentedProps extends Controlled<string | number> {
 }
 
 export interface ListItemProps {
-  /** l — Web (16 / 14); m — Compact (14 / 12). Один размер в списке. */
+  /** l — Web (16 / 14); m — Compact (14 / 12). Один размер в списке. По умолчанию l; в следующем major — m (docs/migration/next-major.md). */
   size?: 'm' | 'l';
   /** text-first — название, под ним описание; description-first — наоборот; big-value — описание над крупным значением; description-only — одна строка. */
   content?: 'text-first' | 'description-first' | 'big-value' | 'description-only';
@@ -781,6 +784,7 @@ export interface CoinProps {
 export interface AvatarGroupProps {
   /** Люди по порядку. */
   people?: { name?: string; src?: string; initials?: string }[];
+  /** По умолчанию xs; в следующем major — m (docs/migration/next-major.md). */
   size?: 'xs' | 's' | 'm' | 'l';
   /** Сколько показать: 2–4. */
   count?: number;
@@ -995,13 +999,14 @@ export interface PageIndicatorProps {
   className?: string;
 }
 export interface LegendSwatchProps {
-  /** Умолчание = Figma Marker (03.12): dot. bar — вертикальная полоска (легенда и тултип, как legacy); line — линии (серии 5–8 пунктиром). */
-  marker?: 'dot' | 'bar' | 'line';
-  /** 1 — border/accent (основная серия), 2–8 — data/2…8. Без series и tone — tone success (Figma Color = Success). */
+  /** bar — вертикальная полоска 2 × 12 (по умолчанию, как legacy: легенда и тултип); dot — точка; line — линии (серии 5–8 пунктиром).
+   *  Следующий major: по умолчанию dot · tone success · size m (= Figma Marker) (docs/migration/next-major.md). */
+  marker?: 'bar' | 'dot' | 'line';
+  /** 1 — border/accent (основная серия, по умолчанию), 2–8 — data/2…8. */
   series?: Series;
   /** Статусный цвет status/<tone>/solid (Chart gauge, доли статусов) — вместо series. */
   tone?: 'success' | 'warning' | 'danger' | 'info' | 'neutral';
-  /** Figma Size: s 6 · m 8 (по умолчанию) · l 12 (легенда и тултип графика). */
+  /** Figma Size: s 6 · m 8 · l 12 (легенда и тултип графика). Без size — как раньше: поле 12, с tone — 8; в следующем major по умолчанию m. */
   size?: 's' | 'm' | 'l';
   className?: string;
 }
@@ -1094,7 +1099,7 @@ export interface TableProps<R = any> {
   className?: string;
 }
 export interface PromoCardProps {
-  /** s — сайдбар (222); m — мобильный веб и App (335); l — дашборд Web (545). */
+  /** s — сайдбар (222); m — мобильный веб и App (335); l — дашборд Web (545). По умолчанию s; в следующем major — m (docs/migration/next-major.md). */
   size?: 's' | 'm' | 'l';
   /** accent — главная акция экрана: градиентная обводка, действие Primary. */
   tone?: 'neutral' | 'accent';
@@ -1363,17 +1368,17 @@ export interface ActionBarProps {
 
 // ───────────── Пачка 5 (19.11) — App ─────────────
 export interface FloatingButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
-  /** По умолчанию extended (как Figma, 03.12). icon — круг 56 (только Primary L), однозначная иконка; extended — иконка + подпись до 20 знаков, при прокрутке вниз продукт сворачивает в icon. */
+  /** По умолчанию icon; в следующем major — extended (как Figma) (docs/migration/next-major.md). icon — круг 56 (только Primary L), однозначная иконка; extended — иконка + подпись до 20 знаков, при прокрутке вниз продукт сворачивает в icon. */
   layout?: 'icon' | 'extended';
   /** Только extended: l 56 — главное действие экрана-списка (поля 20, зазор 8); m 40 — вспомогательное поверх списка или дашборда (поля 16, зазор 6). */
-  size?: 'm' | 'l';
+  size?: 'm' | 'l'; // по умолчанию l; в следующем major — m
   /** Только extended: primary — главное; secondary — нейтральное («Выгрузить»): action-secondary-default, подпись text-primary, иконка icon-primary. */
   type?: 'primary' | 'secondary';
   /** Подпись extended; у icon — доступное имя (aria-label). Обязательна. */
   label: string;
   /** Имя иконки DS или узел. По умолчанию plus. */
   icon?: IconSlot;
-  /** Spinner M 24 вместо иконки, нажатие блокируется. */
+  /** Spinner L 24 вместо иконки, нажатие блокируется. */
   loading?: boolean;
   htmlType?: 'button' | 'submit' | 'reset';
 }
@@ -1561,7 +1566,7 @@ export declare function ChartGauge(props: ChartGaugeProps): JSX.Element;
 export declare function ChartAxis(props: ChartAxisProps): JSX.Element;
 export declare function TooltipTour(props: TooltipTourProps): JSX.Element;
 export interface EmptyStateProps {
-  /** l — страница / раздел (иллюстрация 200, до двух кнопок M); m — в карточке / таблице (96, одна Secondary S); s — строка списка / поиска, без иллюстрации (Link S). */
+  /** По умолчанию l; в следующем major — m (docs/migration/next-major.md). l — страница / раздел (иллюстрация 200, до двух кнопок M); m — в карточке / таблице (96, одна Secondary S); s — строка списка / поиска, без иллюстрации (Link S). */
   size?: 's' | 'm' | 'l';
   /** horizontal — иллюстрация слева (только L и M). */
   layout?: 'vertical' | 'horizontal';

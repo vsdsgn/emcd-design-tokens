@@ -4,6 +4,8 @@
 // 3. scripts/contract-data.mjs `defaults` = defaultVariant набора в манифесте (первый вариант в Figma), кроме FIGMA_FIX (ждут правки в Figma).
 // 4. Умолчания props React (packages/react/src/index.js) и Vue (packages/vue/src/Ds*.vue) = умолчание контракта по осям.
 // Предупреждение без ошибки: порядок значений Size в самой Figma не XS → XL (правит писатель Figma).
+// Очередь «следующий major» (docs/migration/next-major.json, поле contract: [набор, ось]): расхождение кода с контрактом по такой оси —
+// «ждёт major», не ошибка (в текущей версии код держит прежнее умолчание + предупреждение). Остальное — ошибка. См. docs/LESSONS.md#l-081
 // Запуск: node scripts/defaults-check.mjs (npm run defaults) — код 1 при расхождении. См. docs/LESSONS.md#l-071
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,7 +32,7 @@ const DATA_COUNT = 'по данным: число элементов = длин�
 const CODE = {
   'Progress circle': { react: ['Spinner'], vue: 'DsSpinner', props: { Size: 'size' }, only: ['Size'] },
   Marker: { react: ['LegendSwatch'], vue: 'DsLegendSwatch', props: { Shape: 'marker', Color: 'tone', Size: 'size' },
-    logic: { Color: 'tone ?? (series — цвет серии, без series и tone — success = Figma Success)' } },
+    logic: { Color: 'tone ?? series (по умолчанию серия 1; Figma Success — next-major NM-02)' } },
   Modal: { props: { Size: 'width' } },
   Badge: { props: { Style: { react: 'style', vue: 'variant' } } },
   Divider: { props: { Style: { react: 'style', vue: 'variant' } } },
@@ -54,7 +56,11 @@ const CODE = {
   'Tab bar': { props: { Selected: { react: 'defaultSelected', vue: 'modelValue' } }, logic: { Selected: { vue: 'v-model; без него — своё состояние, начальное home' } } },
 };
 
-const errors = []; const warns = [];
+const errors = []; const warns = []; const pending = [];
+const NEXT = JSON.parse(rd('docs/migration/next-major.json'));
+const PENDING = new Map(); // «набор.ось» → id пункта очереди
+for (const it of NEXT.items) for (const [set, axis] of it.contract || []) PENDING.set(`${set}.${axis}`, it.id);
+const pendingUsed = new Set();
 const sets = new Map();
 for (const p of M.pages) for (const s of p.sets) { sets.set(s.name, s); sets.set(s.name.replace(/ · deprecated$/i, ''), s); }
 for (const b of M.bases || []) for (const s of b.sets || []) sets.set(s.name, s);
@@ -182,10 +188,18 @@ for (const [name, { s, def }] of contractDef) {
       if (!(p in o)) { skipped.push(`${name}.${a}: ${k} — нет prop \`${p}\``); continue; }
       let got = o[p];
       if (got === undefined && bool && k === 'React') got = 'false'; // prop без умолчания = undefined → выключено
-      if (got === undefined) { errors.push(`${name}: ${k} \`${p}\` без умолчания, контракт / Figma ${a} = ${def[a]} (задать умолчание или CODE.inherit / logic с причиной)`); continue; }
+      const nm = PENDING.get(`${name}.${a}`);
+      if (got === undefined) {
+        const msg = `${name}: ${k} \`${p}\` без умолчания, контракт / Figma ${a} = ${def[a]}`;
+        if (nm) { pending.push(`${msg} — ${nm}`); pendingUsed.add(`${name}.${a}`); } else errors.push(`${msg} (задать умолчание или CODE.inherit / logic с причиной)`);
+        continue;
+      }
       if (c.values && c.values[a] && got in c.values[a]) got = c.values[a][got];
       compared++;
-      if (got !== want) errors.push(`${name}: ${k} \`${p}\` = ${o[p]}, контракт / Figma ${a} = ${def[a]} (${want})`);
+      if (got !== want) {
+        const msg = `${name}: ${k} \`${p}\` = ${o[p]}, контракт / Figma ${a} = ${def[a]} (${want})`;
+        if (nm) { pending.push(`${msg} — ${nm}`); pendingUsed.add(`${name}.${a}`); } else errors.push(msg);
+      }
     }
   }
 }
@@ -194,7 +208,10 @@ for (const e of explained) console.log(`  · ${e}`);
 console.log(`пропущено (оси нет в коде): ${skipped.length}`);
 for (const e of skipped) console.log(`  – ${e}`);
 
+console.log(`ждёт major (docs/migration/next-major.md): ${pending.length}`);
+for (const e of pending) console.log(`  ⏳ ждёт major: ${e}`);
+for (const [k, id] of PENDING) if (!pendingUsed.has(k) && !explained.some((e) => e.startsWith(k + ' ') || e.startsWith(k + ':'))) warns.push(`next-major ${id}: ${k} в очереди, а код уже = контракт — снять из docs/migration/next-major.json?`);
 for (const w of warns) console.log(`! ${w}`);
 for (const e of errors) console.log(`✗ ${e}`);
-console.log(`defaults-check: props сверено ${compared}, объяснено ${explained.length}, пропущено ${skipped.length}, ошибок ${errors.length}, предупреждений ${warns.length}`);
+console.log(`defaults-check: props сверено ${compared}, объяснено ${explained.length}, пропущено ${skipped.length}, ждёт major ${pending.length}, ошибок ${errors.length}, предупреждений ${warns.length}`);
 process.exit(errors.length ? 1 : 0);

@@ -1,6 +1,7 @@
 <!-- Slider — 🟠 draft. type: single — значение (steps 3 / 5 / 10 — точки, labels — подписи шагов) | range — диапазон [от, до] на непрерывной шкале. v-model — число или [a, b]. format(v) — подпись значения. Нативные input[type=range]. Контракт: docs/components/slider.md -->
 <script setup>
 import { computed, useId } from 'vue';
+import { pendingDefault } from './nextMajor.js';
 const props = defineProps({
   type: { type: String, default: 'single' },
   size: { type: String, default: 'm' },            // m — трек 18 с точками (Web) | s — трек 4, ползунок 12, без точек (App), 01.12
@@ -10,7 +11,7 @@ const props = defineProps({
   max: { type: Number, default: 100 },
   step: Number,
   steps: Number,
-  labels: { type: Boolean, default: true },
+  labels: Boolean,
   format: Function,
   valueText: String,
   description: String,
@@ -18,6 +19,7 @@ const props = defineProps({
   startLabel: { type: String, default: 'От' },
   endLabel: { type: String, default: 'До' },
 });
+if (props.steps) pendingDefault('Slider', 'labels', 'false', 'true');
 const model = defineModel({ type: [Number, Array], default: undefined });
 const id = useId();
 const range = computed(() => props.type === 'range');
