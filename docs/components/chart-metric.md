@@ -28,7 +28,7 @@
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент.
-- Своих состояний нет. Tone — не состояние, а смысл значения. Загрузка — Skeleton у родителя.
+- State: Default | Skeleton — значение заменяется плашкой той же высоты, подпись остаётся; Tone — не состояние, а смысл значения.
 
 ## 5. Properties
 Оси (варианты):
@@ -91,7 +91,7 @@
 
 - Vue: `<DsChartMetric>`; Flutter: `DsChartMetric`.
 - Props: `tone`: default | danger | warning | success; `label`: string или слот; `value`: string или слот; `icon`: boolean = false; `unit`: string или слот; `showUnit`: boolean = false.
-- Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

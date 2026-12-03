@@ -74,7 +74,7 @@
 
 - Vue: `<DsScrollbar>`; Flutter: `DsScrollbar`.
 - Props: `orientation`: vertical | horizontal.
-- Состояния (Default, Hover, Dragging) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Hover, Dragging) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

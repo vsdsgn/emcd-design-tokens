@@ -13,12 +13,12 @@
 - Когда нет: выбор значения или режима в форме — Segmented; фильтр списка — Chip; переход на другой экран — навигация.
 - Правило выбора варианта:
   - Size: S 32 — мини-табы внутри виджета или карточки; M 48 — App и мобильный веб; L 56 — Web, разделы внутри страницы; Page 64 (до 2026-11-17 — XL; текст 20, `type/heading/md`, Medium — 16.11 по продукту Web App) — табы-заголовок страницы, не размер контрола. В одном баре один размер.
-  - Counter — `Counter` Neutral; Accent / Danger — только если требует действия.
+  - Counter — `Badge` Content=Number, Tone Neutral; Accent / Danger — только если требует действия.
   - Icon — редко, только если у всех табов.
-  - Status dot (18.11): точка статуса `_Dot` S перед подписью — табы-фильтры по статусу («Активные» Success, «Нестабильные» Warning, «Отключённые» Danger); тон — у открытого экземпляра `status dot`
+  - Status dot (18.11): точка статуса `Marker` (Shape=Dot, Size=S) перед подписью — табы-фильтры по статусу («Активные» Success, «Нестабильные» Warning, «Отключённые» Danger); тон — у открытого экземпляра `status dot`
 
 ## 3. Anatomy
-- Корень: `icon` · `label` · `Counter`; `indicator` — подчёркивание выбранного (3 px у L / Page, 2 px у S / M).
+- Корень: `icon` · `label` · `Badge` (Content=Number, свойство Counter); `indicator` — подчёркивание выбранного (3 px у L / Page, 2 px у S / M).
 - Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`.
 - Вложено: иконки ×36, `Marker` ×32, `Badge` ×36.
 - Служебные слои (вариантов из 36): кольцо фокуса 36 · зона Web 36 · зона касания 36 · безопасное поле 36.
@@ -106,5 +106,5 @@
 - Не проверено: стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката).
 
 ## 15. Migration
-- DS Web `base tab item`, `tab item`: size desktop | mobile → Size L | M (60 → 56, 44 → 48); selected → Selected; state skeleton | default | hover | pressed | disabled → State; focus → Focus ring; counter badge → Counter.
+- DS Web `base tab item`, `tab item`: size desktop | mobile → Size L | M (60 → 56, 44 → 48); selected → Selected; state skeleton | default | hover | pressed | disabled → State; focus → Focus ring; counter badge → Counter (Badge Content=Number).
 - `widget Navigation header / .tab` → Size Page / M; `.tabs` в bar widget (30) → Size S (32).

@@ -66,7 +66,7 @@
 
 - Vue: `<DsStepTrail>`; Flutter: `DsStepTrail`.
 - Props: нет.
-- Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

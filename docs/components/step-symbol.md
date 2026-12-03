@@ -10,7 +10,7 @@
 ## 2. Intent
 - Кружок шага в Step: номер, иконка или точка в одном из трёх состояний.
 - Когда использовать: только внутри Step — символ шага.
-- Когда нет: отдельно в макете; счётчик — Counter; статус — Status.
+- Когда нет: отдельно в макете; счётчик — Badge Content=Number; статус — Status.
 - Правило выбора варианта:
   - Type: Numbered — шаги по порядку (в State=Success вместо номера — галочка); Icon — шаг со смысловой иконкой; Bullet — шаги без номера. В одном ряду — один тип.
   - State: Default — шаг впереди; Current — текущий (ровно один); Success — пройден.
@@ -82,7 +82,7 @@
 
 - Vue: `<DsStepSymbol>`; Flutter: `DsStepSymbol`.
 - Props: `type`: numbered | icon | bullet; `number`: string или слот.
-- Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

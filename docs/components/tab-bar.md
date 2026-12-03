@@ -64,11 +64,11 @@
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
-- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
+- Hover — только с указателем (Web); на касании Hover нет.
 
 ## 12. Figma projection
 - Набор `Tab bar`, вариантов 4 из 4; оси: Selected.
-- Борда: «Tab bar — борда · шаблон v3», разделов 12.
+- Борда: «Tab bar — борда · шаблон v3», разделов 11.
 - Описание: 980 знаков, разделы: Status: Level: Selected — Когда использовать: Иконки: Legacy:
 
 ## 13. Code projection

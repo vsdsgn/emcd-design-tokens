@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Period grid item · Desktop`. Status: draft. Level: molecule.
-- Figma: Components, страница «Period grid item» (`2793:60`), набор `2731:2830`.
+- Figma: Components, страница «Period grid item» (`2793:60`), набор `2731:2830`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.
@@ -60,7 +60,7 @@
 
 - Vue: `<DsPeriodGridItemDesktop>`; Flutter: `DsPeriodGridItemDesktop`.
 - Props: нет.
-- Состояния (Default, Hover, Selected, Today, Disable, Empty) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Hover, Selected, Today, Disable, Empty) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

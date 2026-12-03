@@ -77,6 +77,11 @@ function parse(name) {
 // Где набор вложен в другие наборы — для раздела 07 «Примеры в составе».
 const usedIn = {};
 for (const p of manifest.pages) for (const s of p.sets) for (const k of Object.keys(s.nested || {})) (usedIn[k] = usedIn[k] || []).push({ name: s.name, id: s.id });
+// Уровень в шапке борды — из манифеста (поле level страницы, docs/levels.md), а не по разделу страниц в файле (ревью 03.12: Chart plot, Transaction, виджеты).
+const LEVEL = { atom: 'атом', molecule: 'молекула', organism: 'организм', widget: 'виджет', platform: 'платформа' };
+// 07: deprecated-родителей не показываем (ревью 03.12: Skeleton в Amount · deprecated, Avatar в Select compact · deprecated).
+const deprecatedSet = new Set(manifest.pages.flatMap((p) => p.sets.filter((s) => s.status === 'deprecated' || /deprecated/i.test(s.name)).map((s) => s.name)));
+const used = (names) => (usedIn[names[0]] || []).filter((x) => !names.includes(x.name) && !deprecatedSet.has(x.name)).slice(0, 4);
 fs.mkdirSync(out, { recursive: true });
 const done = []; const skipped = [];
 for (const p of manifest.pages) for (const b of p.boards || []) {
@@ -88,7 +93,7 @@ for (const p of manifest.pages) for (const b of p.boards || []) {
   if (!sets.length) { skipped.push(`${bname}: набора или контракта нет`); continue; }
   // Дополнительным наборам борды нужны только назначение, правило выбора и токены.
   for (let i = 1; i < sets.length; i++) { const { id, name, what, rule, tokens } = sets[i]; sets[i] = { id, name, what, rule, tokens }; }
-  const D = { board: b.id, boardName: b.name, pageId: p.pageId, page: p.page, name: bname, generated: manifest.generated, sets, usedIn: (usedIn[names[0]] || []).filter((x) => !names.includes(x.name)).slice(0, 4) };
+  const D = { board: b.id, boardName: b.name, pageId: p.pageId, page: p.page, name: bname, level: LEVEL[p.level] || '', generated: manifest.generated, sets, usedIn: used(names) };
   fs.writeFileSync(`${out}/${b.id.replace(':', '-')}.json`, JSON.stringify(D));
   done.push(`${b.id} ${bname} · наборов ${sets.length} · ${sets[0].status}`);
 }
@@ -105,7 +110,7 @@ if (only) for (const p of manifest.pages) {
   if (!sets.length) continue;
   for (let i = 1; i < sets.length; i++) { const { id, name, what, rule, tokens } = sets[i]; sets[i] = { id, name, what, rule, tokens }; }
   const main = sets[0];
-  const D = { boardName: `${main.name} — борда · шаблон v3`, pageId: p.pageId, page: p.page, name: main.name, generated: manifest.generated, sets, usedIn: (usedIn[main.name] || []).filter((x) => !sets.some((s) => s.name === x.name)).slice(0, 4) };
+  const D = { boardName: `${main.name} — борда · шаблон v3`, pageId: p.pageId, page: p.page, name: main.name, level: LEVEL[p.level] || '', generated: manifest.generated, sets, usedIn: used(sets.map((x) => x.name)) };
   fs.writeFileSync(`${out}/new-${main.id.replace(':', '-')}.json`, JSON.stringify(D));
   done.push(`новая ${sets.map((s) => s.name).join(' + ')} · ${main.status}`);
 }

@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Period grid · Desktop`. Status: draft. Level: organism.
-- Figma: Components, страница «Period grid» (`2731:2657`), набор `2731:2730`.
+- Figma: Components, страница «Period grid» (`2731:2657`), набор `2731:2730`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

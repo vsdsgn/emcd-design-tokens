@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Table summary bar`. Status: draft. Level: widget.
-- Figma: Components, страница «Table summary bar» (`2770:12`), компонент `2770:13`.
+- Figma: Components, страница «Table summary bar» (`2770:12`), компонент `2770:13`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

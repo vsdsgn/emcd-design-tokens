@@ -95,4 +95,4 @@
 - Не проверено: полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; длинный текст и языки — только на S (без текста), булевых свойств нет; кода нет — parity props пропущена.
 
 ## 15. Migration
-- DS Web `CIrcle loader` → Progress circle (Size S | M | L, Value); для неизвестной длительности — Spinner.
+- DS Web `CIrcle loader` → Progress circle (Size S | M | L, Value); для неизвестной длительности — Mode=Indeterminate (бывший Spinner).

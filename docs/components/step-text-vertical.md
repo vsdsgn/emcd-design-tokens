@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Step text vertical`. Status: draft. Level: molecule.
-- Figma: Components, страница «Stepper vertical» (`2731:3`), набор `2731:2656`.
+- Figma: Components, страница «Stepper vertical» (`2731:3`), набор `2731:2656`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.
@@ -66,7 +66,7 @@
 
 - Vue: `<DsStepTextVertical>`; Flutter: `DsStepTextVertical`.
 - Props: `leadingText`: boolean; `type`: numbered | icon | bullet | checked.
-- Состояния (Default, Active, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Active, Success) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

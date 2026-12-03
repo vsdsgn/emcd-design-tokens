@@ -105,7 +105,7 @@
 
 - Vue: `<DsTableRow>`; Flutter: `DsTableRow`.
 - Props: `density`: compact | regular; `selected`: boolean; `cells`: string или слот.
-- Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -13,7 +13,7 @@
 - Когда использовать: серия графика в легенде и тултипе (Size L 12); точка статуса внутри Status, Chip, Tab (Size S 6 / M 8).
 - Когда нет: статус с подписью — Status (в нём Marker); число — Badge Content=Number.
 - Правило выбора варианта:
-  - Shape: Dot — столбцы, области, точки, статусы; Line — линии графика (только Size L).
+  - Shape: Dot — точки графика и статусы; Bar — квадрат: серии столбцов и областей (Bars, Stacked bars, Area) в легенде и тултипе; Line — линии графика (только Size L).
   - Color: Series 1–8 — серии графика (Series 1 = `border/accent`, 2–8 = `data/*`); Success · Warning · Danger · Info · Neutral — статусы (`status/*/solid`).
   - Size: L 12 — легенда и тултип графика; S 6 / M 8 — точка статуса.
   - Series: 1–8 = `data/1`…`data/8`; не больше 8 серий.

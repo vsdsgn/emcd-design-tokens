@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Currency item`. Status: draft. Level: widget.
-- Figma: Components, страница «Currency item» (`2745:61258`), компонент `2745:61259`.
+- Figma: Components, страница «Currency item» (`2745:61258`), компонент `2745:61259`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

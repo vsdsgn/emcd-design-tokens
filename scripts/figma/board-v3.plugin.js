@@ -6,7 +6,7 @@ figma.skipInvisibleInstanceChildren = false;
 const page = await figma.getNodeByIdAsync(D.pageId); await figma.setCurrentPageAsync(page);
 const old = D.board ? await figma.getNodeByIdAsync(D.board) : null;
 if (old && old.findOne(n => n.type === 'COMPONENT' || n.type === 'COMPONENT_SET')) return { error: 'в старой борде есть компоненты — не заменяю' };
-const roots = figma.root.children; let level = '';
+const roots = figma.root.children; let level = D.level || ''; // уровень из манифеста (docs/levels.md); без него — по разделу страниц
 for (let i = roots.indexOf(page); i >= 0 && !level; i--) { const n = roots[i].name; level = /АТОМ/i.test(n) ? 'атом' : /МОЛЕКУЛ/i.test(n) ? 'молекула' : /ОРГАНИЗМ/i.test(n) ? 'организм' : ''; }
 const C = {}; const V = {}; const fams = new Set();
 const famOf = async (val, d) => { if (typeof val === 'string') fams.add(val); else if (val && val.type === 'VARIABLE_ALIAS' && d < 5) { const a = await figma.variables.getVariableByIdAsync(val.id); if (a) for (const x of Object.values(a.valuesByMode)) await famOf(x, d + 1); } };
@@ -47,7 +47,9 @@ const mode = (col, name) => { const m = C[col] && C[col].modes.find(x => x.name 
 // Подложка превью: фон — surface/current в заданных режимах; экземпляры внутри наследуют режимы.
 const stage = (modes, w, pad) => { const s = F('VERTICAL', 24, pad || 48); s.fills = paint(V['surface/current']); s.strokes = solid(LINE); s.strokeWeight = 1; s.cornerRadius = 12; s.clipsContent = true;
   for (const [col, m] of Object.entries(modes)) s.setExplicitVariableModeForCollection(C[col], mode(col, m)); if (w) fixW(s, w); return s; };
-const BASE = { Theme: 'Light', Brand: 'EMCD', Platform: 'Web', 'Surface context': 'L0' };
+// Компонент только для касания (в «Платформы» нет Web) — кадры в режиме касания, без зоны Web в 05 (ревью 03.12: Tab bar item).
+const TOUCH = !/(^|,\s*)Web(\s*,|$)/.test((D.sets[0] && D.sets[0].platforms) || 'Web');
+const BASE = { Theme: 'Light', Brand: 'EMCD', Platform: TOUCH ? 'iOS' : 'Web', 'Surface context': 'L0' };
 const cap = (s, size) => T(s, size || 12, 'Medium', V['text/secondary']);
 const inst = (v, maxW) => { const i = v.createInstance(); if (maxW && i.width > maxW) i.rescale(maxW / i.width); return i; };
 const loadFonts = async n => { for (const t of n.findAll(x => x.type === 'TEXT')) for (const s of t.getStyledTextSegments(['fontName'])) await figma.loadFontAsync(s.fontName); };
@@ -133,12 +135,13 @@ try {
   // 05
   { let have = SERVICE.filter(n => L.key(n) && defs[L.key(n)].type === 'BOOLEAN'); let nestedName = null;
     const svcIn = x => { try { return SERVICE.filter(n => Object.keys(x.componentProperties).some(k => k.split('#')[0] === n)); } catch (e) { return []; } };
-    if (!have.length) { const probe = def.createInstance(); const nx = probe.findAll(x => x.type === 'INSTANCE').find(x => svcIn(x).length); if (nx) { nestedName = nx.name; have = svcIn(nx); } probe.remove(); }
+    let nestedBase = false; // зоны рисуем только на служебной базе «_…», раскрытой на весь корень (надстройка: _List row, _Field base); вложенные части и публичные компоненты (Button, Checkbox, _Top bar trigger) — «Не собрано» (ревью 03.12)
+    if (!have.length) { const probe = def.createInstance(); const nx = probe.findAll(x => x.type === 'INSTANCE').find(x => svcIn(x).length); if (nx) { nestedName = nx.name; have = svcIn(nx); const mc = await nx.getMainComponentAsync(); const own = mc && (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent : mc); nestedBase = !!own && /^_/.test(own.name) && Math.abs(nx.width - probe.width) < 2 && Math.abs(nx.height - probe.height) < 2; } probe.remove(); }
     const target = i => nestedName ? i.findAll(x => x.type === 'INSTANCE' && x.name === nestedName)[0] : i;
     const keyOf = (x, n) => Object.keys(x.componentProperties).find(k => k.split('#')[0] === n);
-    if (have.length && nestedName && (def.width > 420 || def.height > 200)) skip('05 · Зоны', 'служебные слои — у вложенных компонентов (' + nestedName + '), см. их борды');
+    if (have.length && nestedName && (!nestedBase || def.width > 420 || def.height > 200)) skip('05 · Зоны', 'у набора нет своих служебных свойств; зоны — у вложенного компонента (' + nestedName + '), см. его борду');
     else if (have.length) { const r = sec('05', 'Зоны', 'Служебные слои: зона нажатия, кольцо фокуса, безопасное поле. Включаются свойствами, в макетах выключены.' + (nestedName ? ' У надстройки — свойства вложенной базы «' + nestedName + '».' : '')); const w = wrap(RW, 16); add(r, w);
-      const cells = []; for (const n of have) if (n === 'Show hit area') cells.push([n, 'Web', 'Зона нажатия · указатель (Web)'], [n, 'iOS', 'Зона нажатия · касание (iOS)']); else cells.push([n, 'Web', n === 'Focus ring' ? 'Кольцо фокуса' : 'Безопасное поле']);
+      const cells = []; for (const n of have) if (n === 'Show hit area') { if (!TOUCH) cells.push([n, 'Web', 'Зона нажатия · указатель (Web)']); cells.push([n, 'iOS', 'Зона нажатия · касание (iOS)']); } else cells.push([n, BASE.Platform, n === 'Focus ring' ? 'Кольцо фокуса' : 'Безопасное поле']);
       const cw = def.width <= 420 ? 548 : RW;
       for (const [n, pf, label] of cells) { const st = stage({ ...BASE, Platform: pf }, cw, 32); st.counterAxisAlignItems = 'CENTER'; st.clipsContent = false; add(w, st); const lab = cap(label); add(st, lab); lab.layoutAlign = 'STRETCH'; const i = inst(def, cw - 64); add(st, i); try { const tg = target(i); tg.setProperties({ [keyOf(tg, n)]: true }); } catch (e) { errors.push('05 ' + n + ': ' + String(e.message || e).slice(0, 80)); } }
     } else skip('05 · Зоны', 'у набора нет служебных свойств Focus ring / Show hit area / Safe margin'); }
@@ -174,7 +177,7 @@ try {
   // 12
   if (S.content.length) { const r = sec('12', 'Локали и RTL', 'Длинный текст, языки, RTL, масштаб текста.'); bullets(r, S.content);
     const tp = Object.keys(defs).filter(k => defs[k].type === 'TEXT');
-    if (tp.length) { const b = block(r, 'Длинный текст в контейнере 560'); const st = stage(BASE, RW); add(b, st); const box = fixW(F('VERTICAL', 0), 560); box.clipsContent = true; add(st, box); const i = inst(def, 560); add(box, i);
+    if (tp.length) { const b = block(r, 'Длинный текст в контейнере 560'); const st = stage(BASE, RW); add(b, st); const box = fixW(F('VERTICAL', 0), 560); box.clipsContent = false; // без обрезки: вылет за 560 должен быть виден (ревью 03.12) add(st, box); const i = inst(def, 560); add(box, i);
       try { await loadFonts(i); i.setProperties(Object.fromEntries(tp.map(k => [k, 'Очень длинный текст, который не помещается в одну строку и должен усечься или перенестись по правилу компонента']))); } catch (e) { errors.push('12: ' + String(e.message || e).slice(0, 80)); } }
   } else skip('12 · Локали и RTL');
   // Остальные наборы страницы

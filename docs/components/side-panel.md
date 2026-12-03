@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Side panel`. Status: draft. Level: organism.
-- Figma: Components, страница «Side panel» (`364:3871`), набор `58:457`.
+- Figma: Components, страница «Side panel» (`364:3871`), набор `58:457`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.
@@ -72,7 +72,7 @@
 
 ## 12. Figma projection
 - Набор `Side panel`, вариантов 2 из 2; оси: Size.
-- Борда: «Side panel — борда · шаблон v3», разделов 10.
+- Борда: «Side panel — борда · шаблон v3», разделов 5.
 - Описание: 1245 знаков, разделы: Status: Level: Side panel: Когда использовать: Правила: A11y: Поиск: Legacy: Motion: Expressive (привязано): Тень: Слой (z-index):
 
 ## 13. Code projection

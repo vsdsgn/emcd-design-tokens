@@ -16,10 +16,10 @@
   - Status: Unread — не прочитано (фон + точка, не только цвет); Read — прочитано (без фона и точки). Нажатие помечает прочитанным.
   - State: Default · Hover · Pressed — отклик нажатия на всю запись.
   - Label (заголовок) — одна строка; Description (текст) — до 2 строк; время — по локали, в слоте Trailing.
-  - Одно действие — вся запись одна цель: нажатие открывает связанный экран.
+  - Actions (решение Стефана 03.12): None — вся запись одна цель, нажатие открывает связанный экран; Action — кнопка в записи — одно действие по этому событию, остальная запись — переход; Close — крестик «скрыть»; Both — действие + крестик.
   - Ширина — `size/toast/min` … `size/toast/max`.
   - Иконка в Leading — по типу события: деньги (выплата, вывод, пополнение) — монета операции (Coin); безопасность (вход, смена пароля, 2FA) — иконка замка; системное (новость, обновление) — иконка колокольчика. Один тип — одна иконка во всей ленте (правило 2026-11-16).
-- Не делаем: кнопки и ссылки внутри записи; непрочитанное только цветом, без точки; заголовок длиннее 2 строк.
+- Не делаем: больше одной кнопки действия в записи; ссылки в тексте записи; непрочитанное только цветом, без точки; заголовок длиннее 2 строк.
 
 ## 3. Anatomy
 - Корень: раскрытый экземпляр `_List row` (Type=List, Size=M), высота 76; max-width `size/toast/max`; у Unread — фон `accent/subtle`.
@@ -31,7 +31,7 @@
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` / `state/pressed` поверх фона записи; Disabled нет.
 - Status: Unread — фон `accent/subtle` + точка справа сверху; Read — без фона и точки. Высота одинаковая.
-- State: Default; Hover — слой × `state/hover`; Pressed — слой × `state/pressed`. Status и State независимы (6 вариантов).
+- State: Default; Hover — слой × `state/hover`; Pressed — слой × `state/pressed`. Status, State и Actions независимы (24 варианта).
 - Focus ring — свойство базы `_List row`: кольцо 2 px снаружи корня, радиус `radius/focus-ring`. Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
 
 ## 5. Properties
@@ -87,7 +87,7 @@
 
 - Vue: `<DsNotification>`; Flutter: `DsNotification`.
 - Props: `status`: unread | read; `actions`: action | close | none | both.
-- Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

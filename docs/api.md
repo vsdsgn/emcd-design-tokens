@@ -1032,7 +1032,7 @@ Props нет.
 
 молекула · beta · Vue `<DsStepProgress>` · Flutter `DsStepProgress` · контракт `docs/components/step-progress.md`
 
-Полоска из 3–7 равных сегментов: сколько шагов пройдено в линейной последовательности без названий. Источник — legacy «slider counter» (Tooltip tour, DS Web и DS App).
+Полоска из 3–7 равных сегментов: сколько шагов пройдено в линейной последовательности без названий. Источник — legacy «slider counter» (DS Web и DS App); в Tooltip tour шаги считает Page indicator, Step progress никуда не вложен.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|

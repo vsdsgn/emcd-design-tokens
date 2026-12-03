@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `File upload`. Status: draft. Level: organism.
-- Figma: Components, страница «File upload» (`355:1829`), набор `179:3057`.
+- Figma: Components, страница «File upload» (`355:1829`), набор `179:3057`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.
@@ -64,7 +64,7 @@
 
 ## 12. Figma projection
 - Набор `File upload`, вариантов 6 из 6; оси: State.
-- Борда: «File upload — борда · шаблон v3», разделов 10.
+- Борда: «File upload — борда · шаблон v3», разделов 7.
 - Описание: 770 знаков, разделы: Status: Level: Зона загрузки файла: На Compact — A11y: Когда использовать: Правила:
 
 ## 13. Code projection

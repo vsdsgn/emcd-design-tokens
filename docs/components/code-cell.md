@@ -77,7 +77,6 @@
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
-- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
 - Набор `Code cell`, вариантов 12 из 12; оси: Size, State.

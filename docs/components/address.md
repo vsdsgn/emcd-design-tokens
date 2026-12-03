@@ -89,7 +89,7 @@
 
 - Vue: `<DsAddress>`; Flutter: `DsAddress`.
 - Props: `format`: short | full; `showQR`: boolean = true.
-- Состояния (Default, Copied) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Copied) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

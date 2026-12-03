@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Cursor`. Status: draft. Level: atom.
-- Figma: Components, страница «Cursor» (`2728:2`), набор `2728:61`.
+- Figma: Components, страница «Cursor» (`2728:2`), набор `2728:61`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

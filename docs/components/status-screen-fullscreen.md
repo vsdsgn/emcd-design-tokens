@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Status screen · Fullscreen`. Status: draft. Level: organism.
-- Figma: Components, страница «Status screen · Fullscreen» (`2730:3251`), набор `2730:4323`.
+- Figma: Components, страница «Status screen · Fullscreen» (`2730:3251`), набор `2730:4323`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

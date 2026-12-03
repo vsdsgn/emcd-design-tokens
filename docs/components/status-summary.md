@@ -11,7 +11,7 @@
 ## 2. Intent
 - Сводка воркеров по статусам: три плитки Stat card Align=Center — Отключённые · Нестабильные · Активные; плитка ведёт в «Воркеры» с фильтром.
 - Когда использовать: дашборд майнинга: сколько воркеров в каждом статусе.
-- Когда нет: App — List item × 3 с Counter; доли статусов — Progress + Legend item; одна метрика — Stat card.
+- Когда нет: App — List item × 3 с Badge Content=Number; доли статусов — Progress + Legend item; одна метрика — Stat card.
 - Правило выбора варианта:
   - Layout: Column — Web, колонка справа от графика, плитки делят высоту; Row — Compact (мобильный веб), три равные плитки в ряд + ссылка «Все воркеры».
   - Порядок фиксирован, проблемы первыми: Danger (Отключённые) → Warning (Нестабильные) → Neutral (Активные).
@@ -79,7 +79,7 @@
 - Значений без переменной: 2 (напр. `(root):w=160`, `(root):w=343`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
-- Column — Web (Large+); Row — мобильный веб (Compact). App — не используется: List item × 3 с Counter.
+- Column — Web (Large+); Row — мобильный веб (Compact). App — не используется: List item × 3 с Badge Content=Number.
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection

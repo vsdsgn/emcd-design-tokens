@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Account widget`. Status: draft. Level: widget.
-- Figma: Components, страница «Account widget» (`2741:2`), набор `2741:2791`.
+- Figma: Components, страница «Account widget» (`2741:2`), набор `2741:2791`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Stacked bar widget`. Status: draft. Level: widget.
-- Figma: Components, страница «Bar widget» (`2736:799`), компонент `2736:1037`.
+- Figma: Components, страница «Bar widget» (`2736:799`), компонент `2736:1037`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

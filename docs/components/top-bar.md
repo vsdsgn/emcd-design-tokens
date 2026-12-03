@@ -101,7 +101,7 @@
 
 ## 12. Figma projection
 - Набор `Top bar`, вариантов 4 из 4; оси: Platform, Level.
-- Борда: «Top bar — борда · шаблон v3», разделов 12.
+- Борда: «Top bar — борда · шаблон v3», разделов 11.
 - Описание: 2112 знаков, разделы: Status: Level: Под ней — Platform: Правила: Поиск: Level (20. Когда использовать: A11y: Beta (21. Когда нет: Mobile web:
 
 ## 13. Code projection

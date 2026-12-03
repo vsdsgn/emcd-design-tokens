@@ -54,7 +54,7 @@
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
-- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
+- Hover — только с указателем (Web); на касании Hover нет.
 
 ## 12. Figma projection
 - Набор `Chart axis`, вариантов 3 из 3; оси: Position.

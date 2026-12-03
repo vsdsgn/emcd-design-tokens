@@ -8,7 +8,7 @@
 - Figma: Components, страница «Step progress» (`367:994`), набор `149:1939`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
-- Полоска из 3–7 равных сегментов: сколько шагов пройдено в линейной последовательности без названий. Источник — legacy «slider counter» (Tooltip tour, DS Web и DS App).
+- Полоска из 3–7 равных сегментов: сколько шагов пройдено в линейной последовательности без названий. Источник — legacy «slider counter» (DS Web и DS App); в Tooltip tour шаги считает Page indicator, Step progress никуда не вложен.
 - Когда использовать: тултип-тур, онбординг, сторис — над содержимым, на всю ширину контейнера.
 - Когда нет: шаги с названиями — Stepper; доля выполнения — Progress.
 - Правило выбора варианта:
@@ -77,4 +77,4 @@
 - Не проверено: полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), 200 %; длинный текст и 6 языков — без изменений (текста нет); булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена.
 
 ## 15. Migration
-- DS Web / App: «slider counter» в Tooltip tour → Step progress (Count, Step).
+- DS Web / App: «slider counter» → Step progress (Count, Step); в Tooltip tour вместо него — Page indicator.

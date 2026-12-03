@@ -6,7 +6,7 @@
 ## 1. Identity
 - Набор: `Transaction`. Status: beta. Level: widget.
 - Figma: Components, страница «Transaction» (`364:4553`), набор `172:832`. Платформы: Web, Mobile web, iOS, Android.
-- Страница «Transaction», уровень — молекула. С 2026-11-15 — надстройка над `_List row` (Type=List, Size=M), как Menu item: в каждом варианте раскрытый экземпляр базы (слой `_List row`), свойства набора удалены. В слотах — иконка типа, Amount и Status.
+- Страница «Transaction», уровень — виджет (docs/levels.md, 02.12). С 2026-11-15 — надстройка над `_List row` (Type=List, Size=M), как Menu item: в каждом варианте раскрытый экземпляр базы (слой `_List row`), свойства набора удалены. В слотах — иконка типа, Amount и Status.
 
 ## 2. Intent
 - Строка операции в истории: вывод, пополнение, начисление, обмен. Нажимается целиком — открывает детали.
@@ -18,13 +18,14 @@
   - Type: Withdrawal — вывод (стрелка вверх); Deposit — пополнение (стрелка вниз); Reward — начисление за майнинг (молния); Exchange — обмен (две стрелки); сумма Exchange — без знака: баланс не растёт и не убывает, меняется монета (правило 2026-11-16).
   - Status: Completed — «Выполнено» (точка success); Pending — «В обработке» (точка warning); Failed — «Отклонено» (точка danger). Статус — Status: точка и слово, не только цвет.
   - State: Default · Hover · Pressed — отклик нажатия; вся строка — одна цель.
+  - Layout (01.12): Row — строка списка (история на Web и в App, по умолчанию); Card — карточка App (legacy txn-card-history): дата и Badge статуса сверху, монета + сумма, подпись снизу; поверхность `surface/level-2`, в Light кладётся только на L1 (`surface/level-2` = `surface/level-0`). Hover / Pressed у Card — слой 6 / 10 %.
   - Сумма — Amount в конце строки, со знаком: «−» у вывода, «+» у пополнения и начислений; у Failed — без знака. Exchange — без знака (правило Type).
   - Заголовок — действие и монета («Вывод BTC», «Обмен BTC → USDT»), одна строка.
   - Вложенный `_List row` открыт (17.11): Show leading = Off — история начислений App без плашки типа.
 - Не делаем: статус только цветом; сумма без знака у выполненной или ожидающей операции (кроме обмена); отдельная кнопка «Подробнее» в строке — нажимается вся строка.
 
 ## 3. Anatomy
-- Корень: раскрытый экземпляр `_List row` (Type=List, Size=M), высота 64.
+- Layout=Row — корень: раскрытый экземпляр `_List row` (Type=List, Size=M), высота 64. Layout=Card (343 × 120) — своя анатомия: дата + Badge S сверху, Coin M + сумма, подпись снизу; без `_List row`.
 - Слоты базы: Leading — плашка `status/neutral/subtle` (`size/media/lg`, `radius/chip`) с иконкой типа `icon/size/md` (`arrow-up` / `arrow-down` / `lightning` / `exchange`); Label — действие + монета; Description — дата; Trailing — вложенный Amount со знаком по Type и Status + вложенный Status.
 - Служебные слои и свойства Focus ring, Show hit area, Safe margin — на базе `_List row` (`list-row.md`).
 - Вложено: `_List row` ×36, `Badge` ×36, `Avatar` ×36.
@@ -32,7 +33,7 @@
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` / `state/pressed`; Disabled нет.
-- State: Default; Hover — слой × `state/hover`; Pressed — слой × `state/pressed`. Status — данные операции, не состояние строки (36 вариантов: Type × Status × State).
+- State: Default; Hover — слой × `state/hover`; Pressed — слой × `state/pressed`. Status — данные операции, не состояние строки (72 варианта: Type × Status × State × Layout).
 - Focus ring — свойство базы `_List row`: кольцо 2 px снаружи корня, радиус `radius/focus-ring`. Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
 
 ## 5. Properties
@@ -97,7 +98,7 @@
 
 - Vue: `<DsTransaction>`; Flutter: `DsTransaction`.
 - Props: `type`: withdrawal | deposit | reward | exchange; `status`: completed | pending | failed; `layout`: row | card.
-- Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы.
 - Layout (01.12): `layout="row"` (по умолчанию) — строка списка; `layout="card"` — карточка App (legacy txn-card-history): `date` + Badge S статуса сверху, Coin M 24 (`coin`) + `asset` + сумма со знаком и `ticker`, `label` снизу; `surface/level-2`, `radius/control`, поля 16, зазор 12; Hover / Pressed — слой 6 / 10 %. В Light `surface/level-2` = `surface/level-0` — карточку кладём на поверхность L1.
 - `fiat` — фиат «≈ $…» под суммой, только у `status="completed"` (Status не рендерится, 19.11); у pending / failed — Amount без фиата + Status (`statusLabel` — своё слово).
 

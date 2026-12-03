@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Stepper vertical`. Status: draft. Level: molecule.
-- Figma: Components, страница «Stepper vertical» (`2731:3`), набор `2731:2117`.
+- Figma: Components, страница «Stepper vertical» (`2731:3`), набор `2731:2117`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

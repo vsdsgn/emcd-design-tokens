@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Fleet summary`. Status: draft. Level: widget.
-- Figma: Components, страница «Fleet summary» (`2774:968`), набор `2774:1053`.
+- Figma: Components, страница «Fleet summary» (`2774:968`), набор `2774:1053`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

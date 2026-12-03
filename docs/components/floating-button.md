@@ -23,7 +23,7 @@
 ## 3. Anatomy
 - Корень: скругление как у Button по высоте — `radius/control` (22.11, Стефан: не капсула, было `radius/chip`), заливка `action/primary/default`, тень Elevation/3 (`shadow/ambient` + `shadow/key`); Icon — квадрат `control/height/xl`, Extended — отступы `space/20`, зазор `space/8`.
 - `icon/plus` (`icon/size/md`) + `label` (`type/label/md`, `text/on-accent`) — подпись только у Extended.
-- Loading=True: Spinner Size=L вместо иконки (дорожка `text/on-accent`, дуга `icon/on-accent`); у Extended подпись остаётся.
+- Loading=True: Progress circle Mode=Indeterminate вместо иконки (дорожка `text/on-accent`, дуга `icon/on-accent`); у Extended подпись остаётся.
 - Служебные: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`.
 - Вложено: иконки ×25, `Progress circle` ×5.
 - Служебные слои (вариантов из 25): кольцо фокуса 25 · зона Web 25 · зона касания 25 · безопасное поле 25.

@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Profile block`. Status: draft. Level: widget.
-- Figma: Components, страница «Profile block» (`2746:56576`), компонент `2746:56577`.
+- Figma: Components, страница «Profile block» (`2746:56576`), компонент `2746:56577`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

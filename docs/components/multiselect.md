@@ -84,7 +84,7 @@
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
-- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
+- Hover — только с указателем (Web); на касании Hover нет.
 
 ## 12. Figma projection
 - Набор `Multiselect`, вариантов 48 из 48; оси: Size, Label position, Display, State.

@@ -92,11 +92,10 @@
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
-- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
 - Набор `Selection group`, вариантов 28 из 36; оси: Type, Direction, Size, State.
-- Борда: «Selection group — борда · шаблон v3», разделов 12.
+- Борда: «Selection group — борда · шаблон v3», разделов 11.
 - Описание: 1626 знаков, разделы: Status: Level: Type: Type=Checkbox: • Direction: • Error — • M: Когда использовать: Правила: A11y: Show label = Off —
 
 ## 13. Code projection

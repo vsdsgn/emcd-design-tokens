@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Time picker wheel`. Status: draft. Level: organism.
-- Figma: Components, страница «Period grid» (`2731:2657`), компонент `2731:2975`.
+- Figma: Components, страница «Period grid» (`2731:2657`), компонент `2731:2975`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

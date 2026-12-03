@@ -72,7 +72,7 @@
 
 ## 12. Figma projection
 - Компонент `Promo carousel`; оси: нет.
-- Борда: «Promo carousel — борда · шаблон v3», разделов 12.
+- Борда: «Promo carousel — борда · шаблон v3», разделов 11.
 - Описание: 882 знаков, разделы: Status: Level: Правила: Когда нет: A11y: Поиск: Beta (20. Когда использовать:
 
 ## 13. Code projection

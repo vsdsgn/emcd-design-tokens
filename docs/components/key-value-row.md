@@ -31,7 +31,7 @@
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент.
-- Состояний нет. Загрузка — Skeleton на месте значения у родителя.
+- State: Default | Skeleton — ключ остаётся, значение заменяется плашкой той же высоты (как в правиле выбора).
 
 ## 5. Properties
 Оси (варианты):
@@ -89,7 +89,7 @@
 
 - Vue: `<DsKeyValueRow>`; Flutter: `DsKeyValueRow`.
 - Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот.
-- Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

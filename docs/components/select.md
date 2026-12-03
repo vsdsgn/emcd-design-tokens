@@ -21,8 +21,8 @@
 - Не делаем: Select для 2–4 вариантов; ввод текста в поле Select; множественный выбор в Select; Menu уже или шире поля; лейбл сбоку или внутри поля.
 
 ## 3. Anatomy
-- Корень — собственная разметка поля (22.11: вложенный Input снят — его слот Trailing показывал «USDT» и не правился из Select): лейбл (Above) или подпись в разрыве рамки (On border), поле, helper / ошибка; оси Size × Label position × State — 32 варианта; свойства Label, Value, Helper, Show label, Show leading, слот Leading; min-width — `size/field/min`.
-- Справа в поле — шеврон (иконка в слоте Trailing): `icon/chevron-down`, в Open — `icon/chevron-up`; в Loading перед шевроном — спиннер; слева — необязательный слот Leading (Show leading у вложенного Input).
+- Корень — раскрытый экземпляр базы `_Field base` (как Input; 22.11 вложенный Input снят): лейбл (Above) или подпись в разрыве рамки (On border), поле, helper / ошибка; оси Size × Label position × State — 32 варианта; свойства Label, Value, Helper, Show label, Show leading, слот Leading — у слоя `_Field base` (`field-base.md`); min-width — `size/field/min`.
+- Справа в поле — шеврон (иконка в слоте Trailing): `icon/chevron-down`, в Open — `icon/chevron-up`; в Loading перед шевроном — спиннер; слева — необязательный слот Leading (Show leading у слоя `_Field base`).
 - Служебный слой `focus ring` (`border/focus-ring`, `border/width/focus-ring`, радиусы `radius/focus-ring-sm` / `radius/focus-ring-inner`) — свойство Focus ring.
 - Вложено: `_Field base` ×32.
 - Служебные слои (вариантов из 32): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
@@ -50,7 +50,7 @@
 
 Матрица полная: 32 вариантов.
 
-- Своё свойство одно — Focus ring. Лейбл, helper, плейсхолдер, значение и Show leading меняются у вложенного Input.
+- Своих свойств у набора нет: лейбл, helper, плейсхолдер, значение, Show leading и Focus ring меняются у слоя `_Field base`.
 
 ## 6. Content / slots
 - Длинный текст: значение и плейсхолдер — одна строка, усечение многоточием; лейбл и helper / ошибка переносятся.
@@ -80,7 +80,7 @@
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
-- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
+- Hover — только с указателем (Web); на касании Hover нет.
 
 ## 12. Figma projection
 - Набор `Select`, вариантов 32 из 32; оси: Size, Label position, State.

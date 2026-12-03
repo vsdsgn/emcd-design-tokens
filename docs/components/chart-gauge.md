@@ -80,7 +80,6 @@
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
-- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
 - Набор `Chart gauge`, вариантов 4 из 4; оси: Type, State.
@@ -92,7 +91,7 @@
 
 - Vue: `<DsChartGauge>`; Flutter: `DsChartGauge`.
 - Props: `type`: segments | value; `value`: string или слот; `caption`: string или слот; `showLegend`: boolean = true.
-- Состояния (Default, Empty) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Empty) — не props: Hover / Pressed / Focus из платформы.
 - Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине.
 
 ## 14. Acceptance (2026-12-03)

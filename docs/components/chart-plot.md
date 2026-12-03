@@ -6,7 +6,7 @@
 ## 1. Identity
 - Набор: `Chart plot`. Status: beta. Level: molecule.
 - Figma: Components, страница «Chart plot» (`2093:1266`), набор `97:921`. Платформы: Web, Mobile web, iOS, Android.
-- Organism; область графика внутри Chart card. Матрица 23 из 35: Skeleton, Empty и Disabled — только у базовых типов Bars, Line, Area. Вложены Chart crosshair и Chart tooltip (в Hover).
+- Молекула (docs/levels.md, 02.12); область графика внутри Chart card. Матрица 28 из 40: Empty и Disabled — у базовых типов Bars, Line, Area и Empty у Range bars; Skeleton — у базовых, Line + Bars и Range bars. Вложены Chart crosshair и Chart tooltip (в Hover).
 
 ## 2. Intent
 - Область графика: серии данных, сетка и состояния. В коде — библиотека графиков с теми же токенами (`data/1…8`, `border/subtle` для сетки, `text/tertiary` для подписей).
@@ -16,7 +16,7 @@
   - Skeleton у Line + Bars (19.11) — как у Line: силуэт без сетки (решение 15.11)
   - Type: Bars — выплаты, начисления; Line — хешрейт; Area — хешрейт WL, мощность Monitoring; Line + Bars — хешрейт + реджекты на второй оси Y; Multi-line — несколько однородных рядов (температура плат); Dual area — две величины (хешрейт пула + курс монеты); Stacked bars — доли целого по статусам (пользователи WL Users).
   - State: Default — данные есть; Hover — выбрана точка (Chart crosshair + Chart tooltip); Skeleton — загрузка; Empty — данных за период нет; Disabled — график недоступен.
-  - Составные типы (Line + Bars, Multi-line, Dual area, Stacked bars) имеют только Default и Hover; Skeleton / Empty / Disabled берутся у базового типа.
+  - Составные типы (Multi-line, Dual area, Stacked bars) — только Default и Hover; Line + Bars — ещё Skeleton; Range bars — Default, Hover, Skeleton, Empty. Остальные состояния берутся у базового типа.
   - Ось X — по времени, не больше 6 меток; у столбцов нулевая база; цвета серий — `data/*`.
 - Не делаем: ось X не по времени или больше 6 меток; столбцы без нулевой базы; серии только цветом, без штриха и маркера; свои цвета серий вместо `data/*`.
 

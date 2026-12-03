@@ -20,7 +20,7 @@
 - Не делаем: иконку без Label; две Primary рядом; Link на пёстрой подложке (там Tertiary); размер иконки вне шкалы.
 
 ## 3. Anatomy
-- Квадрат: `icon` (замена экземпляра) или `Spinner` (Loading); цвет спиннера — по тону (дорожка и дуга; у Danger — `text/danger` / `icon/danger`), Disabled — дуга `icon/disabled`.
+- Квадрат: `icon` (замена экземпляра) или `Progress circle` Mode=Indeterminate (Loading); цвет спиннера — по тону (дорожка и дуга; у Danger — `text/danger` / `icon/danger`), Disabled — дуга `icon/disabled`.
 - `tooltip` с `_Tooltip arrow` — в Hover, только Web: `surface/raised`, обводка `border/default`, текст `text/primary` (у Danger тоже).
 - Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`.
 - Вложено: `Progress circle` ×140, иконки ×140, `Tooltip` ×28.

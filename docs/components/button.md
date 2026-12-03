@@ -27,7 +27,7 @@
 
 ## 3. Anatomy
 - Корень: подложка, радиус `radius/control` (12; 16.11 по продукту Web App, было `radius/container` 16), отступы, min-width 64.
-- `icon left`, `label`, `icon right`; `Spinner` (Loading) — вместо содержимого, ширина не меняется; цвет спиннера — по тону кнопки (дорожка и дуга; у Danger — `text/danger` / `icon/danger`), Disabled — дуга `icon/disabled`.
+- `icon left`, `label`, `icon right`; `Progress circle` Mode=Indeterminate (Loading) — вместо содержимого, ширина не меняется; цвет спиннера — по тону кнопки (дорожка и дуга; у Danger — `text/danger` / `icon/danger`), Disabled — дуга `icon/disabled`.
 - Служебные: `state layer`, `focus ring`, зоны `hit area · web` / `· app`, `safe area · outer`.
 - Ссылка-действие отдельной строкой («Подробнее», «Активировать промокод») — Type=Link; отдельного компонента Link нет (решение Стефана 26.11; legacy Links → Button Link). Заливку и цвет экземпляра не переопределяем: нужен другой вид — другой Type.
 - Вложено: `Progress circle` ×140, иконки ×280, `Badge` ×140.

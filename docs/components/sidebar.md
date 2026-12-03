@@ -33,9 +33,10 @@
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Контейнер: своих состояний нет; Hover / Pressed / Selected / Focus — у вложенных Nav item и Promo card.
-- Collapsed=Off — иконка + подпись, промо-карточка, Counter справа.
-- Collapsed=On — только иконки 36 × 36, Counter поверх иконки, логотип — монограмма; подпись — в Tooltip справа.
+- Collapsed=Off — иконка + подпись, промо-карточка, Badge Content=Number справа.
+- Collapsed=On — только иконки 36 × 36, Badge Content=Number поверх иконки, логотип — монограмма; подпись — в Tooltip справа.
 - Selected пункта — подложка и полоса слева (Nav item).
+- Пункты Layout=Full — служебный набор `_Sidebar nav item` (State Default / Hover / Pressed, Selected, тон бейджа), триггер аккаунта — `_Sidebar avatar trigger` (State Default / Hover / Pressed): их состояния — на странице Navigation, у этих наборов.
 
 ## 5. Properties
 Оси (варианты):

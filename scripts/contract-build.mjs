@@ -91,7 +91,9 @@ function codeBlock(s, d) {
   if (s.status === 'service') out.push('- Служебный набор: в публичный API библиотеки не выходит — внутренняя часть родителя.');
   out.push(`- Props: ${props.join('; ') || 'нет'}.`);
   const st = (s.axes || {}).State;
-  if (st) out.push(`- Состояния (${st.join(', ')}) — не props: Hover / Pressed / Focus из платформы; \`disabled\`${st.includes('Loading') || (s.props || []).some((p) => p.name === 'Loading') ? ', `loading`' : ''}${st.includes('Skeleton') ? ', `skeleton`' : ''} — props.`);
+  // `disabled` — только если в оси State есть Disabled (ревью борд 03.12: Transaction).
+  if (st) { const pp = [st.includes('Disabled') && '`disabled`', (st.includes('Loading') || (s.props || []).some((p) => p.name === 'Loading')) && '`loading`', st.includes('Skeleton') && '`skeleton`'].filter(Boolean);
+    out.push(`- Состояния (${st.join(', ')}) — не props: Hover / Pressed / Focus из платформы${pp.length ? `; ${pp.join(', ')} — props` : ''}.`); };
   for (const x of d.code || []) out.push(`- ${x}`);
   return out.join('\n');
 }
@@ -131,7 +133,10 @@ function build(d) {
   L.push('', '## 9. Accessibility', list(d.a11y));
   L.push('', '## 10. Tokens', tokensBlock(s));
   if (s.rawCount) L.push(`- Значений без переменной: ${s.rawCount}${s.raw && s.raw.length ? ` (напр. ${s.raw.slice(0, 4).map((x) => `\`${x}\``).join(', ')})` : ''} — размеры слоёв зон и то, что перечислено в разделе 14.`);
-  L.push('', '## 11. Platforms', list(d.platforms));
+  // Фраза «Pressed остаётся» — только если Pressed есть в оси State набора (ревью борд 03.12).
+  // Строку про Hover убираем, если в оси State нет Hover (Code cell, Selection group).
+  const stAx = (s.axes || {}).State; const hasPressed = (stAx || []).includes('Pressed'); const noHover = stAx && !stAx.includes('Hover');
+  L.push('', '## 11. Platforms', list((d.platforms || []).filter((x) => !(noHover && /^Hover — только с указателем/.test(x))).map((x) => (hasPressed ? x : x.replace(/, Pressed остаётся\./, '.')))));
   L.push('', '## 12. Figma projection');
   L.push(`- ${s.type === 'SET' ? `Набор \`${s.name}\`, вариантов ${s.variants} из ${s.full}` : `Компонент \`${s.name}\``}; оси: ${Object.keys(s.axes || {}).join(', ') || 'нет'}.`);
   L.push(`- Борда: ${board ? `«${board.name}», разделов ${board.sections.length}` : 'шаблона v3 нет'}.`);
@@ -181,7 +186,8 @@ function buildDraft(s) {
   L.push('При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.', '');
   L.push('## 1. Identity');
   L.push(`- Набор: \`${s.name}\`. Status: ${s.status || 'не указан'}. Level: ${s.level}.`);
-  L.push(`- Figma: Components, страница «${s.page}» (\`${s.pageId}\`), ${s.type === 'SET' ? 'набор' : 'компонент'} \`${s.id}\`.`);
+  // Платформы — как у beta по умолчанию: без строки шапка борды выходит без поля «Платформы» (ревью 03.12: Slider).
+  L.push(`- Figma: Components, страница «${s.page}» (\`${s.pageId}\`), ${s.type === 'SET' ? 'набор' : 'компонент'} \`${s.id}\`. Платформы: Web, Mobile web, iOS, Android.`);
   L.push('', '## 2. Intent');
   L.push(`- ${d.what || 'Не описано.'}`);
   L.push(`- Когда использовать: ${d.use || 'не описано'}`);

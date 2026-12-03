@@ -100,7 +100,7 @@
 - [Status](docs/components/status.md): Точка + подпись: состояние объекта (воркер, устройство, сервис, выплата) в строке таблицы, списке, шапке
 - [Status summary](docs/components/status-summary.md): Сводка воркеров по статусам: три плитки Stat card Align=Center — Отключённые · Нестабильные · Активные; плитка ведёт в «Воркеры» с фильтром
 - [Step](docs/components/step.md): Один шаг в Stepper: символ (Step symbol) + подпись и необязательное описание
-- [Step progress](docs/components/step-progress.md): Полоска из 3–7 равных сегментов: сколько шагов пройдено в линейной последовательности без названий. Источник — legacy «slider counter» (Tooltip tour, DS Web и DS App)
+- [Step progress](docs/components/step-progress.md): Полоска из 3–7 равных сегментов: сколько шагов пройдено в линейной последовательности без названий. Источник — legacy «slider counter» (DS Web и DS App); в Tooltip tour шаги считает Page indicator, Step progress никуда не вложен
 - [Step symbol](docs/components/step-symbol.md): Кружок шага в Step: номер, иконка или точка в одном из трёх состояний
 - [Step trail](docs/components/step-trail.md): Линия между двумя шагами в Stepper: сплошная или пунктирная, в цвете состояния шага
 - [Suggest](docs/components/suggest.md): Сообщение или предложение внутри страницы: карточка или полоса на всю ширину — иконка слева, заголовок, описание, 0–2 кнопки, крестик. Заменяет Alert и Banner

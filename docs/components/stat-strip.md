@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Stat strip`. Status: draft. Level: widget.
-- Figma: Components, страница «Stat strip» (`2771:9036`), компонент `2771:9037`.
+- Figma: Components, страница «Stat strip» (`2771:9036`), компонент `2771:9037`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

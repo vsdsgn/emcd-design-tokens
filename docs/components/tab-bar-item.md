@@ -95,7 +95,7 @@
 
 - Vue: `<DsTabBarItem>`; Flutter: `DsTabBarItem`.
 - Props: `selected`: boolean; `type`: item | action; `label`: string или слот; `badgeDot`: boolean = false.
-- Состояния (Default, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Pressed) — не props: Hover / Pressed / Focus из платформы.
 - `type="action"` — плашка без подписи: `label` уходит в `aria-label` (обязателен), `selected` игнорируется; `badgeDot` добавляет к доступному имени `badgeLabel` («есть уведомления»).
 
 ## 14. Acceptance (2026-12-03)

@@ -92,7 +92,7 @@
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
-- Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
+- Hover — только с указателем (Web); на касании Hover нет.
 
 ## 12. Figma projection
 - Набор `Legend item`, вариантов 4 из 6; оси: Selected, State.
@@ -104,7 +104,7 @@
 
 - Vue: `<DsLegendItem>`; Flutter: `DsLegendItem`.
 - Props: `selected`: boolean; `label`: string или слот; `value`: string или слот; `showValue`: boolean = false.
-- Состояния (Default, Hover, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Состояния (Default, Hover, Skeleton) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
 - Маркер по умолчанию — `marker="bar"` (01.12, Marker Shape=Bar); `tone` — статусный маркер (легенда Chart gauge).
 
 ## 14. Acceptance (2026-12-03)

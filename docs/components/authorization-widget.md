@@ -6,7 +6,7 @@
 
 ## 1. Identity
 - Набор: `Authorization widget`. Status: draft. Level: widget.
-- Figma: Components, страница «Authorization widget» (`2764:2`), набор `2764:2339`.
+- Figma: Components, страница «Authorization widget» (`2764:2`), набор `2764:2339`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
 - Не описано.

@@ -52,6 +52,16 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — ручные правки бордов (этап 3, лист `docs/review/boards-2026-12-03.md`)
+
+- Все 128 находок листа размечены строкой «→ статус»: исправлено 76, генератором этапа 2 — 42, пропущено 10 (причины в листе).
+- Пересобраны генератором (новые id в манифесте): Button, Icon button, Marker, Progress circle, Chart tooltip, Slider, Date range panel, Sidebar, Tab bar, Transaction, Input, Skeleton, Avatar, Promo card; File upload и Side panel — из ручных в v3 (старые в «🗄 Archive»).
+- Старые ручные борды Input (404:91) и Textarea (353:1004): живые наборы вынесены на страницу, борды — в «🗄 Archive».
+- Table row: 12 экземпляров удалённого `Icon button/Tertiary/Default/S/False/Default` (301:3326) заменены на вариант Icon button Tertiary S (301:3598).
+- Тексты 01 / 02 / 04 / 09 / 11 исправлены на месте у Chip, Tab, Status, Page dot, Step symbol, Toggle, Chart metric, Key-value row, Notification, Chart plot, Avatar group, Select, Segment, Step progress, Floating button, Search; фраза «Pressed остаётся» убрана на 18 бордах без Pressed.
+- Генератор (`board-v3.plugin.js`, узел синхронизирован, сумма 298762816): уровень в шапке — из манифеста (`D.level`); 05 — только на служебной базе на весь корень, иначе «Не собрано»; компоненты только для касания — кадры в App, без зоны Web; 12 без обрезки. `board-data.mjs`: `level`, 07 без deprecated-родителей. `contract-build.mjs`: строки Hover / Pressed и `disabled` — по оси State; у draft — «Платформы».
+- Открыто (правки наборов + пересъёмка манифеста одной пачкой): значения осей Period grid item `Disable`, Period grid `Property 1`, Status screen · Fullscreen · Details `status`; умолчание Button (XL) и Icon button (L) против правила «Web — M»; Avatar group — убрать текст More text, порядок значений Size / Count. На решение: правило Dotted у Divider, актуальный Status screen.
+
 ## 03.12 — борды v3 после пересъёма манифеста (этап 2)
 
 - Пересобраны генератором 41 v3-борда, у которых изменились данные (контракт, токены, оси, свойства): старые узлы заменены, новые id — в манифесте. Сверка на каждой: «Вариантов» в шапке = вариантам набора, строк 03 = свойствам набора — 41/41.

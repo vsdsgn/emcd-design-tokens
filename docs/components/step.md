@@ -87,7 +87,7 @@
 
 - Vue: `<DsStep>`; Flutter: `DsStep`.
 - Props: `label`: string или слот; `description`: string или слот; `showDescription`: boolean = false.
-- Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

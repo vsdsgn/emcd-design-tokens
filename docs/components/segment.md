@@ -25,7 +25,7 @@
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`.
 - Default, Hover, Pressed, Disabled × Selected Off | On; Disabled — подложка `action/disabled`, подпись `text/disabled`.
-- Матрица 28 из 64: тон Accent — только там, где он виден (выбранный сегмент); полный перечень — в строке «Матрица:» описания набора.
+- Матрица 21 из 48: тон Accent — только там, где он виден (выбранный сегмент); полный перечень — в строке «Матрица:» описания набора.
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
 
 ## 5. Properties
