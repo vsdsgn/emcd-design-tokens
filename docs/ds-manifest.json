@@ -723,7 +723,7 @@
    "boards": [
     {
      "name": "Avatar — борда · шаблон v3",
-     "id": "2915:298",
+     "id": "2929:4405",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -946,7 +946,7 @@
    "boards": [
     {
      "name": "Avatar group — борда · шаблон v3",
-     "id": "2915:1695",
+     "id": "2929:5794",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -1003,6 +1003,12 @@
        "Off",
        "On"
       ]
+     },
+     "defaultVariant": {
+      "Type": "Person",
+      "Size": "M",
+      "Count": "2",
+      "More": "Off"
      },
      "variants": 42,
      "full": 48,
@@ -1075,13 +1081,7 @@
        "s:surface/current"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Person",
-      "Size": "M",
-      "Count": "2",
-      "More": "Off"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -4007,7 +4007,7 @@
    "boards": [
     {
      "name": "Date range field — борда · шаблон v3",
-     "id": "2818:5444",
+     "id": "2929:8598",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -4026,7 +4026,6 @@
     }
    ],
    "boardMissing": [
-    "05",
     "07"
    ],
    "sets": [
@@ -4060,6 +4059,9 @@
        "Loading"
       ]
      },
+     "defaultVariant": {
+      "State": "Default"
+     },
      "variants": 9,
      "full": 9,
      "props": [],
@@ -4088,10 +4090,7 @@
        "minw:size/field/min"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -6724,7 +6723,7 @@
    "boards": [
     {
      "name": "Modal — борда · шаблон v3",
-     "id": "2896:2719",
+     "id": "2930:2719",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -8819,7 +8818,7 @@
    "boards": [
     {
      "name": "Progress circle — борда · шаблон v3",
-     "id": "2915:3317",
+     "id": "2929:6650",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -8882,6 +8881,11 @@
        "25",
        "0"
       ]
+     },
+     "defaultVariant": {
+      "Mode": "Determinate",
+      "Size": "M",
+      "Progress": "—"
      },
      "variants": 16,
      "full": 90,
@@ -8965,12 +8969,7 @@
        "sw:border/width/strong"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Mode": "Determinate",
-      "Size": "M",
-      "Progress": "—"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -14673,7 +14672,7 @@
    "boards": [
     {
      "name": "Toggle — борда · шаблон v3",
-     "id": "2914:7221",
+     "id": "2929:2777",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -16540,7 +16539,7 @@
    "boards": [
     {
      "name": "Status screen · Fullscreen — борда · шаблон v3",
-     "id": "2821:18176",
+     "id": "2929:13277",
      "v3": true,
      "sections": [
       "02 · Превью и анатомия",
@@ -16548,6 +16547,7 @@
       "04 · Варианты облика",
       "06 · На поверхностях",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "13 · Набор: Status screen · Fullscreen · Details",
       "— · Не собрано в этой версии"
      ]
@@ -16559,8 +16559,7 @@
     "07",
     "08",
     "09",
-    "10",
-    "12"
+    "10"
    ],
    "sets": [
     {
@@ -18706,13 +18705,14 @@
    "boards": [
     {
      "name": "Table summary bar — борда · шаблон v3",
-     "id": "2821:34708",
+     "id": "2929:485",
      "v3": true,
      "sections": [
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "06 · На поверхностях",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
@@ -18724,8 +18724,7 @@
     "07",
     "08",
     "09",
-    "10",
-    "12"
+    "10"
    ],
    "sets": [
     {

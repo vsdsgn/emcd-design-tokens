@@ -66,7 +66,7 @@
 
 ## 12. Figma projection
 - Набор `Status screen · Fullscreen`, вариантов 3 из 3; оси: Color.
-- Борда: «Status screen · Fullscreen — борда · шаблон v3», разделов 7.
+- Борда: «Status screen · Fullscreen — борда · шаблон v3», разделов 8.
 - Описание: 473 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection

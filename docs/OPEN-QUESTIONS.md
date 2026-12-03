@@ -1,3 +1,9 @@
+## Волна 8 (03.12, «всё умещается») — хвосты
+1. **Код Avatar:** у 2XS и XS два инициала не помещаются во внутреннее поле круга (8 / 12) — в коде брать 1 символ на 2XS / XS, на S и больше — до 2 (контракт обновлён). Нужен ответ: так или кегль меньше.
+2. **Код Table summary bar:** строка не переносится — что не помещается, уходит в «+N» (в Figma свойства Show more / More; в коде — счёт по ширине).
+3. **noWidthLimit — числа и даты вне списка волны 8:** 284 слоя в 26 наборах (Transaction 108, Chart tooltip 34, Calendar 14, Pagination item 14, Avatar group 12, Chart gauge 12, Time picker wheel 12, Account widget 10, Date cell 10, Fleet summary 9, Breadcrumbs 9, Code cell 8, …): числам — `minWidth`, подписям — `maxWidth`; пачкой после «ок».
+4. **Publish:** правки волны 8 видны в продуктах после Publish (remote-копии Avatar / Badge / Divider / Icon button в виджетах заменены на локальные — L-073).
+
 ## Борды 03.12 (этап 3) — на решение / пачка правок наборов
 
 - **Divider · Dotted:** у варианта нет правила применения. Варианты: задать правило (какой случай — Dotted) или убрать вариант.

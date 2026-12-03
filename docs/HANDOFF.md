@@ -53,6 +53,17 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — Figma, волна 8: всё умещается (координатор)
+- `_Selection control`: зазор контрол ↔ текст — `space/12` у M и S (было S 8); у End зазор — правый отступ `text` `space/12`, `maxWidth` `text` = предел + 12, `label row` / подпись / описание — предел (Box 448, Toggle M 420 · S 428). Start и End дают одну ширину корня (временные экземпляры: короткая и длинная подпись, 480 = 480). Скрытый `badge/label` — FILL, ENDING, 1 строка (как Badge; L-067), во всех надстройках.
+- Table header cell: подпись Align=Start — FILL (как End), усекается по ячейке; скрытые подписи Select all — ENDING.
+- Avatar: `initials` / `placeholder` — `maxWidth` = круг − 2 × `space/4` («…» внутри круга); 2XS / XS — 1 символ (контракт). Profile block, Account widget, Authorization widget, Currency item, Stat strip: remote-копии своих наборов (Avatar, Badge, Divider, Icon button) → локальные (L-073).
+- Modal Size: SM · MD · LG (L-068). Chart card: скрытые табы 5–6 — FILL. Checkbox, стенд 12: ar / th / ja / hi перемеряны (L-074).
+- Progress circle / Date range field / Avatar group: «налезает / выходит за круг» убрано из контрактов — поведение без дефекта (L-072).
+- Table summary bar: без переноса (NO_WRAP), подпись ≤ 120 «…», «+N» — новые свойства Show more / More.
+- Пределы ширины (noWidthLimit по списку координатора): Divider, Bulk action bar, Status bar, Status screen (слои `amount` / `currency`), `_Top bar trigger`, `_List row`, Chart plot «Нет данных», Slider — подписи `maxWidth`, числа `minWidth`.
+- lint-lite: скрытые слои (усечение, предел, maxWidth), во вложенных — maxWidth, числа с `minWidth` не считаются; итог 115 страниц: своих 2055 + скрытых 911, вложенных 2270 + скрытых 2111; noTruncate 0, noTruncateNested 0, defaultNotM 0, noWidthLimit 284 (числа и даты вне списка — OPEN-QUESTIONS).
+- Узел манифеста на «⚑ Генератор» обновлён до версии репо (`defaultVariant`). Манифест — дельта 24 страниц + базы; борды v3 пересобраны: Toggle, Avatar, Avatar group, Progress circle, Date range field, Modal, Status screen · Fullscreen, Table summary bar.
+
 ## 03.12 — умолчания = Figma в контрактах и коде, «Текст 200 % / Языки» без роста
 - Манифест: `defaultVariant` у 123 наборов и баз (чтение Figma, только чтение; `scripts/manifest-defaults.mjs`); `manifest.plugin.js` и `manifest-bases.plugin.js` пишут его сами.
 - Контракты: умолчание каждой оси — из Figma («—» больше нет; значение «—» у Progress circle — «—» в кавычках); Size по порядку XS → XL (таблица, props, правила в `contract-data.mjs`); расхождения Figma ↔ контракт — `FIGMA_FIX` (Toast Tone, Sidebar Collapsed: ждут правки Figma, OPEN-QUESTIONS).

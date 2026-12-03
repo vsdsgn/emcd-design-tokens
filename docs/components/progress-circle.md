@@ -23,7 +23,7 @@
 ## 3. Anatomy
 - Корень, `track` и `fill` — `size/progress-circle/sm` / `md` / `lg` по Size.
 - `track` — кольцо `control/track`; `fill` — дуга `control/checked`, угол меняется в Arc (Ellipse → Arc, End).
-- `value` — процент в центре (`text/primary`, `font/family/text` (табличные цифры; моно снято 17.11); M — `type/body/sm`, L — `type/body/md`); у S нет.
+- `value` — процент в центре (`text/primary`, `font/family/text` (табличные цифры; моно снято 17.11); L — `type/body/sm`, XL — `type/body/md`); у XS–M нет.
 - Служебные слои (вариантов из 16): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States

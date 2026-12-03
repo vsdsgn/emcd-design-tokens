@@ -68,7 +68,7 @@
 
 ## 12. Figma projection
 - Компонент `Table summary bar`; оси: нет.
-- Борда: «Table summary bar — борда · шаблон v3», разделов 5.
+- Борда: «Table summary bar — борда · шаблон v3», разделов 6.
 - Описание: 798 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
 
 ## 13. Code projection
