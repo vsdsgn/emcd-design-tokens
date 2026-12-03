@@ -9,7 +9,7 @@
 - Figma: Components, страница «Profile block» (`2746:56576`), набор `2995:1584`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
-- Сводка аккаунта основного майнинга: аватар, логин ⓘ, UUID с копированием; ячейки «Верификация личности» (Badge), «Безопасность» › (Badge «Низкая»), «Валюта отображения» ›, «Последний вход» ›; ссылка наблюдателя (Show address). Layout Row — Web, Stack — App и mobile web (03.12, 1:1 Web App «Профиль»).
+- Сводка аккаунта основного майнинга: аватар, логин ⓘ, UUID с копированием; ячейки «Верификация личности» (Badge Neutral с точкой статуса), ✎ после логина, «Безопасность» › (Badge «Низкая»), «Валюта отображения» ›, «Последний вход» ›; ссылка наблюдателя (Show address). Layout Row — Web, Stack — App и mobile web (03.12, 1:1 Web App «Профиль»).
 - Когда использовать: вверху раздела «Профиль» / настроек: кто вошёл, UUID, верификация, безопасность, валюта отображения, последний вход.
 - Когда нет: аватар с именем в шапке или меню — Avatar + текст / Menu item; строка контрагента — List item; Sheet аккаунта в App (переключение аккаунтов) — экран продукта.
 - Правило выбора варианта:
@@ -18,11 +18,11 @@
 - Не делаем: Status вместо Badge; второй способ показать UUID или валюту вне виджета
 
 ## 3. Anatomy
-- head (user: avatar · login; uuid: id · copy)
+- head (user: avatar · login — label row, login row: login · ✎ edit; uuid: id · copy)
 - facts — ячейки verification · security · currency · last login (divider · row: body — label row · значение; chevron)
 - watcher link — Input L Read-only
-- Слои с токенами: `head`, `user`, `avatar`, `login`, `label row`, `label`, `icon/info`, `uuid`, `id`, `copy`, `facts`, `row`, `body`, `badge`, `icon/chevron-right`, `chevron`, `currency`, `value`, `symbol`, `watcher link`.
-- Вложено: `Avatar` ×4, иконки ×14, `Icon button` ×2, `Divider` ×8, `Badge` ×4, `Input` ×2.
+- Слои с токенами: `head`, `user`, `avatar`, `login`, `label row`, `label`, `icon/info`, `login row`, `edit`, `uuid`, `id`, `copy`, `facts`, `row`, `body`, `badge`, `icon/chevron-right`, `chevron`, `currency`, `value`, `symbol`, `watcher link`.
+- Вложено: `Avatar` ×4, иконки ×16, `Icon button` ×2, `Divider` ×8, `Badge` ×4, `Input` ×2.
 - Служебные слои (вариантов из 2): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -53,8 +53,9 @@
 
 ## 6. Content / slots
 - Login, Last login, UUID, валюта и подписи ячеек — одна строка, «…» (03.12)
-- Row: подписи и валюта — HUG ≤ 240 (`size/chip/max`), UUID ≤ 360 (`size/popover/max`), «Последний вход» — FILL
+- Row: подписи и валюта — HUG ≤ 240 (`size/chip/max`), UUID ≤ 360 (`size/popover/max`), «Последний вход» — HUG ≤ 360; на узкой ширине UUID и ячейки переносятся (шапка — min `size/card/min`)
 - Stack: всё FILL по ширине карточки
+- логин — HUG ≤ 200 числом, «…», сразу за ним ✎ (icon/edit 16, icon/tertiary)
 - подпись «Логин» с иконкой — max 221 числом
 - min ширины — `size/card/min` 280
 
@@ -69,20 +70,22 @@
 
 ## 10. Tokens
 - `корень`: заливка / цвет `surface/level-1`; интервал `space/24`, `space/32`; мин. ширина `size/card/min`; отступы `space/16`, `space/20`, `space/24`, `space/32`; радиус `radius/sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
-- `head`: интервал `space/16`, `space/24`.
-- `user`: интервал `space/16`.
+- `head`: gap2 `space/16`; интервал `space/16`, `space/24`.
+- `user`: интервал `space/16`; мин. ширина `size/card/min`.
 - `avatar`: высота `size/media/xl`; ширина `size/media/xl`.
 - `login`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`; интервал `space/4`.
 - `label row`: интервал `space/4`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `icon/info`: высота `icon/size/2xs`; ширина `icon/size/2xs`.
+- `login row`: интервал `space/4`.
+- `edit`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `uuid`: заливка / цвет `surface/level-2`; интервал `space/4`; отступы `space/12`, `space/4`, `space/8`; радиус `radius/full`.
 - `id`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
 - `copy`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
-- `facts`: интервал `space/40`.
+- `facts`: gap2 `space/16`; интервал `space/40`.
 - `row`: интервал `space/8`; отступы `space/16`.
 - `body`: интервал `space/8`.
-- `badge`: заливка / цвет `status/danger/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
+- `badge`: заливка / цвет `status/danger/subtle`, `status/neutral/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `icon/chevron-right`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `chevron`: высота `icon/size/lg`; ширина `icon/size/lg`.
 - `currency`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
@@ -98,7 +101,7 @@
 ## 12. Figma projection
 - Набор `Profile block`, вариантов 2 из 2; оси: Layout.
 - Борда: «Profile block — борда · шаблон v3», разделов 9.
-- Описание: 1447 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет: A11y:
+- Описание: 1567 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ProfileBlock`), Vue `packages/vue/src/DsProfileBlock.vue`, CSS `claude-ds/components/ProfileBlock/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

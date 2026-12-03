@@ -1690,7 +1690,7 @@ export interface AccountWidgetProps {
   onTransfer?: (e: unknown) => void;
   className?: string;
 }
-export interface CurrencyItemProps { coin?: string; name?: ReactNode; value: ReactNode; /** 03.12: тикер (по умолчанию coin в верхнем регистре) */ ticker?: ReactNode; /** rate — value + change; balance — value + caption */ trailing?: 'rate' | 'balance'; /** row | inline; без layout — прежний вид до major (NM-10) */ layout?: 'row' | 'inline'; showName?: boolean; /** Trailing=Balance: ≈ фиат */ caption?: ReactNode; /** Trailing=Rate: изменение «+1.02%» — Badge S, тон по знаку */ change?: ReactNode; changeTone?: 'neutral' | 'success' | 'danger'; className?: string }
+export interface CurrencyItemProps { coin?: string; name?: ReactNode; value: ReactNode; /** 03.12: тикер (по умолчанию coin в верхнем регистре) */ ticker?: ReactNode; /** rate — value + change; balance — value + caption */ trailing?: 'rate' | 'balance'; /** row | inline; без layout — прежний вид до major (NM-10) */ layout?: 'row' | 'inline' | 'account'; showName?: boolean; /** 03.12: баланс в монете (Figma Coin amount; row · balance, account); без него — value */ coinAmount?: ReactNode; /** inline · rate: Badge S периода, по умолчанию «24Ч» */ period?: ReactNode; /** Trailing=Balance: ≈ фиат */ caption?: ReactNode; /** Trailing=Rate: изменение «+1.02%» — Badge S, тон по знаку */ change?: ReactNode; changeTone?: 'neutral' | 'success' | 'danger'; className?: string }
 export interface ProfileBlockProps {
   login: ReactNode;
   initials?: string;
@@ -1726,6 +1726,9 @@ export interface ProfileBlockProps {
   currencyLabel?: string;
   onCurrency?: (e: unknown) => void;
   className?: string;
+  /** 03.12: ✎ после логина (Row / Stack) — Icon button Link S; без обработчика не показывается */
+  onEditLogin?: (e: any) => void;
+  editLoginLabel?: string;
 }
 /** Authorization widget (draft, виджет): вход, регистрация, сброс пароля — карточка Web. */
 export type AuthorizationWidgetType = 'sign-in' | 'registration' | 'reset-password';

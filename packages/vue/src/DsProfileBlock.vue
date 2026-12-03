@@ -3,7 +3,7 @@
 <!-- Profile block (draft, виджет) — сводка профиля: Avatar XL + логин; верификация (verification { tone, label } — Status M); showSecurity + security { tone, label } (Badge M, событие security);
      lastLogin (событие last-login); showAddress + address — Input L Read-only со слотом «копировать» (событие copy). -->
 <script setup>
-import { computed } from 'vue';
+import { computed, getCurrentInstance } from 'vue';
 import DsAvatar from './DsAvatar.vue';
 import DsIcon from './DsIcon.vue';
 import DsStatus from './DsStatus.vue';
@@ -35,8 +35,11 @@ const props = defineProps({
   showCurrency: { type: Boolean, default: true },
   currency: Object,
   currencyLabel: { type: String, default: 'Валюта отображения' },
+  editLoginLabel: { type: String, default: 'Изменить логин' }, // 03.12: ✎ после логина (Row / Stack) — при слушателе @edit-login
 });
-const emit = defineEmits(['security', 'last-login', 'copy', 'copy-uuid', 'currency']);
+const emit = defineEmits(['security', 'last-login', 'copy', 'copy-uuid', 'currency', 'edit-login']);
+const rawProps = getCurrentInstance()?.vnode.props || {};
+const canEdit = 'onEditLogin' in rawProps || 'onEdit-login' in rawProps;
 const sec = computed(() => props.security || { tone: 'danger', label: 'Низкая' });
 </script>
 <template>
@@ -44,13 +47,13 @@ const sec = computed(() => props.security || { tone: 'danger', label: 'Низк�
     <div class="emcd-profile__head">
       <div class="emcd-profile__user"><DsAvatar size="xl" :name="login" :initials="initials" :src="avatarSrc" />
         <div class="emcd-profile__login"><span class="emcd-profile__label-row"><span class="emcd-profile__label">{{ loginLabel }}</span><span v-if="showInfo" role="img" :aria-label="infoLabel" :title="infoLabel" class="emcd-profile__info"><DsIcon name="info" size="sm" /></span></span>
-          <span class="emcd-profile__name">{{ login }}</span></div></div>
+          <span class="emcd-profile__name-row"><span class="emcd-profile__name">{{ login }}</span><DsIconButton v-if="canEdit" type="link" size="s" :label="editLoginLabel" class="emcd-profile__edit" @click="emit('edit-login', $event)"><DsIcon name="edit" size="sm" /></DsIconButton></span></div></div>
       <div v-if="showUuid && uuid != null" class="emcd-profile__uuid"><span class="emcd-profile__uuid-text">UUID {{ uuid }}</span>
         <DsIconButton type="link" size="s" :label="copyUuidLabel" @click="emit('copy-uuid', $event)"><DsIcon name="copy" /></DsIconButton></div>
     </div>
     <div class="emcd-profile__facts">
       <div class="emcd-profile__cell"><div class="emcd-profile__row"><span class="emcd-profile__body"><span class="emcd-profile__label-row"><span class="emcd-profile__label">{{ verificationLabel }}</span></span>
-        <DsBadge size="s" :tone="verification.tone === 'info' ? 'accent' : verification.tone" :label="verification.label" /></span></div></div>
+        <DsBadge size="s" tone="neutral" :label="verification.label" class="emcd-profile__verification"><template #icon><span :class="['emcd-profile__dot', `emcd-profile__dot--${verification.tone || 'danger'}`]" aria-hidden="true" /></template></DsBadge></span></div></div>
       <div v-if="showSecurity" class="emcd-profile__cell"><button type="button" class="emcd-profile__row" @click="emit('security', $event)"><span class="emcd-profile__body"><span class="emcd-profile__label-row"><span class="emcd-profile__label">{{ securityLabel }}</span><DsIcon name="chevron-right" size="sm" class="emcd-profile__chevron emcd-profile__chevron--inline" /></span>
         <DsBadge size="s" :tone="sec.tone || 'danger'" :label="sec.label" /></span><DsIcon name="chevron-right" size="lg" class="emcd-profile__chevron emcd-profile__chevron--end" /></button></div>
       <div v-if="showCurrency && currency" class="emcd-profile__cell"><button type="button" class="emcd-profile__row" @click="emit('currency', $event)"><span class="emcd-profile__body"><span class="emcd-profile__label-row"><span class="emcd-profile__label">{{ currencyLabel }}</span><DsIcon name="chevron-right" size="sm" class="emcd-profile__chevron emcd-profile__chevron--inline" /></span>

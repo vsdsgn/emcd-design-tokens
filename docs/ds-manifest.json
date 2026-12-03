@@ -24,8 +24,8 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1962,
-  "incompleteMatrix": 28,
+  "variants": 1963,
+  "incompleteMatrix": 29,
   "propsNotBoundEverywhere": 24,
   "rawMinMax": 2,
   "withRawValues": 105,
@@ -17584,7 +17584,7 @@
    "boards": [
     {
      "name": "Account widget — борда · шаблон v3",
-     "id": "2978:7072",
+     "id": "3026:9397",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -17611,13 +17611,14 @@
      "id": "2741:2791",
      "type": "SET",
      "status": "draft",
-     "descLen": 1982,
+     "descLen": 2272,
      "descHeads": [
       "Status:",
       "Level:",
       "Источник:",
       "Type:",
       "Layout:",
+      "Web (03.",
       "Свойства:",
       "Правила:",
       "A11y:",
@@ -17693,7 +17694,8 @@
       "Divider": 6
      },
      "minmax": [
-      "minw=280 size/card/min"
+      "minw=280 size/card/min",
+      "minw=560 size/modal/md"
      ],
      "layers": {
       "ring": 0,
@@ -17715,6 +17717,7 @@
        "gap:space/20",
        "gap:space/8",
        "minw:size/card/min",
+       "minw:size/modal/md",
        "p:space/20",
        "p:space/32",
        "r:radius/md",
@@ -17722,6 +17725,7 @@
        "sw:border/width/default"
       ],
       "top": [
+       "gap2:space/16",
        "gap:space/20",
        "gap:space/24",
        "p:space/20"
@@ -17794,9 +17798,12 @@
        "gap:space/4"
       ],
       "buttons": [
-       "gap:space/32"
+       "gap2:space/8",
+       "gap:space/32",
+       "minw:size/field/max"
       ],
       "action buttons": [
+       "gap2:space/8",
        "gap:space/8"
       ],
       "button · Пополнить": [
@@ -17858,6 +17865,7 @@
        "r:radius/md"
       ],
       "accounts": [
+       "gap2:space/8",
        "gap:space/12",
        "gap:space/20"
       ],
@@ -18376,7 +18384,7 @@
    "boards": [
     {
      "name": "Currency item — борда · шаблон v3",
-     "id": "2966:214",
+     "id": "3026:624",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -18403,7 +18411,7 @@
      "id": "2964:358",
      "type": "SET",
      "status": "draft",
-     "descLen": 1493,
+     "descLen": 1900,
      "descHeads": [
       "Status:",
       "Level:",
@@ -18421,50 +18429,64 @@
       ],
       "Layout": [
        "Row",
-       "Inline"
+       "Inline",
+       "Account"
       ]
      },
      "defaultVariant": {
       "Trailing": "Rate",
       "Layout": "Row"
      },
-     "variants": 4,
-     "full": 4,
+     "variants": 5,
+     "full": 6,
      "props": [
       {
        "name": "Name",
        "type": "TEXT",
        "def": "Bitcoin",
-       "bound": 4
+       "bound": 5
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "20 961.10",
-       "bound": 4
+       "bound": 5
       },
       {
        "name": "Ticker",
        "type": "TEXT",
        "def": "BTC",
-       "bound": 4
+       "bound": 5
       },
       {
        "name": "Show name",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 4
+       "bound": 5
       },
       {
        "name": "Caption",
        "type": "TEXT",
        "def": "≈ $ 1 254.30",
-       "bound": 4
+       "bound": 5
+      },
+      {
+       "name": "Coin amount",
+       "type": "TEXT",
+       "def": "0.185412",
+       "bound": 5
+      },
+      {
+       "name": "Change",
+       "type": "TEXT",
+       "def": "+ 7.10 %",
+       "bound": 5
       }
      ],
      "nested": {
-      "Avatar": 4,
-      "Badge": 4
+      "Avatar": 5,
+      "Badge": 10,
+      "(icons)": 5
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -18476,30 +18498,49 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 2,
+     "rawCount": 3,
      "raw": [
       "(root):w=343"
      ],
      "tokens": {
       "(root)": [
+       "f:surface/level-1",
        "gap:space/12",
-       "gap:space/8",
+       "gap:space/20",
        "minw:size/card/min",
-       "p:space/4"
+       "p:space/12",
+       "p:space/4",
+       "p:space/8",
+       "r:radius/control-sm"
       ],
       "lead": [
        "gap:space/12",
-       "gap:space/8"
+       "gap:space/4"
       ],
       "text": [
-       "gap:space/8"
+       "gap:space/4"
       ],
-      "title": [
+      "line": [
+       "gap:space/4"
+      ],
+      "amount": [
        "f:text/primary",
        "fontFamily:font/family/text",
        "fontSize:type/label/lg/size",
+       "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "lineHeight:type/label/lg/line-height",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "title": [
+       "f:text/primary",
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height",
+       "lineHeight:type/label/md/line-height"
       ],
       "name": [
        "f:text/secondary",
@@ -18508,22 +18549,43 @@
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/sm/line-height"
       ],
+      "fiat": [
+       "f:text/secondary",
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height",
+       "lineHeight:type/label/sm/line-height"
+      ],
       "trailing": [
-       "gap:space/8"
+       "gap:space/4"
       ],
       "value": [
        "f:text/primary",
        "fontFamily:font/family/text",
        "fontSize:type/label/lg/size",
+       "fontSize:type/label/md/size",
+       "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "lineHeight:type/label/lg/line-height",
+       "lineHeight:type/label/md/line-height",
+       "lineHeight:type/label/sm/line-height"
       ],
       "caption": [
        "f:text/secondary",
+       "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/body/md/size",
+       "fontSize:type/label/md/size",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
        "fontWeight:font-weight/regular",
-       "lineHeight:type/body/md/line-height"
+       "lineHeight:type/body/md/line-height",
+       "lineHeight:type/label/md/line-height",
+       "lineHeight:type/label/sm/line-height"
       ],
       "change": [
        "f:status/success/subtle",
@@ -18532,6 +18594,30 @@
        "maxw:size/badge/max",
        "p:space/8",
        "r:radius/control-xs"
+      ],
+      "delta": [
+       "f:text/primary",
+       "f:text/success",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height",
+       "lineHeight:type/label/sm/line-height"
+      ],
+      "period": [
+       "f:status/neutral/subtle",
+       "gap:space/4",
+       "h:size/badge-height/sm",
+       "maxw:size/badge/max",
+       "p:space/8",
+       "r:radius/control-xs",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "chevron": [
+       "h:icon/size/md",
+       "w:icon/size/md"
       ]
      },
      "statusFirstLine": true
@@ -18546,7 +18632,7 @@
    "boards": [
     {
      "name": "Profile block — борда · шаблон v3",
-     "id": "2998:1382",
+     "id": "3026:20177",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -18573,7 +18659,7 @@
      "id": "2995:1584",
      "type": "SET",
      "status": "draft",
-     "descLen": 1447,
+     "descLen": 1567,
      "descHeads": [
       "Status:",
       "Level:",
@@ -18653,7 +18739,7 @@
      ],
      "nested": {
       "Avatar": 4,
-      "(icons)": 14,
+      "(icons)": 16,
       "Icon button": 2,
       "Divider": 8,
       "Badge": 4,
@@ -18689,11 +18775,13 @@
        "sw:border/width/default"
       ],
       "head": [
+       "gap2:space/16",
        "gap:space/16",
        "gap:space/24"
       ],
       "user": [
-       "gap:space/16"
+       "gap:space/16",
+       "minw:size/card/min"
       ],
       "avatar": [
        "h:size/media/xl",
@@ -18721,6 +18809,13 @@
        "h:icon/size/2xs",
        "w:icon/size/2xs"
       ],
+      "login row": [
+       "gap:space/4"
+      ],
+      "edit": [
+       "h:icon/size/sm",
+       "w:icon/size/sm"
+      ],
       "uuid": [
        "f:surface/level-2",
        "gap:space/4",
@@ -18743,6 +18838,7 @@
        "w:control/height/sm"
       ],
       "facts": [
+       "gap2:space/16",
        "gap:space/40"
       ],
       "row": [
@@ -18754,11 +18850,14 @@
       ],
       "badge": [
        "f:status/danger/subtle",
+       "f:status/neutral/subtle",
        "gap:space/4",
        "h:size/badge-height/sm",
        "maxw:size/badge/max",
        "p:space/8",
-       "r:radius/control-xs"
+       "r:radius/control-xs",
+       "s:border/subtle",
+       "sw:border/width/default"
       ],
       "icon/chevron-right": [
        "h:icon/size/sm",
@@ -18803,7 +18902,7 @@
    "boards": [
     {
      "name": "Authorization widget — борда · шаблон v3",
-     "id": "2957:21149",
+     "id": "3027:28018",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -18830,7 +18929,7 @@
      "id": "2764:2339",
      "type": "SET",
      "status": "draft",
-     "descLen": 3098,
+     "descLen": 3517,
      "descHeads": [
       "Status:",
       "Level:",
@@ -18841,9 +18940,9 @@
       "Свойства:",
       "Когда использовать:",
       "Когда нет:",
+      "Состав (03.",
       "Правила:",
-      "A11y:",
-      "Отличия от legacy:"
+      "A11y:"
      ],
      "inBoard": false,
      "axes": {
@@ -18938,11 +19037,11 @@
      "nested": {
       "Icon button": 72,
       "Segmented": 36,
-      "Button": 288,
+      "Button": 326,
       "Input": 108,
       "Password field": 72,
       "Code input": 36,
-      "Divider": 27
+      "Divider": 28
      },
      "minmax": [
       "minw=280 size/card/min",
@@ -19104,6 +19203,7 @@
        "gap:space/12"
       ],
       "provider": [
+       "f:action/secondary/default",
        "f:action/tertiary/default",
        "gap:space/4",
        "h:control/height/lg",
@@ -19121,7 +19221,9 @@
        "fontFamily:font/family/text",
        "fontSize:type/body/sm/size",
        "fontWeight:font-weight/regular",
-       "lineHeight:type/body/sm/line-height"
+       "lineHeight:type/body/sm/line-height",
+       "textRangeFills:action/primary/default",
+       "textRangeFills:text/tertiary"
       ],
       "support": [
        "f:text/tertiary",

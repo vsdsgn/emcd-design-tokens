@@ -9,19 +9,20 @@
 - Figma: Components, страница «Currency item» (`2745:61258`), набор `2964:358`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
-- Строка одной монеты в основном майнинге: монета, тикер и название, справа курс с изменением за 24 ч (Trailing=Rate) или сумма и ≈ фиат (Trailing=Balance); Layout Row — строка списка, Inline — в одну строку (03.12).
+- Строка одной монеты в основном майнинге: монета, тикер и название, справа курс с изменением за 24 ч (Trailing=Rate) или «сумма тикер» и ≈ фиат в одну строку (Trailing=Balance); Layout Row — строка списка, Inline — плашка ленты тикеров App (монета 16, курс, изменение текстом, период «24Ч»), Account — строка App «Все счета» (сумма + ≈ фиат слева, курс + изменение справа, шеврон) (03.12).
 - Когда использовать: список курсов монет на дашборде и в «Начисления и выплаты» (Rate, Row); монеты по группам PPS+ / PPLNS и строки счёта (Balance); полоса и лента тикеров (Inline).
 - Когда нет: таблица активов — Table row; история — Transaction; метрика без монеты — Stat card / Chart metric; выбор монеты — Select.
 - Правило выбора варианта:
-  - Trailing — что справа: Rate (курс + изменение, Badge Subtle S, тон по знаку: + Success, − Danger, 0 Neutral) или Balance (сумма + ≈ фиат); Layout — Row в списке на всю ширину контейнера, Inline — в полосе или ленте в одну строку
-- Не делаем: плашку изменения на Balance; курс в Table row через Currency item
+  - Trailing — что справа: Rate (курс + изменение, тон по знаку: + Success, − Danger, 0 Neutral) или Balance (сумма + ≈ фиат); Layout — Row в списке на всю ширину контейнера (Rate — изменение Badge Subtle S; Balance — «сумма тикер» и ≈ фиат в одну строку), Inline — плашка ленты тикеров (изменение текстом, период Badge S «24Ч»), Account — строка счёта App (сумма + ≈ фиат, курс + изменение текстом, шеврон)
+- Не делаем: плашку изменения на Balance; Badge изменения в Inline и Account; курс в Table row через Currency item
 
 ## 3. Anatomy
-- lead (coin · text: title тикер · name название)
-- trailing (value · caption ≈ фиат · change Badge)
-- Слои с токенами: `lead`, `text`, `title`, `name`, `trailing`, `value`, `caption`, `change`.
-- Вложено: `Avatar` ×4, `Badge` ×4.
-- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- lead (coin · text: line — amount сумма · title тикер; name row — name название; fiat ≈ фиат)
+- trailing (value · caption ≈ фиат · change Badge · delta изменение текстом · period Badge)
+- chevron (Account)
+- Слои с токенами: `lead`, `text`, `line`, `amount`, `title`, `name`, `fiat`, `trailing`, `value`, `caption`, `change`, `delta`, `period`, `chevron`.
+- Вложено: `Avatar` ×5, `Badge` ×10, иконки ×5.
+- Служебные слои (вариантов из 5): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Оси State нет.
@@ -32,25 +33,28 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Trailing | Rate · Balance | Rate |
-| Layout | Row · Inline | Row |
+| Layout | Row · Inline · Account | Row |
 
-Матрица полная: 4 вариантов.
+Матрица: 5 из 6.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Name | текст | «Bitcoin» | 4 из 4 |
-| Value | текст | «20 961.10» | 4 из 4 |
-| Ticker | текст | «BTC» | 4 из 4 |
-| Show name | булево | вкл | 4 из 4 |
-| Caption | текст | «≈ $ 1 254.30» | 4 из 4 |
+| Name | текст | «Bitcoin» | 5 из 5 |
+| Value | текст | «20 961.10» | 5 из 5 |
+| Ticker | текст | «BTC» | 5 из 5 |
+| Show name | булево | вкл | 5 из 5 |
+| Caption | текст | «≈ $ 1 254.30» | 5 из 5 |
+| Coin amount | текст | «0.185412» | 5 из 5 |
+| Change | текст | «+ 7.10 %» | 5 из 5 |
 
 ## 6. Content / slots
-- Ticker и Name — одна строка, «…»: Row — FILL до границы курса, Inline — ≤ 96 и ≤ 120
-- Value и Caption — числа, не усекаются: до 2 знаков после запятой у фиата, больше 6 цифр — K / M
+- Ticker и Name — одна строка, «…»: Row и Account — FILL до границы курса, Inline — тикер ≤ 96
+- Coin amount, Value, Caption, Change — числа, не усекаются (min 40): до 2 знаков после запятой у фиата, больше 6 цифр — K / M
 - Badge — по своему контракту
-- min ширины Row — `size/card/min` 280
+- min ширины Row и Account — `size/card/min` 280
+- монета Row / Account — Avatar M 32 (Web 28 — ближайшая ступень), Inline — 2XS 16
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -62,35 +66,42 @@
 - строка — элемент списка (listitem у родителя); изменение читается со знаком словами, не только цветом; монета декоративная.
 
 ## 10. Tokens
-- `корень`: интервал `space/12`, `space/8`; мин. ширина `size/card/min`; отступы `space/4`.
-- `lead`: интервал `space/12`, `space/8`.
-- `text`: интервал `space/8`.
-- `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/12`, `space/20`; мин. ширина `size/card/min`; отступы `space/12`, `space/4`, `space/8`; радиус `radius/control-sm`.
+- `lead`: интервал `space/12`, `space/4`.
+- `text`: интервал `space/4`.
+- `line`: интервал `space/4`.
+- `amount`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
+- `title`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
 - `name`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
-- `trailing`: интервал `space/8`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
-- `caption`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- `fiat`: заливка / цвет `text/secondary`, `text/tertiary`; типографика `font-weight/medium`, `font-weight/regular`, `font/family/text`, `type/body/sm`, `type/label/sm`.
+- `trailing`: интервал `space/4`.
+- `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`, `type/label/sm`.
+- `caption`: заливка / цвет `text/secondary`, `text/tertiary`; типографика `font-weight/medium`, `font-weight/regular`, `font/family/text`, `type/body/md`, `type/label/md`, `type/label/sm`.
 - `change`: заливка / цвет `status/success/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
+- `delta`: заливка / цвет `text/primary`, `text/success`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/sm`.
+- `period`: заливка / цвет `status/neutral/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `chevron`: высота `icon/size/md`; ширина `icon/size/md`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 2 (напр. `(root):w=343`).
+- Значений без переменной: 3 (напр. `(root):w=343`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Currency item`, вариантов 4 из 4; оси: Trailing, Layout.
+- Набор `Currency item`, вариантов 5 из 6; оси: Trailing, Layout.
 - Борда: «Currency item — борда · шаблон v3», разделов 10.
-- Описание: 1493 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет: Правила: A11y:
+- Описание: 1900 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет: Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`CurrencyItem`), Vue `packages/vue/src/DsCurrencyItem.vue`, CSS `claude-ds/components/CurrencyItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsCurrencyItem>`; Flutter: `DsCurrencyItem`.
-- Props: `trailing`: rate | balance; `layout`: row | inline; `name`: string или слот; `value`: string или слот; `ticker`: string или слот; `showName`: boolean = true; `caption`: string или слот.
+- Props: `trailing`: rate | balance; `layout`: row | inline | account; `name`: string или слот; `value`: string или слот; `ticker`: string или слот; `showName`: boolean = true; `caption`: string или слот; `coinAmount`: string или слот; `change`: string или слот.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
-- Замечаний по манифесту нет.
+- Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
+  - MATRIX: 5 из 6
 
 ## 15. Migration
 - Legacy: Geometria «Currency Item» (монета, название, крупный курс — прежний вид без `layout` в коде, NM-10); Web App «Дашборд» mobile (блок курсов), «Начисления и выплаты» (список курсов, группы монет), App «Все счета» и лента тикеров

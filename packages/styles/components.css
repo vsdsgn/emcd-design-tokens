@@ -2075,6 +2075,14 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-account__sep { flex: none; width: 1px; height: 14px; background: var(--border-subtle); }
 .emcd-account--web .emcd-account__row { flex: none; }
 .emcd-account--web .emcd-account__row-label { flex: 0 1 auto; max-width: 160px; }
+/* 03.12 (вторая правка): Web — от min size/modal/md 560 до всей ширины контента: верх space-between с переносом (кнопки под суммой на узкой ширине), кнопки не уже size/field/max 480, подсчета тоже переносятся */
+.emcd-account--web { min-width: var(--size-modal-md, 560px); }
+.emcd-account--web .emcd-account__top { flex-wrap: wrap; justify-content: space-between; row-gap: var(--space-16, 16px); }
+.emcd-account--web .emcd-account__lead { flex: 0 1 auto; }
+.emcd-account--web .emcd-account__buttons { flex: 1 1 var(--size-field-max, 480px); flex-wrap: wrap; justify-content: flex-end; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__button-group { flex-wrap: wrap; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__strip { flex-wrap: wrap; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__accounts { flex: 1 1 auto; flex-wrap: wrap; row-gap: var(--space-8, 8px); }
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
@@ -2211,6 +2219,26 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-currency-item--inline .emcd-currency-item__trailing { flex-direction: row; align-items: center; gap: var(--space-8, 8px); }
 .emcd-currency-item--row .emcd-currency-item__value, .emcd-currency-item--inline .emcd-currency-item__value { font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
 .emcd-currency-item__caption { font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 03.12 (вторая правка, 1:1): Row · Balance — «сумма тикер» Label/MD слева, ≈ фиат Label/MD text/tertiary справа, одна строка (Web App «Начисления»);
+   Inline — лента тикеров App: плашка surface/level-1 r control-sm, поля 8 / 12, зазор 20; монета 16, тикер Label/MD text/tertiary, курс и изменение Label/SM, период — Badge S;
+   Account — строка App «Все счета»: сумма + тикер Label/MD, ≈ фиат Label/SM text/tertiary; справа курс Label/MD и изменение Label/SM по знаку; шеврон icon/tertiary. */
+.emcd-currency-item__line { display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; }
+.emcd-currency-item__amount { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-currency-item__line .emcd-currency-item__ticker, .emcd-currency-item__amount { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-primary); }
+.emcd-currency-item--row[data-trailing="balance"] .emcd-currency-item__caption { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-tertiary); }
+.emcd-currency-item__delta { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-secondary); }
+.emcd-currency-item__delta--success { color: var(--text-success); }
+.emcd-currency-item__delta--danger { color: var(--text-danger); }
+.emcd-currency-item--inline { padding: var(--space-8, 8px) var(--space-12, 12px); gap: var(--space-20, 20px); background: var(--surface-level-1); border-radius: var(--radius-control-sm, 10px); }
+.emcd-currency-item--inline .emcd-currency-item__lead, .emcd-currency-item--inline .emcd-currency-item__trailing { gap: var(--space-4, 4px); }
+.emcd-currency-item--inline .emcd-currency-item__ticker { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-tertiary); }
+.emcd-currency-item--inline .emcd-currency-item__value, .emcd-currency-item--inline .emcd-currency-item__caption { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-currency-item--inline .emcd-currency-item__caption { color: var(--text-tertiary); }
+.emcd-currency-item--account { display: flex; flex-direction: row; align-items: center; gap: var(--space-12, 12px); min-width: var(--size-card-min, 280px); padding-block: var(--space-4, 4px); }
+.emcd-currency-item--account .emcd-currency-item__lead { flex: 1 1 auto; }
+.emcd-currency-item--account .emcd-currency-item__value { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-currency-item__fiat { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-currency-item__chevron { flex: none; color: var(--icon-tertiary); }
 
 /* Cursor — 🟠 draft (Figma «🟠 Cursor»: Type Pointer · Arrow · Grabbed; 1:1 legacy DS Web «Cursor»). Компонент только для макетов Web; в коде — системные CSS-курсоры (цвета ОС, не токены).
    Pointer — кликабельная область (cursor: pointer); Arrow — обычная область (default); Grabbed — перетаскивание (grab — можно взять, grabbing — тянем). В App и Mobile web курсора нет (касание). */
@@ -2317,6 +2345,14 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-profile__user { display: flex; align-items: center; gap: var(--space-16, 16px); min-width: 0; }
 .emcd-profile__login { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4, 4px); }
 .emcd-profile__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); }
+.emcd-profile__name-row { display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; }
+.emcd-profile__name-row .emcd-profile__name { min-width: 0; }
+.emcd-profile__edit { flex: none; color: var(--icon-tertiary); }
+.emcd-profile__dot { flex: none; width: var(--size-dot-md, 8px); height: var(--size-dot-md, 8px); border-radius: 50%; background: var(--status-danger-solid); }
+.emcd-profile__dot--success { background: var(--status-success-solid); }
+.emcd-profile__dot--warning { background: var(--status-warning-solid); }
+.emcd-profile__dot--info { background: var(--status-info-solid); }
+.emcd-profile__dot--neutral { background: var(--status-neutral-solid); }
 .emcd-profile__section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8, 8px); }
 .emcd-profile__label-row { display: inline-flex; align-items: center; gap: var(--space-4, 4px); padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
 button.emcd-profile__label-row { cursor: pointer; border-radius: var(--radius-xs, 4px); outline: none; }
@@ -2341,6 +2377,11 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-profile__uuid-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
 .emcd-profile__facts { display: flex; flex-direction: column; min-width: 0; }
 .emcd-profile--row .emcd-profile__facts { flex-direction: row; gap: var(--space-40, 40px); }
+/* 03.12 (вторая правка): Row на узкой ширине — UUID и ячейки переносятся; «Последний вход» ≤ 360, шеврон у подписи */
+.emcd-profile--row .emcd-profile__head, .emcd-profile--row .emcd-profile__facts { flex-wrap: wrap; row-gap: var(--space-16, 16px); }
+.emcd-profile--row .emcd-profile__user { min-width: var(--size-card-min, 280px); }
+.emcd-profile--row .emcd-profile__cell:last-child { flex: 0 1 auto; }
+.emcd-profile--row .emcd-profile__cell:last-child .emcd-profile__value { max-width: var(--size-popover-max, 360px); }
 .emcd-profile__cell { min-width: 0; }
 .emcd-profile--stack .emcd-profile__cell { border-top: var(--border-width-default, 1px) solid var(--border-subtle); }
 .emcd-profile--row .emcd-profile__cell:last-child { flex: 1; }

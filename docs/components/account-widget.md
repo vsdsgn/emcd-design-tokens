@@ -55,7 +55,7 @@
 - подписи подсчетов — одна строка, «…»: Compact FILL, Web ≤ 160
 - суммы (Amount + Decimals, значения строк) — числа, не усекаются: длиннее ширины — код сокращает до K / M («$ 12.4K»)
 - подписи действий — одна строка по центру колонки, «…»
-- min ширины — `size/card/min` 280 (Compact)
+- min ширины — `size/card/min` 280 (Compact), `size/modal/md` 560 (Web: на узкой ширине кнопки и подсчета переносятся, кнопки — не уже `size/field/max` 480)
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -67,8 +67,8 @@
 - карточка — group с именем счёта; ⓘ — кнопка с подсказкой (aria-label); сумма читается целиком, целая и дробная часть вместе; действия — кнопки с подписью текстом, иконки декоративные.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`, `space/8`; мин. ширина `size/card/min`; отступы `space/20`, `space/32`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
-- `top`: интервал `space/20`, `space/24`; отступы `space/20`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`, `space/8`; мин. ширина `size/card/min`, `size/modal/md`; отступы `space/20`, `space/32`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `top`: gap2 `space/16`; интервал `space/20`, `space/24`; отступы `space/20`.
 - `header`: интервал `space/4`.
 - `label row`: интервал `space/4`.
 - `label`: заливка / цвет `text/on-accent`, `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
@@ -80,8 +80,8 @@
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `value`: заливка / цвет `text/danger`, `text/success`, `text/tertiary`; типографика `font-weight/bold`, `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/md`, `type/label/md`.
 - `change · За все время`: интервал `space/4`.
-- `buttons`: интервал `space/32`.
-- `action buttons`: интервал `space/8`.
+- `buttons`: gap2 `space/8`; интервал `space/32`; мин. ширина `size/field/max`.
+- `action buttons`: gap2 `space/8`; интервал `space/8`.
 - `button · Пополнить`: заливка / цвет `action/primary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - `button · Обменять`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - `button · Вывести`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
@@ -91,7 +91,7 @@
 - `line`: обводка `border/default`; толщина обводки `border/width/default`.
 - `dot`: заливка / цвет `surface/level-1`; обводка `border/default`; толщина обводки `border/width/default`.
 - `strip`: заливка / цвет `surface/level-2`; интервал `space/12`, `space/20`; отступы `space/12`, `space/20`; радиус `radius/md`.
-- `accounts`: интервал `space/12`, `space/20`.
+- `accounts`: gap2 `space/8`; интервал `space/12`, `space/20`.
 - `row · Кошелек`: интервал `space/8`.
 - `separator · 1`: заливка / цвет `border/subtle`.
 - `row · Coinhold`: интервал `space/8`.
@@ -112,7 +112,7 @@
 - `icon/send`: высота `icon/size/lg`; ширина `icon/size/lg`.
 - `transfer`: отступы `space/8`.
 - `button`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
-- Min / max корня: minWidth 280 size/card/min.
+- Min / max корня: minWidth 280 size/card/min, minWidth 560 size/modal/md.
 - Значений без переменной: 18 (напр. `(root):w=355`, `dot:w=6`, `dot:h=6`, `(root):w=1110`).
 
 ## 11. Platforms
@@ -121,7 +121,7 @@
 ## 12. Figma projection
 - Набор `Account widget`, вариантов 6 из 6; оси: Type, Layout.
 - Борда: «Account widget — борда · шаблон v3», разделов 11.
-- Описание: 1982 знаков, разделы: Status: Level: Источник: Type: Layout: Свойства: Правила: A11y: Когда использовать: Когда нет:
+- Описание: 2272 знаков, разделы: Status: Level: Источник: Type: Layout: Web (03. Свойства: Правила: A11y: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`AccountWidget`), Vue `packages/vue/src/DsAccountWidget.vue`, CSS `claude-ds/components/AccountWidget/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

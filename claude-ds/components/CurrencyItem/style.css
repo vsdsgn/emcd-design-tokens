@@ -20,3 +20,23 @@
 .emcd-currency-item--inline .emcd-currency-item__trailing { flex-direction: row; align-items: center; gap: var(--space-8, 8px); }
 .emcd-currency-item--row .emcd-currency-item__value, .emcd-currency-item--inline .emcd-currency-item__value { font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
 .emcd-currency-item__caption { font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 03.12 (вторая правка, 1:1): Row · Balance — «сумма тикер» Label/MD слева, ≈ фиат Label/MD text/tertiary справа, одна строка (Web App «Начисления»);
+   Inline — лента тикеров App: плашка surface/level-1 r control-sm, поля 8 / 12, зазор 20; монета 16, тикер Label/MD text/tertiary, курс и изменение Label/SM, период — Badge S;
+   Account — строка App «Все счета»: сумма + тикер Label/MD, ≈ фиат Label/SM text/tertiary; справа курс Label/MD и изменение Label/SM по знаку; шеврон icon/tertiary. */
+.emcd-currency-item__line { display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; }
+.emcd-currency-item__amount { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-currency-item__line .emcd-currency-item__ticker, .emcd-currency-item__amount { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-primary); }
+.emcd-currency-item--row[data-trailing="balance"] .emcd-currency-item__caption { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-tertiary); }
+.emcd-currency-item__delta { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-secondary); }
+.emcd-currency-item__delta--success { color: var(--text-success); }
+.emcd-currency-item__delta--danger { color: var(--text-danger); }
+.emcd-currency-item--inline { padding: var(--space-8, 8px) var(--space-12, 12px); gap: var(--space-20, 20px); background: var(--surface-level-1); border-radius: var(--radius-control-sm, 10px); }
+.emcd-currency-item--inline .emcd-currency-item__lead, .emcd-currency-item--inline .emcd-currency-item__trailing { gap: var(--space-4, 4px); }
+.emcd-currency-item--inline .emcd-currency-item__ticker { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-tertiary); }
+.emcd-currency-item--inline .emcd-currency-item__value, .emcd-currency-item--inline .emcd-currency-item__caption { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-currency-item--inline .emcd-currency-item__caption { color: var(--text-tertiary); }
+.emcd-currency-item--account { display: flex; flex-direction: row; align-items: center; gap: var(--space-12, 12px); min-width: var(--size-card-min, 280px); padding-block: var(--space-4, 4px); }
+.emcd-currency-item--account .emcd-currency-item__lead { flex: 1 1 auto; }
+.emcd-currency-item--account .emcd-currency-item__value { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-currency-item__fiat { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-currency-item__chevron { flex: none; color: var(--icon-tertiary); }

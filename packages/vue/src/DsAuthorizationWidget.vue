@@ -76,6 +76,7 @@ const raw = computed(() => (stepModel.value !== undefined ? stepModel.value : mo
 const cur = computed(() => (raw.value === 'reset-password' ? 'reset-request' : raw.value));
 const go = (v) => { const old = v === 'reset-request' ? 'reset-password' : v; inner.value = legacyApi.value ? old : v; model.value = old; if (!legacyApi.value) stepModel.value = v; };
 const card = computed(() => props.container === 'card');
+const panel = computed(() => props.container === 'panel'); // 03.12: подписи полей над полем (Web App)
 const reset = computed(() => cur.value === 'reset-request');
 const reg = computed(() => cur.value === 'registration');
 const entry = computed(() => cur.value === 'sign-in' || reg.value);
@@ -154,12 +155,12 @@ const keepOld = computed(() => card.value && reset.value && legacyApi.value);
     <div v-if="cur !== 'welcome'" class="emcd-auth__fields">
       <DsInput v-if="(b2b || cur === 'activation') && showOrgId" v-model="orgId" size="l" label="ID организации" hint="Понадобится для входа, если у вас несколько организаций" />
       <template v-if="entry || cur === 'activation' || reset">
-        <DsInput v-if="idKind === 'phone'" v-model="phone" size="l" type="tel" autocomplete="tel" :placeholder="phonePlaceholder" :aria-label="phonePlaceholder" />
-        <DsInput v-else v-model="email" size="l" :type="idKind === 'email' ? 'email' : 'text'" autocomplete="email" :placeholder="emailPlaceholder" :aria-label="emailPlaceholder" />
+        <DsInput v-if="idKind === 'phone'" v-model="phone" size="l" type="tel" autocomplete="tel" :placeholder="phonePlaceholder" v-bind="panel ? { label: 'Телефон', labelPosition: 'above' } : { 'aria-label': phonePlaceholder }" />
+        <DsInput v-else v-model="email" size="l" :type="idKind === 'email' ? 'email' : 'text'" autocomplete="email" :placeholder="emailPlaceholder" v-bind="panel ? { label: 'Email', labelPosition: 'above' } : { 'aria-label': emailPlaceholder }" />
       </template>
       <DsInput v-if="cur === 'activation'" v-model="nickname" size="l" label="Никнейм сотрудника" />
-      <DsPasswordField v-if="entry || cur === 'activation' || cur === 'new-password'" v-model="password" size="l" label="" :aria-label="passwordPlaceholder" :placeholder="passwordPlaceholder" :show-requirements="reg || cur === 'new-password'" v-bind="reqProps" />
-      <DsPasswordField v-if="(reg && card) || cur === 'activation' || cur === 'new-password'" v-model="confirm" size="l" label="" :aria-label="confirmPlaceholder" :placeholder="confirmPlaceholder" :show-requirements="false" autocomplete="new-password" />
+      <DsPasswordField v-if="entry || cur === 'activation' || cur === 'new-password'" v-model="password" size="l" :label="panel ? 'Пароль' : ''" :aria-label="panel ? undefined : passwordPlaceholder" :placeholder="passwordPlaceholder" :show-requirements="reg || cur === 'new-password'" v-bind="reqProps" />
+      <DsPasswordField v-if="(reg && card) || cur === 'activation' || cur === 'new-password'" v-model="confirm" size="l" :label="panel ? 'Повторите пароль' : ''" :aria-label="panel ? undefined : confirmPlaceholder" :placeholder="confirmPlaceholder" :show-requirements="false" autocomplete="new-password" />
       <input v-if="cur === 'code'" v-model="code" class="emcd-auth__code" inputmode="numeric" autocomplete="one-time-code" :maxlength="codeLength" :size="codeLength" :aria-label="titleText" :aria-invalid="state === 'error' || undefined" />
       <div v-if="(!card && showForgotBtn) || showPromo || (cur === 'code' && showPaste)" class="emcd-auth__links">
         <DsButton v-if="!card && showForgotBtn" type="link" size="l" class="emcd-btn--xl" :label="forgotLabel" @click="forgot($event)" />
@@ -177,7 +178,7 @@ const keepOld = computed(() => card.value && reset.value && legacyApi.value);
       <template v-if="providers">
         <template v-for="(p, i) in providers" :key="i">
           <DsDivider v-if="p === 'divider'" label :label-text="providersDivider" />
-          <DsButton v-else type="tertiary" size="l" :label="p.label" class="emcd-btn--xl emcd-auth__wide" @click="emit('provider', p.id ?? i, $event)" />
+          <DsButton v-else :type="container === 'screen' ? 'secondary' : 'tertiary'" size="l" :label="p.label" class="emcd-btn--xl emcd-auth__wide" @click="emit('provider', p.id ?? i, $event)" />
         </template>
       </template>
       <template v-else>

@@ -644,12 +644,13 @@ function TxMining({ content, label, description, coin, value, ticker, fiat, show
   const payout = content === 'payout';
   const link = payout && (explorerHref || onExplorer) ? h('a', { key: 'x', href: explorerHref, target: explorerHref ? '_blank' : undefined, rel: explorerHref ? 'noopener noreferrer' : undefined,
     className: 'emcd-btn emcd-btn--link emcd-btn--s emcd-tx__explorer', onClick: (e) => { e.stopPropagation(); if (onExplorer) onExplorer(e); } }, h('span', null, explorerLabel), h(Icon, { name: 'arrow-new-tab', size: 'sm' })) : null;
-  // Строка со ссылкой внутри — не <button>: строка div role="button", ссылка — отдельная цель (без вложенных интерактивных элементов)
-  const nested = !!link && !href;
-  const keys = nested && onClick ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick(e); } } : undefined;
-  return h(ListItem, { size: 'm', label: label ?? (payout ? 'Выплата' : 'Начисление'), description, href, as: nested ? 'div' : undefined,
-    role: nested ? 'button' : undefined, tabIndex: nested ? 0 : undefined, onKeyDown: keys,
-    onClick: onClick ?? (href ? undefined : () => {}),
+  // Строка со ссылкой внутри — никогда не <a> / <button> (03.12: и при href): строка div role="link" | "button", ссылка — отдельная цель (без вложенных интерактивных элементов)
+  const nested = !!link;
+  const activate = nested ? (e) => { if (onClick) onClick(e); if (href && !e.defaultPrevented && typeof window !== 'undefined') window.location.assign(href); } : undefined;
+  const keys = nested ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || (!href && e.key === ' '))) { e.preventDefault(); activate(e); } } : undefined;
+  return h(ListItem, { size: 'm', label: label ?? (payout ? 'Выплата' : 'Начисление'), description, href: nested ? undefined : href, as: nested ? 'div' : undefined,
+    role: nested ? (href ? 'link' : 'button') : undefined, tabIndex: nested ? 0 : undefined, onKeyDown: keys,
+    onClick: nested ? activate : onClick ?? (href ? undefined : () => {}),
     className: cx('emcd-tx', 'emcd-tx--' + content, nested && 'emcd-list-item--interactive', className),
     leading: showLeading ? h(Coin, { coin, size: 'xl' }) : undefined,
     trailing: [h(Amount, { key: 'a', size: 'm', sign: payout ? 'none' : 'positive', value, ticker, fiat: payout ? undefined : fiat, showFiat: !payout && fiat != null, align: 'end' }), link], ...rest });
@@ -2037,24 +2038,36 @@ function AccountWidget({ type = 'main', layout = 'compact', label, info, amount,
 }
 
 /** Currency item (draft, виджет) — строка одной монеты (03.12, основной майнинг: Web App «Дашборд» / «Начисления и выплаты», App «Все счета», лента тикеров).
- *  layout: row — строка списка (монета 32, тикер Label/LG + название Body/SM, справа value Label/LG и под ним изменение / ≈ фиат; min size/card/min) | inline — в одну строку (монета 24, зазор 8).
- *  trailing: rate — value + change (Badge Subtle S, тон по знаку: + success, − danger, 0 neutral; changeTone — явно) | balance — value + caption (≈ фиат, text/secondary).
+ *  layout: row — строка списка (монета 32; rate — тикер Label/LG + название Body/SM, справа value Label/LG и Badge изменения; balance — «amount тикер» Label/MD слева, ≈ фиат text/tertiary справа, одна строка; min size/card/min)
+ *  | inline — лента тикеров (плашка surface/level-1, монета 16, тикер Label/MD text/tertiary, value Label/SM, изменение текстом по знаку, period — Badge S «24Ч»; balance — value + caption)
+ *  | account — строка App «Все счета» (amount + тикер / caption ≈ фиат слева, value — курс / изменение текстом справа, шеврон).
+ *  trailing: rate — value + change (тон по знаку: + success, − danger, 0 neutral; changeTone — явно) | balance — сумма + caption (≈ фиат).
  *  Без layout — прежний вид Geometria (монета 40, название, число Heading/XL) до следующего major (NM-10). */
 const CI_TONE = (c) => { const t = String(c ?? '').trim(); return /^[+]/.test(t) ? 'success' : /^[-−–]/.test(t) ? 'danger' : 'neutral'; };
-function CurrencyItem({ coin = 'btc', name, value, ticker, caption, change, changeTone, trailing = 'rate', layout, showName = true, className, ...rest }) {
+function CurrencyItem({ coin = 'btc', name, value, ticker, caption, change, changeTone, trailing = 'rate', layout, showName = true, coinAmount, period = '24Ч', className, ...rest }) {
   if (layout == null) return h('div', { className: cx('emcd-currency-item', className), ...rest },
     h('span', { className: 'emcd-currency-item__title' }, h(Coin, { coin, size: 'xl' }), h('span', { className: 'emcd-currency-item__name' }, name)),
     h('span', { className: 'emcd-currency-item__value' }, value));
+  // 03.12 (вторая правка): row + balance — «сумма тикер» слева и ≈ фиат справа в одну строку (Web App «Начисления»); inline — лента тикеров App (монета 16, тикер text/tertiary, курс, изменение текстом, период «24Ч»);
+  // account — строка App «Все счета» (amount + тикер и caption ≈ фиат слева, курс value и изменение текстом справа, шеврон). coinAmount — баланс в монете (Figma Coin amount; без него — value).
   const rate = trailing !== 'balance';
-  return h('div', { className: cx('emcd-currency-item', 'emcd-currency-item--' + (layout === 'inline' ? 'inline' : 'row'), className), 'data-trailing': rate ? 'rate' : 'balance', ...rest },
-    h('span', { className: 'emcd-currency-item__lead' }, h(Coin, { coin, size: layout === 'inline' ? 'm' : 'l' }),
-      h('span', { className: 'emcd-currency-item__text' },
-        h('span', { className: 'emcd-currency-item__ticker', title: typeof ticker === 'string' ? ticker : undefined }, ticker ?? String(coin).toUpperCase()),
-        showName && name != null && h('span', { className: 'emcd-currency-item__name', title: typeof name === 'string' ? name : undefined }, name))),
-    h('span', { className: 'emcd-currency-item__trailing' },
-      h('span', { className: 'emcd-currency-item__value' }, value),
-      rate ? change != null && h(Badge, { size: 's', tone: changeTone ?? CI_TONE(change), label: change, className: 'emcd-currency-item__change' })
-        : caption != null && h('span', { className: 'emcd-currency-item__caption' }, caption)));
+  const inline = layout === 'inline', account = layout === 'account';
+  const lay = inline ? 'inline' : account ? 'account' : 'row';
+  const tickerEl = h('span', { key: 't', className: 'emcd-currency-item__ticker', title: typeof ticker === 'string' ? ticker : undefined }, ticker ?? String(coin).toUpperCase());
+  const delta = change != null && h('span', { key: 'c', className: cx('emcd-currency-item__delta', 'emcd-currency-item__delta--' + (changeTone ?? CI_TONE(change))) }, change);
+  const amountRow = (!inline && (account || !rate)) && h('span', { className: 'emcd-currency-item__line' }, h('span', { className: 'emcd-currency-item__amount' }, coinAmount ?? value), tickerEl);
+  const lead = h('span', { className: 'emcd-currency-item__lead' }, h(Coin, { coin, size: inline ? 'xs' : 'l' }),
+    h('span', { className: 'emcd-currency-item__text' },
+      amountRow || tickerEl,
+      !inline && !account && rate && showName && name != null && h('span', { className: 'emcd-currency-item__name', title: typeof name === 'string' ? name : undefined }, name),
+      account && caption != null && h('span', { className: 'emcd-currency-item__fiat' }, caption)));
+  const tail = account ? [h('span', { key: 'v', className: 'emcd-currency-item__value' }, value), delta]
+    : inline ? [h('span', { key: 'v', className: 'emcd-currency-item__value' }, value), rate ? delta : caption != null && h('span', { key: 'f', className: 'emcd-currency-item__caption' }, caption), rate && period != null && h(Badge, { key: 'p', size: 's', label: period, className: 'emcd-currency-item__period' })]
+      : rate ? [h('span', { key: 'v', className: 'emcd-currency-item__value' }, value), change != null && h(Badge, { key: 'c', size: 's', tone: changeTone ?? CI_TONE(change), label: change, className: 'emcd-currency-item__change' })]
+        : [caption != null && h('span', { key: 'f', className: 'emcd-currency-item__caption' }, caption)];
+  return h('div', { className: cx('emcd-currency-item', 'emcd-currency-item--' + lay, className), 'data-trailing': rate ? 'rate' : 'balance', ...rest },
+    lead, h('span', { className: 'emcd-currency-item__trailing' }, tail),
+    account && h(Icon, { name: 'chevron-right', size: 'md', className: 'emcd-currency-item__chevron' }));
 }
 
 /** Profile block (draft, виджет; 1:1 по составу Geometria «Profile block») — сводка профиля: Avatar XL + «Логин» (info) + логин Heading/XL; «Верификация личности» — Status M (verification: { tone, label });
@@ -2062,9 +2075,9 @@ function CurrencyItem({ coin = 'btc', name, value, ticker, caption, change, chan
  *  Карточка surface/level-1 + border/subtle, radius/sm, поля 16 · 16 · 20, зазор 24. */
 function ProfileBlock({ login, layout, initials, avatarSrc, showInfo = true, infoLabel = 'Логин для входа', verification = { tone: 'danger', label: 'Не верифицирован' }, verificationLabel = 'Верификация личности',
   showSecurity = false, security, securityLabel = 'Безопасность', lastLogin, lastLoginLabel = 'Последний вход', onLastLogin, showAddress = true, address, addressLabel = 'Ссылка наблюдателя', onCopy, copyLabel = 'Копировать',
-  loginLabel = 'Логин', uuid, showUuid = true, onCopyUuid, copyUuidLabel = 'Копировать UUID', showCurrency = true, currency, currencyLabel = 'Валюта отображения', onCurrency, className, ...rest }) {
+  loginLabel = 'Логин', uuid, showUuid = true, onCopyUuid, copyUuidLabel = 'Копировать UUID', showCurrency = true, currency, currencyLabel = 'Валюта отображения', onCurrency, onEditLogin, editLoginLabel = 'Изменить логин', className, ...rest }) {
   if (layout === 'row' || layout === 'stack') return ProfileBlockLayout({ login, initials, avatarSrc, showInfo, infoLabel, loginLabel, verification, verificationLabel, showSecurity, security, securityLabel, lastLogin, lastLoginLabel, onLastLogin,
-    showAddress, address, addressLabel, onCopy, copyLabel, layout, uuid, showUuid, onCopyUuid, copyUuidLabel, showCurrency, currency, currencyLabel, onCurrency, className, rest });
+    showAddress, address, addressLabel, onCopy, copyLabel, layout, uuid, showUuid, onCopyUuid, copyUuidLabel, showCurrency, currency, currencyLabel, onCurrency, onEditLogin, editLoginLabel, className, rest });
   const lab = (t, chevron, onClick) => h(onClick ? 'button' : 'span', { type: onClick ? 'button' : undefined, onClick, className: 'emcd-profile__label-row' }, h('span', { className: 'emcd-profile__label' }, t), chevron && h(Icon, { name: 'chevron-right', size: 'sm', className: 'emcd-profile__chevron' }));
   return h('section', { className: cx('emcd-profile', className), ...rest },
     h('div', { className: 'emcd-profile__user' }, h(Avatar, { size: 'xl', name: login, initials, src: avatarSrc }),
@@ -2078,10 +2091,10 @@ function ProfileBlock({ login, layout, initials, avatarSrc, showInfo = true, inf
 }
 
 /** Profile block, Layout Row | Stack (03.12, 1:1 по Web App «Профиль»: Web — в ряд, mobile web — строками). Только при заданном `layout`; без него — прежний вид.
- *  Шапка: Avatar XL + «Логин» ⓘ + логин, UUID с копированием (showUuid, uuid, onCopyUuid). Ячейки: «Верификация личности» — Badge S (verification), «Безопасность» › — Badge S (security, по умолчанию { danger, «Низкая» }),
+ *  Шапка: Avatar XL + «Логин» ⓘ + логин и ✎ (onEditLogin, editLoginLabel — Icon button Link S), UUID с копированием (showUuid, uuid, onCopyUuid). Ячейки: «Верификация личности» — Badge S (verification), «Безопасность» › — Badge S (security, по умолчанию { danger, «Низкая» }),
  *  «Валюта отображения» › (showCurrency, currency: { symbol, label }, onCurrency), «Последний вход» › (lastLogin, onLastLogin). Row — ячейки в ряд, шеврон у подписи; Stack — строки через Divider, шеврон справа. */
 function ProfileBlockLayout({ login, initials, avatarSrc, showInfo, infoLabel, loginLabel, verification, verificationLabel, showSecurity, security, securityLabel, lastLogin, lastLoginLabel, onLastLogin,
-  showAddress, address, addressLabel, onCopy, copyLabel, layout, uuid, showUuid, onCopyUuid, copyUuidLabel, showCurrency, currency, currencyLabel, onCurrency, className, rest }) {
+  showAddress, address, addressLabel, onCopy, copyLabel, layout, uuid, showUuid, onCopyUuid, copyUuidLabel, showCurrency, currency, currencyLabel, onCurrency, onEditLogin, editLoginLabel, className, rest }) {
   const sec = security ?? { tone: 'danger', label: 'Низкая' };
   const cell = (key, label, value, onClick, chevron = true) => {
     const body = h('span', { className: 'emcd-profile__body' },
@@ -2094,11 +2107,14 @@ function ProfileBlockLayout({ login, initials, avatarSrc, showInfo, infoLabel, l
     h('div', { className: 'emcd-profile__head' },
       h('div', { className: 'emcd-profile__user' }, h(Avatar, { size: 'xl', name: login, initials, src: avatarSrc }),
         h('div', { className: 'emcd-profile__login' }, h('span', { className: 'emcd-profile__label-row' }, h('span', { className: 'emcd-profile__label' }, loginLabel), showInfo && h('span', { role: 'img', 'aria-label': infoLabel, title: infoLabel, className: 'emcd-profile__info' }, h(Icon, { name: 'info', size: 'sm' }))),
-          h('span', { className: 'emcd-profile__name' }, login))),
+          h('span', { className: 'emcd-profile__name-row' }, h('span', { className: 'emcd-profile__name' }, login),
+            onEditLogin && h(IconButton, { type: 'link', size: 's', label: editLoginLabel, icon: h(Icon, { name: 'edit', size: 'sm' }), onClick: onEditLogin, className: 'emcd-profile__edit' })))),
       showUuid && uuid != null && h('div', { className: 'emcd-profile__uuid' }, h('span', { className: 'emcd-profile__uuid-text' }, `UUID ${uuid}`),
         h(IconButton, { type: 'link', size: 's', label: copyUuidLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopyUuid }))),
     h('div', { className: 'emcd-profile__facts' },
-      cell('verification', verificationLabel, h(Badge, { size: 's', tone: verification.tone === 'info' ? 'accent' : verification.tone, label: verification.label }), null, false),
+      // 03.12 (вторая правка, 1:1 Web App «Профиль»): верификация — нейтральная плашка Badge S с точкой статуса («● Не верифицирован»); цвет точки — verification.tone
+      cell('verification', verificationLabel, h(Badge, { size: 's', tone: 'neutral', label: verification.label, className: 'emcd-profile__verification',
+        icon: h('span', { className: cx('emcd-profile__dot', 'emcd-profile__dot--' + (verification.tone ?? 'danger')), 'aria-hidden': true }) }), null, false),
       showSecurity && cell('security', securityLabel, h(Badge, { size: 's', tone: sec.tone ?? 'danger', label: sec.label }), sec.onClick),
       showCurrency && currency && cell('currency', currencyLabel, h('span', { className: 'emcd-profile__currency' }, h(Avatar, { size: 'xs', initials: currency.symbol, name: currency.label }), h('span', { className: 'emcd-profile__value' }, currency.label)), onCurrency),
       lastLogin != null && cell('last-login', lastLoginLabel, h('span', { className: 'emcd-profile__value' }, lastLogin), onLastLogin)),
@@ -2113,7 +2129,7 @@ function ProfileBlockLayout({ login, initials, avatarSrc, showInfo, infoLabel, l
  *  step: welcome | sign-in | registration | activation | reset-request | new-password | code (управляемый: step + onStepChange; type / onTypeChange — прежние имена, reset-password = reset-request).
  *  switch: tabs (Segmented вверху; по умолчанию) | link («Еще нет аккаунта? Создайте») | none — только на шагах sign-in и registration.
  *  state: default | error — error (текст) — общая ошибка над кнопкой (role=alert); ошибки полей — через phoneProps / emailProps / passwordProps … (state, error).
- *  providers: [{ id, label, icon, onClick }] — слот Providers (порядок задаёт продукт; Divider «или» — providersDivider); без него — прежняя кнопка externalLabel.
+ *  providers: [{ id, label, icon, onClick }] — слот Providers (порядок задаёт продукт; Divider «или» — providersDivider); без него — прежняя кнопка externalLabel. Screen — кнопки Secondary (App «Привет, майнер», 03.12), Card / Panel — Tertiary.
  *  Булевы как в Figma: showProviders (= showExternalLogin), showForgot, showPromoCode, showLegalNote, showSupportLink, showOrgId, showPaste, showResend. */
 const AUTH_TITLE = { welcome: 'Привет, майнер', 'sign-in': 'Войти в аккаунт', registration: 'Создание аккаунта', activation: 'Активация аккаунта', 'reset-request': 'Восстановление пароля', 'new-password': 'Введите новый пароль', code: 'Введите код из Google Authenticator' };
 const AUTH_DESC = { welcome: 'Создай аккаунт или авторизуйся', activation: 'Проверьте данные и придумайте пароль для входа', 'reset-request': 'Введите ваш адрес почты, на который мы отправим ссылку для сброса пароля', code: 'Чтобы войти в систему' };
@@ -2148,11 +2164,13 @@ function AuthorizationWidget({ container = 'card', step, defaultStep, onStepChan
   const provOn = (showProviders ?? showExternalLogin) && (entry || cur === 'welcome') && !b2b;
   const idKind = identifier ?? (legacy ? 'phone' : 'email');
   const submit = submitLabel ?? AUTH_SUBMIT[cur];
-  const field = (placeholder, inputType, autoComplete, extra) => h(Input, { size: 'l', placeholder, 'aria-label': placeholder, type: inputType, autoComplete, ...extra });
-  const pass = (placeholder, req, extra) => h(PasswordField, { size: 'l', label: null, placeholder, 'aria-label': placeholder, showRequirements: req, requirements, ...extra });
+  // 03.12 (вторая правка): Panel — подписи всех полей формы над полем (Web App, одна подпись в форме): Email / Телефон, Пароль, Повторите пароль
+  const panelLabel = (t) => (container === 'panel' ? { label: t, labelPosition: 'above' } : {});
+  const field = (placeholder, inputType, autoComplete, extra) => h(Input, { size: 'l', placeholder, 'aria-label': container === 'panel' ? undefined : placeholder, type: inputType, autoComplete, ...panelLabel(inputType === 'tel' ? 'Телефон' : 'Email'), ...extra });
+  const pass = (placeholder, req, extra) => h(PasswordField, { size: 'l', label: container === 'panel' ? (extra && extra.autoComplete === 'new-password' && !req ? 'Повторите пароль' : 'Пароль') : null, placeholder, 'aria-label': container === 'panel' ? undefined : placeholder, showRequirements: req, requirements, ...extra });
   const providerList = provOn && (providers
     ? providers.map((p, i) => (p === 'divider' ? h(Divider, { key: 'd' + i, label: true, labelText: providersDivider })
-      : h(Button, { key: p.id ?? i, type: 'tertiary', size: 'l', label: p.label, iconLeft: p.icon, onClick: p.onClick, className: 'emcd-btn--xl emcd-auth__wide' })))
+      : h(Button, { key: p.id ?? i, type: container === 'screen' ? 'secondary' : 'tertiary', size: 'l', label: p.label, iconLeft: p.icon, onClick: p.onClick, className: 'emcd-btn--xl emcd-auth__wide' })))
     : [h(Divider, { key: 'd', label: true, labelText: dividerLabel }), h(Button, { key: 'x', type: 'tertiary', size: 'l', label: externalLabel, onClick: onExternalLogin, className: 'emcd-btn--xl emcd-auth__wide' })]);
   const forgot = cur === 'sign-in' && !b2b && showForgot && h(Button, { key: 'f', type: 'link', size: 'l', className: 'emcd-btn--xl', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur(legacyApi ? 'reset-password' : 'reset-request', e); } });
   const back = (reset || cur === 'new-password' || (cur === 'code' && container === 'screen'))

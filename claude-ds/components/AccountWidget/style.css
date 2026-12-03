@@ -60,6 +60,14 @@
 .emcd-account__sep { flex: none; width: 1px; height: 14px; background: var(--border-subtle); }
 .emcd-account--web .emcd-account__row { flex: none; }
 .emcd-account--web .emcd-account__row-label { flex: 0 1 auto; max-width: 160px; }
+/* 03.12 (вторая правка): Web — от min size/modal/md 560 до всей ширины контента: верх space-between с переносом (кнопки под суммой на узкой ширине), кнопки не уже size/field/max 480, подсчета тоже переносятся */
+.emcd-account--web { min-width: var(--size-modal-md, 560px); }
+.emcd-account--web .emcd-account__top { flex-wrap: wrap; justify-content: space-between; row-gap: var(--space-16, 16px); }
+.emcd-account--web .emcd-account__lead { flex: 0 1 auto; }
+.emcd-account--web .emcd-account__buttons { flex: 1 1 var(--size-field-max, 480px); flex-wrap: wrap; justify-content: flex-end; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__button-group { flex-wrap: wrap; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__strip { flex-wrap: wrap; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__accounts { flex: 1 1 auto; flex-wrap: wrap; row-gap: var(--space-8, 8px); }
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */

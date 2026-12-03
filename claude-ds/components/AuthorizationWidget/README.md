@@ -16,7 +16,7 @@
 
 ## 03.12 — оси Container × Step × Switch × State (добавлено, прежний API без изменений)
 
-**Container:** `card` (по умолчанию; WL, Geometria Web, Мониторинг) · `panel` (правая панель split 585, без фона — Web App, Mining US) · `screen` (полный экран 375, кнопка внизу — App, mobile) · `bare` (только содержимое, ширина 400 — тело Modal / Sheet для 2FA и SMS).
+**Container:** `card` (по умолчанию; WL, Geometria Web, Мониторинг) · `panel` (правая панель split 585, без фона — Web App, Mining US) · `screen` (полный экран 375, кнопка внизу — App, mobile; кнопки провайдеров — Secondary, Welcome 1:1 App: Apple, Google, Телеграм, телефон, «или», email — порядок задаёт `providers`) · `bare` (только содержимое, ширина 400 — тело Modal / Sheet для 2FA и SMS).
 **Step:** `welcome` · `sign-in` · `registration` · `activation` · `reset-request` (= прежний `reset-password`) · `new-password` · `code`. Есть только пары из продуктов: card × sign-in, registration, activation, reset-request, new-password, code; panel × welcome, sign-in, registration, reset-request, new-password; screen × welcome, sign-in, registration, reset-request, new-password, code; bare × code.
 **Switch:** `tabs` (по умолчанию) · `link` («Еще нет аккаунта? Создайте») · `none` — только на sign-in и registration.
 **State:** `default` · `error` — `error` (текст) над кнопкой, `role=alert`; ошибки полей — через `*Props` (`state`, `error`). Toast — только сеть и сервер.

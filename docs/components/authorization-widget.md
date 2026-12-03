@@ -24,9 +24,10 @@
 - spacer (Screen)
 - actions (submit · resend)
 - providers row (слот Providers)
+- forgot after row (Card · Sign in · Tabs — «Забыли пароль?» после кнопок)
 - footer (legal · support)
 - Слои с токенами: `back`, `close`, `header`, `tabs`, `title`, `description`, `switch`, `switch text`, `switch link`, `form`, `org id`, `identifier`, `nickname`, `password`, `password confirm`, `code`, `links`, `forgot`, `promo code`, `paste`, `error`, `actions`, `submit`, `resend`, `Providers`, `or`, `provider`, `footer`, `legal`, `support`.
-- Вложено: `Icon button` ×72, `Segmented` ×36, `Button` ×288, `Input` ×108, `Password field` ×72, `Code input` ×36, `Divider` ×27.
+- Вложено: `Icon button` ×72, `Segmented` ×36, `Button` ×326, `Input` ×108, `Password field` ×72, `Code input` ×36, `Divider` ×28.
 - Служебные слои (вариантов из 36): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -103,9 +104,9 @@
 - `resend`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - `Providers`: интервал `space/12`.
 - `or`: интервал `space/12`.
-- `provider`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`; обводка `control/border/default`; толщина обводки `border/width/default`.
+- `provider`: заливка / цвет `action/secondary/default`, `action/tertiary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`; обводка `control/border/default`; толщина обводки `border/width/default`.
 - `footer`: интервал `space/8`.
-- `legal`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
+- `legal`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`; textRangeFills `action/primary/default`, `text/tertiary`.
 - `support`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - Min / max корня: minWidth 280 size/card/min, minHeight 812 числом.
 - Значений без переменной: 34 (напр. `(root):w=480`, `(root):w=585`, `(root):w=375`).
@@ -116,7 +117,7 @@
 ## 12. Figma projection
 - Набор `Authorization widget`, вариантов 36 из 168; оси: Container, Step, Switch, State.
 - Борда: «Authorization widget — борда · шаблон v3», разделов 11.
-- Описание: 3098 знаков, разделы: Status: Level: Источник (03. Container: Step: State: Свойства: Когда использовать: Когда нет: Правила: A11y: Отличия от legacy:
+- Описание: 3517 знаков, разделы: Status: Level: Источник (03. Container: Step: State: Свойства: Когда использовать: Когда нет: Состав (03. Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`AuthorizationWidget`), Vue `packages/vue/src/DsAuthorizationWidget.vue`, CSS `claude-ds/components/AuthorizationWidget/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
