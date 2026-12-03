@@ -6,6 +6,7 @@
 
 - **Основное место — VPS** `user@<VPS>` (адрес в `docs/private/LINKS.md`), репо **`/srv/emcd-design-tokens`** (владелец — отдельный пользователь (не root), не root; node 22, сборка воспроизводится 1:1). Claude Code + Remote Control «emcd-ds-vps» → приложение Claude (вкладка Code) и claude.ai/code с любого устройства.
   - Сервис пользователя systemd `~/.config/systemd/user/emcd-ds-vps.service`: linger включён — стартует при загрузке VPS, перезапускается при падении, перед стартом делает `git pull --ff-only`.
+  - 03.12 обрыв: OOM убил дочерний процесс (параллельные агенты + Chromium на 4 ГБ) → systemd погасил весь сервис → 50 мин рестартов с «claude: command not found» (ссылка `~/.local/bin/claude` пропала на время). Исправлено drop-in `~/.config/systemd/user/emcd-ds-vps.service.d/20-resilient.conf`: `OOMPolicy=continue` (смерть дочернего процесса не гасит сервис), без лимита рестартов, `RestartSec=5`, запуск через `~/.local/share/emcd-ds/run-rc.sh` (находит claude и без ссылки, ждёт до 5 мин). Откат: удалить файл, `systemctl --user daemon-reload`. Правило: на VPS не больше 4 тяжёлых агентов одновременно, Chromium — по одному.
   - Управление (без root и sudo): `ds-claude` — запустить и показать статус · `ds-claude restart` · `ds-claude stop` · `ds-claude logs`.
   - Правила агента — `CLAUDE.md`. Push — deploy key VPS (запись). Figma MCP в сессии подключает Стефан через `/mcp`.
 - **Мак** (`~/Projects/emcd-design-tokens`) — только `git pull`, не второй пишущий клон. claude.ai + Desktop Commander на Маке — запасной путь.
