@@ -1839,9 +1839,12 @@ export interface StatStripProps {
   label?: string;
   className?: string;
 }
-/** Fleet summary (draft, виджет) — три числа + Status bar (statuses) или полоса занятости мощности (capacity). */
+/** Fleet summary (draft, виджет) — три числа + Status bar (statuses, hashrate) или полоса занятости мощности (capacity). */
 export interface FleetSummaryProps {
-  type?: 'statuses' | 'capacity';
+  /** hashrate (03.12) — WL B2B: заголовок «Хешрейт», средний / текущий хешрейт, реджекты + Status bar «Воркеры» из трёх статусов. */
+  type?: 'statuses' | 'capacity' | 'hashrate';
+  /** Заголовок карточки (Label/LG); без него — прежний вид. */
+  title?: ReactNode;
   metrics?: { label: ReactNode; value: ReactNode; unit?: ReactNode }[];
   /** statuses: подпись и сегменты Status bar. */
   caption?: ReactNode;

@@ -1,12 +1,14 @@
 <!-- Fleet summary — сводка парка (draft, виджет; Мониторинг «Главная», 1:1 по составу 02.12): три числа (metrics: [{ label, value, unit }]) и под ними
-     type=statuses — Status bar (caption, segments); type=capacity — полоса занятости (capacity: { caption, used, total, usedLabel, restLabel, usedInfo, restInfo }). -->
+     type=statuses — Status bar (caption, segments); type=capacity — полоса занятости (capacity: { caption, used, total, usedLabel, restLabel, usedInfo, restInfo }).
+     03.12 (только добавлено): type=hashrate — WL B2B «Analytics → Mining»: title + три числа + Status bar «Воркеры» (3 статуса); title — у любого type, без него прежний вид. -->
 <script setup>
 import { computed } from 'vue';
 import DsStatusBar from './DsStatusBar.vue';
 import DsLegendSwatch from './DsLegendSwatch.vue';
 import DsIcon from './DsIcon.vue';
 const props = defineProps({
-  type: { type: String, default: 'statuses' }, // statuses | capacity
+  type: { type: String, default: 'statuses' }, // statuses | capacity | hashrate
+  title: String,
   metrics: { type: Array, default: () => [] },
   caption: String,
   segments: { type: Array, default: () => [] },
@@ -17,7 +19,8 @@ const c = computed(() => ({ caption: 'Мощность', usedLabel: 'Испол�
 const share = computed(() => (Number(c.value.total) > 0 ? Math.min(1, Math.max(0, Number(c.value.used) / Number(c.value.total))) : 0));
 </script>
 <template>
-  <section role="group" :aria-label="label" class="emcd-fleet" :data-type="type">
+  <section role="group" :aria-label="label ?? title" class="emcd-fleet" :data-type="type">
+    <p v-if="title != null" class="emcd-fleet__title">{{ title }}</p>
     <div class="emcd-fleet__metrics">
       <div v-for="(m, i) in metrics.slice(0, 3)" :key="i" class="emcd-fleet__metric">
         <span class="emcd-fleet__label">{{ m.label }}</span>

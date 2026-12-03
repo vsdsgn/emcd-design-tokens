@@ -62,7 +62,7 @@
 | Account widget | Account widget | 6 | RAW: `dot:w=6`, `dot:h=6` |
 | Authorization widget | Authorization widget | 36 | MATRIX: 36 из 168<br>MINMAX: minh=812 |
 | Currency item | Currency item | 4 | — |
-| Fleet summary | Fleet summary | 2 | DESC: нет: Правила:, A11y:<br>RAW: `track:h=16` |
+| Fleet summary | Fleet summary | 3 | DESC: нет: Правила:, A11y:<br>RAW: `track:h=16` |
 | Profile block | Profile block | 2 | — |
 | Stacked bar widget | Bar widget | 1 | DESC: нет: Правила:, A11y: |
 | Stat strip | Stat strip | 1 | DESC: нет: Правила:, A11y: |

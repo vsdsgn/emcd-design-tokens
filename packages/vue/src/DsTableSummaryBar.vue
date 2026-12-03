@@ -1,6 +1,6 @@
 <!-- Table summary bar — итог под таблицей (draft, виджет; Мониторинг «Главная», 1:1 по составу 02.12): label + total слева, статусы — Legend item с маркером Bar статусного цвета и значением.
      statuses: [{ tone: danger | warning | success | neutral, label, value }] (нет значения — «—»).
-     03.12: строка не переносится — лишние статусы (больше maxStatuses) прячутся в «+N» (showMore / more, Figma Show more / More); подпись ≤ 120 «…», число не усекается. -->
+     03.12: строка не переносится — лишние статусы (больше maxStatuses) прячутся в «+N» (showMore / more, Figma Show more / More); подпись ≤ 160 (size/legend-item/max) «…», число не усекается. -->
 <script setup>
 import { computed } from 'vue';
 import DsLegendItem from './DsLegendItem.vue';

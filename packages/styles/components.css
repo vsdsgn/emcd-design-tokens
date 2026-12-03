@@ -2263,6 +2263,9 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-fleet__value { display: inline-flex; align-items: baseline; gap: var(--space-4, 4px); color: var(--text-primary); white-space: nowrap;
   font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
 .emcd-fleet__unit { color: var(--text-tertiary); }
+/* 03.12 — только добавлено: заголовок (Label/LG text/primary) и Type Hashrate (WL B2B, зазор карточки space/20) */
+.emcd-fleet__title { margin: 0; color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-fleet[data-type="hashrate"] { gap: var(--space-20, 20px); }
 .emcd-fleet__capacity { display: flex; flex-direction: column; gap: var(--space-12, 12px); min-width: 0; }
 .emcd-fleet__track { display: flex; height: 16px; border-radius: var(--radius-xs, 4px); background: var(--control-track); overflow: hidden; }
 .emcd-fleet__used { height: 100%; border-radius: var(--radius-xs, 4px); background: var(--data-5); }
@@ -2452,7 +2455,7 @@ button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-fo
 :where(.emcd-fit) .emcd-tsb__total { display: inline-flex; align-items: baseline; gap: var(--space-8, 8px); min-width: 0; flex: 0 1 auto; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 :where(.emcd-fit) .emcd-tsb__statuses { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-12, 12px); min-width: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; }
 :where(.emcd-fit) .emcd-tsb__statuses > li { display: flex; min-width: 0; flex: 0 1 auto; }
-:where(.emcd-fit) .emcd-tsb__label { min-width: 0; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.emcd-fit) .emcd-tsb__label { min-width: 0; max-width: var(--size-legend-item-max, 160px); /* 03.12: было 96 — «Всего устройств» усекалась */ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Text block — 🟠 draft (Figma «🟠 Text block»: Size M · S × Order; 1:1 legacy DS Web baseTextComp / text with description). Заголовок text/primary, описание text/secondary, зазор 2.
    M — Label/LG 16 + Body/MD 14; S — Label/MD 14 + Body/SM 12. Order: Title first | Description first. */

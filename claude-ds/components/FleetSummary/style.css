@@ -9,6 +9,9 @@
 .emcd-fleet__value { display: inline-flex; align-items: baseline; gap: var(--space-4, 4px); color: var(--text-primary); white-space: nowrap;
   font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
 .emcd-fleet__unit { color: var(--text-tertiary); }
+/* 03.12 — только добавлено: заголовок (Label/LG text/primary) и Type Hashrate (WL B2B, зазор карточки space/20) */
+.emcd-fleet__title { margin: 0; color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-fleet[data-type="hashrate"] { gap: var(--space-20, 20px); }
 .emcd-fleet__capacity { display: flex; flex-direction: column; gap: var(--space-12, 12px); min-width: 0; }
 .emcd-fleet__track { display: flex; height: 16px; border-radius: var(--radius-xs, 4px); background: var(--control-track); overflow: hidden; }
 .emcd-fleet__used { height: 100%; border-radius: var(--radius-xs, 4px); background: var(--data-5); }

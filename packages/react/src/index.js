@@ -2209,7 +2209,7 @@ export function AuthorizationWidget({ container = 'card', step, defaultStep, onS
 /** Table summary bar (draft, виджет; Мониторинг «Главная», 1:1 по составу 02.12) — итог под таблицей: слева label (Label/MD text/tertiary) + total, справа статусы — Legend item
  *  с маркером Bar статусного цвета и значением. statuses: [{ tone: 'danger'|'warning'|'success'|'neutral', label, value }] (нет значения — «—»); showStatuses. */
 export function TableSummaryBar({ label = 'Всего устройств', total, statuses = [], showStatuses = true, maxStatuses, showMore, more, moreLabel, className, ...rest }) {
-  // 03.12: строка не переносится — статусы в одну строку, лишние (больше maxStatuses) — «+N» (Figma Show more / More); подпись ≤ 120 «…», число не усекается
+  // 03.12: строка не переносится — статусы в одну строку, лишние (больше maxStatuses) — «+N» (Figma Show more / More); подпись ≤ 160 (size/legend-item/max) «…», число не усекается
   const shown = maxStatuses != null ? statuses.slice(0, Math.max(0, maxStatuses)) : statuses;
   const hidden = statuses.length - shown.length;
   const moreOn = showMore ?? hidden > 0;
@@ -2233,12 +2233,14 @@ export function StatStrip({ stats = [], showCaptions = true, showDivider = true,
 
 /** Fleet summary (draft, виджет; Мониторинг «Главная» — «Устройства» и «Мощность», 1:1 по составу 02.12). Три числа в ряд (metrics: [{ label, value, unit }]: Label/MD text/tertiary,
  *  Heading/XL, единица text/tertiary) и под ними: type='statuses' — Status bar (caption, segments — как у StatusBar); type='capacity' — полоса занятости (control/track + used data/5,
- *  radius/xs, высота 16): capacity = { caption: 'Мощность', used, total, usedLabel, restLabel, usedInfo, restInfo } — легенда «Используемая / Остаток» с «i» (пояснение в title). */
-export function FleetSummary({ type = 'statuses', metrics = [], caption, segments = [], capacity = {}, label, className, ...rest }) {
+ *  radius/xs, высота 16): capacity = { caption: 'Мощность', used, total, usedLabel, restLabel, usedInfo, restInfo } — легенда «Используемая / Остаток» с «i» (пояснение в title).
+ *  03.12 (только добавлено): type='hashrate' — WL B2B «Analytics → Mining» (карточка «Hashrates»): title (Label/LG text/primary) + три числа + Status bar «Воркеры» из трёх статусов; title — у любого type, без него прежний вид. */
+export function FleetSummary({ type = 'statuses', title, metrics = [], caption, segments = [], capacity = {}, label, className, ...rest }) {
   const c = { caption: 'Мощность', usedLabel: 'Используемая', restLabel: 'Остаток', ...capacity };
   const share = Number(c.total) > 0 ? Math.min(1, Math.max(0, Number(c.used) / Number(c.total))) : 0;
   const info = (text, k) => h('span', { key: k, className: 'emcd-fleet__info', role: 'img', 'aria-label': text || 'Пояснение', title: text || undefined }, h(Icon, { name: 'info', size: 'sm' }));
-  return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-fleet', className), 'data-type': type, ...rest },
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-fleet', className), 'data-type': type, ...rest },
+    title != null && h('p', { className: 'emcd-fleet__title' }, title),
     h('div', { className: 'emcd-fleet__metrics' }, metrics.slice(0, 3).map((m, i) => h('div', { key: i, className: 'emcd-fleet__metric' },
       h('span', { className: 'emcd-fleet__label' }, m.label),
       h('span', { className: 'emcd-fleet__value' }, m.value, m.unit != null && h('span', { className: 'emcd-fleet__unit' }, m.unit))))),

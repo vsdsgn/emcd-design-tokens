@@ -9,15 +9,20 @@
 - Figma: Components, страница «Fleet summary» (`2774:968`), набор `2774:1053`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
-- Не описано.
-- Когда использовать: не описано
-- Когда нет: не описано
-- Правило выбора варианта: не описано — заполнить при переводе в beta.
+- Сводка парка устройств или воркеров: три числа в ряд и под ними полоса — Type Statuses (Status bar по статусам), Capacity (занятость мощности), Hashrate (заголовок «Хешрейт», средний / текущий хешрейт, реджекты и Status bar «Воркеры» из трёх статусов — WL B2B, 03.12).
+- Когда использовать: сводка парка на дашборде: Мониторинг «Главная» (Statuses, Capacity), WL B2B «Analytics → Mining» (Hashrate).
+- Когда нет: числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Stat card Tone / Status summary.
+- Правило выбора варианта:
+  - Type — по содержанию: Statuses — устройства по статусам, Capacity — мощность, Hashrate — хешрейт и воркеры (3 статуса: Активные / Нестабильные / Отключенные, без «Выкл»)
+- Не делаем: Gauge; второй способ показать хешрейт с воркерами (в основном майнинге — Stat card Tone / строки App)
 
 ## 3. Anatomy
-- Слои с токенами: `metrics`, `metric`, `label`, `value`, `status bar`, `unit`, `capacity bar`, `caption`, `track`, `used`, `legend`, `item · Используемая`, `marker`, `icon/info-tooltip`, `item · Остаток`.
-- Вложено: `Status bar` ×1, `Marker` ×2, иконки ×2.
-- Служебные слои (вариантов из 2): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- title (только Hashrate)
+- metrics (metric ×3: label · value — value · unit)
+- status bar (Status bar) или capacity bar (caption · track — used · legend)
+- Слои с токенами: `metrics`, `metric`, `label`, `value`, `status bar`, `unit`, `capacity bar`, `caption`, `track`, `used`, `legend`, `item · Используемая`, `marker`, `icon/info-tooltip`, `item · Остаток`, `title`.
+- Вложено: `Status bar` ×2, `Marker` ×2, иконки ×2.
+- Служебные слои (вариантов из 3): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Оси State нет.
@@ -27,31 +32,31 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Statuses · Capacity | Statuses |
+| Type | Statuses · Capacity · Hashrate | Statuses |
 
-Матрица полная: 2 вариантов.
+Матрица полная: 3 вариантов.
 
 ## 6. Content / slots
-- Label и Caption — одна строка, «…» (03.12)
-- Value — число, одна строка, не усекается: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать
+- Title, Label и Caption — одна строка, «…» (03.12)
+- Value и Unit — число, одна строка, HUG с minWidth, не усекаются: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать
 - подписи легенды — до 160 (`size/legend-item/max`), «…»; min ширины — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
 
 ## 8. Behavior
-- Не описано: заполнить при переводе в beta.
+- порядок статусов в легенде — по Status bar (Сбой → Норма), не по продукту
 
 ## 9. Accessibility
-- Не описано: заполнить при переводе в beta.
+- карточка — group с именем; числа читаются с единицей; статусы и легенда — текстом, не только цветом; «i» — подсказка с aria-label.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/40`; мин. ширина `size/card/min`; отступы `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`, `space/40`; мин. ширина `size/card/min`; отступы `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `metrics`: интервал `space/16`.
 - `metric`: интервал `space/8`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`; интервал `space/4`.
-- `status bar`: интервал `space/12`.
+- `status bar`: интервал `space/12`; мин. ширина `size/card/min`.
 - `unit`: заливка / цвет `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`.
 - `capacity bar`: интервал `space/12`.
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
@@ -62,22 +67,23 @@
 - `marker`: высота `size/dot/md`, `size/legend-swatch`; ширина `size/dot/md`, `size/legend-swatch`.
 - `icon/info-tooltip`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `item · Остаток`: интервал `space/6`; maxw `size/legend-item/max`.
+- `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 3 (напр. `(root):w=540`, `track:h=16`).
+- Значений без переменной: 4 (напр. `(root):w=540`, `track:h=16`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Fleet summary`, вариантов 2 из 2; оси: Type.
-- Борда: «Fleet summary — борда · шаблон v3», разделов 6.
-- Описание: 905 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
+- Набор `Fleet summary`, вариантов 3 из 3; оси: Type.
+- Борда: «Fleet summary — борда · шаблон v3», разделов 11.
+- Описание: 1184 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsFleetSummary>`; Flutter: `DsFleetSummary`.
-- Props: `type`: statuses | capacity.
+- Props: `type`: statuses | capacity | hashrate.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
@@ -86,4 +92,4 @@
   - RAW: `track:h=16`
 
 ## 15. Migration
-- Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах
+- Legacy: Мониторинг «Главная» 18311:254861 (Statuses, Capacity); WL B2B «Analytics» 7479:120012 (Hashrate)

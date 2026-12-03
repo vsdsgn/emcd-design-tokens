@@ -58,6 +58,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Код: `content`, `explorerHref`, `explorerLabel`, `onExplorer` только добавлены; без `content` — прежний вид (Wallet); умолчания — NM-12. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).
 - Дальше по плану P2: Profile block, Fleet summary / Table summary bar, Stacked bar deprecated.
 
+## 03.12 — Fleet summary / Table summary bar по решению 03.12 (P2, шаг 7)
+- Figma: Fleet summary (`2774:1053`) — Type=Hashrate 1:1 WL B2B «Analytics → Mining» («Хешрейт», средний / текущий хешрейт, реджекты, Status bar «Воркеры» из 3 статусов); Table summary bar (`2770:13`) — подпись ≤ 160, «Всего устройств» не усекается. Борды v3 `3005:973`, `3006:3224`, стенды 560 поправлены руками. Ворота: lint-lite 0 / 0 / 0 / 0 (noWidthLimit Fleet 9 → 0), симметрия Hashrate ↔ Statuses — +`title`, +`value/unit` (по оси Type состав и должен различаться), стенд 560 без вылезания, `contracts:check` и api-diff — 0 ломающих.
+- Код: `type: 'hashrate'`, `title` только добавлены; Table summary bar — `max-width` подписи по токену. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).
+- Дальше по плану P2: Stacked bar deprecated (шаг 8), итог (шаг 9).
+
 ## 03.12 — Profile block по решению 03.12 (P2, шаг 6)
 - Figma: набор `Profile block` (`2995:1584`) — Layout Stack | Row, 1:1 Web App «Профиль» (Web в ряд, mobile web строками); Badge S вместо Status, «Низкая», Show security вкл.; новые UUID и «Валюта отображения». Борда v3 `2998:1382`. Ворота: lint-lite 0 (noTruncate / noTruncateNested / defaultNotM / noWidthLimit), симметрия 2 / 2 (49 путей, 0 расхождений), 9 свойств × 2 / 2, стенд 560 без вылезания, `contracts:check` и api-diff — 0 ломающих.
 - Код: новые props только добавлены; без `layout` — прежний вид; умолчания `layout` / `showSecurity` — NM-13. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).

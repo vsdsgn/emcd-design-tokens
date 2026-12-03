@@ -24,7 +24,7 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1961,
+  "variants": 1962,
   "incompleteMatrix": 28,
   "propsNotBoundEverywhere": 24,
   "rawMinMax": 2,
@@ -19143,12 +19143,16 @@
    "boards": [
     {
      "name": "Table summary bar — борда · шаблон v3",
-     "id": "2929:485",
+     "id": "3006:3224",
      "v3": true,
      "sections": [
+      "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
+      "10 · Доступность",
       "11 · Код и токены",
       "12 · Локали и RTL",
       "— · Не собрано в этой версии"
@@ -19156,13 +19160,9 @@
     }
    ],
    "boardMissing": [
-    "01",
     "04",
     "05",
-    "07",
-    "08",
-    "09",
-    "10"
+    "07"
    ],
    "sets": [
     {
@@ -19262,7 +19262,7 @@
        "lineHeight:type/label/md/line-height"
       ],
       "statuses": [
-       "gap:space/20"
+       "gap:space/12"
       ],
       "status · Сбой": [
        "gap:space/6",
@@ -19440,26 +19440,26 @@
    "boards": [
     {
      "name": "Fleet summary — борда · шаблон v3",
-     "id": "2821:35921",
+     "id": "3005:973",
      "v3": true,
      "sections": [
+      "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "04 · Варианты облика",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
+      "10 · Доступность",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
    ],
    "boardMissing": [
-    "01",
     "05",
-    "07",
-    "08",
-    "09",
-    "10",
-    "12"
+    "07"
    ],
    "sets": [
     {
@@ -19467,7 +19467,7 @@
      "id": "2774:1053",
      "type": "SET",
      "status": "draft",
-     "descLen": 905,
+     "descLen": 1184,
      "descHeads": [
       "Status:",
       "Level:",
@@ -19479,14 +19479,18 @@
      "axes": {
       "Type": [
        "Statuses",
-       "Capacity"
+       "Capacity",
+       "Hashrate"
       ]
      },
-     "variants": 2,
-     "full": 2,
+     "defaultVariant": {
+      "Type": "Statuses"
+     },
+     "variants": 3,
+     "full": 3,
      "props": [],
      "nested": {
-      "Status bar": 1,
+      "Status bar": 2,
       "Marker": 2,
       "(icons)": 2
      },
@@ -19500,7 +19504,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 3,
+     "rawCount": 4,
      "raw": [
       "(root):w=540",
       "track:h=16"
@@ -19508,6 +19512,7 @@
      "tokens": {
       "(root)": [
        "f:surface/level-1",
+       "gap:space/20",
        "gap:space/40",
        "minw:size/card/min",
        "p:space/20",
@@ -19539,7 +19544,8 @@
        "lineHeight:type/heading/xl/line-height"
       ],
       "status bar": [
-       "gap:space/12"
+       "gap:space/12",
+       "minw:size/card/min"
       ],
       "unit": [
        "f:text/tertiary",
@@ -19586,12 +19592,16 @@
       "item · Остаток": [
        "gap:space/6",
        "maxw:size/legend-item/max"
+      ],
+      "title": [
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Statuses"
-     }
+     "statusFirstLine": true
     }
    ]
   }
