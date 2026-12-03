@@ -2056,9 +2056,11 @@ export function CurrencyItem({ coin = 'btc', name, value, ticker, caption, chang
 /** Profile block (draft, виджет; 1:1 по составу Geometria «Profile block») — сводка профиля: Avatar XL + «Логин» (info) + логин Heading/XL; «Верификация личности» — Status M (verification: { tone, label });
  *  showSecurity + security: { tone, label, onClick } — Badge M; «Последний вход» (lastLogin, onLastLogin); showAddress + address — ссылка наблюдателя: Input L Read-only + «копировать» (onCopy).
  *  Карточка surface/level-1 + border/subtle, radius/sm, поля 16 · 16 · 20, зазор 24. */
-export function ProfileBlock({ login, initials, avatarSrc, showInfo = true, infoLabel = 'Логин для входа', verification = { tone: 'danger', label: 'Не верифицирован' }, verificationLabel = 'Верификация личности',
+export function ProfileBlock({ login, layout, initials, avatarSrc, showInfo = true, infoLabel = 'Логин для входа', verification = { tone: 'danger', label: 'Не верифицирован' }, verificationLabel = 'Верификация личности',
   showSecurity = false, security, securityLabel = 'Безопасность', lastLogin, lastLoginLabel = 'Последний вход', onLastLogin, showAddress = true, address, addressLabel = 'Ссылка наблюдателя', onCopy, copyLabel = 'Копировать',
-  loginLabel = 'Логин', className, ...rest }) {
+  loginLabel = 'Логин', uuid, showUuid = true, onCopyUuid, copyUuidLabel = 'Копировать UUID', showCurrency = true, currency, currencyLabel = 'Валюта отображения', onCurrency, className, ...rest }) {
+  if (layout === 'row' || layout === 'stack') return ProfileBlockLayout({ login, initials, avatarSrc, showInfo, infoLabel, loginLabel, verification, verificationLabel, showSecurity, security, securityLabel, lastLogin, lastLoginLabel, onLastLogin,
+    showAddress, address, addressLabel, onCopy, copyLabel, layout, uuid, showUuid, onCopyUuid, copyUuidLabel, showCurrency, currency, currencyLabel, onCurrency, className, rest });
   const lab = (t, chevron, onClick) => h(onClick ? 'button' : 'span', { type: onClick ? 'button' : undefined, onClick, className: 'emcd-profile__label-row' }, h('span', { className: 'emcd-profile__label' }, t), chevron && h(Icon, { name: 'chevron-right', size: 'sm', className: 'emcd-profile__chevron' }));
   return h('section', { className: cx('emcd-profile', className), ...rest },
     h('div', { className: 'emcd-profile__user' }, h(Avatar, { size: 'xl', name: login, initials, src: avatarSrc }),
@@ -2067,6 +2069,35 @@ export function ProfileBlock({ login, initials, avatarSrc, showInfo = true, info
     h('div', { className: 'emcd-profile__section' }, lab(verificationLabel), h(Status, { size: 'm', tone: verification.tone, label: verification.label })),
     showSecurity && security && h('div', { className: 'emcd-profile__section' }, lab(securityLabel, true, security.onClick), h(Badge, { size: 'm', tone: security.tone ?? 'danger', label: security.label })),
     lastLogin != null && h('div', { className: 'emcd-profile__section' }, lab(lastLoginLabel, true, onLastLogin), h('span', { className: 'emcd-profile__value' }, lastLogin)),
+    showAddress && address != null && h(Input, { size: 'l', labelPosition: 'above', state: 'readonly', label: addressLabel, value: address, readOnly: true,
+      trailing: h(IconButton, { type: 'link', size: 's', label: copyLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopy }) }));
+}
+
+/** Profile block, Layout Row | Stack (03.12, 1:1 по Web App «Профиль»: Web — в ряд, mobile web — строками). Только при заданном `layout`; без него — прежний вид.
+ *  Шапка: Avatar XL + «Логин» ⓘ + логин, UUID с копированием (showUuid, uuid, onCopyUuid). Ячейки: «Верификация личности» — Badge S (verification), «Безопасность» › — Badge S (security, по умолчанию { danger, «Низкая» }),
+ *  «Валюта отображения» › (showCurrency, currency: { symbol, label }, onCurrency), «Последний вход» › (lastLogin, onLastLogin). Row — ячейки в ряд, шеврон у подписи; Stack — строки через Divider, шеврон справа. */
+function ProfileBlockLayout({ login, initials, avatarSrc, showInfo, infoLabel, loginLabel, verification, verificationLabel, showSecurity, security, securityLabel, lastLogin, lastLoginLabel, onLastLogin,
+  showAddress, address, addressLabel, onCopy, copyLabel, layout, uuid, showUuid, onCopyUuid, copyUuidLabel, showCurrency, currency, currencyLabel, onCurrency, className, rest }) {
+  const sec = security ?? { tone: 'danger', label: 'Низкая' };
+  const cell = (key, label, value, onClick, chevron = true) => {
+    const body = h('span', { className: 'emcd-profile__body' },
+      h('span', { className: 'emcd-profile__label-row' }, h('span', { className: 'emcd-profile__label' }, label), chevron && h(Icon, { name: 'chevron-right', size: 'sm', className: 'emcd-profile__chevron emcd-profile__chevron--inline' })),
+      value);
+    const end = chevron && h(Icon, { name: 'chevron-right', size: 'lg', className: 'emcd-profile__chevron emcd-profile__chevron--end' });
+    return h('div', { key, className: 'emcd-profile__cell' }, onClick ? h('button', { type: 'button', className: 'emcd-profile__row', onClick }, body, end) : h('div', { className: 'emcd-profile__row' }, body, end));
+  };
+  return h('section', { className: cx('emcd-profile', `emcd-profile--${layout}`, className), ...rest },
+    h('div', { className: 'emcd-profile__head' },
+      h('div', { className: 'emcd-profile__user' }, h(Avatar, { size: 'xl', name: login, initials, src: avatarSrc }),
+        h('div', { className: 'emcd-profile__login' }, h('span', { className: 'emcd-profile__label-row' }, h('span', { className: 'emcd-profile__label' }, loginLabel), showInfo && h('span', { role: 'img', 'aria-label': infoLabel, title: infoLabel, className: 'emcd-profile__info' }, h(Icon, { name: 'info', size: 'sm' }))),
+          h('span', { className: 'emcd-profile__name' }, login))),
+      showUuid && uuid != null && h('div', { className: 'emcd-profile__uuid' }, h('span', { className: 'emcd-profile__uuid-text' }, `UUID ${uuid}`),
+        h(IconButton, { type: 'link', size: 's', label: copyUuidLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopyUuid }))),
+    h('div', { className: 'emcd-profile__facts' },
+      cell('verification', verificationLabel, h(Badge, { size: 's', tone: verification.tone === 'info' ? 'accent' : verification.tone, label: verification.label }), null, false),
+      showSecurity && cell('security', securityLabel, h(Badge, { size: 's', tone: sec.tone ?? 'danger', label: sec.label }), sec.onClick),
+      showCurrency && currency && cell('currency', currencyLabel, h('span', { className: 'emcd-profile__currency' }, h(Avatar, { size: 'xs', initials: currency.symbol, name: currency.label }), h('span', { className: 'emcd-profile__value' }, currency.label)), onCurrency),
+      lastLogin != null && cell('last-login', lastLoginLabel, h('span', { className: 'emcd-profile__value' }, lastLogin), onLastLogin)),
     showAddress && address != null && h(Input, { size: 'l', labelPosition: 'above', state: 'readonly', label: addressLabel, value: address, readOnly: true,
       trailing: h(IconButton, { type: 'link', size: 's', label: copyLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopy }) }));
 }

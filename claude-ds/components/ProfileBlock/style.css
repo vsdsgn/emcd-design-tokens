@@ -19,3 +19,26 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 :where(.emcd-fit) .emcd-profile__label-row { max-width: 100%; }
 :where(.emcd-fit) .emcd-profile__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where(.emcd-fit) .emcd-profile__value { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 03.12: Layout Row | Stack (Figma Profile block, 1:1 Web App «Профиль»). Только с модификатором — прежний вид без изменений. */
+.emcd-profile--row, .emcd-profile--stack { min-width: var(--size-card-min, 280px); }
+.emcd-profile--row { gap: var(--space-32, 32px); padding: var(--space-24, 24px) var(--space-32, 32px); }
+.emcd-profile__head { display: flex; flex-direction: column; gap: var(--space-16, 16px); min-width: 0; }
+.emcd-profile--row .emcd-profile__head { flex-direction: row; align-items: flex-start; gap: var(--space-24, 24px); }
+.emcd-profile--row .emcd-profile__user { flex: 1; }
+.emcd-profile__uuid { display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; padding: var(--space-4, 4px) var(--space-8, 8px) var(--space-4, 4px) var(--space-12, 12px); border-radius: var(--radius-full, 999px); background: var(--surface-level-2); }
+.emcd-profile--row .emcd-profile__uuid { flex: none; max-width: calc(var(--size-popover-max, 360px) + 48px); }
+.emcd-profile__uuid-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-profile__facts { display: flex; flex-direction: column; min-width: 0; }
+.emcd-profile--row .emcd-profile__facts { flex-direction: row; gap: var(--space-40, 40px); }
+.emcd-profile__cell { min-width: 0; }
+.emcd-profile--stack .emcd-profile__cell { border-top: var(--border-width-default, 1px) solid var(--border-subtle); }
+.emcd-profile--row .emcd-profile__cell:last-child { flex: 1; }
+.emcd-profile__row { display: flex; align-items: center; gap: var(--space-8, 8px); width: 100%; min-width: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+.emcd-profile--stack .emcd-profile__row { padding: var(--space-16, 16px) 0; }
+button.emcd-profile__row { cursor: pointer; border-radius: var(--radius-xs, 4px); outline: none; }
+button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-profile__body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8, 8px); }
+.emcd-profile--row .emcd-profile__label, .emcd-profile--stack .emcd-profile__label, .emcd-profile__body .emcd-profile__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.emcd-profile--row .emcd-profile__label, .emcd-profile--row .emcd-profile__cell:not(:last-child) .emcd-profile__value { max-width: var(--size-chip-max, 240px); }
+.emcd-profile__currency { display: inline-flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; max-width: 100%; }
+.emcd-profile--stack .emcd-profile__chevron--inline, .emcd-profile--row .emcd-profile__chevron--end { display: none; }

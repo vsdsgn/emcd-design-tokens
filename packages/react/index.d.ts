@@ -1713,6 +1713,18 @@ export interface ProfileBlockProps {
   addressLabel?: string;
   onCopy?: (e: unknown) => void;
   copyLabel?: string;
+  /** 03.12 (Figma Layout): row — Web, ячейки в ряд; stack — App / mobile web, строки через Divider. Без layout — прежний вид (верификация — Status M). С layout верификация и безопасность — Badge S, security по умолчанию { danger, «Низкая» }. */
+  layout?: 'row' | 'stack';
+  /** UUID в шапке (только с layout): «UUID …» + «копировать». */
+  uuid?: string;
+  showUuid?: boolean;
+  onCopyUuid?: (e: unknown) => void;
+  copyUuidLabel?: string;
+  /** «Валюта отображения» (только с layout): символ в Avatar XS + название. */
+  showCurrency?: boolean;
+  currency?: { symbol: string; label: ReactNode };
+  currencyLabel?: string;
+  onCurrency?: (e: unknown) => void;
   className?: string;
 }
 /** Authorization widget (draft, виджет): вход, регистрация, сброс пароля — карточка Web. */

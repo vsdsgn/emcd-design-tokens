@@ -58,6 +58,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Код: `content`, `explorerHref`, `explorerLabel`, `onExplorer` только добавлены; без `content` — прежний вид (Wallet); умолчания — NM-12. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).
 - Дальше по плану P2: Profile block, Fleet summary / Table summary bar, Stacked bar deprecated.
 
+## 03.12 — Profile block по решению 03.12 (P2, шаг 6)
+- Figma: набор `Profile block` (`2995:1584`) — Layout Stack | Row, 1:1 Web App «Профиль» (Web в ряд, mobile web строками); Badge S вместо Status, «Низкая», Show security вкл.; новые UUID и «Валюта отображения». Борда v3 `2998:1382`. Ворота: lint-lite 0 (noTruncate / noTruncateNested / defaultNotM / noWidthLimit), симметрия 2 / 2 (49 путей, 0 расхождений), 9 свойств × 2 / 2, стенд 560 без вылезания, `contracts:check` и api-diff — 0 ломающих.
+- Код: новые props только добавлены; без `layout` — прежний вид; умолчания `layout` / `showSecurity` — NM-13. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).
+- Дальше по плану P2: Fleet summary / Table summary bar (шаг 7), Stacked bar deprecated (шаг 8).
+
 ## 03.12 — Account widget по решению 03.12 (P2, шаг 4)
 - Figma: набор `Account widget` (`2741:2791`, ключ прежний) — Type Main | Trading | Mining × Layout Compact | Web, 6 вариантов; Compact — прежние узлы, Web — 1:1 Web App «Все счета» (кнопки справа, подсчета полосой с отводом). Show sub-balances / Show pending; Mining без действий; pool без кошелька — Stat strip «Майнинг счет» + «Вывести», не этот виджет. Борда v3 `2978:7072`, стенд 560 в 12 дописан руками. Ворота: lint-lite 0, симметрия 6/6 (68 путей), свойства 7 × 6/6, `contracts:check` и api-diff — 0 ломающих.
 - Код: новые props только добавлены; без `layout` — прежний вид (Compact); `showChanges` по умолчанию — NM-11. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).

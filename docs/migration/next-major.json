@@ -37,6 +37,9 @@
       "api": [] },
     { "id": "NM-12", "title": "Transaction: content по умолчанию accrual, type reward, showLeading false (Figma 03.12: Content=Accrual, Type=Reward, Show leading = Off); без content — прежняя строка Wallet",
       "contract": [["Transaction", "Content"], ["Transaction", "Type"]],
+      "api": [] },
+    { "id": "NM-13", "title": "Profile block: layout по умолчанию stack, showSecurity по умолчанию true (Figma 03.12: Layout=Stack, Show security = On); без layout — прежний вид Geometria",
+      "contract": [["Profile block", "Layout"]],
       "api": [] }
   ]
 }

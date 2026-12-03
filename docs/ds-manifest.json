@@ -24,7 +24,7 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1960,
+  "variants": 1961,
   "incompleteMatrix": 28,
   "propsNotBoundEverywhere": 24,
   "rawMinMax": 2,
@@ -18546,12 +18546,15 @@
    "boards": [
     {
      "name": "Profile block — борда · шаблон v3",
-     "id": "2915:16578",
+     "id": "2998:1382",
      "v3": true,
      "sections": [
+      "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "06 · На поверхностях",
+      "09 · Правила",
+      "10 · Доступность",
       "11 · Код и токены",
       "12 · Локали и RTL",
       "— · Не собрано в этой версии"
@@ -18559,70 +18562,102 @@
     }
    ],
    "boardMissing": [
-    "01",
     "04",
     "05",
     "07",
-    "08",
-    "09",
-    "10"
+    "08"
    ],
    "sets": [
     {
      "name": "Profile block",
-     "id": "2746:56577",
-     "type": "COMPONENT",
+     "id": "2995:1584",
+     "type": "SET",
      "status": "draft",
-     "descLen": 805,
+     "descLen": 1447,
      "descHeads": [
       "Status:",
       "Level:",
       "Источник:",
+      "Правила:",
       "Когда использовать:",
-      "Когда нет:"
+      "Когда нет:",
+      "A11y:"
      ],
      "inBoard": false,
-     "axes": {},
-     "variants": 1,
-     "full": 1,
+     "axes": {
+      "Layout": [
+       "Stack",
+       "Row"
+      ]
+     },
+     "defaultVariant": {
+      "Layout": "Stack"
+     },
+     "variants": 2,
+     "full": 2,
      "props": [
       {
        "name": "Login",
        "type": "TEXT",
        "def": "Alexandrewang",
-       "bound": 1
+       "bound": 2
       },
       {
        "name": "Show security",
        "type": "BOOLEAN",
-       "def": false,
-       "bound": 1
+       "def": true,
+       "bound": 2
       },
       {
        "name": "Last login",
        "type": "TEXT",
        "def": "Macbook Pro M2 Max • 1 янв 2023, 15:45:55",
-       "bound": 1
+       "bound": 2
       },
       {
        "name": "Show address",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 2
       },
       {
        "name": "Show info",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 2
+      },
+      {
+       "name": "Show UUID",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 2
+      },
+      {
+       "name": "UUID",
+       "type": "TEXT",
+       "def": "UUID 57a5ee68-902c-4332-8c09-f07da0f23b8f",
+       "bound": 2
+      },
+      {
+       "name": "Show currency",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 2
+      },
+      {
+       "name": "Currency",
+       "type": "TEXT",
+       "def": "Рубль",
+       "bound": 2
       }
      ],
      "nested": {
-      "Avatar": 1,
-      "(icons)": 3,
-      "Status": 1,
-      "Badge": 1,
-      "Input": 1
+      "Avatar": 4,
+      "(icons)": 14,
+      "Icon button": 2,
+      "Divider": 8,
+      "Badge": 4,
+      "Input": 2
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -18634,20 +18669,28 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 1,
+     "rawCount": 2,
      "raw": [
-      "(root):w=343"
+      "(root):w=343",
+      "(root):w=1110"
      ],
      "tokens": {
       "(root)": [
        "f:surface/level-1",
        "gap:space/24",
+       "gap:space/32",
        "minw:size/card/min",
        "p:space/16",
        "p:space/20",
+       "p:space/24",
+       "p:space/32",
        "r:radius/sm",
        "s:border/subtle",
        "sw:border/width/default"
+      ],
+      "head": [
+       "gap:space/16",
+       "gap:space/24"
       ],
       "user": [
        "gap:space/16"
@@ -18678,36 +18721,71 @@
        "h:icon/size/2xs",
        "w:icon/size/2xs"
       ],
-      "verification": [
+      "uuid": [
+       "f:surface/level-2",
+       "gap:space/4",
+       "p:space/12",
+       "p:space/4",
+       "p:space/8",
+       "r:radius/full"
+      ],
+      "id": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/sm/line-height"
+      ],
+      "copy": [
+       "gap:space/6",
+       "h:control/height/sm",
+       "r:radius/sm",
+       "w:control/height/sm"
+      ],
+      "facts": [
+       "gap:space/40"
+      ],
+      "row": [
+       "gap:space/8",
+       "p:space/16"
+      ],
+      "body": [
        "gap:space/8"
       ],
-      "status": [
-       "gap:space/8"
-      ],
-      "security": [
-       "gap:space/8"
+      "badge": [
+       "f:status/danger/subtle",
+       "gap:space/4",
+       "h:size/badge-height/sm",
+       "maxw:size/badge/max",
+       "p:space/8",
+       "r:radius/control-xs"
       ],
       "icon/chevron-right": [
        "h:icon/size/sm",
        "w:icon/size/sm"
       ],
-      "badge": [
-       "f:status/danger/subtle",
-       "gap:space/6",
-       "h:size/badge-height/md",
-       "maxw:size/badge/max",
-       "p:control/padding-x/sm",
-       "r:radius/control-xs"
+      "chevron": [
+       "h:icon/size/lg",
+       "w:icon/size/lg"
       ],
-      "last login": [
-       "gap:space/8"
+      "currency": [
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "value": [
        "f:text/primary",
        "fontFamily:font/family/text",
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
+       "gap:space/8",
        "lineHeight:type/label/md/line-height"
+      ],
+      "symbol": [
+       "h:size/media/xs",
+       "w:size/media/xs"
       ],
       "watcher link": [
        "minw:size/field/min"
