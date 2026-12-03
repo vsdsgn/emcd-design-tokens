@@ -4,7 +4,7 @@
  "summary": {
   "pages": {
    "molecule": 49,
-   "organism": 23,
+   "organism": 22,
    "atom": 31,
    "widget": 9,
    "platform": 1
@@ -32,8 +32,8 @@
   "withFocusRing": 24,
   "withHitArea": 22,
   "withSafeMargin": 23,
-  "pagesWithoutV3Board": 21,
-  "pagesWithFullBoard": 23,
+  "pagesWithoutV3Board": 20,
+  "pagesWithFullBoard": 22,
   "baseSets": 11
  },
  "pages": [
@@ -12883,37 +12883,6 @@
    ]
   },
   {
-   "level": "organism",
-   "page": "Tab bar",
-   "pageId": "366:4724",
-   "pageMark": "🟡",
-   "boards": [
-    {
-     "name": "Tab bar — борда · шаблон v3",
-     "id": "2336:7998",
-     "v3": true,
-     "sections": [
-      "01 · Когда применять",
-      "02 · Превью и анатомия",
-      "03 · Свойства и варианты",
-      "04 · Состояния",
-      "05 · Зоны",
-      "06 · На поверхностях",
-      "07 · Примеры в составе",
-      "08 · Движение",
-      "09 · Правила",
-      "10 · Доступность",
-      "11 · Код и токены",
-      "12 · Локали и RTL"
-     ]
-    }
-   ],
-   "boardMissing": [
-    "07"
-   ],
-   "sets": []
-  },
-  {
    "level": "atom",
    "page": "Tab bar item",
    "pageId": "2093:1272",
@@ -13103,8 +13072,30 @@
    "page": "Tab bar",
    "pageId": "366:4724",
    "pageMark": "🟡",
-   "boards": [],
-   "boardMissing": [],
+   "boards": [
+    {
+     "name": "Tab bar — борда · шаблон v3",
+     "id": "2336:7998",
+     "v3": true,
+     "sections": [
+      "01 · Когда применять",
+      "02 · Превью и анатомия",
+      "03 · Свойства и варианты",
+      "04 · Состояния",
+      "05 · Зоны",
+      "06 · На поверхностях",
+      "07 · Примеры в составе",
+      "08 · Движение",
+      "09 · Правила",
+      "10 · Доступность",
+      "11 · Код и токены",
+      "12 · Локали и RTL"
+     ]
+    }
+   ],
+   "boardMissing": [
+    "07"
+   ],
    "sets": [
     {
      "name": "Tab bar",

@@ -68,7 +68,7 @@
 
 ## 12. Figma projection
 - Набор `Tab bar`, вариантов 4 из 4; оси: Selected.
-- Борда: шаблона v3 нет.
+- Борда: «Tab bar — борда · шаблон v3», разделов 12.
 - Описание: 980 знаков, разделы: Status: Level: Selected — Когда использовать: Иконки: Legacy:
 
 ## 13. Code projection
