@@ -3,7 +3,9 @@
 // flight between the two places (film/<a>__<b>.mp4, its last frame = the next loop's first frame), so there are no cuts.
 // Missing files degrade gracefully: no transition → short crossfade; no loop → the slide's still (film/<id>.jpg, then renders/*.jpg).
 export const FILM_ORDER = ['genesis', 'journey', 'rewards', 'scale', 'consistency', 'best', 'dna', 'poster', 'next'] as const;
-const PLACE: Record<string, string> = { onboarding: 'genesis', fleet: 'scale', network: 'journey', efficiency: 'consistency' };
+// Optional slides (fleet, network, efficiency) sit between best and dna in the story; they have no station of their own yet,
+// so the camera holds at the trophy instead of flying back — the film only ever moves forward (see docs/OPEN-QUESTIONS.md).
+const PLACE: Record<string, string> = { onboarding: 'genesis', fleet: 'best', network: 'best', efficiency: 'best' };
 export const filmPlace = (id: string) => PLACE[id] ?? ((FILM_ORDER as readonly string[]).includes(id) ? id : 'genesis');
 
 export class FilmStage {
