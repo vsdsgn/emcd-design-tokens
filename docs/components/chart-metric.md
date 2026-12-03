@@ -90,8 +90,8 @@
 Код в репо: React `packages/react/src/index.js` (`ChartMetric`), Vue `packages/vue/src/DsChartMetric.vue`, CSS `claude-ds/components/ChartMetric/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartMetric>`; Flutter: `DsChartMetric`.
-- Props: `tone`: default | danger | warning | success; `label`: string или слот; `value`: string или слот; `icon`: boolean = false; `unit`: string или слот; `showUnit`: boolean = false.
-- Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
+- Props: `tone`: default | danger | warning | success; `label`: string или слот; `value`: string или слот; `icon`: boolean = false; `unit`: string или слот; `showUnit`: boolean = false; `skeleton`: boolean.
+- Состояния (Default, Skeleton): Focus — из платформы, не props; `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

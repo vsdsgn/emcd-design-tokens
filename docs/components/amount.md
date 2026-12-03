@@ -90,8 +90,8 @@
 Код в репо: React `packages/react/src/index.js` (`Amount`), Vue `packages/vue/src/DsAmount.vue`, CSS `claude-ds/components/Amount/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsAmount>`; Flutter: `DsAmount`.
-- Props: `size`: s | m | l | xl; `sign`: none | positive | negative; `align`: start | end; `tone`: default | success | danger; `value`: string или слот; `ticker`: string или слот; `fiat`: string или слот; `showFiat`: boolean = true.
-- Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
+- Props: `size`: s | m | l | xl; `sign`: none | positive | negative; `align`: start | end; `tone`: default | success | danger; `value`: string или слот; `ticker`: string или слот; `fiat`: string или слот; `showFiat`: boolean = true; `skeleton`: boolean.
+- Состояния (Default, Skeleton): Focus — из платформы, не props; `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

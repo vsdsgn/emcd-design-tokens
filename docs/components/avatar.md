@@ -91,8 +91,8 @@
 Код в репо: React `packages/react/src/index.js` (`Avatar`), Vue `packages/vue/src/DsAvatar.vue`, CSS `claude-ds/components/Avatar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsAvatar>`; Flutter: `DsAvatar`.
-- Props: `size`: xs | m | l | xl | 2xs | s; `type`: text | icon | image | coin; `network`: boolean; `initials`: string или слот; `status`: boolean = false.
-- Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
+- Props: `size`: xs | m | l | xl | 2xs | s; `type`: text | icon | image | coin; `network`: boolean; `initials`: string или слот; `status`: boolean = false; `skeleton`: boolean.
+- Состояния (Default, Skeleton): Focus — из платформы, не props; `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний сверх реестра.

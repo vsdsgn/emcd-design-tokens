@@ -48,13 +48,13 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Плечо» | 6 из 56 |
-| Value | текст | «x3» | 6 из 56 |
-| Description | текст | «Чем выше плечо, тем выше риск ликвидации» | 6 из 56 |
-| Show label | булево | вкл | 6 из 56 |
-| Show description | булево | вкл | 6 из 56 |
-| Info icon | булево | вкл | 6 из 56 |
-| Focus ring | булево | выкл | 6 из 56 · служебное |
+| Label | текст | «Плечо» | 56 из 56 |
+| Value | текст | «x3» | 56 из 56 |
+| Description | текст | «Чем выше плечо, тем выше риск ликвидации» | 56 из 56 |
+| Show label | булево | вкл | 56 из 56 |
+| Show description | булево | вкл | 56 из 56 |
+| Info icon | булево | вкл | 56 из 56 |
+| Focus ring | булево | выкл | 56 из 56 · служебное |
 
 ## 6. Content / slots
 - Подпись — одна строка, значение — в той же строке справа, по локали (разделители, единицы).
@@ -101,8 +101,8 @@
 Код в репо: React `packages/react/src/index.js` (`Slider`), Vue `packages/vue/src/DsSlider.vue`, CSS `claude-ds/components/Slider/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSlider>`; Flutter: `DsSlider`.
-- Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `size`: m | s; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = true.
-- Состояния (Default, Disabled, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `size`: m | s; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = true; `disabled`: boolean.
+- Состояния (Default, Disabled, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

@@ -48,7 +48,7 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Скопировать» | 0 из 140 |
+| Label | текст | «Скопировать» | 140 из 140 |
 | Icon | замена экземпляра | `icon/plus` | 140 из 140 |
 | Focus ring | булево | выкл | 140 из 140 · служебное |
 | Show hit area | булево | выкл | 140 из 140 · служебное |
@@ -94,8 +94,8 @@
 Код в репо: React `packages/react/src/index.js` (`IconButton`), Vue `packages/vue/src/DsIconButton.vue`, CSS `claude-ds/components/IconButton/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsIconButton>`; Flutter: `DsIconButton`.
-- Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: s | m | l | xs; `loading`: boolean; `label`: string или слот.
-- Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: s | m | l | xs; `loading`: boolean; `label`: string или слот; `disabled`: boolean.
+- Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 - `label` → `aria-label` и текст тултипа; `icon` — слот.
 - `type`: primary | secondary | tertiary | link (по умолчанию в коде — tertiary); `tone` вне матрицы код не применяет.
 

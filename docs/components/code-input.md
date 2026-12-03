@@ -93,8 +93,8 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsCodeInput>`; Flutter: `DsCodeInput`.
-- Props: `length`: 4 | 6; `message`: string или слот; `showMessage`: boolean = true.
-- Состояния (Default, Error, Success, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `length`: 4 | 6; `message`: string или слот; `showMessage`: boolean = true; `error`: boolean; `success`: boolean; `disabled`: boolean.
+- Состояния (Default, Error, Success, Disabled): Focus — из платформы, не props; `error`, `success`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

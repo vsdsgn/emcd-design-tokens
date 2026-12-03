@@ -85,8 +85,8 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsPaginationItem>`; Flutter: `DsPaginationItem`.
-- Props: `size`: s | m; `selected`: boolean; `page`: string или слот.
-- Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `size`: s | m; `selected`: boolean; `page`: string или слот; `disabled`: boolean.
+- Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

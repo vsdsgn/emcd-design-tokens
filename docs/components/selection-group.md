@@ -102,8 +102,8 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsSelectionGroup>`; Flutter: `DsSelectionGroup`.
-- Props: `type`: checkbox | radio | toggle; `direction`: vertical | horizontal; `size`: m | s; `showLabel`: boolean = true; `showHelper`: boolean = true; `label`: string или слот; `helper`: string или слот.
-- Состояния (Default, Error, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `type`: checkbox | radio | toggle; `direction`: vertical | horizontal; `size`: m | s; `showLabel`: boolean = true; `showHelper`: boolean = true; `label`: string или слот; `helper`: string или слот; `error`: boolean; `disabled`: boolean.
+- Состояния (Default, Error, Disabled): Focus — из платформы, не props; `error`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

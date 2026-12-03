@@ -71,8 +71,8 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsFileUpload>`; Flutter: `DsFileUpload`.
-- Props: нет.
-- Состояния (Default, Hover, Dragging, Error, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `error`: boolean; `disabled`: boolean.
+- Состояния (Default, Hover, Dragging, Error, Disabled, Pressed): Focus, Hover, Dragging, Pressed — из платформы, не props; `error`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

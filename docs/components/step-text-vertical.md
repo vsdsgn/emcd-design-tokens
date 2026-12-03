@@ -65,8 +65,8 @@
 Код в репо: React `packages/react/src/index.js` (`StepTextVertical`), Vue `packages/vue/src/DsStepTextVertical.vue`, CSS `claude-ds/components/StepTextVertical/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStepTextVertical>`; Flutter: `DsStepTextVertical`.
-- Props: `leadingText`: boolean; `type`: numbered | icon | bullet | checked.
-- Состояния (Default, Active, Success) — не props: Hover / Pressed / Focus из платформы.
+- Props: `leadingText`: boolean; `type`: numbered | icon | bullet | checked; `active`: boolean; `success`: boolean.
+- Состояния (Default, Active, Success): Focus — из платформы, не props; `active`, `success` — props.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

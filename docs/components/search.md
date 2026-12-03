@@ -91,8 +91,8 @@
 Код в репо: React `packages/react/src/index.js` (`Search`), Vue `packages/vue/src/DsSearch.vue`, CSS `claude-ds/components/Search/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSearch>`; Flutter: `DsSearch`.
-- Props: `size`: s | m; `text`: string или слот.
-- Состояния (Default, Hover, Focus, Filled, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `size`: s | m; `text`: string или слот; `disabled`: boolean.
+- Состояния (Default, Hover, Focus, Filled, Disabled): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `disabled` — props.
 - `text` / `placeholder` — подсказка (по умолчанию «Поиск»); `label` — доступное имя (по умолчанию — подсказка); `clearLabel` — по умолчанию «Очистить»; `disabled`.
 
 ## 14. Acceptance (2026-12-03)

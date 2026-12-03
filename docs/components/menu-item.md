@@ -82,8 +82,8 @@
 Код в репо: React `packages/react/src/index.js` (`MenuItem`), Vue `packages/vue/src/DsMenuItem.vue`, CSS `claude-ds/components/MenuItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsMenuItem>`; Flutter: `DsMenuItem`.
-- Props: `size`: m | l; `tone`: default | danger.
-- Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `size`: m | l; `tone`: default | danger; `disabled`: boolean.
+- Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

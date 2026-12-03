@@ -114,8 +114,8 @@
 Код в репо: React `packages/react/src/index.js` (`ChartPlot`), Vue `packages/vue/src/DsChartPlot.vue`, CSS `claude-ds/components/ChartPlot/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartPlot>`; Flutter: `DsChartPlot`.
-- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars.
-- Состояния (Default, Hover, Skeleton, Empty, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars; `skeleton`: boolean; `empty`: boolean; `disabled`: boolean.
+- Состояния (Default, Hover, Skeleton, Empty, Disabled): Focus, Hover — из платформы, не props; `skeleton`, `empty`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

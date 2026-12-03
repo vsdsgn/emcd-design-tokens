@@ -88,8 +88,8 @@
 Код в репо: React `packages/react/src/index.js` (`TableCell`), Vue `packages/vue/src/DsTableCell.vue`, CSS `claude-ds/components/TableCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTableCell>`; Flutter: `DsTableCell`.
-- Props: `align`: start | end; `content`: string или слот.
-- Состояния (Default, Skeleton, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Props: `align`: start | end; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean.
+- Состояния (Default, Skeleton, Disabled): Focus — из платформы, не props; `skeleton`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

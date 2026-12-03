@@ -79,8 +79,8 @@
 Код в репо: React `packages/react/src/index.js` (`Radio`), Vue `packages/vue/src/DsRadio.vue`, CSS `claude-ds/components/Radio/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsRadio>`; Flutter: `DsRadio`.
-- Props: `status`: boolean; `tone`: default | danger; `size`: m | s; `controlPosition`: start | end.
-- Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `status`: boolean; `tone`: default | danger; `size`: m | s; `controlPosition`: start | end; `disabled`: boolean.
+- Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

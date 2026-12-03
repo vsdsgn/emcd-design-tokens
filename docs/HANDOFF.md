@@ -55,7 +55,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 ## 03.12 — волна 3, раунд 1 (лист `docs/review/boards-2026-12-03.md`, раздел «Волна 3»)
 - Button и Icon button: у Secondary · Accent (по 20 вариантов) восстановлены привязки свойств (L-056), манифест `bound` 140 / 140.
-- Генератор борд: комментарий съедал код в 12 (L-058, `scripts/plugin-comments-check.mjs`); 06 — 4 в ряд до 400. Узел генератора = файл (длина 29592, сумма 304041187). Узел «manifest» обновлён до текущего `manifest.plugin.js` (ARGS).
+- Генератор борд: комментарий съедал код в 12 (L-058, `scripts/plugin-comments-check.mjs`); 06 — 4 в ряд до 400. Узел генератора = файл (раунд 2: длина 30318, сумма 312679933). Узел «manifest» обновлён до текущего `manifest.plugin.js` (ARGS).
 - Draft-контракты: столбцы 7–11 в `contract-draft-data.txt`; Slider и Sparkline пересобраны (2843:1066, 2843:3107).
 - Оси: Period grid item Disabled, Period grid Range, Status screen Details Status. На решение: Chart gauge — усечение текста, Search — умолчание S против среза M, Button XL / Icon button L; Slider — привязки свойств в 6 из 56.
 

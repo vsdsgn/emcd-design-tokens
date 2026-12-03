@@ -88,8 +88,8 @@
 Код в репо: React `packages/react/src/index.js` (`Segment`), Vue `packages/vue/src/DsSegment.vue`, CSS `claude-ds/components/Segment/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSegment>`; Flutter: `DsSegment`.
-- Props: `size`: s | m | l; `selected`: boolean; `tone`: neutral | accent; `label`: string или слот; `showLabel`: boolean = true; `icon`: boolean = false.
-- Состояния (Default, Hover, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `size`: s | m | l; `selected`: boolean; `tone`: neutral | accent; `label`: string или слот; `showLabel`: boolean = true; `icon`: boolean = false; `disabled`: boolean.
+- Состояния (Default, Hover, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -105,7 +105,7 @@
 
 - Vue: `<DsNavItem>`; Flutter: `DsNavItem`.
 - Props: `collapsed`: boolean; `selected`: boolean; `label`: string или слот; `counter`: boolean = false; `badge`: boolean = false.
-- Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы.
+- Состояния (Default, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

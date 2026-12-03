@@ -86,8 +86,8 @@
 Код в репо: React `packages/react/src/index.js` (`DateRangeField`), Vue `packages/vue/src/DsDateRangeField.vue`, CSS `claude-ds/components/DateRangeField/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsDateRangeField>`; Flutter: `DsDateRangeField`.
-- Props: нет.
-- Состояния (Default, Focus, Filled, Error, Disabled, Hover, Skeleton, Read-only, Loading) — не props: Hover / Pressed / Focus из платформы; `disabled`, `loading`, `skeleton` — props.
+- Props: `error`: boolean; `disabled`: boolean; `skeleton`: boolean; `readonly`: boolean; `loading`: boolean.
+- Состояния (Default, Focus, Filled, Error, Disabled, Hover, Skeleton, Read-only, Loading): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `skeleton`, `readonly`, `loading` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -98,8 +98,8 @@
 Код в репо: React `packages/react/src/index.js` (`Textarea`), Vue `packages/vue/src/DsTextarea.vue`, CSS `claude-ds/components/Textarea/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTextarea>`; Flutter: `DsTextarea`.
-- Props: `size`: m | l; `labelPosition`: above.
-- Состояния (Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `loading`, `skeleton` — props.
+- Props: `size`: m | l; `labelPosition`: above; `error`: boolean; `disabled`: boolean; `readonly`: boolean; `loading`: boolean; `skeleton`: boolean.
+- Состояния (Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `readonly`, `loading`, `skeleton` — props.
 - Vue `Textarea` (DSP) — сверка не сделана, код недоступен; HTML/CSS — есть (описание набора).
 - Свойства базы (слой `Field`) — props: `label`, `showLabel`, `value` (v-model), `helper`, `showHelper`, `counter`, `showCounter`, `rows` (минимум 3); `readonly`, `disabled`, `loading`, `skeleton`.
 

@@ -103,8 +103,8 @@
 Код в репо: React `packages/react/src/index.js` (`LegendItem`), Vue `packages/vue/src/DsLegendItem.vue`, CSS `claude-ds/components/LegendItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsLegendItem>`; Flutter: `DsLegendItem`.
-- Props: `selected`: boolean; `label`: string или слот; `value`: string или слот; `showValue`: boolean = false.
-- Состояния (Default, Hover, Skeleton) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
+- Props: `selected`: boolean; `label`: string или слот; `value`: string или слот; `showValue`: boolean = false; `skeleton`: boolean.
+- Состояния (Default, Hover, Skeleton): Focus, Hover — из платформы, не props; `skeleton` — props.
 - Маркер по умолчанию — `marker="bar"` (01.12, Marker Shape=Bar); `tone` — статусный маркер (легенда Chart gauge).
 
 ## 14. Acceptance (2026-12-03)

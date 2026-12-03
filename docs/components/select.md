@@ -91,8 +91,8 @@
 Код в репо: React `packages/react/src/index.js` (`Select`), Vue `packages/vue/src/DsSelect.vue`, CSS `claude-ds/components/Select/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSelect>`; Flutter: `DsSelect`.
-- Props: `size`: m | l; `labelPosition`: above | on-border.
-- Состояния (Default, Hover, Open, Filled, Error, Disabled, Loading, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `loading`, `skeleton` — props.
+- Props: `size`: m | l; `labelPosition`: above | on-border; `error`: boolean; `disabled`: boolean; `loading`: boolean; `skeleton`: boolean.
+- Состояния (Default, Hover, Open, Filled, Error, Disabled, Loading, Skeleton): Focus, Hover — из платформы, не props; Open, Filled — из значения или внутреннее, не props; `error`, `disabled`, `loading`, `skeleton` — props.
 - React `Select` / Vue `DsSelect`: `labelPosition: 'above' | 'on-border'` (19.11), по умолчанию `above` — формы; `on-border` — панели фильтров и калькуляторы (История Web, «Монета» на мобильном). Класс поля `emcd-field--on-border`, как у Input / Date range field.
 - Остальные props: `size` (`m` | `l`), `label`, `hint`, `error`, `state`, `placeholder`, `options`, `value` / `defaultValue` / `onChange`, `open` / `defaultOpen` / `onOpenChange`, `leading`, `menuSize`.
 

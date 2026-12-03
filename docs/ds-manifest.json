@@ -26,7 +26,7 @@
   },
   "variants": 1943,
   "incompleteMatrix": 26,
-  "propsNotBoundEverywhere": 31,
+  "propsNotBoundEverywhere": 29,
   "rawMinMax": 1,
   "withRawValues": 103,
   "withFocusRing": 25,
@@ -5249,7 +5249,7 @@
        "name": "Label",
        "type": "TEXT",
        "def": "Скопировать",
-       "bound": 0
+       "bound": 140
       },
       {
        "name": "Icon",
@@ -11002,43 +11002,43 @@
        "name": "Label",
        "type": "TEXT",
        "def": "Плечо",
-       "bound": 6
+       "bound": 56
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "x3",
-       "bound": 6
+       "bound": 56
       },
       {
        "name": "Description",
        "type": "TEXT",
        "def": "Чем выше плечо, тем выше риск ликвидации",
-       "bound": 6
+       "bound": 56
       },
       {
        "name": "Show label",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 6
+       "bound": 56
       },
       {
        "name": "Show description",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 6
+       "bound": 56
       },
       {
        "name": "Info icon",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 6
+       "bound": 56
       },
       {
        "name": "Focus ring",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 6
+       "bound": 56
       }
      ],
      "nested": {

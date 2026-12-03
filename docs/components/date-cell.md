@@ -86,8 +86,8 @@
 Код в репо: React `packages/react/src/index.js` (`DateCell`), Vue `packages/vue/src/DsDateCell.vue`, CSS `claude-ds/components/DateCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsDateCell>`; Flutter: `DsDateCell`.
-- Props: `day`: string или слот.
-- Состояния (Default, Hover, Today, Selected, Range start, Range middle, Range end, Outside, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `day`: string или слот; `today`: boolean; `selected`: boolean; `outside`: boolean; `disabled`: boolean; `range`: start | middle | end.
+- Состояния (Default, Hover, Today, Selected, Range start, Range middle, Range end, Outside, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; `today`, `selected`, `outside`, `disabled`, `range` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -95,8 +95,8 @@
 Код в репо: React `packages/react/src/index.js` (`Tab`), Vue `packages/vue/src/DsTab.vue`, CSS `claude-ds/components/Tab/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTab>`; Flutter: `DsTab`.
-- Props: `size`: m | l | page | s; `selected`: boolean; `label`: string или слот; `counter`: boolean = false; `icon`: boolean = false; `statusDot`: boolean = false.
-- Состояния (Default, Hover, Pressed, Disabled, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Props: `size`: m | l | page | s; `selected`: boolean; `label`: string или слот; `counter`: boolean = false; `icon`: boolean = false; `statusDot`: boolean = false; `disabled`: boolean; `skeleton`: boolean.
+- Состояния (Default, Hover, Pressed, Disabled, Skeleton): Focus, Hover, Pressed — из платформы, не props; `disabled`, `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -59,8 +59,8 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsPeriodGridItemDesktop>`; Flutter: `DsPeriodGridItemDesktop`.
-- Props: нет.
-- Состояния (Default, Hover, Selected, Today, Disabled, Empty) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `selected`: boolean; `today`: boolean; `disabled`: boolean; `empty`: boolean.
+- Состояния (Default, Hover, Selected, Today, Disabled, Empty): Focus, Hover — из платформы, не props; `selected`, `today`, `disabled`, `empty` — props.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

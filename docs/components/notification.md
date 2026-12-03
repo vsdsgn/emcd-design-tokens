@@ -87,7 +87,7 @@
 
 - Vue: `<DsNotification>`; Flutter: `DsNotification`.
 - Props: `status`: unread | read; `actions`: action | close | none | both.
-- Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы.
+- Состояния (Default, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

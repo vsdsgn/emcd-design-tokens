@@ -114,8 +114,8 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsInputAmount>`; Flutter: `DsInputAmount`.
-- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = true; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true; `infoFocusRing`: boolean = false.
-- Состояния (Default, Focus, Error, Disabled, Hover, Skeleton, Filled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = true; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true; `infoFocusRing`: boolean = false; `error`: boolean; `disabled`: boolean; `skeleton`: boolean.
+- Состояния (Default, Focus, Error, Disabled, Hover, Skeleton, Filled): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

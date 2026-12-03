@@ -80,8 +80,8 @@
 Код в репо: React `packages/react/src/index.js` (`Toggle`), Vue `packages/vue/src/DsToggle.vue`, CSS `claude-ds/components/Toggle/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsToggle>`; Flutter: `DsToggle`.
-- Props: `status`: boolean; `size`: m | s; `controlPosition`: end | start.
-- Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `status`: boolean; `size`: m | s; `controlPosition`: end | start; `disabled`: boolean.
+- Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

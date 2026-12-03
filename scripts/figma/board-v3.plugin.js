@@ -105,8 +105,8 @@ try {
     if (S.use.length) bullets(block(r, 'Когда использовать'), S.use); if (S.dont.length) bullets(block(r, 'Когда не использовать'), S.dont); if (S.rule.length) bullets(block(r, 'Правило выбора варианта'), S.rule);
   } else skip('01 · Когда применять');
   // 02
-  { const r = sec('02', 'Превью и анатомия', 'Вариант по умолчанию и состав компонента.'); const st = stage(BASE, RW); st.counterAxisAlignItems = 'CENTER'; add(r, st); const pv = F('HORIZONTAL', 32); pv.counterAxisAlignItems = 'CENTER'; add(st, pv); const R = roles(L); const pax = R.look[0];
-    const pvs = def.width > 160 || !pax ? [def] : [...new Set(pax.options.map(o => pickV(L, { [pax.name]: o })).filter(Boolean))].slice(0, 8); for (const v of pvs) add(pv, inst(v, RW - 96));
+  { const R = roles(L); const pax = R.look[0]; const pvs = def.width > 160 || !pax ? [def] : [...new Set(pax.options.map(o => pickV(L, { [pax.name]: o })).filter(Boolean))].slice(0, 8);
+    const r = sec('02', 'Превью и анатомия', pvs.length > 1 ? 'Варианты по оси ' + pax.name + ' (' + pvs.length + ') и состав компонента.' : 'Вариант по умолчанию и состав компонента.'); const st = stage(BASE, RW); st.counterAxisAlignItems = 'CENTER'; add(r, st); const pv = F('HORIZONTAL', 32); pv.counterAxisAlignItems = 'CENTER'; add(st, pv); for (const v of pvs) add(pv, inst(v, RW - 96)); // подпись по числу превью — ревью 03.12, Sparkline 02
     if (S.anatomy.length) { const b = block(r, 'Анатомия'); const w = wrap(RW, 12); add(b, w);
       S.anatomy.forEach((a, i) => { const c = F('HORIZONTAL', 12, 16); c.fills = solid(SOFT); c.cornerRadius = 12; const d = F('HORIZONTAL', 0); d.resize(28, 28); d.primaryAxisSizingMode = 'FIXED'; d.counterAxisSizingMode = 'FIXED'; d.primaryAxisAlignItems = 'CENTER'; d.counterAxisAlignItems = 'CENTER'; d.fills = solid(INK); d.cornerRadius = 14;
         add(w, add(c, add(d, T(String(i + 1), 12, 'Semi Bold', '#ffffff')), T(a, 13, 'Regular', INK, S.anatomy.length > 1 ? 754 : 1596))); });
@@ -178,7 +178,8 @@ try {
   if (S.content.length) { const r = sec('12', 'Локали и RTL', 'Длинный текст, языки, RTL, масштаб текста.'); bullets(r, S.content);
     const tp = Object.keys(defs).filter(k => defs[k].type === 'TEXT');
     if (tp.length) { const b = block(r, 'Длинный текст в контейнере 560'); const st = stage(BASE, RW); add(b, st); const box = fixW(F('VERTICAL', 0), 560); box.clipsContent = false; add(st, box); const i = inst(def, 560); add(box, i); // без обрезки: вылет за 560 должен быть виден (ревью 03.12; волна 3: комментарий съедал вставку — см. docs/LESSONS.md#l-058)
-      try { await loadFonts(i); i.setProperties(Object.fromEntries(tp.map(k => [k, 'Очень длинный текст, который не помещается в одну строку и должен усечься или перенестись по правилу компонента']))); } catch (e) { errors.push('12: ' + String(e.message || e).slice(0, 80)); } }
+      try { await loadFonts(i); i.setProperties(Object.fromEntries(tp.map(k => [k, 'Очень длинный текст, который не помещается в одну строку и должен усечься или перенестись по правилу компонента']))); } catch (e) { errors.push('12: ' + String(e.message || e).slice(0, 80)); }
+      if (i.width > 560 && S.content.some(x => /усеч/i.test(x))) try { i.layoutSizingHorizontal = 'FILL'; for (const t of i.findAll(n => n.type === 'TEXT' && n.componentPropertyReferences && tp.includes(n.componentPropertyReferences.characters))) { if (t.parent.layoutMode && t.parent.layoutMode !== 'NONE') t.layoutSizingHorizontal = 'FILL'; t.textTruncation = 'ENDING'; t.maxLines = 1; } } catch (e) { errors.push('12 усечение: ' + String(e.message || e).slice(0, 80)); } } // по правилу контракта «усечение»: экземпляр на 560, подпись с многоточием (ревью 03.12, Button 12)
   } else skip('12 · Локали и RTL');
   // Остальные наборы страницы
   for (const X of D.sets.slice(1)) { const r = sec('13', 'Набор: ' + X.name, X.what); const LX = await live(X.id);

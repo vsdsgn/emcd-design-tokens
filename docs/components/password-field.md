@@ -104,8 +104,8 @@
 Код в репо: React `packages/react/src/index.js` (`PasswordField`), Vue `packages/vue/src/DsPasswordField.vue`, CSS `claude-ds/components/PasswordField/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsPasswordField>`; Flutter: `DsPasswordField`.
-- Props: `showRequirements`: boolean = true.
-- Состояния (Error, Default, Focus, Filled, Hover, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `showRequirements`: boolean = true; `error`: boolean; `disabled`: boolean.
+- Состояния (Error, Default, Focus, Filled, Hover, Disabled): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -81,8 +81,8 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsStepSymbol>`; Flutter: `DsStepSymbol`.
-- Props: `type`: numbered | icon | bullet; `number`: string или слот.
-- Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы.
+- Props: `type`: numbered | icon | bullet; `number`: string или слот; `current`: boolean; `success`: boolean.
+- Состояния (Default, Current, Success): Focus — из платформы, не props; `current`, `success` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

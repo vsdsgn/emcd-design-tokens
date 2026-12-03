@@ -88,8 +88,8 @@
 Код в репо: React `packages/react/src/index.js` (`KeyValueRow`), Vue `packages/vue/src/DsKeyValueRow.vue`, CSS `claude-ds/components/KeyValueRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsKeyValueRow>`; Flutter: `DsKeyValueRow`.
-- Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот.
-- Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
+- Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот; `skeleton`: boolean.
+- Состояния (Default, Skeleton): Focus — из платформы, не props; `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

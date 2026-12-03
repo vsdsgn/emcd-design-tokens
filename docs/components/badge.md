@@ -87,8 +87,8 @@
 Код в репо: React `packages/react/src/index.js` (`Badge`), Vue `packages/vue/src/DsBadge.vue`, CSS `claude-ds/components/Badge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsBadge>`; Flutter: `DsBadge`.
-- Props: `size`: s | m | l | xs; `tone`: neutral | accent | success | warning | danger; `style`: subtle | solid; `content`: text | number; `label`: string или слот; `icon`: boolean = false; `value`: string или слот.
-- Состояния (Skeleton, Default) — не props: Hover / Pressed / Focus из платформы; `skeleton` — props.
+- Props: `size`: s | m | l | xs; `tone`: neutral | accent | success | warning | danger; `style`: subtle | solid; `content`: text | number; `label`: string или слот; `icon`: boolean = false; `value`: string или слот; `skeleton`: boolean.
+- Состояния (Skeleton, Default): Focus — из платформы, не props; `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

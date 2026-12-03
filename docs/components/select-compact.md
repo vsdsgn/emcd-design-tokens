@@ -102,8 +102,8 @@
 Код в репо: React `packages/react/src/index.js` (`SelectCompact`), Vue `packages/vue/src/DsSelectCompact.vue`, CSS `claude-ds/components/SelectCompact/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSelectCompact>`; Flutter: `DsSelectCompact`.
-- Props: `size`: m | s | l; `text`: string или слот; `showLeading`: boolean = true; `leading`: string или слот.
-- Состояния (Default, Hover, Open, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
+- Props: `size`: m | s | l; `text`: string или слот; `showLeading`: boolean = true; `leading`: string или слот; `disabled`: boolean.
+- Состояния (Default, Hover, Open, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; Open — из значения или внутреннее, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

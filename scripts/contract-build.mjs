@@ -77,6 +77,9 @@ function propsBlock(s) {
 const CODE_REACT = new Set([...fs.readFileSync(path.join(ROOT_CB, 'packages/react/src/index.js'), 'utf8').matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]));
 const CODE_VUE = new Set(fs.existsSync(path.join(ROOT_CB, 'packages/vue/src')) ? fs.readdirSync(path.join(ROOT_CB, 'packages/vue/src')).filter((f) => f.endsWith('.vue')).map((f) => f.slice(0, -4)) : []);
 
+const ST_PLATFORM = new Set(['Hover', 'Pressed', 'Focus', 'Focused', 'Dragging']);
+const ST_INNER = new Set(['Filled', 'Open', 'Copied', 'Authenticating']);
+
 function codeBlock(s, d) {
   const name0 = pascal(s.name);
   const inRepo = CODE_REACT.has(name0) && CODE_VUE.has('Ds' + name0);
@@ -87,13 +90,33 @@ function codeBlock(s, d) {
   const props = [];
   for (const [a, v] of Object.entries(s.axes || {})) { if (a === 'State') continue; const bool = v.length <= 2 && v.every((x) => /^(on|off|true|false)$/i.test(x)); props.push(`\`${camel(a)}\`: ${bool ? 'boolean' : v.map(val).join(' | ')}`); }
   for (const p of s.props || []) { if (SERVICE_PROPS.has(p.name) || p.type === 'INSTANCE_SWAP') continue; props.push(`\`${camel(p.name)}\`: ${p.type === 'BOOLEAN' ? `boolean = ${p.def}` : 'string или слот'}`); }
+  // Состояния State делятся по источнику (ревью борд 03.12, Period grid item): платформа — не props; из значения / внутреннее — не props;
+  // данные (Selected, Today, Error, Disabled…) — props и входят в строку Props, иначе «Props: нет» спорит со строкой состояний. См. docs/LESSONS.md#l-059
+  const st = (s.axes || {}).State;
+  const stPlat = [], stInner = [], stProps = [];
+  if (st) {
+    const groups = {};
+    for (const v of st) {
+      if (v === 'Default') continue;
+      if (ST_PLATFORM.has(v)) { if (!/^Focus/.test(v)) stPlat.push(v); continue; }
+      if (v === 'Read-only') { stProps.push('`readonly`: boolean'); continue; }
+      if (ST_INNER.has(v)) { stInner.push(v); continue; }
+      const m = v.match(/^(\S+) (\S+)$/);
+      if (m) (groups[m[1]] = groups[m[1]] || []).push(m[2]); else stProps.push(`\`${camel(v)}\`: boolean`);
+    }
+    for (const [g, vs] of Object.entries(groups)) stProps.push(vs.length > 1 ? `\`${camel(g)}\`: ${vs.map(val).join(' | ')}` : `\`${camel(g + ' ' + vs[0])}\`: boolean`);
+    if ((s.props || []).some((p) => p.name === 'Loading') && !st.includes('Loading') && !props.some((x) => x.startsWith('`loading`'))) stProps.push('`loading`: boolean');
+  }
+  const allProps = [...props, ...stProps.filter((x) => !props.some((y) => y.split(':')[0] === x.split(':')[0]))];
   out.push(`- Vue: \`<Ds${name}>\`; Flutter: \`Ds${name}\`.`);
   if (s.status === 'service') out.push('- Служебный набор: в публичный API библиотеки не выходит — внутренняя часть родителя.');
-  out.push(`- Props: ${props.join('; ') || 'нет'}.`);
-  const st = (s.axes || {}).State;
-  // `disabled` — только если в оси State есть Disabled (ревью борд 03.12: Transaction).
-  if (st) { const pp = [st.includes('Disabled') && '`disabled`', (st.includes('Loading') || (s.props || []).some((p) => p.name === 'Loading')) && '`loading`', st.includes('Skeleton') && '`skeleton`'].filter(Boolean);
-    out.push(`- Состояния (${st.join(', ')}) — не props: Hover / Pressed / Focus из платформы${pp.length ? `; ${pp.join(', ')} — props` : ''}.`); };
+  out.push(`- Props: ${allProps.join('; ') || 'нет'}.`);
+  if (st) {
+    const parts = [`Focus${stPlat.length ? ', ' + stPlat.join(', ') : ''} — из платформы, не props`];
+    if (stInner.length) parts.push(`${stInner.join(', ')} — из значения или внутреннее, не props`);
+    if (stProps.length) parts.push(`${stProps.map((x) => x.split(':')[0]).join(', ')} — props`);
+    out.push(`- Состояния (${st.join(', ')}): ${parts.join('; ')}.`);
+  }
   for (const x of d.code || []) out.push(`- ${x}`);
   return out.join('\n');
 }
