@@ -1,4 +1,4 @@
-# Divider — контракт (2026-12-02)
+# Divider — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -63,7 +63,7 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/12`.
-- `Rectangle`: заливка / цвет `border/subtle`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `line`: заливка / цвет `border/subtle`; высота `border/width/default`; обводка `border/subtle`; толщина обводки `border/width/default`; ширина `border/width/default`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - Значений без переменной: 8 (напр. `(root):w=320`, `(root):w=1`, `(root):h=40`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -81,7 +81,7 @@
 - Vue: `<DsDivider>`; Flutter: `DsDivider`.
 - Props: `orientation`: horizontal | vertical; `label`: boolean; `style`: solid | dotted; `labelText`: string или слот.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

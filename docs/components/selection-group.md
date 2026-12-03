@@ -1,4 +1,4 @@
-# Selection group — контракт (2026-12-02)
+# Selection group — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -96,8 +96,8 @@
 
 ## 12. Figma projection
 - Набор `Selection group`, вариантов 28 из 36; оси: Type, Direction, Size, State.
-- Борда: «Checkbox group — борда · шаблон v3», разделов 11.
-- Описание: 1629 знаков, разделы: Status: Level: Type: Checkbox group: • Direction: • Error — • M: Когда использовать: Правила: A11y: Show label = Off —
+- Борда: «Selection group — борда · шаблон v3», разделов 12.
+- Описание: 1626 знаков, разделы: Status: Level: Type: Type=Checkbox: • Direction: • Error — • M: Когда использовать: Правила: A11y: Show label = Off —
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -106,7 +106,7 @@
 - Props: `type`: checkbox | radio | toggle; `direction`: vertical | horizontal; `size`: m | s; `showLabel`: boolean = true; `showHelper`: boolean = true; `label`: string или слот; `helper`: string или слот.
 - Состояния (Default, Error, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 436, helper 436).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

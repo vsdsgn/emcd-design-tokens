@@ -1,4 +1,4 @@
-# Sparkline — контракт · draft (2026-12-02)
+# Sparkline — контракт · draft (2026-12-03)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -15,7 +15,7 @@
 - Правило выбора варианта: не описано — заполнить при переводе в beta.
 
 ## 3. Anatomy
-- Слои с токенами: `bar`, `line`, `area`, `line 1`, `line 2`, `line 3`, `line 4`, `segment 1`, `segment 2`, `segment 3`, `segment 4`.
+- Слои с токенами: `bar`, `line`, `halo`, `point`, `area`, `line 1`, `line 2`, `line 3`, `line 4`, `segment 1`, `segment 2`, `segment 3`, `segment 4`.
 - Служебные слои (вариантов из 7): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -29,6 +29,12 @@
 | Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars | — |
 
 Матрица полная: 7 вариантов.
+
+Свойства:
+
+| Свойство | Тип | По умолчанию | Привязано в вариантах |
+|---|---|---|---|
+| End point | булево | выкл | 2 из 7 |
 
 ## 6. Content / slots
 - Не описано: заполнить при переводе в beta.
@@ -45,6 +51,8 @@
 ## 10. Tokens
 - `bar`: заливка / цвет `border/accent`, `data/4`; радиус `radius/2xs`.
 - `line`: обводка `border/accent`; толщина обводки `chart/stroke`.
+- `halo`: заливка / цвет `border/accent`.
+- `point`: заливка / цвет `border/accent`; обводка `surface/current`; толщина обводки `border/width/focus`.
 - `area`: заливка / цвет `border/accent`, `data/4`.
 - `line 1`: обводка `border/accent`; толщина обводки `chart/stroke`.
 - `line 2`: обводка `data/2`, `data/4`; толщина обводки `chart/stroke`.
@@ -54,28 +62,27 @@
 - `segment 2`: заливка / цвет `data/2`; радиус `radius/2xs`.
 - `segment 3`: заливка / цвет `data/3`; радиус `radius/2xs`.
 - `segment 4`: заливка / цвет `data/4`; радиус `radius/2xs`.
-- Значений без переменной: 17 (напр. `(root):w=80`, `(root):h=24`, `area:o=0.45`).
+- Значений без переменной: 19 (напр. `(root):w=80`, `(root):h=24`, `halo:o=0.24`, `area:o=0.45`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
 - Набор `Sparkline`, вариантов 7 из 7; оси: Type.
-- Борда: шаблона v3 нет.
-- Описание: 815 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: A11y: Поиск:
+- Борда: «Sparkline — борда · шаблон v3», разделов 8.
+- Описание: 1043 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: A11y: Поиск: End point (28.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Sparkline`), Vue `packages/vue/src/DsSparkline.vue`, CSS `claude-ds/components/Sparkline/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSparkline>`; Flutter: `DsSparkline`.
-- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars.
+- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars; `endPoint`: boolean = false.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:
-  - RAW: `area:o=0.45`
-  - BOARD: нет борды v3
+  - RAW: `halo:o=0.24`, `area:o=0.45`
 
 ## 15. Migration
 - Legacy: —

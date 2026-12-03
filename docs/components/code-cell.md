@@ -1,4 +1,4 @@
-# Code cell — контракт (2026-12-02)
+# Code cell — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -69,11 +69,11 @@
 - Ошибка — `aria-invalid`; текст ошибки — у Code input.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `control/surface/default`, `control/surface/disabled`; высота `size/code-cell/lg`, `size/code-cell/md`; радиус `radius/control`; обводка `control/border/default`, `control/border/disabled`, `control/border/error`, `control/border/focus`, `status/success/solid`; толщина обводки `border/width/default`, `border/width/focus`.
+- `корень`: заливка / цвет `control/surface/default`, `control/surface/disabled`; высота `size/code-cell/lg`, `size/code-cell/md`; радиус `radius/control`; обводка `control/border/default`, `control/border/disabled`, `control/border/error`, `control/border/focus`, `status/success/solid`; толщина обводки `border/width/default`, `border/width/focus`; ширина `size/code-cell/lg-width`, `size/code-cell/md-width`.
 - `digit`: заливка / цвет `text/disabled`, `text/primary`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`, `type/heading/xl`.
-- `caret`: заливка / цвет `border/focus`.
+- `caret`: заливка / цвет `border/accent`; ширина `size/caret/width`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.
-- Значений без переменной: 36 (напр. `(root):w=64`, `hit area · web:w=64`, `hit area · web:h=68`, `(root):w=48`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 26 (напр. `hit area · web:w=64`, `hit area · web:h=68`, `caret:r=1`, `hit area · web:w=48`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -91,7 +91,7 @@
 - Props: `size`: l | m; `digit`: string или слот.
 - Состояния (Empty, Focus, Filled, Error, Success, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,4 +1,4 @@
-# Text block — контракт · draft (2026-12-02)
+# Text block — контракт · draft (2026-12-03)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -62,7 +62,7 @@
 ## 12. Figma projection
 - Набор `Text block`, вариантов 4 из 4; оси: Size, Order.
 - Борда: шаблона v3 нет.
-- Описание: 524 знаков, разделы: Status: Level: Когда использовать:
+- Описание: 528 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TextBlock`), Vue `packages/vue/src/DsTextBlock.vue`, CSS `claude-ds/components/TextBlock/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -70,7 +70,7 @@
 - Vue: `<DsTextBlock>`; Flutter: `DsTextBlock`.
 - Props: `size`: m | s; `order`: title-first | description-first; `title`: string или слот; `description`: string или слот; `showDescription`: boolean = true.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:

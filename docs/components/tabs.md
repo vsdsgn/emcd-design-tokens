@@ -1,4 +1,4 @@
-# Tabs — контракт (2026-12-02)
+# Tabs — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -73,7 +73,7 @@
 - Выбранная вкладка видна без прокрутки.
 
 ## 10. Tokens
-- `корень`: интервал `space/16`, `space/20`, `space/24`, `space/32`; обводка `border/subtle`.
+- `корень`: интервал `space/16`, `space/20`, `space/24`, `space/32`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `tab 1`: интервал `space/6`, `space/8`; высота `control/height/2xl`, `control/height/lg`, `control/height/sm`, `control/height/xl`.
 - `tab 2`: интервал `space/6`, `space/8`; высота `control/height/2xl`, `control/height/lg`, `control/height/sm`, `control/height/xl`.
 - `tab 3`: интервал `space/6`, `space/8`; высота `control/height/2xl`, `control/height/lg`, `control/height/sm`, `control/height/xl`.
@@ -97,7 +97,7 @@
 - Vue: `<DsTabs>`; Flutter: `DsTabs`.
 - Props: `size`: m | l | page | s; `tab3`: boolean = true; `tab4`: boolean = true; `tab5`: boolean = false; `tab6`: boolean = false.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

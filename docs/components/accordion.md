@@ -1,4 +1,4 @@
-# Accordion — контракт (2026-12-02)
+# Accordion — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -78,10 +78,11 @@
 ## 10. Tokens
 - `header`: интервал `space/4`; отступы `space/12`, `space/20`; радиус `radius/inner`.
 - `label`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
-- `chevron`: заливка / цвет `status/neutral/subtle`; радиус `radius/chip`.
+- `chevron`: радиус `radius/chip`.
+- `icon/chevron-down`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `Content`: интервал `space/8`; отступы `space/12`, `space/20`.
 - `text`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`, `type/body/sm`.
-- `divider`: заливка / цвет `border/subtle`.
+- `divider`: заливка / цвет `border/subtle`; высота `border/width/default`.
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/2xs`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/inner`.
 - Значений без переменной: 60 (напр. `(root):w=400`, `hit area · web:w=400`, `hit area · web:h=64`, `hit area · web:h=48`) — размеры слоёв зон и то, что перечислено в разделе 14.
@@ -93,7 +94,7 @@
 ## 12. Figma projection
 - Набор `Accordion`, вариантов 20 из 20; оси: Size, Open, State.
 - Борда: «Accordion — борда · шаблон v3», разделов 12.
-- Описание: 1384 знаков, разделы: Status: Level: Аккордеон: Движение: A11y: Когда использовать: Motion: Поиск: Legacy: Правила: Длинный текст:
+- Описание: 1427 знаков, разделы: Status: Level: Аккордеон: Движение: A11y: Когда использовать: Motion: Поиск: Legacy: Правила: Длинный текст:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -102,7 +103,7 @@
 - Props: `size`: l | m; `open`: boolean; `label`: string или слот; `divider`: boolean = true; `content`: string или слот.
 - Состояния (Default, Hover, Skeleton, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

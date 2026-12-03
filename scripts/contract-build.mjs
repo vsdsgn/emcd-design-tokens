@@ -3,7 +3,7 @@
 // Запуск: node scripts/contract-build.mjs [--date=ГГГГ-ММ-ДД] [--check]
 //   Разделы 1, 4 (оси состояний), 5, 10, 12, 13 собираются из манифеста — поэтому контракт не расходится с Figma.
 //   Пишет наборы, перечисленные в contract-data.mjs; рукописные контракты (field-base, selection-control, list-row, …) не трогает; Input и Textarea — в contract-data с 19.11.
-//   Draft (организмы, виджеты и платформа — нет): атомы и молекулы не в beta без записи в contract-data — контракт-заготовка из манифеста, выжимки описаний
+//   Draft (платформа и deprecated — нет; организмы и виджеты — с 03.12): наборы не в beta без записи в contract-data — контракт-заготовка из манифеста, выжимки описаний
 //   Figma (scripts/contract-draft-data.txt) и замечаний scripts/draft-findings.mjs. Наборы в Figma не меняет.
 //   --check: ничего не пишет, код 1, если файл на диске отличается от сборки (для CI).
 //   Status из описания набора: beta / stable — контракт только из contract-data; draft — заготовка (кроме организмов);
@@ -221,7 +221,9 @@ const inData = new Set(DATA.map((d) => d.name));
 const NO_DRAFT = new Set(['beta', 'stable', 'service', 'template']);
 const noData = [...sets.values()].filter((s) => s.status === 'service' && !inData.has(s.name)).map((s) => s.name);
 if (noData.length) throw new Error(`contract-build: служебные наборы без записи в contract-data.mjs: ${noData.join(', ')}`);
-const drafts = [...sets.values()].filter((s) => !NO_DRAFT.has(s.status) && !['organism', 'widget', 'platform'].includes(s.level) && !inData.has(s.name));
+// 03.12: заготовки и для организмов и виджетов (платформа — нет: рамки для макетов). Deprecated — без заготовки (раньше давал
+// дубль «amount-deprecated.md»: набор лежит в sets дважды — по имени и без суффикса). Служебные «_…» без строки Status — тоже нет.
+const drafts = [...new Set(sets.values())].filter((s) => !NO_DRAFT.has(s.status) && s.status !== 'deprecated' && s.level !== 'platform' && !inData.has(s.name) && !(s.status == null && s.name.startsWith('_')));
 const out = [...DATA.map((d) => [d.name, () => build(d)]), ...drafts.map((s) => [s.name, () => buildDraft(s)])];
 
 let changed = 0;

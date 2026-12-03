@@ -1,4 +1,4 @@
-# List item — контракт (2026-12-02)
+# List item — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -26,8 +26,8 @@
 - Корень (ширина 375 числом) — раскрытый `_List row` (Type=List): отступы L 16 / 16, M 12 / 16 (`space/16`, `space/12`, `control/padding-x/lg`), зазор `space/12`. Высота: L 76 (Big value 84), M 60 (Big value 68) — `list-row.md`.
 - Внутри `_List row`: слот Leading → Label + Description (у Big value — значение + Subvalue) → слот Trailing; Divider; служебные слои (`state layer`, кольцо фокуса, зоны, безопасное поле).
 - Тексты по умолчанию: BTC / Bitcoin.
-- Вложено: `_List row` ×32.
-- Служебные слои (вариантов из 32): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `_List row` ×48.
+- Служебные слои (вариантов из 48): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`.
@@ -40,11 +40,11 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | L · M | L |
+| Size | L · M · S | L |
 | Content | Text first · Description first · Big value · Description only | Text first |
 | State | Default · Hover · Pressed · Disabled | Default |
 
-Матрица полная: 32 вариантов.
+Матрица полная: 48 вариантов.
 
 - Своих свойств у набора нет: Label, Description, Subvalue, слоты Leading и Trailing, Divider, Focus ring, Show hit area, Safe margin — на раскрытом экземпляре базы `_List row` (слой `_List row`). Таблица — `list-row.md`, раздел 5.
 
@@ -69,8 +69,8 @@
 - Суммы — Numeric; длинный адрес сокращается в середине, полный — в доступном имени.
 
 ## 10. Tokens
-- `_List row`: интервал `space/12`; отступы `control/padding-x/lg`, `space/12`, `space/16`.
-- Значений без переменной: 32 (напр. `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `_List row`: интервал `space/12`; отступы `control/padding-x/lg`, `space/12`, `space/16`, `space/8`.
+- Значений без переменной: 48 (напр. `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -78,19 +78,19 @@
 - Size: L — Web, M — Compact (App, Mobile web).
 
 ## 12. Figma projection
-- Набор `List item`, вариантов 32 из 32; оси: Size, Content, State.
+- Набор `List item`, вариантов 48 из 48; оси: Size, Content, State.
 - Борда: «List item — борда · шаблон v3», разделов 12.
-- Описание: 1567 знаков, разделы: Status: Level: Code: Строка списка: Size: Суммы — A11y: Когда использовать: Поиск: Legacy: Кольцо фокуса: Правила:
+- Описание: 1779 знаков, разделы: Status: Level: Code: Строка списка: Size: Суммы — A11y: Когда использовать: Поиск: Legacy: Кольцо фокуса: Правила:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ListItem`), Vue `packages/vue/src/DsListItem.vue`, CSS `claude-ds/components/ListItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsListItem>`; Flutter: `DsListItem`.
-- Props: `size`: l | m; `content`: text-first | description-first | big-value | description-only.
+- Props: `size`: l | m | s; `content`: text-first | description-first | big-value | description-only.
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 - `inset` (boolean = true; в Figma — поля `_List row`): `false` — без боковых полей и мин. высоты, список внутри Card (19.11).
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 по набору после замены на месте 13.11; после снятия Style=Card (15.11) не перезапускался.
 - `variables-check.plugin.js` — ширина корня 375 числом.
 - `audit-parity.plugin.js` — 0 по набору после замены 13.11; после 15.11 не перезапускался.

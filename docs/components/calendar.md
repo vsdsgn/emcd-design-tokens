@@ -1,4 +1,4 @@
-# Calendar — контракт (2026-12-02)
+# Calendar — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -65,12 +65,12 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у Date cell и Icon button.
 
 ## 10. Tokens
-- `корень`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/raised`; интервал `space/12`; отступы `space/16`; радиус `radius/container`.
-- `previous month`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-sm`; ширина `control/height/sm`.
+- `корень`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/raised`; интервал `space/12`; отступы `surface/padding/md`; радиус `radius/container`.
+- `previous month`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `month`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/md`.
-- `next month`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-sm`; ширина `control/height/sm`.
+- `next month`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `weekdays`: интервал `space/2`.
-- `Frame`: интервал `space/2`.
+- `weekday`: ширина `control/height/md`.
 - `Пн`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `Вт`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `Ср`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
@@ -79,6 +79,7 @@
 - `Сб`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `Вс`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `days`: интервал `space/2`.
+- `week`: интервал `space/2`.
 - `Date cell`: заливка / цвет `accent/subtle`, `action/primary/default`; высота `control/height/md`; радиус `radius/control-sm`; обводка `border/accent`; толщина обводки `border/width/default`; ширина `control/height/md`.
 
 ## 11. Platforms
@@ -98,7 +99,7 @@
 - Props: `mode`: single | range.
 - `months={2}` (01.12) — два месяца рядом, зазор 24, общая навигация: «‹» у первого, «›» у второго; используется Date range panel Months=2.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

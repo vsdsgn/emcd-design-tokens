@@ -1,4 +1,4 @@
-# Card — контракт (2026-12-02)
+# Card — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -65,7 +65,7 @@
 - Кликабельная карточка — одна ссылка или кнопка на всю площадь, вложенные действия — отдельные цели.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-0`, `surface/level-1`, `surface/level-2`, `surface/level-3`; отступы `space/12`, `space/16`, `space/24`, `space/32`; радиус `radius/container`, `radius/inner`, `radius/surface`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-0`, `surface/level-1`, `surface/level-2`, `surface/level-3`; отступы `surface/padding/lg`, `surface/padding/md`, `surface/padding/sm`; радиус `radius/container`, `radius/inner`, `radius/surface`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `ambient light`: эффект `light/ambient/blur`; заливка / цвет `light/ambient/color`; радиус `radius/container`, `radius/inner`, `radius/surface`.
 - Значений без переменной: 72 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -83,7 +83,7 @@
 - Vue: `<DsCard>`; Flutter: `DsCard`.
 - Props: `level`: 1 | 2 | 3 | 0; `radius`: container | surface | inner; `padding`: s | m | l; `border`: boolean; `content`: string или слот; `ambientLight`: boolean = false.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,4 +1,4 @@
-# Multiselect — контракт (2026-12-02)
+# Multiselect — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -24,8 +24,8 @@
 - Menu: строки Multiselect option, отступ `space/8`, зазор `space/4`, `radius/control`, ширина `size/menu/min` … `size/menu/max`; оболочка и обводка — по контракту Menu.
 - `selected` — ряд Chip с переносом, зазор `space/8`; Chip: высота `control/height/sm`, `radius/sm`, фон `action/inverse/default` (Disabled — `action/disabled`), max-width `size/chip/max`, крестик удаления.
 - Кольцо фокуса, зона нажатия и безопасное поле — у вложенных Select, Multiselect option и Chip.
-- Вложено: `Select` ×24, `Menu` ×4, `Chip` ×36.
-- Служебные слои (вариантов из 24): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Select` ×48, `Menu` ×8, `Chip` ×92.
+- Служебные слои (вариантов из 48): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Поле ввода: состояние — цветом рамки и сообщения, Hover — слой; Disabled — токены `*/disabled`; Skeleton — загрузка (всё из Select). Строки меню и чипы — по своим контрактам (Multiselect option, Chip).
@@ -40,11 +40,12 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
+| Size | L · M | — |
 | Label position | Above · On border | — |
 | Display | Count · Chips | Count |
 | State | Default · Open · Error · Disabled · Hover · Skeleton | Default |
 
-Матрица полная: 24 вариантов.
+Матрица полная: 48 вариантов.
 
 - Своих свойств у набора нет: подпись, значение, подсказка и ошибка — свойства вложенного Select; подписи пунктов — в Multiselect option; подписи чипов — в Chip.
 
@@ -77,26 +78,27 @@
 - `Select`: мин. ширина `size/field/min`.
 - `Menu`: интервал `space/4`; maxw `size/menu/max`; мин. ширина `size/menu/min`; отступы `space/8`; радиус `radius/control`.
 - `selected`: интервал `space/8`.
-- `Chip`: заливка / цвет `action/inverse/default`, `control/segment`; интервал `space/6`; высота `control/height/sm`; maxw `size/chip/max`; отступы `control/padding-x/sm`; радиус `radius/sm`.
-- Значений без переменной: 24 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `Chip`: заливка / цвет `action/inverse/default`, `control/segment`; интервал `space/4`; высота `control/height/sm`; maxw `size/chip/max`; отступы `space/8`; радиус `radius/control-sm`.
+- `more`: интервал `space/4`; высота `control/height/sm`; maxw `size/chip/max`; отступы `space/8`; радиус `radius/control-sm`; обводка `control/border/default`, `control/border/disabled`; толщина обводки `border/width/default`.
+- Значений без переменной: 48 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
-- Набор `Multiselect`, вариантов 24 из 24; оси: Label position, Display, State.
-- Борда: «Multiselect — борда · шаблон v3», разделов 11.
-- Описание: 893 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Label position (23.
+- Набор `Multiselect`, вариантов 48 из 48; оси: Size, Label position, Display, State.
+- Борда: «Multiselect — борда · шаблон v3», разделов 12.
+- Описание: 1034 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Label position (23.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsMultiselect>`; Flutter: `DsMultiselect`.
-- Props: `labelPosition`: above | on-border; `display`: count | chips.
+- Props: `size`: l | m; `labelPosition`: above | on-border; `display`: count | chips.
 - Состояния (Default, Open, Error, Disabled, Hover, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

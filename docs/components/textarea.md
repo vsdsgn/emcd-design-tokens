@@ -1,4 +1,4 @@
-# Textarea — контракт (2026-12-02)
+# Textarea — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -90,7 +90,7 @@
 ## 12. Figma projection
 - Набор `Textarea`, вариантов 18 из 18; оси: Size, Label position, State.
 - Борда: «Textarea — борда · шаблон v3», разделов 12.
-- Описание: 1114 знаков, разделы: Status: Level: Многострочное поле: Когда использовать: Skeleton: Состояния: A11y: Зона нажатия — Матрица: Legacy:
+- Описание: 1141 знаков, разделы: Status: Level: Многострочное поле: Когда использовать: Skeleton: Состояния: A11y: Зона нажатия — Матрица: Legacy:
 - Оси менять на корне; свойства — у слоя `Field` (раскрытый экземпляр `_Field base`).
 - Экземпляров в файле (13.11): 152; значения свойств перенесены у 72; обрезаний родительскими рамками — 0; «Show counter без Show helper» — 0.
 
@@ -103,7 +103,7 @@
 - Vue `Textarea` (DSP) — сверка не сделана, код недоступен; HTML/CSS — есть (описание набора).
 - Свойства базы (слой `Field`) — props: `label`, `showLabel`, `value` (v-model), `helper`, `showHelper`, `counter`, `showCounter`, `rows` (минимум 3); `readonly`, `disabled`, `loading`, `skeleton`.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 (2026-11-13).
 - `variables-check.plugin.js` — 0 у набора (2026-11-13; у базы `minHeight 96 @field` привязан к `size/field/multi-min` 13.11).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

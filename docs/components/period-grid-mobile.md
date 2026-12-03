@@ -1,0 +1,75 @@
+# Period grid · Mobile — контракт · draft (2026-12-03)
+
+Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
+Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
+При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
+
+## 1. Identity
+- Набор: `Period grid · Mobile`. Status: draft. Level: organism.
+- Figma: Components, страница «Period grid» (`2731:2657`), набор `2731:2801`.
+
+## 2. Intent
+- Не описано.
+- Когда использовать: не описано
+- Когда нет: не описано
+- Правило выбора варианта: не описано — заполнить при переводе в beta.
+
+## 3. Anatomy
+- Слои с токенами: `Date`, `Left button`, `Center button`, `Right button`.
+- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+
+## 4. States
+- Оси State нет.
+
+## 5. Properties
+Оси (варианты):
+
+| Ось | Значения | По умолчанию |
+|---|---|---|
+| Property 1 | Default · Left · Center · Right | — |
+
+Матрица полная: 4 вариантов.
+
+## 6. Content / slots
+- Не описано: заполнить при переводе в beta.
+
+## 7. Events
+- Не описано: заполнить при переводе в beta.
+
+## 8. Behavior
+- Не описано: заполнить при переводе в beta.
+
+## 9. Accessibility
+- Не описано: заполнить при переводе в beta.
+
+## 10. Tokens
+- `Date`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `Left button`: заливка / цвет `surface/level-1`; радиус `radius/md`.
+- `Center button`: заливка / цвет `surface/level-1`.
+- `Right button`: заливка / цвет `surface/level-1`; радиус `radius/md`.
+- Значений без переменной: 47 (напр. `(root):p=3`, `(root):w=48`, `(root):h=48`, `PeriodGridItem.Mobile:p=3`).
+
+## 11. Platforms
+- Не описано: заполнить при переводе в beta.
+
+## 12. Figma projection
+- Набор `Period grid · Mobile`, вариантов 4 из 4; оси: Property 1.
+- Борда: шаблона v3 нет.
+- Описание: 281 знаков, разделы: Status: Level: Когда использовать:
+
+## 13. Code projection
+Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
+
+- Vue: `<DsPeriodGridMobile>`; Flutter: `DsPeriodGridMobile`.
+- Props: `property1`: default | left | center | right.
+
+## 14. Acceptance (2026-12-03)
+- Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
+- Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
+  - DESC: нет: Правила:, A11y:
+  - AXES: `Property 1` — Left / Right вместо Start / End
+  - RAW: `(root):p=3`, `PeriodGridItem.Mobile:p=3`, `PeriodGridItem.Mobile:p=2`, `PeriodGridItem.Mobile:r=10` и ещё 1
+  - BOARD: нет борды v3
+
+## 15. Migration
+- Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

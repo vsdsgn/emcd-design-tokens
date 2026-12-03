@@ -1,11 +1,11 @@
-# File upload — контракт · draft (2026-11-26)
+# File upload — контракт · draft (2026-12-03)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
 При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
 
 ## 1. Identity
-- Набор: `File upload`. Status: draft. Level: unknown.
+- Набор: `File upload`. Status: draft. Level: organism.
 - Figma: Components, страница «File upload» (`355:1829`), набор `179:3057`.
 
 ## 2. Intent
@@ -74,7 +74,7 @@
 - Props: нет.
 - Состояния (Default, Hover, Dragging, Error, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечаний по манифесту нет.
 

@@ -1,4 +1,4 @@
-# Chart axis — контракт (2026-12-02)
+# Chart axis — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -59,7 +59,7 @@
 ## 12. Figma projection
 - Набор `Chart axis`, вариантов 3 из 3; оси: Position.
 - Борда: шаблона v3 нет.
-- Описание: 997 знаков, разделы: Status: Level: Подписи осей графика (28. Текст: Когда использовать: Правила:
+- Описание: 1001 знаков, разделы: Status: Level: Подписи осей графика (28. Текст: Когда использовать: Правила:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartAxis`), Vue `packages/vue/src/DsChartAxis.vue`, CSS `claude-ds/components/ChartAxis/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -68,7 +68,7 @@
 - Props: `position`: left | right | bottom.
 - Код (02.12): `ChartAxis` — `position` left | right | bottom, `labels` (Y — сверху вниз), `height` (Y, по умолчанию 140); подписи Y — `position: absolute` по долям высоты, центр на линии сетки.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — не прогонялся (draft).
 - `variables-check.plugin.js` — не прогонялся (draft).
 - `audit-parity.plugin.js` — не прогонялся (draft).

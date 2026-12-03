@@ -1,4 +1,4 @@
-# Step — контракт (2026-12-02)
+# Step — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -80,7 +80,7 @@
 ## 12. Figma projection
 - Набор `Step`, вариантов 3 из 3; оси: State.
 - Борда: «Step — борда · шаблон v3», разделов 11.
-- Описание: 727 знаков, разделы: Status: Level: Шаг: Когда использовать: Правила: Длинный текст: A11y:
+- Описание: 790 знаков, разделы: Status: Level: Шаг: Когда использовать: Правила: Длинный текст: A11y:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -89,7 +89,7 @@
 - Props: `label`: string или слот; `description`: string или слот; `showDescription`: boolean = false.
 - Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 120).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

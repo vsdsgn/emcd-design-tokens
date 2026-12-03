@@ -1,0 +1,81 @@
+# Table summary bar — контракт · draft (2026-12-03)
+
+Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
+Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
+При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
+
+## 1. Identity
+- Набор: `Table summary bar`. Status: draft. Level: widget.
+- Figma: Components, страница «Table summary bar» (`2770:12`), компонент `2770:13`.
+
+## 2. Intent
+- Не описано.
+- Когда использовать: не описано
+- Когда нет: не описано
+- Правило выбора варианта: не описано — заполнить при переводе в beta.
+
+## 3. Anatomy
+- Слои с токенами: `total`, `label`, `value`, `statuses`, `status · Сбой`, `status · Риск`, `status · Норма`, `status · Выкл`.
+- Вложено: `Legend item` ×4.
+- Служебные слои (вариантов из 1): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+
+## 4. States
+- Оси State нет.
+
+## 5. Properties
+Осей нет: один компонент.
+
+Свойства:
+
+| Свойство | Тип | По умолчанию | Привязано в вариантах |
+|---|---|---|---|
+| Label | текст | «Всего устройств» | 1 из 1 |
+| Total | текст | «120» | 1 из 1 |
+| Show statuses | булево | вкл | 1 из 1 |
+
+## 6. Content / slots
+- Не описано: заполнить при переводе в beta.
+
+## 7. Events
+- Не описано: заполнить при переводе в beta.
+
+## 8. Behavior
+- Не описано: заполнить при переводе в beta.
+
+## 9. Accessibility
+- Не описано: заполнить при переводе в beta.
+
+## 10. Tokens
+- `корень`: заливка / цвет `surface/level-1`; отступы `space/16`, `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `total`: интервал `space/8`.
+- `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `statuses`: интервал `space/20`.
+- `status · Сбой`: интервал `space/6`; maxw `size/legend-item/max`.
+- `status · Риск`: интервал `space/6`; maxw `size/legend-item/max`.
+- `status · Норма`: интервал `space/6`; maxw `size/legend-item/max`.
+- `status · Выкл`: интервал `space/6`; maxw `size/legend-item/max`.
+- Значений без переменной: 2 (напр. `(root):w=1096`, `(root):h=53`).
+
+## 11. Platforms
+- Не описано: заполнить при переводе в beta.
+
+## 12. Figma projection
+- Компонент `Table summary bar`; оси: нет.
+- Борда: шаблона v3 нет.
+- Описание: 798 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
+
+## 13. Code projection
+Код в репо: React `packages/react/src/index.js` (`TableSummaryBar`), Vue `packages/vue/src/DsTableSummaryBar.vue`, CSS `claude-ds/components/TableSummaryBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
+
+- Vue: `<DsTableSummaryBar>`; Flutter: `DsTableSummaryBar`.
+- Props: `label`: string или слот; `total`: string или слот; `showStatuses`: boolean = true.
+
+## 14. Acceptance (2026-12-03)
+- Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
+- Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
+  - DESC: нет: Правила:, A11y:
+  - BOARD: нет борды v3
+
+## 15. Migration
+- Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

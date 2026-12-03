@@ -1,11 +1,11 @@
-# Bulk action bar — контракт · draft (2026-11-26)
+# Bulk action bar — контракт · draft (2026-12-03)
 
 Заготовка: собрана автоматически. Набор заменён на месте (2026-11-13): фон, радиус и тень — слой `overlay surface`, нераскрытый экземпляр базы `_Overlay surface`; свойства набора не менялись. Поверхность, токены и приёмка базы — `docs/components/overlay-surface.md`. Status остаётся draft до ручного чеклиста и «ок» Стефана.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
 При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
 
 ## 1. Identity
-- Набор: `Bulk action bar`. Status: draft. Level: unknown.
+- Набор: `Bulk action bar`. Status: draft. Level: organism.
 - Figma: Components, страница «Bulk action bar» (`2398:15`), компонент `2398:16`.
 
 ## 2. Intent
@@ -69,7 +69,7 @@
 - Vue: `<DsBulkActionBar>`; Flutter: `DsBulkActionBar`.
 - Props: `count`: string или слот; `showAction2`: boolean = true; `showMore`: boolean = true.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` прогнаны после замены (2026-11-13): `audit` 0, OVERLAY и SERVICE 0; остаток (числа min / max и др.) — в замечаниях ниже и в `docs/components/overlay-surface.md`, раздел 14. Стенд — на пилоте базы.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - BOARD: нет борды v3

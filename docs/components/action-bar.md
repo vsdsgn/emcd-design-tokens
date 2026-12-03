@@ -1,4 +1,4 @@
-# Action bar — контракт (2026-12-02)
+# Action bar — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -65,7 +65,7 @@
 ## 10. Tokens
 - `корень`: заливка / цвет `surface/level-0`; интервал `space/8`; отступы `space/16`, `space/24`.
 - `action 1`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
-- `badge`: заливка / цвет `status/neutral/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `badge`: заливка / цвет `status/neutral/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `action 2`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - Значений без переменной: 2 (напр. `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -76,7 +76,7 @@
 ## 12. Figma projection
 - Набор `Action bar`, вариантов 2 из 2; оси: Actions.
 - Борда: «Action bar — борда · шаблон v3», разделов 12.
-- Описание: 1338 знаков, разделы: Status: Level: Actions: Badge: Правила: Когда нет: Поиск: Когда использовать: A11y: Beta (20.
+- Описание: 1358 знаков, разделы: Status: Level: Actions: Badge: Правила: Когда нет: Поиск: Когда использовать: A11y: Beta (20.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ActionBar`), Vue `packages/vue/src/DsActionBar.vue`, CSS `claude-ds/components/ActionBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -85,7 +85,7 @@
 - Props: `actions`: 1 | 2; `badge`: boolean = false.
 - `actions` — до двух `{ label, type, iconLeft, onClick }` (тип по умолчанию: одна — Primary, две — Tertiary) или свои Button в `children`; `badge` + `badgeText` (по умолчанию «A»), только с `actions`.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

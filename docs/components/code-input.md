@@ -1,4 +1,4 @@
-# Code input — контракт (2026-12-02)
+# Code input — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -77,7 +77,7 @@
 ## 10. Tokens
 - `корень`: интервал `space/12`; maxw `size/code-input/max`.
 - `cells`: интервал `space/16`, `space/8`.
-- `Code cell`: заливка / цвет `control/surface/default`, `control/surface/disabled`; высота `size/code-cell/lg`, `size/code-cell/md`; радиус `radius/control`; обводка `control/border/default`, `control/border/disabled`, `control/border/error`, `control/border/focus`, `status/success/solid`; толщина обводки `border/width/default`, `border/width/focus`.
+- `Code cell`: заливка / цвет `control/surface/default`, `control/surface/disabled`; высота `size/code-cell/lg`, `size/code-cell/md`; радиус `radius/control`; обводка `control/border/default`, `control/border/disabled`, `control/border/error`, `control/border/focus`, `status/success/solid`; толщина обводки `border/width/default`, `border/width/focus`; ширина `size/code-cell/lg-width`, `size/code-cell/md-width`.
 - `message`: заливка / цвет `text/danger`, `text/disabled`, `text/secondary`, `text/success`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
 - Min / max корня: maxWidth 400 size/code-input/max.
 
@@ -87,7 +87,7 @@
 ## 12. Figma projection
 - Набор `Code input`, вариантов 8 из 8; оси: Length, State.
 - Борда: «Code input — борда · шаблон v3», разделов 11.
-- Описание: 1790 знаков, разделы: Status: Level: Ввод одноразового кода: Основа — Поведение (для кода): Движение: A11y: Хаптик: Поиск: Legacy: Когда использовать: Правила:
+- Описание: 1804 знаков, разделы: Status: Level: Ввод одноразового кода: Основа — Поведение (для кода): Движение: A11y: Хаптик: Поиск: Legacy: Когда использовать: Правила:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -96,7 +96,7 @@
 - Props: `length`: 4 | 6; `message`: string или слот; `showMessage`: boolean = true.
 - Состояния (Default, Error, Success, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (message 356).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

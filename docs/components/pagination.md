@@ -1,4 +1,4 @@
-# Pagination — контракт (2026-12-02)
+# Pagination — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -63,10 +63,10 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/4`.
-- `previous`: интервал `space/6`; высота `control/height/md`, `control/height/sm`; радиус `radius/control`, `radius/control-sm`; ширина `control/height/md`, `control/height/sm`.
-- `Pagination item`: заливка / цвет `accent/subtle`; высота `control/height/md`, `control/height/sm`; мин. ширина `control/height/md`, `control/height/sm`; отступы `space/8`; радиус `radius/control`, `radius/control-sm`.
-- `ellipsis`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `next`: интервал `space/6`; высота `control/height/md`, `control/height/sm`; радиус `radius/control`, `radius/control-sm`; ширина `control/height/md`, `control/height/sm`.
+- `previous`: интервал `space/6`; высота `control/height/md`, `control/height/sm`; радиус `radius/control`, `radius/sm`; ширина `control/height/md`, `control/height/sm`.
+- `Pagination item`: заливка / цвет `accent/subtle`; высота `control/height/md`, `control/height/sm`; мин. ширина `control/height/md`, `control/height/sm`; отступы `space/8`; радиус `radius/control`, `radius/sm`.
+- `ellipsis`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`; высота `control/height/md`, `control/height/sm`; ширина `size/media/md`, `size/media/sm`.
+- `next`: интервал `space/6`; высота `control/height/md`, `control/height/sm`; радиус `radius/control`, `radius/sm`; ширина `control/height/md`, `control/height/sm`.
 - `range`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`; отступы `space/8`.
 
 ## 11. Platforms
@@ -76,7 +76,7 @@
 ## 12. Figma projection
 - Набор `Pagination`, вариантов 4 из 4; оси: Type, Size.
 - Борда: «Pagination — борда · шаблон v3», разделов 11.
-- Описание: 929 знаков, разделы: Status: Level: Когда использовать: Pages — Prev/next — A11y: Хаптик: Правила:
+- Описание: 928 знаков, разделы: Status: Level: Когда использовать: Pages — Prev/next — A11y: Хаптик: Правила:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -84,7 +84,7 @@
 - Vue: `<DsPagination>`; Flutter: `DsPagination`.
 - Props: `type`: pages | compact; `size`: s | m.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

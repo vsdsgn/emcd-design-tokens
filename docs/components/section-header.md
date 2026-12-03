@@ -1,4 +1,4 @@
-# Section header — контракт (2026-12-02)
+# Section header — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -45,11 +45,11 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Trailing | слот | — | 2 из 3 |
-| Title | текст | «Прогноз доходности» | 2 из 3 |
-| Caption | текст | «Расчёт по текущему курсу» | 2 из 3 |
-| Show caption | булево | выкл | 2 из 3 |
-| Show trailing | булево | выкл | 2 из 3 |
+| Trailing | слот | — | 3 из 3 |
+| Title | текст | «Прогноз доходности» | 3 из 3 |
+| Caption | текст | «Расчёт по текущему курсу» | 3 из 3 |
+| Show caption | булево | выкл | 3 из 3 |
+| Show trailing | булево | выкл | 3 из 3 |
 
 - Title, Caption — текст; Show caption, Show trailing — по умолчанию Off; Trailing — слот.
 
@@ -70,8 +70,8 @@
 ## 10. Tokens
 - `корень`: интервал `space/16`.
 - `text`: интервал `space/2`, `space/4`.
-- `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `font/family/text`, `type/heading/lg`, `type/label/lg`, `type/label/md`.
-- `caption`: заливка / цвет `text/secondary`; типографика `font/family/text`, `type/body/sm`.
+- `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/lg`, `type/label/lg`, `type/label/md`.
+- `caption`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `Trailing`: интервал `space/12`.
 - Значений без переменной: 3 (напр. `(root):w=360`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -81,7 +81,7 @@
 ## 12. Figma projection
 - Набор `Section header`, вариантов 3 из 3; оси: Size.
 - Борда: «Section header — борда · шаблон v3», разделов 11.
-- Описание: 1312 знаков, разделы: Status: Level: Size: Когда нет: Правила: A11y: Поиск: Когда использовать: Beta (20.
+- Описание: 1304 знаков, разделы: Status: Level: Size: Когда нет: Правила: A11y: Поиск: Когда использовать: Beta (20.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`SectionHeader`), Vue `packages/vue/src/DsSectionHeader.vue`, CSS `claude-ds/components/SectionHeader/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -90,7 +90,7 @@
 - Props: `size`: m | s | l; `trailing`: string или слот; `title`: string или слот; `caption`: string или слот; `showCaption`: boolean = false; `showTrailing`: boolean = false.
 - `level` — уровень заголовка 2–4 (по умолчанию `h3`); `trailing` или `children` — слот; `showCaption` / `showTrailing` по умолчанию — есть ли содержимое.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

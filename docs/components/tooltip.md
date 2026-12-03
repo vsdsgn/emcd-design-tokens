@@ -1,4 +1,4 @@
-# Tooltip — контракт (2026-12-02)
+# Tooltip — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -69,9 +69,10 @@
 - Появляется по фокусу с клавиатуры, Esc скрывает.
 
 ## 10. Tokens
-- `корень`: maxw `size/tooltip/max`; minh `size/tooltip/min`; мин. ширина `size/tooltip/min`; отступы `space/10`, `space/16`; радиус `radius/control`.
+- `корень`: maxw `size/tooltip/max`; minh `size/tooltip/min`; мин. ширина `size/tooltip/min`; отступы `space/10`, `space/16`; радиус `radius/container`.
 - `overlay surface`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/accent`, `surface/raised`; радиус `radius/container`; обводка `border/default`; толщина обводки `border/width/default`.
-- `text`: заливка / цвет `text/on-accent`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `text`: заливка / цвет `text/on-accent`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `arrow`: высота `size/tooltip/arrow-height`; ширина `size/tooltip/arrow-width`.
 - Min / max корня: minWidth 58 size/tooltip/min, maxWidth 320 size/tooltip/max, minHeight 58 size/tooltip/min.
 
 ## 11. Platforms
@@ -81,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Tooltip`, вариантов 24 из 24; оси: Placement, Tone, Arrow.
 - Борда: «Tooltip — борда · шаблон v3», разделов 11.
-- Описание: 4247 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: • Пояснение термина: • Приложение и касание — • Ошибки формы — • Пузырь: • Neutral — • Placement — • Arrow —
+- Описание: 4333 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: • Пояснение термина: • Приложение и касание — • Ошибки формы — • Пузырь: • Neutral — • Placement — • Arrow —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Tooltip`), Vue `packages/vue/src/DsTooltip.vue`, CSS `claude-ds/components/Tooltip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -90,7 +91,7 @@
 - Props: `placement`: top | bottom | start | end; `tone`: neutral | accent; `arrow`: center | start | end; `text`: string или слот.
 - Позиционирование — Floating UI: `flip` (fallbackPlacements: bottom, end, start), `shift`, `arrow`; уголок в коде — одна SVG-форма с пузырём.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 14.11 (Accent `text/on-accent`, обводка `border/default` на `overlay surface`) не перезапускался.
 - `variables-check.plugin.js` — не перезапускался после привязки min / max к `size/tooltip/*` (13.11) и правок 14.11; по манифесту значений без переменной 0.
 - `audit-parity.plugin.js` — 0 (13.11, прогон по страницам компонентов).

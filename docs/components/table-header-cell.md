@@ -1,4 +1,4 @@
-# Table header cell — контракт (2026-12-02)
+# Table header cell — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -108,7 +108,7 @@
 - Состояния (Skeleton, Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 - Сортировка (01.12): иконка — только у активной колонки (`sort` descending | ascending → `sort-line-down` / `sort-line-up`); у `none` — без иконки, клик по подписи сортирует. `selectAll` + `selectStatus` (off | on | indeterminate) + `onSelectAll` — Checkbox перед подписью; `showInfo` — «i» отдельной кнопкой после подписи (своя остановка Tab, `onInfo` / Vue `info` — открыть Tooltip, `infoLabel` — имя). `showFilter` — устарело (фильтр — в шапке блока).
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

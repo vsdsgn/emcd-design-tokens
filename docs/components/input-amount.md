@@ -1,4 +1,4 @@
-# Input amount — контракт (2026-12-02)
+# Input amount — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -22,7 +22,7 @@
 - `input row`: `amount` (`value` — `type/heading/lg`, `font/family/display`; под ним `description` — `type/label/sm`) и `currency` — Select compact (Show currency).
 - `message` — текст ошибки (`text/danger`), виден в State=Error.
 - Служебные слои: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`.
-- Вложено: иконки ×7, `Button` ×7, `Select compact` ×7, `_Hit area` ×14, `_Safe margin` ×7.
+- Вложено: иконки ×7, `Button` ×14, `_Hit area` ×14, `_Safe margin` ×7.
 - Служебные слои (вариантов из 7): кольцо фокуса 7 · зона Web 7 · зона касания 7 · безопасное поле 7.
 
 ## 4. States
@@ -59,6 +59,7 @@
 | Focus ring | булево | выкл | 7 из 7 · служебное |
 | Show hit area | булево | выкл | 7 из 7 · служебное |
 | Safe margin | булево | выкл | 7 из 7 · служебное |
+| Info focus ring | булево | выкл | 7 из 7 |
 
 ## 6. Content / slots
 - Label — что делает сумма («Пополняю»); Value — число с разделителем тысяч пробелом; Description — лимит («От 1000 USDT»); Balance — доступная сумма; Message — причина ошибки («Недостаточно средств на балансе»).
@@ -82,22 +83,23 @@
 - «Макс» — кнопка с `aria-label` «Подставить максимальную сумму».
 
 ## 10. Tokens
-- `корень`: заливка / цвет `control/surface/default`, `control/surface/disabled`, `skeleton/base`; интервал `space/16`; мин. ширина `size/field/min`; отступы `space/20`; радиус `radius/control`; обводка `control/border/default`, `control/border/disabled`, `control/border/error`, `control/border/focus`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `control/surface/default`, `control/surface/disabled`, `skeleton/base`; интервал `space/16`; мин. ширина `size/field/min`; отступы `surface/padding/md`; радиус `radius/control`; обводка `control/border/default`, `control/border/disabled`, `control/border/error`, `control/border/focus`; толщина обводки `border/width/default`.
 - `header`: интервал `space/12`.
 - `label`: интервал `space/4`.
 - `label text`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `info`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `balance`: интервал `space/8`.
 - `balance value`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `max`: интервал `space/2`; мин. ширина `size/button/min`; отступы `space/4`; радиус `radius/xs`.
+- `max`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - `input row`: интервал `space/8`.
 - `amount`: интервал `space/4`.
 - `value`: заливка / цвет `text/disabled`, `text/primary`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
 - `description`: заливка / цвет `text/danger`, `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
-- `currency`: заливка / цвет `action/disabled`, `action/secondary/default`; интервал `space/16`; высота `size/row/compact`; maxw `size/select-compact/max`; отступы `space/8`; радиус `radius/control-sm`.
+- `currency`: заливка / цвет `action/disabled`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - `message`: заливка / цвет `text/danger`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
-- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`; радиус `radius/control-sm`.
+- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`, `radius/full`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`; радиус `radius/control`.
 - Min / max корня: minWidth 160 size/field/min.
-- Значений без переменной: 23 (напр. `(root):w=395`, `hit area · web:w=395`, `hit area · web:h=126`, `hit area · web:h=158`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 23 (напр. `(root):w=395`, `hit area · web:w=395`, `hit area · web:h=110`, `hit area · web:h=142`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -106,16 +108,16 @@
 ## 12. Figma projection
 - Набор `Input amount`, вариантов 7 из 7; оси: State.
 - Борда: «Input amount — борда · шаблон v3», разделов 12.
-- Описание: 1238 знаков, разделы: Status: Level: A11y: Когда использовать: Хаптик: Поиск: Legacy: State:
+- Описание: 1383 знаков, разделы: Status: Level: A11y: Когда использовать: Хаптик: Поиск: Legacy: State: Info focus ring —
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsInputAmount>`; Flutter: `DsInputAmount`.
-- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = true; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true.
+- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = true; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true; `infoFocusRing`: boolean = false.
 - Состояния (Default, Focus, Error, Disabled, Hover, Skeleton, Filled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label text 180).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

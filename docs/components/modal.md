@@ -1,4 +1,4 @@
-# Modal — контракт (2026-12-02)
+# Modal — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -32,8 +32,8 @@
 - `divider` — рамка с линией `border/subtle` и отступом снизу `space/16` (Divider, 2026-11-15).
 - Слот Body (зазор `space/12`): образец — `type/body/lg`, `text/secondary`.
 - Слот Footer slot (зазор `space/8` / `space/16`): Button L (`control/height/lg` 48) на всю ширину (до 2026-11-17 — XL 56); подпись под кнопками — текстом в слоте.
-- Вложено: `_Overlay surface` ×36, `Icon button` ×36, `Button` ×45, `smbl-bitcoin-btc` ×12.
-- Служебные слои (вариантов из 36): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `_Overlay surface` ×48, `Icon button` ×48, `Button` ×60, `smbl-bitcoin-btc` ×12.
+- Служебные слои (вариантов из 48): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент; интерактивны вложенные Button и Icon button.
@@ -47,21 +47,23 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Size | MD · SM · LG | — |
-| Header | Title · Coin · Empty | Title |
+| Header | Title · Coin · Empty · Illustration | Title |
 | Footer | Single · Stacked · Horizontal · None | Single |
 
-Матрица полная: 36 вариантов.
+Матрица полная: 48 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Title | текст | «Уменьшить риск» | 16 из 36 |
-| Divider | булево | выкл | 24 из 36 |
-| Show close | булево | вкл | 24 из 36 |
-| Header description | булево | вкл | 8 из 36 |
-| Body | слот | — | 24 из 36 |
-| Footer slot | слот | — | 18 из 36 |
+| Title | текст | «Уменьшить риск» | 36 из 48 |
+| Divider | булево | выкл | 48 из 48 |
+| Show close | булево | вкл | 48 из 48 |
+| Header description | булево | вкл | 24 из 48 |
+| Body | слот | — | 48 из 48 |
+| Footer slot | слот | — | 36 из 48 |
+| Description | текст | «Короткое пояснение: что это и что сделать дальше — одна-две строки.» | 12 из 48 |
+| Illustration | слот | — | 12 из 48 |
 
 - Title — текст заголовка (у Header=Title и Coin); Divider — по умолчанию Off; Show close — On; Header description — On (только Header=Coin).
 - Body и Footer slot — слоты: контент модалки и кнопки (у Footer=None слота нет).
@@ -102,23 +104,27 @@
 - `title group`: интервал `space/12`.
 - `coin`: высота `size/media/md`; ширина `size/media/md`.
 - `header description`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- `hero`: отступы `surface/padding/lg`.
+- `media (заменить)`: заливка / цвет `surface/disabled`; радиус `radius/container`.
+- `description`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- Значений без переменной: 24 (напр. `hero:gap=20`, `text:gap=8`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Web (Expanded / Medium); на Compact (App и мобильный веб) — Sheet.
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Modal`, вариантов 36 из 36; оси: Size, Header, Footer.
+- Набор `Modal`, вариантов 48 из 48; оси: Size, Header, Footer.
 - Борда: «Modal — борда · шаблон v3», разделов 11.
-- Описание: 2838 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
+- Описание: 3388 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Modal`), Vue `packages/vue/src/DsModal.vue`, CSS `claude-ds/components/Modal/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsModal>`; Flutter: `DsModal`.
-- Props: `size`: md | sm | lg; `header`: title | coin | empty; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот.
+- Props: `size`: md | sm | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот; `description`: string или слот; `illustration`: string или слот.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

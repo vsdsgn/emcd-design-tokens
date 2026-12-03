@@ -1,4 +1,4 @@
-# _Step segment — контракт (2026-12-02)
+# _Step segment — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -58,7 +58,7 @@
 ## 12. Figma projection
 - Набор `_Step segment`, вариантов 3 из 3; оси: State.
 - Борда: «Step segment — борда · шаблон v3», разделов 12.
-- Описание: 510 знаков, разделы: Status: Level: Сегмент Step progress. Когда использовать: Правила: A11y: Legacy:
+- Описание: 508 знаков, разделы: Status: Level: Сегмент Step progress. Когда использовать: Правила: A11y: Legacy:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -68,7 +68,7 @@
 - Props: нет.
 - Состояния (Done, Current, Upcoming) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

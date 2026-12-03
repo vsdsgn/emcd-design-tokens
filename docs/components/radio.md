@@ -1,4 +1,4 @@
-# Radio — контракт (2026-12-02)
+# Radio — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -71,7 +71,7 @@
 ## 12. Figma projection
 - Набор `Radio`, вариантов 64 из 64; оси: Status, Tone, Size, Control position, State.
 - Борда: «Radio — борда · шаблон v3», разделов 12.
-- Описание: 1669 знаков, разделы: Status: Level: Радио: Когда использовать: • Tone = Danger — • Обводка круга в Off — • Hover / Pressed — Сборка: A11y:
+- Описание: 1842 знаков, разделы: Status: Level: Радио: Когда использовать: • Tone = Danger — • Обводка круга в Off — • Hover / Pressed — Сборка: A11y: Off (27. Когда нет:
 - Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.
 - Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине — слою `_Selection control` поставить Fill.
 
@@ -82,7 +82,7 @@
 - Props: `status`: boolean; `tone`: default | danger; `size`: m | s; `controlPosition`: start | end.
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 436 @label` числом в базе — ждёт токена `size/*`.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,4 +1,4 @@
-# Top bar — контракт (2026-12-02)
+# Top bar — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -32,7 +32,7 @@
 - `back` — Icon button Link M (`control/height/md`, `radius/control`).
 - `title` — `type/label/lg`, Medium, `text/primary`, по центру, занимает остаток ширины.
 - `action` — место `control/height/md` (40) под Icon button Link M (Show action).
-- Вложено: `Logo` ×1, иконки ×2, `Icon button` ×6, `Select compact` ×2.
+- Вложено: `logo/Brand logo` ×1, `_Top bar trigger` ×2, `Icon button` ×6, `Button` ×2.
 - Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -55,9 +55,6 @@
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
 | Logo | слот | — | 1 из 4 |
-| Account | текст | «Alexandrewang» | 1 из 4 |
-| Balance | текст | «$123 456» | 1 из 4 |
-| Cents | текст | «.78» | 1 из 4 |
 | Show balance | булево | вкл | 1 из 4 |
 | Title | текст | «Калькулятор» | 2 из 4 |
 | Show action | булево | выкл | 2 из 4 |
@@ -86,19 +83,17 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Icon button и Select compact.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-0`; интервал `space/12`, `space/8`; отступы `space/16`, `space/8`.
-- `account`: заливка / цвет `action/secondary/default`; интервал `space/16`, `space/4`; высота `size/row/compact`; maxw `size/select-compact/max`; отступы `space/8`; радиус `radius/control-sm`.
-- `account name`: заливка / цвет `text/primary`; типографика `type/label/lg`.
-- `balance`: заливка / цвет `text/primary`; типографика `type/label/lg`; интервал `space/4`.
-- `cents`: заливка / цвет `text/tertiary`; типографика `type/label/lg`.
+- `корень`: заливка / цвет `surface/level-0`; интервал `space/12`, `space/8`; высота `size/top-bar/height`; отступы `space/16`, `space/8`.
+- `account`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
+- `balance`: интервал `space/4`.
 - `menu`: интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
 - `end`: интервал `space/8`; высота `control/height/md`; ширина `control/height/md`.
-- `coin`: заливка / цвет `action/secondary/default`; интервал `space/16`; высота `size/row/compact`; maxw `size/select-compact/max`; отступы `space/8`; радиус `radius/control-sm`.
+- `coin`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - `add`: заливка / цвет `action/secondary/default`; интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
 - `back`: интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
-- `title`: заливка / цвет `text/primary`; типографика `type/label/lg`.
+- `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `action`: интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
-- Значений без переменной: 8 (напр. `(root):w=375`, `(root):h=56`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 4 (напр. `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Только Compact: App (iOS, Android) и мобильный веб. Web — Sidebar + Page header.
@@ -107,19 +102,19 @@
 ## 12. Figma projection
 - Набор `Top bar`, вариантов 4 из 4; оси: Platform, Level.
 - Борда: «Top bar — борда · шаблон v3», разделов 9.
-- Описание: 1829 знаков, разделы: Status: Level: Под ней — Platform: Правила: Поиск: Level (20. Когда использовать: A11y: Beta (21.
+- Описание: 2112 знаков, разделы: Status: Level: Под ней — Platform: Правила: Поиск: Level (20. Когда использовать: A11y: Beta (21. Когда нет: Mobile web:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TopBar`), Vue `packages/vue/src/DsTopBar.vue`, CSS `claude-ds/components/TopBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTopBar>`; Flutter: `DsTopBar`.
-- Props: `platform`: mobile-web | app; `level`: root | inner; `logo`: string или слот; `account`: string или слот; `balance`: string или слот; `cents`: string или слот; `showBalance`: boolean = true; `title`: string или слот; `showAction`: boolean = false.
+- Props: `platform`: mobile-web | app; `level`: root | inner; `logo`: string или слот; `showBalance`: boolean = true; `title`: string или слот; `showAction`: boolean = false.
 - `platform`: mobile-web (по умолчанию) | app; `level`: root (по умолчанию) | inner.
 - Inner: `title`, `onBack`, `backLabel` (по умолчанию «Назад»), `action` — слот одного действия (Show action в Figma = наличие `action`).
 - Mobile web: `logo` (по умолчанию знак EMCD, 24), `account`, `balance`, `cents`, `showBalance`, `onMenu`, `menuLabel` (по умолчанию «Меню»).
 - App: `account` + `accountOptions` / `accountValue` / `onAccountChange`; `coin` + `coins` (тикеры Coin stack, по умолчанию `[coin]`) + `coinOptions` / `coinValue` / `onCoinChange`; `onAdd`, `addLabel` (по умолчанию «Подключить»).
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — не прогонялся: перевод в beta 21.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся (ширина 375 и высота 56 корня — числом, образец).
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 21.11 по репо.

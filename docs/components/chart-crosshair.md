@@ -1,4 +1,4 @@
-# Chart crosshair — контракт (2026-12-02)
+# Chart crosshair — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -50,11 +50,11 @@
 - Стрелки Влево и Вправо двигают перекрестие по точкам; значение озвучивается через `aria-live=polite` («23.06, 32 °C»).
 
 ## 10. Tokens
-- `line`: заливка / цвет `border/default`.
-- `halo`: заливка / цвет `border/accent`.
-- `point`: заливка / цвет `border/accent`; обводка `surface/current`; толщина обводки `border/width/focus`.
-- `band`: заливка / цвет `status/neutral/subtle`.
-- Значений без переменной: 5 (напр. `(root):w=24`, `(root):h=200`, `halo:o=0.24`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `line`: заливка / цвет `border/default`; ширина `border/width/default`.
+- `halo`: заливка / цвет `border/accent`; высота `chart/halo`; прозрачность `chart/opacity/halo`; ширина `chart/halo`.
+- `point`: заливка / цвет `border/accent`; высота `size/dot/md`; обводка `surface/current`; толщина обводки `border/width/focus`; ширина `size/dot/md`.
+- `band`: заливка / цвет `status/neutral/subtle`; ширина `chart/band`.
+- Значений без переменной: 4 (напр. `(root):w=24`, `(root):h=200`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -70,7 +70,7 @@
 - Vue: `<DsChartCrosshair>`; Flutter: `DsChartCrosshair`.
 - Props: `target`: line | bar.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

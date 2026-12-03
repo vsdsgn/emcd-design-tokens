@@ -1,10 +1,10 @@
-# Select compact — контракт (2026-12-02)
+# Select compact · deprecated — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Select compact`. Status: beta. Level: molecule.
+- Набор: `Select compact · deprecated`. Status: deprecated. Level: molecule.
 - Figma: Components, страница «Select compact» (`2093:1269`), набор `75:1449`. Платформы: Web, Mobile web, iOS, Android.
 - Лежит на странице Select.
 
@@ -25,8 +25,8 @@
 - `value` (зазор `space/6`): слот `Leading` (атом Coin, `size/media/sm` 24) + `text` (`type/label/md`, `font-weight/medium`, `text/primary`; max-width 122) → шеврон 16.
 - `state layer` — `state/layer` × `state/hover` / `state/pressed`, `radius/control-sm`.
 - Служебные слои: `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`.
-- Вложено: `Coin` ×5, иконки ×5, `_Hit area` ×10, `_Safe margin` ×5.
-- Служебные слои (вариантов из 5): кольцо фокуса 5 · зона Web 5 · зона касания 5 · безопасное поле 5.
+- Вложено: `Avatar` ×15, иконки ×15, `_Hit area` ×30, `_Safe margin` ×15.
+- Служебные слои (вариантов из 15): кольцо фокуса 15 · зона Web 15 · зона касания 15 · безопасное поле 15.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`.
@@ -42,20 +42,21 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
+| Size | M · S · L | — |
 | State | Default · Hover · Open · Disabled · Pressed | Default |
 
-Матрица полная: 5 вариантов.
+Матрица полная: 15 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Text | текст | «USDT» | 5 из 5 |
-| Show leading | булево | вкл | 5 из 5 |
-| Leading | слот | — | 5 из 5 |
-| Focus ring | булево | выкл | 5 из 5 · служебное |
-| Show hit area | булево | выкл | 5 из 5 · служебное |
-| Safe margin | булево | выкл | 5 из 5 · служебное |
+| Text | текст | «USDT» | 5 из 15 |
+| Show leading | булево | вкл | 5 из 15 |
+| Leading | слот | — | 5 из 15 |
+| Focus ring | булево | выкл | 5 из 15 · служебное |
+| Show hit area | булево | выкл | 5 из 15 · служебное |
+| Safe margin | булево | выкл | 5 из 15 · служебное |
 
 ## 6. Content / slots
 - Длинный текст: одна строка, `text` усекается многоточием по max-width 122 (= 200 − отступы 8 + 8 − зазор 16 − шеврон 16 − монета 24 − зазор 6); шеврон всегда внутри подложки.
@@ -79,13 +80,13 @@
 - Enter / Space / ↓ — открыть, ↑ / ↓ — выбор, Enter — подтвердить, Esc — закрыть.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `action/disabled`, `action/secondary/default`; интервал `space/16`; высота `size/row/compact`; maxw `size/select-compact/max`; отступы `space/8`; радиус `radius/control-sm`.
+- `корень`: заливка / цвет `action/disabled`, `action/secondary/default`; интервал `space/16`; высота `control/height/lg`, `control/height/md`, `control/height/sm`; maxw `size/select-compact/max`; отступы `space/8`; радиус `radius/control-sm`.
 - `value`: интервал `space/6`.
 - `coin`: высота `size/media/sm`; ширина `size/media/sm`.
 - `text`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring-sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control-sm`.
 - Min / max корня: maxWidth 200 size/select-compact/max.
-- Значений без переменной: 10 (напр. `hit area · web:w=114`, `hit area · web:h=36`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 30 (напр. `hit area · web:w=114`, `hit area · web:h=40`, `hit area · web:h=32`, `hit area · web:h=48`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -93,18 +94,18 @@
 - Список: Web — Menu, Compact — Sheet.
 
 ## 12. Figma projection
-- Набор `Select compact`, вариантов 5 из 5; оси: State.
+- Набор `Select compact · deprecated`, вариантов 15 из 15; оси: Size, State.
 - Борда: «Select compact — борда · шаблон v3», разделов 12.
-- Описание: 1126 знаков, разделы: Status: Level: Когда использовать: A11y: Поиск: Legacy: Правила: Длинный текст:
+- Описание: 207 знаков, разделы: DEPRECATED 26.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`SelectCompact`), Vue `packages/vue/src/DsSelectCompact.vue`, CSS `claude-ds/components/SelectCompact/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSelectCompact>`; Flutter: `DsSelectCompact`.
-- Props: `text`: string или слот; `showLeading`: boolean = true; `leading`: string или слот.
+- Props: `size`: m | s | l; `text`: string или слот; `showLeading`: boolean = true; `leading`: string или слот.
 - Состояния (Default, Hover, Open, Disabled, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (text 122).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

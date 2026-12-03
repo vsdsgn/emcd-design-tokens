@@ -1,10 +1,10 @@
-# Search — контракт (2026-12-02)
+# Search · deprecated — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
 
 ## 1. Identity
-- Набор: `Search`. Status: beta. Level: molecule.
+- Набор: `Search · deprecated`. Status: deprecated. Level: molecule.
 - Figma: Components, страница «Search» (`2233:839`), набор `2233:913`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Search». Вложены иконка лупы и Icon button Link S (крестик «Очистить»). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
 
@@ -72,10 +72,10 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-2`; интервал `space/8`; высота `control/height/md`, `control/height/sm`; отступы `space/12`, `space/4`; радиус `radius/control`; обводка `border/focus`, `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-2`; интервал `space/8`; высота `control/height/md`, `control/height/sm`; отступы `space/12`, `space/4`; радиус `radius/control`, `radius/sm`; обводка `border/focus`, `border/subtle`; толщина обводки `border/width/default`.
 - `icon`: высота `icon/size/md`; ширина `icon/size/md`.
 - `text`: заливка / цвет `text/disabled`, `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/body/md`, `type/body/sm`.
-- `clear`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-sm`; ширина `control/height/sm`.
+- `clear`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - Значений без переменной: 10 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
@@ -83,9 +83,9 @@
 - Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
-- Набор `Search`, вариантов 10 из 10; оси: Size, State.
+- Набор `Search · deprecated`, вариантов 10 из 10; оси: Size, State.
 - Борда: «Search — борда · шаблон v3», разделов 11.
-- Описание: 1115 знаков, разделы: Status: Level: Search — Когда использовать: Правила: A11y: Beta (20.
+- Описание: 154 знаков, разделы: DEPRECATED 26.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Search`), Vue `packages/vue/src/DsSearch.vue`, CSS `claude-ds/components/Search/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -95,7 +95,7 @@
 - Состояния (Default, Hover, Focus, Filled, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 - `text` / `placeholder` — подсказка (по умолчанию «Поиск»); `label` — доступное имя (по умолчанию — подсказка); `clearLabel` — по умолчанию «Очистить»; `disabled`.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

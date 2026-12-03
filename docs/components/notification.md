@@ -1,4 +1,4 @@
-# Notification — контракт (2026-12-02)
+# Notification — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -25,8 +25,8 @@
 - Корень: раскрытый экземпляр `_List row` (Type=List, Size=M), высота 76; max-width `size/toast/max`; у Unread — фон `accent/subtle`.
 - Слоты базы: Leading — плашка `surface/next` (15.11) с иконкой `icon/size/md`; Label — заголовок; Description — текст (≤ 2 строк); Trailing — время (`type/body/sm`, `text/secondary`) + точка непрочитанного `surface/accent`.
 - Служебные слои (`state layer`, кольцо фокуса, зоны, безопасное поле) и свойства Focus ring, Show hit area, Safe margin — на базе `_List row` (`list-row.md`).
-- Вложено: `_List row` ×6.
-- Служебные слои (вариантов из 6): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `_List row` ×24.
+- Служебные слои (вариантов из 24): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` / `state/pressed` поверх фона записи; Disabled нет.
@@ -41,8 +41,9 @@
 |---|---|---|
 | Status | Unread · Read | Unread |
 | State | Default · Hover · Pressed | Default |
+| Actions | Action · Close · None · Both | — |
 
-Матрица полная: 6 вариантов.
+Матрица полная: 24 вариантов.
 
 - Свойства — на раскрытом экземпляре базы `_List row` (слой `_List row`): Label, Description, слоты Leading и Trailing, Focus ring, Show hit area, Safe margin. Таблица — `list-row.md`, раздел 5.
 
@@ -70,25 +71,25 @@
 - `корень`: заливка / цвет `accent/subtle`; maxw `size/toast/max`; мин. ширина `size/toast/min`; радиус `radius/control`.
 - `_List row`: интервал `space/12`; отступы `control/padding-x/lg`, `space/12`.
 - Min / max корня: minWidth 280 size/toast/min, maxWidth 400 size/toast/max.
-- Значений без переменной: 6 (напр. `(root):w=400`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 24 (напр. `(root):w=400`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
-- Набор `Notification`, вариантов 6 из 6; оси: Status, State.
+- Набор `Notification`, вариантов 24 из 24; оси: Status, State, Actions.
 - Борда: «Notification — борда · шаблон v3», разделов 11.
-- Описание: 1139 знаков, разделы: Status: Level: Status: State: A11y: Когда использовать: Правила:
+- Описание: 1636 знаков, разделы: Status: Level: Status: State: A11y: Когда использовать: Правила: Actions (30.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsNotification>`; Flutter: `DsNotification`.
-- Props: `status`: unread | read.
+- Props: `status`: unread | read; `actions`: action | close | none | both.
 - Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

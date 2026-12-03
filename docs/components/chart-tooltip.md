@@ -1,4 +1,4 @@
-# Chart tooltip — контракт (2026-12-02)
+# Chart tooltip — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -101,7 +101,7 @@
 - Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).
 - `rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

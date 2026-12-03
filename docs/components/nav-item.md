@@ -1,4 +1,4 @@
-# Nav item — контракт (2026-12-02)
+# Nav item — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -28,7 +28,7 @@
 - Selected=On: плашка `action/secondary/default` (нейтральная, без тинта бренда) + `indicator` слева — `border/accent`, 2 × 20 (`size/tab-indicator/sm` × `icon/size/md`).
 - `accent glow` — свечение за иконкой у Selected (`light/accent/color`, блюр `light/accent/blur`), только в Expressive (`decor/light`).
 - Служебные: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`.
-- Вложено: иконки ×12, `Badge` ×6, `Counter` ×12.
+- Вложено: иконки ×12, `Badge` ×18.
 - Служебные слои (вариантов из 12): кольцо фокуса 12 · зона Web 12 · зона касания 12 · безопасное поле 12.
 
 ## 4. States
@@ -81,14 +81,15 @@
 - Tab — фокус, Enter — переход.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `action/secondary/default`; интервал `space/12`, `space/8`; высота `size/row/compact`; отступы `space/6`; радиус `radius/control`; ширина `size/row/compact`.
-- `label`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
-- `Badge`: заливка / цвет `status/neutral/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
-- `counter`: заливка / цвет `status/danger/solid`; maxw `size/counter/max`; minh `size/counter-height/sm`; мин. ширина `size/counter-height/sm`; отступы `space/2xs`; радиус `radius/sm`.
+- `корень`: заливка / цвет `action/secondary/default`; интервал `space/12`, `space/8`; высота `control/height/md`; отступы `space/6`; радиус `radius/control`; ширина `size/row/compact`.
+- `icon`: высота `icon/size/nav`; ширина `icon/size/nav`.
+- `label`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `Badge`: заливка / цвет `status/neutral/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `counter`: заливка / цвет `action/danger/default`; maxw `size/counter/max`; minh `size/counter-height/sm`; мин. ширина `size/counter-height/sm`; отступы `space/2xs`; радиус `radius/full`.
 - `indicator`: заливка / цвет `border/accent`; высота `icon/size/md`; радиус `radius/full`; ширина `size/tab-indicator/sm`.
 - `accent glow`: эффект `light/accent/blur`; заливка / цвет `light/accent/color`; видимость `decor/light`.
-- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`.
-- Значений без переменной: 30 (напр. `(root):w=218`, `hit area · web:w=218`, `hit area · web:h=36`, `hit area · web:w=36`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring-sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`.
+- Значений без переменной: 30 (напр. `(root):w=218`, `hit area · web:w=218`, `hit area · web:h=40`, `hit area · web:w=36`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Только Web, сайдбар на Large+; в App и на Compact — Tab bar item.
@@ -97,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Nav item`, вариантов 12 из 12; оси: Collapsed, Selected, State.
 - Борда: «Nav item — борда · шаблон v3», разделов 12.
-- Описание: 1484 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Expressive: Поиск: Legacy: Expressive (привязано): Badge (16. Подпись 16 (Label/LG, 18.
+- Описание: 1509 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Expressive: Поиск: Legacy: Expressive (привязано): Badge (16. Подпись 14 (Label/MD, 26.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`NavItem`), Vue `packages/vue/src/DsNavItem.vue`, CSS `claude-ds/components/NavItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -106,7 +107,7 @@
 - Props: `collapsed`: boolean; `selected`: boolean; `label`: string или слот; `counter`: boolean = false; `badge`: boolean = false.
 - Состояния (Default, Hover, Pressed) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "source": "Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)",
  "summary": {
   "pages": {
@@ -11,29 +11,29 @@
   },
   "sets": {
    "molecule": 51,
-   "organism": 27,
+   "organism": 28,
    "atom": 32,
    "widget": 9,
    "platform": 6
   },
   "status": {
-   "beta": 89,
-   "deprecated": 1,
+   "beta": 87,
+   "deprecated": 3,
    "draft": 29,
-   "нет": 2,
+   "нет": 3,
    "service": 3,
    "template": 1
   },
-  "variants": 1845,
+  "variants": 1943,
   "incompleteMatrix": 26,
-  "propsNotBoundEverywhere": 31,
+  "propsNotBoundEverywhere": 32,
   "rawMinMax": 1,
-  "withRawValues": 101,
-  "withFocusRing": 24,
-  "withHitArea": 22,
-  "withSafeMargin": 23,
-  "pagesWithoutV3Board": 20,
-  "pagesWithFullBoard": 22,
+  "withRawValues": 103,
+  "withFocusRing": 25,
+  "withHitArea": 21,
+  "withSafeMargin": 22,
+  "pagesWithoutV3Board": 19,
+  "pagesWithFullBoard": 21,
   "baseSets": 11
  },
  "pages": [
@@ -72,7 +72,7 @@
      "id": "107:1266",
      "type": "SET",
      "status": "beta",
-     "descLen": 1384,
+     "descLen": 1427,
      "descHeads": [
       "Status:",
       "Level:",
@@ -179,8 +179,11 @@
        "lineHeight:type/label/md/line-height"
       ],
       "chevron": [
-       "f:status/neutral/subtle",
        "r:radius/chip"
+      ],
+      "icon/chevron-down": [
+       "h:icon/size/sm",
+       "w:icon/size/sm"
       ],
       "focus ring": [
        "r:radius/2xs",
@@ -216,7 +219,8 @@
        "lineHeight:type/body/sm/line-height"
       ],
       "divider": [
-       "f:border/subtle"
+       "f:border/subtle",
+       "h:border/width/default"
       ],
       "state layer": [
        "f:state/layer",
@@ -268,7 +272,7 @@
      "id": "2311:70",
      "type": "SET",
      "status": "beta",
-     "descLen": 1338,
+     "descLen": 1358,
      "descHeads": [
       "Status:",
       "Level:",
@@ -336,7 +340,7 @@
        "h:size/badge-height/sm",
        "maxw:size/badge/max",
        "p:space/8",
-       "r:radius/sm",
+       "r:radius/control-xs",
        "s:border/subtle",
        "sw:border/width/default"
       ],
@@ -388,7 +392,7 @@
      "id": "171:126",
      "type": "SET",
      "status": "beta",
-     "descLen": 1184,
+     "descLen": 1325,
      "descHeads": [
       "Status:",
       "Level:",
@@ -465,13 +469,13 @@
       "copy": [
        "gap:space/6",
        "h:control/height/sm",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/sm"
       ],
       "show QR": [
        "gap:space/6",
        "h:control/height/sm",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/sm"
       ],
       "status": [
@@ -484,7 +488,7 @@
       "copied": [
        "gap:space/6",
        "h:control/height/sm",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/sm"
       ]
      },
@@ -719,7 +723,7 @@
      "id": "108:1270",
      "type": "SET",
      "status": "beta",
-     "descLen": 1077,
+     "descLen": 1111,
      "descHeads": [
       "Status:",
       "Level:",
@@ -850,15 +854,27 @@
       ],
       "status": [
        "f:status/success/solid",
+       "h:size/dot/md",
+       "h:size/dot/sm",
        "s:surface/current",
-       "sw:border/width/strong"
+       "sw:border/width/strong",
+       "w:size/dot/md",
+       "w:size/dot/sm"
       ],
       "icon": [
        "h:icon/size/md",
        "w:icon/size/md"
       ],
       "image (заменить)": [
-       "f:accent/subtle"
+       "f:accent/subtle",
+       "h:size/media/lg",
+       "h:size/media/md",
+       "h:size/media/xl",
+       "h:size/media/xs",
+       "w:size/media/lg",
+       "w:size/media/md",
+       "w:size/media/xl",
+       "w:size/media/xs"
       ],
       "placeholder": [
        "f:text/accent",
@@ -866,6 +882,18 @@
        "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/sm/line-height"
+      ],
+      "coin": [
+       "h:size/media/2xs",
+       "h:size/media/lg",
+       "h:size/media/md",
+       "h:size/media/sm",
+       "h:size/media/xs",
+       "w:size/media/2xs",
+       "w:size/media/lg",
+       "w:size/media/md",
+       "w:size/media/sm",
+       "w:size/media/xs"
       ],
       "network": [
        "r:radius/full",
@@ -912,7 +940,7 @@
      "id": "108:1379",
      "type": "SET",
      "status": "beta",
-     "descLen": 874,
+     "descLen": 977,
      "descHeads": [
       "Status:",
       "Level:",
@@ -943,28 +971,22 @@
        "On"
       ]
      },
-     "variants": 33,
+     "variants": 42,
      "full": 48,
      "props": [
-      {
-       "name": "Show more",
-       "type": "BOOLEAN",
-       "def": false,
-       "bound": 9
-      },
       {
        "name": "More text",
        "type": "TEXT",
        "def": "+2",
-       "bound": 9
+       "bound": 21
       }
      ],
      "nested": {
       "Avatar": 72,
-      "symbol/coin/bitcoin-btc": 9,
-      "symbol/coin/ethereum-eth": 9,
-      "symbol/coin/litecoin-ltc": 6,
-      "symbol/coin/tether-usdt": 3
+      "symbol/coin/bitcoin-btc": 18,
+      "symbol/coin/ethereum-eth": 18,
+      "symbol/coin/litecoin-ltc": 12,
+      "symbol/coin/tether-usdt": 6
      },
      "minmax": [],
      "layers": {
@@ -974,8 +996,10 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 0,
-     "raw": [],
+     "rawCount": 9,
+     "raw": [
+      "more:sw=2"
+     ],
      "tokens": {
       "(root)": [
        "gap:size/overlap/lg",
@@ -1006,6 +1030,7 @@
       ],
       "count": [
        "f:text/primary",
+       "f:text/secondary",
        "fontFamily:font/family/text",
        "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
@@ -1016,13 +1041,6 @@
       ],
       "coin 2": [
        "s:surface/current"
-      ],
-      "value": [
-       "f:text/secondary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/sm/line-height"
       ],
       "coin 3": [
        "s:surface/current"
@@ -1070,7 +1088,7 @@
      "id": "44:255",
      "type": "SET",
      "status": "beta",
-     "descLen": 1959,
+     "descLen": 2541,
      "descHeads": [
       "Status:",
       "Level:",
@@ -1191,11 +1209,19 @@
        "p:space/4",
        "p:space/6",
        "p:space/8",
+       "r:radius/control-sm",
        "r:radius/control-xs",
-       "r:radius/sm",
-       "r:radius/xs",
+       "r:radius/full",
        "s:border/subtle",
        "sw:border/width/default"
+      ],
+      "icon": [
+       "h:icon/size/2xs",
+       "h:icon/size/sm",
+       "h:icon/size/xs",
+       "w:icon/size/2xs",
+       "w:icon/size/sm",
+       "w:icon/size/xs"
       ],
       "label": [
        "f:accent/on-subtle",
@@ -1218,7 +1244,7 @@
        "f:text/on-accent",
        "f:text/secondary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
+       "fontSize:type/overline/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/sm/line-height"
       ]
@@ -1325,7 +1351,7 @@
      "tokens": {
       "(root)": [
        "p:space/2",
-       "r:radius/xs"
+       "r:radius/control-xs"
       ],
       "label": [
        "f:text/disabled",
@@ -1340,7 +1366,7 @@
        "lineHeight:type/label/md/line-height"
       ],
       "focus ring": [
-       "r:radius/focus-ring-xs",
+       "r:radius/sm",
        "s:border/focus-ring",
        "sw:border/width/focus-ring"
       ],
@@ -1436,7 +1462,7 @@
       ],
       "Breadcrumb item": [
        "p:space/2",
-       "r:radius/xs"
+       "r:radius/control-xs"
       ],
       "separator": [
        "f:icon/tertiary",
@@ -1889,7 +1915,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "07 · Примеры в составе",
       "08 · Движение",
@@ -1950,13 +1976,13 @@
        "effects:shadow/key",
        "f:surface/raised",
        "gap:space/12",
-       "p:space/16",
+       "p:surface/padding/md",
        "r:radius/container"
       ],
       "previous month": [
        "gap:space/6",
        "h:control/height/sm",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/sm"
       ],
       "month": [
@@ -1969,14 +1995,14 @@
       "next month": [
        "gap:space/6",
        "h:control/height/sm",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/sm"
       ],
       "weekdays": [
        "gap:space/2"
       ],
-      "Frame": [
-       "gap:space/2"
+      "weekday": [
+       "w:control/height/md"
       ],
       "Пн": [
        "f:text/secondary",
@@ -2030,6 +2056,9 @@
       "days": [
        "gap:space/2"
       ],
+      "week": [
+       "gap:space/2"
+      ],
       "Date cell": [
        "f:accent/subtle",
        "f:action/primary/default",
@@ -2058,7 +2087,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -2149,10 +2178,9 @@
        "f:surface/level-1",
        "f:surface/level-2",
        "f:surface/level-3",
-       "p:space/12",
-       "p:space/16",
-       "p:space/24",
-       "p:space/32",
+       "p:surface/padding/lg",
+       "p:surface/padding/md",
+       "p:surface/padding/sm",
        "r:radius/container",
        "r:radius/inner",
        "r:radius/surface",
@@ -2407,26 +2435,32 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 5,
+     "rawCount": 4,
      "raw": [
       "(root):w=24",
-      "(root):h=200",
-      "halo:o=0.24"
+      "(root):h=200"
      ],
      "tokens": {
       "line": [
-       "f:border/default"
+       "f:border/default",
+       "w:border/width/default"
       ],
       "halo": [
-       "f:border/accent"
+       "f:border/accent",
+       "h:chart/halo",
+       "o:chart/opacity/halo",
+       "w:chart/halo"
       ],
       "point": [
        "f:border/accent",
+       "h:size/dot/md",
        "s:surface/current",
-       "sw:border/width/focus"
+       "sw:border/width/focus",
+       "w:size/dot/md"
       ],
       "band": [
-       "f:status/neutral/subtle"
+       "f:status/neutral/subtle",
+       "w:chart/band"
       ]
      },
      "statusFirstLine": true
@@ -2627,7 +2661,7 @@
      "id": "97:921",
      "type": "SET",
      "status": "beta",
-     "descLen": 1722,
+     "descLen": 2025,
      "descHeads": [
       "Status:",
       "Level:",
@@ -2638,7 +2672,8 @@
       "Когда использовать:",
       "Правила:",
       "A11y:",
-      "Матрица:"
+      "Матрица:",
+      "Range bars (30."
      ],
      "inBoard": false,
      "axes": {
@@ -2649,7 +2684,8 @@
        "Line + Bars",
        "Multi-line",
        "Dual area",
-       "Stacked bars"
+       "Stacked bars",
+       "Range bars"
       ],
       "State": [
        "Default",
@@ -2659,12 +2695,12 @@
        "Disabled"
       ]
      },
-     "variants": 24,
-     "full": 35,
+     "variants": 28,
+     "full": 40,
      "props": [],
      "nested": {
       "Chart crosshair": 7,
-      "Chart tooltip": 7
+      "Chart tooltip": 8
      },
      "minmax": [],
      "layers": {
@@ -2674,28 +2710,44 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 82,
+     "rawCount": 119,
      "raw": [
       "(root):w=473",
       "(root):h=140",
-      "area:o=0.45",
-      "bar:o=0.35",
-      "halo:o=0.24"
+      "series 1:p=30",
+      "series 2:p=10",
+      "series 3:p=14",
+      "series 1:p=22",
+      "series 2:p=58",
+      "series 3:p=50",
+      "series 1:p=44",
+      "series 2:p=14",
+      "series 3:p=36",
+      "series 1:p=40",
+      "series 2:p=30",
+      "series 3:p=10",
+      "series 2:p=26",
+      "series 1:p=36",
+      "series 3:p=34",
+      "series 1:p=10",
+      "series 3:p=42"
      ],
      "tokens": {
       "(root)": [
        "gap:space/4"
+      ],
+      "grid": [
+       "h:border/width/default",
+       "s:border/subtle",
+       "sw:border/width/default"
       ],
       "bar": [
        "f:action/disabled",
        "f:border/accent",
        "f:data/4",
        "f:skeleton/base",
+       "o:chart/opacity/inactive",
        "r:radius/2xs"
-      ],
-      "grid": [
-       "s:border/subtle",
-       "sw:border/width/default"
       ],
       "line": [
        "s:action/disabled",
@@ -2707,7 +2759,8 @@
        "f:action/disabled",
        "f:border/accent",
        "f:data/4",
-       "f:skeleton/base"
+       "f:skeleton/base",
+       "o:chart/opacity/area"
       ],
       "line 1": [
        "s:border/accent",
@@ -2743,25 +2796,31 @@
        "r:radius/2xs"
       ],
       "Chart tooltip": [
+       "effects:material/thick/blur",
        "effects:shadow/ambient",
        "effects:shadow/key",
-       "f:surface/raised",
-       "gap:space/6",
+       "f:material/thick/fill",
+       "gap:space/12",
        "maxw:size/tooltip/max",
        "minw:size/chart-tooltip/min",
-       "p:space/10",
+       "p:space/12",
        "p:space/sm",
        "r:radius/sm",
        "s:border/default",
        "sw:border/width/default"
       ],
       "halo": [
-       "f:border/accent"
+       "f:border/accent",
+       "h:chart/halo",
+       "o:chart/opacity/halo",
+       "w:chart/halo"
       ],
       "point": [
        "f:border/accent",
+       "h:size/dot/md",
        "s:surface/current",
-       "sw:border/width/focus"
+       "sw:border/width/focus",
+       "w:size/dot/md"
       ],
       "Нет данных за период": [
        "f:text/tertiary",
@@ -2769,6 +2828,62 @@
        "fontSize:type/body/md/size",
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/md/line-height"
+      ],
+      "day 1": [
+       "gap:space/4",
+       "o:chart/opacity/inactive",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "series 1": [
+       "w:size/track/md"
+      ],
+      "range": [
+       "f:border/accent",
+       "f:data/2",
+       "f:data/3",
+       "f:skeleton/base",
+       "r:radius/chip",
+       "w:size/track/md"
+      ],
+      "series 2": [
+       "w:size/track/md"
+      ],
+      "series 3": [
+       "w:size/track/md"
+      ],
+      "day 2": [
+       "gap:space/4",
+       "o:chart/opacity/inactive",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "day 3": [
+       "gap:space/4",
+       "o:chart/opacity/inactive",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "day 4": [
+       "gap:space/4",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "day 5": [
+       "gap:space/4",
+       "o:chart/opacity/inactive",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "day 6": [
+       "gap:space/4",
+       "o:chart/opacity/inactive",
+       "s:border/subtle",
+       "sw:border/width/default"
+      ],
+      "day 7": [
+       "gap:space/4",
+       "o:chart/opacity/inactive"
       ]
      },
      "statusFirstLine": true
@@ -3010,7 +3125,7 @@
      "id": "320:700",
      "type": "SET",
      "status": "beta",
-     "descLen": 2205,
+     "descLen": 2416,
      "descHeads": [
       "Status:",
       "Level:",
@@ -3438,12 +3553,11 @@
       "hit": 12,
       "safe": 12
      },
-     "rawCount": 36,
+     "rawCount": 26,
      "raw": [
-      "(root):w=64",
       "hit area · web:w=64",
       "hit area · web:h=68",
-      "(root):w=48",
+      "caret:r=1",
       "hit area · web:w=48",
       "hit area · web:h=56"
      ],
@@ -3460,7 +3574,9 @@
        "s:control/border/focus",
        "s:status/success/solid",
        "sw:border/width/default",
-       "sw:border/width/focus"
+       "sw:border/width/focus",
+       "w:size/code-cell/lg-width",
+       "w:size/code-cell/md-width"
       ],
       "digit": [
        "f:text/disabled",
@@ -3492,7 +3608,8 @@
        "sw:control/safe-margin"
       ],
       "caret": [
-       "f:border/focus"
+       "f:border/accent",
+       "w:size/caret/width"
       ]
      },
      "statusFirstLine": true
@@ -3534,7 +3651,7 @@
      "id": "111:1379",
      "type": "SET",
      "status": "beta",
-     "descLen": 1790,
+     "descLen": 1804,
      "descHeads": [
       "Status:",
       "Level:",
@@ -3614,7 +3731,9 @@
        "s:control/border/focus",
        "s:status/success/solid",
        "sw:border/width/default",
-       "sw:border/width/focus"
+       "sw:border/width/focus",
+       "w:size/code-cell/lg-width",
+       "w:size/code-cell/md-width"
       ],
       "message": [
        "f:text/danger",
@@ -3820,7 +3939,7 @@
      "id": "1611:115",
      "type": "SET",
      "status": "beta",
-     "descLen": 937,
+     "descLen": 1174,
      "descHeads": [
       "Status:",
       "Level:",
@@ -3828,7 +3947,8 @@
       "Правила:",
       "A11y:",
       "Legacy:",
-      "Токены:"
+      "Токены:",
+      "Read-only —"
      ],
      "inBoard": false,
      "axes": {
@@ -3839,14 +3959,16 @@
        "Error",
        "Disabled",
        "Hover",
-       "Skeleton"
+       "Skeleton",
+       "Read-only",
+       "Loading"
       ]
      },
-     "variants": 7,
-     "full": 7,
+     "variants": 9,
+     "full": 9,
      "props": [],
      "nested": {
-      "Input": 7
+      "Input": 9
      },
      "minmax": [
       "minw=160 size/field/min"
@@ -3858,7 +3980,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 7,
+     "rawCount": 9,
      "raw": [
       "(root):w=320"
      ],
@@ -4035,7 +4157,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -4110,10 +4232,12 @@
       "(root)": [
        "gap:space/12"
       ],
-      "Rectangle": [
+      "line": [
        "f:border/subtle",
+       "h:border/width/default",
        "s:border/subtle",
-       "sw:border/width/default"
+       "sw:border/width/default",
+       "w:border/width/default"
       ],
       "label": [
        "f:text/tertiary",
@@ -4766,8 +4890,8 @@
      },
      "rawCount": 50,
      "raw": [
-      "hit area · web:w=56",
-      "hit area · web:h=56",
+      "hit area · web:w=48",
+      "hit area · web:h=48",
       "hit area · web:w=183",
       "hit area · web:w=187",
       "hit area · web:w=173",
@@ -4783,12 +4907,12 @@
        "f:action/secondary/default",
        "gap:space/6",
        "gap:space/8",
+       "h:control/height/lg",
        "h:control/height/md",
-       "h:control/height/xl",
        "p:space/16",
        "p:space/20",
        "r:radius/control",
-       "w:control/height/xl"
+       "w:control/height/lg"
       ],
       "icon/plus": [
        "h:icon/size/md",
@@ -5393,7 +5517,7 @@
      "id": "106:1358",
      "type": "SET",
      "status": "beta",
-     "descLen": 1238,
+     "descLen": 1383,
      "descHeads": [
       "Status:",
       "Level:",
@@ -5402,7 +5526,8 @@
       "Хаптик:",
       "Поиск:",
       "Legacy:",
-      "State:"
+      "State:",
+      "Info focus ring —"
      ],
      "inBoard": false,
      "axes": {
@@ -5484,12 +5609,17 @@
        "type": "BOOLEAN",
        "def": false,
        "bound": 7
+      },
+      {
+       "name": "Info focus ring",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 7
       }
      ],
      "nested": {
       "(icons)": 7,
-      "Button": 7,
-      "Select compact": 7,
+      "Button": 14,
       "_Hit area": 14,
       "_Safe margin": 7
      },
@@ -5507,11 +5637,11 @@
      "raw": [
       "(root):w=395",
       "hit area · web:w=395",
-      "hit area · web:h=126",
-      "hit area · web:h=158",
+      "hit area · web:h=110",
+      "hit area · web:h=142",
       "header:o=0",
       "input row:o=0",
-      "hit area · web:h=124"
+      "hit area · web:h=108"
      ],
      "tokens": {
       "(root)": [
@@ -5520,7 +5650,7 @@
        "f:skeleton/base",
        "gap:space/16",
        "minw:size/field/min",
-       "p:space/20",
+       "p:surface/padding/md",
        "r:radius/control",
        "s:control/border/default",
        "s:control/border/disabled",
@@ -5542,6 +5672,16 @@
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/md/line-height"
       ],
+      "info": [
+       "h:icon/size/sm",
+       "w:icon/size/sm"
+      ],
+      "focus ring": [
+       "r:radius/focus-ring",
+       "r:radius/full",
+       "s:border/focus-ring",
+       "sw:border/width/focus-ring"
+      ],
       "balance": [
        "gap:space/8"
       ],
@@ -5554,9 +5694,8 @@
        "lineHeight:type/label/md/line-height"
       ],
       "max": [
-       "gap:space/2",
+       "gap:space/4",
        "minw:size/button/min",
-       "p:space/4",
        "r:radius/xs"
       ],
       "input row": [
@@ -5586,11 +5725,11 @@
       "currency": [
        "f:action/disabled",
        "f:action/secondary/default",
-       "gap:space/16",
-       "h:size/row/compact",
-       "maxw:size/select-compact/max",
-       "p:space/8",
-       "r:radius/control-sm"
+       "gap:space/4",
+       "h:control/height/md",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control"
       ],
       "message": [
        "f:text/danger",
@@ -5598,11 +5737,6 @@
        "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/sm/line-height"
-      ],
-      "focus ring": [
-       "r:radius/focus-ring",
-       "s:border/focus-ring",
-       "sw:border/width/focus-ring"
       ],
       "hit area · web": [
        "visible:touch/is-fine"
@@ -5620,7 +5754,7 @@
       "state layer": [
        "f:state/layer",
        "o:state/hover",
-       "r:radius/control-sm"
+       "r:radius/control"
       ]
      },
      "statusFirstLine": true
@@ -5702,7 +5836,7 @@
       {
        "name": "Value",
        "type": "TEXT",
-       "def": "0,00050000 BTC",
+       "def": "0.00050000 BTC",
        "bound": 12
       }
      ],
@@ -5751,7 +5885,8 @@
        "lineHeight:type/label/md/line-height"
       ],
       "leader": [
-       "s:border/strong"
+       "s:border/strong",
+       "sw:border/width/default"
       ],
       "skeleton · value": [
        "f:skeleton/base",
@@ -5967,7 +6102,7 @@
      "id": "82:891",
      "type": "SET",
      "status": "beta",
-     "descLen": 1567,
+     "descLen": 1779,
      "descHeads": [
       "Status:",
       "Level:",
@@ -5986,7 +6121,8 @@
      "axes": {
       "Size": [
        "L",
-       "M"
+       "M",
+       "S"
       ],
       "Content": [
        "Text first",
@@ -6001,11 +6137,11 @@
        "Disabled"
       ]
      },
-     "variants": 32,
-     "full": 32,
+     "variants": 48,
+     "full": 48,
      "props": [],
      "nested": {
-      "_List row": 32
+      "_List row": 48
      },
      "minmax": [],
      "layers": {
@@ -6015,7 +6151,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 32,
+     "rawCount": 48,
      "raw": [
       "(root):w=375"
      ],
@@ -6024,7 +6160,8 @@
        "gap:space/12",
        "p:control/padding-x/lg",
        "p:space/12",
-       "p:space/16"
+       "p:space/16",
+       "p:space/8"
       ]
      },
      "statusFirstLine": true
@@ -6334,7 +6471,7 @@
      "id": "407:1987",
      "type": "SET",
      "status": "beta",
-     "descLen": 1613,
+     "descLen": 1622,
      "descHeads": [
       "Status:",
       "Level:",
@@ -6432,7 +6569,7 @@
      "id": "81:829",
      "type": "SET",
      "status": "beta",
-     "descLen": 2838,
+     "descLen": 3388,
      "descHeads": [
       "Status:",
       "Level:",
@@ -6457,7 +6594,8 @@
       "Header": [
        "Title",
        "Coin",
-       "Empty"
+       "Empty",
+       "Illustration"
       ],
       "Footer": [
        "Single",
@@ -6466,48 +6604,59 @@
        "None"
       ]
      },
-     "variants": 36,
-     "full": 36,
+     "variants": 48,
+     "full": 48,
      "props": [
       {
        "name": "Title",
        "type": "TEXT",
        "def": "Уменьшить риск",
-       "bound": 16
+       "bound": 36
       },
       {
        "name": "Divider",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 24
+       "bound": 48
       },
       {
        "name": "Show close",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 24
+       "bound": 48
       },
       {
        "name": "Header description",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 8
+       "bound": 24
       },
       {
        "name": "Body",
        "type": "SLOT",
-       "bound": 24
+       "bound": 48
       },
       {
        "name": "Footer slot",
        "type": "SLOT",
-       "bound": 18
+       "bound": 36
+      },
+      {
+       "name": "Description",
+       "type": "TEXT",
+       "def": "Короткое пояснение: что это и что сделать дальше — одна-две строки.",
+       "bound": 12
+      },
+      {
+       "name": "Illustration",
+       "type": "SLOT",
+       "bound": 12
       }
      ],
      "nested": {
-      "_Overlay surface": 36,
-      "Icon button": 36,
-      "Button": 45,
+      "_Overlay surface": 48,
+      "Icon button": 48,
+      "Button": 60,
       "smbl-bitcoin-btc": 12
      },
      "minmax": [],
@@ -6518,8 +6667,11 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 0,
-     "raw": [],
+     "rawCount": 24,
+     "raw": [
+      "hero:gap=20",
+      "text:gap=8"
+     ],
      "tokens": {
       "(root)": [
        "r:radius/container",
@@ -6602,6 +6754,20 @@
        "fontSize:type/body/md/size",
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/md/line-height"
+      ],
+      "hero": [
+       "p:surface/padding/lg"
+      ],
+      "media (заменить)": [
+       "f:surface/disabled",
+       "r:radius/container"
+      ],
+      "description": [
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
       ]
      },
      "statusFirstLine": true
@@ -6616,13 +6782,14 @@
    "boards": [
     {
      "name": "Multiselect — борда · шаблон v3",
-     "id": "2107:17466",
+     "id": "2507:4072",
      "v3": true,
      "sections": [
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "04 · Состояния",
+      "05 · Зоны",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -6634,7 +6801,6 @@
     }
    ],
    "boardMissing": [
-    "05",
     "07"
    ],
    "sets": [
@@ -6643,7 +6809,7 @@
      "id": "1516:1052",
      "type": "SET",
      "status": "beta",
-     "descLen": 893,
+     "descLen": 1034,
      "descHeads": [
       "Status:",
       "Level:",
@@ -6656,6 +6822,10 @@
      ],
      "inBoard": false,
      "axes": {
+      "Size": [
+       "L",
+       "M"
+      ],
       "Label position": [
        "Above",
        "On border"
@@ -6673,13 +6843,13 @@
        "Skeleton"
       ]
      },
-     "variants": 24,
-     "full": 24,
+     "variants": 48,
+     "full": 48,
      "props": [],
      "nested": {
-      "Select": 24,
-      "Menu": 4,
-      "Chip": 36
+      "Select": 48,
+      "Menu": 8,
+      "Chip": 92
      },
      "minmax": [],
      "layers": {
@@ -6689,7 +6859,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 24,
+     "rawCount": 48,
      "raw": [
       "(root):w=320"
      ],
@@ -6713,11 +6883,21 @@
       "Chip": [
        "f:action/inverse/default",
        "f:control/segment",
-       "gap:space/6",
+       "gap:space/4",
        "h:control/height/sm",
        "maxw:size/chip/max",
-       "p:control/padding-x/sm",
-       "r:radius/sm"
+       "p:space/8",
+       "r:radius/control-sm"
+      ],
+      "more": [
+       "gap:space/4",
+       "h:control/height/sm",
+       "maxw:size/chip/max",
+       "p:space/8",
+       "r:radius/control-sm",
+       "s:control/border/default",
+       "s:control/border/disabled",
+       "sw:border/width/default"
       ]
      },
      "statusFirstLine": true
@@ -6841,7 +7021,7 @@
      "id": "65:82",
      "type": "SET",
      "status": "beta",
-     "descLen": 1484,
+     "descLen": 1509,
      "descHeads": [
       "Status:",
       "Level:",
@@ -6853,7 +7033,7 @@
       "Legacy:",
       "Expressive (привязано):",
       "Badge (16.",
-      "Подпись 16 (Label/LG, 18."
+      "Подпись 14 (Label/MD, 26."
      ],
      "inBoard": false,
      "axes": {
@@ -6919,8 +7099,7 @@
      ],
      "nested": {
       "(icons)": 12,
-      "Badge": 6,
-      "Counter": 12
+      "Badge": 18
      },
      "minmax": [],
      "layers": {
@@ -6934,7 +7113,7 @@
      "raw": [
       "(root):w=218",
       "hit area · web:w=218",
-      "hit area · web:h=36",
+      "hit area · web:h=40",
       "hit area · web:w=36"
      ],
      "tokens": {
@@ -6942,17 +7121,21 @@
        "f:action/secondary/default",
        "gap:space/12",
        "gap:space/8",
-       "h:size/row/compact",
+       "h:control/height/md",
        "p:space/6",
        "r:radius/control",
        "w:size/row/compact"
       ],
+      "icon": [
+       "h:icon/size/nav",
+       "w:icon/size/nav"
+      ],
       "label": [
        "f:text/primary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
+       "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "lineHeight:type/label/md/line-height"
       ],
       "Badge": [
        "f:status/neutral/subtle",
@@ -6960,20 +7143,20 @@
        "h:size/badge-height/sm",
        "maxw:size/badge/max",
        "p:space/8",
-       "r:radius/sm",
+       "r:radius/control-xs",
        "s:border/subtle",
        "sw:border/width/default"
       ],
       "counter": [
-       "f:status/danger/solid",
+       "f:action/danger/default",
        "maxw:size/counter/max",
        "minh:size/counter-height/sm",
        "minw:size/counter-height/sm",
        "p:space/2xs",
-       "r:radius/sm"
+       "r:radius/full"
       ],
       "focus ring": [
-       "r:radius/focus-ring",
+       "r:radius/focus-ring-sm",
        "s:border/focus-ring",
        "sw:border/width/focus-ring"
       ],
@@ -7554,7 +7737,7 @@
      "id": "179:620",
      "type": "SET",
      "status": "beta",
-     "descLen": 1139,
+     "descLen": 1636,
      "descHeads": [
       "Status:",
       "Level:",
@@ -7562,7 +7745,8 @@
       "State:",
       "A11y:",
       "Когда использовать:",
-      "Правила:"
+      "Правила:",
+      "Actions (30."
      ],
      "inBoard": false,
      "axes": {
@@ -7574,13 +7758,19 @@
        "Default",
        "Hover",
        "Pressed"
+      ],
+      "Actions": [
+       "Action",
+       "Close",
+       "None",
+       "Both"
       ]
      },
-     "variants": 6,
-     "full": 6,
+     "variants": 24,
+     "full": 24,
      "props": [],
      "nested": {
-      "_List row": 6
+      "_List row": 24
      },
      "minmax": [
       "minw=280 size/toast/min",
@@ -7593,7 +7783,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 6,
+     "rawCount": 24,
      "raw": [
       "(root):w=400"
      ],
@@ -7707,7 +7897,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "07 · Примеры в составе",
       "08 · Движение",
@@ -7728,7 +7918,7 @@
      "id": "149:1764",
      "type": "SET",
      "status": "beta",
-     "descLen": 697,
+     "descLen": 834,
      "descHeads": [
       "Status:",
       "Level:",
@@ -7736,7 +7926,8 @@
       "Активная —",
       "A11y:",
       "Правила:",
-      "Матрица:"
+      "Матрица:",
+      "Фокус:"
      ],
      "inBoard": false,
      "axes": {
@@ -7756,13 +7947,20 @@
      },
      "variants": 14,
      "full": 20,
-     "props": [],
+     "props": [
+      {
+       "name": "Focus ring",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 14
+      }
+     ],
      "nested": {
       "_Page dot": 54
      },
      "minmax": [],
      "layers": {
-      "ring": 0,
+      "ring": 14,
       "hitWeb": 0,
       "hitApp": 0,
       "hit": 0,
@@ -7775,11 +7973,16 @@
        "gap:space/6"
       ],
       "_Page dot": [
-       "f:control/checked",
+       "f:icon/primary",
        "f:icon/tertiary",
        "h:size/dot/sm",
        "r:radius/chip",
        "w:size/dot/sm"
+      ],
+      "focus ring": [
+       "r:radius/sm",
+       "s:border/focus-ring",
+       "sw:border/width/focus-ring"
       ]
      },
      "statusFirstLine": true
@@ -7800,7 +8003,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -7821,7 +8024,7 @@
      "id": "148:10702",
      "type": "SET",
      "status": "beta",
-     "descLen": 929,
+     "descLen": 928,
      "descHeads": [
       "Status:",
       "Level:",
@@ -7869,7 +8072,7 @@
        "h:control/height/md",
        "h:control/height/sm",
        "r:radius/control",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/md",
        "w:control/height/sm"
       ],
@@ -7881,21 +8084,25 @@
        "minw:control/height/sm",
        "p:space/8",
        "r:radius/control",
-       "r:radius/control-sm"
+       "r:radius/sm"
       ],
       "ellipsis": [
        "f:text/secondary",
        "fontFamily:font/family/text",
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+       "h:control/height/md",
+       "h:control/height/sm",
+       "lineHeight:type/label/md/line-height",
+       "w:size/media/md",
+       "w:size/media/sm"
       ],
       "next": [
        "gap:space/6",
        "h:control/height/md",
        "h:control/height/sm",
        "r:radius/control",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/md",
        "w:control/height/sm"
       ],
@@ -7945,7 +8152,7 @@
      "id": "148:1633",
      "type": "SET",
      "status": "beta",
-     "descLen": 825,
+     "descLen": 890,
      "descHeads": [
       "Status:",
       "Level:",
@@ -8028,7 +8235,7 @@
        "minw:control/height/sm",
        "p:space/8",
        "r:radius/control",
-       "r:radius/control-sm"
+       "r:radius/sm"
       ],
       "page": [
        "f:text/accent",
@@ -8041,7 +8248,7 @@
       ],
       "focus ring": [
        "r:radius/focus-ring",
-       "r:radius/focus-ring-sm",
+       "r:radius/focus-ring-inner",
        "s:border/focus-ring",
        "sw:border/width/focus-ring"
       ],
@@ -8063,7 +8270,7 @@
        "o:state/hover",
        "o:state/pressed",
        "r:radius/control",
-       "r:radius/control-sm"
+       "r:radius/sm"
       ]
      },
      "statusFirstLine": true
@@ -8231,7 +8438,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -8252,7 +8459,7 @@
      "id": "56:376",
      "type": "SET",
      "status": "beta",
-     "descLen": 1012,
+     "descLen": 1054,
      "descHeads": [
       "Status:",
       "Level:",
@@ -8288,19 +8495,19 @@
        "name": "Label",
        "type": "TEXT",
        "def": "Лимит вывода",
-       "bound": 8
+       "bound": 10
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "6 000 / 10 000 USDT",
-       "bound": 8
+       "bound": 10
       },
       {
        "name": "Show label",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 8
+       "bound": 10
       },
       {
        "name": "Track",
@@ -8534,7 +8741,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "05 · Зоны",
       "06 · На поверхностях",
       "07 · Примеры в составе",
@@ -8553,7 +8760,7 @@
      "id": "1662:1174",
      "type": "SET",
      "status": "beta",
-     "descLen": 1262,
+     "descLen": 1241,
      "descHeads": [
       "Status:",
       "Level:",
@@ -8644,10 +8851,9 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 18,
+     "rawCount": 12,
      "raw": [
       "(root):w=222",
-      "(root):sw=1",
       "(root):w=335",
       "(root):w=545"
      ],
@@ -8655,9 +8861,8 @@
       "(root)": [
        "f:surface/level-1",
        "gap:space/8",
-       "p:space/16",
-       "p:space/24",
-       "p:space/32",
+       "p:surface/padding/lg",
+       "p:surface/padding/md",
        "r:radius/container",
        "r:radius/surface",
        "s:border/accent",
@@ -8702,7 +8907,7 @@
        "h:size/badge-height/sm",
        "maxw:size/badge/max",
        "p:space/8",
-       "r:radius/sm"
+       "r:radius/control-xs"
       ],
       "description": [
        "f:text/secondary",
@@ -8714,19 +8919,14 @@
        "lineHeight:type/label/sm/line-height"
       ],
       "action": [
-       "f:action/accent/default",
-       "f:action/primary/default",
        "gap:space/4",
-       "h:control/height/sm",
        "minw:size/button/min",
-       "p:space/6",
-       "r:radius/control-sm",
        "r:radius/xs"
       ],
       "close": [
        "gap:space/6",
        "h:control/height/sm",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/sm"
       ]
      },
@@ -8769,7 +8969,7 @@
      "id": "2310:3",
      "type": "COMPONENT",
      "status": "beta",
-     "descLen": 810,
+     "descLen": 882,
      "descHeads": [
       "Status:",
       "Level:",
@@ -8777,7 +8977,8 @@
       "Когда нет:",
       "A11y:",
       "Поиск:",
-      "Beta (20."
+      "Beta (20.",
+      "Когда использовать:"
      ],
      "inBoard": false,
      "axes": {},
@@ -8816,7 +9017,7 @@
       "Promo card": [
        "f:surface/level-1",
        "gap:space/8",
-       "p:space/24",
+       "p:surface/padding/lg",
        "r:radius/surface",
        "s:border/subtle",
        "sw:border/width/default"
@@ -8862,7 +9063,7 @@
      "id": "322:435",
      "type": "SET",
      "status": "beta",
-     "descLen": 1669,
+     "descLen": 1842,
      "descHeads": [
       "Status:",
       "Level:",
@@ -8872,7 +9073,9 @@
       "• Обводка круга в Off —",
       "• Hover / Pressed —",
       "Сборка:",
-      "A11y:"
+      "A11y:",
+      "Off (27.",
+      "Когда нет:"
      ],
      "inBoard": false,
      "axes": {
@@ -9009,7 +9212,7 @@
        "name": "Show details",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 8
+       "bound": 4
       },
       {
        "name": "Focus ring",
@@ -9047,13 +9250,14 @@
      "raw": [
       "(root):w=400",
       "hit area · web:w=400",
-      "hit area · web:h=126"
+      "hit area · web:h=50",
+      "hit area · web:h=118"
      ],
      "tokens": {
       "(root)": [
        "f:surface/next",
        "gap:space/8",
-       "p:space/16",
+       "p:surface/padding/md",
        "r:radius/container",
        "s:border/accent",
        "s:border/subtle",
@@ -9244,19 +9448,13 @@
    ],
    "sets": [
     {
-     "name": "Search",
+     "name": "Search · deprecated",
      "id": "2233:913",
      "type": "SET",
-     "status": "beta",
-     "descLen": 1115,
+     "status": "deprecated",
+     "descLen": 154,
      "descHeads": [
-      "Status:",
-      "Level:",
-      "Search —",
-      "Когда использовать:",
-      "Правила:",
-      "A11y:",
-      "Beta (20."
+      "DEPRECATED 26."
      ],
      "inBoard": false,
      "axes": {
@@ -9307,6 +9505,7 @@
        "p:space/12",
        "p:space/4",
        "r:radius/control",
+       "r:radius/sm",
        "s:border/focus",
        "s:border/subtle",
        "sw:border/width/default"
@@ -9329,11 +9528,11 @@
       "clear": [
        "gap:space/6",
        "h:control/height/sm",
-       "r:radius/control-sm",
+       "r:radius/sm",
        "w:control/height/sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": false
     }
    ]
   },
@@ -9372,7 +9571,7 @@
      "id": "2342:1351",
      "type": "SET",
      "status": "beta",
-     "descLen": 1312,
+     "descLen": 1304,
      "descHeads": [
       "Status:",
       "Level:",
@@ -9398,31 +9597,31 @@
       {
        "name": "Trailing",
        "type": "SLOT",
-       "bound": 2
+       "bound": 3
       },
       {
        "name": "Title",
        "type": "TEXT",
        "def": "Прогноз доходности",
-       "bound": 2
+       "bound": 3
       },
       {
        "name": "Caption",
        "type": "TEXT",
        "def": "Расчёт по текущему курсу",
-       "bound": 2
+       "bound": 3
       },
       {
        "name": "Show caption",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 2
+       "bound": 3
       },
       {
        "name": "Show trailing",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 2
+       "bound": 3
       }
      ],
      "nested": {},
@@ -9454,6 +9653,7 @@
        "fontSize:type/label/lg/size",
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/bold",
+       "fontWeight:font-weight/medium",
        "lineHeight:type/heading/lg/line-height",
        "lineHeight:type/label/lg/line-height",
        "lineHeight:type/label/md/line-height"
@@ -9462,6 +9662,7 @@
        "f:text/secondary",
        "fontFamily:font/family/text",
        "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
        "lineHeight:type/body/sm/line-height"
       ],
       "Trailing": [
@@ -9859,7 +10060,7 @@
      "id": "51:1753",
      "type": "SET",
      "status": "beta",
-     "descLen": 1614,
+     "descLen": 1392,
      "descHeads": [
       "Status:",
       "Level:",
@@ -9869,8 +10070,7 @@
       "Состояния:",
       "A11y:",
       "Поиск:",
-      "Legacy:",
-      "Слот слева:"
+      "Legacy:"
      ],
      "inBoard": false,
      "axes": {
@@ -9895,211 +10095,32 @@
      },
      "variants": 32,
      "full": 32,
-     "props": [
-      {
-       "name": "Focus ring",
-       "type": "BOOLEAN",
-       "def": false,
-       "bound": 32
-      },
-      {
-       "name": "Label",
-       "type": "TEXT",
-       "def": "Сеть",
-       "bound": 30
-      },
-      {
-       "name": "Value",
-       "type": "TEXT",
-       "def": "Выберите сеть",
-       "bound": 32
-      },
-      {
-       "name": "Helper",
-       "type": "TEXT",
-       "def": "Выберите сеть",
-       "bound": 32
-      },
-      {
-       "name": "Show label",
-       "type": "BOOLEAN",
-       "def": true,
-       "bound": 30
-      },
-      {
-       "name": "Show leading",
-       "type": "BOOLEAN",
-       "def": false,
-       "bound": 32
-      },
-      {
-       "name": "Leading",
-       "type": "SLOT",
-       "bound": 32
-      }
-     ],
+     "props": [],
      "nested": {
-      "(icons)": 56,
-      "_Focus ring": 32,
-      "_Hit area": 64,
-      "_Safe margin": 32,
-      "_State layer": 4,
-      "Spinner": 4
+      "_Field base": 32
      },
      "minmax": [
       "minw=160 size/field/min"
      ],
      "layers": {
-      "ring": 32,
-      "hitWeb": 32,
-      "hitApp": 32,
-      "hit": 32,
-      "safe": 32
+      "ring": 0,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
      },
-     "rawCount": 80,
+     "rawCount": 32,
      "raw": [
-      "hit area · web:w=320",
-      "hit area · web:h=40",
-      "hit area · web:h=48",
       "(root):w=320"
      ],
      "tokens": {
       "(root)": [
        "minw:size/field/min"
       ],
-      "field": [
-       "f:control/surface/default",
-       "f:control/surface/disabled",
-       "f:skeleton/base",
-       "gap:space/12",
-       "h:control/height/lg",
-       "h:control/height/md",
-       "minw:size/field/min",
-       "p:control/padding-x/lg",
-       "p:control/padding-x/md",
-       "p:space/none",
-       "r:radius/control",
-       "r:radius/control-sm",
-       "s:control/border/default",
-       "s:control/border/disabled",
-       "s:control/border/error",
-       "s:control/border/focus",
-       "s:control/border/hover",
-       "sw:border/width/default"
-      ],
       "Field": [
        "gap:space/6",
        "minw:size/field/min",
        "p:space/8"
-      ],
-      "label": [
-       "f:text/disabled",
-       "f:text/secondary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "Leading": [
-       "gap:space/4"
-      ],
-      "icon/search": [
-       "h:icon/size/md",
-       "w:icon/size/md"
-      ],
-      "caret": [
-       "f:border/focus"
-      ],
-      "value": [
-       "f:text/disabled",
-       "f:text/primary",
-       "f:text/tertiary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "Inline": [
-       "gap:space/6"
-      ],
-      "Trailing": [
-       "gap:space/8"
-      ],
-      "icon/chevron-down": [
-       "h:icon/size/md",
-       "w:icon/size/md"
-      ],
-      "focus ring": [
-       "r:radius/focus-ring",
-       "r:radius/focus-ring-inner",
-       "r:radius/focus-ring-sm",
-       "s:border/focus-ring",
-       "sw:border/width/focus-ring"
-      ],
-      "hit area · web": [
-       "visible:touch/is-fine"
-      ],
-      "hit area · overlay": [
-       "f:status/danger/solid"
-      ],
-      "hit area · app": [
-       "visible:touch/is-coarse"
-      ],
-      "helper row": [
-       "gap:space/8",
-       "p:space/4"
-      ],
-      "helper": [
-       "f:text/danger",
-       "f:text/disabled",
-       "f:text/tertiary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/sm/line-height"
-      ],
-      "counter": [
-       "f:text/disabled",
-       "f:text/tertiary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/sm/line-height"
-      ],
-      "safe area · outer": [
-       "s:status/success/solid",
-       "sw:control/safe-margin"
-      ],
-      "state layer": [
-       "f:state/layer",
-       "o:state/hover",
-       "r:radius/control",
-       "r:radius/control-sm"
-      ],
-      "icon/chevron-up": [
-       "h:icon/size/md",
-       "w:icon/size/md"
-      ],
-      "spinner": [
-       "h:icon/size/sm",
-       "w:icon/size/sm"
-      ],
-      "notch label": [
-       "p:space/2"
-      ],
-      "border gap": [
-       "f:control/surface/default",
-       "f:control/surface/disabled"
-      ],
-      "notch text": [
-       "f:text/disabled",
-       "f:text/secondary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/sm/line-height"
       ]
      },
      "statusFirstLine": true
@@ -10135,23 +10156,21 @@
    "boardMissing": [],
    "sets": [
     {
-     "name": "Select compact",
+     "name": "Select compact · deprecated",
      "id": "75:1449",
      "type": "SET",
-     "status": "beta",
-     "descLen": 1126,
+     "status": "deprecated",
+     "descLen": 207,
      "descHeads": [
-      "Status:",
-      "Level:",
-      "Когда использовать:",
-      "A11y:",
-      "Поиск:",
-      "Legacy:",
-      "Правила:",
-      "Длинный текст:"
+      "DEPRECATED 26."
      ],
      "inBoard": false,
      "axes": {
+      "Size": [
+       "M",
+       "S",
+       "L"
+      ],
       "State": [
        "Default",
        "Hover",
@@ -10160,8 +10179,8 @@
        "Pressed"
       ]
      },
-     "variants": 5,
-     "full": 5,
+     "variants": 15,
+     "full": 15,
      "props": [
       {
        "name": "Text",
@@ -10200,32 +10219,36 @@
       }
      ],
      "nested": {
-      "Coin": 5,
-      "(icons)": 5,
-      "_Hit area": 10,
-      "_Safe margin": 5
+      "Avatar": 15,
+      "(icons)": 15,
+      "_Hit area": 30,
+      "_Safe margin": 15
      },
      "minmax": [
       "maxw=200 size/select-compact/max"
      ],
      "layers": {
-      "ring": 5,
-      "hitWeb": 5,
-      "hitApp": 5,
-      "hit": 5,
-      "safe": 5
+      "ring": 15,
+      "hitWeb": 15,
+      "hitApp": 15,
+      "hit": 15,
+      "safe": 15
      },
-     "rawCount": 10,
+     "rawCount": 30,
      "raw": [
       "hit area · web:w=114",
-      "hit area · web:h=36"
+      "hit area · web:h=40",
+      "hit area · web:h=32",
+      "hit area · web:h=48"
      ],
      "tokens": {
       "(root)": [
        "f:action/disabled",
        "f:action/secondary/default",
        "gap:space/16",
-       "h:size/row/compact",
+       "h:control/height/lg",
+       "h:control/height/md",
+       "h:control/height/sm",
        "maxw:size/select-compact/max",
        "p:space/8",
        "r:radius/control-sm"
@@ -10270,7 +10293,7 @@
        "r:radius/control-sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": false
     }
    ]
   },
@@ -10281,14 +10304,15 @@
    "pageMark": "🟡",
    "boards": [
     {
-     "name": "Checkbox group — борда · шаблон v3",
-     "id": "2207:5068",
+     "name": "Selection group — борда · шаблон v3",
+     "id": "2450:10476",
      "v3": true,
      "sections": [
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "04 · Состояния",
+      "05 · Зоны",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -10300,7 +10324,6 @@
     }
    ],
    "boardMissing": [
-    "05",
     "07"
    ],
    "sets": [
@@ -10309,12 +10332,12 @@
      "id": "631:1256",
      "type": "SET",
      "status": "beta",
-     "descLen": 1629,
+     "descLen": 1626,
      "descHeads": [
       "Status:",
       "Level:",
       "Type:",
-      "Checkbox group:",
+      "Type=Checkbox:",
       "• Direction:",
       "• Error —",
       "• M:",
@@ -10659,7 +10682,7 @@
      "id": "58:457",
      "type": "SET",
      "status": "draft",
-     "descLen": 1142,
+     "descLen": 1245,
      "descHeads": [
       "Status:",
       "Level:",
@@ -10671,7 +10694,8 @@
       "Legacy:",
       "Motion:",
       "Expressive (привязано):",
-      "Тень:"
+      "Тень:",
+      "Слой (z-index):"
      ],
      "inBoard": false,
      "axes": {
@@ -10748,7 +10772,7 @@
        "effects:shadow/key",
        "f:material/thick/fill",
        "gap:space/16",
-       "p:modal/padding",
+       "p:surface/padding/lg",
        "s:border/subtle"
       ],
       "header": [
@@ -10786,10 +10810,10 @@
       "Button": [
        "f:action/primary/default",
        "f:action/secondary/default",
-       "gap:space/2",
+       "gap:space/4",
        "h:control/height/md",
        "minw:size/button/min",
-       "p:space/8",
+       "p:space/12",
        "r:radius/control"
       ]
      },
@@ -10811,7 +10835,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "07 · Примеры в составе",
       "08 · Движение",
@@ -10832,7 +10856,7 @@
      "id": "34:14",
      "type": "SET",
      "status": "beta",
-     "descLen": 1289,
+     "descLen": 1346,
      "descHeads": [
       "Status:",
       "Level:",
@@ -10857,7 +10881,14 @@
      },
      "variants": 4,
      "full": 4,
-     "props": [],
+     "props": [
+      {
+       "name": "Shimmer",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 4
+      }
+     ],
      "nested": {},
      "minmax": [],
      "layers": {
@@ -11145,19 +11176,28 @@
    "page": "Sparkline",
    "pageId": "2480:2976",
    "pageMark": "🟠",
-   "boards": [],
+   "boards": [
+    {
+     "name": "Sparkline — борда · шаблон v3",
+     "id": "2482:12",
+     "v3": true,
+     "sections": [
+      "01 · Когда применять",
+      "02 · Превью и анатомия",
+      "03 · Свойства и варианты",
+      "04 · Состояния",
+      "06 · На поверхностях",
+      "10 · Доступность",
+      "11 · Код и токены",
+      "— · Не собрано в этой версии"
+     ]
+    }
+   ],
    "boardMissing": [
-    "01",
-    "02",
-    "03",
-    "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
-    "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -11166,7 +11206,7 @@
      "id": "2480:3080",
      "type": "SET",
      "status": "draft",
-     "descLen": 815,
+     "descLen": 1043,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11174,7 +11214,8 @@
       "Размер:",
       "Когда использовать:",
       "A11y:",
-      "Поиск:"
+      "Поиск:",
+      "End point (28."
      ],
      "inBoard": false,
      "axes": {
@@ -11190,7 +11231,14 @@
      },
      "variants": 7,
      "full": 7,
-     "props": [],
+     "props": [
+      {
+       "name": "End point",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 2
+      }
+     ],
      "nested": {},
      "minmax": [],
      "layers": {
@@ -11200,10 +11248,11 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 17,
+     "rawCount": 19,
      "raw": [
       "(root):w=80",
       "(root):h=24",
+      "halo:o=0.24",
       "area:o=0.45"
      ],
      "tokens": {
@@ -11215,6 +11264,14 @@
       "line": [
        "s:border/accent",
        "sw:chart/stroke"
+      ],
+      "halo": [
+       "f:border/accent"
+      ],
+      "point": [
+       "f:border/accent",
+       "s:surface/current",
+       "sw:border/width/focus"
       ],
       "area": [
        "f:border/accent",
@@ -11504,7 +11561,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -11815,7 +11872,6 @@
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "04 · Состояния",
-      "05 · Зоны",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -11827,6 +11883,7 @@
     }
    ],
    "boardMissing": [
+    "05",
     "07"
    ],
    "sets": [
@@ -11835,7 +11892,7 @@
      "id": "2309:3299",
      "type": "SET",
      "status": "beta",
-     "descLen": 1060,
+     "descLen": 1073,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11892,25 +11949,25 @@
       "tile · Отключённые": [
        "f:status/danger/subtle",
        "gap:space/8",
-       "p:card/padding",
        "p:space/32",
        "p:space/4",
+       "p:surface/padding/md",
        "r:radius/container"
       ],
       "tile · Нестабильные": [
        "f:status/warning/subtle",
        "gap:space/8",
-       "p:card/padding",
        "p:space/32",
        "p:space/4",
+       "p:surface/padding/md",
        "r:radius/container"
       ],
       "tile · Активные": [
        "f:surface/next",
        "gap:space/8",
-       "p:card/padding",
        "p:space/32",
        "p:space/4",
+       "p:surface/padding/md",
        "r:radius/container",
        "s:border/subtle",
        "sw:border/width/default"
@@ -11960,7 +12017,7 @@
      "id": "108:1450",
      "type": "SET",
      "status": "beta",
-     "descLen": 727,
+     "descLen": 790,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12182,7 +12239,7 @@
      "id": "149:1778",
      "type": "SET",
      "status": "service",
-     "descLen": 510,
+     "descLen": 508,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12263,7 +12320,7 @@
      "id": "108:1416",
      "type": "SET",
      "status": "beta",
-     "descLen": 751,
+     "descLen": 790,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12292,6 +12349,12 @@
        "name": "Number",
        "type": "TEXT",
        "def": "1",
+       "bound": 3
+      },
+      {
+       "name": "Icon · swap",
+       "type": "INSTANCE_SWAP",
+       "def": "icon/star",
        "bound": 3
       }
      ],
@@ -13084,12 +13147,12 @@
       "04 · Состояния",
       "05 · Зоны",
       "06 · На поверхностях",
-      "07 · Примеры в составе",
       "08 · Движение",
       "09 · Правила",
       "10 · Доступность",
       "11 · Код и токены",
-      "12 · Локали и RTL"
+      "12 · Локали и RTL",
+      "— · Не собрано в этой версии"
      ]
     }
    ],
@@ -13224,7 +13287,7 @@
      "id": "92:592",
      "type": "SET",
      "status": "beta",
-     "descLen": 1173,
+     "descLen": 1236,
      "descHeads": [
       "Status:",
       "Level:",
@@ -13283,17 +13346,17 @@
        "f:text/disabled",
        "f:text/primary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
+       "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "lineHeight:type/label/md/line-height"
       ],
       "secondary": [
        "f:text/disabled",
        "f:text/secondary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
+       "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "lineHeight:type/label/md/line-height"
       ],
       "skeleton": [
        "f:skeleton/base",
@@ -13777,7 +13840,8 @@
        "gap:space/20",
        "gap:space/24",
        "gap:space/32",
-       "s:border/subtle"
+       "s:border/subtle",
+       "sw:border/width/default"
       ],
       "tab 1": [
        "gap:space/6",
@@ -13877,7 +13941,7 @@
      "id": "168:1324",
      "type": "SET",
      "status": "beta",
-     "descLen": 1114,
+     "descLen": 1141,
      "descHeads": [
       "Status:",
       "Level:",
@@ -14307,7 +14371,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -14381,7 +14445,7 @@
      "id": "317:33734",
      "type": "SET",
      "status": "beta",
-     "descLen": 4247,
+     "descLen": 4333,
      "descHeads": [
       "Status:",
       "Level:",
@@ -14449,7 +14513,7 @@
        "minw:size/tooltip/min",
        "p:space/10",
        "p:space/16",
-       "r:radius/control"
+       "r:radius/container"
       ],
       "overlay surface": [
        "effects:shadow/ambient",
@@ -14464,9 +14528,13 @@
        "f:text/on-accent",
        "f:text/secondary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
+       "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "lineHeight:type/label/sm/line-height"
+      ],
+      "arrow": [
+       "h:size/tooltip/arrow-height",
+       "w:size/tooltip/arrow-width"
       ]
      },
      "statusFirstLine": true
@@ -14692,7 +14760,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Состояния",
+      "04 · Варианты облика",
       "05 · Зоны",
       "06 · На поверхностях",
       "10 · Доступность",
@@ -14713,7 +14781,7 @@
      "id": "2312:35",
      "type": "SET",
      "status": "beta",
-     "descLen": 1829,
+     "descLen": 2112,
      "descHeads": [
       "Status:",
       "Level:",
@@ -14724,7 +14792,9 @@
       "Level (20.",
       "Когда использовать:",
       "A11y:",
-      "Beta (21."
+      "Beta (21.",
+      "Когда нет:",
+      "Mobile web:"
      ],
      "inBoard": false,
      "axes": {
@@ -14743,24 +14813,6 @@
       {
        "name": "Logo",
        "type": "SLOT",
-       "bound": 1
-      },
-      {
-       "name": "Account",
-       "type": "TEXT",
-       "def": "Alexandrewang",
-       "bound": 1
-      },
-      {
-       "name": "Balance",
-       "type": "TEXT",
-       "def": "$123 456",
-       "bound": 1
-      },
-      {
-       "name": "Cents",
-       "type": "TEXT",
-       "def": ".78",
        "bound": 1
       },
       {
@@ -14783,10 +14835,10 @@
       }
      ],
      "nested": {
-      "Logo": 1,
-      "(icons)": 2,
+      "logo/Brand logo": 1,
+      "_Top bar trigger": 2,
       "Icon button": 6,
-      "Select compact": 2
+      "Button": 2
      },
      "minmax": [],
      "layers": {
@@ -14796,43 +14848,29 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 8,
+     "rawCount": 4,
      "raw": [
-      "(root):w=375",
-      "(root):h=56"
+      "(root):w=375"
      ],
      "tokens": {
       "(root)": [
        "f:surface/level-0",
        "gap:space/12",
        "gap:space/8",
+       "h:size/top-bar/height",
        "p:space/16",
        "p:space/8"
       ],
       "account": [
        "f:action/secondary/default",
-       "gap:space/16",
        "gap:space/4",
-       "h:size/row/compact",
-       "maxw:size/select-compact/max",
-       "p:space/8",
-       "r:radius/control-sm"
-      ],
-      "account name": [
-       "f:text/primary",
-       "fontSize:type/label/lg/size",
-       "lineHeight:type/label/lg/line-height"
+       "h:control/height/md",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control"
       ],
       "balance": [
-       "f:text/primary",
-       "fontSize:type/label/lg/size",
-       "gap:space/4",
-       "lineHeight:type/label/lg/line-height"
-      ],
-      "cents": [
-       "f:text/tertiary",
-       "fontSize:type/label/lg/size",
-       "lineHeight:type/label/lg/line-height"
+       "gap:space/4"
       ],
       "menu": [
        "gap:space/6",
@@ -14847,11 +14885,11 @@
       ],
       "coin": [
        "f:action/secondary/default",
-       "gap:space/16",
-       "h:size/row/compact",
-       "maxw:size/select-compact/max",
-       "p:space/8",
-       "r:radius/control-sm"
+       "gap:space/4",
+       "h:control/height/md",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control"
       ],
       "add": [
        "f:action/secondary/default",
@@ -14868,7 +14906,9 @@
       ],
       "title": [
        "f:text/primary",
+       "fontFamily:font/family/text",
        "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
        "lineHeight:type/label/lg/line-height"
       ],
       "action": [
@@ -14879,6 +14919,98 @@
       ]
      },
      "statusFirstLine": true
+    },
+    {
+     "name": "_Top bar trigger",
+     "id": "2653:64852",
+     "type": "SET",
+     "status": null,
+     "descLen": 413,
+     "descHeads": [
+      "Служебный:",
+      "State:",
+      "Когда использовать:"
+     ],
+     "inBoard": false,
+     "axes": {
+      "State": [
+       "Default",
+       "Hover",
+       "Pressed"
+      ]
+     },
+     "variants": 3,
+     "full": 3,
+     "props": [
+      {
+       "name": "Label",
+       "type": "TEXT",
+       "def": "$123 456",
+       "bound": 3
+      },
+      {
+       "name": "Cents",
+       "type": "TEXT",
+       "def": ".78",
+       "bound": 3
+      },
+      {
+       "name": "Show cents",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 3
+      },
+      {
+       "name": "Focus ring",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 3
+      }
+     ],
+     "nested": {
+      "(icons)": 3
+     },
+     "minmax": [],
+     "layers": {
+      "ring": 3,
+      "hitWeb": 0,
+      "hitApp": 0,
+      "hit": 0,
+      "safe": 0
+     },
+     "rawCount": 0,
+     "raw": [],
+     "tokens": {
+      "(root)": [
+       "gap:space/4"
+      ],
+      "label": [
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
+      ],
+      "cents": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
+      ],
+      "focus ring": [
+       "r:radius/focus-ring",
+       "s:border/focus-ring",
+       "sw:border/width/focus-ring"
+      ],
+      "state layer": [
+       "f:state/layer",
+       "o:state/hover",
+       "o:state/pressed",
+       "r:radius/control"
+      ]
+     },
+     "statusFirstLine": false
     }
    ]
   },
@@ -14917,7 +15049,7 @@
      "id": "172:832",
      "type": "SET",
      "status": "beta",
-     "descLen": 1514,
+     "descLen": 1512,
      "descHeads": [
       "Status:",
       "Level:",
@@ -15106,7 +15238,6 @@
      "props": [],
      "nested": {
       "(icons)": 3,
-      "Amount": 2,
       "Button": 6
      },
      "minmax": [],
@@ -15153,8 +15284,32 @@
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/md/line-height"
       ],
-      "Amount": [
+      "amount": [
        "gap:space/2"
+      ],
+      "row": [
+       "gap:space/6"
+      ],
+      "value": [
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/heading/lg/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/lg/line-height"
+      ],
+      "ticker": [
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/heading/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/heading/lg/line-height"
+      ],
+      "fiat": [
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
       ],
       "actions": [
        "gap:space/8",
@@ -15162,12 +15317,12 @@
       ],
       "Button": [
        "f:action/primary/default",
-       "gap:space/2",
+       "gap:space/4",
        "h:control/height/lg",
        "minw:size/button/min",
        "p:space/12",
-       "p:space/4",
-       "r:radius/container"
+       "r:radius/control",
+       "r:radius/control-xs"
       ],
       "icon/alert-circle": [
        "h:icon/size/md",
@@ -15278,7 +15433,7 @@
      "id": "2729:44",
      "type": "SET",
      "status": "draft",
-     "descLen": 524,
+     "descLen": 528,
      "descHeads": [
       "Status:",
       "Level:",
@@ -15381,9 +15536,10 @@
      "id": "2731:2117",
      "type": "SET",
      "status": "draft",
-     "descLen": 306,
+     "descLen": 322,
      "descHeads": [
       "Status:",
+      "Level:",
       "Когда использовать:"
      ],
      "inBoard": false,
@@ -15488,9 +15644,10 @@
      "id": "2731:2656",
      "type": "SET",
      "status": "draft",
-     "descLen": 149,
+     "descLen": 165,
      "descHeads": [
-      "Status:"
+      "Status:",
+      "Level:"
      ],
      "inBoard": false,
      "axes": {
@@ -15779,7 +15936,7 @@
      "id": "2616:3122",
      "type": "SET",
      "status": "draft",
-     "descLen": 997,
+     "descLen": 1001,
      "descHeads": [
       "Status:",
       "Level:",
@@ -16196,9 +16353,10 @@
      "id": "2731:2730",
      "type": "SET",
      "status": "draft",
-     "descLen": 266,
+     "descLen": 282,
      "descHeads": [
       "Status:",
+      "Level:",
       "Когда использовать:"
      ],
      "inBoard": false,
@@ -16262,9 +16420,10 @@
      "id": "2731:2801",
      "type": "SET",
      "status": "draft",
-     "descLen": 265,
+     "descLen": 281,
      "descHeads": [
       "Status:",
+      "Level:",
       "Когда использовать:"
      ],
      "inBoard": false,
@@ -16395,16 +16554,30 @@
    "pageId": "2793:60",
    "pageMark": "🟠",
    "boards": [],
-   "boardMissing": [],
+   "boardMissing": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
    "sets": [
     {
      "name": "Period grid item · Desktop",
      "id": "2731:2830",
      "type": "SET",
      "status": "draft",
-     "descLen": 271,
+     "descLen": 287,
      "descHeads": [
       "Status:",
+      "Level:",
       "Когда использовать:"
      ],
      "inBoard": false,
@@ -16462,9 +16635,10 @@
      "id": "2731:2859",
      "type": "SET",
      "status": "draft",
-     "descLen": 270,
+     "descLen": 286,
      "descHeads": [
       "Status:",
+      "Level:",
       "Когда использовать:"
      ],
      "inBoard": false,

@@ -1,4 +1,4 @@
-# Step text vertical — контракт · draft (2026-12-02)
+# Step text vertical — контракт · draft (2026-12-03)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -59,7 +59,7 @@
 ## 12. Figma projection
 - Набор `Step text vertical`, вариантов 24 из 24; оси: Leading Text, Type, State.
 - Борда: шаблона v3 нет.
-- Описание: 149 знаков, разделы: Status:
+- Описание: 165 знаков, разделы: Status: Level:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StepTextVertical`), Vue `packages/vue/src/DsStepTextVertical.vue`, CSS `claude-ds/components/StepTextVertical/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -68,7 +68,7 @@
 - Props: `leadingText`: boolean; `type`: numbered | icon | bullet | checked.
 - Состояния (Default, Active, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Когда использовать:, Правила:, A11y:

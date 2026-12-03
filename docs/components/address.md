@@ -1,4 +1,4 @@
-# Address — контракт (2026-12-02)
+# Address — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -69,10 +69,10 @@
 - `label`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `row`: заливка / цвет `surface/next`; интервал `space/4`; отступы `space/12`, `space/4`, `space/6`; радиус `radius/control`.
 - `address`: заливка / цвет `text/primary`; типографика `font-weight/regular`, `font/family/mono`, `type/body/md`.
-- `copy`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-sm`; ширина `control/height/sm`.
-- `show QR`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-sm`; ширина `control/height/sm`.
+- `copy`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
+- `show QR`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `status`: заливка / цвет `text/success`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
-- `copied`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-sm`; ширина `control/height/sm`.
+- `copied`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - Значений без переменной: 4 (напр. `(root):w=360`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Address`, вариантов 4 из 4; оси: Format, State.
 - Борда: «Address — борда · шаблон v3», разделов 11.
-- Описание: 1184 знаков, разделы: Status: Level: Short — Копировать — Когда нет: A11y: Формат адреса: Когда использовать: Правила:
+- Описание: 1325 знаков, разделы: Status: Level: Short — Копировать — Когда нет: A11y: Формат адреса: Когда использовать: Правила:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -91,7 +91,7 @@
 - Props: `format`: short | full; `showQR`: boolean = true.
 - Состояния (Default, Copied) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

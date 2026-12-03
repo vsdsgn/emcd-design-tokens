@@ -1,4 +1,4 @@
-# Status summary — контракт (2026-12-02)
+# Status summary — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -72,9 +72,9 @@
 ## 10. Tokens
 - `корень`: интервал `space/12`, `space/8`.
 - `tiles`: интервал `space/8`.
-- `tile · Отключённые`: заливка / цвет `status/danger/subtle`; интервал `space/8`; отступы `card/padding`, `space/32`, `space/4`; радиус `radius/container`.
-- `tile · Нестабильные`: заливка / цвет `status/warning/subtle`; интервал `space/8`; отступы `card/padding`, `space/32`, `space/4`; радиус `radius/container`.
-- `tile · Активные`: заливка / цвет `surface/next`; интервал `space/8`; отступы `card/padding`, `space/32`, `space/4`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `tile · Отключённые`: заливка / цвет `status/danger/subtle`; интервал `space/8`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`.
+- `tile · Нестабильные`: заливка / цвет `status/warning/subtle`; интервал `space/8`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`.
+- `tile · Активные`: заливка / цвет `surface/next`; интервал `space/8`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `all link`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - Значений без переменной: 2 (напр. `(root):w=160`, `(root):w=343`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -84,8 +84,8 @@
 
 ## 12. Figma projection
 - Набор `Status summary`, вариантов 2 из 2; оси: Layout.
-- Борда: «Status summary — борда · шаблон v3», разделов 12.
-- Описание: 1060 знаков, разделы: Status: Level: Layout: Правила: Когда нет: Поиск: Когда использовать: A11y: Beta (20.
+- Борда: «Status summary — борда · шаблон v3», разделов 11.
+- Описание: 1073 знаков, разделы: Status: Level: Layout: Правила: Когда нет: Поиск: Когда использовать: A11y: Beta (20.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatusSummary`), Vue `packages/vue/src/DsStatusSummary.vue`, CSS `claude-ds/components/StatusSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -94,7 +94,7 @@
 - Props: `layout`: column | row; `showAllLink`: boolean = true.
 - `offline` / `unstable` / `active` — числа или `items: [{ tone, label, value }]`; `skeleton` — загрузка; `allLinkLabel` — по умолчанию «Все воркеры»; «Все воркеры» рисуется только при `layout="row"`.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

@@ -1,4 +1,4 @@
-# Chart plot — контракт (2026-12-02)
+# Chart plot — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -27,8 +27,8 @@
 - `line` и `line 1` — штрих `border/accent` (серия 1 — бренд, 17.11), `line 2…4` — `data/2…4` × `chart/stroke`; `area` — `border/accent` / `data/4`, прозрачность 0.45; `segment 1…4` — `data/1…4`, `radius/2xs`.
 - Skeleton — `skeleton/base`; Disabled — `action/disabled`; Empty — «Нет данных за период» (`type/body/md`, `text/tertiary`) на сетке.
 - Hover — Chart crosshair (точка `border/accent`, кольцо `surface/current` × `border/width/focus`, ореол 0.24) + Chart tooltip.
-- Вложено: `Chart crosshair` ×7, `Chart tooltip` ×7.
-- Служебные слои (вариантов из 24): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Chart crosshair` ×7, `Chart tooltip` ×8.
+- Служебные слои (вариантов из 28): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): График: Hover — Chart crosshair + Chart tooltip; Skeleton — загрузка; Empty — нет данных; Disabled — `action/disabled`.
@@ -43,10 +43,10 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars | Bars |
+| Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars · Range bars | Bars |
 | State | Default · Hover · Skeleton · Empty · Disabled | Default |
 
-Матрица: 24 из 35.
+Матрица: 28 из 40.
 
 - Свойств нет; тексты — во вложенном Chart tooltip и в Empty.
 
@@ -72,10 +72,10 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/4`.
-- `bar`: заливка / цвет `action/disabled`, `border/accent`, `data/4`, `skeleton/base`; радиус `radius/2xs`.
-- `grid`: обводка `border/subtle`; толщина обводки `border/width/default`.
+- `grid`: высота `border/width/default`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `bar`: заливка / цвет `action/disabled`, `border/accent`, `data/4`, `skeleton/base`; прозрачность `chart/opacity/inactive`; радиус `radius/2xs`.
 - `line`: обводка `action/disabled`, `border/accent`, `skeleton/base`; толщина обводки `chart/stroke`.
-- `area`: заливка / цвет `action/disabled`, `border/accent`, `data/4`, `skeleton/base`.
+- `area`: заливка / цвет `action/disabled`, `border/accent`, `data/4`, `skeleton/base`; прозрачность `chart/opacity/area`.
 - `line 1`: обводка `border/accent`; толщина обводки `chart/stroke`.
 - `line 2`: обводка `data/2`, `data/4`; толщина обводки `chart/stroke`.
 - `line 3`: обводка `data/3`; толщина обводки `chart/stroke`.
@@ -84,29 +84,40 @@
 - `segment 2`: заливка / цвет `data/2`; радиус `radius/2xs`.
 - `segment 3`: заливка / цвет `data/3`; радиус `radius/2xs`.
 - `segment 4`: заливка / цвет `data/4`; радиус `radius/2xs`.
-- `Chart tooltip`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/raised`; интервал `space/6`; maxw `size/tooltip/max`; мин. ширина `size/chart-tooltip/min`; отступы `space/10`, `space/sm`; радиус `radius/sm`; обводка `border/default`; толщина обводки `border/width/default`.
-- `halo`: заливка / цвет `border/accent`.
-- `point`: заливка / цвет `border/accent`; обводка `surface/current`; толщина обводки `border/width/focus`.
+- `Chart tooltip`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/12`; maxw `size/tooltip/max`; мин. ширина `size/chart-tooltip/min`; отступы `space/12`, `space/sm`; радиус `radius/sm`; обводка `border/default`; толщина обводки `border/width/default`.
+- `halo`: заливка / цвет `border/accent`; высота `chart/halo`; прозрачность `chart/opacity/halo`; ширина `chart/halo`.
+- `point`: заливка / цвет `border/accent`; высота `size/dot/md`; обводка `surface/current`; толщина обводки `border/width/focus`; ширина `size/dot/md`.
 - `Нет данных за период`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
-- Значений без переменной: 82 (напр. `(root):w=473`, `(root):h=140`, `area:o=0.45`, `bar:o=0.35`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `day 1`: интервал `space/4`; прозрачность `chart/opacity/inactive`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `series 1`: ширина `size/track/md`.
+- `range`: заливка / цвет `border/accent`, `data/2`, `data/3`, `skeleton/base`; радиус `radius/chip`; ширина `size/track/md`.
+- `series 2`: ширина `size/track/md`.
+- `series 3`: ширина `size/track/md`.
+- `day 2`: интервал `space/4`; прозрачность `chart/opacity/inactive`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `day 3`: интервал `space/4`; прозрачность `chart/opacity/inactive`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `day 4`: интервал `space/4`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `day 5`: интервал `space/4`; прозрачность `chart/opacity/inactive`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `day 6`: интервал `space/4`; прозрачность `chart/opacity/inactive`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `day 7`: интервал `space/4`; прозрачность `chart/opacity/inactive`.
+- Значений без переменной: 119 (напр. `(root):w=473`, `(root):h=140`, `series 1:p=30`, `series 2:p=10`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — с указателем (Web); на касании — тап по точке, точка остаётся до тапа вне графика.
 
 ## 12. Figma projection
-- Набор `Chart plot`, вариантов 24 из 35; оси: Type, State.
+- Набор `Chart plot`, вариантов 28 из 40; оси: Type, State.
 - Борда: «Chart plot — борда · шаблон v3», разделов 12.
-- Описание: 1722 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Правила: A11y: Матрица:
+- Описание: 2025 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Правила: A11y: Матрица: Range bars (30.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartPlot`), Vue `packages/vue/src/DsChartPlot.vue`, CSS `claude-ds/components/ChartPlot/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartPlot>`; Flutter: `DsChartPlot`.
-- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars.
+- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars.
 - Состояния (Default, Hover, Skeleton, Empty, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — размер корня 473 × 140 и прозрачности `area` 0.45 / `bar` 0.35 / `halo` 0.24 — числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

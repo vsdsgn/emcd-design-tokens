@@ -1,4 +1,4 @@
-# Step symbol — контракт (2026-12-02)
+# Step symbol — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -46,6 +46,7 @@
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
 | Number | текст | «1» | 3 из 9 |
+| Icon · swap | замена экземпляра | `icon/star` | 3 из 9 |
 
 ## 6. Content / slots
 - Number — 1–2 цифры. Длиннее не передавать: значение не усекается и не обрезается кругом, а выходит за него.
@@ -74,7 +75,7 @@
 ## 12. Figma projection
 - Набор `Step symbol`, вариантов 9 из 9; оси: Type, State.
 - Борда: «Step symbol — борда · шаблон v3», разделов 12.
-- Описание: 751 знаков, разделы: Status: Level: Символ шага: Когда использовать: Правила: A11y:
+- Описание: 790 знаков, разделы: Status: Level: Символ шага: Когда использовать: Правила: A11y:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -83,7 +84,7 @@
 - Props: `type`: numbered | icon | bullet; `number`: string или слот.
 - Состояния (Default, Current, Success) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

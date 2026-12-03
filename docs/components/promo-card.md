@@ -1,4 +1,4 @@
-# Promo card — контракт (2026-12-02)
+# Promo card — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -84,7 +84,7 @@
 - Картинка — с пустым `alt`: смысла без текста не несёт.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/8`; отступы `space/16`, `space/24`, `space/32`; радиус `radius/container`, `radius/surface`; обводка `border/accent`, `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `space/8`; отступы `surface/padding/lg`, `surface/padding/md`; радиус `radius/container`, `radius/surface`; обводка `border/accent`, `border/subtle`; толщина обводки `border/width/default`.
 - `glow`: заливка / цвет `action/primary/default`, `surface/level-3`.
 - `image`: заливка / цвет `surface/level-2`.
 - `body`: интервал `space/8`.
@@ -92,12 +92,12 @@
 - `text`: интервал `space/4`, `space/8`.
 - `title row`: gap2 `space/4`; интервал `space/8`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/heading/md`, `type/label/sm`.
-- `badge`: заливка / цвет `accent/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/sm`.
+- `badge`: заливка / цвет `accent/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
 - `description`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/body/md`, `type/label/sm`.
-- `action`: заливка / цвет `action/accent/default`, `action/primary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/control-sm`, `radius/xs`.
-- `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/control-sm`; ширина `control/height/sm`.
+- `action`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
+- `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - Min / max корня: minHeight 120 числом, minHeight 178 числом, minHeight 204 числом.
-- Значений без переменной: 18 (напр. `(root):w=222`, `(root):sw=1`, `(root):w=335`, `(root):w=545`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 12 (напр. `(root):w=222`, `(root):w=335`, `(root):w=545`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -106,7 +106,7 @@
 ## 12. Figma projection
 - Набор `Promo card`, вариантов 12 из 12; оси: Size, Tone, Align.
 - Борда: «Promo card — борда · шаблон v3», разделов 12.
-- Описание: 1262 знаков, разделы: Status: Level: Промо-карточка: Когда использовать: Правила: A11y: Legacy: Токены: Действие —
+- Описание: 1241 знаков, разделы: Status: Level: Промо-карточка: Когда использовать: Правила: A11y: Legacy: Токены: Действие —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PromoCard`), Vue `packages/vue/src/DsPromoCard.vue`, CSS `claude-ds/components/PromoCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -114,7 +114,7 @@
 - Vue: `<DsPromoCard>`; Flutter: `DsPromoCard`.
 - Props: `size`: s | m | l; `tone`: neutral | accent; `align`: start | center; `title`: string или слот; `description`: string или слот; `showDescription`: boolean = true; `showAction`: boolean = true; `showMedia`: boolean = false; `showClose`: boolean = true; `showBadge`: boolean = false.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

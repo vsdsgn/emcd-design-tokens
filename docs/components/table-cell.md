@@ -1,4 +1,4 @@
-# Table cell — контракт (2026-12-02)
+# Table cell — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -70,8 +70,8 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/8`; высота `size/row/lg`; мин. ширина `size/table-cell/min`; отступы `space/12`.
-- `primary`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
-- `secondary`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `primary`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `secondary`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`.
 - Min / max корня: minWidth 80 size/table-cell/min.
 - Значений без переменной: 6 (напр. `(root):w=184`) — размеры слоёв зон и то, что перечислено в разделе 14.
@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Table cell`, вариантов 6 из 6; оси: Align, State.
 - Борда: «Table cell — борда · шаблон v3», разделов 12.
-- Описание: 1173 знаков, разделы: Status: Level: Ячейка таблицы — Align: Когда использовать: Правила: Длинный текст: A11y: Legacy:
+- Описание: 1236 знаков, разделы: Status: Level: Ячейка таблицы — Align: Когда использовать: Правила: Длинный текст: A11y: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableCell`), Vue `packages/vue/src/DsTableCell.vue`, CSS `claude-ds/components/TableCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -91,7 +91,7 @@
 - Props: `align`: start | end; `content`: string или слот.
 - Состояния (Default, Skeleton, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13, до слияния в одну ячейку).

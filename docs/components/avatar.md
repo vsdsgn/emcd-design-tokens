@@ -1,4 +1,4 @@
-# Avatar — контракт (2026-12-02)
+# Avatar — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -71,10 +71,11 @@
 - `корень`: заливка / цвет `skeleton/base`; высота `size/media/2xs`, `size/media/lg`, `size/media/md`, `size/media/sm`, `size/media/xl`, `size/media/xs`; радиус `radius/full`; ширина `size/media/2xs`, `size/media/lg`, `size/media/md`, `size/media/sm`, `size/media/xl`, `size/media/xs`.
 - `circle`: заливка / цвет `accent/subtle`, `status/neutral/subtle`; высота `size/media/2xs`, `size/media/lg`, `size/media/md`, `size/media/sm`, `size/media/xl`, `size/media/xs`; радиус `radius/full`; ширина `size/media/2xs`, `size/media/lg`, `size/media/md`, `size/media/sm`, `size/media/xl`, `size/media/xs`.
 - `initials`: заливка / цвет `text/tertiary`; типографика `font-weight/bold`, `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/sm`, `type/label/md`, `type/label/sm`.
-- `status`: заливка / цвет `status/success/solid`; обводка `surface/current`; толщина обводки `border/width/strong`.
+- `status`: заливка / цвет `status/success/solid`; высота `size/dot/md`, `size/dot/sm`; обводка `surface/current`; толщина обводки `border/width/strong`; ширина `size/dot/md`, `size/dot/sm`.
 - `icon`: высота `icon/size/md`; ширина `icon/size/md`.
-- `image (заменить)`: заливка / цвет `accent/subtle`.
+- `image (заменить)`: заливка / цвет `accent/subtle`; высота `size/media/lg`, `size/media/md`, `size/media/xl`, `size/media/xs`; ширина `size/media/lg`, `size/media/md`, `size/media/xl`, `size/media/xs`.
 - `placeholder`: заливка / цвет `text/accent`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `coin`: высота `size/media/2xs`, `size/media/lg`, `size/media/md`, `size/media/sm`, `size/media/xs`; ширина `size/media/2xs`, `size/media/lg`, `size/media/md`, `size/media/sm`, `size/media/xs`.
 - `network`: радиус `radius/full`; обводка `surface/current`; толщина обводки `border/width/strong`.
 - Значений без переменной: 18 (напр. `circle:o=0`, `network:o=0`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -84,7 +85,7 @@
 ## 12. Figma projection
 - Набор `Avatar`, вариантов 46 из 96; оси: Size, Type, Network, State.
 - Борда: «Avatar — борда · шаблон v3», разделов 12.
-- Описание: 1077 знаков, разделы: Status: Level: Type: Правила: Когда использовать: A11y: Поиск: Legacy:
+- Описание: 1111 знаков, разделы: Status: Level: Type: Правила: Когда использовать: A11y: Поиск: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Avatar`), Vue `packages/vue/src/DsAvatar.vue`, CSS `claude-ds/components/Avatar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -93,7 +94,7 @@
 - Props: `size`: xs | m | l | xl | 2xs | s; `type`: text | icon | image | coin; `network`: boolean; `initials`: string или слот; `status`: boolean = false.
 - Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний сверх реестра.
 - `variables-check.plugin.js` — нет: корень — `size/media/xs` / `md` / `lg` / `xl` (привязано 2026-11-16).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

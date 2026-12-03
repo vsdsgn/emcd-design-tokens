@@ -1,4 +1,4 @@
-# Page indicator — контракт (2026-12-02)
+# Page indicator — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -21,7 +21,7 @@
 - Корень — ряд вложенных `_Page dot`, зазор `space/6`.
 - `_Page dot`: `size/dot/sm` (6), `radius/chip`; обычная — `icon/tertiary`, выбранная — вытянутая (16), `control/checked`.
 - Вложено: `_Page dot` ×54.
-- Служебные слои (вариантов из 14): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Служебные слои (вариантов из 14): кольцо фокуса 14 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент.
@@ -36,6 +36,12 @@
 | Selected | 1 · 2 · 3 · 4 · 5 | 1 |
 
 Матрица: 14 из 20.
+
+Свойства:
+
+| Свойство | Тип | По умолчанию | Привязано в вариантах |
+|---|---|---|---|
+| Focus ring | булево | выкл | 14 из 14 · служебное |
 
 ## 6. Content / slots
 - Текста нет: длинный текст, языки и 200 % не влияют.
@@ -53,7 +59,8 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/6`.
-- `_Page dot`: заливка / цвет `control/checked`, `icon/tertiary`; высота `size/dot/sm`; радиус `radius/chip`; ширина `size/dot/sm`.
+- `_Page dot`: заливка / цвет `icon/primary`, `icon/tertiary`; высота `size/dot/sm`; радиус `radius/chip`; ширина `size/dot/sm`.
+- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring`.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -61,7 +68,7 @@
 ## 12. Figma projection
 - Набор `Page indicator`, вариантов 14 из 20; оси: Count, Selected.
 - Борда: «Page indicator — борда · шаблон v3», разделов 12.
-- Описание: 697 знаков, разделы: Status: Level: Когда использовать: Активная — A11y: Правила: Матрица:
+- Описание: 834 знаков, разделы: Status: Level: Когда использовать: Активная — A11y: Правила: Матрица: Фокус:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PageIndicator`), Vue `packages/vue/src/DsPageIndicator.vue`, CSS `claude-ds/components/PageIndicator/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -69,7 +76,7 @@
 - Vue: `<DsPageIndicator>`; Flutter: `DsPageIndicator`.
 - Props: `count`: 2 | 3 | 4 | 5; `selected`: 1 | 2 | 3 | 4 | 5.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

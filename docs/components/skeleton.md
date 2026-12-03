@@ -1,4 +1,4 @@
-# Skeleton — контракт (2026-12-02)
+# Skeleton — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -35,6 +35,12 @@
 
 Матрица полная: 4 вариантов.
 
+Свойства:
+
+| Свойство | Тип | По умолчанию | Привязано в вариантах |
+|---|---|---|---|
+| Shimmer | булево | выкл | 4 из 4 |
+
 ## 6. Content / slots
 - Текста нет: длинный текст, языки и 200 % не применимы; размер задаёт будущий контент.
 - RTL: фигуры симметричны, зеркалить нечего.
@@ -60,15 +66,15 @@
 ## 12. Figma projection
 - Набор `Skeleton`, вариантов 4 из 4; оси: Shape.
 - Борда: «Skeleton — борда · шаблон v3», разделов 12.
-- Описание: 1289 знаков, разделы: Status: Level: Кирпичи скелетона: Цвет — Правила: A11y: Когда использовать: Поиск: Motion: Shimmer: Legacy:
+- Описание: 1346 знаков, разделы: Status: Level: Кирпичи скелетона: Цвет — Правила: A11y: Когда использовать: Поиск: Motion: Shimmer: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Skeleton`), Vue `packages/vue/src/DsSkeleton.vue`, CSS `claude-ds/components/Skeleton/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSkeleton>`; Flutter: `DsSkeleton`.
-- Props: `shape`: text | title | circle | rect.
+- Props: `shape`: text | title | circle | rect; `shimmer`: boolean = false.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

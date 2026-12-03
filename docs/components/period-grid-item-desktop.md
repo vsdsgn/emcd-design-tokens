@@ -1,4 +1,4 @@
-# Period grid item · Desktop — контракт · draft (2026-12-02)
+# Period grid item · Desktop — контракт · draft (2026-12-03)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -53,7 +53,7 @@
 ## 12. Figma projection
 - Набор `Period grid item · Desktop`, вариантов 6 из 6; оси: State.
 - Борда: шаблона v3 нет.
-- Описание: 271 знаков, разделы: Status: Когда использовать:
+- Описание: 287 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -62,7 +62,7 @@
 - Props: нет.
 - Состояния (Default, Hover, Selected, Today, Disable, Empty) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:

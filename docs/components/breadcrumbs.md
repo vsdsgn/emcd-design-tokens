@@ -1,4 +1,4 @@
-# Breadcrumbs — контракт (2026-12-02)
+# Breadcrumbs — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -63,7 +63,7 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/8`.
-- `Breadcrumb item`: отступы `space/2`; радиус `radius/xs`.
+- `Breadcrumb item`: отступы `space/2`; радиус `radius/control-xs`.
 - `separator`: заливка / цвет `icon/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 
 ## 11. Platforms
@@ -81,7 +81,7 @@
 - Vue: `<DsBreadcrumbs>`; Flutter: `DsBreadcrumbs`.
 - Props: `items`: 2 | 3 | 4 | collapsed.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

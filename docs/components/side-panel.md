@@ -1,11 +1,11 @@
-# Side panel — контракт · draft (2026-11-26)
+# Side panel — контракт · draft (2026-12-03)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
 При переводе в beta: запись в `scripts/contract-data.mjs` (разделы 2–4, 6–9, 11, 15), правки из раздела 14, плагины и стенд. Схема — `docs/component-contract.md`.
 
 ## 1. Identity
-- Набор: `Side panel`. Status: draft. Level: unknown.
+- Набор: `Side panel`. Status: draft. Level: organism.
 - Figma: Components, страница «Side panel» (`364:3871`), набор `58:457`.
 
 ## 2. Intent
@@ -56,7 +56,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/16`; отступы `modal/padding`; обводка `border/subtle`.
+- `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/16`; отступы `surface/padding/lg`; обводка `border/subtle`.
 - `header`: интервал `space/12`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/md`.
 - `Header actions`: интервал `space/4`.
@@ -64,7 +64,7 @@
 - `Body`: интервал `space/12`.
 - `Хешрейт, история, настройки воркера. Контент — в слот Body.`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `Footer`: интервал `space/8`.
-- `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/2`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/8`; радиус `radius/control`.
+- `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - Значений без переменной: 4 (напр. `(root):w=400`, `(root):h=720`, `(root):w=480`).
 
 ## 11. Platforms
@@ -73,7 +73,7 @@
 ## 12. Figma projection
 - Набор `Side panel`, вариантов 2 из 2; оси: Size.
 - Борда: «Side panel — борда · шаблон v3», разделов 10.
-- Описание: 1142 знаков, разделы: Status: Level: Side panel: Когда использовать: Правила: A11y: Поиск: Legacy: Motion: Expressive (привязано): Тень:
+- Описание: 1245 знаков, разделы: Status: Level: Side panel: Когда использовать: Правила: A11y: Поиск: Legacy: Motion: Expressive (привязано): Тень: Слой (z-index):
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
@@ -81,7 +81,7 @@
 - Vue: `<DsSidePanel>`; Flutter: `DsSidePanel`.
 - Props: `size`: m | l; `title`: string или слот; `showClose`: boolean = true; `showFooter`: boolean = true; `headerActions`: string или слот; `body`: string или слот; `footer`: string или слот; `showHeaderActions`: boolean = false.
 
-## 14. Acceptance (2026-11-26)
+## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечаний по манифесту нет.
 

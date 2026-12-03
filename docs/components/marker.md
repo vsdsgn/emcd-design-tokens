@@ -1,4 +1,4 @@
-# Marker — контракт (2026-12-02)
+# Marker — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -76,7 +76,7 @@
 - Props: `shape`: dot | line | bar; `color`: series-1 | series-2 | series-3 | series-4 | series-5 | series-6 | series-7 | series-8 | success | warning | danger | info | neutral; `size`: l | s | m.
 - В коде — `LegendSwatch`: `marker` bar (по умолчанию, 01.12) | dot | line; `series` 1–8; `tone` success | warning | danger | info | neutral — статусный цвет, размер 8 (Chart gauge).
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

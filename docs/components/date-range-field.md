@@ -1,4 +1,4 @@
-# Date range field — контракт (2026-12-02)
+# Date range field — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -22,8 +22,8 @@
 - Корень — экземпляр Input (Size=M, Label position=On border), min-width `size/field/min`: подпись на рамке (`notch text` в `_Field base`, одна строка ≤ 240), значение, подсказка / ошибка под полем.
 - Справа — иконка `icon/calendar` в слоте Trailing.
 - Своих служебных слоёв нет: кольцо фокуса, зона нажатия и безопасное поле — из Input.
-- Вложено: `Input` ×7.
-- Служебные слои (вариантов из 7): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Input` ×9.
+- Служебные слои (вариантов из 9): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Поле ввода: состояние — цветом рамки и сообщения; Hover — обводка `control/border/hover` + слой; Disabled — токены `*/disabled`; Skeleton — загрузка (всё из Input).
@@ -39,9 +39,9 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| State | Default · Focus · Filled · Error · Disabled · Hover · Skeleton | Default |
+| State | Default · Focus · Filled · Error · Disabled · Hover · Skeleton · Read-only · Loading | Default |
 
-Матрица полная: 7 вариантов.
+Матрица полная: 9 вариантов.
 
 - Своих свойств у набора нет: подпись, значение и подсказка — свойства слоя `Field` во вложенном Input.
 
@@ -71,25 +71,25 @@
 - `корень`: мин. ширина `size/field/min`.
 - `field`: мин. ширина `size/field/min`.
 - Min / max корня: minWidth 160 size/field/min.
-- Значений без переменной: 7 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 9 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
 
 ## 12. Figma projection
-- Набор `Date range field`, вариантов 7 из 7; оси: State.
+- Набор `Date range field`, вариантов 9 из 9; оси: State.
 - Борда: «Date range field — борда · шаблон v3», разделов 11.
-- Описание: 937 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены:
+- Описание: 1174 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Read-only —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`DateRangeField`), Vue `packages/vue/src/DsDateRangeField.vue`, CSS `claude-ds/components/DateRangeField/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsDateRangeField>`; Flutter: `DsDateRangeField`.
 - Props: нет.
-- Состояния (Default, Focus, Filled, Error, Disabled, Hover, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
+- Состояния (Default, Focus, Filled, Error, Disabled, Hover, Skeleton, Read-only, Loading) — не props: Hover / Pressed / Focus из платформы; `disabled`, `loading`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

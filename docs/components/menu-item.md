@@ -1,4 +1,4 @@
-# Menu item — контракт (2026-12-02)
+# Menu item — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -76,7 +76,7 @@
 ## 12. Figma projection
 - Набор `Menu item`, вариантов 16 из 16; оси: Size, Tone, State.
 - Борда: «Menu item — борда · шаблон v3», разделов 12.
-- Описание: 1613 знаков, разделы: Status: Level: Пункт меню. • Leading — • Trailing — • M — • Show selection — • Tone = Danger — A11y: Кольцо фокуса: Когда использовать: Правила:
+- Описание: 1622 знаков, разделы: Status: Level: Пункт меню. • Leading — • Trailing — • M — • Show selection — • Tone = Danger — A11y: Кольцо фокуса: Когда использовать: Правила:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`MenuItem`), Vue `packages/vue/src/DsMenuItem.vue`, CSS `claude-ds/components/MenuItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -85,7 +85,7 @@
 - Props: `size`: m | l; `tone`: default | danger.
 - Состояния (Default, Hover, Pressed, Disabled) — не props: Hover / Pressed / Focus из платформы; `disabled` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

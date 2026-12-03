@@ -1,4 +1,4 @@
-# Key-value row — контракт (2026-12-02)
+# Key-value row — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -49,7 +49,7 @@
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
 | Key | текст | «Комиссия сети» | 12 из 12 |
-| Value | текст | «0,00050000 BTC» | 12 из 12 |
+| Value | текст | «0.00050000 BTC» | 12 из 12 |
 
 ## 6. Content / slots
 - Key — название параметра; Value — значение с единицей («0.00050000 BTC»; десятичная точка во всех локалях, решение 17.11).
@@ -72,7 +72,7 @@
 - `корень`: интервал `space/16`; отступы `space/12`, `space/8`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `key`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font-weight/regular`, `font/family/text`, `type/body/md`, `type/label/md`.
 - `value`: заливка / цвет `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font-weight/regular`, `font/family/text`, `type/body/md`, `type/label/md`.
-- `leader`: обводка `border/strong`.
+- `leader`: обводка `border/strong`; толщина обводки `border/width/default`.
 - `skeleton · value`: заливка / цвет `skeleton/base`; радиус `radius/container`.
 - Значений без переменной: 12 (напр. `(root):w=360`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -91,7 +91,7 @@
 - Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот.
 - Состояния (Default, Skeleton) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (value 200).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

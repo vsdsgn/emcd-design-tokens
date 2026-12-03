@@ -1,4 +1,4 @@
-# Stepper vertical — контракт · draft (2026-12-02)
+# Stepper vertical — контракт · draft (2026-12-03)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -64,7 +64,7 @@
 ## 12. Figma projection
 - Набор `Stepper vertical`, вариантов 8 из 8; оси: Spacing, Leading Text, Trail Type.
 - Борда: шаблона v3 нет.
-- Описание: 306 знаков, разделы: Status: Когда использовать:
+- Описание: 322 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StepperVertical`), Vue `packages/vue/src/DsStepperVertical.vue`, CSS `claude-ds/components/StepperVertical/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -72,7 +72,7 @@
 - Vue: `<DsStepperVertical>`; Flutter: `DsStepperVertical`.
 - Props: `spacing`: boolean; `leadingText`: boolean; `trailType`: line | dotted.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:

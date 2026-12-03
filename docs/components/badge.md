@@ -1,4 +1,4 @@
-# Badge — контракт (2026-12-02)
+# Badge — контракт (2026-12-03)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -69,9 +69,10 @@
 - Фокуса нет: бейдж не в порядке Tab.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `accent/subtle`, `action/danger/default`, `action/inverse/default`, `action/success/default`, `control/checked`, `skeleton/base`, `status/danger/subtle`, `status/neutral/subtle`, `status/success/subtle`, `status/warning/solid`, `status/warning/subtle`; интервал `space/4`, `space/6`, `space/8`; высота `size/badge-height/lg`, `size/badge-height/md`, `size/badge-height/sm`; maxw `size/badge/max`, `size/counter/max`; minh `size/counter-height/md`, `size/counter-height/sm`; мин. ширина `size/counter-height/md`, `size/counter-height/sm`; отступы `control/padding-x/md`, `control/padding-x/sm`, `space/4`, `space/6`, `space/8`; радиус `radius/control-xs`, `radius/sm`, `radius/xs`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `accent/subtle`, `action/danger/default`, `action/inverse/default`, `action/success/default`, `control/checked`, `skeleton/base`, `status/danger/subtle`, `status/neutral/subtle`, `status/success/subtle`, `status/warning/solid`, `status/warning/subtle`; интервал `space/4`, `space/6`, `space/8`; высота `size/badge-height/lg`, `size/badge-height/md`, `size/badge-height/sm`; maxw `size/badge/max`, `size/counter/max`; minh `size/counter-height/md`, `size/counter-height/sm`; мин. ширина `size/counter-height/md`, `size/counter-height/sm`; отступы `control/padding-x/md`, `control/padding-x/sm`, `space/4`, `space/6`, `space/8`; радиус `radius/control-sm`, `radius/control-xs`, `radius/full`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `icon`: высота `icon/size/2xs`, `icon/size/sm`, `icon/size/xs`; ширина `icon/size/2xs`, `icon/size/sm`, `icon/size/xs`.
 - `label`: заливка / цвет `accent/on-subtle`, `status/danger/on-subtle`, `status/success/on-subtle`, `status/warning/on-subtle`, `text/inverse`, `text/on-accent`, `text/on-warning`, `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
-- `value`: заливка / цвет `text/on-accent`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `value`: заливка / цвет `text/on-accent`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`, `type/overline`.
 - Min / max корня: maxWidth 160 size/badge/max, minWidth 16 size/counter-height/sm, maxWidth 40 size/counter/max, minHeight 16 size/counter-height/sm, minWidth 20 size/counter-height/md, minHeight 20 size/counter-height/md.
 
 ## 11. Platforms
@@ -80,7 +81,7 @@
 ## 12. Figma projection
 - Набор `Badge`, вариантов 39 из 160; оси: Size, Tone, Style, State, Content.
 - Борда: «Badge — борда · шаблон v3», разделов 12.
-- Описание: 1959 знаков, разделы: Status: Level: Content: Бейдж: Когда использовать: Правила тона: Правила стиля: Размер: Цвета текста: Иконка: A11y: Поиск:
+- Описание: 2541 знаков, разделы: Status: Level: Content: Бейдж: Когда использовать: Правила тона: Правила стиля: Размер: Цвета текста: Иконка: A11y: Поиск:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Badge`), Vue `packages/vue/src/DsBadge.vue`, CSS `claude-ds/components/Badge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -89,7 +90,7 @@
 - Props: `size`: s | m | l | xs; `tone`: neutral | accent | success | warning | danger; `style`: subtle | solid; `content`: text | number; `label`: string или слот; `icon`: boolean = false; `value`: string или слот.
 - Состояния (Skeleton, Default) — не props: Hover / Pressed / Focus из платформы; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-02)
+## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 112 @label` числом (корень — `size/badge/max`).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

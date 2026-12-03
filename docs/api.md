@@ -1,4 +1,4 @@
-# Ожидаемый API компонентов — beta (2026-12-02)
+# Ожидаемый API компонентов — beta (2026-12-03)
 
 Собрано `scripts/agent-docs.mjs` из `docs/ds-manifest.json` — править не здесь, а в Figma (потом манифест) или в `scripts/contract-data.mjs`.
 Это **ожидаемый** API по правилам имён `scripts/parity.mjs`: кода (DSP, Vue `ui-emcd-web`, Flutter) в доступе нет (`docs/dsp-check-2026-11-12.md`). Когда появится манифест кода — `npm run parity` сверит.
@@ -77,7 +77,6 @@
 | `size` | xs \| m \| l \| s | по правилу контракта | ось Size |
 | `count` | 4 \| 2 \| 3 | по правилу контракта | ось Count |
 | `more` | off \| on | по правилу контракта | ось More |
-| `showMore` | boolean | false | свойство Show more |
 | `moreText` | string | — | свойство More text |
 
 ## Badge
@@ -218,7 +217,7 @@
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `type` | bars \| line \| area \| line-bars \| multi-line \| dual-area \| stacked-bars | по правилу контракта | ось Type |
+| `type` | bars \| line \| area \| line-bars \| multi-line \| dual-area \| stacked-bars \| range-bars | по правилу контракта | ось Type |
 
 Состояния в Figma: Default · Hover · Skeleton · Empty · Disabled — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `skeleton` — boolean props.
 
@@ -324,7 +323,7 @@
 
 Props нет.
 
-Состояния в Figma: Default · Focus · Filled · Error · Disabled · Hover · Skeleton — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error`, `skeleton` — boolean props.
+Состояния в Figma: Default · Focus · Filled · Error · Disabled · Hover · Skeleton · Read-only · Loading — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error`, `readonly`, `loading`, `skeleton` — boolean props.
 
 ## Date range panel
 
@@ -480,6 +479,7 @@ Props нет.
 | `showBalance` | boolean | true | свойство Show balance |
 | `message` | string | — | свойство Message |
 | `showCurrency` | boolean | true | свойство Show currency |
+| `infoFocusRing` | boolean | false | свойство Info focus ring |
 
 Состояния в Figma: Default · Focus · Error · Disabled · Hover · Skeleton · Filled — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error`, `skeleton` — boolean props.
 
@@ -521,7 +521,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
-| `size` | l \| m | по правилу контракта | ось Size |
+| `size` | l \| m \| s | по правилу контракта | ось Size |
 | `content` | text-first \| description-first \| big-value \| description-only | по правилу контракта | ось Content |
 | `label` | string | — | свойство Label (слой `_List row`, база `_List row`) |
 | `description` | string | — | свойство Description (слой `_List row`, база `_List row`) |
@@ -594,7 +594,7 @@ Props нет.
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `size` | md \| sm \| lg | по правилу контракта | ось Size |
-| `header` | title \| coin \| empty | по правилу контракта | ось Header |
+| `header` | title \| coin \| empty \| illustration | по правилу контракта | ось Header |
 | `footer` | single \| stacked \| horizontal \| none | по правилу контракта | ось Footer |
 | `title` | string | — | свойство Title |
 | `divider` | boolean | false | свойство Divider |
@@ -602,6 +602,8 @@ Props нет.
 | `headerDescription` | boolean | true | свойство Header description |
 | `body` | slot | — | свойство Body |
 | `footerSlot` | slot | — | свойство Footer slot |
+| `description` | string | — | свойство Description |
+| `illustration` | slot | — | свойство Illustration |
 
 ## Multiselect
 
@@ -611,6 +613,7 @@ Props нет.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
+| `size` | l \| m | по правилу контракта | ось Size |
 | `labelPosition` | above \| on-border | по правилу контракта | ось Label position |
 | `display` | count \| chips | по правилу контракта | ось Display |
 
@@ -680,6 +683,7 @@ Props нет.
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `status` | unread \| read | по правилу контракта | ось Status |
+| `actions` | action \| close \| none \| both | по правилу контракта | ось Actions |
 | `label` | string | — | свойство Label (слой `_List row`, база `_List row`) |
 | `description` | string | — | свойство Description (слой `_List row`, база `_List row`) |
 | `showDescription` | boolean | false | свойство Show description (слой `_List row`, база `_List row`) |
@@ -846,19 +850,6 @@ Props нет.
 
 Состояния в Figma: Default · Hover · Dragging — ось State в код не идёт: Hover / Pressed / Focus даёт платформа.
 
-## Search
-
-молекула · beta · Vue `<DsSearch>` · Flutter `DsSearch` · контракт `docs/components/search.md`
-
-Поле поиска: лупа, текст, крестик «Очистить» (когда введено). Поиск воркеров, монет, операций.
-
-| Prop | Тип / значения | По умолчанию | В Figma |
-|---|---|---|---|
-| `size` | s \| m | по правилу контракта | ось Size |
-| `text` | string | — | свойство Text |
-
-Состояния в Figma: Default · Hover · Focus · Filled · Disabled — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled` — boolean props.
-
 ## Section header
 
 молекула · beta · Vue `<DsSectionHeader>` · Flutter `DsSectionHeader` · контракт `docs/components/section-header.md`
@@ -914,28 +905,21 @@ Props нет.
 |---|---|---|---|
 | `size` | m \| l | по правилу контракта | ось Size |
 | `labelPosition` | above \| on-border | по правилу контракта | ось Label position |
-| `label` | string | — | свойство Label |
-| `value` | string | — | свойство Value |
-| `helper` | string | — | свойство Helper |
-| `showLabel` | boolean | true | свойство Show label |
-| `showLeading` | boolean | false | свойство Show leading |
-| `leading` | slot | — | свойство Leading |
+| `label` | string | — | свойство Label (слой `Field`, база `_Field base`) |
+| `showLabel` | boolean | true | свойство Show label (слой `Field`, база `_Field base`) |
+| `value` | string | — | свойство Value (слой `Field`, база `_Field base`) |
+| `helper` | string | — | свойство Helper (слой `Field`, база `_Field base`) |
+| `showHelper` | boolean | false | свойство Show helper (слой `Field`, база `_Field base`) |
+| `counter` | string | — | свойство Counter (слой `Field`, база `_Field base`) |
+| `showCounter` | boolean | false | свойство Show counter (слой `Field`, база `_Field base`) |
+| `showLeading` | boolean | false | свойство Show leading (слой `Field`, база `_Field base`) |
+| `showInline` | boolean | false | свойство Show inline (слой `Field`, база `_Field base`) |
+| `showTrailing` | boolean | false | свойство Show trailing (слой `Field`, база `_Field base`) |
+| `leading` | slot | — | свойство Leading (слой `Field`, база `_Field base`) |
+| `inline` | slot | — | свойство Inline (слой `Field`, база `_Field base`) |
+| `trailing` | slot | — | свойство Trailing (слой `Field`, база `_Field base`) |
 
 Состояния в Figma: Default · Hover · Open · Filled · Error · Disabled · Loading · Skeleton — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error`, `loading`, `skeleton` — boolean props.
-
-## Select compact
-
-молекула · beta · Vue `<DsSelectCompact>` · Flutter `DsSelectCompact` · контракт `docs/components/select-compact.md`
-
-Компактный селектор без лейбла: выбор монеты, сети, валюты внутри строки, карточки, шапки виджета («USDT ▾»). По нажатию открывает Menu, на Compact — Sheet.
-
-| Prop | Тип / значения | По умолчанию | В Figma |
-|---|---|---|---|
-| `text` | string | — | свойство Text |
-| `showLeading` | boolean | true | свойство Show leading |
-| `leading` | slot | — | свойство Leading |
-
-Состояния в Figma: Default · Hover · Open · Disabled · Pressed — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled` — boolean props.
 
 ## Selection group
 
@@ -981,6 +965,7 @@ Props нет.
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `shape` | text \| title \| circle \| rect | по правилу контракта | ось Shape |
+| `shimmer` | boolean | false | свойство Shimmer |
 
 ## Stat card
 
@@ -1066,6 +1051,8 @@ Props нет.
 | `number` | string | — | свойство Number |
 
 Состояния в Figma: Default · Current · Success — ось State в код не идёт: Hover / Pressed / Focus даёт платформа.
+
+Иконки (Icon) в коде — слот или имя иконки, а не boolean + swap.
 
 ## Step trail
 
@@ -1308,9 +1295,6 @@ Props нет.
 | `platform` | mobile-web \| app | по правилу контракта | ось Platform |
 | `level` | root \| inner | по правилу контракта | ось Level |
 | `logo` | slot | — | свойство Logo |
-| `account` | string | — | свойство Account |
-| `balance` | string | — | свойство Balance |
-| `cents` | string | — | свойство Cents |
 | `showBalance` | boolean | true | свойство Show balance |
 | `title` | string | — | свойство Title |
 | `showAction` | boolean | false | свойство Show action |
