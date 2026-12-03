@@ -1,34 +1,32 @@
-# ASIC Story → Cycles film (spec for the Mac)
+# Inside the Machine → Cycles film (spec for the Mac)
 
-**Approved reference (Stefan, 03.12):** the three Mac Cycles renders from e5c26b3, copied here as
-`genesis.jpg` (hero ASIC with a ring of black coins orbiting it), `journey.jpg` (data-centre corridor of racks, violet fans,
-mirror floor) and `scale.jpg` (a twisted tower of stacked ASICs). Same scene (`hero.blend` / Farm-light), same light, same materials.
+Approved by Stefan, 03.12. It replaces the ASIC Story table: his feedback was "everything built on coins and ASICs is strange; chips, numbers,
+abstraction, digital vibe".
 
-The whole recap is **one continuous animation in that language**. The ASIC and its coins are the actors. Between slides they
-**physically transform** into the next picture: no cuts, no flights to distant stations (L-057), and not coin-centric. Coins are accents.
+**Look:** keep the approved Mac Cycles language of e5c26b3 (`genesis.jpg`, `journey.jpg`, `scale.jpg` here). That means black,
+a hard key, violet rim/emission, a mirror floor and the fan glow. The story starts at the ASIC, dives inside it into an abstract digital
+world, and flies back out at the end. Coins are no longer the main material. The materials are now light traces, silicon, glass, and
+glowing hex digits.
 
-## Slides and their pictures (default persona: 10 slides)
-| # | id | picture (meaning) | morph into it from the previous slide |
-|---|----|-------------------|----------------------------------------|
-| 1 | genesis | Reference `genesis.jpg`: one hero ASIC, a ring of black coins orbiting it (your first machine) | — |
-| 2 | journey | Reference `journey.jpg`: the data-centre corridor (your year of mining) | The ring opens and the coins fly out of frame. The hero ASIC slides back and multiplies: copies peel off left and right into racks, and the camera settles into the aisle |
-| 3 | rewards | Corridor fans breathe out coins that stream down the aisle toward the camera and settle into a short row of stacks (one per month, height = accrual) | Fans light up one rack after another, then coins pour out |
-| 4 | scale | Reference `scale.jpg`: the twisted tower (hashrate / fleet) | Machines pull out of the racks and fly up to stack into the twisting tower. The coin stacks sink away |
-| 5 | consistency | The tower unfolds into a flat grid of machines seen from above at an angle: a calendar where each fan's glow = that day's activity (dark = missed) | The tower unstacks and units drop into grid cells |
-| 6 | best | One machine (the record day) rises out of the grid under a hard spotlight, with full violet fan glow | The others dim and sink a little; the record unit lifts |
-| 7 | efficiency | The same hero ASIC, close-up: the fan spins steadily and the violet light pulses evenly (uptime) | The camera pushes in on the record unit, and the rest fade into darkness |
-| 8 | dna | Coins come back and orbit the ASIC as a double helix, rising around it (your mining DNA) | Coins fly in from the dark and wind into the helix |
-| 9 | poster | Hero ASIC on a plinth, with a chrome EMCD card leaning in front of it (the share card; logo from `icons/symbols/logo/emcd.svg`) | The helix collapses into the card. The plinth rises under the ASIC |
-| 10 | next | Stairs rising into darkness, with a new ASIC waiting on the top step under violet light (2027) | The plinth extends into stairs, and the camera tilts up |
-(`fleet` → same picture as scale; `network` → as journey. Optional, render later.)
+## Storyboard (10 slides, every transition is a morph: one form flows into the next, no cuts)
+| # | id | picture (meaning) | morph into it |
+|---|----|-------------------|---------------|
+| 1 | genesis | The hero ASIC in darkness with a violet fan glow (as reference `genesis.jpg`, coin ring optional/subtle) | — |
+| 2 | journey | Behind the fan: a **tunnel of glowing PCB traces**. Light pulses run along them, one pulse = one mined day (the digital corridor) | The camera flies into the fan, and the blades open into the tunnel |
+| 3 | rewards | The pulses converge into a **silicon die**. Glass **blocks per month** grow out of it, with engraved glowing digits | The traces bend and converge into the die |
+| 4 | scale | Pull back: the die is one of thousands on a **hashboard that reads as a night city**. Light columns: height = hashrate | The camera pulls up and the board extends to the horizon |
+| 5 | consistency | The board folds into a **52×7 grid of micro-chips**, each lit by its day (activity calendar in 3D, dark = missed) | The city flattens and re-tiles into the grid |
+| 6 | best | One cell erupts into a tall **crystal beam** (the record day) | One cell rises and the rest dim |
+| 7 | efficiency | The beam spreads into a smooth **oscilloscope light wave** (uptime). Pauses appear as gaps | The beam bends down into the wave |
+| 8 | dna | The wave twists into a **double helix of glowing hex characters** (0–9 a–f): the mining fingerprint | The wave winds up into the helix |
+| 9 | poster | The helix condenses into a **chrome chip-card with the EMCD logo** (`icons/symbols/logo/emcd.svg`) | The characters stream into the card |
+| 10 | next | Fly back out through the fan to the ASIC; beside it a **new empty slot lights violet** (2027) | The card is a reverse dive, out of the fan |
 
-## Deliverables (player contract unchanged: `src/creative/filmStage.ts`)
-- `public/film/<id>.mp4` is a seamless 3 s loop (72 frames). `<a>__<b>.mp4` is the morph (2–3 s); its last frame = the first frame of
-  `<b>.mp4`. `<id>.jpg` is a still. `manifest.json` uses the same shape as before. 720×1280, 24 fps. Keep the lower ~45 % calm for text.
-- Loops: periodic idle only (fans, small ring/helix orbit, slight camera breathing). Unwrap the phase across the seam (no
-  motion-blur flash) and fix the encoder frame count (`-frames:v`).
-- Must be **the same look as the reference jpgs**. Put the reference next to the new frame when checking.
+## Step 1 (now): 4 STYLE FRAMES only, no animation
+`journey` (trace tunnel), `scale` (hashboard city), `consistency` (chip-grid calendar), `dna` (hex helix).
+720×1280, decent spp, the lower ~45 % kept calm for text. Push them to `public/film-preview/style_<id>.jpg` plus one side-by-side `style_sheet.jpg`
+(the 4 frames + reference `genesis.jpg` for look). Stefan approves the vibe before any morph or full render.
 
-## First deliverable — PREVIEW for Stefan, before any full render
-`genesis` loop + `genesis__journey` morph, low spp, in `public/film-preview/`, plus one jpg with 4–5 frames of the morph next to
-the reference `genesis.jpg` / `journey.jpg`. No full render until Stefan says OK.
+## Later (after OK)
+Same player contract (`src/creative/filmStage.ts`): loops of 72 frames, morphs `<a>__<b>.mp4` whose last frame equals the next loop's first frame, stills,
+and `manifest.json`. Unwrapped loop phase, fixed encoder frame count. Match each still against its reference before the full render.
