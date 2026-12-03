@@ -59,6 +59,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Тексты: «переносится / растёт / обрезки нет / слова рвутся» у подписей и текстов убраны во всех контрактах; «Текст 200 % / Языки» — те же пределы, полный текст в Tooltip / деталях. Базы: подпись 1 строка, описание 2 (`_Selection control`, `_List row`, `_Field base` + Menu item, Multiselect option, Menu, List item); Date range panel — пресеты 1 строка (CSS тоже).
 - Код: Spinner `xs · s · m` = Figma (по умолчанию `m` 24, MAJOR); LegendSwatch по умолчанию Dot · Success · M, новый `size` (Legend item, Chart tooltip, Fleet summary — явно `size="l"`).
 - Проверка `npm run defaults` (`scripts/defaults-check.mjs`, L-071): «—» в осях, базы, `defaults` ≠ Figma, props React / Vue ≠ контракт; `npm run contracts:check` = contract-build --check + defaults.
+- **Claude DS синхронизирован 03.12** (`e011f0b`): 9 файлов (bundle.css / bundle.js / index.d.ts, README Spinner, Legend swatch, Date range panel, Floating button, превью Spinner и Floating button); токены 0 изм.; версия артефакта 99 (98 — файлы, 99 — индекс). База сравнения — свежие копии только этих файлов.
 
 ## 03.12 — Figma, волна 7: рост до 480, вложенные переопределения, порядок размеров
 - `_Selection control`: 16 скрытых описаний — FILL / HUG → HUG + `maxWidth`, 2 строки «…» (через показ слоя, L-067; чтение скрытого всегда FIXED). `text` и `label row` — HUG, `maxWidth` = 480 − контрол − зазор (Box M 448 · S 452, Toggle M 420 · S 432).
