@@ -10,7 +10,7 @@
 
 **Правила:** одна на экран; справа снизу (в RTL — слева) над Tab bar и safe area, отступ `space-md` — позиционирует продукт; у контента отступ снизу, чтобы кнопка не перекрывала последний элемент. Подпись — глагол до 20 знаков, одна строка (многоточие по 200). При прокрутке вниз Extended сворачивается в Icon (продукт меняет `layout`).
 
-**Состояния:** Hover / Pressed — слой `state-layer-inverse` (Secondary — `state-layer`) 6 % / 10 %; Disabled — `action-disabled`, `text-disabled`, без тени; Loading — Spinner L вместо иконки, нажатие блокируется.
+**Состояния:** Hover / Pressed — слой `state-layer-inverse` (Secondary — `state-layer`) 6 % / 10 %; Disabled — `action-disabled`, `text-disabled`, без тени; Loading — Spinner M 24 вместо иконки, нажатие блокируется.
 
 **Доступность:** `<button>`; у Icon `label` → `aria-label`; Loading — `aria-busy`. Зона касания ≥ 44.
 
