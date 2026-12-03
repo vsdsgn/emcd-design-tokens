@@ -15,7 +15,7 @@
 - Правило выбора варианта:
   - Shape: Dot — точки графика и статусы; Bar — квадрат: серии столбцов и областей (Bars, Stacked bars, Area) в легенде и тултипе; Line — линии графика (только Size L).
   - Color: Series 1–8 — серии графика (Series 1 = `border/accent`, 2–8 = `data/*`); Success · Warning · Danger · Info · Neutral — статусы (`status/*/solid`).
-  - Size: L 12 — легенда и тултип графика; S 6 / M 8 — точка статуса.
+  - Size: S 6 / M 8 (по умолчанию) — точка статуса; L 12 — легенда и тултип графика.
   - Series: 1–8 = `data/1`…`data/8`; не больше 8 серий.
   - Серии различаются не только цветом: у линий Series 5–8 — пунктир (5 — 4/2, 6 — 2/2, 7 — 6/2/2/2, 8 — 1/2), Series 1–4 — сплошные.
 - Не делаем: девятая серия; цвет вне `data/*`; маркер без названия серии рядом.
@@ -74,7 +74,7 @@
 
 - Vue: `<DsMarker>`; Flutter: `DsMarker`.
 - Props: `shape`: dot | line | bar; `color`: series-1 | series-2 | series-3 | series-4 | series-5 | series-6 | series-7 | series-8 | success | warning | danger | info | neutral; `size`: s | m | l.
-- В коде — `LegendSwatch`: `marker` bar (по умолчанию, 01.12) | dot | line; `series` 1–8; `tone` success | warning | danger | info | neutral — статусный цвет, размер 8 (Chart gauge).
+- В коде — `LegendSwatch`, умолчание = Figma (03.12): `marker` dot (по умолчанию) | bar | line; `tone` success (по умолчанию, когда нет `series`) | warning | danger | info | neutral; `series` 1–8; `size` s 6 · m 8 (по умолчанию) · l 12. Legend item и Chart tooltip задают `marker="bar"`, `series`, `size="l"` явно.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -2,6 +2,13 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-03 — умолчания = Figma во всех контрактах, «Текст 200 % / Языки» без роста
+- **MAJOR Spinner:** имена `size` = Figma: `xs` 16 · `s` 20 · `m` 24 (по умолчанию = Figma M); было `s · m · l`. Классы `--m` → `--s`, `--l` → `--m`. Floating button в Loading — Spinner `m` (вид прежний).
+- **MAJOR LegendSwatch:** умолчание = Figma Marker Dot · Success · M (точка 8 `status/success/solid`); новый `size` s 6 · m 8 · l 12. Legend item, Chart tooltip, Fleet summary задают `bar` / `series` / `size="l"` явно — вид прежний.
+- **Date range panel:** пресеты — одна строка «…» (перенос на 2 строки снят), полный текст — `title`.
+- **Контракты:** у каждой оси — умолчание из Figma (манифест `defaultVariant`); размеры XS → XL; базы `_Field base`, `_Selection control`, `_List row` — «по умолчанию», подпись 1 строка, описание 2; «Текст 200 % / Языки» — те же пределы строк, полный текст в Tooltip / деталях (без «растёт / переносится / обрезки нет»).
+- **Проверка:** `npm run defaults` (L-071).
+
 ## 2026-12-03 — код и контракты: умолчания как в Figma, подписи контролов в одну строку
 - **Умолчания кода = Figma:** Icon button `type="primary"` (было tertiary), Floating button `layout="extended"` (было icon), Spinner `size="m"` (было s); демо и превью передают тип / раскладку явно — вид не изменился.
 - **Checkbox, Radio, Toggle:** подпись — одна строка «…» (`.emcd-check__label`, полный текст в `title`), описание — до 2 строк, бейдж не переносится; подпись Radio group — одна строка.

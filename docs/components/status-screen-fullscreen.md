@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Color | Green · Warning · Neutral | — |
+| Color | Green · Warning · Neutral | Green |
 
 Матрица полная: 3 вариантов.
 

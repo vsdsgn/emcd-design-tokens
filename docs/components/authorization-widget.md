@@ -27,7 +27,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Sign in · Registration · Reset password | — |
+| Type | Sign in · Registration · Reset password | Sign in |
 
 Матрица полная: 3 вариантов.
 

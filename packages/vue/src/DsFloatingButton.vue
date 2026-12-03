@@ -1,6 +1,6 @@
 <!-- Floating button — плавающая кнопка главного действия Compact, одна на экран (позиция справа снизу над Tab bar — у продукта). layout: icon — круг 56, только Primary, label → aria-label;
      extended — иконка + подпись: size l 56 (поля 20, зазор 8) | m 40 (поля 16, зазор 6), type primary | secondary (нейтральное: action-secondary-default, text-primary) — 19.11.
-     icon — имя иконки DS (по умолчанию plus) или слот icon; loading — Spinner L, click не испускается. Контракт: docs/components/floating-button.md -->
+     icon — имя иконки DS (по умолчанию plus) или слот icon; loading — Spinner M 24, click не испускается. Контракт: docs/components/floating-button.md -->
 <script setup>
 import { computed } from 'vue';
 import DsIcon from './DsIcon.vue';
@@ -21,7 +21,7 @@ const cls = computed(() => ['emcd-fab', ext.value && 'emcd-fab--extended', ext.v
 </script>
 <template>
   <button :type="htmlType" :class="cls" :disabled="disabled" :aria-busy="loading || undefined" :aria-label="ext ? undefined : label" @click="!loading && emit('click', $event)">
-    <DsSpinner v-if="loading" size="l" :label="label || 'Загрузка'" class="emcd-fab__icon" />
+    <DsSpinner v-if="loading" size="m" :label="label || 'Загрузка'" class="emcd-fab__icon" />
     <span v-else class="emcd-fab__icon" aria-hidden="true"><slot name="icon"><DsIcon :name="icon" /></slot></span>
     <span v-if="ext" class="emcd-fab__label"><slot>{{ label }}</slot></span>
   </button>

@@ -27,7 +27,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| State | Default · Hover · Dragging · Error · Disabled · Pressed | — |
+| State | Default · Hover · Dragging · Error · Disabled · Pressed | Default |
 
 Матрица полная: 6 вариантов.
 

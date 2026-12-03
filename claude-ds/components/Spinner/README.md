@@ -4,9 +4,9 @@
 
 Индикатор загрузки: действие идёт, длительность неизвестна.
 
-**Оси (как в Figma «🟡 Spinner»):** Size S · M · L.
+**Оси (как в Figma Progress circle · Mode=Indeterminate):** Size XS · S · M — в коде `size` xs · s · m.
 
-**Когда какой:** размер — по соседней иконке или тексту: S `icon-size-sm`, M `icon-size-control` (как иконка в контроле), L `icon-size-lg`. В кнопке — свойство Loading у Button, ширина кнопки не меняется.
+**Когда какой:** размер — по соседней иконке или тексту: XS 16 `icon-size-sm`, S 20 `icon-size-control` (как иконка в контроле), M 24 `icon-size-lg`. В кнопке — свойство Loading у Button, ширина кнопки не меняется.
 
 **Когда нет:** загрузка данных — Skeleton; известная доля — Progress; линия во всю ширину блока — Progress Mode = Indeterminate.
 
@@ -16,6 +16,6 @@
 
 **Доступность:** `role="status"` + `aria-label` («Загрузка»); у родителя — `aria-busy`.
 
-По умолчанию `size="m"` (20, как иконка в контроле; 03.12, было `s`). Имена размеров кода сдвинуты относительно Figma: код s · m · l = Figma XS 16 · S 20 · M 24.
+По умолчанию `size="m"` — 24, как умолчание Figma (Progress circle M). 03.12: имена размеров кода = Figma (было s · m · l = 16 · 20 · 24, теперь xs · s · m); MAJOR: `size="s"` → `"xs"`, `"m"` → `"s"`, `"l"` → `"m"`, классы `--m` → `--s`, `--l` → `--m`.
 
-Классы: `emcd-spinner [emcd-spinner--{m|l}]`.
+Классы: `emcd-spinner [emcd-spinner--{s|m}]` (без модификатора — XS 16).

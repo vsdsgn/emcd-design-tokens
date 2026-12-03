@@ -27,7 +27,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Main · Trading · Mining | — |
+| Type | Main · Trading · Mining | Main |
 
 Матрица полная: 3 вариантов.
 

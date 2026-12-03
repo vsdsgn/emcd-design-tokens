@@ -19,6 +19,8 @@
     "exceptions": "node scripts/exceptions-check.mjs",
     "parity": "node scripts/parity.mjs",
     "contracts": "node scripts/contract-build.mjs",
+    "defaults": "node scripts/defaults-check.mjs",
+    "contracts:check": "node scripts/contract-build.mjs --check && node scripts/defaults-check.mjs",
     "agent-docs": "node scripts/agent-docs.mjs",
     "draft-audit": "node scripts/draft-audit.mjs",
     "a11y:apca": "python3 scripts/apca-check.py",

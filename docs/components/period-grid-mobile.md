@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Range | Default · Left · Center · Right | — |
+| Range | Default · Left · Center · Right | Default |
 
 Матрица полная: 4 вариантов.
 

@@ -127,7 +127,7 @@
 
 ## 15. Migration
 - DS Web `baseButton` Type: Primary → Primary; Secondary base → Secondary; Secondary accent → Secondary · Accent; Stroke base → Tertiary; Text accent / Link → Link; Error → Secondary · Danger; white, Stroke accent, Success — не переносим (матрица 30.11).
-- Size: Small 36 → S 32; Large 56 → L 48 (XL 56 снят 03.12, решение Стефана); M 40 — новый.
+- Size: Small 36 → S 32; M 40 — новый; Large 56 → L 48 (XL 56 снят 03.12, решение Стефана).
 - Has left icon / Has right icon / Has text → Icon left / Icon right / Label; без текста → Icon button.
 - Active No | Yes → State; Focus ring и Loading — новые.
 - Строка Button в `docs/migration/components.csv` обновлена под эти типы 2026-11-12.

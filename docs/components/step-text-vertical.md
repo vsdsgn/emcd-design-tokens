@@ -26,9 +26,9 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Leading Text | True · False | — |
-| Type | Numbered · Icon · Bullet · Checked | — |
-| State | Default · Active · Success | — |
+| Leading Text | True · False | True |
+| Type | Numbered · Icon · Bullet · Checked | Numbered |
+| State | Default · Active · Success | Default |
 
 Матрица полная: 24 вариантов.
 

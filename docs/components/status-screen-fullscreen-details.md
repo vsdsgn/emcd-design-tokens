@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Status | success · danger · warning · waiting | — |
+| Status | success · danger · warning · waiting | success |
 
 Матрица полная: 4 вариантов.
 

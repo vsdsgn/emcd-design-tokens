@@ -26,9 +26,9 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Spacing | False · True | — |
-| Leading Text | False · True | — |
-| Trail Type | Line · Dotted | — |
+| Spacing | False · True | False |
+| Leading Text | False · True | False |
+| Trail Type | Line · Dotted | Line |
 
 Матрица полная: 8 вариантов.
 

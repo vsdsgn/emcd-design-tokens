@@ -27,7 +27,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Statuses · Capacity | — |
+| Type | Statuses · Capacity | Statuses |
 
 Матрица полная: 2 вариантов.
 

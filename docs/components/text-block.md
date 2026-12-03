@@ -26,8 +26,8 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | S · M | — |
-| Order | Title first · Description first | — |
+| Size | S · M | M |
+| Order | Title first · Description first | Title first |
 
 Матрица полная: 4 вариантов.
 

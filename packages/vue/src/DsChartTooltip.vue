@@ -22,7 +22,7 @@ const foot = computed(() => props.showDate && (props.date != null || props.time 
   <div :role="live ? 'status' : undefined" :aria-live="live ? 'polite' : undefined" class="emcd-chart-tooltip">
     <div v-for="(r, i) in list" :key="i" class="emcd-chart-tooltip__group">
       <div class="emcd-chart-tooltip__row">
-        <span class="emcd-chart-tooltip__label"><DsLegendSwatch :marker="r.marker || 'bar'" :series="r.series ?? i + 1" /><span class="emcd-chart-tooltip__series">{{ r.label }}</span></span>
+        <span class="emcd-chart-tooltip__label"><DsLegendSwatch :marker="r.marker || 'bar'" :series="r.series ?? i + 1" size="l" /><span class="emcd-chart-tooltip__series">{{ r.label }}</span></span>
         <span :class="['emcd-chart-tooltip__value', r.tone && r.tone !== 'default' && `emcd-chart-tooltip__value--${r.tone}`]">{{ r.value }}</span>
       </div>
       <div v-if="showFiat && (r.fiat != null || r.unit != null)" class="emcd-chart-tooltip__fiat"><span class="emcd-chart-tooltip__unit">{{ r.unit }}</span><span class="emcd-chart-tooltip__fiat-value">{{ r.fiat }}</span></div>

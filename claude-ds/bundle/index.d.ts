@@ -218,8 +218,8 @@ export interface DividerProps {
 }
 
 export interface SpinnerProps {
-  /** s 16 · m 20 (как иконка в контроле, по умолчанию с 03.12) · l 24 — по соседней иконке или тексту. */
-  size?: 's' | 'm' | 'l';
+  /** Как Figma Progress circle (Indeterminate): xs 16 · s 20 (как иконка в контроле) · m 24 (по умолчанию, = Figma M) — по соседней иконке или тексту. */
+  size?: 'xs' | 's' | 'm';
   /** aria-label; дольше 10 с — добавить видимый текст. */
   label?: string;
 }
@@ -993,12 +993,14 @@ export interface PageIndicatorProps {
   className?: string;
 }
 export interface LegendSwatchProps {
-  /** bar — вертикальная полоска 2 × 12 (по умолчанию, 01.12, как legacy); dot — точка; line — линии (серии 5–8 пунктиром). */
-  marker?: 'bar' | 'dot' | 'line';
-  /** 1 — border/accent (основная серия), 2–8 — data/2…8. */
+  /** Умолчание = Figma Marker (03.12): dot. bar — вертикальная полоска (легенда и тултип, как legacy); line — линии (серии 5–8 пунктиром). */
+  marker?: 'dot' | 'bar' | 'line';
+  /** 1 — border/accent (основная серия), 2–8 — data/2…8. Без series и tone — tone success (Figma Color = Success). */
   series?: Series;
-  /** Статусный цвет status/<tone>/solid, размер 8 (Chart gauge, доли статусов) — вместо series. */
+  /** Статусный цвет status/<tone>/solid (Chart gauge, доли статусов) — вместо series. */
   tone?: 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+  /** Figma Size: s 6 · m 8 (по умолчанию) · l 12 (легенда и тултип графика). */
+  size?: 's' | 'm' | 'l';
   className?: string;
 }
 export interface LegendItemProps {
@@ -1369,7 +1371,7 @@ export interface FloatingButtonProps extends Omit<ButtonHTMLAttributes<HTMLButto
   label: string;
   /** Имя иконки DS или узел. По умолчанию plus. */
   icon?: IconSlot;
-  /** Spinner L вместо иконки, нажатие блокируется. */
+  /** Spinner M 24 вместо иконки, нажатие блокируется. */
   loading?: boolean;
   htmlType?: 'button' | 'submit' | 'reset';
 }

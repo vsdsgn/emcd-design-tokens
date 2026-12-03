@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Pointer · Arrow · Grabbed | — |
+| Type | Pointer · Arrow · Grabbed | Pointer |
 
 Матрица полная: 3 вариантов.
 

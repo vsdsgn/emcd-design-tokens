@@ -14,7 +14,7 @@
 - Когда нет: детали объекта или длинная форма — Side panel / Sheet; сообщение без решения — Toast / Alert; на Compact — Sheet.
 - Правило выбора варианта:
   - Header: Title — заголовок-действие; Coin — действие с монетой (монета 32 + название + описание, legacy coin / coin select); Empty — только крестик, когда заголовок есть в Body.
-  - Size: MD — `size/modal/md` 560, короткая форма; SM — `size/modal/sm` 400, подтверждение (patterns 6.2: вопрос с объектом, одна строка последствий, Footer=Horizontal), заголовок Heading/LG (23.11); LG (02.12) — `size/modal/lg` 720, содержимое в две колонки (калькулятор, настройки с меню разделов — WL B2C, Geometria; patterns 7.4, 7.6). В коде — `width="sm" | "md" | "lg"`.
+  - Size: SM — `size/modal/sm` 400, подтверждение (patterns 6.2: вопрос с объектом, одна строка последствий, Footer=Horizontal), заголовок Heading/LG (23.11); MD — `size/modal/md` 560, короткая форма (по умолчанию); LG (02.12) — `size/modal/lg` 720, содержимое в две колонки (калькулятор, настройки с меню разделов — WL B2C, Geometria; patterns 7.4, 7.6). В коде — `width="sm" | "md" | "lg"`.
   - Footer: Single — одно действие; Stacked — два, главное сверху; Horizontal — два в ряд, отмена слева, главное справа; None — без кнопок (закрытие крестиком, Esc, фоном).
   - Divider — линия под шапкой, когда Body прокручивается или начинается со списка (legacy divider); иначе Off.
   - Show close — On по умолчанию; Off — только на необратимом шаге, где закрытие запрещено.
@@ -46,7 +46,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | MD · SM · LG | — |
+| Size | SM · MD · LG | MD |
 | Header | Title · Coin · Empty · Illustration | Title |
 | Footer | Single · Stacked · Horizontal · None | Single |
 
@@ -122,7 +122,7 @@
 Код в репо: React `packages/react/src/index.js` (`Modal`), Vue `packages/vue/src/DsModal.vue`, CSS `claude-ds/components/Modal/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsModal>`; Flutter: `DsModal`.
-- Props: `size`: md | sm | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот; `description`: string или слот; `illustration`: string или слот.
+- Props: `size`: sm | md | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот; `description`: string или слот; `illustration`: string или слот.
 - Пределы строк в CSS (03.12): `.emcd-modal__title` — 2 строки «…»; Header=Coin — заголовок и `description` («тикер · сеть») по одной строке «…». Header=Illustration (описание 3 строки) в коде пока нет.
 
 ## 14. Acceptance (2026-12-03)

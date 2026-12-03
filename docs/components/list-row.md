@@ -36,10 +36,10 @@
 
 | Свойство | Тип | Значения / по умолчанию |
 |---|---|---|
-| Type | variant | Menu · Option · List |
-| Size | variant | M · L |
-| Content | variant | Text first · Description first · Big value · Description only |
-| State | variant | Default · Hover · Pressed · Disabled |
+| Type | variant | Menu · Option · List, по умолчанию Menu |
+| Size | variant | S · M · L, по умолчанию M |
+| Content | variant | Text first · Description first · Big value · Description only, по умолчанию Text first |
+| State | variant | Default · Hover · Pressed · Disabled, по умолчанию Default |
 | Leading / Show leading | slot / boolean | true |
 | Trailing / Show trailing | slot / boolean | false |
 | Label | text | — |
@@ -53,7 +53,7 @@
 | Show hit area | boolean | false |
 | Safe margin | boolean | false |
 
-Матрица: 44 из 96. Menu — Size M, L × Text first; Option — M × Text first; List — M, L × все Content. Остальных сочетаний нет (правило — в описании набора, строка «Матрица:»).
+Матрица: 60 из 144. Menu — Size M, L × Text first; Option — M × Text first; List — S, M, L × все Content (S — с 03.12, по манифесту). Остальных сочетаний нет (правило — в описании набора, строка «Матрица:»).
 
 Размеры (Default):
 
@@ -81,10 +81,10 @@
 - Изменения при замене 13.11 (MAJOR): List item `Title` → `Label`; Multiselect option `Leading` + `Leading · swap` → Show leading + слот Leading, `State = Selected` → булево Selected (вариант удалён, его экземпляры переведены на Default + Selected); Menu item `Checkbox` → Show selection.
 
 ## 6. Content / slots
-- Label обязателен. Описание — одна строка. Суммы — в Trailing, Numeric в коде; длинный адрес — сокращение в середине.
+- Label обязателен — одна строка, «…»; описание — до 2 строк, «…» (03.12; одинаково в Menu item, Multiselect option, List item, Menu). Суммы — в Trailing, Numeric в коде; длинный адрес — сокращение в середине.
 - Leading: иконка 20 / 24, монета 32–36, аватар, эмодзи. Trailing: Badge, Counter, значение, шеврон, кнопка, Toggle; текст в слот добавляется.
-- Длинная подпись обрезается многоточием; у Big value значение обрезается без многоточия (парковка `OPEN-QUESTIONS`).
-- Языки (de, ar, hi, th, ja, kk) проверены: строки не режутся по высоте, слоты не смещаются.
+- Полный текст подписи и описания — `title` / Tooltip (Web) или экран деталей. Big value — число, не усекается: до 240 (предел Trailing), длиннее — сокращение K / M до передачи (парковка `OPEN-QUESTIONS`).
+- Языки (de, ar, hi, th, ja, kk): те же пределы — подпись 1 строка, описание 2, дальше «…»; слоты не смещаются.
 
 ## 7. Events
 У базы событий нет. Надстройки: `click` / `select` (Menu item), `change` выбранного (Multiselect option), `click` (List item, если строка открывает детали).
@@ -93,7 +93,7 @@
 - Нажимается вся строка; вложенные контролы в Trailing — отдельные цели.
 - Show selection — множественный выбор (глиф слева), Selected — одиночный (галочка справа). Вместе не включать.
 - RTL: порядок selection → Leading → content → Trailing → selected зеркалится в коде (`docs/rtl.md`).
-- Текст 200 %: строка растёт по тексту; стендом не снималось.
+- Текст 200 %: те же пределы — подпись 1 строка, описание 2, дальше «…»; полный текст — Tooltip / детали; стендом не снималось.
 
 ## 9. Accessibility
 - Кольцо фокуса: рамка +2 px вокруг строки, OUTSIDE, `border/width/focus-ring`, `radius/focus-ring*`, `border/focus-ring`.

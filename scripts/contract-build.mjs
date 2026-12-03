@@ -57,13 +57,22 @@ function tokensBlock(s) {
   return rows.join('\n') || '- —';
 }
 
-function propsBlock(s) {
+// 03.12 (координатор): у каждой оси в таблице — значение по умолчанию (defaultVariant набора из манифеста, первый вариант в Figma);
+// размеры — по порядку XS, S, M, L, XL; значение «—» (Progress circle Progress) пишется «—» в кавычках, чтобы не читалось как «нет».
+// Умолчание из contract-data (`defaults`), отличное от Figma, допускается только из FIGMA_FIX scripts/defaults-check.mjs и помечается.
+const SIZE_ORDER = ['3XS', '2XS', 'XS', 'S', 'SM', 'M', 'MD', 'L', 'LG', 'XL', '2XL', 'Page'];
+const sortSizes = (v) => (v.every((x) => SIZE_ORDER.includes(x)) ? [...v].sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b)) : v);
+const cell = (x) => (x === '—' ? '«—»' : x);
+function propsBlock(s, own = {}) {
   const out = [];
   const axes = Object.entries(s.axes || {});
   if (axes.length) {
     out.push('Оси (варианты):', '', '| Ось | Значения | По умолчанию |', '|---|---|---|');
-    const def = s.defaultVariant || {};
-    for (const [a, v] of axes) out.push(`| ${a} | ${v.join(' · ')} | ${def[a] || '—'} |`);
+    const fig = s.defaultVariant || {};
+    for (const [a, v] of axes) {
+      const c = own[a] && fig[a] && own[a] !== fig[a] ? `${cell(own[a])} (в Figma сейчас ${cell(fig[a])} — исправить в Figma)` : cell(own[a] || fig[a] || '—');
+      out.push(`| ${a} | ${sortSizes(v).map(cell).join(' · ')} | ${c} |`);
+    }
     out.push('');
     out.push(s.variants === s.full ? `Матрица полная: ${s.variants} вариантов.` : `Матрица: ${s.variants} из ${s.full}.`);
   } else out.push('Осей нет: один компонент.');
@@ -89,7 +98,7 @@ function codeBlock(s, d) {
     : `Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (\`docs/dsp-check-2026-11-12.md\`). Ожидаемый API по правилам имён \`scripts/parity.mjs\`.`, ''];
   const name = pascal(s.name);
   const props = [];
-  for (const [a, v] of Object.entries(s.axes || {})) { if (a === 'State') continue; const bool = v.length <= 2 && v.every((x) => /^(on|off|true|false)$/i.test(x)); props.push(`\`${camel(a)}\`: ${bool ? 'boolean' : v.map(val).join(' | ')}`); }
+  for (const [a, v] of Object.entries(s.axes || {})) { if (a === 'State') continue; const bool = v.length <= 2 && v.every((x) => /^(on|off|true|false)$/i.test(x)); props.push(`\`${camel(a)}\`: ${bool ? 'boolean' : sortSizes(v).map(val).join(' | ')}`); }
   for (const p of s.props || []) { if (SERVICE_PROPS.has(p.name) || p.type === 'INSTANCE_SWAP') continue; props.push(`\`${camel(p.name)}\`: ${p.type === 'BOOLEAN' ? `boolean = ${p.def}` : 'string или слот'}`); }
   // Состояния State делятся по источнику (ревью борд 03.12, Period grid item): платформа — не props; из значения / внутреннее — не props;
   // данные (Selected, Today, Error, Disabled…) — props и входят в строку Props, иначе «Props: нет» спорит со строкой состояний. См. docs/LESSONS.md#l-059
@@ -153,7 +162,7 @@ function build(d) {
   L.push('', '## 4. States');
   L.push(`- Группа модели состояний (\`docs/components.md\`): ${d.group}.`);
   L.push(list(d.states));
-  L.push('', '## 5. Properties', propsBlock({ ...s, defaultVariant: d.defaults }));
+  L.push('', '## 5. Properties', propsBlock(s, d.defaults));
   if (d.propsNote) L.push('', list(d.propsNote));
   L.push('', '## 6. Content / slots', list(d.content));
   L.push('', '## 7. Events', list(d.events));

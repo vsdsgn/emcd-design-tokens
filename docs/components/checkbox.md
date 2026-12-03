@@ -14,7 +14,7 @@
 - Правило выбора варианта:
   - Status: Off | On; Indeterminate — только у «выбрать все» и родителя группы.
   - Tone=Danger — ошибка проверки (обязательное согласие не отмечено); рядом текст ошибки.
-  - Size: M — подпись 16/24 (формы, настройки); S — 14/20 (таблицы, плотные списки); коробочка 20 в обоих.
+  - Size: S — подпись 14/20 (таблицы, плотные списки); M — 16/24 (формы, настройки; по умолчанию); коробочка 20 в обоих.
   - Control position: Start — списки и формы (по умолчанию); End — строки настроек с подписью на всю ширину. В одной группе — одинаково.
   - Без видимой подписи (26.11, аудит 9 продуктов: ~740 из ~750 контролов в таблицах и строках): Show label = Off у вложенного `_Selection control`, в коде `showLabel={false}` — подпись уходит в aria-label. Контрол в строке — слот List item / Table cell. В таблице рамка видна всегда, не только при наведении (решение Стефана 26.11).
 - Не делаем: чекбокс для действия «сразу»; отрицательные формулировки («Не присылать»); подпись, не связанная с коробочкой.
@@ -75,7 +75,7 @@
 - Борда: «Checkbox — борда · шаблон v3», разделов 12.
 - Описание: 2416 знаков, разделы: Status: Level: Чекбокс: Когда использовать: • Tone = Danger — • M — • Hover / Pressed — • Кольцо фокуса — • Label — Правила: Сборка: A11y:
 - Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.
-- Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG и растут до 480 (03.12).
+- Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG — ширина по содержимому до 480 (03.12).
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Checkbox`), Vue `packages/vue/src/DsCheckbox.vue`, CSS `claude-ds/components/Checkbox/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

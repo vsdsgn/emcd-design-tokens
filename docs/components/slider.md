@@ -36,11 +36,11 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Single · Range | — |
-| Steps | 3 · 5 · 10 · Continuous | — |
-| Labels | On · Off | — |
-| State | Default · Disabled · Hover · Pressed | — |
-| Size | S · M | — |
+| Type | Single · Range | Single |
+| Steps | 3 · 5 · 10 · Continuous | 3 |
+| Labels | On · Off | On |
+| State | Default · Disabled · Hover · Pressed | Default |
+| Size | S · M | M |
 
 Матрица: 56 из 128.
 

@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — умолчания = Figma в контрактах и коде, «Текст 200 % / Языки» без роста
+- Манифест: `defaultVariant` у 123 наборов и баз (чтение Figma, только чтение; `scripts/manifest-defaults.mjs`); `manifest.plugin.js` и `manifest-bases.plugin.js` пишут его сами.
+- Контракты: умолчание каждой оси — из Figma («—» больше нет; значение «—» у Progress circle — «—» в кавычках); Size по порядку XS → XL (таблица, props, правила в `contract-data.mjs`); расхождения Figma ↔ контракт — `FIGMA_FIX` (Toast Tone, Sidebar Collapsed: ждут правки Figma, OPEN-QUESTIONS).
+- Тексты: «переносится / растёт / обрезки нет / слова рвутся» у подписей и текстов убраны во всех контрактах; «Текст 200 % / Языки» — те же пределы, полный текст в Tooltip / деталях. Базы: подпись 1 строка, описание 2 (`_Selection control`, `_List row`, `_Field base` + Menu item, Multiselect option, Menu, List item); Date range panel — пресеты 1 строка (CSS тоже).
+- Код: Spinner `xs · s · m` = Figma (по умолчанию `m` 24, MAJOR); LegendSwatch по умолчанию Dot · Success · M, новый `size` (Legend item, Chart tooltip, Fleet summary — явно `size="l"`).
+- Проверка `npm run defaults` (`scripts/defaults-check.mjs`, L-071): «—» в осях, базы, `defaults` ≠ Figma, props React / Vue ≠ контракт; `npm run contracts:check` = contract-build --check + defaults.
+
 ## 03.12 — Figma, волна 7: рост до 480, вложенные переопределения, порядок размеров
 - `_Selection control`: 16 скрытых описаний — FILL / HUG → HUG + `maxWidth`, 2 строки «…» (через показ слоя, L-067; чтение скрытого всегда FIXED). `text` и `label row` — HUG, `maxWidth` = 480 − контрол − зазор (Box M 448 · S 452, Toggle M 420 · S 432).
 - Toggle / Checkbox / Radio: экземпляр базы HUG — корень растёт по подписи до 480, дальше «…» (L-070). Selection group Vertical: во вложенных пунктах `_Selection control` → `text` → `label row` FILL (подпись усекается по колонке). Стенды Checkbox / Radio — экземпляр HUG (не растянут).

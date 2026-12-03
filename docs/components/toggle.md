@@ -13,7 +13,7 @@
 - Когда нет: нужна кнопка «Сохранить» или отложенное применение — Checkbox; выбор одного из вариантов — Radio / Segmented.
 - Правило выбора варианта:
   - Status: Off | On.
-  - Size: M — дорожка 48×28, подпись 16/24 (настройки, формы); S — 40×24, подпись 14/20 (плотные списки, таблицы).
+  - Size: S — дорожка 40×24, подпись 14/20 (плотные списки, таблицы); M — 48×28, подпись 16/24 (настройки, формы; по умолчанию).
   - Control position: End (по умолчанию) | Start; в одной группе — одинаково.
   - Ошибки (Tone=Danger) нет: неудача → откат положения + Toast.
   - Без видимой подписи (26.11, аудит 9 продуктов: ~740 из ~750 контролов в таблицах и строках): Show label = Off у вложенного `_Selection control`, в коде `showLabel={false}` — подпись уходит в aria-label. Контрол в строке — слот List item / Table cell.
@@ -74,7 +74,7 @@
 - Борда: «Toggle — борда · шаблон v3», разделов 12.
 - Описание: 2427 знаков, разделы: Status: Level: Переключатель: Когда использовать: • M — • Hover / Pressed — • Переключение — • Кликается вся строка. • В прототипе Figma: • Label — Правила: Сборка:
 - Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.
-- Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG и растут до 480 (03.12).
+- Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG — ширина по содержимому до 480 (03.12).
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Toggle`), Vue `packages/vue/src/DsToggle.vue`, CSS `claude-ds/components/Toggle/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

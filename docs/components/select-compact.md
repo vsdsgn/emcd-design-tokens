@@ -42,7 +42,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | M · S · L | — |
+| Size | S · M · L | S |
 | State | Default · Hover · Open · Disabled · Pressed | Default |
 
 Матрица полная: 15 вариантов.
@@ -60,9 +60,9 @@
 
 ## 6. Content / slots
 - Длинный текст: одна строка, `text` усекается многоточием по max-width 122 (= 200 − отступы 8 + 8 − зазор 16 − шеврон 16 − монета 24 − зазор 6); шеврон всегда внутри подложки.
-- Языки (стенд): de, ar, hi, th, ja, kk — усечение многоточием, шеврон внутри, по высоте не обрезано.
+- Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: одна строка, «…», шеврон внутри.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.
-- Текст 200 %: высота остаётся 36, текст по высоте не обрезан, ширина растёт до max-width.
+- Текст 200 %: те же пределы — одна строка, «…» по max-width 122; высота остаётся 36.
 
 ## 7. Events
 - `click` — открывает Menu (Compact — Sheet).
@@ -102,7 +102,7 @@
 Код в репо: React `packages/react/src/index.js` (`SelectCompact`), Vue `packages/vue/src/DsSelectCompact.vue`, CSS `claude-ds/components/SelectCompact/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSelectCompact>`; Flutter: `DsSelectCompact`.
-- Props: `size`: m | s | l; `text`: string или слот; `showLeading`: boolean = true; `leading`: string или слот; `disabled`: boolean.
+- Props: `size`: s | m | l; `text`: string или слот; `showLeading`: boolean = true; `leading`: string или слот; `disabled`: boolean.
 - Состояния (Default, Hover, Open, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; Open — из значения или внутреннее, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)

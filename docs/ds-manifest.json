@@ -238,7 +238,12 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Open": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -357,7 +362,10 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Actions": "1"
+     }
     }
    ]
   },
@@ -500,7 +508,11 @@
        "w:control/height/sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Format": "Short",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -692,7 +704,14 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "S",
+      "Sign": "None",
+      "Align": "Start",
+      "State": "Default",
+      "Tone": "Default"
+     }
     }
    ]
   },
@@ -909,7 +928,13 @@
        "sw:border/width/strong"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Type": "Text",
+      "Network": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -1050,7 +1075,13 @@
        "s:surface/current"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Person",
+      "Size": "M",
+      "Count": "2",
+      "More": "Off"
+     }
     }
    ]
   },
@@ -1250,7 +1281,14 @@
        "lineHeight:type/label/sm/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Neutral",
+      "Style": "Subtle",
+      "State": "Default",
+      "Content": "Text"
+     }
     }
    ]
   },
@@ -1385,7 +1423,10 @@
        "sw:control/safe-margin"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -1473,7 +1514,10 @@
        "lineHeight:type/body/md/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Items": "2"
+     }
     }
    ]
   },
@@ -1902,7 +1946,13 @@
        "sw:control/safe-margin"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Primary",
+      "Tone": "Default",
+      "Size": "M",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -2074,7 +2124,10 @@
        "w:control/height/md"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Mode": "Single"
+     }
     }
    ]
   },
@@ -2200,7 +2253,13 @@
        "r:radius/surface"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Level": "1",
+      "Radius": "Container",
+      "Padding": "S",
+      "Border": "On"
+     }
     }
    ]
   },
@@ -2468,7 +2527,10 @@
        "w:chart/band"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Target": "Line"
+     }
     }
    ]
   },
@@ -2627,7 +2689,11 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Tone": "Default",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -2891,7 +2957,11 @@
        "o:chart/opacity/inactive"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Bars",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -3093,7 +3163,10 @@
        "gap:space/8"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Rows": "1"
+     }
     }
    ]
   },
@@ -3199,7 +3272,14 @@
        "maxw:size/field/max"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -3455,7 +3535,12 @@
        "r:radius/sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Selected": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -3617,7 +3702,11 @@
        "w:size/caret/width"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "State": "Empty"
+     }
     }
    ]
   },
@@ -3752,7 +3841,11 @@
        "lineHeight:type/label/sm/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Length": "4",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -3906,7 +3999,10 @@
        "r:radius/control-sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -3999,7 +4095,10 @@
        "minw:size/field/min"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -4150,7 +4249,11 @@
        "gap:space/12"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Presets": "On",
+      "Months": "1"
+     }
     }
    ]
   },
@@ -4258,7 +4361,12 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Orientation": "Horizontal",
+      "Label": "Off",
+      "Style": "Solid"
+     }
     }
    ]
   },
@@ -4409,7 +4517,10 @@
        "lineHeight:type/label/md/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Content": "List"
+     }
     }
    ]
   },
@@ -4615,7 +4726,11 @@
        "gap:space/16"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Layout": "Vertical"
+     }
     }
    ]
   },
@@ -4778,7 +4893,10 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -4971,7 +5089,14 @@
        "lineHeight:type/label/md/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Layout": "Extended",
+      "Loading": "False",
+      "State": "Default",
+      "Size": "M",
+      "Type": "Primary"
+     }
     }
    ]
   },
@@ -5160,7 +5285,10 @@
        "w:control/height/md"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "Large"
+     }
     }
    ]
   },
@@ -5377,7 +5505,14 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Primary",
+      "Tone": "Default",
+      "Size": "M",
+      "Loading": "False",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -5482,7 +5617,12 @@
        "p:space/8"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Label position": "On border",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -5761,7 +5901,10 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -5900,7 +6043,12 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Emphasis": "Default",
+      "Leader": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -6070,7 +6218,11 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Selected": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -6176,7 +6328,12 @@
        "p:space/8"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Content": "Text first",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -6310,7 +6467,12 @@
        "s:data/8"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Shape": "Dot",
+      "Color": "Success",
+      "Size": "M"
+     }
     }
    ]
   },
@@ -6444,7 +6606,10 @@
        "f:border/subtle"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M"
+     }
     }
    ]
   },
@@ -6549,7 +6714,12 @@
        "minw:size/menu/min"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Default",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -6789,7 +6959,12 @@
        "lineHeight:type/body/md/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "MD",
+      "Header": "Title",
+      "Footer": "Single"
+     }
     }
    ]
   },
@@ -6919,7 +7094,13 @@
        "sw:border/width/default"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Label position": "Above",
+      "Display": "Count",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -7003,7 +7184,10 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -7210,7 +7394,12 @@
        "visible:decor/light"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Collapsed": "Off",
+      "Selected": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -7512,7 +7701,11 @@
        "fontSize:type/label/sm/size"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Collapsed": "On",
+      "Layout": "Sidebar"
+     }
     },
     {
      "name": "_Sidebar avatar trigger",
@@ -7573,7 +7766,10 @@
        "r:radius/full"
       ]
      },
-     "statusFirstLine": false
+     "statusFirstLine": false,
+     "defaultVariant": {
+      "State": "Default"
+     }
     },
     {
      "name": "_Sidebar nav item",
@@ -7717,7 +7913,12 @@
        "s:border/subtle"
       ]
      },
-     "statusFirstLine": false
+     "statusFirstLine": false,
+     "defaultVariant": {
+      "Selected": "False",
+      "State": "Default",
+      "Badge tone": "Neutral"
+     }
     }
    ]
   },
@@ -7819,7 +8020,12 @@
        "p:space/12"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Status": "Unread",
+      "State": "Default",
+      "Actions": "None"
+     }
     }
    ]
   },
@@ -7898,7 +8104,10 @@
        "w:size/dot/sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Selected": "Off"
+     }
     }
    ]
   },
@@ -8004,7 +8213,11 @@
        "sw:border/width/focus-ring"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Count": "2",
+      "Selected": "1"
+     }
     }
    ]
   },
@@ -8134,7 +8347,11 @@
        "p:space/8"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Pages",
+      "Size": "M"
+     }
     }
    ]
   },
@@ -8292,7 +8509,12 @@
        "r:radius/sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Selected": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -8439,7 +8661,10 @@
        "w:icon/size/md"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -8584,7 +8809,12 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Accent",
+      "Mode": "Determinate"
+     }
     }
    ]
   },
@@ -8742,7 +8972,12 @@
        "sw:border/width/strong"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Mode": "Determinate",
+      "Size": "M",
+      "Progress": "—"
+     }
     }
    ]
   },
@@ -8951,7 +9186,12 @@
        "w:control/height/sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Neutral",
+      "Align": "Start"
+     }
     }
    ]
   },
@@ -9150,7 +9390,14 @@
        "maxw:size/field/max"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -9334,7 +9581,11 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Status": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -9436,7 +9687,11 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Orientation": "Vertical",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -9555,7 +9810,11 @@
        "w:control/height/sm"
       ]
      },
-     "statusFirstLine": false
+     "statusFirstLine": false,
+     "defaultVariant": {
+      "Size": "S",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -9695,7 +9954,10 @@
        "gap:space/12"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M"
+     }
     }
    ]
   },
@@ -9899,7 +10161,13 @@
        "r:radius/xs"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Selected": "Off",
+      "Tone": "Neutral",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -10049,7 +10317,11 @@
        "r:radius/xs"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Items": "2"
+     }
     }
    ]
   },
@@ -10149,7 +10421,12 @@
        "p:space/8"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Label position": "Above",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -10319,7 +10596,11 @@
        "r:radius/control-sm"
       ]
      },
-     "statusFirstLine": false
+     "statusFirstLine": false,
+     "defaultVariant": {
+      "Size": "S",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -10486,7 +10767,13 @@
        "maxw:size/field/max"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -10849,7 +11136,10 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M"
+     }
     }
    ]
   },
@@ -10949,7 +11239,10 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Shape": "Text"
+     }
     }
    ]
   },
@@ -11202,7 +11495,14 @@
        "w:icon/size/2xs"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Single",
+      "Steps": "3",
+      "Labels": "On",
+      "State": "Default",
+      "Size": "M"
+     }
     }
    ]
   },
@@ -11346,7 +11646,10 @@
        "r:radius/2xs"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Bars"
+     }
     }
    ]
   },
@@ -11581,7 +11884,12 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default",
+      "Tone": "Neutral",
+      "Align": "Start"
+     }
     }
    ]
   },
@@ -11694,7 +12002,11 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Success"
+     }
     }
    ]
   },
@@ -12035,7 +12347,10 @@
        "r:radius/xs"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Layout": "Column"
+     }
     }
    ]
   },
@@ -12160,7 +12475,10 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -12257,7 +12575,11 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Count": "3",
+      "Step": "1"
+     }
     }
    ]
   },
@@ -12338,7 +12660,10 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Done"
+     }
     }
    ]
   },
@@ -12453,7 +12778,11 @@
        "f:status/success/solid"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Numbered",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -12535,7 +12864,10 @@
        "sw:border/width/default"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -12766,7 +13098,11 @@
        "w:icon/size/md"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Layout": "Card",
+      "Tone": "Neutral"
+     }
     }
    ]
   },
@@ -13001,7 +13337,12 @@
        "r:radius/control-xs"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Selected": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -13186,7 +13527,12 @@
        "visible:decor/nav-expressive"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Selected": "Off",
+      "State": "Default",
+      "Type": "Item"
+     }
     }
    ]
   },
@@ -13307,7 +13653,10 @@
        "lineHeight:type/overline/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Selected": "Home"
+     }
     }
    ]
   },
@@ -13422,7 +13771,11 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Align": "Start",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -13614,7 +13967,12 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Align": "Start",
+      "Sort": "None",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -13793,7 +14151,12 @@
        "o:state/pressed"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Density": "Compact",
+      "Selected": "Off",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -13953,7 +14316,10 @@
        "h:control/height/xl"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M"
+     }
     }
    ]
   },
@@ -14055,7 +14421,12 @@
        "minw:size/field/min"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Label position": "Above",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -14301,7 +14672,11 @@
        "r:radius/xs"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Layout": "Card",
+      "Tone": "Danger"
+     }
     }
    ]
   },
@@ -14402,7 +14777,13 @@
        "maxw:size/field/max"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -14487,7 +14868,10 @@
        "f:surface/raised"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Tone": "Neutral"
+     }
     },
     {
      "name": "Tooltip",
@@ -14586,7 +14970,12 @@
        "w:size/tooltip/arrow-width"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Placement": "Top",
+      "Tone": "Neutral",
+      "Arrow": "Center"
+     }
     }
    ]
   },
@@ -14791,7 +15180,11 @@
        "r:radius/sm"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Placement": "Top",
+      "Tone": "Neutral"
+     }
     }
    ]
   },
@@ -14969,7 +15362,11 @@
        "w:control/height/md"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Platform": "Mobile web",
+      "Level": "Root"
+     }
     },
     {
      "name": "_Top bar trigger",
@@ -15061,7 +15458,10 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": false
+     "statusFirstLine": false,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -15230,7 +15630,13 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Withdrawal",
+      "Status": "Completed",
+      "State": "Default",
+      "Layout": "Row"
+     }
     }
    ]
   },
@@ -15387,7 +15793,10 @@
        "w:icon/size/md"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Result": "Success"
+     }
     }
    ]
   },
@@ -15471,7 +15880,10 @@
       "arrow:f=#000000"
      ],
      "tokens": {},
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Pointer"
+     }
     }
    ]
   },
@@ -15583,7 +15995,11 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Size": "M",
+      "Order": "Title first"
+     }
     }
    ]
   },
@@ -15729,7 +16145,12 @@
        "f:surface/level-3"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Spacing": "False",
+      "Leading Text": "False",
+      "Trail Type": "Line"
+     }
     },
     {
      "name": "Step text vertical",
@@ -15822,7 +16243,12 @@
        "f:text/tertiary"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Leading Text": "True",
+      "Type": "Numbered",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -16020,7 +16446,11 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Segments",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -16113,7 +16543,10 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Position": "Left"
+     }
     }
    ]
   },
@@ -16289,7 +16722,10 @@
        "lineHeight:type/label/lg/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Color": "Green"
+     }
     },
     {
      "name": "Status screen · Fullscreen · Details",
@@ -16465,7 +16901,10 @@
        "f:border/subtle"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Status": "success"
+     }
     }
    ]
   },
@@ -16567,7 +17006,10 @@
        "r:radius/md"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Range": "Default"
+     }
     },
     {
      "name": "Period grid · Mobile",
@@ -16632,7 +17074,10 @@
        "r:radius/md"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Range": "Default"
+     }
     },
     {
      "name": "Time picker wheel",
@@ -16793,7 +17238,10 @@
        "lineHeight:type/label/md/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     },
     {
      "name": "Period grid item · Mobile",
@@ -16854,7 +17302,10 @@
        "lineHeight:type/label/lg/line-height"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Default"
+     }
     }
    ]
   },
@@ -17336,7 +17787,10 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Main"
+     }
     }
    ]
   },
@@ -17402,7 +17856,10 @@
       "(root):h=338"
      ],
      "tokens": {},
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Platform": "iOS"
+     }
     },
     {
      "name": "OS status bar",
@@ -17442,7 +17899,10 @@
       "(root):w=375"
      ],
      "tokens": {},
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Platform": "iOS"
+     }
     },
     {
      "name": "Home indicator",
@@ -17491,7 +17951,10 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Platform": "iOS"
+     }
     },
     {
      "name": "Browser bar",
@@ -17625,7 +18088,10 @@
        "f:text/primary"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Platform": "Safari iOS"
+     }
     },
     {
      "name": "iOS Face ID prompt",
@@ -17669,7 +18135,10 @@
       "Touch ID Symbol:font=raw"
      ],
      "tokens": {},
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "State": "Authenticating"
+     }
     },
     {
      "name": "iOS Permission alert",
@@ -17740,7 +18209,10 @@
       "Разреши доступ к контактам, чтобы переводить быстрее:f=#ebebf5"
      ],
      "tokens": {},
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Notification"
+     }
     }
    ]
   },
@@ -18222,7 +18694,10 @@
        "r:radius/control-xs"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Sign in"
+     }
     }
    ]
   },
@@ -18659,7 +19134,10 @@
        "maxw:size/legend-item/max"
       ]
      },
-     "statusFirstLine": true
+     "statusFirstLine": true,
+     "defaultVariant": {
+      "Type": "Statuses"
+     }
     }
    ]
   }
@@ -18763,7 +19241,13 @@
       "type/label/md/size",
       "type/label/sm/line-height",
       "type/label/sm/size"
-     ]
+     ],
+     "defaultVariant": {
+      "Size": "M",
+      "Label position": "On border",
+      "Lines": "Single",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -18801,7 +19285,10 @@
       "state/hover",
       "state/layer",
       "state/pressed"
-     ]
+     ],
+     "defaultVariant": {
+      "State": "Hover"
+     }
     },
     {
      "name": "_Hit area",
@@ -18876,7 +19363,12 @@
       "state/hover",
       "state/layer",
       "state/pressed"
-     ]
+     ],
+     "defaultVariant": {
+      "Status": "Off",
+      "Tone": "Default",
+      "State": "Default"
+     }
     },
     {
      "name": "_Radio control",
@@ -18922,7 +19414,12 @@
       "state/hover",
       "state/layer",
       "state/pressed"
-     ]
+     ],
+     "defaultVariant": {
+      "Status": "Off",
+      "Tone": "Default",
+      "State": "Default"
+     }
     },
     {
      "name": "_Toggle control",
@@ -18967,7 +19464,12 @@
       "state/hover",
       "state/layer",
       "state/pressed"
-     ]
+     ],
+     "defaultVariant": {
+      "Status": "Off",
+      "Size": "M",
+      "State": "Default"
+     }
     },
     {
      "name": "_Selection control",
@@ -19030,7 +19532,13 @@
       "type/label/md/size",
       "type/label/sm/line-height",
       "type/label/sm/size"
-     ]
+     ],
+     "defaultVariant": {
+      "Type": "Box",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -19126,7 +19634,13 @@
       "type/label/md/size",
       "type/label/sm/line-height",
       "type/label/sm/size"
-     ]
+     ],
+     "defaultVariant": {
+      "Type": "Menu",
+      "Size": "M",
+      "Content": "Text first",
+      "State": "Default"
+     }
     }
    ]
   },
@@ -19158,7 +19672,10 @@
       "shadow/key",
       "surface/level-1",
       "surface/raised"
-     ]
+     ],
+     "defaultVariant": {
+      "Kind": "Tooltip"
+     }
     }
    ]
   }

@@ -233,9 +233,9 @@ function Divider({ orientation = 'horizontal', label = false, labelText = 'ил�
   return h('hr', { className: cls, ...rest });
 }
 
-/** Spinner — неизвестная длительность; цвет от родителя. В блоке — с подписью для скринридера. */
+/** Spinner (Figma Progress circle · Mode=Indeterminate) — неизвестная длительность; цвет от родителя. size = Figma: xs 16 · s 20 · m 24 (по умолчанию, как Figma M; 03.12). В блоке — с подписью для скринридера. */
 function Spinner({ size = 'm', label = 'Загрузка', className, ...rest }) {
-  return h('svg', { className: cx('emcd-spinner', size !== 's' && 'emcd-spinner--' + size, className), viewBox: '0 0 24 24', fill: 'none', role: 'status', 'aria-label': label, ...rest },
+  return h('svg', { className: cx('emcd-spinner', size !== 'xs' && 'emcd-spinner--' + size, className), viewBox: '0 0 24 24', fill: 'none', role: 'status', 'aria-label': label, ...rest },
     h('circle', { cx: 12, cy: 12, r: 9, stroke: 'currentColor', strokeOpacity: 0.2, strokeWidth: 2 }),
     h('path', { d: 'M21 12a9 9 0 0 0-9-9', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }));
 }
@@ -1087,7 +1087,7 @@ function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, preset, de
     onKeyDown: (e) => { if (e.key === 'Escape' && onClose) { e.stopPropagation(); onClose(e); } }, ...rest },
   presets && h(MenuCtx.Provider, { value: { size: 'm', role: 'listbox' } },
     h('div', { role: 'listbox', 'aria-label': presetsLabel, tabIndex: 0, className: 'emcd-date-panel__presets', 'aria-activedescendant': pre != null ? `${id}-p-${pre}` : undefined, onKeyDown: listKeys },
-      presetItems.map((p) => h(MenuItem, { key: p.value, id: `${id}-p-${p.value}`, label: p.label, selected: p.value === pre, onClick: () => choose(p) })))),
+      presetItems.map((p) => h(MenuItem, { key: p.value, id: `${id}-p-${p.value}`, label: p.label, title: typeof p.label === 'string' ? p.label : undefined, selected: p.value === pre, onClick: () => choose(p) })))),
   h('div', { className: 'emcd-date-panel__column' },
     h(Calendar, { mode: 'range', plain: true, months, value: r, onChange: (x) => { setRange(x); setPre(match(x)); if (instant && onApply) onApply(x); }, month: view, onMonthChange: setView,
       today: t, min, max, isDateDisabled, locale, weekStart }),
@@ -1160,11 +1160,13 @@ function PageIndicator({ count = 2, selected = 1, onSelect, label = 'Слайд'
 
 const SERIES_DASH = { 5: '4 2', 6: '2 2', 7: '6 2 2 2', 8: '1 2' };
 const seriesN = (s) => Math.min(8, Math.max(1, Number(s) || 1));
-/** Legend swatch (Figma Marker) — маркер серии графика: bar — вертикальная полоска 2 × 12 (01.12, как legacy: легенда и тултип) · dot — точка (столбцы, области) · line (линии; серии 5–8 пунктиром).
- *  series 1 — `border/accent` (основная, бренд), 2–8 — `data/2…8`; tone (success | warning | danger | info | neutral) — статусный цвет `status/<tone>/solid`, размер 8 (Chart gauge, Status bar). Декоративен. */
-function LegendSwatch({ marker = 'bar', series = 1, tone, className, ...rest }) {
-  const s = seriesN(series);
-  return h('span', { className: cx('emcd-legend-swatch', marker === 'line' && 'emcd-legend-swatch--line', marker === 'bar' && 'emcd-legend-swatch--bar', tone ? 'emcd-legend-swatch--' + tone : 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
+/** Legend swatch (Figma Marker) — маркер серии или статуса. Умолчание = Figma Marker (03.12): Dot · Success · M — `<LegendSwatch />` = точка 8 цвета `status/success/solid`.
+ *  marker: dot — точка (статусы, столбцы, области) · bar — вертикальная полоска (легенда и тултип, как legacy) · line (линии; серии 5–8 пунктиром).
+ *  series 1 — `border/accent` (основная, бренд), 2–8 — `data/2…8`; tone (success | warning | danger | info | neutral) — `status/<tone>/solid`; без series и tone — success.
+ *  size = Figma Size: s 6 · m 8 (по умолчанию) · l 12 (легенда и тултип графика: точка 8 в поле 12). Декоративен. */
+function LegendSwatch({ marker = 'dot', series, tone, size = 'm', className, ...rest }) {
+  const s = seriesN(series); const t = tone ?? (series == null ? 'success' : undefined);
+  return h('span', { className: cx('emcd-legend-swatch', 'emcd-legend-swatch--size-' + size, marker === 'line' && 'emcd-legend-swatch--line', marker === 'bar' && 'emcd-legend-swatch--bar', t ? 'emcd-legend-swatch--' + t : 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
     marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: SERIES_DASH[s] })) : h('span', { className: 'emcd-legend-swatch__dot' }));
 }
 
@@ -1174,7 +1176,7 @@ function LegendItem({ label, children, value, showValue = false, selected = fals
   const text = label ?? children;
   return h(onClick ? 'button' : 'span', { type: onClick ? 'button' : undefined, 'aria-pressed': onClick ? !!selected : undefined, onClick,
     className: cx('emcd-legend-item', selected && 'emcd-legend-item--selected', onClick && 'emcd-legend-item--interactive', className), title: typeof text === 'string' ? text : undefined, ...rest },
-  h(LegendSwatch, { marker, series, tone }), h('span', { className: 'emcd-legend-item__label' }, text),
+  h(LegendSwatch, { marker, series, tone, size: tone ? 'm' : 'l' }), h('span', { className: 'emcd-legend-item__label' }, text),
   showValue && value != null && h('span', { className: 'emcd-legend-item__value' }, value));
 }
 
@@ -1388,7 +1390,7 @@ const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], date, t
   return h('div', { ref, role: live ? 'status' : undefined, 'aria-live': live ? 'polite' : undefined, className: cx('emcd-chart-tooltip', className), ...rest },
     list.map((r, i) => h('div', { key: i, className: 'emcd-chart-tooltip__group' },
       h('div', { className: 'emcd-chart-tooltip__row' },
-        h('span', { className: 'emcd-chart-tooltip__label' }, h(LegendSwatch, { marker: r.marker ?? 'bar', series: r.series ?? i + 1 }), h('span', { className: 'emcd-chart-tooltip__series' }, r.label)),
+        h('span', { className: 'emcd-chart-tooltip__label' }, h(LegendSwatch, { marker: r.marker ?? 'bar', series: r.series ?? i + 1, size: 'l' }), h('span', { className: 'emcd-chart-tooltip__series' }, r.label)),
         h('span', { className: cx('emcd-chart-tooltip__value', r.tone && r.tone !== 'default' && 'emcd-chart-tooltip__value--' + r.tone) }, r.value)),
       showFiat && (r.fiat != null || r.unit != null) && h('div', { className: 'emcd-chart-tooltip__fiat' },
         h('span', { className: 'emcd-chart-tooltip__unit' }, r.unit), h('span', { className: 'emcd-chart-tooltip__fiat-value' }, r.fiat)))),
@@ -1684,7 +1686,7 @@ function ActionBar({ actions, badge = false, badgeText = 'A', badgeLabel = 'Ав
 // ───────────── Пачка 5 (19.11): App — Floating button, Tab bar ─────────────
 /** Floating button — плавающая кнопка главного действия Compact (одна на экран; справа снизу над Tab bar — позиционирует продукт).
  *  layout: icon — круг 56, только Primary, label → aria-label; extended — иконка + подпись. size (только extended): l 56 (поля 20, зазор 8) · m 40 (поля 16, зазор 6).
- *  type (только extended): primary — главное; secondary — нейтральное («Выгрузить»: action-secondary-default, text-primary, icon-primary). loading — Spinner L, нажатие блокируется. */
+ *  type (только extended): primary — главное; secondary — нейтральное («Выгрузить»: action-secondary-default, text-primary, icon-primary). loading — Spinner M 24, нажатие блокируется. */
 const FloatingButton = React.forwardRef(function FloatingButton({ layout = 'extended', size = 'm', type = 'primary', label, icon: ic = 'plus', loading = false, disabled, htmlType = 'button', onClick, className, ...rest }, ref) {
   const ext = layout === 'extended';
   const m = ext && size === 'm';
@@ -1692,7 +1694,7 @@ const FloatingButton = React.forwardRef(function FloatingButton({ layout = 'exte
   return h('button', { ref, type: htmlType, disabled, 'aria-busy': loading || undefined, 'aria-label': ext ? undefined : label,
     className: cx('emcd-fab', ext && 'emcd-fab--extended', m && 'emcd-fab--m', sec && 'emcd-fab--secondary', loading && 'emcd-fab--loading', className),
     onClick: loading ? undefined : onClick, ...rest },
-  loading ? h(Spinner, { size: 'l', label: typeof label === 'string' ? label : 'Загрузка', className: 'emcd-fab__icon' }) : h('span', { className: 'emcd-fab__icon', 'aria-hidden': true }, icon(ic)),
+  loading ? h(Spinner, { size: 'm', label: typeof label === 'string' ? label : 'Загрузка', className: 'emcd-fab__icon' }) : h('span', { className: 'emcd-fab__icon', 'aria-hidden': true }, icon(ic)),
   ext && h('span', { className: 'emcd-fab__label' }, label));
 });
 
@@ -2047,7 +2049,7 @@ function FleetSummary({ type = 'statuses', metrics = [], caption, segments = [],
         c.caption != null && h('p', { className: 'emcd-fleet__caption' }, c.caption),
         h('div', { className: 'emcd-fleet__track', role: 'img', 'aria-label': `${c.usedLabel} ${Math.round(share * 100)} %` }, h('span', { className: 'emcd-fleet__used', style: { width: share * 100 + '%' } })),
         h('ul', { className: 'emcd-fleet__legend' },
-          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5 }), h('span', { className: 'emcd-fleet__item-label' }, c.usedLabel), info(c.usedInfo)),
+          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.usedLabel), info(c.usedInfo)),
           h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral' }), h('span', { className: 'emcd-fleet__item-label' }, c.restLabel), info(c.restInfo))))
       : h(StatusBar, { caption, segments }));
 }

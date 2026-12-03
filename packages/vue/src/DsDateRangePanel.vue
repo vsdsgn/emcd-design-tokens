@@ -57,7 +57,7 @@ const onEsc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); emit('clos
 <template>
   <div role="dialog" :aria-label="label" :class="['emcd-date-panel', !presets && 'emcd-date-panel--compact']" @keydown="onEsc">
     <div v-if="presets" role="listbox" :aria-label="presetsLabel" tabindex="0" class="emcd-date-panel__presets" :aria-activedescendant="pre != null ? `${id}-p-${pre}` : undefined" @keydown="listKeys">
-      <DsMenuItem v-for="p in presetItems" :id="`${id}-p-${p.value}`" :key="p.value" :label="p.label" :selected="p.value === pre" @click="choose(p)" />
+      <DsMenuItem v-for="p in presetItems" :id="`${id}-p-${p.value}`" :key="p.value" :label="p.label" :title="typeof p.label === 'string' ? p.label : undefined" :selected="p.value === pre" @click="choose(p)" />
     </div>
     <div class="emcd-date-panel__column">
       <DsCalendar v-model:month="view" mode="range" plain :months="months" :model-value="r" :today="t" :min="min" :max="max" :is-date-disabled="isDateDisabled" :locale="locale" :week-start="weekStart" @update:model-value="onCal" />

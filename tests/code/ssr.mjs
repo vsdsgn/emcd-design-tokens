@@ -88,7 +88,7 @@ const RC = {
   Status: ['success', 'warning', 'danger', 'info', 'neutral'].flatMap((tone) => [{ tone, label: 'Активен' }, { tone, size: 'm', label: 'Активен' }]).concat([{ showLabel: false, label: 'Онлайн' }]),
   Avatar: [{ name: 'Иван' }, { size: 's', initials: 'И', status: true }, { size: 'm', src: 'a.png', alt: 'Фото' }, { size: 'l', type: 'icon' }, { skeleton: true }],
   Divider: [{}, { label: true }, { orientation: 'vertical' }, { style: 'dotted' }],
-  Spinner: [{}, { size: 'm' }, { size: 'l', label: 'Загружаем' }],
+  Spinner: [{}, { size: 'xs' }, { size: 's', label: 'Загружаем' }],
   Skeleton: [{}, { shape: 'title', width: 200 }, { shape: 'circle', width: 24, height: 24 }, { shape: 'rect', height: 80, style: { marginTop: 4 } }],
   BulkActionBar: [{ count: 2, total: 120, actions: [{ label: 'Перевести в ожидание' }, { label: 'Сменить площадку' }], onMore: () => {}, onClear: () => {} }, { label: 'Выбраны все 120', onClear: () => {} }],
   StatusBar: [{ caption: 'Статусы активных устройств', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'success', label: 'Норма', count: 16500 }, { tone: 'neutral', label: 'Выкл', count: 0, value: '—' }] }, { showCaption: false, showLegend: false, segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'success', label: 'Норма', count: 16500 }, { tone: 'neutral', label: 'Выкл', count: 0, value: '—' }] }],
@@ -258,7 +258,7 @@ RC.Transaction.push(...['completed', 'pending', 'failed'].map((status) => ({ lay
   { layout: 'card', type: 'deposit', status: 'completed', href: '#', value: '1', ticker: 'USDT', coin: 'usdt' }, { layout: 'card', type: 'exchange', value: '1', ticker: 'LTC', coin: 'ltc', asset: 'Litecoin' });
 RC.Calendar.push({ mode: 'range', months: 2, today: '2026-11-19', defaultValue: { from: '2026-10-28', to: '2026-11-05' } }, { months: 2, today: '2026-11-19' });
 RC.DateRangePanel.push({ months: 2, today: '2026-11-19', defaultValue: { from: '2026-10-20', to: '2026-11-19' } }, { showToday: false, today: '2026-11-19' }, { months: 2, presets: false, today: '2026-11-19', onToday: () => {} });
-RC.LegendSwatch.push({}, ...[1, 4, 8].map((series) => ({ marker: 'bar', series })), ...['success', 'warning', 'danger', 'info', 'neutral'].map((tone) => ({ marker: 'bar', tone })), { marker: 'dot', tone: 'info' });
+RC.LegendSwatch.push({}, ...[1, 4, 8].map((series) => ({ marker: 'bar', series })), ...['success', 'warning', 'danger', 'info', 'neutral'].map((tone) => ({ marker: 'bar', tone })), { marker: 'dot', tone: 'info' }, { size: 's' }, { size: 'l', series: 2 });
 RC.LegendItem.push({ label: 'Сбой', tone: 'danger', value: '1 000', showValue: true }, { label: 'Хешрейт', marker: 'dot' });
 RC.ChartTooltip.push({ date: '23.06.2025', time: '11:55:34', rows: [{ label: 'Плата 1', value: '32 °C', unit: 'Dollar, $', fiat: '≈ $1 268.22' }, { label: 'Плата 2', value: '30 °C', series: 4, unit: 'Dollar, $', fiat: '≈ $1 100.00' }], showMore: true, moreLabel: '+2' },
   { showFiat: false, showDate: false, rows: [{ label: 'x', value: '1', fiat: 'y' }] });
@@ -364,7 +364,7 @@ const VC = {
   DsStatus: ['success', 'warning', 'danger', 'info', 'neutral'].map((tone) => [{ tone, size: 'm', label: 'Активен' }]).concat([[{ showLabel: false, label: 'x' }]]),
   DsAvatar: [[{ name: 'Иван' }], [{ size: 's', initials: 'И', status: true }], [{ size: 'm', src: 'a.png' }], [{ size: 'l', type: 'icon' }], [{ skeleton: true }]],
   DsDivider: [[{}], [{ label: true }], [{ orientation: 'vertical' }], [{ variant: 'dotted' }]],
-  DsSpinner: [[{}], [{ size: 'l', label: 'x' }]],
+  DsSpinner: [[{}], [{ size: 'xs', label: 'x' }]],
   DsSkeleton: [[{}], [{ shape: 'title', width: 200 }], [{ shape: 'circle', width: 24, height: 24 }], [{ shape: 'rect', height: '80px' }]],
   DsBulkActionBar: [[{ count: 2, total: 120, actions: [{ label: 'Перевести' }] }]],
   DsStatusBar: [[{ caption: 'Статусы', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'success', label: 'Норма', count: 16500 }, { tone: 'neutral', label: 'Выкл', count: 0, value: '—' }] }]],

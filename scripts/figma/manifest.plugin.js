@@ -55,7 +55,7 @@ for (const pid of PAGES) {
     P.sets.push({ name: s.name, id: s.id, type: isSet ? 'SET' : 'COMPONENT', status: (d.split('\n')[0] || '').slice(0, 60), descLen: d.length,
       descHeads: d.split('\n').map(l => (l.match(/^[^:.—]{2,24}[:.—]/) || [''])[0]).filter(Boolean).slice(0, 12),
       inBoard: (() => { let c = s.parent; while (c && c.type !== 'PAGE') { if (/— борда/.test(c.name)) return true; c = c.parent; } return false; })(),
-      axes, variants: vars.length, full, props, nested, minmax: [...mm], layers: lay, rawCount, raw: [...raw], tokens: tk });
+      axes, defaultVariant: isSet && s.defaultVariant ? s.defaultVariant.variantProperties : undefined, variants: vars.length, full, props, nested, minmax: [...mm], layers: lay, rawCount, raw: [...raw], tokens: tk });
   }
   out.push(P);
 }

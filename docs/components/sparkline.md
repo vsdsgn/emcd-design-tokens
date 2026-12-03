@@ -32,7 +32,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars | — |
+| Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars | Bars |
 
 Матрица полная: 7 вариантов.
 

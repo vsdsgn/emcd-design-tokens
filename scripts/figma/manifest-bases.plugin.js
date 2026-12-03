@@ -21,7 +21,7 @@ for (const pg of figma.root.children.filter(p => PAGES.test(p.name))) {
       }
     }
     const axes = {}; if (s.type === 'COMPONENT_SET') for (const [k, d] of Object.entries(s.componentPropertyDefinitions)) if (d.type === 'VARIANT') axes[k] = d.variantOptions;
-    P.sets.push({ name: s.name, id: s.id, status: ((s.description || '').match(/^Status:\s*(\w+)/) || [, null])[1], variants: vars.length, axes, nested: Object.keys(nested).sort(), tokens: [...tk].sort() });
+    P.sets.push({ name: s.name, id: s.id, status: ((s.description || '').match(/^Status:\s*(\w+)/) || [, null])[1], variants: vars.length, axes, defaultVariant: s.type === 'COMPONENT_SET' && s.defaultVariant ? s.defaultVariant.variantProperties : undefined, nested: Object.keys(nested).sort(), tokens: [...tk].sort() });
   }
   out.push(P);
 }

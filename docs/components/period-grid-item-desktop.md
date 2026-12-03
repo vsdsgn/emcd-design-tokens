@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| State | Default · Hover · Selected · Today · Disabled · Empty | — |
+| State | Default · Hover · Selected · Today · Disabled · Empty | Default |
 
 Матрица полная: 6 вариантов.
 

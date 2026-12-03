@@ -22,3 +22,9 @@
 .emcd-legend-swatch--danger { --c: var(--status-danger-solid); }
 .emcd-legend-swatch--info { --c: var(--status-info-solid); }
 .emcd-legend-swatch--neutral { --c: var(--status-neutral-solid); }
+/* Size = Figma Marker (03.12): s 6 · m 8 (умолчание) · l 12 (поле легенды; точка внутри — 8). Классы размера идут после тона — тон не меняет размер. */
+.emcd-legend-swatch--size-s { width: 6px; height: 6px; }
+.emcd-legend-swatch--size-m { width: 8px; height: 8px; }
+.emcd-legend-swatch--size-l { width: var(--size-legend-swatch, 12px); height: var(--size-legend-swatch, 12px); }
+:is(.emcd-legend-swatch--size-s, .emcd-legend-swatch--size-m) .emcd-legend-swatch__dot { width: 100%; height: 100%; }
+.emcd-legend-swatch--bar:is(.emcd-legend-swatch--size-s, .emcd-legend-swatch--size-m, .emcd-legend-swatch--size-l) .emcd-legend-swatch__dot { width: 2px; height: 100%; }

@@ -37,10 +37,10 @@
 
 | Свойство | Тип | Значения / по умолчанию |
 |---|---|---|
-| Type | variant | Box (Checkbox, Radio) · Toggle |
-| Size | variant | M · S (подпись 16/24 · 14/20) |
-| Control position | variant | Start · End |
-| State | variant | Default · Disabled |
+| Type | variant | Box (Checkbox, Radio) · Toggle, по умолчанию Box |
+| Size | variant | S · M (подпись 14/20 · 16/24), по умолчанию M |
+| Control position | variant | Start · End, по умолчанию End (надстройки: Checkbox, Radio — Start; Toggle — End) |
+| State | variant | Default · Disabled, по умолчанию Default |
 | Label / Show label | text / boolean | true |
 | Description / Show description | text / boolean | false |
 | Control | instance swap | глиф |
@@ -72,10 +72,10 @@
 - Ось положения: `Control position = Start | End` (было `Control = Left | Right`; решение 5 доски 12.11). MAJOR для макетов и кода.
 
 ## 6. Content / slots
-- Подпись обязательна, переносится; контрол остаётся у первой строки. Описание — вторая строка, переносится.
-- Ширина: по содержимому, max `size/field/max` (480). У подписи остался свой предел 436 числом (вопрос 3 доски).
+- Подпись обязательна — одна строка, «…»; описание — до 2 строк, «…» (03.12, всё умещается; полный текст — `title` / Tooltip). Контрол — у строки подписи.
+- Ширина: по содержимому, max `size/field/max` (480): `text` и `label row` HUG, `maxWidth` подписи и описания = 480 − контрол − зазор (Box M 448 · S 452, Toggle M 420 · S 432; волна 7, 03.12). В колонке фиксированной ширины (Selection group Vertical) — `text` и `label row` FILL, подпись усекается по колонке.
 - По умолчанию: Checkbox и Radio — Control position = Start, Toggle — End. В одной группе — одинаково.
-- Языки (de, ar, hi, th, ja, kk) проверены: строки не режутся, контрол не смещается.
+- Языки (de, ar, hi, th, ja, kk): те же пределы — подпись 1 строка, описание 2, дальше «…»; контрол не смещается.
 
 ## 7. Events
 У базы и глифов событий нет. Надстройки: `change` (Checkbox: checked / indeterminate; Radio: value в группе; Toggle: checked).
@@ -83,7 +83,7 @@
 ## 8. Behavior
 - Кликается вся строка. Pressed — масштаб фигуры 0.96, 120 мс; Toggle — ползунок едет 200 мс (`docs/motion.md`).
 - RTL: Start / End зеркалятся в коде (logical properties); в Figma не рисуется (`docs/rtl.md`).
-- Текст 200 %: строка растёт по тексту; стендом не снималось.
+- Текст 200 %: те же пределы — подпись 1 строка, описание 2, дальше «…»; полный текст — `title` / Tooltip; стендом не снималось.
 
 ## 9. Accessibility
 - Кольцо фокуса: рамка +2 px вокруг фигуры, OUTSIDE, `border/width/focus-ring`, `radius/focus-ring*`, `border/focus-ring`.

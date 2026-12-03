@@ -18,7 +18,7 @@ defineEmits(['click']);
   <span v-if="skeleton" class="emcd-legend-item emcd-legend-item--skeleton" aria-hidden="true"><span class="emcd-legend-item__bone" /></span>
   <component :is="interactive ? 'button' : 'span'" v-else :type="interactive ? 'button' : undefined" :aria-pressed="interactive ? selected : undefined" :title="label"
     :class="['emcd-legend-item', selected && 'emcd-legend-item--selected', interactive && 'emcd-legend-item--interactive']" @click="$emit('click', $event)">
-    <DsLegendSwatch :marker="marker" :series="series" :tone="tone" />
+    <DsLegendSwatch :marker="marker" :series="series" :tone="tone" :size="tone ? 'm' : 'l'" />
     <span class="emcd-legend-item__label"><slot>{{ label }}</slot></span>
     <span v-if="showValue && value != null" class="emcd-legend-item__value">{{ value }}</span>
   </component>
