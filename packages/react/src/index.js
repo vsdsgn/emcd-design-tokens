@@ -2256,7 +2256,7 @@ export function StatStrip({ stats = [], showCaptions = true, showDivider = true,
   const header = showHeader && (title != null || headerTrailing != null);
   // 03.12 (только добавлено): st.info — текст тултипа, ⓘ сразу после подписи (Figma Show info, 1:1 127811:87013 «Прогноз на сегодня»); Hero — без подписей под значениями (App, Figma: caption в Hero скрыт)
   const lab = (st) => (st.info ? h('span', { className: 'emcd-stat-strip__label-row' }, h('span', { className: 'emcd-stat-strip__label' }, st.label),
-    h(Tooltip, { text: st.info }, h('button', { type: 'button', className: 'emcd-stat-strip__info', 'aria-label': 'Что это' }, I.info()))) : h('span', { className: 'emcd-stat-strip__label' }, st.label));
+    h(Tooltip, { text: st.info }, h('button', { type: 'button', className: 'emcd-stat-strip__info', 'aria-label': 'Подробнее: ' + st.label }, I.info()))) : h('span', { className: 'emcd-stat-strip__label' }, st.label));
   const stat = (st, i) => h('div', { key: 's' + i, className: 'emcd-stat-strip__stat' }, lab(st),
     h('div', { className: 'emcd-stat-strip__body' }, h('span', { className: 'emcd-stat-strip__value' }, st.value),
       showCaptions && lay !== 'hero' && st.caption != null && h('span', { className: 'emcd-stat-strip__caption' }, st.caption)));

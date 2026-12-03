@@ -36,7 +36,7 @@ const plain = computed(() => lay.value === 'row' && !header.value);
       <template v-for="(st, i) in list" :key="i">
         <DsDivider v-if="showDivider && list.length > 1 && i === list.length - 1" :orientation="lay === 'stack' ? 'horizontal' : 'vertical'" class="emcd-stat-strip__divider" />
         <div class="emcd-stat-strip__stat">
-          <span v-if="st.info" class="emcd-stat-strip__label-row"><span class="emcd-stat-strip__label">{{ st.label }}</span><DsTooltip :text="st.info"><button type="button" class="emcd-stat-strip__info" aria-label="Что это"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></DsTooltip></span>
+          <span v-if="st.info" class="emcd-stat-strip__label-row"><span class="emcd-stat-strip__label">{{ st.label }}</span><DsTooltip :text="st.info" v-slot="{ describedby }"><button type="button" class="emcd-stat-strip__info" :aria-label="`Подробнее: ${st.label}`" :aria-describedby="describedby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></DsTooltip></span>
           <span v-else class="emcd-stat-strip__label">{{ st.label }}</span>
           <div class="emcd-stat-strip__body">
             <span class="emcd-stat-strip__value">{{ st.value }}</span>
@@ -49,7 +49,7 @@ const plain = computed(() => lay.value === 'row' && !header.value);
       <template v-for="(st, i) in list" :key="i">
         <DsDivider v-if="showDivider && list.length > 1 && i === list.length - 1" :orientation="lay === 'stack' ? 'horizontal' : 'vertical'" class="emcd-stat-strip__divider" />
         <div class="emcd-stat-strip__stat">
-          <span v-if="st.info" class="emcd-stat-strip__label-row"><span class="emcd-stat-strip__label">{{ st.label }}</span><DsTooltip :text="st.info"><button type="button" class="emcd-stat-strip__info" aria-label="Что это"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></DsTooltip></span>
+          <span v-if="st.info" class="emcd-stat-strip__label-row"><span class="emcd-stat-strip__label">{{ st.label }}</span><DsTooltip :text="st.info" v-slot="{ describedby }"><button type="button" class="emcd-stat-strip__info" :aria-label="`Подробнее: ${st.label}`" :aria-describedby="describedby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></DsTooltip></span>
           <span v-else class="emcd-stat-strip__label">{{ st.label }}</span>
           <div class="emcd-stat-strip__body">
             <span class="emcd-stat-strip__value">{{ st.value }}</span>
