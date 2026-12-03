@@ -97,7 +97,7 @@
 - Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: s | m | l | xs; `loading`: boolean; `label`: string или слот; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 - `label` → `aria-label` и текст тултипа; `icon` — слот.
-- `type`: primary | secondary | tertiary | link (по умолчанию в коде — tertiary); `tone` вне матрицы код не применяет.
+- `type`: primary | secondary | tertiary | link (по умолчанию — primary, как в Figma; 03.12, было tertiary); `tone` вне матрицы код не применяет.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

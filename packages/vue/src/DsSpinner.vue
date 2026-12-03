@@ -1,7 +1,7 @@
 <!-- Spinner — неизвестная длительность; цвет от родителя. Контракт: docs/components/progress-circle.md (Mode=Indeterminate, 22.11) -->
 <script setup>
 defineProps({
-  size: { type: String, default: 's' }, // s | m | l
+  size: { type: String, default: 'm' }, // s | m | l
   label: { type: String, default: 'Загрузка' },
 });
 </script>

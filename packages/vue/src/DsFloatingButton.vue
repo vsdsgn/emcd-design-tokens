@@ -6,7 +6,7 @@ import { computed } from 'vue';
 import DsIcon from './DsIcon.vue';
 import DsSpinner from './DsSpinner.vue';
 const props = defineProps({
-  layout: { type: String, default: 'icon' },   // icon | extended
+  layout: { type: String, default: 'extended' },   // icon | extended
   size: { type: String, default: 'm' },        // l | m — только extended
   type: { type: String, default: 'primary' },  // primary | secondary — только extended
   label: String,                               // подпись extended; у icon — доступное имя

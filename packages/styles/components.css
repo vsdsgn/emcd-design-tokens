@@ -171,9 +171,11 @@
 .emcd-check--s { --lh: 20px; gap: 8px; font: 500 14px/20px var(--font-sans); }
 /* Control position = End — строки настроек: подпись на всю ширину, коробочка у конца */
 .emcd-check--end { flex-direction: row-reverse; justify-content: space-between; width: 100%; }
-/* Узкая колонка (patterns 3.9a): строка не шире контейнера, подпись и описание переносятся (длинное слово — тоже) */
-.emcd-check__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-.emcd-check__desc { font: 500 12px/16px var(--font-sans); color: var(--text-secondary); }
+/* Всё умещается (03.12, BUILD-RULES; контракт «Длинный текст»): строка не шире контейнера и 480; подпись — одна строка «…» (полный текст — title / Tooltip), описание — до 2 строк «…». */
+.emcd-check__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* разметка без класса (статичный HTML до 03.12) — та же подпись: первый span текста или строки с бейджем */
+.emcd-check__label, :is(.emcd-check__text, .emcd-toggle__text) > span:first-child:not([class]), .emcd-check__label-row > span:first-child { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-check__desc { font: 500 12px/16px var(--font-sans); color: var(--text-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .emcd-check input { appearance: none; -webkit-appearance: none; position: relative; flex: none; box-sizing: border-box; width: 20px; height: 20px; margin: calc((var(--lh) - 20px) / 2) 0;
   border-radius: var(--radius-xs, 4px); border: 1px solid var(--border-strong); background-color: var(--control-box);
   display: grid; place-content: center; cursor: pointer; outline: none;
@@ -195,8 +197,8 @@
 .emcd-check:has(input:disabled) { cursor: not-allowed; }
 .emcd-check:has(input:disabled), .emcd-check:has(input:disabled) .emcd-check__desc { color: var(--text-disabled); }
 @media (prefers-reduced-motion: reduce) { .emcd-check input { transition: none; } .emcd-check:active input { transform: none; } }
-/* Бейдж после подписи (21.11, Show badge в _Selection control): в строку с подписью, при нехватке места — под неё; зазор space/8. Общий для Checkbox, Radio, Toggle. */
-.emcd-check__label-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
+/* Бейдж после подписи (21.11, Show badge в _Selection control): в строку с подписью, зазор space/8; при нехватке места усекается подпись, бейдж целиком (03.12). Общий для Checkbox, Radio, Toggle. */
+.emcd-check__label-row { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-check__badge { flex: none; }
 
 /* Radio — 🟡 beta (Figma «🟡 Radio»: Status × Tone × Size × Control × State).
@@ -205,7 +207,8 @@
 .emcd-check input[type="radio"]:checked::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--icon-on-accent, var(--text-on-accent)); transform: none; }
 .emcd-check input[type="radio"]:disabled:checked::after { background: var(--text-disabled); }
 .emcd-radio-group { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; max-width: 480px; }
-.emcd-radio-group > legend { padding: 0; margin-bottom: 12px; font: 500 14px/20px var(--font-sans); color: var(--text-secondary); }
+.emcd-radio-group > legend { padding: 0; margin-bottom: 12px; font: 500 14px/20px var(--font-sans); color: var(--text-secondary);
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* подпись группы — одна строка «…» (03.12) */
 
 /* Toggle — 🟡 beta (Figma «🟡 Toggle»: Status × Size × Control × State). Без Tone=Danger: неудача → откат + Toast. */
 .emcd-toggle { --w: 48px; --h: 28px; --knob: 20px; --lh: 24px;
@@ -214,9 +217,9 @@
 .emcd-toggle--s { --w: 40px; --h: 24px; --knob: 16px; --lh: 20px; gap: 8px; font: 500 14px/20px var(--font-sans); }
 /* Control position = Start — дорожка перед подписью (по умолчанию — End, у конца строки) */
 .emcd-toggle--start { flex-direction: row; justify-content: flex-start; width: fit-content; }
-/* Узкая колонка (patterns 3.9a): подпись и описание переносятся (длинное слово — тоже), дорожка не сжимается */
-.emcd-toggle__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-.emcd-toggle__desc { font: 500 12px/16px var(--font-sans); color: var(--text-secondary); }
+/* Всё умещается (03.12): дорожка не сжимается; подпись — одна строка «…» (.emcd-check__label из Checkbox), описание — до 2 строк «…». */
+.emcd-toggle__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.emcd-toggle__desc { font: 500 12px/16px var(--font-sans); color: var(--text-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .emcd-toggle input { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: var(--w); height: var(--h); margin: 0; border-radius: var(--radius-chip, 9999px);
   background-color: var(--control-track); cursor: pointer; outline: none;
   transition: background-color var(--motion-duration-enter, 200ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
@@ -1704,7 +1707,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Chart card — 🟡 beta (Figma «🟡 Chart card»: Show bottom; слоты Top, Content, Bottom). Подложка surface/next (на уровень выше), обводка border/subtle, radius/container, поля space/28, зазор space/16;
    min-width size/card/min 280. Top — Chart metric × 1–3 (зазор 32) и период — ряд Chip S справа (Compact — Chip M на всю ширину равными долями),
    в конце Top — легенда над графиком (19.11, по продукту: Legend item, зазор 16, перенос; две серии на двух осях — по краям, к своей оси); Content — Chart plot;
-   Bottom — только итог за период (body-md, text-secondary, до 200). */
+   Bottom — только итог за период (body-md, text-secondary, одна строка без усечения). */
 .emcd-chart-card { display: flex; flex-direction: column; gap: var(--surface-gap, 16px); box-sizing: border-box; min-width: var(--size-card-min, 280px); padding: var(--surface-padding-lg, 24px); /* 23.11: было 28 */
   border-radius: var(--radius-container); background: var(--surface-next, var(--surface-level-1)); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
 .emcd-chart-card__head { display: flex; flex-direction: column; gap: var(--space-16, 16px); min-width: 0; }
@@ -1719,13 +1722,14 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 }
 .emcd-chart-card__content { display: flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-chart-card__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); }
-.emcd-chart-card__sum { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary);
+/* Итог — число: одна строка без усечения (03.12; K / M — до передачи, контракт «Длинный текст») */
+.emcd-chart-card__sum { flex: none; white-space: nowrap; color: var(--text-secondary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 /* Шапка 01.12 (как legacy .stat card / bar widget): заголовок Label/LG text-primary, значение Display/MD (28 Compact · 40 Web по платформе), подпись Body/MD text-secondary, зазор space/4; под ними — Tabs S. */
 .emcd-chart-card__stat { display: flex; flex-direction: column; gap: var(--space-4, 4px); min-width: 0; }
 .emcd-chart-card__title { color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
 .emcd-chart-card__value { color: var(--text-primary); font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans));
-  font-variant-numeric: tabular-nums; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; min-width: max-content; } /* значение — число: одна строка без «…», не уже своего текста; место — min ширины карточки size/card/min (03.12) */
 .emcd-chart-card__caption { color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 .emcd-chart-card__tabs { align-self: stretch; }
 /* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */

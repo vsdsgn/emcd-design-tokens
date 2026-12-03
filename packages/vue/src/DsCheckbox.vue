@@ -17,6 +17,6 @@ defineProps({
 <template>
   <label :class="['emcd-check', size === 's' && 'emcd-check--s', controlPosition === 'end' && 'emcd-check--end', tone === 'danger' && 'emcd-check--danger']">
     <input v-model="model" type="checkbox" :indeterminate.prop="indeterminate" :disabled="disabled" :aria-invalid="tone === 'danger' || undefined" :aria-label="showLabel ? undefined : label" />
-    <span v-if="showLabel" class="emcd-check__text"><span v-if="badge" class="emcd-check__label-row"><span><slot>{{ label }}</slot></span><DsBadge size="s" tone="accent" :label="badge" class="emcd-check__badge" /></span><span v-else><slot>{{ label }}</slot></span><span v-if="description" class="emcd-check__desc">{{ description }}</span></span>
+    <span v-if="showLabel" class="emcd-check__text"><span v-if="badge" class="emcd-check__label-row"><span class="emcd-check__label" :title="label"><slot>{{ label }}</slot></span><DsBadge size="s" tone="accent" :label="badge" class="emcd-check__badge" /></span><span v-else class="emcd-check__label" :title="label"><slot>{{ label }}</slot></span><span v-if="description" class="emcd-check__desc">{{ description }}</span></span>
   </label>
 </template>

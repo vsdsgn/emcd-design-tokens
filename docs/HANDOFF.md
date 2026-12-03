@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — код и контракты догнали Figma: умолчания, подписи контролов, Chart card
+- Умолчания кода = Figma: Icon button `type` primary, Floating button `layout` extended, Spinner `size` m (React, Vue, типы, README); демо и превью задают тип явно — вид прежний. Имена размеров Spinner сдвинуты к Figma (код s · m · l = Figma XS · S · M): `m` = 20, а умолчание Figma Progress circle — M 24 (вопрос в OPEN-QUESTIONS).
+- Checkbox / Radio / Toggle: подпись — одна строка «…» (`.emcd-check__label`, полный текст в `title`), описание — 2 строки, подпись Radio group — 1 строка; превью — стенд длинного текста.
+- Chart card: значение и итог — одна строка без «…» (Figma: HUG, не усекаются); итог больше не режется на 200; контракт: K / M до передачи, числа «…» не получают.
+- Контракты: Chart card, Tooltip «Текст 200 %», Modal (код), Progress circle (умолчание Mode=Determinate · M — было S), Icon button, Floating button. Modal / Empty state / Tooltip в Figma и CSS сходятся (2 / 3 / 6, 2 / 3, 3).
+- lint-lite: `noTruncate` — и базы `_*`; `noTruncateNested` — переопределения во вложенных экземплярах (L-069: обход по вариантам). Прогон 03.12 по Components: 0 / 0 (своих текстов 2558, вложенных 167).
+
 ## 03.12 — Figma: всё умещается (база полей, контролы выбора, борды)
 - `_Field base` Size=S (18 вариантов): слоты Leading / Inline / Trailing и 17 ссылок восстановлены по близнецам M (структура = M); Input S отвечает на Label / Show helper / слоты. Skeleton 12 / 14 ссылок — так задумано: слоты скрыты всегда (без Show …), On border без подписи.
 - `_Selection control`: подпись — 1 строка «…», описание — 2 строки «…» (FILL); в Checkbox / Radio / Toggle экземпляр базы FILL; Selection group Vertical — пункты FILL, корень FIXED прежней ширины, подпись и подсказка FILL; Horizontal-варианты разложены сеткой (пересечений 0).

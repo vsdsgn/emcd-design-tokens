@@ -15,6 +15,6 @@ defineProps({
 <template>
   <label :class="['emcd-toggle', size === 's' && 'emcd-toggle--s', controlPosition === 'start' && 'emcd-toggle--start']">
     <input v-model="model" type="checkbox" role="switch" :disabled="disabled" :aria-label="showLabel ? undefined : label" />
-    <span v-if="showLabel" class="emcd-toggle__text"><span v-if="badge" class="emcd-check__label-row"><span><slot>{{ label }}</slot></span><DsBadge size="s" tone="accent" :label="badge" class="emcd-check__badge" /></span><span v-else><slot>{{ label }}</slot></span><span v-if="description" class="emcd-toggle__desc">{{ description }}</span></span>
+    <span v-if="showLabel" class="emcd-toggle__text"><span v-if="badge" class="emcd-check__label-row"><span class="emcd-check__label" :title="label"><slot>{{ label }}</slot></span><DsBadge size="s" tone="accent" :label="badge" class="emcd-check__badge" /></span><span v-else class="emcd-check__label" :title="label"><slot>{{ label }}</slot></span><span v-if="description" class="emcd-toggle__desc">{{ description }}</span></span>
   </label>
 </template>

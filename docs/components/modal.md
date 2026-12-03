@@ -123,6 +123,7 @@
 
 - Vue: `<DsModal>`; Flutter: `DsModal`.
 - Props: `size`: md | sm | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `headerDescription`: boolean = true; `body`: string или слот; `footerSlot`: string или слот; `description`: string или слот; `illustration`: string или слот.
+- Пределы строк в CSS (03.12): `.emcd-modal__title` — 2 строки «…»; Header=Coin — заголовок и `description` («тикер · сеть») по одной строке «…». Header=Illustration (описание 3 строки) в коде пока нет.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

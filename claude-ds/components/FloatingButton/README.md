@@ -14,4 +14,6 @@
 
 **Доступность:** `<button>`; у Icon `label` → `aria-label`; Loading — `aria-busy`. Зона касания ≥ 44.
 
+По умолчанию (как в Figma, 03.12): `layout="extended"`, `size="m"`, `type="primary"`; было `icon` — для круга 56 передайте `layout="icon"`.
+
 Классы: `emcd-fab [emcd-fab--extended] [emcd-fab--m] [emcd-fab--secondary] [emcd-fab--loading]`; внутри `emcd-fab__icon`, `emcd-fab__label`.

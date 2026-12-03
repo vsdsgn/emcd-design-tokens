@@ -35,8 +35,8 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Mode | Determinate · Indeterminate · Timer | — |
-| Size | M · L · XL · XS · S | S |
+| Mode | Determinate · Indeterminate · Timer | Determinate |
+| Size | M · L · XL · XS · S | M |
 | Progress | — · 100 · 75 · 50 · 25 · 0 | — |
 
 Матрица: 16 из 90.
@@ -86,6 +86,7 @@
 
 - Vue: `<DsProgressCircle>`; Flutter: `DsProgressCircle`.
 - Props: `mode`: determinate | indeterminate | timer; `size`: m | l | xl | xs | s; `progress`:  | 100 | 75 | 50 | 25 | 0; `value`: string или слот.
+- Indeterminate в коде — `Spinner`: `size` s 16 · m 20 · l 24 (= Figma XS · S · M), по умолчанию `m` (03.12, было `s`); Determinate и Timer — кода нет.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

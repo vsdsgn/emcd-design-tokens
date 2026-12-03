@@ -5,9 +5,11 @@
 .emcd-check--s { --lh: 20px; gap: 8px; font: 500 14px/20px var(--font-sans); }
 /* Control position = End — строки настроек: подпись на всю ширину, коробочка у конца */
 .emcd-check--end { flex-direction: row-reverse; justify-content: space-between; width: 100%; }
-/* Узкая колонка (patterns 3.9a): строка не шире контейнера, подпись и описание переносятся (длинное слово — тоже) */
-.emcd-check__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-.emcd-check__desc { font: 500 12px/16px var(--font-sans); color: var(--text-secondary); }
+/* Всё умещается (03.12, BUILD-RULES; контракт «Длинный текст»): строка не шире контейнера и 480; подпись — одна строка «…» (полный текст — title / Tooltip), описание — до 2 строк «…». */
+.emcd-check__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* разметка без класса (статичный HTML до 03.12) — та же подпись: первый span текста или строки с бейджем */
+.emcd-check__label, :is(.emcd-check__text, .emcd-toggle__text) > span:first-child:not([class]), .emcd-check__label-row > span:first-child { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-check__desc { font: 500 12px/16px var(--font-sans); color: var(--text-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .emcd-check input { appearance: none; -webkit-appearance: none; position: relative; flex: none; box-sizing: border-box; width: 20px; height: 20px; margin: calc((var(--lh) - 20px) / 2) 0;
   border-radius: var(--radius-xs, 4px); border: 1px solid var(--border-strong); background-color: var(--control-box);
   display: grid; place-content: center; cursor: pointer; outline: none;
@@ -29,6 +31,6 @@
 .emcd-check:has(input:disabled) { cursor: not-allowed; }
 .emcd-check:has(input:disabled), .emcd-check:has(input:disabled) .emcd-check__desc { color: var(--text-disabled); }
 @media (prefers-reduced-motion: reduce) { .emcd-check input { transition: none; } .emcd-check:active input { transform: none; } }
-/* Бейдж после подписи (21.11, Show badge в _Selection control): в строку с подписью, при нехватке места — под неё; зазор space/8. Общий для Checkbox, Radio, Toggle. */
-.emcd-check__label-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
+/* Бейдж после подписи (21.11, Show badge в _Selection control): в строку с подписью, зазор space/8; при нехватке места усекается подпись, бейдж целиком (03.12). Общий для Checkbox, Radio, Toggle. */
+.emcd-check__label-row { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-check__badge { flex: none; }

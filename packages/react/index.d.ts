@@ -27,7 +27,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 }
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
-  /** link — самый частый (закрыть, «…», копировать): без подложки, нейтральная иконка; primary — главное действие иконкой; secondary — серая подложка; tertiary — обводка. */
+  /** По умолчанию primary (как вариант по умолчанию в Figma, 03.12). link — самый частый (закрыть, «…», копировать): без подложки, нейтральная иконка; primary — главное действие иконкой; secondary — серая подложка; tertiary — обводка. */
   type?: 'primary' | 'secondary' | 'tertiary' | 'link';
   /** danger — только secondary и link; accent — только secondary. */
   tone?: 'default' | 'accent' | 'danger';
@@ -218,7 +218,7 @@ export interface DividerProps {
 }
 
 export interface SpinnerProps {
-  /** s 16 · m 20 (как иконка в контроле) · l 24 — по соседней иконке или тексту. */
+  /** s 16 · m 20 (как иконка в контроле, по умолчанию с 03.12) · l 24 — по соседней иконке или тексту. */
   size?: 's' | 'm' | 'l';
   /** aria-label; дольше 10 с — добавить видимый текст. */
   label?: string;
@@ -1359,7 +1359,7 @@ export interface ActionBarProps {
 
 // ───────────── Пачка 5 (19.11) — App ─────────────
 export interface FloatingButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
-  /** icon — круг 56 (только Primary L), однозначная иконка; extended — иконка + подпись до 20 знаков, при прокрутке вниз продукт сворачивает в icon. */
+  /** По умолчанию extended (как Figma, 03.12). icon — круг 56 (только Primary L), однозначная иконка; extended — иконка + подпись до 20 знаков, при прокрутке вниз продукт сворачивает в icon. */
   layout?: 'icon' | 'extended';
   /** Только extended: l 56 — главное действие экрана-списка (поля 20, зазор 8); m 40 — вспомогательное поверх списка или дашборда (поля 16, зазор 6). */
   size?: 'l' | 'm';

@@ -2,7 +2,7 @@
 <script setup>
 import { computed } from 'vue';
 const props = defineProps({
-  type: { type: String, default: 'tertiary' }, // primary | secondary | tertiary | link (Figma 30.11; бывший ghost)
+  type: { type: String, default: 'primary' }, // primary | secondary | tertiary | link (Figma 30.11; бывший ghost)
   tone: { type: String, default: 'default' },
   size: { type: String, default: 'm' },        // xs 24 | s 32 | m 40 | l 48 (XL снят 17.11)
   label: { type: String, required: true },

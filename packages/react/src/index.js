@@ -37,7 +37,7 @@ export const Button = React.forwardRef(function Button(
 
 /** Icon button — действие иконкой; `label` обязателен (доступное имя и тултип на Web). size: xs 24 · s 32 · m 40 · l 48 (XL снят). */
 export const IconButton = React.forwardRef(function IconButton(
-  { type = 'tertiary', tone = 'default', size = 'm', label, icon, children, loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
+  { type = 'primary', tone = 'default', size = 'm', label, icon, children, loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
   return h('button', {
     ref, type: htmlType, disabled, 'aria-label': label, title: label, 'aria-busy': loading || undefined,
     className: cx('emcd-btn', 'emcd-icon-btn', ...btnCls(type, tone), SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
@@ -86,7 +86,7 @@ function CheckLike({ kind, status, tone = 'default', size = 'm', controlPosition
     // showLabel=false (26.11) — контрол без видимой подписи: строка таблицы, слот List item; подпись уходит в aria-label
     showLabel && h('span', { className: base + '__text' },
       // badge (21.11) — Badge S Accent Subtle сразу после подписи: выгода / новизна опции («8% APR»); переносится под длинную подпись
-      badge != null ? h('span', { className: 'emcd-check__label-row' }, h('span', null, label ?? children), h(Badge, { size: 's', tone: 'accent', label: badge, className: 'emcd-check__badge' })) : h('span', null, label ?? children),
+      badge != null ? h('span', { className: 'emcd-check__label-row' }, h('span', { className: 'emcd-check__label', title: typeof (label ?? children) === 'string' ? (label ?? children) : undefined }, label ?? children), h(Badge, { size: 's', tone: 'accent', label: badge, className: 'emcd-check__badge' })) : h('span', { className: 'emcd-check__label', title: typeof (label ?? children) === 'string' ? (label ?? children) : undefined }, label ?? children),
       description && h('span', { className: base + '__desc' }, description)));
 }
 
@@ -230,7 +230,7 @@ export function Divider({ orientation = 'horizontal', label = false, labelText =
 }
 
 /** Spinner — неизвестная длительность; цвет от родителя. В блоке — с подписью для скринридера. */
-export function Spinner({ size = 's', label = 'Загрузка', className, ...rest }) {
+export function Spinner({ size = 'm', label = 'Загрузка', className, ...rest }) {
   return h('svg', { className: cx('emcd-spinner', size !== 's' && 'emcd-spinner--' + size, className), viewBox: '0 0 24 24', fill: 'none', role: 'status', 'aria-label': label, ...rest },
     h('circle', { cx: 12, cy: 12, r: 9, stroke: 'currentColor', strokeOpacity: 0.2, strokeWidth: 2 }),
     h('path', { d: 'M21 12a9 9 0 0 0-9-9', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }));
@@ -1681,7 +1681,7 @@ export function ActionBar({ actions, badge = false, badgeText = 'A', badgeLabel 
 /** Floating button — плавающая кнопка главного действия Compact (одна на экран; справа снизу над Tab bar — позиционирует продукт).
  *  layout: icon — круг 56, только Primary, label → aria-label; extended — иконка + подпись. size (только extended): l 56 (поля 20, зазор 8) · m 40 (поля 16, зазор 6).
  *  type (только extended): primary — главное; secondary — нейтральное («Выгрузить»: action-secondary-default, text-primary, icon-primary). loading — Spinner L, нажатие блокируется. */
-export const FloatingButton = React.forwardRef(function FloatingButton({ layout = 'icon', size = 'm', type = 'primary', label, icon: ic = 'plus', loading = false, disabled, htmlType = 'button', onClick, className, ...rest }, ref) {
+export const FloatingButton = React.forwardRef(function FloatingButton({ layout = 'extended', size = 'm', type = 'primary', label, icon: ic = 'plus', loading = false, disabled, htmlType = 'button', onClick, className, ...rest }, ref) {
   const ext = layout === 'extended';
   const m = ext && size === 'm';
   const sec = ext && type === 'secondary';
