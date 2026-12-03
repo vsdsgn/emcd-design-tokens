@@ -15,16 +15,18 @@
 - Правило выбора варианта:
   - Layout — по вьюпорту: Row — Web (Expanded и шире); Stack — Compact, мобильный веб; Hero — Compact, App, когда одно число главное (текущий хешрейт)
   - Show header Off по умолчанию; On — Title + ровно один элемент в Header trailing: селектор (Button Tertiary + chevron-down, бывший Select compact), Button или Segmented
-  - Show divider — итог отделён линией; Show stat 3 / 4 — 2–4 ячейки (в Hero ячейки — stat 3 и stat 4)
+  - Show divider — итог отделён линией; Show stat 3 / 4 — 2–4 ячейки (в Hero ячейки — stat 3 и stat 4; в Stack по умолчанию 3 ячейки — stat 2, stat 3, stat 4, stat 1 скрыт вариантом)
+  - Show info (03.12, Off по умолчанию) — ⓘ в строке подписи stat 3 (Stack 127811:87013 — «Прогноз на сегодня» ⓘ: включать; в Row и Hero источников ⓘ нет)
+  - Show captions — Row и Stack; в Hero подписей под значениями нет (App), слой скрыт вариантом
 - Не делаем: два и больше элементов в шапке; действия в ячейках; Layout не по вьюпорту; итог не последним
 
 ## 3. Anatomy
 - header (title · Header trailing — слот)
 - hero (label · value; только Hero)
 - hero divider (Divider Horizontal; только Hero)
-- stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption)
-- Слои с токенами: `header`, `title`, `Button`, `hero`, `label`, `value`, `stats`, `stat 1`, `caption`, `stat 2`, `stat 3`, `stat 4`.
-- Вложено: `Button` ×3, `Divider` ×6.
+- stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption; у stat 3 — label row: label · info ⓘ)
+- Слои с токенами: `header`, `title`, `Button`, `hero`, `label`, `value`, `stats`, `stat 1`, `caption`, `stat 2`, `stat 3`, `label row`, `info`, `stat 4`.
+- Вложено: `Button` ×3, `Divider` ×6, иконки ×3.
 - Служебные слои (вариантов из 3): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -43,16 +45,17 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show captions | булево | вкл | 3 из 3 |
+| Show captions | булево | вкл | 2 из 3 · так задумано: Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack |
 | Show divider | булево | вкл | 3 из 3 |
 | Show stat 4 | булево | вкл | 3 из 3 |
 | Show stat 3 | булево | вкл | 3 из 3 |
 | Header trailing | слот | — | 3 из 3 |
 | Show header | булево | выкл | 3 из 3 |
 | Title | текст | «Доход» | 3 из 3 |
+| Show info | булево | выкл | 3 из 3 |
 
 ## 6. Content / slots
-- Label, Value, Caption — одна строка, «…» (03.12)
+- Label, Value, Caption — одна строка, «…» (03.12); label row с ⓘ — FILL, подпись FILL «…», ⓘ у края ячейки (Figma: HUG-строка не сжимается в узкой ячейке; в коде ⓘ сразу после подписи)
 - Value — сумма: код сокращает до передачи (до 4 знаков после запятой, затем K / M); «…» у значения — последняя защита, не норма
 - min ширины — `size/card/min` 280
 
@@ -78,6 +81,8 @@
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
 - `stat 2`: интервал `space/12`, `space/4`, `space/8`.
 - `stat 3`: интервал `space/12`, `space/4`, `space/8`.
+- `label row`: интервал `space/4`.
+- `info`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `stat 4`: интервал `space/12`, `space/4`, `space/8`.
 - Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 3 (напр. `(root):w=1096`, `(root):w=343`).
@@ -88,13 +93,13 @@
 ## 12. Figma projection
 - Набор `Stat strip`, вариантов 3 из 3; оси: Layout.
 - Борда: «Stat strip — борда · шаблон v3», разделов 10.
-- Описание: 1861 знаков, разделы: Status: Level: Источник: Layout (решение 03. Отличия от источников — Когда использовать: Когда нет:
+- Описание: 2647 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatStrip`), Vue `packages/vue/src/DsStatStrip.vue`, CSS `claude-ds/components/StatStrip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatStrip>`; Flutter: `DsStatStrip`.
-- Props: `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showStat4`: boolean = true; `showStat3`: boolean = true; `headerTrailing`: string или слот; `showHeader`: boolean = false; `title`: string или слот.
+- Props: `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showStat4`: boolean = true; `showStat3`: boolean = true; `headerTrailing`: string или слот; `showHeader`: boolean = false; `title`: string или слот; `showInfo`: boolean = false.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

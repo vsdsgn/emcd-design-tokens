@@ -1836,7 +1836,8 @@ export interface TableSummaryBarProps {
 }
 /** Stat strip (draft, виджет) — 2–4 показателя в ряд на равной ширине; Divider перед последним (итоговым). */
 export interface StatStripProps {
-  stats?: { label: ReactNode; value: ReactNode; caption?: ReactNode }[];
+  /** info (03.12) — текст тултипа: ⓘ сразу после подписи (Figma Show info). caption в layout="hero" не выводится (App: подписей нет). */
+  stats?: { label: ReactNode; value: ReactNode; caption?: ReactNode; info?: string }[];
   showCaptions?: boolean;
   showDivider?: boolean;
   /** 03.12: row — Web (по умолчанию, прежний вид); stack — Compact, мобильный веб (столбиком, итог последним); hero — Compact, App (stats[0] — крупное значение сверху, ниже ячейки). */

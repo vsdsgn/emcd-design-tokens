@@ -17367,7 +17367,7 @@
    "level": "widget",
    "page": "Bar widget",
    "pageId": "2736:799",
-   "pageMark": "🟠",
+   "pageMark": "🔴",
    "boards": [
     {
      "name": "Stacked bar widget · deprecated — борда · шаблон v3",
@@ -19403,7 +19403,7 @@
    "boards": [
     {
      "name": "Stat strip — борда · шаблон v3",
-     "id": "3034:551",
+     "id": "3048:898",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -19430,11 +19430,14 @@
      "id": "3032:545",
      "type": "SET",
      "status": "draft",
-     "descLen": 1861,
+     "descLen": 2647,
      "descHeads": [
       "Status:",
       "Level:",
       "Источник:",
+      "Stack по умолчанию (03.",
+      "Show info (03.",
+      "Hero —",
       "Layout (решение 03.",
       "Отличия от источников —",
       "Когда использовать:",
@@ -19458,7 +19461,7 @@
        "name": "Show captions",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 3
+       "bound": 2
       },
       {
        "name": "Show divider",
@@ -19494,11 +19497,18 @@
        "type": "TEXT",
        "def": "Доход",
        "bound": 3
+      },
+      {
+       "name": "Show info",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 3
       }
      ],
      "nested": {
       "Button": 3,
-      "Divider": 6
+      "Divider": 6,
+      "(icons)": 3
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -19601,6 +19611,13 @@
        "gap:space/12",
        "gap:space/4",
        "gap:space/8"
+      ],
+      "label row": [
+       "gap:space/4"
+      ],
+      "info": [
+       "h:icon/size/sm",
+       "w:icon/size/sm"
       ],
       "stat 4": [
        "gap:space/12",

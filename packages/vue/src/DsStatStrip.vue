@@ -1,10 +1,11 @@
 <!-- Stat strip — 2–4 показателя (draft, виджет; WL B2C «Статистика», 1:1 по составу 02.12): label Label/LG, value Heading/LG, caption Label/MD; Divider перед последним (итоговым).
-     stats: [{ label, value, caption }].
+     stats: [{ label, value, caption, info }] — info (03.12, только добавлено): текст тултипа, ⓘ сразу после подписи (Figma Show info); в layout hero caption не выводится (App).
      03.12 (только добавлено): layout row (по умолчанию, прежний вид) | stack (Compact, мобильный веб: столбиком, итог последним) | hero (Compact, App: stats[0] — крупное значение сверху);
      showHeader + title + слот #header-trailing (или prop headerTrailing) — шапка с ровно одним элементом (селектор — Button Tertiary + chevron-down, Button или Segmented). -->
 <script setup>
 import { computed, useSlots } from 'vue';
 import DsDivider from './DsDivider.vue';
+import DsTooltip from './DsTooltip.vue';
 const props = defineProps({
   stats: { type: Array, default: () => [] },
   showCaptions: { type: Boolean, default: true },
@@ -35,10 +36,11 @@ const plain = computed(() => lay.value === 'row' && !header.value);
       <template v-for="(st, i) in list" :key="i">
         <DsDivider v-if="showDivider && list.length > 1 && i === list.length - 1" :orientation="lay === 'stack' ? 'horizontal' : 'vertical'" class="emcd-stat-strip__divider" />
         <div class="emcd-stat-strip__stat">
-          <span class="emcd-stat-strip__label">{{ st.label }}</span>
+          <span v-if="st.info" class="emcd-stat-strip__label-row"><span class="emcd-stat-strip__label">{{ st.label }}</span><DsTooltip :text="st.info"><button type="button" class="emcd-stat-strip__info" aria-label="Что это"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></DsTooltip></span>
+          <span v-else class="emcd-stat-strip__label">{{ st.label }}</span>
           <div class="emcd-stat-strip__body">
             <span class="emcd-stat-strip__value">{{ st.value }}</span>
-            <span v-if="showCaptions && st.caption != null" class="emcd-stat-strip__caption">{{ st.caption }}</span>
+            <span v-if="showCaptions && lay !== 'hero' && st.caption != null" class="emcd-stat-strip__caption">{{ st.caption }}</span>
           </div>
         </div>
       </template>
@@ -47,10 +49,11 @@ const plain = computed(() => lay.value === 'row' && !header.value);
       <template v-for="(st, i) in list" :key="i">
         <DsDivider v-if="showDivider && list.length > 1 && i === list.length - 1" :orientation="lay === 'stack' ? 'horizontal' : 'vertical'" class="emcd-stat-strip__divider" />
         <div class="emcd-stat-strip__stat">
-          <span class="emcd-stat-strip__label">{{ st.label }}</span>
+          <span v-if="st.info" class="emcd-stat-strip__label-row"><span class="emcd-stat-strip__label">{{ st.label }}</span><DsTooltip :text="st.info"><button type="button" class="emcd-stat-strip__info" aria-label="Что это"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></DsTooltip></span>
+          <span v-else class="emcd-stat-strip__label">{{ st.label }}</span>
           <div class="emcd-stat-strip__body">
             <span class="emcd-stat-strip__value">{{ st.value }}</span>
-            <span v-if="showCaptions && st.caption != null" class="emcd-stat-strip__caption">{{ st.caption }}</span>
+            <span v-if="showCaptions && lay !== 'hero' && st.caption != null" class="emcd-stat-strip__caption">{{ st.caption }}</span>
           </div>
         </div>
       </template>

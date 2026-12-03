@@ -1,6 +1,6 @@
 # EMCD Design System 2.0
 
-> Дизайн-система EMCD: токены (Figma Foundations → W3C DTCG → CSS и Flutter-JSON) и компоненты (Figma Components) для Mining web app, мобильного приложения на Flutter, сайта, white-label и Geometria. Оси: Brand × Theme × Platform × Viewport × Style, уровни поверхностей L0–L3. Язык документации — русский. Состояние на 2026-12-03: beta 83 наборов, draft 29, stable 0.
+> Дизайн-система EMCD: токены (Figma Foundations → W3C DTCG → CSS и Flutter-JSON) и компоненты (Figma Components) для Mining web app, мобильного приложения на Flutter, сайта, white-label и Geometria. Оси: Brand × Theme × Platform × Viewport × Style, уровни поверхностей L0–L3. Язык документации — русский. Состояние на 2026-12-03: beta 83 наборов, draft 28, stable 0.
 
 Правда — репо и Figma. Ключи файлов Figma и ссылки на артефакты лежат в закрытом `docs/private/LINKS.md` и в git не попадают.
 Собрано `scripts/agent-docs.mjs` — править там, не здесь.
@@ -129,6 +129,7 @@
 - [select-compact](docs/components/select-compact.md)
 - [selection-control](docs/components/selection-control.md)
 - [service-layers](docs/components/service-layers.md)
+- [stacked-bar-widget](docs/components/stacked-bar-widget.md)
 - [_Page dot](docs/components/page-dot.md): служебный, только внутри родителя
 - [_Step segment](docs/components/step-segment.md): служебный, только внутри родителя
 - [_Tooltip arrow](docs/components/tooltip-arrow.md): служебный, только внутри родителя
@@ -138,9 +139,9 @@
 - атом (1): Cursor
 - молекула (9): Slider, Sparkline, Status bar, Text block, Stepper vertical, Step text vertical, Chart axis, Period grid item · Desktop, Period grid item · Mobile
 - организм (9): Bulk action bar, File upload, Side panel, Chart gauge, Status screen · Fullscreen, Status screen · Fullscreen · Details, Period grid · Desktop, Period grid · Mobile, Time picker wheel
-- виджет (8): Stacked bar widget, Account widget, Currency item, Profile block, Authorization widget, Table summary bar, Stat strip, Fleet summary
+- виджет (7): Account widget, Currency item, Profile block, Authorization widget, Table summary bar, Stat strip, Fleet summary
 - платформа (только макеты) (2): iOS Face ID prompt, iOS Permission alert
-- deprecated, не брать — замена в описании набора (3): Amount · deprecated, Search · deprecated, Select compact · deprecated
+- deprecated, не брать — замена в описании набора (4): Amount · deprecated, Search · deprecated, Select compact · deprecated, Stacked bar widget · deprecated
 - без статуса (3): _Sidebar avatar trigger, _Sidebar nav item, _Top bar trigger
 - шаблоны экранов, не Base (1): Status screen
 

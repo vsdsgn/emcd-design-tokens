@@ -4,6 +4,13 @@
   border-radius: var(--radius-md, 12px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
 .emcd-stat-strip__stat { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-stat-strip__label { color: var(--text-secondary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+/* 03.12: ⓘ сразу после подписи (Figma Show info, label row HUG до ширины ячейки) */
+.emcd-stat-strip__label-row { display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; max-width: 100%; }
+.emcd-stat-strip__label-row .emcd-stat-strip__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat-strip__info { display: inline-flex; flex: none; padding: 0; border: 0; background: none; color: var(--icon-tertiary); cursor: help; border-radius: 50%; }
+.emcd-stat-strip__info svg { width: 16px; height: 16px; }
+.emcd-stat-strip__info:focus-visible { outline: var(--border-width-focus-ring, 2px) solid var(--border-focus-ring); outline-offset: 2px; }
+.emcd-stat-strip--hero .emcd-stat-strip__label-row { justify-content: center; }
 .emcd-stat-strip__body { display: flex; flex-direction: column; gap: var(--space-2, 2px); min-width: 0; }
 .emcd-stat-strip__value { color: var(--text-primary); font: 700 var(--type-heading-lg-size, 20px)/var(--type-heading-lg-line-height, 28px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .emcd-stat-strip__caption { color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
@@ -29,6 +36,7 @@
 /* Hero — основной майнинг App (112802:82270): крупное значение по центру (Label/SM tertiary + Display/MD), линия, ниже ячейки по центру через Divider Vertical */
 .emcd-stat-strip__hero { display: flex; flex-direction: column; align-items: center; gap: var(--space-4, 4px); min-width: 0; text-align: center; }
 .emcd-stat-strip__hero-label { color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-stat-strip__hero-divider { flex: none; } /* 03.12: Divider Horizontal между hero и ячейками (маркер, ширина — от родителя) */
 .emcd-stat-strip__hero-value { color: var(--text-primary); font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
 .emcd-stat-strip--hero .emcd-stat-strip__stats { flex-direction: row; }
 .emcd-stat-strip--hero .emcd-stat-strip__stat { align-items: center; gap: var(--space-4, 4px); text-align: center; }

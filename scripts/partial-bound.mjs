@@ -3,5 +3,6 @@
 // Новая запись — только с причиной; набор: { свойство: причина }.
 export const PARTIAL_BOUND = {
   Sparkline: { 'End point': 'только линейные типы (Line, Area): у столбиков и составных типов точки конца нет' },
+  'Stat strip': { 'Show captions': 'Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack' },
 };
 export const partialOk = (set, prop) => !!(PARTIAL_BOUND[set] && PARTIAL_BOUND[set][prop]);

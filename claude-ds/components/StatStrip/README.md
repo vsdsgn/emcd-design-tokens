@@ -13,3 +13,5 @@
 **Код:** React `StatStrip` (`stats: [{ label, value, caption }]`, `showCaptions`, `showDivider`, `layout`, `showHeader`, `title`, `headerTrailing`, `label` — имя группы), Vue `DsStatStrip` (слот `#header-trailing`). Без `layout` и шапки — прежняя разметка. Узко (< 600) — Row в колонку.
 
 Классы: `emcd-stat-strip`, `--row` / `--stack` / `--hero`, `--header`, `__header`, `__title`, `__trailing`, `__hero`, `__hero-label`, `__hero-value`, `__hero-divider`, `__stats`, `__stat`, `__label`, `__body`, `__value`, `__caption`, `__divider`.
+
+**03.12 (1:1 источников):** Stack по умолчанию — 3 ячейки одной валюты («Добыто за 20.09», «Прогноз на сегодня» ⓘ, итог «Сумма к выплате» за Divider); ⓘ — `stats[i].info` (текст тултипа, иконка сразу после подписи; Figma Show info, Off по умолчанию); Hero — без подписей под значениями (как App): `caption` в `layout="hero"` не выводится.
