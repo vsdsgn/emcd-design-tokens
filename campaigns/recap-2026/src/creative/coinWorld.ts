@@ -163,6 +163,31 @@ export class CoinWorld {
     this.uTo = this.shot.units ?? this.uCur.map(u => ({ p: u.p.clone().setY(-this.ASIC_H * u.s - 0.2), yaw: u.yaw, s: u.s * 0.7 }));
   }
 
+  /** Choreography export for the Cycles film on Stefan's Mac (film-src/coinworld): every formation in story order, same data as the realtime scene. */
+  exportChoreo(ids: string[]) {
+    if (!this.ready || !this.insight) return null;
+    const r = (n: number) => Math.round(n * 1e4) / 1e4, v = (x: THREE.Vector3) => [r(x.x), r(x.y), r(x.z)], qq = (x: THREE.Quaternion) => [r(x.x), r(x.y), r(x.z), r(x.w)];
+    const hidden = this.hidden().map(sl => [...v(sl.p), ...qq(sl.q), r(sl.s), sl.tint]);
+    const shots = ids.map(id => {
+      const sh = this.build(id);
+      return {
+        id, target: v(sh.target), cam: v(sh.cam), spin: !!sh.spin, plinth: sh.plinth ?? 0, heroUnit: !!sh.heroUnit,
+        hero: sh.hero ? { p: v(sh.hero.p), s: r(sh.hero.s) } : null,
+        // coins: [px,py,pz, qx,qy,qz,qw, scale, tint]  (tint 0 black · 1 chrome · 2 violet · 3 dim)
+        coins: sh.slots.map(sl => [...v(sl.p), ...qq(sl.q), r(sl.s), sl.tint]),
+        units: sh.units ? sh.units.map(u => [...v(u.p), r(u.yaw), r(u.s)]) : null,
+        props: (sh.props ?? []).map(pp => ({ name: pp.name, p: v(pp.p), s: r(pp.s), yaw: r(pp.yaw) })),
+      };
+    });
+    return {
+      version: 1, units: UNITS, coinsN: this.N, coinThickness: this.T, asicHeight: r(this.ASIC_H), fanOffset: v(this.fanOff),
+      order: Array.from(this.order, r), unitOrder: Array.from(this.uOrder, r), hiddenCoins: hidden,
+      hiddenUnits: this.hiddenUnits().map(u => [...v(u.p), r(u.yaw), r(u.s)]),
+      tints: TINTS.map(c => '#' + c.getHexString()), timing: { duration: this.opts.duration, stagger: 0.55, unitStaggerK: 0.8 },
+      shots,
+    };
+  }
+
   // ---------------- formations (deterministic, data-driven)
   private hidden(): Slot[] {
     const r = mulberry32(7);
