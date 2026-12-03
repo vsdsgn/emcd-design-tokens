@@ -48,3 +48,15 @@ Plus composition fixes:
 - **scale:** a large chip block in the foreground, and light columns with volume (glass rods lit from inside, with reflections).
 - **journey:** good direction. Make the traces 3D copper/chrome rails with highlights, and add a lit die at the vanishing point.
 Deliver: the 4 frames again plus a sheet with the reference `journey.jpg` / `genesis.jpg` next to each, and a 1-line self-check of the 5 points per frame.
+
+## THE reference (Stefan, 03.12, final): `ref-loops/`
+Stefan's reference is **`ref-loops/genesis.mp4`, `journey.mp4`, `scale.mp4`** (`ref_sheet.jpg`), not the e5c26b3 jpgs.
+In `genesis.mp4`, black coins orbit the ASIC in a ring, a big violet light pool washes the floor and the background, and depth of field is on.
+They were rendered by `ref-loops/asic_scenes.py`. **Reuse its rig exactly** (world, coin material, key/rim/rim2/strip/top
+area lights, fan point light, ring orbit, camera) as the base, at Mac quality (more spp, 720×1280).
+- **genesis = `ref-loops/genesis.mp4` remade at Mac quality** (same composition: three-quarter ASIC, coin ring orbiting, violet pool).
+  The current Mac genesis is "flat" (Stefan).
+- `journey` approved = the round-2 trace tunnel (`public/film-preview/style_journey.jpg`).
+- Round 3 of the stills: scale (big foreground chip, fill the lower half), consistency (calendar read: clearly lit active cells vs dark
+  missed, not a runway), dna (bring back big 3D hex characters 0–9 a–f as the helix, brighter chrome, not a generic DNA molecule).
+- PREVIEW: `genesis` loop (as the ref) + `genesis__journey` morph (dive through the fan into the tunnel), low spp, in `public/film-preview/`.
