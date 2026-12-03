@@ -6,7 +6,7 @@ const SKIP = /^(🗄|🧪|🔍|⚑|📖|📋|📐|---|━━)/u;
 const DEF = /^(Frame|Group|Rectangle|Ellipse|Vector|Line|Union|Subtract|Polygon|Text|Instance|Component)( \d+)?$/;
 // 30.11 (См. docs/LESSONS.md#l-044): мёртвые слои, оборванные описания, ссылки на слитые компоненты, цвет в Disabled.
 const MERGED = /Coin stack|Select compact|\bAmount\b(?! input)|— Coin\b|Counter\b/;
-const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {}, foreignVars: {}, foreignStyles: {} };
+const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {}, foreignVars: {}, foreignStyles: {}, noTruncate: {}, defaultNotM: [] };
 // 01.12 (См. docs/LESSONS.md#l-052): после переноса из legacy не должно остаться переменных чужих коллекций (Basic size, Color…) и текстовых стилей не DS; страница «Платформа» — системные значения без привязок.
 const DSC = new Set(['Theme', 'Brand', 'Platform', 'Viewport', 'Style', 'Primitives · Scale', 'Primitives · Color', 'Surface context']);
 const VCOL = {}; const vcol = async (id) => { if (!(id in VCOL)) { const v = await figma.variables.getVariableByIdAsync(id); const c = v && await figma.variables.getVariableCollectionByIdAsync(v.variableCollectionId); VCOL[id] = c ? c.name : ''; } return VCOL[id]; };
@@ -38,6 +38,10 @@ for (const p of figma.root.children) {
     }
     // мёртвый слой: скрыт без привязки во ВСЕХ вариантах набора (скрытие вариантом — норма)
     if (!skipDesc || /^_/.test(c.name)) { const st = {}; for (const v of (c.type === 'COMPONENT_SET' ? c.children : [c])) { const ownV = (n) => { let q = n.parent; while (q && q !== v) { if (q.type === 'INSTANCE') return false; q = q.parent; } return true; }; for (const n of v.findAll(ownV)) { const path = []; let q = n; while (q && q !== v) { path.unshift(q.name); q = q.parent; } const k = path.join('/'); const b = (n.componentPropertyReferences && n.componentPropertyReferences.visible) || (n.boundVariables && n.boundVariables.visible); const e = st[k] = st[k] || [0, 0]; if (b || n.visible) e[0]++; else e[1]++; } } const dead = Object.keys(st).filter(k => st[k][1] && !st[k][0]); if (dead.length) res.deadLayers[c.name] = dead.slice(0, 6).join(', '); }
+    // 03.12 (BUILD-RULES «Всё умещается»): текст компонента — с усечением «…» (одна строка или предел строк), иначе вылезает или переносится.
+    { let nt = 0; for (const n of c.findAll(own)) if (n.type === 'TEXT' && n.visible !== false && n.textTruncation !== 'ENDING') nt++; if (nt && !skipDesc) res.noTruncate[c.name] = nt; }
+    // 03.12: вариант по умолчанию — Size=M, если такое значение есть.
+    if (c.type === 'COMPONENT_SET' && !skipDesc) { const pd = c.componentPropertyDefinitions.Size; if (pd && pd.variantOptions.includes('M') && !/Size=M\b/.test(c.defaultVariant.name)) res.defaultNotM.push(c.name + ': ' + c.defaultVariant.name); }
     if (dn) res.defaultNames[c.name] = dn; if (rc) res.rawColor[c.name] = rc;
   }
 }
