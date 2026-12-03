@@ -2247,11 +2247,11 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-tsb__total { display: inline-flex; align-items: baseline; gap: var(--space-8, 8px); min-width: 0; flex: 0 1 auto; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 .emcd-tsb__label { color: var(--text-tertiary); }
 .emcd-tsb__value { flex: none; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; } /* число не усекается (Figma minWidth) */
-.emcd-tsb__statuses { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-20, 20px); min-width: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; } /* 03.12: в одну строку; лишнее — «+N» */
+.emcd-tsb__statuses { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-12, 12px); min-width: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; } /* 03.12: в одну строку; лишнее — «+N» */
 .emcd-tsb__more { flex: none; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
 .emcd-tsb__statuses > li { display: flex; min-width: 0; flex: 0 1 auto; }
 /* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-tsb__label { min-width: 0; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Figma maxWidth 120 */
+.emcd-tsb__label { min-width: 0; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Figma maxWidth 96 */
 
 /* Text block — 🟠 draft (Figma «🟠 Text block»: Size S · M × Order; 1:1 legacy DS Web baseTextComp / text with description). Заголовок text/primary, описание text/secondary, зазор 2.
    M — Label/LG 16 + Body/MD 14; S — Label/MD 14 + Body/SM 12. Order: Title first | Description first. */
