@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — Currency item по решению 03.12 (P2, шаг 3)
+- Figma: набор `Currency item` (`2964:358`) — Trailing Rate | Balance × Layout Row | Inline, 4 варианта, 1:1 по основному майнингу (Web App «Дашборд» / «Начисления и выплаты», App «Все счета», лента тикеров); изменение — Badge S с тоном по знаку. Борда v3 `2966:214`, стенд 560 в 12 дописан руками. Ворота: lint-lite 0, симметрия 4/4 (9 путей), свойства 5 × 4/4, `contracts:check` и api-diff — 0 ломающих.
+- Код: новые props только добавлены; без `layout` — прежний вид до major (NM-10). Claude DS — README / preview / style обновлены в репо, артефакт не синхронизирован («обнови Claude DS»).
+- Дальше по плану P2: Account widget (шаг 4), Transaction, Profile block, Fleet summary / Table summary bar, Stacked bar deprecated.
+
 ## 03.12 — Authorization widget по решению 03.12 (P2, шаг 1)
 - Figma: набор расширен (ключ прежний) — Container × Step × Switch × State, 36 вариантов = 18 пар из продуктов × Default / Error; слот Providers, 8 булевых; борда v3 пересобрана, стенды 560 с длинной почтой и паролем. Ворота: lint-lite 0, симметрия 36/36 (38 путей), свойства 36/36, `contracts:check` и api-diff — 0 ломающих.
 - Код: новые props только добавлены; прежний вид card — до major (NM-09). **Claude DS синхронизирован 03.12 (версия 107, `613c538`):** AuthorizationWidget README + preview, `bundle.css`, `bundle.js`, `index.d.ts`, индекс `lastChange`.

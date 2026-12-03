@@ -1672,7 +1672,7 @@ export interface AccountWidgetProps {
   onTransfer?: (e: unknown) => void;
   className?: string;
 }
-export interface CurrencyItemProps { coin?: string; name: ReactNode; value: ReactNode; className?: string }
+export interface CurrencyItemProps { coin?: string; name?: ReactNode; value: ReactNode; /** 03.12: тикер (по умолчанию coin в верхнем регистре) */ ticker?: ReactNode; /** rate — value + change; balance — value + caption */ trailing?: 'rate' | 'balance'; /** row | inline; без layout — прежний вид до major (NM-10) */ layout?: 'row' | 'inline'; showName?: boolean; /** Trailing=Balance: ≈ фиат */ caption?: ReactNode; /** Trailing=Rate: изменение «+1.02%» — Badge S, тон по знаку */ change?: ReactNode; changeTone?: 'neutral' | 'success' | 'danger'; className?: string }
 export interface ProfileBlockProps {
   login: ReactNode;
   initials?: string;

@@ -2170,6 +2170,23 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-currency-item__title { display: flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-currency-item__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
 .emcd-currency-item__value { font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 03.12 — Layout Row | Inline, Trailing Rate | Balance (основной майнинг). Без модификатора — прежний вид (NM-10). */
+.emcd-currency-item--row, .emcd-currency-item--inline { flex-direction: row; align-items: center; gap: var(--space-12, 12px); }
+.emcd-currency-item--row { display: flex; justify-content: space-between; min-width: var(--size-card-min, 280px); padding-block: var(--space-4, 4px); }
+.emcd-currency-item--inline { gap: var(--space-8, 8px); }
+.emcd-currency-item__lead { display: flex; align-items: center; gap: var(--space-12, 12px); min-width: 0; }
+.emcd-currency-item--row .emcd-currency-item__lead { flex: 1 1 auto; }
+.emcd-currency-item--inline .emcd-currency-item__lead { gap: var(--space-8, 8px); }
+.emcd-currency-item__text { display: flex; flex-direction: column; min-width: 0; }
+.emcd-currency-item--inline .emcd-currency-item__text { flex-direction: row; align-items: center; gap: var(--space-8, 8px); }
+.emcd-currency-item__ticker { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); color: var(--text-primary); }
+.emcd-currency-item--row .emcd-currency-item__name { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-secondary); }
+.emcd-currency-item--inline .emcd-currency-item__ticker { max-width: 96px; }
+.emcd-currency-item--inline .emcd-currency-item__name { max-width: 120px; font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-secondary); }
+.emcd-currency-item__trailing { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+.emcd-currency-item--inline .emcd-currency-item__trailing { flex-direction: row; align-items: center; gap: var(--space-8, 8px); }
+.emcd-currency-item--row .emcd-currency-item__value, .emcd-currency-item--inline .emcd-currency-item__value { font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-currency-item__caption { font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Cursor — 🟠 draft (Figma «🟠 Cursor»: Type Pointer · Arrow · Grabbed; 1:1 legacy DS Web «Cursor»). Компонент только для макетов Web; в коде — системные CSS-курсоры (цвета ОС, не токены).
    Pointer — кликабельная область (cursor: pointer); Arrow — обычная область (default); Grabbed — перетаскивание (grab — можно взять, grabbing — тянем). В App и Mobile web курсора нет (касание). */

@@ -1994,11 +1994,25 @@ export function AccountWidget({ type = 'main', label, info, amount, decimals, ro
     type === 'trading' && h('div', { className: 'emcd-account__footer' }, h(Button, { type: 'secondary', size: 'l', label: transferLabel, iconLeft: h(Icon, { name: 'exchange' }), onClick: onTransfer, className: 'emcd-btn--xl emcd-account__transfer' })));
 }
 
-/** Currency item (draft, виджет; 1:1 по составу Geometria «Currency Item») — курс или баланс одной монеты: монета (Coin XL 40) + название Label/LG, число Heading/XL; зазор 8. */
-export function CurrencyItem({ coin = 'btc', name, value, className, ...rest }) {
-  return h('div', { className: cx('emcd-currency-item', className), ...rest },
+/** Currency item (draft, виджет) — строка одной монеты (03.12, основной майнинг: Web App «Дашборд» / «Начисления и выплаты», App «Все счета», лента тикеров).
+ *  layout: row — строка списка (монета 32, тикер Label/LG + название Body/SM, справа value Label/LG и под ним изменение / ≈ фиат; min size/card/min) | inline — в одну строку (монета 24, зазор 8).
+ *  trailing: rate — value + change (Badge Subtle S, тон по знаку: + success, − danger, 0 neutral; changeTone — явно) | balance — value + caption (≈ фиат, text/secondary).
+ *  Без layout — прежний вид Geometria (монета 40, название, число Heading/XL) до следующего major (NM-10). */
+const CI_TONE = (c) => { const t = String(c ?? '').trim(); return /^[+]/.test(t) ? 'success' : /^[-−–]/.test(t) ? 'danger' : 'neutral'; };
+export function CurrencyItem({ coin = 'btc', name, value, ticker, caption, change, changeTone, trailing = 'rate', layout, showName = true, className, ...rest }) {
+  if (layout == null) return h('div', { className: cx('emcd-currency-item', className), ...rest },
     h('span', { className: 'emcd-currency-item__title' }, h(Coin, { coin, size: 'xl' }), h('span', { className: 'emcd-currency-item__name' }, name)),
     h('span', { className: 'emcd-currency-item__value' }, value));
+  const rate = trailing !== 'balance';
+  return h('div', { className: cx('emcd-currency-item', 'emcd-currency-item--' + (layout === 'inline' ? 'inline' : 'row'), className), 'data-trailing': rate ? 'rate' : 'balance', ...rest },
+    h('span', { className: 'emcd-currency-item__lead' }, h(Coin, { coin, size: layout === 'inline' ? 'm' : 'l' }),
+      h('span', { className: 'emcd-currency-item__text' },
+        h('span', { className: 'emcd-currency-item__ticker', title: typeof ticker === 'string' ? ticker : undefined }, ticker ?? String(coin).toUpperCase()),
+        showName && name != null && h('span', { className: 'emcd-currency-item__name', title: typeof name === 'string' ? name : undefined }, name))),
+    h('span', { className: 'emcd-currency-item__trailing' },
+      h('span', { className: 'emcd-currency-item__value' }, value),
+      rate ? change != null && h(Badge, { size: 's', tone: changeTone ?? CI_TONE(change), label: change, className: 'emcd-currency-item__change' })
+        : caption != null && h('span', { className: 'emcd-currency-item__caption' }, caption)));
 }
 
 /** Profile block (draft, виджет; 1:1 по составу Geometria «Profile block») — сводка профиля: Avatar XL + «Логин» (info) + логин Heading/XL; «Верификация личности» — Status M (verification: { tone, label });

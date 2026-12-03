@@ -24,11 +24,11 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1948,
+  "variants": 1951,
   "incompleteMatrix": 27,
   "propsNotBoundEverywhere": 25,
   "rawMinMax": 2,
-  "withRawValues": 104,
+  "withRawValues": 105,
   "withFocusRing": 25,
   "withHitArea": 21,
   "withSafeMargin": 22,
@@ -18270,64 +18270,98 @@
    "boards": [
     {
      "name": "Currency item — борда · шаблон v3",
-     "id": "2821:26783",
+     "id": "2966:214",
      "v3": true,
      "sections": [
+      "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
+      "10 · Доступность",
       "11 · Код и токены",
+      "12 · Локали и RTL",
       "— · Не собрано в этой версии"
      ]
     }
    ],
    "boardMissing": [
-    "01",
     "04",
     "05",
-    "07",
-    "08",
-    "09",
-    "10",
-    "12"
+    "07"
    ],
    "sets": [
     {
      "name": "Currency item",
-     "id": "2745:61259",
-     "type": "COMPONENT",
+     "id": "2964:358",
+     "type": "SET",
      "status": "draft",
-     "descLen": 561,
+     "descLen": 1493,
      "descHeads": [
       "Status:",
       "Level:",
       "Источник:",
       "Когда использовать:",
-      "Когда нет:"
+      "Когда нет:",
+      "Правила:",
+      "A11y:"
      ],
      "inBoard": false,
-     "axes": {},
-     "variants": 1,
-     "full": 1,
+     "axes": {
+      "Trailing": [
+       "Rate",
+       "Balance"
+      ],
+      "Layout": [
+       "Row",
+       "Inline"
+      ]
+     },
+     "defaultVariant": {
+      "Trailing": "Rate",
+      "Layout": "Row"
+     },
+     "variants": 4,
+     "full": 4,
      "props": [
       {
        "name": "Name",
        "type": "TEXT",
        "def": "Bitcoin",
-       "bound": 1
+       "bound": 4
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "20 961.10",
-       "bound": 1
+       "bound": 4
+      },
+      {
+       "name": "Ticker",
+       "type": "TEXT",
+       "def": "BTC",
+       "bound": 4
+      },
+      {
+       "name": "Show name",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 4
+      },
+      {
+       "name": "Caption",
+       "type": "TEXT",
+       "def": "≈ $ 1 254.30",
+       "bound": 4
       }
      ],
      "nested": {
-      "Avatar": 1
+      "Avatar": 4,
+      "Badge": 4
      },
      "minmax": [
-      "maxw=240 size/chart-metric/max"
+      "minw=280 size/card/min"
      ],
      "layers": {
       "ring": 0,
@@ -18336,33 +18370,62 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 0,
-     "raw": [],
+     "rawCount": 2,
+     "raw": [
+      "(root):w=343"
+     ],
      "tokens": {
       "(root)": [
+       "gap:space/12",
        "gap:space/8",
-       "maxw:size/chart-metric/max"
+       "minw:size/card/min",
+       "p:space/4"
       ],
-      "title": [
+      "lead": [
+       "gap:space/12",
        "gap:space/8"
       ],
-      "coin": [
-       "h:size/media/lg",
-       "w:size/media/lg"
+      "text": [
+       "gap:space/8"
       ],
-      "name": [
+      "title": [
        "f:text/primary",
        "fontFamily:font/family/text",
        "fontSize:type/label/lg/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/lg/line-height"
       ],
+      "name": [
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
+      ],
+      "trailing": [
+       "gap:space/8"
+      ],
       "value": [
        "f:text/primary",
-       "fontFamily:font/family/display",
-       "fontSize:type/heading/xl/size",
-       "fontWeight:font-weight/bold",
-       "lineHeight:type/heading/xl/line-height"
+       "fontFamily:font/family/text",
+       "fontSize:type/label/lg/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/lg/line-height"
+      ],
+      "caption": [
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
+      ],
+      "change": [
+       "f:status/success/subtle",
+       "gap:space/4",
+       "h:size/badge-height/sm",
+       "maxw:size/badge/max",
+       "p:space/8",
+       "r:radius/control-xs"
       ]
      },
      "statusFirstLine": true
