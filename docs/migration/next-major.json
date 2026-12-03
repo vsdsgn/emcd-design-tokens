@@ -25,6 +25,9 @@
       "api": ["Button.size", "DsButton.size", ".emcd-btn--xl"] },
     { "id": "NM-08", "title": "Всё умещается: одна строка «…» / line-clamp вместо переноса (сейчас — по согласию, класс emcd-fit)",
       "contract": [],
-      "api": [".emcd-fit"] }
+      "api": [".emcd-fit"] },
+    { "id": "NM-09", "title": "Authorization widget: прежний вид card (Tabs, сброс по type) = Figma 03.12",
+      "contract": [],
+      "api": [] }
   ]
 }

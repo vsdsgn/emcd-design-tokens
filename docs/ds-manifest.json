@@ -24,10 +24,10 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1915,
-  "incompleteMatrix": 26,
-  "propsNotBoundEverywhere": 26,
-  "rawMinMax": 1,
+  "variants": 1948,
+  "incompleteMatrix": 27,
+  "propsNotBoundEverywhere": 25,
+  "rawMinMax": 2,
   "withRawValues": 104,
   "withFocusRing": 25,
   "withHitArea": 21,
@@ -18556,13 +18556,17 @@
    "boards": [
     {
      "name": "Authorization widget — борда · шаблон v3",
-     "id": "2915:23744",
+     "id": "2957:21149",
      "v3": true,
      "sections": [
+      "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Варианты облика",
+      "04 · Состояния",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
+      "10 · Доступность",
       "11 · Код и токены",
       "12 · Локали и RTL",
       "— · Не собрано в этой версии"
@@ -18570,12 +18574,8 @@
     }
    ],
    "boardMissing": [
-    "01",
     "05",
-    "07",
-    "08",
-    "09",
-    "10"
+    "07"
    ],
    "sets": [
     {
@@ -18583,53 +18583,123 @@
      "id": "2764:2339",
      "type": "SET",
      "status": "draft",
-     "descLen": 1109,
+     "descLen": 3098,
      "descHeads": [
       "Status:",
       "Level:",
-      "Источник:",
-      "Type:",
+      "Источник (03.",
+      "Container:",
+      "Step:",
+      "State:",
+      "Свойства:",
       "Когда использовать:",
       "Когда нет:",
+      "Правила:",
+      "A11y:",
       "Отличия от legacy:"
      ],
      "inBoard": false,
      "axes": {
-      "Type": [
+      "Container": [
+       "Card",
+       "Panel",
+       "Screen",
+       "Bare"
+      ],
+      "Step": [
        "Sign in",
        "Registration",
-       "Reset password"
+       "Activation",
+       "Reset request",
+       "New password",
+       "Code",
+       "Welcome"
+      ],
+      "Switch": [
+       "Tabs",
+       "None",
+       "Link"
+      ],
+      "State": [
+       "Default",
+       "Error"
       ]
      },
      "defaultVariant": {
-      "Type": "Sign in"
+      "Container": "Card",
+      "Step": "Sign in",
+      "Switch": "Tabs",
+      "State": "Default"
      },
-     "variants": 3,
-     "full": 3,
+     "variants": 36,
+     "full": 168,
      "props": [
       {
-       "name": "Show external login",
+       "name": "Show providers",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 2
+       "bound": 36
       },
       {
        "name": "Show resend",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 1
+       "bound": 36
+      },
+      {
+       "name": "Show forgot",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 36
+      },
+      {
+       "name": "Show promo code",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 36
+      },
+      {
+       "name": "Show legal note",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 36
+      },
+      {
+       "name": "Show support link",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 36
+      },
+      {
+       "name": "Show org ID",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 36
+      },
+      {
+       "name": "Show paste",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 36
+      },
+      {
+       "name": "Providers",
+       "type": "SLOT",
+       "bound": 36
       }
      ],
      "nested": {
-      "Segmented": 2,
-      "Input": 3,
-      "Password field": 3,
-      "Button": 7,
-      "Divider": 2,
-      "Icon button": 1
+      "Icon button": 72,
+      "Segmented": 36,
+      "Button": 288,
+      "Input": 108,
+      "Password field": 72,
+      "Code input": 36,
+      "Divider": 27
      },
      "minmax": [
-      "minw=280 size/card/min"
+      "minw=280 size/card/min",
+      "minh=812 RAW"
      ],
      "layers": {
       "ring": 0,
@@ -18638,75 +18708,26 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 3,
+     "rawCount": 34,
      "raw": [
-      "(root):w=436"
+      "(root):w=480",
+      "(root):w=585",
+      "(root):w=375"
      ],
      "tokens": {
       "(root)": [
+       "f:surface/level-0",
        "f:surface/level-1",
        "gap:space/32",
-       "gap:space/56",
        "minw:size/card/min",
+       "p:space/16",
+       "p:space/32",
        "p:space/48",
+       "p:space/64",
        "r:radius/sm",
        "s:border/subtle",
-       "sw:border/width/default"
-      ],
-      "form": [
-       "gap:space/32"
-      ],
-      "tabs": [
-       "f:control/segment-track",
-       "gap:space/2",
-       "p:space/4",
-       "r:radius/lg"
-      ],
-      "fields": [
-       "gap:space/32"
-      ],
-      "phone": [
-       "minw:size/field/min"
-      ],
-      "password": [
-       "gap:space/10",
-       "minw:size/field/min"
-      ],
-      "actions": [
-       "gap:space/16"
-      ],
-      "submit": [
-       "f:action/primary/default",
-       "gap:space/4",
-       "h:control/height/lg",
-       "minw:size/button/min",
-       "p:space/12",
-       "r:radius/control"
-      ],
-      "alternative": [
-       "gap:space/16"
-      ],
-      "divider": [
-       "gap:space/12"
-      ],
-      "external login": [
-       "f:action/tertiary/default",
-       "gap:space/4",
-       "h:control/height/lg",
-       "minw:size/button/min",
-       "p:space/12",
-       "r:radius/control",
-       "s:control/border/default",
-       "sw:border/width/default"
-      ],
-      "forgot": [
-       "gap:space/4",
-       "minw:size/button/min",
-       "r:radius/control-xs"
-      ],
-      "password confirm": [
-       "gap:space/10",
-       "minw:size/field/min"
+       "sw:border/width/default",
+       "w:size/modal/sm"
       ],
       "back": [
        "f:action/tertiary/default",
@@ -18717,15 +18738,30 @@
        "sw:border/width/default",
        "w:control/height/md"
       ],
+      "close": [
+       "f:action/tertiary/default",
+       "gap:space/6",
+       "h:control/height/md",
+       "r:radius/control",
+       "s:control/border/default",
+       "sw:border/width/default",
+       "w:control/height/md"
+      ],
       "header": [
-       "gap:space/16"
+       "gap:space/8"
+      ],
+      "tabs": [
+       "f:control/segment-track",
+       "gap:space/2",
+       "p:space/4",
+       "r:radius/lg"
       ],
       "title": [
        "f:text/primary",
        "fontFamily:font/family/display",
-       "fontSize:type/heading/xl/size",
+       "fontSize:type/display/md/size",
        "fontWeight:font-weight/bold",
-       "lineHeight:type/heading/xl/line-height"
+       "lineHeight:type/display/md/line-height"
       ],
       "description": [
        "f:text/tertiary",
@@ -18734,13 +18770,118 @@
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/lg/line-height"
       ],
-      "email": [
+      "switch": [
+       "gap:space/4"
+      ],
+      "switch text": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
+      ],
+      "switch link": [
+       "gap:space/4",
+       "minw:size/button/min",
+       "r:radius/xs"
+      ],
+      "form": [
+       "gap:space/24"
+      ],
+      "org id": [
        "minw:size/field/min"
+      ],
+      "identifier": [
+       "minw:size/field/min"
+      ],
+      "nickname": [
+       "minw:size/field/min"
+      ],
+      "password": [
+       "gap:space/10",
+       "minw:size/field/min"
+      ],
+      "password confirm": [
+       "gap:space/10",
+       "minw:size/field/min"
+      ],
+      "code": [
+       "gap:space/12",
+       "maxw:size/code-input/max"
+      ],
+      "links": [
+       "gap:space/16"
+      ],
+      "forgot": [
+       "gap:space/4",
+       "minw:size/button/min",
+       "r:radius/xs"
+      ],
+      "promo code": [
+       "gap:space/4",
+       "minw:size/button/min",
+       "r:radius/xs"
+      ],
+      "paste": [
+       "gap:space/4",
+       "minw:size/button/min",
+       "r:radius/xs"
+      ],
+      "error": [
+       "f:text/danger",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
+      ],
+      "actions": [
+       "gap:space/12"
+      ],
+      "submit": [
+       "f:action/primary/default",
+       "gap:space/4",
+       "h:control/height/lg",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control"
       ],
       "resend": [
        "gap:space/4",
        "minw:size/button/min",
-       "r:radius/control-xs"
+       "r:radius/xs"
+      ],
+      "Providers": [
+       "gap:space/12"
+      ],
+      "or": [
+       "gap:space/12"
+      ],
+      "provider": [
+       "f:action/tertiary/default",
+       "gap:space/4",
+       "h:control/height/lg",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control",
+       "s:control/border/default",
+       "sw:border/width/default"
+      ],
+      "footer": [
+       "gap:space/8"
+      ],
+      "legal": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
+      ],
+      "support": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
       ]
      },
      "statusFirstLine": true

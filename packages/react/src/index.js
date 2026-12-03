@@ -2019,42 +2019,108 @@ export function ProfileBlock({ login, initials, avatarSrc, showInfo = true, info
       trailing: h(IconButton, { type: 'link', size: 's', label: copyLabel, icon: h(Icon, { name: 'copy' }), onClick: onCopy }) }));
 }
 
-/** Authorization widget (draft, виджет; Figma «Authorization widget», 1:1 по составу Geometria «AuthorizationWidget») — вход, регистрация и сброс пароля в Web, карточка по центру экрана.
- *  type: sign-in | registration | reset-password (управляемый: type + onTypeChange, или defaultType). Sign in · Registration — Segmented L «Вход / Регистрация», Input L (телефон),
- *  Password field L (Registration — с требованиями + подтверждение), Button Primary L; showExternalLogin — Divider «Или» + Button Tertiary L (внешний сервис; логотип не в DS).
- *  Sign in — Button Text «Забыли пароль?» (onForgot + переход на reset-password через onTypeChange). Reset password — Icon button «назад» (onBack + переход на sign-in), Heading/XL + Body/LG,
- *  Input L (почта), Button Primary L; showResend — Button Text «Отправить письмо снова». Поля без подписи — плейсхолдер и aria-label; свои props полей — phoneProps / passwordProps / confirmProps / emailProps.
- *  Карточка surface/level-1 + border/subtle, radius/sm, поля 48, зазор 56 (Reset — 32); форма и поля — 32, действия — 16. onSubmit(e, type) — submit формы (preventDefault внутри). */
-export function AuthorizationWidget({ type, defaultType = 'sign-in', onTypeChange, showExternalLogin = true, showResend = false, onSubmit, submitLabel,
+/** Authorization widget (draft, виджет; Figma «Authorization widget», 03.12 — оси Container × Step × Switch × State, 1:1 по составу продуктов: Web App, App, WL B2C / B2B,
+ *  Geometria Web / App, Мониторинг, Mining US). Прежний API (type / defaultType / onTypeChange, showExternalLogin, phone / email поля, карточка 436) работает как раньше —
+ *  новые props только добавлены (L-081); ломающее — в docs/migration/next-major.md (NM-AW-*).
+ *  container: card (карточка, по умолчанию) | panel (правая панель split 585, без фона) | screen (полный экран 375, кнопка внизу) | bare (только содержимое — тело Modal / Sheet).
+ *  step: welcome | sign-in | registration | activation | reset-request | new-password | code (управляемый: step + onStepChange; type / onTypeChange — прежние имена, reset-password = reset-request).
+ *  switch: tabs (Segmented вверху; по умолчанию) | link («Еще нет аккаунта? Создайте») | none — только на шагах sign-in и registration.
+ *  state: default | error — error (текст) — общая ошибка над кнопкой (role=alert); ошибки полей — через phoneProps / emailProps / passwordProps … (state, error).
+ *  providers: [{ id, label, icon, onClick }] — слот Providers (порядок задаёт продукт; Divider «или» — providersDivider); без него — прежняя кнопка externalLabel.
+ *  Булевы как в Figma: showProviders (= showExternalLogin), showForgot, showPromoCode, showLegalNote, showSupportLink, showOrgId, showPaste, showResend. */
+const AUTH_TITLE = { welcome: 'Привет, майнер', 'sign-in': 'Войти в аккаунт', registration: 'Создание аккаунта', activation: 'Активация аккаунта', 'reset-request': 'Восстановление пароля', 'new-password': 'Введите новый пароль', code: 'Введите код из Google Authenticator' };
+const AUTH_DESC = { welcome: 'Создай аккаунт или авторизуйся', activation: 'Проверьте данные и придумайте пароль для входа', 'reset-request': 'Введите ваш адрес почты, на который мы отправим ссылку для сброса пароля', code: 'Чтобы войти в систему' };
+const AUTH_SUBMIT = { 'sign-in': 'Войти', registration: 'Создать аккаунт', activation: 'Продолжить', 'reset-request': 'Сбросить пароль', 'new-password': 'Изменить пароль', code: 'Подтвердить' };
+const authStep = (s) => (s === 'reset-password' ? 'reset-request' : s);
+export function AuthorizationWidget({ container = 'card', step, defaultStep, onStepChange, switch: switchMode = 'tabs', state = 'default', error,
+  type, defaultType = 'sign-in', onTypeChange, showProviders, showExternalLogin = true, providers, providersDivider = 'или',
+  showForgot = true, showPromoCode = true, promoLabel = 'Есть промокод?', onPromoCode, showLegalNote = true, legalNote, showSupportLink = true,
+  supportNote = 'Чтобы зарегистрироваться или восстановить пароль, напишите в поддержку', showOrgId = true, orgIdProps, nicknameProps, identifier,
+  showPaste = true, pasteLabel = 'Вставить код', onPaste, codeLength = 6, codeProps, closeLabel = 'Закрыть', onClose,
+  switchText, switchLinkLabel, onSwitch,
+  onSubmit, submitLabel,
   signInLabel = 'Вход', registrationLabel = 'Регистрация', tabsLabel = 'Вход или регистрация',
   phonePlaceholder = 'Ваш номер телефона', passwordPlaceholder = 'Пароль', confirmPlaceholder = 'Подтверждение пароля', emailPlaceholder = 'Электронная почта',
   phoneProps, passwordProps, confirmProps, emailProps, requirements,
   dividerLabel = 'Или', externalLabel = 'Продолжить через Госуслуги', onExternalLogin, forgotLabel = 'Забыли пароль?', onForgot,
   title = 'Восстановление пароля', description = 'Введите ваш адрес почты, на который мы отправим ссылку для сброса пароля', backLabel = 'Назад', onBack,
-  resendLabel = 'Отправить письмо снова', onResend, className, ...rest }) {
-  const [cur, setCur] = useControllable(type, defaultType, onTypeChange);
-  const reset = cur === 'reset-password';
+  showResend = false, resendLabel = 'Отправить письмо снова', onResend, className, ...rest }) {
+  // прежние умолчания title / description / resendLabel — тексты сброса; на других шагах — тексты шага (L-081: умолчания props не меняем)
+  const OLD = { title: 'Восстановление пароля', description: 'Введите ваш адрес почты, на который мы отправим ссылку для сброса пароля', resend: 'Отправить письмо снова' };
+  const [raw, setRaw] = useControllable(step ?? type, defaultStep ?? defaultType, (v, e) => { if (onStepChange) onStepChange(v, e); if (onTypeChange) onTypeChange(v === 'reset-request' ? 'reset-password' : v, e); });
+  const cur = authStep(raw);
+  const setCur = (v, e) => setRaw(v, e);
+  const legacyApi = step === undefined && defaultStep === undefined && !onStepChange; // прежний API: onSubmit / onTypeChange получают reset-password
+  const card = container === 'card';
+  const reset = cur === 'reset-request';
   const reg = cur === 'registration';
-  const submit = submitLabel ?? (reset ? 'Сбросить пароль' : reg ? 'Создать аккаунт' : 'Войти');
+  const entry = cur === 'sign-in' || reg;
+  const sw = entry ? switchMode : 'none';
+  const b2b = card && cur === 'sign-in' && sw === 'none';
+  const legacy = card && entry && sw === 'tabs'; // прежний вид Sign in / Registration — порядок и состав как до 03.12
+  const provOn = (showProviders ?? showExternalLogin) && (entry || cur === 'welcome') && !b2b;
+  const idKind = identifier ?? (legacy ? 'phone' : 'email');
+  const submit = submitLabel ?? AUTH_SUBMIT[cur];
   const field = (placeholder, inputType, autoComplete, extra) => h(Input, { size: 'l', placeholder, 'aria-label': placeholder, type: inputType, autoComplete, ...extra });
   const pass = (placeholder, req, extra) => h(PasswordField, { size: 'l', label: null, placeholder, 'aria-label': placeholder, showRequirements: req, requirements, ...extra });
-  const actions = [h(Button, { key: 's', type: 'primary', size: 'l', htmlType: 'submit', label: submit, className: 'emcd-btn--xl emcd-auth__wide' })];
-  if (!reset && showExternalLogin) actions.push(h('div', { key: 'a', className: 'emcd-auth__alt' }, h(Divider, { label: true, labelText: dividerLabel }),
-    h(Button, { type: 'tertiary', size: 'l', label: externalLabel, onClick: onExternalLogin, className: 'emcd-btn--xl emcd-auth__wide' })));
-  if (cur === 'sign-in') actions.push(h(Button, { key: 'f', type: 'link', size: 'l', className: 'emcd-btn--xl', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur('reset-password', e); } }));
-  if (reset && showResend) actions.push(h(Button, { key: 'r', type: 'link', size: 'l', className: 'emcd-btn--xl', label: resendLabel, onClick: onResend }));
-  return h('form', { className: cx('emcd-auth', reset && 'emcd-auth--reset', className), noValidate: true, onSubmit: (e) => { e.preventDefault(); if (onSubmit) onSubmit(e, cur); }, ...rest },
-    reset ? [
-      h(IconButton, { key: 'b', type: 'tertiary', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: (e) => { if (onBack) onBack(e); setCur('sign-in', e); }, className: 'emcd-auth__back' }),
-      h('div', { key: 'h', className: 'emcd-auth__header' }, h('h2', { className: 'emcd-auth__title' }, title), description && h('p', { className: 'emcd-auth__desc' }, description)),
-      h('div', { key: 'e', className: 'emcd-auth__fields' }, field(emailPlaceholder, 'email', 'email', emailProps)),
-    ] : h('div', { className: 'emcd-auth__form' },
-      h(Segmented, { size: 'l', block: true, label: tabsLabel, value: reg ? 'registration' : 'sign-in', onChange: (v, e) => setCur(v, e),
-        items: [{ value: 'sign-in', label: signInLabel }, { value: 'registration', label: registrationLabel }] }),
-      h('div', { className: 'emcd-auth__fields' }, field(phonePlaceholder, 'tel', 'tel', phoneProps),
-        pass(passwordPlaceholder, reg, { autoComplete: reg ? 'new-password' : 'current-password', ...passwordProps }),
-        reg && pass(confirmPlaceholder, false, { autoComplete: 'new-password', ...confirmProps }))),
-    h('div', { className: 'emcd-auth__actions' }, actions));
+  const providerList = provOn && (providers
+    ? providers.map((p, i) => (p === 'divider' ? h(Divider, { key: 'd' + i, label: true, labelText: providersDivider })
+      : h(Button, { key: p.id ?? i, type: 'tertiary', size: 'l', label: p.label, iconLeft: p.icon, onClick: p.onClick, className: 'emcd-btn--xl emcd-auth__wide' })))
+    : [h(Divider, { key: 'd', label: true, labelText: dividerLabel }), h(Button, { key: 'x', type: 'tertiary', size: 'l', label: externalLabel, onClick: onExternalLogin, className: 'emcd-btn--xl emcd-auth__wide' })]);
+  const forgot = cur === 'sign-in' && !b2b && showForgot && h(Button, { key: 'f', type: 'link', size: 'l', className: 'emcd-btn--xl', label: forgotLabel, onClick: (e) => { if (onForgot) onForgot(e); setCur(legacyApi ? 'reset-password' : 'reset-request', e); } });
+  const back = (reset || cur === 'new-password' || (cur === 'code' && container === 'screen'))
+    && h(IconButton, { key: 'b', type: 'tertiary', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: (e) => { if (onBack) onBack(e); if (reset) setCur('sign-in', e); }, className: 'emcd-auth__back' });
+  const close = cur === 'code' && card && h(IconButton, { key: 'c', type: 'tertiary', size: 'm', label: closeLabel, icon: h(Icon, { name: 'close' }), onClick: onClose, className: 'emcd-auth__close' });
+  const titleText = title !== OLD.title ? title : AUTH_TITLE[cur];
+  const descText = description !== OLD.description ? description : AUTH_DESC[cur];
+  const showTitle = cur === 'welcome' || !(entry && (sw === 'tabs' || b2b));
+  const header = [
+    entry && sw === 'tabs' && h(Segmented, { key: 't', size: 'l', block: true, label: tabsLabel, value: reg ? 'registration' : 'sign-in', onChange: (v, e) => setCur(v, e),
+      items: [{ value: 'sign-in', label: signInLabel }, { value: 'registration', label: registrationLabel }] }),
+    showTitle && h('h2', { key: 'h', className: 'emcd-auth__title' }, titleText),
+    showTitle && descText && !entry && h('p', { key: 'p', className: 'emcd-auth__desc' }, descText),
+    sw === 'link' && h('p', { key: 'l', className: 'emcd-auth__switch' }, h('span', { className: 'emcd-auth__switch-text' }, switchText ?? (reg ? 'Уже есть аккаунт?' : 'Еще нет аккаунта?')),
+      h(Button, { type: 'link', size: 'm', label: switchLinkLabel ?? (reg ? 'Войти' : (container === 'screen' ? 'Создать' : 'Создайте')), onClick: (e) => { if (onSwitch) onSwitch(e); setCur(reg ? 'sign-in' : 'registration', e); } })),
+  ].filter(Boolean);
+  const idField = idKind === 'phone' ? field(phonePlaceholder, 'tel', 'tel', phoneProps) : field(emailPlaceholder, idKind === 'email' ? 'email' : 'text', idKind === 'email' ? 'email' : 'username', emailProps);
+  const links = [
+    !card && forgot,
+    reg && !card && showPromoCode && h(Button, { key: 'p', type: 'link', size: 'm', label: promoLabel, onClick: onPromoCode }),
+    cur === 'code' && showPaste && h(Button, { key: 'v', type: 'link', size: 'm', label: pasteLabel, onClick: onPaste }),
+  ].filter(Boolean);
+  const fields = [
+    (b2b || cur === 'activation') && showOrgId && h(Input, { key: 'o', size: 'l', label: 'ID организации', hint: 'Понадобится для входа, если у вас несколько организаций', ...orgIdProps }),
+    (entry || cur === 'activation' || reset) && h(React.Fragment, { key: 'i' }, idField),
+    cur === 'activation' && h(Input, { key: 'n', size: 'l', label: 'Никнейм сотрудника', ...nicknameProps }),
+    (entry || cur === 'activation' || cur === 'new-password') && h(React.Fragment, { key: 'w' }, pass(passwordPlaceholder, reg || cur === 'new-password', { autoComplete: cur === 'sign-in' ? 'current-password' : 'new-password', ...passwordProps })),
+    ((reg && card) || cur === 'activation' || cur === 'new-password') && h(React.Fragment, { key: 'c' }, pass(confirmPlaceholder, false, { autoComplete: 'new-password', ...confirmProps })),
+    cur === 'code' && h('input', { key: 'k', className: 'emcd-auth__code', inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: codeLength, size: codeLength, 'aria-label': titleText, 'aria-invalid': state === 'error' || undefined, ...codeProps }),
+    links.length > 0 && h('div', { key: 'x', className: 'emcd-auth__links' }, links),
+  ].filter(Boolean);
+  const actions = cur !== 'welcome' && [
+    h(Button, { key: 's', type: 'primary', size: 'l', htmlType: 'submit', label: submit, className: 'emcd-btn--xl emcd-auth__wide' }),
+    card && entry && providerList && h('div', { key: 'a', className: 'emcd-auth__alt' }, providerList),
+    card && forgot,
+    (reset || cur === 'code') && showResend && h(Button, { key: 'r', type: 'link', size: 'l', className: 'emcd-btn--xl', label: resendLabel !== OLD.resend ? resendLabel : (cur === 'code' ? 'Запросить код повторно' : OLD.resend), onClick: onResend }),
+  ].filter(Boolean);
+  const legal = (cur === 'welcome' || reg) && showLegalNote && (legalNote ?? (card ? null : (cur === 'welcome' ? 'При создании аккаунта ты соглашаешься с условиями использования' : 'При создании аккаунта вы соглашаетесь с условиями использования, условиями оказания услуг и порядком начисления вознаграждения')));
+  const support = b2b && showSupportLink && supportNote;
+  if (legacy) {
+    return h('form', { className: cx('emcd-auth', 'emcd-auth--card', className), 'data-state': state, noValidate: true, onSubmit: (e) => { e.preventDefault(); if (onSubmit) onSubmit(e, raw); }, ...rest },
+      h('div', { className: 'emcd-auth__form' }, header, h('div', { className: 'emcd-auth__fields' }, fields)),
+      state === 'error' && error && h('p', { className: 'emcd-auth__error', role: 'alert' }, error),
+      h('div', { className: 'emcd-auth__actions' }, actions),
+      legal && h('p', { className: 'emcd-auth__legal' }, legal));
+  }
+  const keepOld = card && reset && legacyApi; // прежний сброс (type / defaultType): без data-step — прежние зазоры и Heading/XL (NM-09)
+  return h('form', { className: cx('emcd-auth', 'emcd-auth--' + container, reset && 'emcd-auth--reset', className), 'data-step': keepOld ? undefined : cur, 'data-state': state, noValidate: true, onSubmit: (e) => { e.preventDefault(); if (onSubmit) onSubmit(e, raw); }, ...rest },
+    (back || close) && h('div', { className: 'emcd-auth__nav' }, back, close),
+    header.length > 0 && h('div', { className: 'emcd-auth__header' }, header),
+    fields.length > 0 && h('div', { className: 'emcd-auth__fields' }, fields),
+    state === 'error' && error && h('p', { className: 'emcd-auth__error', role: 'alert' }, error),
+    actions && h('div', { className: 'emcd-auth__actions' }, actions),
+    !card && providerList && h('div', { className: 'emcd-auth__providers' }, providerList),
+    (legal || support) && h('div', { className: 'emcd-auth__footer' }, legal && h('p', { className: 'emcd-auth__legal' }, legal), support && h('p', { className: 'emcd-auth__support' }, support)));
 }
 
 /** Table summary bar (draft, виджет; Мониторинг «Главная», 1:1 по составу 02.12) — итог под таблицей: слева label (Label/MD text/tertiary) + total, справа статусы — Legend item

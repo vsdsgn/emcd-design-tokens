@@ -1736,8 +1736,52 @@ export interface AuthorizationWidgetProps {
   onBack?: (e: unknown) => void;
   resendLabel?: ReactNode;
   onResend?: (e: unknown) => void;
+  /** 03.12 (добавлено, L-081): Container — card (по умолчанию) | panel (split 585) | screen (полный экран 375) | bare (тело Modal / Sheet). */
+  container?: AuthorizationWidgetContainer;
+  /** Шаг (управляемый: step + onStepChange; без него — defaultStep, затем type / defaultType). */
+  step?: AuthorizationWidgetStep;
+  defaultStep?: AuthorizationWidgetStep;
+  onStepChange?: (step: AuthorizationWidgetStep, e?: unknown) => void;
+  /** Переход вход ↔ регистрация (только sign-in, registration): tabs (по умолчанию) | link | none. */
+  switch?: AuthorizationWidgetSwitch;
+  /** default | error — error: общий текст над кнопкой (role=alert). Ошибки полей — через *Props (state, error). */
+  state?: 'default' | 'error';
+  error?: ReactNode;
+  /** Слот Providers: кнопки входа через сервисы и 'divider' («или»); порядок задаёт продукт. Без него — прежняя кнопка externalLabel. */
+  providers?: Array<AuthorizationWidgetProvider | 'divider'>;
+  providersDivider?: ReactNode;
+  /** = showExternalLogin (прежнее имя остаётся). */
+  showProviders?: boolean;
+  showForgot?: boolean;
+  showPromoCode?: boolean;
+  promoLabel?: ReactNode;
+  onPromoCode?: (e: unknown) => void;
+  showLegalNote?: boolean;
+  /** Сноска с условиями; в card — только если передана (прежний вид без сноски). */
+  legalNote?: ReactNode;
+  showSupportLink?: boolean;
+  supportNote?: ReactNode;
+  showOrgId?: boolean;
+  orgIdProps?: Partial<InputProps>;
+  nicknameProps?: Partial<InputProps>;
+  /** Поле входа: phone (прежний card + tabs) | email (остальные) | email-or-phone. */
+  identifier?: 'email' | 'phone' | 'email-or-phone';
+  showPaste?: boolean;
+  pasteLabel?: ReactNode;
+  onPaste?: (e: unknown) => void;
+  codeLength?: 4 | 6;
+  codeProps?: Record<string, unknown>;
+  closeLabel?: string;
+  onClose?: (e: unknown) => void;
+  switchText?: ReactNode;
+  switchLinkLabel?: ReactNode;
+  onSwitch?: (e: unknown) => void;
   className?: string;
 }
+export type AuthorizationWidgetContainer = 'card' | 'panel' | 'screen' | 'bare';
+export type AuthorizationWidgetStep = 'welcome' | 'sign-in' | 'registration' | 'activation' | 'reset-request' | 'new-password' | 'code';
+export type AuthorizationWidgetSwitch = 'tabs' | 'link' | 'none';
+export interface AuthorizationWidgetProvider { id?: string; label: ReactNode; icon?: ReactNode; onClick?: (e: unknown) => void; }
 export type FleetStatusTone = 'danger' | 'warning' | 'success' | 'neutral';
 /** Table summary bar (draft, виджет) — итог под таблицей: «Всего устройств 120» + статусы со счётчиками (Legend item, маркер Bar статусного цвета). */
 export interface TableSummaryBarProps {

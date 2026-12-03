@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — Authorization widget по решению 03.12 (P2, шаг 1)
+- Figma: набор расширен (ключ прежний) — Container × Step × Switch × State, 36 вариантов = 18 пар из продуктов × Default / Error; слот Providers, 8 булевых; борда v3 пересобрана, стенды 560 с длинной почтой и паролем. Ворота: lint-lite 0, симметрия 36/36 (38 путей), свойства 36/36, `contracts:check` и api-diff — 0 ломающих.
+- Код: новые props только добавлены; прежний вид card — до major (NM-09). Claude DS: preview и README компонента обновлены в репо — синхронизация артефакта по «обнови Claude DS».
+- Дальше по плану P2: Stat strip (шаг 2), Currency item, Account widget, Transaction, Profile block, Fleet summary / Table summary bar, Stacked bar deprecated.
+
 ## 03.12 — мягкая миграция кода: ломающее → «следующий major» (L-081)
 
 - Код пакетов и Claude DS вернул прежний API (умолчания, имена Spinner, Button `xl` 56, перенос текста); всё ломающее — очередь `docs/migration/next-major.md` / `.json` (NM-01…NM-08), в разработке — предупреждение `[EMCD DS next-major]`. «Всё умещается» — по согласию, класс `emcd-fit`. Ворота: `npm run api-diff` (снимок `docs/migration/api-snapshot.json` ← 0e32f3f^; в `contracts:check` и CI), `npm run defaults` — «ждёт major». Figma не трогали.
