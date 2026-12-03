@@ -1980,19 +1980,37 @@ function StackedBarWidget({ title, value, caption, segments = [], label, classNa
 
 /** Account widget (draft, виджет; 1:1 по составу legacy «Account» Web App) — баланс счёта. type: main — сумма + панель счетов (rows: [{ label, value, lock, badge }], pending — «На выводе» под разделителем)
  *  и три быстрых действия (actions: [{ label, icon, onClick }], первое — основное); trading — сумма + изменения (changes: [{ caption, value, decimals, tone }], showChanges) + кнопка «Перевести» (onTransfer);
- *  mining — только сумма. label + info (пояснение у «i»), amount + decimals (дробная часть Heading/MD text/tertiary). */
-function AccountWidget({ type = 'main', label, info, amount, decimals, rows = [], pending, actions = [], changes = [], showChanges = true, transferLabel = 'Перевести', onTransfer, className, ...rest }) {
+ *  mining — только сумма. label + info (пояснение у «i»), amount + decimals (дробная часть Heading/MD text/tertiary).
+ *  03.12 (Figma Type × Layout, только добавлено — L-081): layout compact (по умолчанию, прежний вид) | web — строка на всю ширину (Web App «Все счета»): сумма слева, справа actions кнопками L
+ *  (первое — Primary; по умолчанию иконки plus · refresh · send) и отдельно «Перевести» (main, trading); подсчета полосой surface/level-2 с отводом от суммы, pending справа.
+ *  showSubBalances (= Show sub-balances) и showPending (= Show pending) — по умолчанию true; showInfo / showBadge — как Show info / Show badge. Mining — всегда без действий. */
+function AccountWidget({ type = 'main', layout = 'compact', label, info, amount, decimals, rows = [], pending, actions = [], changes = [], showChanges = true, showSubBalances = true, showPending = true, showInfo = true, showBadge = true, transferLabel = 'Перевести', onTransfer, className, ...rest }) {
   const head = h('div', { className: 'emcd-account__header' },
-    h('span', { className: 'emcd-account__label-row' }, h('span', { className: 'emcd-account__label' }, label), info != null && h('span', { className: 'emcd-account__info', title: typeof info === 'string' ? info : undefined, role: 'img', 'aria-label': typeof info === 'string' ? info : 'Пояснение' }, h(Icon, { name: 'info', size: 'sm' }))),
+    h('span', { className: 'emcd-account__label-row' }, h('span', { className: 'emcd-account__label' }, label), showInfo && info != null && h('span', { className: 'emcd-account__info', title: typeof info === 'string' ? info : undefined, role: 'img', 'aria-label': typeof info === 'string' ? info : 'Пояснение' }, h(Icon, { name: 'info', size: 'sm' }))),
     h('span', { className: 'emcd-account__amount' }, h('span', { className: 'emcd-account__value' }, amount), decimals != null && h('span', { className: 'emcd-account__decimals' }, decimals)));
   const row = (r, k) => h('div', { key: k, className: 'emcd-account__row' }, r.lock && h(Icon, { name: 'lock', size: 'sm', className: 'emcd-account__lock' }), h('span', { className: 'emcd-account__row-label' }, r.label),
-    r.badge != null && h(Badge, { size: 's', tone: 'accent', style: 'solid', label: r.badge }), h('span', { className: 'emcd-account__row-value' }, r.value));
+    showBadge && layout !== 'web' && r.badge != null && h(Badge, { size: 's', tone: 'accent', style: 'solid', label: r.badge }), h('span', { className: 'emcd-account__row-value' }, r.value));
+  const changesEl = type === 'trading' && showChanges && changes.length > 0 && h('div', { className: 'emcd-account__changes' }, changes.map((c, i) => h('div', { key: i, className: 'emcd-account__change' },
+    h('span', { className: 'emcd-account__label' }, c.caption), h('span', { className: cx('emcd-account__change-value', c.tone && 'emcd-account__change-value--' + c.tone) }, c.value, c.decimals != null && h('span', { className: 'emcd-account__change-decimals' }, c.decimals)))));
+  if (layout === 'web') {
+    const wrow = (r, k) => h('span', { key: k, className: 'emcd-account__row' }, h('span', { className: 'emcd-account__row-label', title: typeof r.label === 'string' ? r.label : undefined }, r.label),
+      h('span', { className: 'emcd-account__row-value' }, r.value), r.lock && h(Icon, { name: 'lock', size: 'sm', className: 'emcd-account__lock' }));
+    const subs = type === 'main' && showSubBalances && (rows.length > 0 || (showPending && pending));
+    return h('section', { role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, className: cx('emcd-account', 'emcd-account--' + type, 'emcd-account--web', className), ...rest },
+      h('div', { className: 'emcd-account__top' }, h('div', { className: 'emcd-account__lead' }, head, changesEl),
+        type !== 'mining' && h('div', { className: 'emcd-account__buttons' },
+          type === 'main' && actions.length > 0 && h('div', { className: 'emcd-account__button-group' }, actions.slice(0, 3).map((a, i) => h(Button, { key: i, type: i === 0 ? 'primary' : 'secondary', size: 'l', label: a.label, iconLeft: icon(a.icon ?? ['plus', 'refresh', 'send'][i]), onClick: a.onClick }))),
+          h(Button, { type: 'secondary', size: 'l', label: transferLabel, iconLeft: h(Icon, { name: 'exchange' }), onClick: onTransfer }))),
+      subs && h('div', { className: 'emcd-account__sub' }, h('span', { className: 'emcd-account__connector', 'aria-hidden': true }),
+        h('div', { className: 'emcd-account__strip' }, h('span', { className: 'emcd-account__accounts' }, rows.map((r, i) => [i > 0 && h('span', { key: 's' + i, className: 'emcd-account__sep', 'aria-hidden': true }), wrow(r, i)])),
+          showPending && pending && wrow(pending, 'p'))));
+  }
   return h('section', { role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, className: cx('emcd-account', 'emcd-account--' + type, className), ...rest },
     type === 'trading' ? h('div', { className: 'emcd-account__top' }, head,
       showChanges && changes.length > 0 && h('div', { className: 'emcd-account__changes' }, changes.map((c, i) => h('div', { key: i, className: 'emcd-account__change' },
         h('span', { className: 'emcd-account__label' }, c.caption), h('span', { className: cx('emcd-account__change-value', c.tone && 'emcd-account__change-value--' + c.tone) }, c.value, c.decimals != null && h('span', { className: 'emcd-account__change-decimals' }, c.decimals)))))) : head,
     type === 'main' && h('div', { className: 'emcd-account__panel' },
-      h('div', { className: 'emcd-account__list' }, rows.map((r, i) => row(r, i)), pending && h(Divider, { key: 'd' }), pending && row(pending, 'p')),
+      showSubBalances && h('div', { className: 'emcd-account__list' }, rows.map((r, i) => row(r, i)), showPending && pending && h(Divider, { key: 'd' }), showPending && pending && row(pending, 'p')),
       actions.length > 0 && h('div', { className: 'emcd-account__actions' }, h('div', { className: 'emcd-account__action-group' }, actions.slice(0, 3).map((a, i) => h('button', { key: i, type: 'button', className: cx('emcd-account__action', i === 0 && 'emcd-account__action--primary'), onClick: a.onClick },
         icon(a.icon ?? ['plus', 'exchange', 'send'][i]), h('span', { className: 'emcd-account__action-label' }, a.label)))))),
     type === 'trading' && h('div', { className: 'emcd-account__footer' }, h(Button, { type: 'secondary', size: 'l', label: transferLabel, iconLeft: h(Icon, { name: 'exchange' }), onClick: onTransfer, className: 'emcd-btn--xl emcd-account__transfer' })));

@@ -31,6 +31,9 @@
       "api": [] },
     { "id": "NM-10", "title": "Currency item: layout по умолчанию row (Figma 03.12); без layout — прежний вид Geometria",
       "contract": [["Currency item", "Layout"]],
+      "api": [] },
+    { "id": "NM-11", "title": "Account widget: showChanges по умолчанию false (Figma Show changes = Off, 03.12)",
+      "contract": [],
       "api": [] }
   ]
 }

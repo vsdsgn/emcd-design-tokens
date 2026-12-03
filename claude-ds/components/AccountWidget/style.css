@@ -41,6 +41,26 @@
 .emcd-account__transfer { width: 100%; }
 .emcd-account--main, .emcd-account--mining { --marker: 1; } /* Main / Mining — раскладка по умолчанию; Trading — поля у вложенных блоков */
 
+/* Account widget · Layout=Web (03.12, Figma 1:1 Web App «Все счета»): строка на всю ширину — поля 32, зазор 8; сумма слева, кнопки L справа (группа зазор 8, до «Перевести» 32);
+   подсчета — полоса surface/level-2, radius/md, поля 12 · 20, слева отвод 16 (точка 6 + линия border/default) с зазором 16; строки Label/MD text/tertiary: подпись ≤ 160 «…», сумма, замок; разделители 1 × 14 border/subtle. */
+.emcd-account--web { padding: var(--space-32, 32px); gap: var(--space-8, 8px); }
+.emcd-account--web.emcd-account--trading { padding: var(--space-32, 32px); }
+.emcd-account--web .emcd-account__top { flex-direction: row; align-items: center; gap: var(--space-24, 24px); padding: 0; }
+.emcd-account__lead { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.emcd-account__lead .emcd-account__changes { padding-top: var(--space-20, 20px); }
+.emcd-account--web .emcd-account__label { flex: 0 1 auto; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-account__buttons { flex: none; display: flex; align-items: center; gap: var(--space-32, 32px); }
+.emcd-account__button-group { display: flex; gap: var(--space-8, 8px); }
+.emcd-account__sub { display: flex; align-items: flex-end; gap: var(--space-16, 16px); }
+.emcd-account__connector { position: relative; flex: none; width: 16px; height: 64px; }
+.emcd-account__connector::before { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 6px; box-sizing: border-box; border-radius: 50%; border: var(--border-width-default, 1px) solid var(--border-default); background: var(--surface-level-1); }
+.emcd-account__connector::after { content: ""; position: absolute; left: 3px; top: 6px; width: 13px; height: 36px; box-sizing: border-box; border-left: var(--border-width-default, 1px) solid var(--border-default); border-bottom: var(--border-width-default, 1px) solid var(--border-default); border-bottom-left-radius: 8px; }
+.emcd-account__strip { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-20, 20px); padding: var(--space-12, 12px) var(--space-20, 20px); border-radius: var(--radius-md, 12px); background: var(--surface-level-2); }
+.emcd-account__accounts { display: flex; align-items: center; gap: var(--space-20, 20px); min-width: 0; }
+.emcd-account__sep { flex: none; width: 1px; height: 14px; background: var(--border-subtle); }
+.emcd-account--web .emcd-account__row { flex: none; }
+.emcd-account--web .emcd-account__row-label { flex: 0 1 auto; max-width: 160px; }
+
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-account__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

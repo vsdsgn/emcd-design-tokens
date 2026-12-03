@@ -1655,9 +1655,19 @@ export interface StackedBarWidgetProps {
 export interface AccountWidgetProps {
   /** main — сумма + счета + три действия; trading — сумма + изменения + «Перевести»; mining — только сумма. */
   type?: 'main' | 'trading' | 'mining';
+  /** 03.12: compact — карточка (по умолчанию, прежний вид); web — строка на всю ширину: кнопки справа, подсчета полосой. */
+  layout?: 'compact' | 'web';
   label: ReactNode;
   /** Пояснение у «i». */
   info?: ReactNode;
+  /** Figma Show info — «i» у заголовка (при заданном info). По умолчанию true. */
+  showInfo?: boolean;
+  /** Figma Show sub-balances — подсчета (rows). По умолчанию true. */
+  showSubBalances?: boolean;
+  /** Figma Show pending — «На выводе». По умолчанию true. */
+  showPending?: boolean;
+  /** Figma Show badge — бейдж строки (только compact). По умолчанию true. */
+  showBadge?: boolean;
   amount: ReactNode;
   /** Дробная часть (Heading/MD, text/tertiary). */
   decimals?: ReactNode;

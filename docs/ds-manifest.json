@@ -24,9 +24,9 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1951,
+  "variants": 1954,
   "incompleteMatrix": 27,
-  "propsNotBoundEverywhere": 25,
+  "propsNotBoundEverywhere": 24,
   "rawMinMax": 2,
   "withRawValues": 105,
   "withFocusRing": 25,
@@ -17576,13 +17576,17 @@
    "boards": [
     {
      "name": "Account widget — борда · шаблон v3",
-     "id": "2915:30968",
+     "id": "2978:7072",
      "v3": true,
      "sections": [
+      "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "04 · Варианты облика",
       "06 · На поверхностях",
+      "08 · Движение",
+      "09 · Правила",
+      "10 · Доступность",
       "11 · Код и токены",
       "12 · Локали и RTL",
       "— · Не собрано в этой версии"
@@ -17590,12 +17594,8 @@
     }
    ],
    "boardMissing": [
-    "01",
     "05",
-    "07",
-    "08",
-    "09",
-    "10"
+    "07"
    ],
    "sets": [
     {
@@ -17603,12 +17603,16 @@
      "id": "2741:2791",
      "type": "SET",
      "status": "draft",
-     "descLen": 964,
+     "descLen": 1982,
      "descHeads": [
       "Status:",
       "Level:",
       "Источник:",
       "Type:",
+      "Layout:",
+      "Свойства:",
+      "Правила:",
+      "A11y:",
       "Когда использовать:",
       "Когда нет:"
      ],
@@ -17618,50 +17622,67 @@
        "Main",
        "Trading",
        "Mining"
+      ],
+      "Layout": [
+       "Compact",
+       "Web"
       ]
      },
      "defaultVariant": {
-      "Type": "Main"
+      "Type": "Main",
+      "Layout": "Compact"
      },
-     "variants": 3,
-     "full": 3,
+     "variants": 6,
+     "full": 6,
      "props": [
       {
        "name": "Amount",
        "type": "TEXT",
        "def": "$ 0",
-       "bound": 3
+       "bound": 6
       },
       {
        "name": "Decimals",
        "type": "TEXT",
        "def": ".00",
-       "bound": 3
+       "bound": 6
       },
       {
        "name": "Show info",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 3
+       "bound": 6
       },
       {
        "name": "Show badge",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 6
       },
       {
        "name": "Show changes",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 1
+       "bound": 6
+      },
+      {
+       "name": "Show sub-balances",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 6
+      },
+      {
+       "name": "Show pending",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 6
       }
      ],
      "nested": {
-      "(icons)": 8,
-      "Badge": 1,
-      "Divider": 1,
-      "Button": 1
+      "(icons)": 36,
+      "Button": 30,
+      "Badge": 6,
+      "Divider": 6
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -17673,19 +17694,29 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 3,
+     "rawCount": 18,
      "raw": [
-      "(root):w=355"
+      "(root):w=355",
+      "dot:w=6",
+      "dot:h=6",
+      "(root):w=1110"
      ],
      "tokens": {
       "(root)": [
        "f:surface/level-1",
        "gap:space/20",
+       "gap:space/8",
        "minw:size/card/min",
        "p:space/20",
+       "p:space/32",
        "r:radius/md",
        "s:border/subtle",
        "sw:border/width/default"
+      ],
+      "top": [
+       "gap:space/20",
+       "gap:space/24",
+       "p:space/20"
       ],
       "header": [
        "gap:space/4"
@@ -17724,18 +17755,19 @@
        "fontWeight:font-weight/bold",
        "lineHeight:type/heading/md/line-height"
       ],
-      "panel": [
-       "f:surface/level-2",
-       "gap:space/32",
-       "p:space/20",
-       "r:radius/md"
-      ],
-      "list": [
-       "gap:space/12",
+      "changes": [
+       "gap:space/20",
        "p:space/20"
       ],
-      "row · Кошелек": [
-       "gap:space/8"
+      "change · Изменение за день": [
+       "gap:space/4"
+      ],
+      "caption": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ],
       "value": [
        "f:text/danger",
@@ -17749,6 +17781,83 @@
        "fontWeight:font-weight/medium",
        "lineHeight:type/heading/md/line-height",
        "lineHeight:type/label/md/line-height"
+      ],
+      "change · За все время": [
+       "gap:space/4"
+      ],
+      "buttons": [
+       "gap:space/32"
+      ],
+      "action buttons": [
+       "gap:space/8"
+      ],
+      "button · Пополнить": [
+       "f:action/primary/default",
+       "gap:space/4",
+       "h:control/height/lg",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control"
+      ],
+      "button · Обменять": [
+       "f:action/secondary/default",
+       "gap:space/4",
+       "h:control/height/lg",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control"
+      ],
+      "button · Вывести": [
+       "f:action/secondary/default",
+       "gap:space/4",
+       "h:control/height/lg",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control"
+      ],
+      "button · Перевести": [
+       "f:action/secondary/default",
+       "gap:space/4",
+       "h:control/height/lg",
+       "minw:size/button/min",
+       "p:space/12",
+       "r:radius/control"
+      ],
+      "panel": [
+       "f:surface/level-2",
+       "gap:space/32",
+       "p:space/20",
+       "r:radius/md"
+      ],
+      "list": [
+       "gap:space/16"
+      ],
+      "line": [
+       "s:border/default",
+       "sw:border/width/default"
+      ],
+      "dot": [
+       "f:surface/level-1",
+       "s:border/default",
+       "sw:border/width/default"
+      ],
+      "strip": [
+       "f:surface/level-2",
+       "gap:space/12",
+       "gap:space/20",
+       "p:space/12",
+       "p:space/20",
+       "r:radius/md"
+      ],
+      "accounts": [
+       "gap:space/12",
+       "gap:space/20"
+      ],
+      "row · Кошелек": [
+       "gap:space/8"
+      ],
+      "separator · 1": [
+       "f:border/subtle"
       ],
       "row · Coinhold": [
        "gap:space/8"
@@ -17765,8 +17874,14 @@
        "p:space/8",
        "r:radius/control-xs"
       ],
+      "separator · 2": [
+       "f:border/subtle"
+      ],
       "row · P2P": [
        "gap:space/8"
+      ],
+      "pending": [
+       "gap:space/12"
       ],
       "row · На выводе": [
        "gap:space/8"
@@ -17807,25 +17922,8 @@
        "h:icon/size/lg",
        "w:icon/size/lg"
       ],
-      "top": [
-       "gap:space/20",
-       "p:space/20"
-      ],
-      "changes": [
-       "gap:space/20"
-      ],
-      "change · Изменение за день": [
-       "gap:space/4"
-      ],
-      "caption": [
-       "f:text/tertiary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "change · За все время": [
-       "gap:space/4"
+      "transfer": [
+       "p:space/8"
       ],
       "button": [
        "f:action/secondary/default",

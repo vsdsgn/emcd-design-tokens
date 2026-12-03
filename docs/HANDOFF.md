@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — Account widget по решению 03.12 (P2, шаг 4)
+- Figma: набор `Account widget` (`2741:2791`, ключ прежний) — Type Main | Trading | Mining × Layout Compact | Web, 6 вариантов; Compact — прежние узлы, Web — 1:1 Web App «Все счета» (кнопки справа, подсчета полосой с отводом). Show sub-balances / Show pending; Mining без действий; pool без кошелька — Stat strip «Майнинг счет» + «Вывести», не этот виджет. Борда v3 `2978:7072`, стенд 560 в 12 дописан руками. Ворота: lint-lite 0, симметрия 6/6 (68 путей), свойства 7 × 6/6, `contracts:check` и api-diff — 0 ломающих.
+- Код: новые props только добавлены; без `layout` — прежний вид (Compact); `showChanges` по умолчанию — NM-11. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).
+- Дальше по плану P2: Transaction (шаг 5), Profile block, Fleet summary / Table summary bar, Stacked bar deprecated.
+
 ## 03.12 — Currency item по решению 03.12 (P2, шаг 3)
 - Figma: набор `Currency item` (`2964:358`) — Trailing Rate | Balance × Layout Row | Inline, 4 варианта, 1:1 по основному майнингу (Web App «Дашборд» / «Начисления и выплаты», App «Все счета», лента тикеров); изменение — Badge S с тоном по знаку. Борда v3 `2966:214`, стенд 560 в 12 дописан руками. Ворота: lint-lite 0, симметрия 4/4 (9 путей), свойства 5 × 4/4, `contracts:check` и api-diff — 0 ломающих.
 - Код: новые props только добавлены; без `layout` — прежний вид до major (NM-10). Claude DS — README / preview / style обновлены в репо, артефакт не синхронизирован («обнови Claude DS»).
