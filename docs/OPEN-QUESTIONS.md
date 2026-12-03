@@ -1,6 +1,6 @@
 ## Волна 8 (03.12, «всё умещается») — хвосты
-1. **Код Avatar:** у 2XS и XS два инициала не помещаются во внутреннее поле круга (8 / 12) — в коде брать 1 символ на 2XS / XS, на S и больше — до 2 (контракт обновлён). Нужен ответ: так или кегль меньше.
-2. **Код Table summary bar:** строка не переносится — что не помещается, уходит в «+N» (в Figma свойства Show more / More; в коде — счёт по ширине).
+1. **Код Avatar:** сделано 03.12 — до 2 инициалов (React / Vue), на 2XS / XS — 1 символ, CSS `max-width` = круг − 2 × `space/4`, «…» внутри. Открыто: **S 24** — два кириллических инициала в 12 px (≈ 19–22 px) не помещаются в поле 16 → «М…» (рендер превью, шрифт запасной; в Inter тоже ≈ 19). Нужен ответ: S — 1 символ, как 2XS / XS, или кегль меньше.
+2. **Код Table summary bar:** сделано 03.12 — без переноса, подпись ≤ 120 «…», «+N» по `maxStatuses` (React / Vue, `showMore` / `more` = Figma Show more / More). Открыто: автоматический счёт «+N» по ширине (ResizeObserver) — пока число статусов задаёт продукт.
 3. **noWidthLimit — числа и даты вне списка волны 8:** 284 слоя в 26 наборах (Transaction 108, Chart tooltip 34, Calendar 14, Pagination item 14, Avatar group 12, Chart gauge 12, Time picker wheel 12, Account widget 10, Date cell 10, Fleet summary 9, Breadcrumbs 9, Code cell 8, …): числам — `minWidth`, подписям — `maxWidth`; пачкой после «ок».
 4. **Publish:** правки волны 8 видны в продуктах после Publish (remote-копии Avatar / Badge / Divider / Icon button в виджетах заменены на локальные — L-073).
 

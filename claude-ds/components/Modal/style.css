@@ -1,4 +1,4 @@
-/* Modal — 🟡 beta (Figma «🟡 Modal»: Header Title · Coin · Empty × Footer Single · Stacked · Horizontal · None; Divider, Show close).
+/* Modal — 🟡 beta (Figma «🟡 Modal»: Header Title · Coin · Empty · Illustration × Footer Single · Stacked · Horizontal · None; Divider, Show close).
    Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4, радиус radius/container 16 (01.12, как legacy base modal). Кнопки — Button L на всю ширину. */
 .emcd-modal-scrim { display: grid; place-items: center; padding: 24px; background: var(--surface-overlay); }
 .emcd-modal { width: var(--size-modal-md, 560px); max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column;
@@ -29,3 +29,11 @@
 .emcd-modal__heading > div { flex: 1; min-width: 0; }
 .emcd-modal__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .emcd-modal__heading :is(.emcd-modal__title, .emcd-modal__desc) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Header=Coin: заголовок и «тикер · сеть» — по одной строке */
+/* Header=Illustration (03.12, Figma hero: отступ surface/padding/lg, зазор 20; media — surface/disabled, radius/container; text — зазор space/8):
+   крестик в строке шапки, ниже иллюстрация, заголовок и описание по центру; описание — body/md, до 3 строк «…» */
+.emcd-modal__header--illustration { justify-content: flex-end; padding-bottom: 0; }
+.emcd-modal__hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 var(--surface-padding-lg, 24px) var(--space-8); text-align: center; }
+.emcd-modal__media { display: grid; place-items: center; max-width: 100%; border-radius: var(--radius-container, 16px); overflow: hidden; }
+.emcd-modal__media:empty { width: 120px; height: 120px; background: var(--surface-disabled); }
+.emcd-modal__hero-text { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; width: 100%; }
+.emcd-modal__hero .emcd-modal__desc { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }

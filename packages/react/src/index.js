@@ -132,8 +132,8 @@ export const Textarea = React.forwardRef(function Textarea(
       onInput: (e) => setLen(e.target.value.length), ...rest }));
 });
 
-/** Modal — диалог. header: title | coin | empty; footer: single | stacked | horizontal | none. На Compact — Sheet. */
-export function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, divider = false, showClose = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, className }) {
+/** Modal — диалог. header: title | coin | empty | illustration (иллюстрация, заголовок и описание до 3 строк по центру); footer: single | stacked | horizontal | none. width: sm | md | lg. На Compact — Sheet. */
+export function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, className }) {
   const id = useId();
   React.useEffect(() => {
     if (!open || !onClose) return undefined;
@@ -146,8 +146,14 @@ export function Modal({ open = true, header = 'title', footer = 'single', title,
   const head = header === 'coin'
     ? h('div', { className: 'emcd-modal__heading' }, coin ?? h('span', { className: 'emcd-modal__coin' }), h('div', null, h('h2', { className: 'emcd-modal__title', id }, title), description && h('p', { className: 'emcd-modal__desc' }, description)))
     : header === 'title' ? h('h2', { className: 'emcd-modal__title', id }, title) : null;
-  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': head ? id : undefined, 'aria-label': head ? undefined : title, 'data-open': '' },
-    h('div', { className: 'emcd-modal__header' }, head, close),
+  // Header=Illustration (03.12): крестик в строке шапки, ниже — иллюстрация (слот), заголовок и описание по центру; описание до 3 строк «…»
+  const hero = header === 'illustration' && h('div', { className: 'emcd-modal__hero' },
+    h('div', { className: 'emcd-modal__media' }, illustration),
+    h('div', { className: 'emcd-modal__hero-text' }, h('h2', { className: 'emcd-modal__title', id }, title), description && h('p', { className: 'emcd-modal__desc' }, description)));
+  const labelled = !!head || !!hero;
+  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': labelled ? undefined : title, 'data-open': '' },
+    h('div', { className: cx('emcd-modal__header', hero && 'emcd-modal__header--illustration') }, head, close),
+    hero,
     divider && h('hr', { className: 'emcd-modal__divider' }),
     h('div', { className: 'emcd-modal__body' }, typeof children === 'string' ? h('p', null, children) : children),
     footer !== 'none' && h('div', { className: cx('emcd-modal__footer', footer === 'horizontal' && 'emcd-modal__footer--horizontal') }, actions));
@@ -211,10 +217,16 @@ export function Status({ size = 'm', tone = 'success', label, children, showLabe
   h('span', { className: 'emcd-status__dot', 'aria-hidden': true }), showLabel && h('span', { className: 'emcd-status__label' }, text));
 }
 
-/** Avatar — круг: инициал (Text), иконка (Icon) или фото (Image). status — точка «в сети». */
+// Инициалы аватара (03.12): до 2 заглавных — переданные initials или первые буквы имени и фамилии; 2xs и xs — 1 (два не помещаются в круг).
+function avatarInitials(initials, name, size) {
+  const src = initials != null && String(initials).trim() ? String(initials).trim() : String(name ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => Array.from(w)[0]).join('');
+  return Array.from(src).slice(0, size === '2xs' || size === 'xs' ? 1 : 2).join('').toLocaleUpperCase();
+}
+
+/** Avatar — круг: инициалы (Text, до 2 букв; 2xs / xs — 1), иконка (Icon) или фото (Image). status — точка «в сети». */
 export function Avatar({ size = 'm', type, initials, name, src, alt = '', icon, status = false, skeleton = false, className, ...rest }) {
   const kind = type ?? (src ? 'image' : (initials || name) ? 'text' : 'icon');
-  const letter = (initials ?? (name ? String(name).trim()[0] : '') ?? '').slice(0, 1);
+  const letter = avatarInitials(initials, name, size);
   const inner = kind === 'image' ? h('img', { src, alt }) : kind === 'text' ? h('span', { 'aria-hidden': !!name || undefined }, letter) : (icon ?? I.user());
   return h('span', { className: cx('emcd-avatar', size !== 'xs' && 'emcd-avatar--' + size, kind === 'icon' && 'emcd-avatar--icon', skeleton && 'emcd-avatar--skeleton', className),
     role: name && kind !== 'image' ? 'img' : undefined, 'aria-label': name && kind !== 'image' ? name : undefined, 'aria-hidden': skeleton || undefined, ...rest },
@@ -2011,11 +2023,16 @@ export function AuthorizationWidget({ type, defaultType = 'sign-in', onTypeChang
 
 /** Table summary bar (draft, виджет; Мониторинг «Главная», 1:1 по составу 02.12) — итог под таблицей: слева label (Label/MD text/tertiary) + total, справа статусы — Legend item
  *  с маркером Bar статусного цвета и значением. statuses: [{ tone: 'danger'|'warning'|'success'|'neutral', label, value }] (нет значения — «—»); showStatuses. */
-export function TableSummaryBar({ label = 'Всего устройств', total, statuses = [], showStatuses = true, className, ...rest }) {
+export function TableSummaryBar({ label = 'Всего устройств', total, statuses = [], showStatuses = true, maxStatuses, showMore, more, moreLabel, className, ...rest }) {
+  // 03.12: строка не переносится — статусы в одну строку, лишние (больше maxStatuses) — «+N» (Figma Show more / More); подпись ≤ 120 «…», число не усекается
+  const shown = maxStatuses != null ? statuses.slice(0, Math.max(0, maxStatuses)) : statuses;
+  const hidden = statuses.length - shown.length;
+  const moreOn = showMore ?? hidden > 0;
   return h('div', { role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, className: cx('emcd-tsb', className), ...rest },
-    h('div', { className: 'emcd-tsb__total' }, h('span', { className: 'emcd-tsb__label' }, label), h('span', { className: 'emcd-tsb__value' }, total)),
-    showStatuses && statuses.length > 0 && h('ul', { className: 'emcd-tsb__statuses' }, statuses.map((st, i) => h('li', { key: i },
-      h(LegendItem, { marker: 'bar', tone: st.tone, label: st.label, value: st.value ?? '—', showValue: true })))));
+    h('div', { className: 'emcd-tsb__total' }, h('span', { className: 'emcd-tsb__label', title: typeof label === 'string' ? label : undefined }, label), h('span', { className: 'emcd-tsb__value' }, total)),
+    showStatuses && statuses.length > 0 && h('ul', { className: 'emcd-tsb__statuses' }, shown.map((st, i) => h('li', { key: i },
+      h(LegendItem, { marker: 'bar', tone: st.tone, label: st.label, value: st.value ?? '—', showValue: true }))),
+    moreOn && h('li', { key: 'more', className: 'emcd-tsb__more', title: moreLabel ?? statuses.slice(shown.length).map((st) => `${st.label} ${st.value ?? '—'}`).join(' · ') }, more ?? `+${hidden}`)));
 }
 
 /** Stat strip (draft, виджет; WL B2C «Статистика», 1:1 по составу 02.12) — 2–4 показателя в ряд на равной ширине: label (Label/LG text/secondary), value (Heading/LG),

@@ -30,7 +30,7 @@
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled` (только на `header`); Skeleton — загрузка.
 - Default, Hover, Skeleton, Disabled, Pressed. Hover / Pressed — слой `state/hover` / `state/pressed` на `header`, `label` и шеврон с полем `space/12` от края слоя; Disabled — `label` и `text` — `text/disabled`; Skeleton — полоса `skeleton/base` вместо заголовка (высотой строки текста), контента нет, высота как у Default (отступы `header` те же).
-- Каждое состояние × Open Off | On × Size L | M = 20 вариантов. Skeleton при Open Off и On одинаков: грузится список, контент не показывается (решение 15.11).
+- Каждое состояние × Open Off | On × Size M | L = 20 вариантов. Skeleton при Open Off и On одинаков: грузится список, контент не показывается (решение 15.11).
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо — вокруг `header`.
 
 ## 5. Properties
@@ -113,4 +113,4 @@
 - Не проверено: полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена.
 
 ## 15. Migration
-- DS Web `baseAccordion --1.5`: mobile adaptive → Size L | M; open → Open Off | On; state → State (Default, Hover, Skeleton, Disabled, Pressed); Divider, Focus ring, Show hit area, Safe margin — новые.
+- DS Web `baseAccordion --1.5`: mobile adaptive → Size M | L; open → Open Off | On; state → State (Default, Hover, Skeleton, Disabled, Pressed); Divider, Focus ring, Show hit area, Safe margin — новые.

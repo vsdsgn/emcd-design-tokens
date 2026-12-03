@@ -2,7 +2,7 @@
 
 Множественный выбор, согласие с условиями, выбор строк таблицы.
 
-**Оси (как в Figma «🟡 Checkbox»):** Status — Off · On · Indeterminate; Tone — Default · Danger; Size — M · S; Control position — Start (по умолчанию) · End (в RTL зеркалится); State — Default · Hover · Pressed · Disabled. Свойства: Label, Description.
+**Оси (как в Figma «🟡 Checkbox»):** Status — Off · On · Indeterminate; Tone — Default · Danger; Size — S · M; Control position — Start (по умолчанию) · End (в RTL зеркалится); State — Default · Hover · Pressed · Disabled. Свойства: Label, Description.
 
 **Когда какой:** Indeterminate — только у «выбрать все» и родителя группы. Tone · Danger — ошибка проверки (обязательное согласие не отмечено), рядом текст ошибки. Size M — подпись 16/24 (формы, настройки); S — 14/20 (таблицы, плотные списки); коробочка 20 в обоих. Control position · Start — списки и формы; End — строки настроек с подписью на всю ширину; в одной группе — одинаково.
 

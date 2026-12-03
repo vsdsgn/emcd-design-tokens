@@ -44,7 +44,7 @@
 
 ## 6. Content / slots
 - Label — что включается («Автовывод»), а не действие («Включить автовывод»).
-- Длинный текст (03.12): ширина — по содержимому до 480 (`size/field/max`): корень и вложенный `_Selection control` HUG, длинная подпись занимает до 480 и дальше «…» (предел подписи = 480 − контрол − зазор `space/12` у обоих размеров: Box 448, Toggle M 420, S 428; Start и End дают одну ширину, волна 8, 03.12), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2) той же ширины, дальше «…». В колонке фиксированной ширины (Selection group Vertical) экземпляр FILL, слои `_Selection control` → `text` → `label row` FILL — подпись усекается по колонке. Текст 200 % и языки — те же пределы строк.
+- Длинный текст (03.12): ширина — по содержимому до 480 (`size/field/max`): корень и вложенный `_Selection control` HUG, длинная подпись занимает до 480 и дальше «…» (предел подписи = 480 − контрол − зазор `space/12` у обоих размеров: Box 448, Toggle S 428, M 420; Start и End дают одну ширину, волна 8, 03.12), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2) той же ширины, дальше «…». В колонке фиксированной ширины (Selection group Vertical) экземпляр FILL, слои `_Selection control` → `text` → `label row` FILL — подпись усекается по колонке. Текст 200 % и языки — те же пределы строк.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Ползунок в On — у конца строки.
 
 ## 7. Events
@@ -91,4 +91,4 @@
 - Не проверено: стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката).
 
 ## 15. Migration
-- DS Web `baseToggle with text`: active → Status Off | On; disable → State=Disabled; size md | sm → Size M | S; danger не переносим (ошибка → откат + Toast).
+- DS Web `baseToggle with text`: active → Status Off | On; disable → State=Disabled; size sm | md → Size S | M; danger не переносим (ошибка → откат + Toast).

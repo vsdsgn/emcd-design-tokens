@@ -2,6 +2,8 @@
 
 > 22.11: в Figma — Progress circle · Mode=Indeterminate (Spinner, Progress circle и Circle timer слиты); размеры XS 16 · S 20 · M 24. В коде — `Spinner`.
 
+> **MAJOR для потребителей (03.12):** `size` = Figma: `xs` 16 · `s` 20 · `m` 24 (было `s` · `m` · `l`); по умолчанию 24. При обновлении: `s` → `xs`, `m` → `s`, `l` → `m`; без `size` — передать `xs`, чтобы остался 16.
+
 Индикатор загрузки: действие идёт, длительность неизвестна.
 
 **Оси (как в Figma Progress circle · Mode=Indeterminate):** Size XS · S · M — в коде `size` xs · s · m.

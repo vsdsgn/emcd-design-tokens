@@ -106,5 +106,5 @@
 - Не проверено: стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката).
 
 ## 15. Migration
-- DS Web `base tab item`, `tab item`: size desktop | mobile → Size L | M (60 → 56, 44 → 48); selected → Selected; state skeleton | default | hover | pressed | disabled → State; focus → Focus ring; counter badge → Counter (Badge Content=Number).
+- DS Web `base tab item`, `tab item`: size mobile | desktop → Size M | L (44 → 48, 60 → 56); selected → Selected; state skeleton | default | hover | pressed | disabled → State; focus → Focus ring; counter badge → Counter (Badge Content=Number).
 - `widget Navigation header / .tab` → Size Page / M; `.tabs` в bar widget (30) → Size S (32).

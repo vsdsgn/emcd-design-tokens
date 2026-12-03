@@ -2,7 +2,7 @@
 
 Переключатель: мгновенно включает настройку, без «Сохранить».
 
-**Оси (как в Figma «🟡 Toggle»):** Status — Off · On; Size — M · S; Control position — End (по умолчанию) · Start (в RTL зеркалится); State — Default · Hover · Pressed · Disabled. Свойства: Label, Description. Tone · Danger нет.
+**Оси (как в Figma «🟡 Toggle»):** Status — Off · On; Size — S · M; Control position — End (по умолчанию) · Start (в RTL зеркалится); State — Default · Hover · Pressed · Disabled. Свойства: Label, Description. Tone · Danger нет.
 
 **Когда какой:** Size M — дорожка 48×28, подпись 16/24 (настройки, формы); S — 40×24, подпись 14/20 (плотные списки, таблицы). Control position · End — строка настроек, дорожка у конца; Start — отдельный переключатель рядом с подписью; в одной группе — одинаково.
 

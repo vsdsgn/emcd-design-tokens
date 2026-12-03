@@ -1,4 +1,4 @@
-/* Text block — 🟠 draft (Figma «🟠 Text block»: Size M · S × Order; 1:1 legacy DS Web baseTextComp / text with description). Заголовок text/primary, описание text/secondary, зазор 2.
+/* Text block — 🟠 draft (Figma «🟠 Text block»: Size S · M × Order; 1:1 legacy DS Web baseTextComp / text with description). Заголовок text/primary, описание text/secondary, зазор 2.
    M — Label/LG 16 + Body/MD 14; S — Label/MD 14 + Body/SM 12. Order: Title first | Description first. */
 .emcd-text-block { display: flex; flex-direction: column; gap: var(--space-2, 2px); min-width: 0; }
 .emcd-text-block__title { color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }

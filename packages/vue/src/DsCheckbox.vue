@@ -5,7 +5,7 @@ const model = defineModel({ type: Boolean, default: false });
 defineProps({
   indeterminate: Boolean,
   tone: { type: String, default: 'default' },          // default | danger
-  size: { type: String, default: 'm' },                // m | s
+  size: { type: String, default: 'm' },                // s | m
   controlPosition: { type: String, default: 'start' }, // start | end
   label: String,
   badge: String, // Badge S Accent Subtle после подписи (21.11)

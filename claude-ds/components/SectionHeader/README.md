@@ -2,7 +2,7 @@
 
 🟡 Beta (20.11) — можно брать в макеты и код. Заголовок секции внутри карточки или формы: Title, необязательная Caption, слот Trailing. Контракт — `docs/components/section-header.md`.
 
-**Оси (как в Figma «Section header»):** Size M · S; свойства Title, Caption, Show caption, Trailing, Show trailing.
+**Оси (как в Figma «Section header»):** Size S · M · L; свойства Title, Caption, Show caption, Trailing, Show trailing.
 
 **Когда какой:** M — label/lg 16 Medium: секция карточки («Переводить на Coinhold», «Типы уведомлений»); S — label/md 14 Medium: подсекция («Сколько переводить?», «Прогноз доходности»). Caption — одна строка body/sm `text-secondary`. Trailing — один контрол секции: Toggle, Button Text, Badge, Select compact.
 

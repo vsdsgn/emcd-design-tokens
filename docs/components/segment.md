@@ -99,4 +99,4 @@
 - Не проверено: стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката).
 
 ## 15. Migration
-- DS Web `base segmented picker item / text | icon only`: status | color neutral | brand → Tone Neutral | Accent (danger | success — MAJOR: тонов нет с 2026-11-15, → Neutral); size lg | sm → Size L | M; active → Selected; icon only → Show label=false.
+- DS Web `base segmented picker item / text | icon only`: status | color neutral | brand → Tone Neutral | Accent (danger | success — MAJOR: тонов нет с 2026-11-15, → Neutral); size sm | lg → Size M | L; active → Selected; icon only → Show label=false.

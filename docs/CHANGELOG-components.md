@@ -2,6 +2,14 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-03 — код после волны 8: Avatar, Modal, Table summary bar, проверка умолчаний
+- **Avatar (код):** до 2 инициалов — `initials` или первые буквы имени и фамилии; `2xs` / `xs` — 1; CSS — `max-width` круг − 2 × `space/4`, «…» внутри круга. Превью — «ST», «АС».
+- **Modal (код):** `header="illustration"` + слот `illustration` (React prop, Vue `#illustration`): иллюстрация, заголовок и описание по центру, описание до 3 строк; классы `__hero`, `__media`, `__hero-text`, `__header--illustration`. Превью — пример SM.
+- **Table summary bar (код):** строка без переноса; подпись ≤ 120 «…», число не усекается; `maxStatuses` → «+N» (`showMore`, `more`, `moreLabel`).
+- **Контракты:** Menu item «Не делаем» — описание длиннее 2 строк (было «длиннее строки» при пределе 2); размеры в прозе и в строках миграции — S → L (Accordion, Page header, Section header, Empty state, List item, Badge, Chip, Checkbox, Radio, Toggle, Segment, Tab, `_Selection control`); комментарии Vue и типы — тоже.
+- **Spinner:** MAJOR-заметка для потребителей — `CHANGELOG.md`, README Spinner.
+- **Проверка умолчаний (L-075):** `forwardRef` с переносом, оси «объяснено / пропущено» печатаются, prop без умолчания — ошибка; сверено 221 (было 188).
+
 ## 2026-12-03 — умолчания = Figma во всех контрактах, «Текст 200 % / Языки» без роста
 - **MAJOR Spinner:** имена `size` = Figma: `xs` 16 · `s` 20 · `m` 24 (по умолчанию = Figma M); было `s · m · l`. Классы `--m` → `--s`, `--l` → `--m`. Floating button в Loading — Spinner `m` (вид прежний).
 - **MAJOR LegendSwatch:** умолчание = Figma Marker Dot · Success · M (точка 8 `status/success/solid`); новый `size` s 6 · m 8 · l 12. Legend item, Chart tooltip, Fleet summary задают `bar` / `series` / `size="l"` явно — вид прежний.

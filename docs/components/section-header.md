@@ -9,7 +9,7 @@
 - Страница «Section header»; новый набор 19.11 (Калькулятор и Настройки App). Вложенных наборов нет: контрол кладётся в слот Trailing. Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
 
 ## 2. Intent
-- Заголовок раздела страницы (L) или секции внутри карточки / формы (M, S): Title, необязательная Caption, слот Trailing справа.
+- Заголовок раздела страницы (L) или секции внутри карточки / формы (S, M): Title, необязательная Caption, слот Trailing справа.
 - Когда использовать: разделы страницы на фоне над карточкой — Size L («Площадки», «Устройства» с «К площадкам»; Мониторинг 21.11); секции карточки («Переводить на Coinhold», «Типы уведомлений»), подсекции («Сколько переводить?», «Прогноз доходности»).
 - Когда нет: заголовок страницы — Page header (L — на шаг ниже: heading/lg при heading/xl у страницы); шапка виджета — Card / Chart card; подпись поля — Label поля.
 - Правило выбора варианта:
@@ -22,8 +22,8 @@
 
 ## 3. Anatomy
 - Корень — ряд, зазор `space/16` между текстом и Trailing, Trailing по центру по высоте; ширина образца 360 числом.
-- `text` — вертикальный стек: зазор `space/4` (M) / `space/2` (S); занимает остаток ширины.
-- `title` — `text/primary`: L `font/family/display` Bold `type/heading/lg`; M / S `font/family/text` Medium `type/label/lg` / `type/label/md`.
+- `text` — вертикальный стек: зазор `space/2` (S) / `space/4` (M); занимает остаток ширины.
+- `title` — `text/primary`: L `font/family/display` Bold `type/heading/lg`; S / M `font/family/text` Medium `type/label/md` / `type/label/lg`.
 - `caption` — `font/family/text`, `type/body/sm`, `text/secondary` (Show caption).
 - Слот `Trailing` — зазор `space/12`, не сжимается (Show trailing).
 - Служебные слои (вариантов из 3): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.

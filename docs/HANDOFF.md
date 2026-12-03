@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — код после волны 8 (координатор)
+- `npm run defaults` (L-075): `forwardRef` с переносом строки сверяется (Button, Icon button, Input, Textarea); оси печатаются «сверено / объяснено / пропущено» (сверено 221, объяснено 33 — наследование Segment / Tab / Menu item Size, данные Items / Count / Rows, логика Avatar Type и Marker Color; пропущено 22 — наборы без кода); prop без умолчания — ошибка. Доказано мутациями во временной копии.
+- Avatar: до 2 инициалов (React / Vue / типы / CSS), 2XS / XS — 1. Modal: Header=Illustration (`header="illustration"`, слот `illustration`, описание 3 строки), Size LG уже был. Table summary bar: без переноса, «+N» по `maxStatuses`.
+- Контракты: Menu item «Не делаем», размеры S → L в прозе, миграции, Vue-комментариях и типах; Spinner MAJOR — `CHANGELOG.md` + README Spinner.
+
 ## 03.12 — Figma, волна 8: всё умещается (координатор)
 - `_Selection control`: зазор контрол ↔ текст — `space/12` у M и S (было S 8); у End зазор — правый отступ `text` `space/12`, `maxWidth` `text` = предел + 12, `label row` / подпись / описание — предел (Box 448, Toggle M 420 · S 428). Start и End дают одну ширину корня (временные экземпляры: короткая и длинная подпись, 480 = 480). Скрытый `badge/label` — FILL, ENDING, 1 строка (как Badge; L-067), во всех надстройках.
 - Table header cell: подпись Align=Start — FILL (как End), усекается по ячейке; скрытые подписи Select all — ENDING.

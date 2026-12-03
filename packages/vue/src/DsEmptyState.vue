@@ -1,5 +1,5 @@
 <!-- Empty state — пустое состояние: слот illustration («media (заменить)», L 200 / M 96; без слота — заглушка surface/disabled; showIllustration=false — без неё), title, text (showText),
-     слот actions (showActions). size: l | m | s (S — без иллюстрации); layout: vertical | horizontal (L, M); dashed — пунктирная рамка; titleLevel — уровень заголовка. Контракт: docs/components/empty-state.md -->
+     слот actions (showActions). size: s | m | l (S — без иллюстрации); layout: vertical | horizontal (M, L); dashed — пунктирная рамка; titleLevel — уровень заголовка. Контракт: docs/components/empty-state.md -->
 <script setup>
 import { computed } from 'vue';
 const props = defineProps({

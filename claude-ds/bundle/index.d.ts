@@ -85,7 +85,7 @@ interface CheckBase {
   badge?: ReactNode;
   /** false — контрол без видимой подписи (строка таблицы, слот List item); label уходит в aria-label (26.11). */
   showLabel?: boolean;
-  size?: 'm' | 's';
+  size?: 's' | 'm';
   disabled?: boolean;
   onChange?: (checked: boolean, event: Event) => void;
 }
@@ -138,18 +138,20 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 
 export interface ModalProps {
   open?: boolean;
-  /** title — заголовок-действие; coin — монета + название + описание; empty — только крестик. */
-  header?: 'title' | 'coin' | 'empty';
+  /** title — заголовок-действие; coin — монета + название + описание; empty — только крестик; illustration — иллюстрация, заголовок и описание (до 3 строк) по центру. */
+  header?: 'title' | 'coin' | 'empty' | 'illustration';
   /** single — одна кнопка; stacked — две, главная сверху; horizontal — две в ряд, отмена слева; none — без кнопок. */
   footer?: 'single' | 'stacked' | 'horizontal' | 'none';
   title?: ReactNode;
   description?: ReactNode;
   coin?: ReactNode;
+  /** Слот иллюстрации — только header="illustration". */
+  illustration?: ReactNode;
   divider?: boolean;
   showClose?: boolean;
   onClose?: () => void;
   closeLabel?: string;
-  /** sm 400 · md 560 · lg 720. */
+  /** Figma Size: sm 400 · md 560 (по умолчанию) · lg 720 — две колонки. */
   width?: 'sm' | 'md' | 'lg';
   /** Кнопки футера: Button size="l" на всю ширину (до 2026-11-17 — xl). */
   actions?: ReactNode;
@@ -194,11 +196,11 @@ export interface StatusProps {
 export interface AvatarProps {
   /** 2xs 16 — в тексте и чипах; xs 20 — таблицы; s 24 — списки App, поля; m 32 — списки, шапка; l 40 — карточки; xl 56 — профиль (шкала 22.11). */
   size?: '2xs' | 'xs' | 's' | 'm' | 'l' | 'xl';
-  /** image — есть фото; text — одна буква имени; icon — нет ни фото, ни имени. По умолчанию — по данным. */
+  /** image — есть фото; text — инициалы; icon — нет ни фото, ни имени. По умолчанию — по данным. */
   type?: 'text' | 'icon' | 'image';
-  /** Одна заглавная буква. */
+  /** 1–2 заглавные буквы (имя и фамилия); длиннее — обрезается до 2; у 2xs и xs — 1. */
   initials?: string;
-  /** Доступное имя; без initials — первая буква. */
+  /** Доступное имя; без initials — первые буквы имени и фамилии (до 2). */
   name?: string;
   src?: string;
   alt?: string;
@@ -323,7 +325,7 @@ export interface CardProps {
 
 export interface SectionHeaderProps {
   /** l — heading/lg, раздел страницы на фоне («Площадки», h2); m — label/lg 16 Medium (секция карточки: «Переводить на Coinhold»); s — label/md 14 Medium (подсекция: «Сколько переводить?»). */
-  size?: 'l' | 'm' | 's';
+  size?: 's' | 'm' | 'l';
   /** Уровень заголовка: h2–h4 (по умолчанию h3 — секция внутри страницы с h1 / h2). */
   level?: 2 | 3 | 4;
   title: ReactNode;
@@ -358,7 +360,7 @@ export interface SliderProps {
   /** single — значение из шкалы шагов; range — диапазон [от, до] на непрерывной шкале (фильтры). */
   type?: 'single' | 'range';
   /** m — трек 18 с точками шагов (Web); s — трек 4, ползунок 12, без точек (App, суммы). 01.12. */
-  size?: 'm' | 's';
+  size?: 's' | 'm';
   label?: ReactNode;
   showLabel?: boolean;
   /** Иконка-подсказка рядом с подписью (Icon button / Tooltip). */
@@ -581,7 +583,7 @@ export interface SegmentedProps extends Controlled<string | number> {
 
 export interface ListItemProps {
   /** l — Web (16 / 14); m — Compact (14 / 12). Один размер в списке. */
-  size?: 'l' | 'm';
+  size?: 'm' | 'l';
   /** text-first — название, под ним описание; description-first — наоборот; big-value — описание над крупным значением; description-only — одна строка. */
   content?: 'text-first' | 'description-first' | 'big-value' | 'description-only';
   label?: ReactNode;
@@ -1364,7 +1366,7 @@ export interface FloatingButtonProps extends Omit<ButtonHTMLAttributes<HTMLButto
   /** По умолчанию extended (как Figma, 03.12). icon — круг 56 (только Primary L), однозначная иконка; extended — иконка + подпись до 20 знаков, при прокрутке вниз продукт сворачивает в icon. */
   layout?: 'icon' | 'extended';
   /** Только extended: l 56 — главное действие экрана-списка (поля 20, зазор 8); m 40 — вспомогательное поверх списка или дашборда (поля 16, зазор 6). */
-  size?: 'l' | 'm';
+  size?: 'm' | 'l';
   /** Только extended: primary — главное; secondary — нейтральное («Выгрузить»): action-secondary-default, подпись text-primary, иконка icon-primary. */
   type?: 'primary' | 'secondary';
   /** Подпись extended; у icon — доступное имя (aria-label). Обязательна. */
@@ -1560,7 +1562,7 @@ export declare function ChartAxis(props: ChartAxisProps): JSX.Element;
 export declare function TooltipTour(props: TooltipTourProps): JSX.Element;
 export interface EmptyStateProps {
   /** l — страница / раздел (иллюстрация 200, до двух кнопок M); m — в карточке / таблице (96, одна Secondary S); s — строка списка / поиска, без иллюстрации (Link S). */
-  size?: 'l' | 'm' | 's';
+  size?: 's' | 'm' | 'l';
   /** horizontal — иллюстрация слева (только L и M). */
   layout?: 'vertical' | 'horizontal';
   /** Что случилось. */
@@ -1587,7 +1589,7 @@ export declare function EmptyState(props: EmptyStateProps): JSX.Element;
 /** Cursor (draft) — только CSS: классы emcd-cursor-pointer | -arrow | -grab | -grabbed (системные курсоры Web). */
 export interface TextBlockProps {
   /** m — Label/LG 16 + Body/MD 14; s — Label/MD 14 + Body/SM 12. */
-  size?: 'm' | 's';
+  size?: 's' | 'm';
   /** description-first — бывший invert. */
   order?: 'title-first' | 'description-first';
   title: ReactNode;
@@ -1739,6 +1741,14 @@ export interface TableSummaryBarProps {
   /** Нет значения — «—». */
   statuses?: { tone: FleetStatusTone; label: ReactNode; value?: ReactNode }[];
   showStatuses?: boolean;
+  /** Строка не переносится (03.12): сколько статусов показать, остальные — «+N». По ширине — считает продукт. */
+  maxStatuses?: number;
+  /** Figma Show more: по умолчанию — когда статусы спрятаны. */
+  showMore?: boolean;
+  /** Figma More: своя подпись вместо «+N». */
+  more?: ReactNode;
+  /** title у «+N»; по умолчанию — спрятанные статусы. */
+  moreLabel?: string;
   className?: string;
 }
 /** Stat strip (draft, виджет) — 2–4 показателя в ряд на равной ширине; Divider перед последним (итоговым). */

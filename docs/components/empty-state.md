@@ -14,7 +14,7 @@
 - Когда нет: ошибка загрузки — Alert / Banner с «Повторить»; загрузка — Skeleton.
 - Правило выбора варианта:
   - Size: S — строка списка / поиска без иллюстрации (Link S «Сбросить фильтры»); M — внутри карточки / таблицы (иллюстрация 96, одна Secondary S; по умолчанию); L — страница / раздел целиком (иллюстрация, до двух кнопок: Primary M + Secondary M).
-  - Layout: Vertical — по умолчанию; Horizontal — только L и M (у S нет) и только в широкой области (от 560: страница, таблица на всю ширину), где вертикальная заглушка оставляет пустые поля по бокам; в карточке, колонке и на Compact — Vertical (решение 2026-11-16).
+  - Layout: Vertical — по умолчанию; Horizontal — только M и L (у S нет) и только в широкой области (от 560: страница, таблица на всю ширину), где вертикальная заглушка оставляет пустые поля по бокам; в карточке, колонке и на Compact — Vertical (решение 2026-11-16).
   - Dashed background: On — пустая зона внутри страницы (пунктирная рамка); иначе Off.
   - Заголовок — что случилось; текст — что сделать, одно предложение.
   - Иллюстрация — только из Expressive в слот Illustration; кнопки — только в слот Actions.
@@ -102,7 +102,7 @@
 
 - Vue: `<DsEmptyState>`; Flutter: `DsEmptyState`.
 - Props: `size`: s | m | l; `layout`: horizontal | vertical; `title`: string или слот; `text`: string или слот; `showText`: boolean = true; `showIllustration`: boolean = true; `showActions`: boolean = true; `illustration`: string или слот; `actions`: string или слот; `dashedBackground`: boolean = false.
-- Код (02.12): `EmptyState` — `size` l | m | s, `layout` vertical | horizontal (L, M), `title`, `text` + `showText`, `illustration` — слот «media (заменить)» (без него — заглушка `surface/disabled` того же размера; `showIllustration=false` — без слота), `actions` + `showActions`, `dashed` (Dashed background), `titleLevel`.
+- Код (02.12): `EmptyState` — `size` s | m | l, `layout` vertical | horizontal (M, L), `title`, `text` + `showText`, `illustration` — слот «media (заменить)» (без него — заглушка `surface/disabled` того же размера; `showIllustration=false` — без слота), `actions` + `showActions`, `dashed` (Dashed background), `titleLevel`.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.
@@ -112,4 +112,4 @@
 - Не проверено: полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; L шире ячеек стенда — текст и языки проверены по видимой части; RTL на стенде не зеркалится; кода нет — parity props пропущена.
 
 ## 15. Migration
-- DS Web empty state (actions, picture slot, position, dashed background) → Empty state: Size L / M / S, Layout Vertical / Horizontal (legacy position), Dashed background, слоты Illustration и Actions.
+- DS Web empty state (actions, picture slot, position, dashed background) → Empty state: Size S / M / L, Layout Vertical / Horizontal (legacy position), Dashed background, слоты Illustration и Actions.

@@ -114,6 +114,6 @@
 - Не проверено: стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката).
 
 ## 15. Migration
-- DS Web `baseChip / base --1.5`: size md | sm → Size M | S (44 → 40, 36 → 32); active → Selected; state + disable → State.
+- DS Web `baseChip / base --1.5`: size sm | md → Size S | M (36 → 32, 44 → 40); active → Selected; state + disable → State.
 - subtext → Meta; focus → Focus ring; `baseChip / vertical` — не переносим.
 - Строка csv «Layout=Vertical» устарела: раскладка убрана 2026-10-18.

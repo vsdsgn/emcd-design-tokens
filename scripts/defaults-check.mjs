@@ -24,14 +24,32 @@ const FIGMA_FIX = {
   Sidebar: { Collapsed: 'Off — Large+ по умолчанию (контракт, код); в Figma первым стоит On' },
 };
 // Код под другим именем или с другим именем prop. impl — функции React, чьи умолчания складываются (позже — сильнее).
+// props: ось → prop (строка — обе стороны; { react, vue } — разные имена). values: значение кода → значение оси.
+// inherit / logic: ось не сверяется, причина печатается (строка — обе стороны; { react, vue } — по стороне). См. docs/LESSONS.md#l-075
+const DATA_COUNT = 'по данным: число элементов = длина массива';
 const CODE = {
   'Progress circle': { react: ['Spinner'], vue: 'DsSpinner', props: { Size: 'size' }, only: ['Size'] },
-  Marker: { react: ['LegendSwatch'], vue: 'DsLegendSwatch', props: { Shape: 'marker', Color: 'tone', Size: 'size' } },
+  Marker: { react: ['LegendSwatch'], vue: 'DsLegendSwatch', props: { Shape: 'marker', Color: 'tone', Size: 'size' },
+    logic: { Color: 'tone ?? (series — цвет серии, без series и tone — success = Figma Success)' } },
   Modal: { props: { Size: 'width' } },
-  Checkbox: { react: ['CheckLike', 'Checkbox'] },
-  Radio: { react: ['CheckLike', 'Radio'] },
-  Toggle: { react: ['CheckLike', 'Toggle'] },
+  Badge: { props: { Style: { react: 'style', vue: 'variant' } } },
+  Divider: { props: { Style: { react: 'style', vue: 'variant' } } },
+  Avatar: { props: { Network: 'status' }, logic: { Type: 'по данным: src → image, initials / name → text (= Figma Text), иначе icon' } },
+  'Avatar group': { logic: { Type: 'Person — люди (people), Coin — Coin stack (отдельный компонент)', Count: 'по данным: people.length, не больше 4', More: 'по данным: «+N», когда людей больше count' } },
+  Checkbox: { react: ['CheckLike', 'Checkbox'], props: { Status: { react: 'status', vue: 'modelValue' } }, values: { Status: { false: 'off' } } },
+  Radio: { react: ['CheckLike', 'Radio'], props: { Status: { react: 'status', vue: 'modelValue' } }, logic: { Status: { vue: 'v-model = value группы; без значения — не выбран (Off)' } } },
+  Toggle: { react: ['CheckLike', 'Toggle'], props: { Status: { react: 'status', vue: 'modelValue' } } },
   Sidebar: { react: ['SidebarPanel', 'Sidebar'] },
+  Segment: { inherit: { Size: 'от Segmented (контекст родителя, там m)', Tone: 'от Segmented (контекст родителя, там neutral)' } },
+  Tab: { inherit: { Size: 'от Tabs (контекст родителя, там m)' } },
+  'Menu item': { inherit: { Size: 'от Menu (контекст родителя, там m)' } },
+  Segmented: { logic: { Items: DATA_COUNT } },
+  Breadcrumbs: { logic: { Items: DATA_COUNT + '; Collapsed — по ширине' } },
+  'Action bar': { logic: { Actions: DATA_COUNT } },
+  'Chart tooltip': { logic: { Rows: DATA_COUNT } },
+  Textarea: { logic: { 'Label position': 'только Above — prop нет' } },
+  'Table header cell': { props: { Sort: { react: 'defaultSort' } }, logic: { Sort: { vue: 'v-model:sort; без него — своё состояние, начальное none' } } },
+  'Tab bar': { props: { Selected: { react: 'defaultSelected', vue: 'modelValue' } }, logic: { Selected: { vue: 'v-model; без него — своё состояние, начальное home' } } },
 };
 
 const errors = []; const warns = [];
@@ -90,20 +108,32 @@ for (const d of DATA) {
   if (s.status !== 'deprecated') for (const [a, v] of Object.entries(s.axes)) if (/^(Size|Padding)$/.test(a) && !sizeSorted(v)) warns.push(`Figma ${d.name}: порядок ${a} ${v.join(', ')} — нужен XS → XL`);
 }
 
-// 4. Код
+// 4. Код. Каждая ось (кроме State) по каждой стороне (React, Vue): сверена, или объяснена в CODE (inherit / logic), или в списке «пропущено».
+// Пропуск без объяснения — не молча: печатается списком, prop без умолчания в коде — ошибка. См. docs/LESSONS.md#l-075
 const src = rd('packages/react/src/index.js');
 function reactDefaults(fn) {
-  const m = src.match(new RegExp(`function ${fn}\\(\\{([^}]*)\\}`)); if (!m) return null;
+  // function X({ … }) и React.forwardRef(function X(\n  { … }, ref) — пробелы и переносы между «(» и «{»
+  const m = src.match(new RegExp(`function ${fn}\\(\\s*\\{([^}]*)\\}`)); if (!m) return null;
   const o = {}; for (const x of m[1].matchAll(/(\w+)(?:\s*:\s*\w+)?\s*=\s*('([^']*)'|true|false|-?\d+)/g)) o[x[1]] = x[3] ?? x[2];
   for (const x of m[1].matchAll(/(?:^|,)\s*(\w+)(?:\s*:\s*\w+)?\s*(?=,|$)/g)) if (!(x[1] in o)) o[x[1]] = undefined;
   return o;
 }
 function vueDefaults(file) {
   const f = path.join(ROOT, `packages/vue/src/${file}.vue`); if (!fs.existsSync(f)) return null;
-  const o = {}; for (const x of fs.readFileSync(f, 'utf8').matchAll(/(\w+):\s*\{[^}]*?default:\s*('([^']*)'|true|false|-?\d+)/g)) o[x[1]] = x[3] ?? x[2];
+  const t = fs.readFileSync(f, 'utf8'); const o = {};
+  const block = (t.match(/defineProps\(\{([\s\S]*?)\n\}\)/) || [])[1] || '';
+  for (const x of block.matchAll(/^\s*(\w+):\s*(Boolean|String|Number|Array|Object|\[[^\]]*\])\s*,/gm)) o[x[1]] = x[2] === 'Boolean' ? 'false' : undefined; // без умолчания (Boolean = false)
+  for (const x of block.matchAll(/^\s*(\w+):\s*\{([^}]*)\}/gm)) {
+    const d = x[2].match(/default:\s*('([^']*)'|true|false|-?\d+)/);
+    o[x[1]] = d ? (d[2] ?? d[1]) : /type:\s*Boolean/.test(x[2]) ? 'false' : undefined;
+  }
+  for (const x of t.matchAll(/defineModel\((?:'(\w+)'\s*,\s*)?(\{[^}]*\})?\)/g)) {
+    const d = (x[2] || '').match(/default:\s*('([^']*)'|true|false|-?\d+)/);
+    o[x[1] || 'modelValue'] = d ? (d[2] ?? d[1]) : /Boolean/.test(x[2] || '') ? 'false' : undefined;
+  }
   return o;
 }
-let compared = 0;
+let compared = 0; const skipped = []; const explained = [];
 for (const [name, { s, def }] of contractDef) {
   if (s.status === 'deprecated') continue;
   const c = CODE[name] || {};
@@ -112,21 +142,36 @@ for (const [name, { s, def }] of contractDef) {
   const r = found.length ? {} : null; // позже — сильнее; prop без умолчания не стирает умолчание из внутренней функции
   for (const o of found) for (const [k, x] of Object.entries(o)) if (x !== undefined || !(k in r)) r[k] = x;
   const v = vueDefaults(c.vue || 'Ds' + pascal(name));
-  if (!r && !v) continue;
+  if (!r && !v) { skipped.push(`${name}: нет кода (React ${rFns.join(', ')}, Vue ${c.vue || 'Ds' + pascal(name)})`); continue; }
   for (const [a, vals] of Object.entries(s.axes)) {
-    if (a === 'State' || (c.only && !c.only.includes(a)) || def[a] == null) continue;
-    const p = (c.props && c.props[a]) || camel(a);
+    if (a === 'State' || def[a] == null) continue;
+    if (c.only && !c.only.includes(a)) { explained.push(`${name}.${a}: в коде только ${c.only.join(', ')}`); continue; }
     const bool = vals.length <= 2 && vals.every((x) => /^(on|off|true|false)$/i.test(x));
     const want = bool ? String(/^(on|true)$/i.test(def[a])) : val(def[a]);
     for (const [k, o] of [['React', r], ['Vue', v]]) {
-      if (!o || o[p] === undefined) continue;
+      const side = k.toLowerCase();
+      const pick = (m) => { const x = m && m[a]; return x && typeof x === 'object' ? x[side] : x; };
+      const why = pick(c.inherit) || pick(c.logic);
+      if (why) { explained.push(`${name}.${a} (${k}): ${why}`); continue; }
+      if (!o) { skipped.push(`${name}.${a}: нет кода ${k}`); continue; }
+      const pm = c.props && c.props[a];
+      const p = (pm && typeof pm === 'object' ? pm[side] : pm) || camel(a);
+      if (!(p in o)) { skipped.push(`${name}.${a}: ${k} — нет prop \`${p}\``); continue; }
+      let got = o[p];
+      if (got === undefined && bool && k === 'React') got = 'false'; // prop без умолчания = undefined → выключено
+      if (got === undefined) { errors.push(`${name}: ${k} \`${p}\` без умолчания, контракт / Figma ${a} = ${def[a]} (задать умолчание или CODE.inherit / logic с причиной)`); continue; }
+      if (c.values && c.values[a] && got in c.values[a]) got = c.values[a][got];
       compared++;
-      if (o[p] !== want) errors.push(`${name}: ${k} \`${p}\` = ${o[p]}, контракт / Figma ${a} = ${def[a]} (${want})`);
+      if (got !== want) errors.push(`${name}: ${k} \`${p}\` = ${o[p]}, контракт / Figma ${a} = ${def[a]} (${want})`);
     }
   }
 }
+console.log(`объяснено (не сверяется по причине): ${explained.length}`);
+for (const e of explained) console.log(`  · ${e}`);
+console.log(`пропущено (оси нет в коде): ${skipped.length}`);
+for (const e of skipped) console.log(`  – ${e}`);
 
 for (const w of warns) console.log(`! ${w}`);
 for (const e of errors) console.log(`✗ ${e}`);
-console.log(`defaults-check: props сверено ${compared}, ошибок ${errors.length}, предупреждений ${warns.length}`);
+console.log(`defaults-check: props сверено ${compared}, объяснено ${explained.length}, пропущено ${skipped.length}, ошибок ${errors.length}, предупреждений ${warns.length}`);
 process.exit(errors.length ? 1 : 0);

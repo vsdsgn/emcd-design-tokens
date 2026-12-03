@@ -2,7 +2,7 @@
 
 Выбор одного варианта из нескольких, когда все варианты видны.
 
-**Оси (как в Figma «🟡 Radio»):** Status — Off · On; Tone — Default · Danger; Size — M · S; Control position — Start (по умолчанию) · End (в RTL зеркалится); State — Default · Hover · Pressed · Disabled. Свойства: Label, Description.
+**Оси (как в Figma «🟡 Radio»):** Status — Off · On; Tone — Default · Danger; Size — S · M; Control position — Start (по умолчанию) · End (в RTL зеркалится); State — Default · Hover · Pressed · Disabled. Свойства: Label, Description.
 
 **Когда какой:** Size M — подпись 16/24 (формы, настройки); S — 14/20 (плотные списки); круг 20, точка 8 в обоих. Tone · Danger — в группе ничего не выбрано, а выбор обязателен; текст ошибки — под группой. Control position · End — строки настроек; в одной группе — одинаково.
 

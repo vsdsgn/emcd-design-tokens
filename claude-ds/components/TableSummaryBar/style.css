@@ -1,12 +1,13 @@
 /* Table summary bar — 🟠 draft (виджет; Figma «Table summary bar», Мониторинг «Главная», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md, поля space/16 · 20;
    слева подпись Label/MD text/tertiary + число Label/MD text/primary (зазор space/8), справа Legend item с маркером Bar статусного цвета и значением (зазор space/20). */
-.emcd-tsb { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); flex-wrap: wrap; width: 100%; min-width: 0;
+.emcd-tsb { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); flex-wrap: nowrap; width: 100%; min-width: 0; /* 03.12: строка не переносится */
   padding: var(--space-16, 16px) var(--space-20, 20px); border-radius: var(--radius-md, 12px); background: var(--surface-level-1);
   box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
-.emcd-tsb__total { display: inline-flex; align-items: baseline; gap: var(--space-8, 8px); min-width: 0; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-tsb__total { display: inline-flex; align-items: baseline; gap: var(--space-8, 8px); min-width: 0; flex: 0 1 auto; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 .emcd-tsb__label { color: var(--text-tertiary); }
-.emcd-tsb__value { color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.emcd-tsb__statuses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4, 4px) var(--space-20, 20px); margin: 0; padding: 0; list-style: none; }
-.emcd-tsb__statuses > li { display: flex; min-width: 0; }
+.emcd-tsb__value { flex: none; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; } /* число не усекается (Figma minWidth) */
+.emcd-tsb__statuses { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-20, 20px); min-width: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; } /* 03.12: в одну строку; лишнее — «+N» */
+.emcd-tsb__more { flex: none; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
+.emcd-tsb__statuses > li { display: flex; min-width: 0; flex: 0 1 auto; }
 /* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-tsb__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-tsb__label { min-width: 0; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Figma maxWidth 120 */

@@ -313,7 +313,7 @@
 .emcd-textarea:focus-visible { outline: 2px solid var(--border-focus-ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .emcd-textarea { transition: none; } }
 
-/* Modal — 🟡 beta (Figma «🟡 Modal»: Header Title · Coin · Empty × Footer Single · Stacked · Horizontal · None; Divider, Show close).
+/* Modal — 🟡 beta (Figma «🟡 Modal»: Header Title · Coin · Empty · Illustration × Footer Single · Stacked · Horizontal · None; Divider, Show close).
    Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4, радиус radius/container 16 (01.12, как legacy base modal). Кнопки — Button L на всю ширину. */
 .emcd-modal-scrim { display: grid; place-items: center; padding: 24px; background: var(--surface-overlay); }
 .emcd-modal { width: var(--size-modal-md, 560px); max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column;
@@ -344,6 +344,14 @@
 .emcd-modal__heading > div { flex: 1; min-width: 0; }
 .emcd-modal__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .emcd-modal__heading :is(.emcd-modal__title, .emcd-modal__desc) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Header=Coin: заголовок и «тикер · сеть» — по одной строке */
+/* Header=Illustration (03.12, Figma hero: отступ surface/padding/lg, зазор 20; media — surface/disabled, radius/container; text — зазор space/8):
+   крестик в строке шапки, ниже иллюстрация, заголовок и описание по центру; описание — body/md, до 3 строк «…» */
+.emcd-modal__header--illustration { justify-content: flex-end; padding-bottom: 0; }
+.emcd-modal__hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 var(--surface-padding-lg, 24px) var(--space-8); text-align: center; }
+.emcd-modal__media { display: grid; place-items: center; max-width: 100%; border-radius: var(--radius-container, 16px); overflow: hidden; }
+.emcd-modal__media:empty { width: 120px; height: 120px; background: var(--surface-disabled); }
+.emcd-modal__hero-text { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; width: 100%; }
+.emcd-modal__hero .emcd-modal__desc { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
 
 /* Counter — 🟡 beta (Figma «🟡 Counter»: Size × Tone). Число у таба, пункта меню, иконки. Не статус.
    Квадрат radius/xs 4 (22.11 радиус по высоте; 17.11 — radius/sm, было капсула); Neutral — как Badge: обводка border/subtle, цифра text/secondary. */
@@ -381,6 +389,8 @@
 .emcd-avatar__circle { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
   background: var(--status-neutral-subtle); color: var(--text-tertiary); font: 500 var(--fs)/1 var(--font-sans); /* 24.11: инициал text/tertiary, как legacy */ text-transform: uppercase; user-select: none; }
 .emcd-avatar__circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 03.12: инициалы 1–2 буквы — внутренний отступ space/4 с каждой стороны, «…» внутри круга (Figma maxWidth = круг − 8) */
+.emcd-avatar__circle > span { max-width: calc(100% - 2 * var(--space-4, 4px)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-avatar__circle svg { width: 60%; height: 60%; max-width: var(--icon-size-md, 20px); max-height: var(--icon-size-md, 20px); }
 .emcd-avatar--2xs { --s: 16px; --fs: 10px; --dot: 6px; }
 .emcd-avatar--s { --s: 24px; --fs: 12px; --dot: 6px; }
@@ -545,7 +555,7 @@
 .emcd-card--interactive:focus-visible { outline: var(--border-width-focus-ring, 2px) solid var(--border-focus-ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .emcd-card--interactive::before { transition: none; } }
 
-/* Section header — 🟡 beta (Figma «Section header»: Size L · M · S; L — 21.11, разделы страницы на фоне). Заголовок секции внутри карточки или формы: Title, Caption, слот Trailing.
+/* Section header — 🟡 beta (Figma «Section header»: Size S · M · L; L — 21.11, разделы страницы на фоне). Заголовок секции внутри карточки или формы: Title, Caption, слот Trailing.
    M — label/lg 16 Medium (секция карточки); S — label/md 14 Medium (подсекция). Caption — body/sm text/secondary. Между текстом и Trailing — space/16; внутри Trailing — space/12. */
 .emcd-section-header { display: flex; align-items: center; gap: var(--space-16, 16px); min-width: 0; }
 .emcd-section-header__text { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-4, 4px); min-width: 0; }
@@ -2055,7 +2065,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-cursor-grab { cursor: grab; }
 .emcd-cursor-grabbed, .emcd-cursor-grab:active { cursor: grabbing; }
 
-/* Empty state — 🟡 beta (Figma «🟡 Empty state»: Size L · M · S × Layout Vertical · Horizontal; Show text, Show illustration, Show actions, Dashed background; слоты Illustration, Actions).
+/* Empty state — 🟡 beta (Figma «🟡 Empty state»: Size S · M · L × Layout Vertical · Horizontal; Show text, Show illustration, Show actions, Dashed background; слоты Illustration, Actions).
    L — поля и зазор space/32, иллюстрация 200, заголовок Heading/LG + текст Body/LG (зазор 8), кнопки M (зазор 16, отступ сверху 8);
    M — поля и зазор space/16, иллюстрация 96, Heading/SM + Body/MD (зазор 4), кнопка S (зазор 12); S — поля 16, зазор 8, без иллюстрации, Label/MD + Body/SM, Button Link S.
    Vertical — по центру; Horizontal (L, M) — иллюстрация слева, текст и кнопки по левому краю. Иллюстрация — слот «media (заменить)» (30.11): заглушка surface/disabled, radius/container.
@@ -2231,18 +2241,19 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 
 /* Table summary bar — 🟠 draft (виджет; Figma «Table summary bar», Мониторинг «Главная», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md, поля space/16 · 20;
    слева подпись Label/MD text/tertiary + число Label/MD text/primary (зазор space/8), справа Legend item с маркером Bar статусного цвета и значением (зазор space/20). */
-.emcd-tsb { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); flex-wrap: wrap; width: 100%; min-width: 0;
+.emcd-tsb { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); flex-wrap: nowrap; width: 100%; min-width: 0; /* 03.12: строка не переносится */
   padding: var(--space-16, 16px) var(--space-20, 20px); border-radius: var(--radius-md, 12px); background: var(--surface-level-1);
   box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
-.emcd-tsb__total { display: inline-flex; align-items: baseline; gap: var(--space-8, 8px); min-width: 0; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-tsb__total { display: inline-flex; align-items: baseline; gap: var(--space-8, 8px); min-width: 0; flex: 0 1 auto; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 .emcd-tsb__label { color: var(--text-tertiary); }
-.emcd-tsb__value { color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.emcd-tsb__statuses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4, 4px) var(--space-20, 20px); margin: 0; padding: 0; list-style: none; }
-.emcd-tsb__statuses > li { display: flex; min-width: 0; }
+.emcd-tsb__value { flex: none; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; } /* число не усекается (Figma minWidth) */
+.emcd-tsb__statuses { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-20, 20px); min-width: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; } /* 03.12: в одну строку; лишнее — «+N» */
+.emcd-tsb__more { flex: none; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
+.emcd-tsb__statuses > li { display: flex; min-width: 0; flex: 0 1 auto; }
 /* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
-.emcd-tsb__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-tsb__label { min-width: 0; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Figma maxWidth 120 */
 
-/* Text block — 🟠 draft (Figma «🟠 Text block»: Size M · S × Order; 1:1 legacy DS Web baseTextComp / text with description). Заголовок text/primary, описание text/secondary, зазор 2.
+/* Text block — 🟠 draft (Figma «🟠 Text block»: Size S · M × Order; 1:1 legacy DS Web baseTextComp / text with description). Заголовок text/primary, описание text/secondary, зазор 2.
    M — Label/LG 16 + Body/MD 14; S — Label/MD 14 + Body/SM 12. Order: Title first | Description first. */
 .emcd-text-block { display: flex; flex-direction: column; gap: var(--space-2, 2px); min-width: 0; }
 .emcd-text-block__title { color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }

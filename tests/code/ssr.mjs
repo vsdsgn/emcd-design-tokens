@@ -83,10 +83,11 @@ const RC = {
     { title: 'Вывод', children: 'Текст', actions: h(R.Button, { size: 'l', label: 'Вывести' }) },
     { header: 'coin', title: 'Bitcoin', description: 'BTC', footer: 'horizontal', divider: true, width: 'sm', actions: [h(R.Button, { key: 1, size: 'l', type: 'tertiary', label: 'Отмена' }), h(R.Button, { key: 2, size: 'l', label: 'Ок' })] },
     { header: 'empty', footer: 'none', width: 'lg', scrim: false, title: 'Пусто' }, { open: false },
+    { header: 'illustration', title: 'Готово', description: 'Длинное описание '.repeat(12), illustration: h('img', { src: 'i.png', alt: '' }), width: 'lg', actions: h(R.Button, { size: 'l', label: 'Понятно' }) },
   ],
   Counter: [{ value: 12 }, { size: 'm', tone: 'accent', value: 3 }, { tone: 'danger', value: 99 }],
   Status: ['success', 'warning', 'danger', 'info', 'neutral'].flatMap((tone) => [{ tone, label: 'Активен' }, { tone, size: 'm', label: 'Активен' }]).concat([{ showLabel: false, label: 'Онлайн' }]),
-  Avatar: [{ name: 'Иван' }, { size: 's', initials: 'И', status: true }, { size: 'm', src: 'a.png', alt: 'Фото' }, { size: 'l', type: 'icon' }, { skeleton: true }],
+  Avatar: [{ name: 'Иван' }, { name: 'Иван Петров' }, { size: 'xs', name: 'Иван Петров' }, { initials: 'abc' }, { size: 's', initials: 'И', status: true }, { size: 'm', src: 'a.png', alt: 'Фото' }, { size: 'l', type: 'icon' }, { skeleton: true }],
   Divider: [{}, { label: true }, { orientation: 'vertical' }, { style: 'dotted' }],
   Spinner: [{}, { size: 'xs' }, { size: 's', label: 'Загружаем' }],
   Skeleton: [{}, { shape: 'title', width: 200 }, { shape: 'circle', width: 24, height: 24 }, { shape: 'rect', height: 80, style: { marginTop: 4 } }],
@@ -285,7 +286,7 @@ RC.ProfileBlock = [{ login: 'Alexandrewang', initials: 'R', lastLogin: 'Macbook 
   { login: 'x', showSecurity: true, security: { tone: 'danger', label: 'Слабая' }, verification: { tone: 'success', label: 'Верифицирован' }, showAddress: false, showInfo: false }];
 RC.AuthorizationWidget = [{}, { defaultType: 'registration', passwordProps: { defaultValue: 'Abc12345' } }, { type: 'reset-password', showResend: true, onTypeChange: () => {} },
   { type: 'sign-in', showExternalLogin: false, onTypeChange: () => {}, phoneProps: { state: 'error', error: 'Неверный номер' } }, { type: 'reset-password', description: null, onTypeChange: () => {} }];
-RC.TableSummaryBar = [{ total: '120', statuses: [{ tone: 'danger', label: 'Сбой', value: '2' }, { tone: 'warning', label: 'Риск', value: '3' }, { tone: 'success', label: 'Норма' }, { tone: 'neutral', label: 'Выкл', value: '12' }] }, { label: 'Всего площадок', total: 4, showStatuses: false }];
+RC.TableSummaryBar = [{ total: '120', maxStatuses: 2, statuses: [{ tone: 'danger', label: 'Сбой', value: '2' }, { tone: 'warning', label: 'Риск', value: '3' }, { tone: 'success', label: 'Норма' }] }, { total: '120', statuses: [{ tone: 'danger', label: 'Сбой', value: '2' }, { tone: 'warning', label: 'Риск', value: '3' }, { tone: 'success', label: 'Норма' }, { tone: 'neutral', label: 'Выкл', value: '12' }] }, { label: 'Всего площадок', total: 4, showStatuses: false }];
 RC.StatStrip = [{ label: 'Начисления', stats: [{ label: 'Время начислений', value: '10:00-12:00 (GMT+3)', caption: 'приходят ежедневно' }, { label: 'Уже добыто', value: '0.0624913 ETC', caption: '≈ $ 291.23' }, { label: 'Начислим за сегодня', value: '0.06 ETC', caption: '≈ $ 291.23' }, { label: 'Сумма к выплате', value: '42 592.58 ETC', caption: '≈ $ 191.23' }] },
   { stats: [{ label: 'a', value: '1' }, { label: 'b', value: '2', caption: 'c' }], showCaptions: false, showDivider: false }];
 RC.FleetSummary = [{ metrics: [{ label: 'Всего устройств', value: '32 561' }, { label: 'Активные', value: '20 561' }, { label: 'Ожидание', value: '10 000' }], caption: 'Статусы активных устройств', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] },
@@ -324,6 +325,17 @@ for (const name of exported) {
   }
 }
 for (const name of Object.keys(RC)) if (!exported.includes(name)) failures.push(`React ${name}: в тестах есть, в экспорте нет`);
+// Avatar: до 2 инициалов (03.12), 2xs / xs — 1
+for (const [props, want] of [[{ name: 'Иван Петров' }, 'ИП'], [{ name: 'иван' }, 'И'], [{ initials: 'abc' }, 'AB'], [{ size: 'xs', name: 'Иван Петров' }, 'И'], [{ size: '2xs', initials: 'ИП' }, 'И']]) {
+  const got = (renderToString(h(R.Avatar, props)).match(/emcd-avatar__circle"><span[^>]*>([^<]*)</) || [])[1];
+  if (got !== want) failures.push(`React Avatar ${JSON.stringify(props)}: инициалы «${got}», нужно «${want}»`);
+}
+// Table summary bar: без переноса, лишние статусы — «+N» внутри списка
+{ const html = renderToString(h(R.TableSummaryBar, { total: 1, maxStatuses: 1, statuses: [{ tone: 'danger', label: 'A', value: 1 }, { tone: 'success', label: 'B', value: 2 }, { tone: 'neutral', label: 'C' }] }));
+  if (!/<ul class="emcd-tsb__statuses">.*<li class="emcd-tsb__more"[^>]*>\+2<\/li><\/ul>/.test(html)) failures.push('React TableSummaryBar: нет «+2» в конце списка'); }
+// Modal Header=Illustration: hero, заголовок связан с aria-labelledby
+{ const html = renderToString(h(R.Modal, { header: 'illustration', title: 'Готово', description: 'x', illustration: h('img', { src: 'i.png', alt: '' }) }));
+  if (!/emcd-modal__hero/.test(html) || !/aria-labelledby="([^"]+)"[\s\S]*id="\1"/.test(html)) failures.push('React Modal illustration: нет hero или aria-labelledby'); }
 
 // ───────────── Vue ─────────────
 const { parse, compileScript } = await import('@vue/compiler-sfc');
@@ -359,10 +371,10 @@ const VC = {
   DsInput: [[{ label: 'Сумма' }], [{ size: 'l', labelPosition: 'above', label: 'x', hint: 'y', counter: '0/64', suffix: 'USDT' }, { leading: vico, trailing: vico }],
     ...['error', 'disabled', 'readonly', 'loading', 'skeleton'].map((state) => [{ state, label: 'x' }])],
   DsTextarea: [[{ label: 'Комментарий' }], [{ size: 'l', label: 'x', maxlength: 200, modelValue: 'Текст' }], [{ state: 'error', error: 'Пусто' }]],
-  DsModal: [[{ title: 'Вывод' }, { default: () => 'Текст', footer: () => 'кнопки' }], [{ header: 'coin', footer: 'horizontal', title: 'x', description: 'y', divider: true, width: 'sm' }], [{ header: 'empty', footer: 'none', scrim: false }], [{ open: false }]],
+  DsModal: [[{ title: 'Вывод' }, { default: () => 'Текст', footer: () => 'кнопки' }], [{ header: 'illustration', title: 'Готово', description: 'Описание', width: 'lg' }, { illustration: () => 'img' }], [{ header: 'coin', footer: 'horizontal', title: 'x', description: 'y', divider: true, width: 'sm' }], [{ header: 'empty', footer: 'none', scrim: false }], [{ open: false }]],
   DsCounter: [[{ value: 12 }], [{ size: 'm', tone: 'accent', value: 3 }], [{ tone: 'danger', value: 99 }]],
   DsStatus: ['success', 'warning', 'danger', 'info', 'neutral'].map((tone) => [{ tone, size: 'm', label: 'Активен' }]).concat([[{ showLabel: false, label: 'x' }]]),
-  DsAvatar: [[{ name: 'Иван' }], [{ size: 's', initials: 'И', status: true }], [{ size: 'm', src: 'a.png' }], [{ size: 'l', type: 'icon' }], [{ skeleton: true }]],
+  DsAvatar: [[{ name: 'Иван' }], [{ name: 'Иван Петров' }], [{ size: 'xs', name: 'Иван Петров' }], [{ size: 's', initials: 'И', status: true }], [{ size: 'm', src: 'a.png' }], [{ size: 'l', type: 'icon' }], [{ skeleton: true }]],
   DsDivider: [[{}], [{ label: true }], [{ orientation: 'vertical' }], [{ variant: 'dotted' }]],
   DsSpinner: [[{}], [{ size: 'xs', label: 'x' }]],
   DsSkeleton: [[{}], [{ shape: 'title', width: 200 }], [{ shape: 'circle', width: 24, height: 24 }], [{ shape: 'rect', height: '80px' }]],
@@ -487,7 +499,7 @@ VC.DsAccountWidget = [[{ label: 'Основной счет', info: 'x', amount: 
 VC.DsCurrencyItem = [[{ name: 'Bitcoin', value: '20 961.10' }]];
 VC.DsProfileBlock = [[{ login: 'Alexandrewang', lastLogin: 'x', address: 'https://emcd.io' }], [{ login: 'x', showSecurity: true, security: { label: 'Слабая' }, showAddress: false }]];
 VC.DsAuthorizationWidget = [[{}], [{ defaultType: 'registration', password: 'Abc12345' }], [{ type: 'reset-password', showResend: true }], [{ type: 'sign-in', showExternalLogin: false }]];
-VC.DsTableSummaryBar = [[{ total: '120', statuses: [{ tone: 'danger', label: 'Сбой', value: '2' }, { tone: 'success', label: 'Норма' }] }], [{ total: 4, showStatuses: false }]];
+VC.DsTableSummaryBar = [[{ total: '120', maxStatuses: 1, statuses: [{ tone: 'danger', label: 'Сбой', value: '2' }, { tone: 'success', label: 'Норма' }] }], [{ total: '120', statuses: [{ tone: 'danger', label: 'Сбой', value: '2' }, { tone: 'success', label: 'Норма' }] }], [{ total: 4, showStatuses: false }]];
 VC.DsStatStrip = [[{ stats: [{ label: 'a', value: '1', caption: 'x' }, { label: 'b', value: '2' }, { label: 'c', value: '3', caption: 'y' }] }], [{ stats: [{ label: 'a', value: '1' }], showDivider: false, showCaptions: false }]];
 VC.DsFleetSummary = [[{ metrics: [{ label: 'Всего', value: '32 561' }], caption: 'Статусы', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] }], [{ type: 'capacity', metrics: [{ label: 'Общая', value: '115', unit: 'kW' }], capacity: { used: 69, total: 115 } }]];
 VC.DsChartGauge = [[{ segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }], value: '20 561', caption: 'Всего устройств' }], [{ state: 'empty', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] }], [{ segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }], interactive: true }], [{ type: 'value', percent: 50, value: '20 561', badge: 'Низкий риск', scale: ['<50%', '>80%', '>90%', '>95%'] }], [{ type: 'value', state: 'empty', tone: 'danger' }]];

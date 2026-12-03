@@ -93,6 +93,7 @@
 - Vue: `<DsAvatar>`; Flutter: `DsAvatar`.
 - Props: `size`: 2xs | xs | s | m | l | xl; `type`: text | icon | image | coin; `network`: boolean; `initials`: string или слот; `status`: boolean = false; `skeleton`: boolean.
 - Состояния (Default, Skeleton): `skeleton` — props.
+- Инициалы (03.12): React `Avatar` / Vue `DsAvatar` — до 2 заглавных: `initials` или первые буквы имени и фамилии из `name`; у `2xs` и `xs` — 1. CSS: `.emcd-avatar__circle > span` — `max-width` = круг − 2 × `space/4`, одна строка «…».
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний сверх реестра.

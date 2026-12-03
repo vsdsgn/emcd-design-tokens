@@ -3,7 +3,7 @@
 import DsBadge from './DsBadge.vue';
 const model = defineModel({ type: Boolean, default: false });
 defineProps({
-  size: { type: String, default: 'm' },              // m | s
+  size: { type: String, default: 'm' },              // s | m
   controlPosition: { type: String, default: 'end' }, // end | start
   label: String,
   badge: String, // Badge S Accent Subtle после подписи (21.11)

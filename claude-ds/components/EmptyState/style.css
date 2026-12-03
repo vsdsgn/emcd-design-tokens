@@ -1,4 +1,4 @@
-/* Empty state — 🟡 beta (Figma «🟡 Empty state»: Size L · M · S × Layout Vertical · Horizontal; Show text, Show illustration, Show actions, Dashed background; слоты Illustration, Actions).
+/* Empty state — 🟡 beta (Figma «🟡 Empty state»: Size S · M · L × Layout Vertical · Horizontal; Show text, Show illustration, Show actions, Dashed background; слоты Illustration, Actions).
    L — поля и зазор space/32, иллюстрация 200, заголовок Heading/LG + текст Body/LG (зазор 8), кнопки M (зазор 16, отступ сверху 8);
    M — поля и зазор space/16, иллюстрация 96, Heading/SM + Body/MD (зазор 4), кнопка S (зазор 12); S — поля 16, зазор 8, без иллюстрации, Label/MD + Body/SM, Button Link S.
    Vertical — по центру; Horizontal (L, M) — иллюстрация слева, текст и кнопки по левому краю. Иллюстрация — слот «media (заменить)» (30.11): заглушка surface/disabled, radius/container.

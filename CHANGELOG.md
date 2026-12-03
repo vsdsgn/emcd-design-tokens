@@ -10,6 +10,10 @@ One version covers all libraries released together. In the Figma *Publish* dialo
 
 ## [Unreleased]
 
+- **Code (MAJOR, 03.12) — Spinner, для потребителей:** имена `size` = Figma Progress circle: `xs` 16 · `s` 20 · `m` 24 (было `s` 16 · `m` 20 · `l` 24); умолчание `size="m"` = 24 (было 16). Замена при обновлении: `size="s"` → `"xs"`, `"m"` → `"s"`, `"l"` → `"m"`; без `size` спиннер станет 24 — передать `size="xs"`, чтобы сохранить 16. CSS: `emcd-spinner--m` → `--s`, `--l` → `--m`. React, Vue и `components.css` меняются вместе. Подробно — `docs/CHANGELOG-components.md`.
+
+- **Code (MINOR, 03.12):** Avatar — до 2 инициалов (имя и фамилия; 2xs / xs — 1), «…» внутри круга; Modal — `header="illustration"` (слот `illustration`, описание до 3 строк); Table summary bar — без переноса, лишние статусы — «+N» (`maxStatuses`, `showMore`, `more`).
+
 - **Foundations (PATCH, 24.11, «Б»):** `status/success/solid` → green/500 #43a047, `status/danger/solid` → red/500 #e53935 (обе темы, как production); `action/success/default` → green/650. **Components:** Badge Solid Success / Danger, Toast Informer Success / Danger — фон `action/success|danger/default` (белый текст ≥ 4.5).
 
 - **Foundations (MINOR):** `type/display/sm/size|line-height` 32/40 на всех ширинах + текстовый стиль Display/SM — крупные числа в компонентах. **Tooltip** — текст Label/LG 16 `text/secondary` (как production). **Code cell L** — цифра Heading/XL. **Amount XL** (код) — Display/SM.

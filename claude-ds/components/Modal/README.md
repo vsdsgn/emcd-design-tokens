@@ -2,7 +2,7 @@
 
 Окно поверх страницы: короткое действие или подтверждение, которое прерывает поток (удалить, подтвердить вывод, 2FA, выбор).
 
-**Оси (как в Figma «🟡 Modal»):** Header — Title (заголовок-действие) · Coin (монета 32 + название + строка «тикер · сеть») · Empty (только крестик, заголовок в Body); Footer — Single (одна кнопка) · Stacked (две стопкой, главная сверху) · Horizontal (две в ряд, отмена слева, главная справа) · None. Свойства: Divider (линия под шапкой, когда Body прокручивается или начинается со списка), Show close (Off — только на необратимом шаге).
+**Оси (как в Figma «🟡 Modal»):** Header — Title (заголовок-действие) · Coin (монета 32 + название + строка «тикер · сеть») · Empty (только крестик, заголовок в Body) · Illustration (03.12: иллюстрация, заголовок и описание по центру, описание до 3 строк «…»; в коде `header="illustration"` + слот `illustration`); Footer — Single (одна кнопка) · Stacked (две стопкой, главная сверху) · Horizontal (две в ряд, отмена слева, главная справа) · None. Свойства: Divider (линия под шапкой, когда Body прокручивается или начинается со списка), Show close (Off — только на необратимом шаге).
 
 **Форма:** подложка `surface-level-1`, обводка `border-subtle`, радиус `radius-container` 16 (01.12, как legacy base modal; было `radius-surface` 24), отступы 32; заголовок Heading/XL Bold (24–32 по ширине; 24.11, было Display/MD — 48 на десктопе); кнопки L 48 на всю ширину (до 17.11 — XL). Ширина — по содержимому: `size-modal-sm` 400 (подтверждение) · `md` 560 (форма) · `lg` 720 (02.12: содержимое в две колонки — калькулятор, настройки с меню разделов); в коде `width="sm" | "md" | "lg"`. Под окном — затемнение `surface-overlay`.
 
@@ -14,4 +14,4 @@
 
 **Доступность:** `role="dialog"`, `aria-modal="true"`, `aria-labelledby` на заголовок; фокус заперт внутри; Esc и клик по затемнению закрывают (кроме необратимых шагов); фокус возвращается на кнопку вызова; крестик — Icon button «Закрыть».
 
-Классы: `emcd-modal [emcd-modal--{sm|lg}]` → `__header` (`__title`, `__heading` + `__coin` + `__desc` для Coin, `__close`) → `[__divider]` → `__body` → `__footer [__footer--horizontal]`.
+Классы: `emcd-modal [emcd-modal--{sm|lg}]` → `__header [__header--illustration]` (`__title`, `__heading` + `__coin` + `__desc` для Coin, `__close`) → `[__hero` (`__media`, `__hero-text` → `__title` + `__desc`) для Illustration`]` → `[__divider]` → `__body` → `__footer [__footer--horizontal]`.

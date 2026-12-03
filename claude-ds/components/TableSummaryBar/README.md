@@ -6,6 +6,8 @@
 
 **Когда:** под таблицей или списком объектов со статусами на всю её ширину (Мониторинг: устройства, площадки). **Когда нет:** доли статусов полосой — Status bar; сумма с разбивкой — Stacked bar widget; итог одной колонки — строка таблицы.
 
-**Код:** React `TableSummaryBar` (`label`, `total`, `statuses: [{ tone, label, value }]`, `showStatuses`), Vue `DsTableSummaryBar`.
+**Длинный текст (03.12):** строка не переносится; подпись — одна строка ≤ 120 «…», число не усекается; статусы — в одну строку, лишние — «+N» (Figma Show more / More).
 
-Классы: `emcd-tsb`, `__total`, `__label`, `__value`, `__statuses`.
+**Код:** React `TableSummaryBar` (`label`, `total`, `statuses: [{ tone, label, value }]`, `showStatuses`, `maxStatuses`, `showMore`, `more`, `moreLabel`), Vue `DsTableSummaryBar`.
+
+Классы: `emcd-tsb`, `__total`, `__label`, `__value`, `__statuses`, `__more`.
