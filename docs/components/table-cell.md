@@ -89,7 +89,7 @@
 
 - Vue: `<DsTableCell>`; Flutter: `DsTableCell`.
 - Props: `align`: start | end; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean.
-- Состояния (Default, Skeleton, Disabled): Focus — из платформы, не props; `skeleton`, `disabled` — props.
+- Состояния (Default, Skeleton, Disabled): `skeleton`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

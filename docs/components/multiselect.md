@@ -96,7 +96,7 @@
 
 - Vue: `<DsMultiselect>`; Flutter: `DsMultiselect`.
 - Props: `size`: l | m; `labelPosition`: above | on-border; `display`: count | chips; `error`: boolean; `disabled`: boolean; `skeleton`: boolean.
-- Состояния (Default, Open, Error, Disabled, Hover, Skeleton): Focus, Hover — из платформы, не props; Open — из значения или внутреннее, не props; `error`, `disabled`, `skeleton` — props.
+- Состояния (Default, Open, Error, Disabled, Hover, Skeleton): Hover — из платформы, не props; Open — из значения или внутреннее, не props; `error`, `disabled`, `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

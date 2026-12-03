@@ -33,7 +33,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | S · M | S |
+| Size | S · M | M |
 | Tone | Accent · Success · Warning · Danger | Accent |
 | Mode | Determinate · Indeterminate | — |
 

@@ -40,7 +40,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | L · M · S | L |
+| Size | L · M · S | M |
 | Content | Text first · Description first · Big value · Description only | Text first |
 | State | Default · Hover · Pressed · Disabled | Default |
 
@@ -69,8 +69,8 @@
 - Суммы — Numeric; длинный адрес сокращается в середине, полный — в доступном имени.
 
 ## 10. Tokens
-- `_List row`: интервал `space/12`; отступы `control/padding-x/lg`, `space/12`, `space/16`, `space/8`.
 - `корень`: мин. ширина `size/card/min`.
+- `_List row`: интервал `space/12`; отступы `control/padding-x/lg`, `space/12`, `space/16`, `space/8`.
 - Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 48 (напр. `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
 

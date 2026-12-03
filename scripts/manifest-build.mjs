@@ -5,6 +5,7 @@
 // scripts/figma/manifest-bases.plugin.js) → раздел bases: базы и служебные слои, в подсчёты наборов не входят. Запуск: node scripts/manifest-build.mjs <папка> [--date=YYYY-MM-DD]
 import fs from 'node:fs';
 import path from 'node:path';
+import { partialOk } from './partial-bound.mjs';
 
 const dir = process.argv[2];
 if (!dir) { console.error('usage: node scripts/manifest-build.mjs <dir> [--date=YYYY-MM-DD]'); process.exit(1); }
@@ -42,7 +43,7 @@ const summary = {
   pages: count(list, p => p.level), sets: count(sets, s => s.level), status: count(sets, s => s.status || 'нет'),
   variants: sets.reduce((n, s) => n + s.variants, 0),
   incompleteMatrix: sets.filter(s => s.variants < s.full).length,
-  propsNotBoundEverywhere: sets.filter(s => s.props.some(p => p.bound < s.variants)).length,
+  propsNotBoundEverywhere: sets.filter(s => s.props.some(p => p.bound < s.variants && !partialOk(s.name, p.name))).length,
   rawMinMax: sets.filter(s => s.minmax.some(m => / RAW$/.test(m))).length,
   withRawValues: sets.filter(s => s.rawCount > 0).length,
   withFocusRing: sets.filter(s => s.layers.ring > 0).length,

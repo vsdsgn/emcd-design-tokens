@@ -90,7 +90,7 @@
 
 - Vue: `<DsAddress>`; Flutter: `DsAddress`.
 - Props: `format`: short | full; `showQR`: boolean = true.
-- Состояния (Default, Copied): Focus — из платформы, не props; Copied — из значения или внутреннее, не props.
+- Состояния (Default, Copied): Copied — из значения или внутреннее, не props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -39,7 +39,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | L · M · S | L |
+| Size | L · M · S | M |
 | Layout | Horizontal · Vertical | Vertical |
 
 Матрица: 5 из 6.

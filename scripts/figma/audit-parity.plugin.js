@@ -49,6 +49,8 @@ const KEY = /^(control|box|track|thumb|dot|mark|check|indicator|pill|body|field)
 const rep = {}; const add = (k, msg) => { (rep[k] = rep[k] || new Set()).add(msg); };
 const paintCount = (v) => { let bound = 0, raw = 0; walk(v, false, n => { if (SKIP.test(n.name) || n.visible === false || n.type === 'TEXT') return; for (const kk of ['fills', 'strokes']) if (Array.isArray(n[kk])) for (const p of n[kk]) if (p.visible !== false && p.type === 'SOLID') { if (p.boundVariables && p.boundVariables.color) bound++; else raw++; } }); return { bound, raw }; };
 // Записанные исключения docs/exceptions.md: min / max корня числом (набор → значения, например { Counter: ['maxWidth=40'] }). Сейчас — 7 наборов, чьи токены size/* заведены 13.11 и ждут Publish Foundations (после привязки bind-sizes-extra строки убрать).
+// 03.12: свойство привязано не во всех вариантах по замыслу — как scripts/partial-bound.mjs
+const PARTIAL_OK = { 'Sparkline': ['End point'] };
 const MINMAX_OK = {}; // с 2026-11-13 пуст: size/* опубликованы и привязаны
 const okName = n => n.replace(/ · пилот$/, '');
 const bySet = {};
@@ -139,7 +141,7 @@ for (const [sname, s] of Object.entries(bySet)) {
   const defs = Object.keys(s.componentPropertyDefinitions).filter(k => s.componentPropertyDefinitions[k].type !== 'VARIANT'); if (!defs.length) continue;
   const have = {}; for (const v of s.children) { const set = new Set(); allWalk(v, n => { const r = n.componentPropertyReferences; if (r) for (const x of Object.values(r)) if (defs.includes(x)) set.add(x); }); have[v.id] = set; }
   const pgName = (s.parent && s.parent.type === 'PAGE' ? s.parent.name : '').replace(/^[🟠🟡🟢🔴]\s*/u, ''); const key = (pgName || '?') + ' / ' + sname;
-  for (const k of defs) { const lacking = s.children.filter(v => !have[v.id].has(k) && !/State=Skeleton/.test(v.name)); if (!lacking.length || lacking.length === s.children.length) continue;
+  for (const k of defs) { if ((PARTIAL_OK[sname] || []).includes(k.split('#')[0])) continue; const lacking = s.children.filter(v => !have[v.id].has(k) && !/State=Skeleton/.test(v.name)); if (!lacking.length || lacking.length === s.children.length) continue;
     // считаем дефектом только если соседний вариант привязывает это свойство к слою с тем же путём, который есть и в «слепом» варианте
     const bound = s.children.filter(v => have[v.id].has(k)); if (!bound.length) continue; const ref = bound[0]; const paths = []; allWalk(ref, n => { const r = n.componentPropertyReferences; if (r && Object.values(r).includes(k)) paths.push(pathOf(n, ref)); });
     const real = lacking.filter(v => paths.some(p => { let t = null; allWalk(v, n => { if (n !== v && pathOf(n, v) === p) t = n; }); return !!t; }));

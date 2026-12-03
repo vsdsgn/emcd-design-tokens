@@ -35,7 +35,7 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Type | Person · Coin | Person |
-| Size | XS · M · L · S | XS |
+| Size | XS · M · L · S | M |
 | Count | 4 · 2 · 3 | 2 |
 | More | Off · On | Off |
 

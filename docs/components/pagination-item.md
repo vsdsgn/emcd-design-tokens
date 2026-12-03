@@ -34,7 +34,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | S · M | S |
+| Size | S · M | M |
 | Selected | Off · On | Off |
 | State | Default · Hover · Pressed · Disabled | Default |
 

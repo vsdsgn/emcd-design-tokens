@@ -90,7 +90,7 @@
 
 - Vue: `<DsKeyValueRow>`; Flutter: `DsKeyValueRow`.
 - Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот; `skeleton`: boolean.
-- Состояния (Default, Skeleton): Focus — из платформы, не props; `skeleton` — props.
+- Состояния (Default, Skeleton): `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

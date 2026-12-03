@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — размер по умолчанию M, Button XL → L по всем файлам
+- Умолчание Size=M у 18 наборов (Avatar, Badge, Chip, Code cell, Icon button, Marker, Progress, Segment, Status, Accordion, Avatar group, Selection group, Floating button, List item, Pagination, Promo card, Segmented, Empty state): умолчание Figma — левый верхний вариант (min y, затем x), поэтому переставлены полосы Size (M на место прежнего умолчания), без clone; экземпляры не тронуты. lint-lite `defaultNotM` — пусто.
+- Особые: Marker — умолчание Dot · Success · M (точка статуса; блок статусов поднят наверх), Floating button — Extended · M · Primary (у Icon только L), Empty state — M · Vertical (колонка M первой, ряд Vertical сверху).
+- Button XL → L (`setProperties`, прочие свойства сохранены): Migration — все продукты 46, Web App Migration test 28, App Migration test 2, остальные 7 файлов миграции и Components — 0. Описание Button: XL снят, главная кнопка App — L, умолчание M.
+- Борды пересобраны: Button `2886:2681`, Icon button `2885:2028`, Period grid item `2886:5775` (без Focus в 11). Sparkline End point (2 из 7) — так задумано: `scripts/partial-bound.mjs`, исключение в `audit-parity`.
+- Selection group: в наборе с прошлых правок наложены варианты Horizontal (20 пересечений) — разложить сеткой (на решение).
+
 ## 03.12 — волна 3, раунд 1 (лист `docs/review/boards-2026-12-03.md`, раздел «Волна 3»)
 - Button и Icon button: у Secondary · Accent (по 20 вариантов) восстановлены привязки свойств (L-056), манифест `bound` 140 / 140.
 - Генератор борд: комментарий съедал код в 12 (L-058, `scripts/plugin-comments-check.mjs`); 06 — 4 в ряд до 400. Узел генератора = файл (раунд 2: длина 30318, сумма 312679933). Узел «manifest» обновлён до текущего `manifest.plugin.js` (ARGS).

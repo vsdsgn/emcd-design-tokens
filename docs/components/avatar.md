@@ -34,7 +34,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | XS · M · L · XL · 2XS · S | XS |
+| Size | XS · M · L · XL · 2XS · S | M |
 | Type | Text · Icon · Image · Coin | Text |
 | Network | Off · On | — |
 | State | Default · Skeleton | Default |
@@ -92,7 +92,7 @@
 
 - Vue: `<DsAvatar>`; Flutter: `DsAvatar`.
 - Props: `size`: xs | m | l | xl | 2xs | s; `type`: text | icon | image | coin; `network`: boolean; `initials`: string или слот; `status`: boolean = false; `skeleton`: boolean.
-- Состояния (Default, Skeleton): Focus — из платформы, не props; `skeleton` — props.
+- Состояния (Default, Skeleton): `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний сверх реестра.

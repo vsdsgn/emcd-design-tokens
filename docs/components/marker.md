@@ -33,9 +33,9 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Shape | Dot · Line · Bar | — |
-| Color | Series 1 · Series 2 · Series 3 · Series 4 · Series 5 · Series 6 · Series 7 · Series 8 · Success · Warning · Danger · Info · Neutral | — |
-| Size | L · S · M | — |
+| Shape | Dot · Line · Bar | Dot |
+| Color | Series 1 · Series 2 · Series 3 · Series 4 · Series 5 · Series 6 · Series 7 · Series 8 · Success · Warning · Danger · Info · Neutral | Success |
+| Size | L · S · M | M |
 
 Матрица: 44 из 117.
 

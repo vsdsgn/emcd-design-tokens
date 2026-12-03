@@ -38,7 +38,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | L · M | L |
+| Size | L · M | M |
 | Open | Off · On | Off |
 | State | Default · Hover · Skeleton · Disabled · Pressed | Default |
 
@@ -76,6 +76,7 @@
 - Шеврон декоративен (`aria-hidden`): состояние передаёт `aria-expanded`.
 
 ## 10. Tokens
+- `корень`: мин. ширина `size/card/min`.
 - `header`: интервал `space/4`; отступы `space/12`, `space/20`; радиус `radius/inner`.
 - `label`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
 - `chevron`: радиус `radius/chip`.
@@ -84,7 +85,6 @@
 - `text`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`, `type/body/sm`.
 - `divider`: заливка / цвет `border/subtle`; высота `border/width/default`.
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`.
-- `корень`: мин. ширина `size/card/min`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/2xs`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/inner`.
 - Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 60 (напр. `(root):w=400`, `hit area · web:w=400`, `hit area · web:h=64`, `hit area · web:h=48`) — размеры слоёв зон и то, что перечислено в разделе 14.

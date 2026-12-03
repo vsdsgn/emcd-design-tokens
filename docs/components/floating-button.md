@@ -42,11 +42,11 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Layout | Icon · Extended | Icon |
+| Layout | Icon · Extended | Extended |
 | Loading | False · True | False |
 | State | Default · Hover · Pressed · Disabled | Default |
-| Size | L · M | — |
-| Type | Primary · Secondary | — |
+| Size | L · M | M |
+| Type | Primary · Secondary | Primary |
 
 Матрица: 25 из 64.
 

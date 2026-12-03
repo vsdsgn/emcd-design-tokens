@@ -94,7 +94,7 @@
 
 - Vue: `<DsCodeInput>`; Flutter: `DsCodeInput`.
 - Props: `length`: 4 | 6; `message`: string или слот; `showMessage`: boolean = true; `error`: boolean; `success`: boolean; `disabled`: boolean.
-- Состояния (Default, Error, Success, Disabled): Focus — из платформы, не props; `error`, `success`, `disabled` — props.
+- Состояния (Default, Error, Success, Disabled): `error`, `success`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

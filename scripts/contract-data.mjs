@@ -37,7 +37,7 @@ export const DATA = [
     anatomy: ['Корень: подложка (тон × стиль), радиус, отступы.', '`label` — текст; `icon` — смысловая иконка слева (Icon + Icon · swap). Свойства Focus ring, `Close · deprecated`, `Chevron · deprecated` удалены 14.11: бейдж неинтерактивный, интерактив — Chip.'],
     group: NONE + '; Skeleton — загрузка',
     states: ['Default; Skeleton — одна плашка `skeleton/base` на размер, от тона и стиля не зависит (поэтому матрица 33 из 60: 30 Default + 3 Skeleton).', 'Кольца фокуса нет: бейдж не нажимается; с крестиком или шевроном — это Chip.'],
-    defaults: { Size: 'S', Tone: 'Neutral', Style: 'Subtle', State: 'Default' },
+    defaults: { Size: 'M', Tone: 'Neutral', Style: 'Subtle', State: 'Default' },
     content: [LONG('160 (подпись 112)'), 'Иконка — только смысловая: галочка, часы, монета.', RTL],
     events: ['Нет. Удаляемый, раскрывающийся или нажимаемый — Chip, не Badge.'],
     behavior: ['Статичен. Skeleton — блик `Skeleton` (pulse при «Уменьшить движение»).'],
@@ -96,7 +96,7 @@ export const DATA = [
     platforms: [...PLATFORMS, 'Размер по умолчанию: Web — M, App и Mobile web — L.'],
     code: ['`iconLeft` / `iconRight` в коде — слоты, а не boolean + swap.', '`type`: primary | secondary | tertiary | link; `tone` вне матрицы (Primary · Danger, Tertiary · Accent) код не применяет — класс тона не ставится.'],
     accept: { audit: OK, vc: OK + ' (min-width — `size/button/min` во всех вариантах)', ap: '0 (2026-11-13)' },
-    migration: ['DS Web `baseButton` Type: Primary → Primary; Secondary base → Secondary; Secondary accent → Secondary · Accent; Stroke base → Tertiary; Text accent / Link → Link; Error → Secondary · Danger; white, Stroke accent, Success — не переносим (матрица 30.11).', 'Size: Small 36 → S 32; Large 56 → XL 56 (XL снят 03.12 — экземпляры → L 48); M 40 и L 48 — новые.', 'Has left icon / Has right icon / Has text → Icon left / Icon right / Label; без текста → Icon button.', 'Active No | Yes → State; Focus ring и Loading — новые.', 'Строка Button в `docs/migration/components.csv` обновлена под эти типы 2026-11-12.'],
+    migration: ['DS Web `baseButton` Type: Primary → Primary; Secondary base → Secondary; Secondary accent → Secondary · Accent; Stroke base → Tertiary; Text accent / Link → Link; Error → Secondary · Danger; white, Stroke accent, Success — не переносим (матрица 30.11).', 'Size: Small 36 → S 32; Large 56 → L 48 (XL 56 снят 03.12, решение Стефана); M 40 — новый.', 'Has left icon / Has right icon / Has text → Icon left / Icon right / Label; без текста → Icon button.', 'Active No | Yes → State; Focus ring и Loading — новые.', 'Строка Button в `docs/migration/components.csv` обновлена под эти типы 2026-11-12.'],
   },
   {
     name: 'Checkbox',
@@ -133,7 +133,7 @@ export const DATA = [
     anatomy: ['Корень: подложка + обводка `control/border/default` (Disabled — `control/border/disabled`), радиус `radius/control*`; Skeleton — плашка `skeleton/base`.', '`icon` · `label` · `meta` · `trailing icon` / `remove`.', 'Служебные: `state layer` (на выбранном — тоже `state/layer`), `focus ring`, зоны, `safe area · outer`.'],
     group: PLASHKA + '; Skeleton — загрузка',
     states: ['Default, Hover, Pressed, Disabled, Skeleton × Selected Off | On.', 'Disabled — обводка `control/border/disabled`, подпись и meta `text/disabled`; Skeleton — плашка `skeleton/base` вместо содержимого.', FOCUS],
-    defaults: { Size: 'S', Selected: 'Off', State: 'Default' },
+    defaults: { Size: 'M', Selected: 'Off', State: 'Default' },
     content: [LONG('240 (подпись 192)') + ' Meta — короткое число («8 %», «12 345»), одна строка; не длиннее 6 знаков, иначе сокращение K / M (03.12).', 'Ряд чипов переносится на следующую строку; на Compact допускается горизонтальный скролл.', RTL],
     events: ['`change` / `update:selected`; `remove` — у чипа с Remove.'],
     behavior: [MOTION, ZONES, 'Хаптик: `haptic/selection` при выборе на касании.'],
@@ -193,7 +193,7 @@ export const DATA = [
     anatomy: ['Корень: `icon` · `label`; подложка выбранного.', 'Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`.'],
     group: PLASHKA,
     states: ['Default, Hover, Pressed, Disabled × Selected Off | On; Disabled — подложка `action/disabled`, подпись `text/disabled`.', 'Матрица 21 из 48: тон Accent — только там, где он виден (выбранный сегмент); полный перечень — в строке «Матрица:» описания набора.', FOCUS],
-    defaults: { Size: 'S', Selected: 'Off', Tone: 'Neutral', State: 'Default' },
+    defaults: { Size: 'M', Selected: 'Off', Tone: 'Neutral', State: 'Default' },
     content: [LONG('200 (подпись)') + ' Сегменты в Segmented — равной ширины: подпись FILL по центру, усекается по ширине сегмента (03.12).', RTL],
     events: ['Собственных нет: `change` испускает Segmented.'],
     behavior: [MOTION, 'Смена выбранного — подложка переезжает (правила — у Segmented); хаптик `haptic/selection`.', ZONES],
@@ -212,7 +212,7 @@ export const DATA = [
     anatomy: ['Корень: вложенный `Marker` (Shape=Dot, точка тона) + `label`.'],
     group: NONE,
     states: ['Состояний нет; смена тона — это смена данных.'],
-    defaults: { Size: 'S', Tone: 'Success' },
+    defaults: { Size: 'M', Tone: 'Success' },
     content: [LONG('240 (подпись)'), RTL + ' Точка — со стороны начала строки.'],
     events: ['Нет.'],
     behavior: ['Статичен. Пульсации точки нет (Base); обновление — без анимации.'],
@@ -340,7 +340,7 @@ export const DATA = [
     ],
     group: NONE + '; Skeleton — загрузка',
     states: ['Default; Skeleton — круг `skeleton/base` того же размера: данные грузятся.', 'Нажимаемый аватар — внутри Button / Icon button / строки списка: фокус и зона нажатия — у обёртки.'],
-    defaults: { Size: 'XS', Type: 'Text', State: 'Default' },
+    defaults: { Size: 'M', Type: 'Text', State: 'Default' },
     content: [
       'Initials — 1 буква, одна строка (`maxLines` 1, усечение «…»); вмещается в самый малый размер 2XS. Длиннее не передавать: сокращает код до передачи.',
       'Изображение — заполняет круг (cover), центр кадра; не загрузилось — Type=Text или Icon.',
@@ -380,7 +380,7 @@ export const DATA = [
       'Hover / Pressed нет.',
       FOCUS,
     ],
-    defaults: { Size: 'L', State: 'Empty' },
+    defaults: { Size: 'M', State: 'Empty' },
     content: [
       'Digit — одна цифра 0–9, одна строка (`maxLines` 1, усечение «…» — 03.12); ячейка M / L вмещает любую цифру. Длину ограничивает код.',
       'Цифры не переводятся и не зеркалятся.',
@@ -558,7 +558,7 @@ export const DATA = [
       'Selected=On — `accent/subtle` + `text/accent`; Hover / Pressed выбранной — тот же слой состояния поверх.',
       FOCUS,
     ],
-    defaults: { Size: 'S', Selected: 'Off', State: 'Default' },
+    defaults: { Size: 'M', Selected: 'Off', State: 'Default' },
     content: [
       'Page — число или «…», одна строка (`maxLines` 1, 03.12); не усекается: ширина растёт с числом («1024» → 47), минимум — высота контрола. Больше 4 цифр не передавать — Pagination сокращает ряд через «…».',
       'Цифры не переводятся и не зеркалятся; порядок номеров в RTL зеркалит Pagination. Строки de, ar, hi, th, ja, kk по высоте не обрезаны (стенд), но в Page передаётся только число.',
@@ -593,7 +593,7 @@ export const DATA = [
     ],
     group: NONE,
     states: ['Состояний нет. Смысл несёт Tone; доля — ширина `fill`.'],
-    defaults: { Size: 'S', Tone: 'Accent' },
+    defaults: { Size: 'M', Tone: 'Accent' },
     content: [
       'Label — что измеряем («Лимит вывода»); Value — «сколько из скольких» с единицей («6 000 / 10 000 USDT»).',
       'Длинный текст: `label` — одна строка, занимает остаток строки, усечение многоточием; `value` — по содержимому, max-width 200, усечение многоточием. Полный текст — в `title` / тултипе.',
@@ -1031,7 +1031,7 @@ export const DATA = [
       'Loading=True — спиннер вместо иконки, кнопка не нажимается; только при State=Default.',
       FOCUS + ' Свойство Focus ring; кольцо повторяет скругление.',
     ],
-    defaults: { Layout: 'Icon', Loading: 'False', State: 'Default' },
+    defaults: { Layout: 'Extended', Size: 'M', Type: 'Primary', Loading: 'False', State: 'Default' },
     propsNote: ['Show hit area, Safe margin, Focus ring — служебные, по умолчанию Off.'],
     content: [
       'Подпись Extended — действие глаголом, до 20 знаков («Добавить воркер», «Пополнить»), одна строка; длиннее — многоточие по max-width 200 (2026-11-16).',
@@ -1432,7 +1432,7 @@ export const DATA = [
     ],
     group: 'наследует вложенные: номера — Pagination item (плашка), стрелки — Icon button Link',
     states: ['Своей оси State нет. Текущая страница — Pagination item Selected=On (`accent/subtle`); стрелка на первой / последней странице — Disabled.'],
-    defaults: { Type: 'Pages', Size: 'S' },
+    defaults: { Type: 'Pages', Size: 'M' },
     propsNote: ['Свойств у набора нет: номера, текущая страница и текст диапазона задаются во вложенных экземплярах и слое `range`.'],
     content: [
       'Номера — числа; пункт растёт с числом («1024» — 47). Диапазон — «21–40 из 340», формат и слово «из» — по локали.',
@@ -1818,7 +1818,7 @@ export const DATA = [
     ],
     group: NONE + '; интерактивно только действие (Button) или вся карточка как одна цель',
     states: ['Своих состояний нет. Hover / Pressed / Focus — у вложенного Button; если нажимается вся карточка — у обёртки в коде.'],
-    defaults: { Size: 'S', Tone: 'Neutral' },
+    defaults: { Size: 'M', Tone: 'Neutral' },
     propsNote: ['Title, Description — текст; Show description (вкл.), Show action (вкл.), Show media (выкл.), Show close (вкл., 2026-11-15), Show badge (выкл., 2026-11-17).'],
     content: [
       'Title — короткий вопрос или выгода («Нет оборудования?»); Description — одна фраза («Получи каталог ASIC по выгодным ценам»); действие — глагол.',
@@ -1908,7 +1908,7 @@ export const DATA = [
     ],
     group: 'наследует от Segment: ' + PLASHKA,
     states: ['Оси State у набора нет: Default, Hover, Pressed, Disabled и Selected — у вложенных Segment.', 'Выбран всегда ровно один сегмент.', FOCUS],
-    defaults: { Size: 'S', Items: '2' },
+    defaults: { Size: 'M', Items: '2' },
     propsNote: ['Свойств у набора нет: подпись, иконка, Show label, Selected и Tone — у вложенных Segment.', 'Сегменты всегда делят ширину поровну (26.11: корень фиксированной ширины, сегменты Fill — растянутый экземпляр делит ширину; в коде `block`).'],
     content: [
       'Подписи — одно короткое слово («День», «Неделя», «Купить»); длинные подписи — это Select. При Items=4 в S сегмент ≈ 57: «Неделя» не помещается — сокращения («7 д»).',
@@ -2386,7 +2386,7 @@ export const DATA = [
       'Каждое состояние × Open Off | On × Size L | M = 20 вариантов. Skeleton при Open Off и On одинаков: грузится список, контент не показывается (решение 15.11).',
       FOCUS + ' Кольцо — вокруг `header`.',
     ],
-    defaults: { Size: 'L', Open: 'Off', State: 'Default' },
+    defaults: { Size: 'M', Open: 'Off', State: 'Default' },
     content: [
       'Label — вопрос или название раздела. Длинный текст: заголовок — до двух строк, дальше — многоточие (вопрос должен читаться целиком — исключение из «одной строки», 03.12); шеврон всегда в конце строки.',
       'Content — абзац `text` (до 6 строк, `maxLines` 6, дальше «…» — 03.12) или своё содержимое слота; длинный ответ — своё содержимое (абзацы, список), высота пункта растёт по нему. Min ширины — `size/card/min`. Ширина — по контейнеру: шапка и слот Content растягиваются (Fill), в узком контейнере шеврон остаётся у края (исправлено 2026-11-16, проверено на 320).',
@@ -2495,7 +2495,7 @@ export const DATA = [
     ],
     group: NONE,
     states: ['Своих состояний нет: неинтерактивный элемент; если группа нажимается — состояния, фокус и зона нажатия у обёртки.'],
-    defaults: { Type: 'Person', Size: 'XS', Count: '2', More: 'Off' },
+    defaults: { Type: 'Person', Size: 'M', Count: '2', More: 'Off' },
     content: [
       'Своих текстовых свойств нет: инициалы — у вложенных Avatar (1 буква, длиннее — обрезается кругом), число — в `count` в виде «+N», одна строка, не усекается; больше 99 — «99+» (03.12).',
       'Языки (стенд): de, ar, hi, th, ja, kk — инициалы вложенных Avatar обрезаются кругом, как у Avatar.',
@@ -2533,7 +2533,7 @@ export const DATA = [
     anatomy: ['Корень `size/legend-swatch` (12 × 12); `marker` — точка или отрезок, цвет `data/1`…`data/8`, `radius/chip`; у Line — линия толщиной `chart/stroke`, Series 5–8 пунктиром.'],
     group: NONE,
     states: ['Состояний нет.'],
-    defaults: { Marker: 'Dot', Series: '1' },
+    defaults: { Shape: 'Dot', Color: 'Success', Size: 'M' },
     content: [
       'Текста нет; название серии — в Legend item.',
       'Текст 200 %: маркер не растёт.',
@@ -3036,7 +3036,7 @@ export const DATA = [
       'Disabled — тексты `text/disabled`, иконка Leading `icon/disabled` (база `_List row`).',
       'Focus ring — свойство базы `_List row`. ' + FOCUS,
     ],
-    defaults: { Size: 'L', Content: 'Text first', State: 'Default' },
+    defaults: { Size: 'M', Content: 'Text first', State: 'Default' },
     propsNote: ['Своих свойств у набора нет: Label, Description, Subvalue, слоты Leading и Trailing, Divider, Focus ring, Show hit area, Safe margin — на раскрытом экземпляре базы `_List row` (слой `_List row`). Таблица — `list-row.md`, раздел 5.'],
     content: [
       'Label — одна строка, Description — до 2 строк, дальше многоточие (`_List row`, 03.12). Сумма в Trailing (value, ticker, fiat) — одна строка, не усекается: до 8 знаков после запятой, длиннее — код сокращает (K / M). Min ширины — `size/card/min`.',
@@ -3409,7 +3409,7 @@ export const DATA = [
       'Оси State нет: Hover / Pressed / Focus / Disabled — у вложенных Button и Link.',
       'Size=L — крупная иллюстрация и две кнопки M; M — иллюстрация 96 и одна кнопка S; S — без иллюстрации, ссылка.',
     ],
-    defaults: { Size: 'L', Layout: 'Vertical' },
+    defaults: { Size: 'M', Layout: 'Vertical' },
     propsNote: [
       'Title, Text — текст; Show text, Show illustration (нет у S), Show actions — по умолчанию On; Dashed background — Off.',
       'Illustration, Actions — слоты; текст стенда в содержимое слотов не попадает.',

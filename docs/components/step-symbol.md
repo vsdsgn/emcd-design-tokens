@@ -82,7 +82,7 @@
 
 - Vue: `<DsStepSymbol>`; Flutter: `DsStepSymbol`.
 - Props: `type`: numbered | icon | bullet; `number`: string или слот; `current`: boolean; `success`: boolean.
-- Состояния (Default, Current, Success): Focus — из платформы, не props; `current`, `success` — props.
+- Состояния (Default, Current, Success): `current`, `success` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

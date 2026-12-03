@@ -31,7 +31,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | S · M | S |
+| Size | S · M | M |
 | Tone | Success · Warning · Danger · Info · Neutral | Success |
 
 Матрица полная: 10 вариантов.

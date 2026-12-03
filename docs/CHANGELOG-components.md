@@ -2,6 +2,11 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-03 — размер по умолчанию M, Button XL снят во всех файлах
+- **Умолчание Size=M** у 18 наборов с осью Size (контракты: `defaults`); Marker — Dot · Success · M, Floating button — Extended · M · Primary, Empty state — M · Vertical, Pagination item — M.
+- **Button XL → L** в файлах миграции (76 экземпляров); описание Button: главная кнопка App — L.
+- **Контракты:** «Focus — из платформы» только у наборов с фокусом (L-066); Sparkline End point — привязка у Line / Area так задумана (`scripts/partial-bound.mjs`).
+
 ## 2026-12-02 (вечер) — Button / Icon button по матрице 30.11, Status bar, виджеты Мониторинга и WL B2C, Modal LG
 - **Button / Icon button:** в коде только типы Figma 30.11 — `primary` · `secondary` · `tertiary` · `link`; тон — Secondary (Default, Accent, Danger), Link (Default, Danger), у Primary и Tertiary только Default (тон вне матрицы не применяется). Сняты `tertiary-outline` (→ `tertiary`), `text` (→ `link`), `inverted`, у Icon button `ghost` (→ `link`): React, Vue, CSS, типы, контракты, превью, демо. Link — без подчёркивания на Hover (как Figma); Icon button Link — нейтральная иконка `icon/primary`, Danger `icon/danger`, подложка только слоем состояния; Secondary — иконка по тону.
 - **Status bar:** вид Мониторинга 1:1 — подпись Label/MD, дорожка 16 (`radius/xs`), легенда Marker Bar M + Label/SM `text/tertiary` + число Body/SM, зазоры 6 / 24.

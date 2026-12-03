@@ -44,7 +44,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | S · M · L | S |
+| Size | S · M · L | M |
 | Tone | Neutral · Accent | Neutral |
 | Align | Start · Center | — |
 

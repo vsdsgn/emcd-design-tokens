@@ -8,6 +8,7 @@
 // Запуск: node scripts/manifest-delta.mjs <папка> [--date=ГГГГ-ММ-ДД]
 import fs from 'node:fs';
 import path from 'node:path';
+import { partialOk } from './partial-bound.mjs';
 
 const dir = process.argv[2];
 if (!dir) { console.error('usage: node scripts/manifest-delta.mjs <dir> [--date=YYYY-MM-DD]'); process.exit(1); }
@@ -48,7 +49,7 @@ const count = (arr, key) => arr.reduce((o, x) => (o[key(x)] = (o[key(x)] || 0) +
 M.summary = { ...M.summary,
   pages: count(list, p => p.level), sets: count(sets, s => s.level), status: count(sets, s => s.status || 'нет'),
   variants: sets.reduce((n, s) => n + s.variants, 0), incompleteMatrix: sets.filter(s => s.variants < s.full).length,
-  propsNotBoundEverywhere: sets.filter(s => s.props.some(p => p.bound < s.variants)).length,
+  propsNotBoundEverywhere: sets.filter(s => s.props.some(p => p.bound < s.variants && !partialOk(s.name, p.name))).length,
   rawMinMax: sets.filter(s => s.minmax.some(m => / RAW$/.test(m))).length, withRawValues: sets.filter(s => s.rawCount > 0).length,
   withFocusRing: sets.filter(s => s.layers.ring > 0).length, withHitArea: sets.filter(s => s.layers.hitWeb + s.layers.hitApp + s.layers.hit > 0).length,
   withSafeMargin: sets.filter(s => s.layers.safe > 0).length, pagesWithoutV3Board: list.filter(p => !p.boards.some(b => b.v3)).length,

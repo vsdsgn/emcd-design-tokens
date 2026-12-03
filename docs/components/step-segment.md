@@ -66,7 +66,7 @@
 - Vue: `<DsStepSegment>`; Flutter: `DsStepSegment`.
 - Служебный набор: в публичный API библиотеки не выходит — внутренняя часть родителя.
 - Props: `done`: boolean; `current`: boolean; `upcoming`: boolean.
-- Состояния (Done, Current, Upcoming): Focus — из платформы, не props; `done`, `current`, `upcoming` — props.
+- Состояния (Done, Current, Upcoming): `done`, `current`, `upcoming` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

@@ -35,7 +35,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | S · M · L · XS | S |
+| Size | S · M · L · XS | M |
 | Tone | Neutral · Accent · Success · Warning · Danger | Neutral |
 | Style | Subtle · Solid | Subtle |
 | State | Skeleton · Default | Default |
@@ -88,7 +88,7 @@
 
 - Vue: `<DsBadge>`; Flutter: `DsBadge`.
 - Props: `size`: s | m | l | xs; `tone`: neutral | accent | success | warning | danger; `style`: subtle | solid; `content`: text | number; `label`: string или слот; `icon`: boolean = false; `value`: string или слот; `skeleton`: boolean.
-- Состояния (Skeleton, Default): Focus — из платформы, не props; `skeleton` — props.
+- Состояния (Skeleton, Default): `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

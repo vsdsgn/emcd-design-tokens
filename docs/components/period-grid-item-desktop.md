@@ -52,7 +52,7 @@
 
 ## 12. Figma projection
 - Набор `Period grid item · Desktop`, вариантов 6 из 6; оси: State.
-- Борда: «Period grid item · Desktop — борда · шаблон v3», разделов 7.
+- Борда: «Period grid item · Desktop — борда · шаблон v3», разделов 8.
 - Описание: 287 знаков, разделы: Status: Level: Когда использовать:
 
 ## 13. Code projection
@@ -60,7 +60,7 @@
 
 - Vue: `<DsPeriodGridItemDesktop>`; Flutter: `DsPeriodGridItemDesktop`.
 - Props: `selected`: boolean; `today`: boolean; `disabled`: boolean; `empty`: boolean.
-- Состояния (Default, Hover, Selected, Today, Disabled, Empty): Focus, Hover — из платформы, не props; `selected`, `today`, `disabled`, `empty` — props.
+- Состояния (Default, Hover, Selected, Today, Disabled, Empty): Hover — из платформы, не props; `selected`, `today`, `disabled`, `empty` — props.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

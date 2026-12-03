@@ -107,7 +107,7 @@
 ## 12. Figma projection
 - Набор `Button`, вариантов 112 из 192; оси: Type, Tone, Size, State.
 - Борда: «Button — борда · шаблон v3», разделов 12.
-- Описание: 4956 знаков, разделы: Status: Level: Badge (22. Кнопка действия. Когда использовать: Матрица (30. • Primary — • Secondary — • Tertiary — • Link — • Default — • Danger —
+- Описание: 5036 знаков, разделы: Status: Level: Badge (22. Кнопка действия. Когда использовать: Матрица (30. • Primary — • Secondary — • Tertiary — • Link — • Default — • Danger —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Button`), Vue `packages/vue/src/DsButton.vue`, CSS `claude-ds/components/Button/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -127,7 +127,7 @@
 
 ## 15. Migration
 - DS Web `baseButton` Type: Primary → Primary; Secondary base → Secondary; Secondary accent → Secondary · Accent; Stroke base → Tertiary; Text accent / Link → Link; Error → Secondary · Danger; white, Stroke accent, Success — не переносим (матрица 30.11).
-- Size: Small 36 → S 32; Large 56 → XL 56 (XL снят 03.12 — экземпляры → L 48); M 40 и L 48 — новые.
+- Size: Small 36 → S 32; Large 56 → L 48 (XL 56 снят 03.12, решение Стефана); M 40 — новый.
 - Has left icon / Has right icon / Has text → Icon left / Icon right / Label; без текста → Icon button.
 - Active No | Yes → State; Focus ring и Loading — новые.
 - Строка Button в `docs/migration/components.csv` обновлена под эти типы 2026-11-12.

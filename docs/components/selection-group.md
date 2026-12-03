@@ -103,7 +103,7 @@
 
 - Vue: `<DsSelectionGroup>`; Flutter: `DsSelectionGroup`.
 - Props: `type`: checkbox | radio | toggle; `direction`: vertical | horizontal; `size`: m | s; `showLabel`: boolean = true; `showHelper`: boolean = true; `label`: string или слот; `helper`: string или слот; `error`: boolean; `disabled`: boolean.
-- Состояния (Default, Error, Disabled): Focus — из платформы, не props; `error`, `disabled` — props.
+- Состояния (Default, Error, Disabled): `error`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

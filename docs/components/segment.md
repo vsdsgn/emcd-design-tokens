@@ -33,7 +33,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | S · M · L | S |
+| Size | S · M · L | M |
 | Selected | Off · On | Off |
 | Tone | Neutral · Accent | Neutral |
 | State | Default · Hover · Disabled · Pressed | Default |

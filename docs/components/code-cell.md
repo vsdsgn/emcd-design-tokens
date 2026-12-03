@@ -38,7 +38,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Size | L · M | L |
+| Size | L · M | M |
 | State | Empty · Focus · Filled · Error · Success · Disabled | Empty |
 
 Матрица полная: 12 вариантов.

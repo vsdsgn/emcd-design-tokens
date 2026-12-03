@@ -14,6 +14,7 @@ import path from 'node:path';
 const ROOT_CB = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 import { DATA } from './contract-data.mjs';
 import { findings } from './draft-findings.mjs';
+import { PARTIAL_BOUND } from './partial-bound.mjs';
 
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').slice(k.length + 3);
 const check = process.argv.includes('--check');
@@ -69,7 +70,7 @@ function propsBlock(s) {
   const props = (s.props || []);
   if (props.length) {
     out.push('', 'Свойства:', '', '| Свойство | Тип | По умолчанию | Привязано в вариантах |', '|---|---|---|---|');
-    for (const p of props) out.push(`| ${p.name} | ${p.type === 'BOOLEAN' ? 'булево' : p.type === 'TEXT' ? 'текст' : p.type === 'INSTANCE_SWAP' ? 'замена экземпляра' : p.type === 'SLOT' ? 'слот' : p.type} | ${p.type === 'TEXT' ? `«${p.def}»` : p.type === 'BOOLEAN' ? (p.def ? 'вкл' : 'выкл') : p.def === undefined ? '—' : `\`${p.def}\``} | ${p.bound} из ${s.variants}${SERVICE_PROPS.has(p.name) ? ' · служебное' : ''} |`);
+    for (const p of props) out.push(`| ${p.name} | ${p.type === 'BOOLEAN' ? 'булево' : p.type === 'TEXT' ? 'текст' : p.type === 'INSTANCE_SWAP' ? 'замена экземпляра' : p.type === 'SLOT' ? 'слот' : p.type} | ${p.type === 'TEXT' ? `«${p.def}»` : p.type === 'BOOLEAN' ? (p.def ? 'вкл' : 'выкл') : p.def === undefined ? '—' : `\`${p.def}\``} | ${p.bound} из ${s.variants}${SERVICE_PROPS.has(p.name) ? ' · служебное' : ''}${p.bound < s.variants && PARTIAL_BOUND[s.name] && PARTIAL_BOUND[s.name][p.name] ? ' · так задумано: ' + PARTIAL_BOUND[s.name][p.name] : ''} |`);
   }
   return out.join('\n');
 }
@@ -98,7 +99,7 @@ function codeBlock(s, d) {
     const groups = {};
     for (const v of st) {
       if (v === 'Default') continue;
-      if (ST_PLATFORM.has(v)) { if (!/^Focus/.test(v)) stPlat.push(v); continue; }
+      if (ST_PLATFORM.has(v)) { stPlat.push(v); continue; }
       if (v === 'Read-only') { stProps.push('`readonly`: boolean'); continue; }
       if (ST_INNER.has(v)) { stInner.push(v); continue; }
       const m = v.match(/^(\S+) (\S+)$/);
@@ -112,7 +113,11 @@ function codeBlock(s, d) {
   if (s.status === 'service') out.push('- Служебный набор: в публичный API библиотеки не выходит — внутренняя часть родителя.');
   out.push(`- Props: ${allProps.join('; ') || 'нет'}.`);
   if (st) {
-    const parts = [`Focus${stPlat.length ? ', ' + stPlat.join(', ') : ''} — из платформы, не props`];
+    // 03.12: платформенные состояния — только из значений оси State (у Period grid item Focus нет). См. docs/LESSONS.md#l-066
+    // Focus — если он есть у набора: значение State или кольцо фокуса (свойство, слой, база с кольцом).
+    const ring = (s.props || []).some((p) => p.name === 'Focus ring') || (s.layers && s.layers.ring > 0) || Object.keys(s.nested || {}).some((k) => /^_(Focus ring|Selection control|Field base|List row)$/.test(k));
+    const plat = [...(ring || stPlat.some((v) => /^Focus/.test(v)) ? ['Focus'] : []), ...stPlat.filter((v) => !/^Focus/.test(v))];
+    const parts = plat.length ? [`${plat.join(', ')} — из платформы, не props`] : [];
     if (stInner.length) parts.push(`${stInner.join(', ')} — из значения или внутреннее, не props`);
     if (stProps.length) parts.push(`${stProps.map((x) => x.split(':')[0]).join(', ')} — props`);
     out.push(`- Состояния (${st.join(', ')}): ${parts.join('; ')}.`);

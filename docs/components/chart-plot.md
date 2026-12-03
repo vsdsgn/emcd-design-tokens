@@ -115,7 +115,7 @@
 
 - Vue: `<DsChartPlot>`; Flutter: `DsChartPlot`.
 - Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars; `skeleton`: boolean; `empty`: boolean; `disabled`: boolean.
-- Состояния (Default, Hover, Skeleton, Empty, Disabled): Focus, Hover — из платформы, не props; `skeleton`, `empty`, `disabled` — props.
+- Состояния (Default, Hover, Skeleton, Empty, Disabled): Hover — из платформы, не props; `skeleton`, `empty`, `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)
 - `audit.plugin.js` — 0 замечаний.

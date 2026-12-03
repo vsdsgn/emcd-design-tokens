@@ -68,7 +68,7 @@
 
 - Vue: `<DsStepTextVertical>`; Flutter: `DsStepTextVertical`.
 - Props: `leadingText`: boolean; `type`: numbered | icon | bullet | checked; `active`: boolean; `success`: boolean.
-- Состояния (Default, Active, Success): Focus — из платформы, не props; `active`, `success` — props.
+- Состояния (Default, Active, Success): `active`, `success` — props.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
