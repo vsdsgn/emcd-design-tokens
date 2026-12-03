@@ -59,6 +59,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Chart card: значение и итог — одна строка без «…» (Figma: HUG, не усекаются); итог больше не режется на 200; контракт: K / M до передачи, числа «…» не получают.
 - Контракты: Chart card, Tooltip «Текст 200 %», Modal (код), Progress circle (умолчание Mode=Determinate · M — было S), Icon button, Floating button. Modal / Empty state / Tooltip в Figma и CSS сходятся (2 / 3 / 6, 2 / 3, 3).
 - lint-lite: `noTruncate` — и базы `_*`; `noTruncateNested` — переопределения во вложенных экземплярах (L-069: обход по вариантам). Прогон 03.12 по Components: 0 / 0 (своих текстов 2558, вложенных 167).
+- **Claude DS синхронизирован 03.12** (`82796d3`): 16 файлов (bundle.css / bundle.js / index.d.ts, README Icon button, Floating button, Spinner, Checkbox, Radio, Toggle, Tooltip, Chart card, превью Checkbox, Radio, Toggle, Section header, Table header cell); токены 0 изм.; версия артефакта 97. База сравнения — только файлы, изменённые в репо с `7e3e711` (свежая копия артефакта, хеши сверены).
 
 ## 03.12 — Figma: всё умещается (база полей, контролы выбора, борды)
 - `_Field base` Size=S (18 вариантов): слоты Leading / Inline / Trailing и 17 ссылок восстановлены по близнецам M (структура = M); Input S отвечает на Label / Show helper / слоты. Skeleton 12 / 14 ссылок — так задумано: слоты скрыты всегда (без Show …), On border без подписи.
