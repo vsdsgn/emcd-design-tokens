@@ -10,3 +10,5 @@
 .emcd-stat-strip__divider { align-self: stretch; height: auto; }
 /* Показатели — по верху (в Figma CENTER при равной высоте; длинное значение переносится — строки не съезжают). Узко (Compact): показатели в колонку, разделитель — горизонтальный */
 @media (max-width: 599px) { .emcd-stat-strip { flex-direction: column; align-items: stretch; } .emcd-stat-strip__divider { width: auto; height: var(--border-width-default, 1px); } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

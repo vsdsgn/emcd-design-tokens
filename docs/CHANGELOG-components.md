@@ -2,6 +2,11 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-03 — код: Button XL снят, умолчание M, усечение текста
+- **Button:** `xl` снят из кода (React, Vue, CSS, типы, превью); виджеты Authorization / Account и превью Modal — `l`.
+- **Умолчание `size="m"`** в коде: Chip, Status, Avatar, Avatar group, Progress, Segmented, List item, Promo card, Floating button, Empty state.
+- **CSS по контрактам «Длинный текст»:** подписи — одна строка «…», описания — line-clamp; Key-value row — название в одну строку (было 2); новые обёртки текста у Tooltip, Divider, Slider.
+
 ## 2026-12-03 — размер по умолчанию M, Button XL снят во всех файлах
 - **Умолчание Size=M** у 18 наборов с осью Size (контракты: `defaults`); Marker — Dot · Success · M, Floating button — Extended · M · Primary, Empty state — M · Vertical, Pagination item — M.
 - **Button XL → L** в файлах миграции (76 экземпляров); описание Button: главная кнопка App — L.

@@ -6,7 +6,7 @@
 
 **Main:** подпись + «i», сумма Display/MD + дробная часть Heading/MD `text/tertiary`; панель счетов `surface/level-2` (Кошелёк, Coinhold с замком и Badge Accent, P2P, разделитель, «На выводе»); три быстрых действия — группа 64: основное `action/primary`, остальные `surface/level-3`, иконка 24 + подпись Label/SM.
 
-**Trading:** сумма + изменения за день / за всё время (`changes`, Heading/MD цвета знака, дробная `text/disabled`; `showChanges`) + Button Secondary XL «Перевести».
+**Trading:** сумма + изменения за день / за всё время (`changes`, Heading/MD цвета знака, дробная `text/disabled`; `showChanges`) + Button Secondary L «Перевести».
 
 **Mining:** только сумма.
 

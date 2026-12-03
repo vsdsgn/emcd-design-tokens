@@ -1,7 +1,7 @@
 /* Authorization widget — 🟠 draft (виджет; Figma «Authorization widget», 1:1 по составу Geometria «AuthorizationWidget»). Карточка surface/level-1 + border/subtle, radius/sm, поля space/48,
    ширина 436 (Figma; ширина колонки 338 = 436 − 2 × 48). Sign in · Registration: зазор 56 между формой и действиями; форма и поля — 32 (Segmented L, Input L, Password field L);
-   действия — 16: Button Primary XL, Divider «Или» + Button Tertiary XL, Button Text «Забыли пароль?» по центру. Reset password: зазор 32 — Icon button M «назад»,
-   заголовок Heading/XL + описание Body/LG text/tertiary (зазор 16), Input L, Button Primary XL (+ Button Text «Отправить письмо снова»). */
+   действия — 16: Button Primary L, Divider «Или» + Button Tertiary L, Button Text «Забыли пароль?» по центру. Reset password: зазор 32 — Icon button M «назад»,
+   заголовок Heading/XL + описание Body/LG text/tertiary (зазор 16), Input L, Button Primary L (+ Button Text «Отправить письмо снова»). */
 .emcd-auth { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-56, 56px); width: 100%; max-width: 436px; margin: 0; padding: var(--space-48, 48px);
   border-radius: var(--radius-sm, 8px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
 .emcd-auth--reset { gap: var(--space-32, 32px); }
@@ -13,3 +13,6 @@
 .emcd-auth__header { display: flex; flex-direction: column; gap: var(--space-16, 16px); }
 .emcd-auth__title { margin: 0; color: var(--text-primary); font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); overflow-wrap: anywhere; }
 .emcd-auth__desc { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-lg-size, 16px)/var(--type-body-lg-line-height, 24px) var(--font-sans); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-auth__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-auth__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

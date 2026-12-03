@@ -17,3 +17,6 @@
 .emcd-fleet__item-label { color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
 .emcd-fleet__info { display: inline-flex; color: var(--icon-tertiary); cursor: help; }
 .emcd-fleet__info svg { width: 16px; height: 16px; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-fleet__label, .emcd-fleet__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-fleet__item-label { white-space: nowrap; }

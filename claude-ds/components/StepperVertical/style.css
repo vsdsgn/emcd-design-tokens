@@ -23,3 +23,6 @@
 .emcd-step-v--icon:is(.emcd-step-v--active, .emcd-step-v--success) .emcd-step-v__symbol { color: var(--icon-primary); }
 /* Маркеры типа и состояния без своих правил (цвета — от --default через переменные корня) */
 .emcd-step-v--default, .emcd-step-v--numbered, .emcd-step-v--bullet { --marker: 1; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-step-v__label { min-width: 0; max-width: var(--size-text-measure, 640px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stepper-v__item, .emcd-step-v { max-width: 100%; }

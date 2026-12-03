@@ -51,7 +51,7 @@ const ico = () => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, h('pat
 const RC = {
   Button: [{ label: 'Выгрузить', type: 'secondary', badge: 'Авто' }, { label: 'Выгрузить', badge: 'Авто' }, 
     ...['primary', 'secondary', 'tertiary', 'link'].map((type) => ({ type, label: 'Вывести' })), { type: 'secondary', tone: 'accent', label: 'Подключить' },
-    ...['xs', 's', 'm', 'l', 'xl'].map((size) => ({ size, label: 'Вывести', iconLeft: ico(), iconRight: ico() })),
+    ...['xs', 's', 'm', 'l'].map((size) => ({ size, label: 'Вывести', iconLeft: ico(), iconRight: ico() })),
     { type: 'secondary', tone: 'danger', label: 'Удалить' }, { type: 'link', tone: 'danger', label: 'Удалить' }, { loading: true, label: 'Вывести' }, { disabled: true, label: 'Вывести' },
   ],
   IconButton: [
@@ -348,7 +348,7 @@ const vico = () => vh('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [v
 
 // Vue: [props, slots?]. Имена props — как в DsX.vue (Badge style → variant, Chip onRemove → removable).
 const VC = {
-  DsButton: [[{ label: 'Вывести' }], ...['xs', 's', 'l', 'xl'].map((size) => [{ size, label: 'x' }, { iconLeft: vico, iconRight: vico }]), [{ type: 'link', tone: 'danger', label: 'x' }], [{ loading: true, label: 'x' }]],
+  DsButton: [[{ label: 'Вывести' }], ...['xs', 's', 'l'].map((size) => [{ size, label: 'x' }, { iconLeft: vico, iconRight: vico }]), [{ type: 'link', tone: 'danger', label: 'x' }], [{ loading: true, label: 'x' }]],
   DsIconButton: [...['xs', 's', 'm', 'l'].map((size) => [{ size, label: 'Закрыть' }, { default: vico }]), [{ type: 'link', tone: 'danger', loading: true, label: 'x' }]],
   DsBadge: [[{ content: 'number', value: 12 }], [{ label: 'Активен' }], [{ size: 'l', tone: 'success', variant: 'solid', label: 'x' }, { icon: vico }], [{ size: 's', tone: 'accent' }], [{ skeleton: true, label: 'x' }]],
   DsChip: [[{ label: '360 дней' }], [{ selected: true, label: 'Все', metaText: 20 }], [{ statusDot: true, statusTone: 'danger', label: 'Офлайн', metaText: 4 }], [{ removable: true, selected: true, label: 'BTC', statusDot: true }], [{ size: 'm', disabled: true, label: 'x' }], [{ skeleton: true, label: '7 дней', metaText: 3 }]],

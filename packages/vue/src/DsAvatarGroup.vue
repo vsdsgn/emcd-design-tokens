@@ -4,7 +4,7 @@ import { computed } from 'vue';
 import DsAvatar from './DsAvatar.vue';
 const props = defineProps({
   people: { type: Array, default: () => [] },
-  size: { type: String, default: 'xs' },           // xs | s | m | l
+  size: { type: String, default: 'm' },           // xs | s | m | l
   count: Number,                                    // 2 | 3 | 4; по умолчанию — все до 4
   showMore: { type: Boolean, default: undefined },  // по умолчанию — когда людей больше count
   more: String,                                     // «+N»

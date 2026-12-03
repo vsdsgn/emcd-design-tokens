@@ -13,3 +13,7 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-profile__label { color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 .emcd-profile__info, .emcd-profile__chevron { display: inline-flex; color: var(--icon-tertiary); }
 .emcd-profile__value { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-profile__label-row { max-width: 100%; }
+.emcd-profile__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-profile__value { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -25,3 +25,5 @@
   font-variant-numeric: tabular-nums; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-chart-card__caption { color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 .emcd-chart-card__tabs { align-self: stretch; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-chart-card__title, .emcd-chart-card__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

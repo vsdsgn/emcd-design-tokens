@@ -45,3 +45,5 @@
 .emcd-chart-plot--interactive .emcd-chart-plot__area-box { touch-action: pan-y; }
 .emcd-chart-plot__tooltip { position: absolute; top: 0; left: 0; z-index: 2; visibility: hidden; }
 .emcd-chart-plot__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-chart-plot__empty { display: block; padding: 0 var(--space-8, 8px); line-height: var(--emcd-chart-h); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

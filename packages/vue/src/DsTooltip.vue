@@ -17,12 +17,12 @@ const slots = useSlots();
     @keydown.esc="hidden = true" @mouseleave="hidden = false" @focusout="hidden = false">
     <slot :describedby="id" />
     <span v-if="open !== false" role="tooltip" :id="id" :class="['emcd-tooltip', `emcd-tooltip--${placement}`, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && `emcd-tooltip--arrow-${arrow}`]">
-      <slot name="text">{{ text }}</slot>
+      <span class="emcd-tooltip__text"><slot name="text">{{ text }}</slot></span>
       <svg class="emcd-tooltip__arrow" viewBox="0 0 26 9" aria-hidden="true"><path class="emcd-tooltip__arrow-fill" d="M0 -1.5V.5L10.6 7.9Q13 9.6 15.4 7.9L26 .5V-1.5Z"/><path class="emcd-tooltip__arrow-edge" d="M0 .5L10.6 7.9Q13 9.6 15.4 7.9L26 .5"/></svg>
     </span>
   </span>
   <span v-else role="tooltip" :id="id" :class="['emcd-tooltip', `emcd-tooltip--${placement}`, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && `emcd-tooltip--arrow-${arrow}`]">
-    <slot name="text">{{ text }}</slot>
+    <span class="emcd-tooltip__text"><slot name="text">{{ text }}</slot></span>
     <svg class="emcd-tooltip__arrow" viewBox="0 0 26 9" aria-hidden="true"><path class="emcd-tooltip__arrow-fill" d="M0 -1.5V.5L10.6 7.9Q13 9.6 15.4 7.9L26 .5V-1.5Z"/><path class="emcd-tooltip__arrow-edge" d="M0 .5L10.6 7.9Q13 9.6 15.4 7.9L26 .5"/></svg>
   </span>
 </template>

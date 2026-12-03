@@ -8,3 +8,5 @@
 .emcd-tsb__value { color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .emcd-tsb__statuses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4, 4px) var(--space-20, 20px); margin: 0; padding: 0; list-style: none; }
 .emcd-tsb__statuses > li { display: flex; min-width: 0; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-tsb__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -33,7 +33,7 @@ const aria = (i) => (props.label ? `${props.label}: ` : '') + (i === 0 ? props.s
 </script>
 <template>
   <div :class="['emcd-slider', size === 's' && 'emcd-slider--s', range && 'emcd-slider--range', disabled && 'emcd-slider--disabled']" :style="{ '--a': pct(ab[0]) / 100, '--b': pct(ab[1]) / 100 }">
-    <div v-if="showLabel && label" class="emcd-slider__head"><span :id="id" class="emcd-slider__label">{{ label }}<slot name="info" /></span><span class="emcd-slider__value" aria-hidden="true">{{ shown }}</span></div>
+    <div v-if="showLabel && label" class="emcd-slider__head"><span :id="id" class="emcd-slider__label"><span class="emcd-slider__label-text">{{ label }}</span><slot name="info" /></span><span class="emcd-slider__value" aria-hidden="true">{{ shown }}</span></div>
     <div class="emcd-slider__track">
       <span class="emcd-slider__fill" aria-hidden="true" />
       <template v-if="!range"><span v-for="(m, i) in marks" :key="i" :class="['emcd-slider__dot', m <= cur && 'emcd-slider__dot--on']" :style="{ left: `calc(${pct(m)}% + ${9 - (18 * pct(m)) / 100}px)` }" aria-hidden="true" /></template>

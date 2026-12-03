@@ -40,3 +40,5 @@
 .emcd-calendar-pair--plain { padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .emcd-calendar__nav--hidden { visibility: hidden; }
 .emcd-calendar__month-block { display: contents; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-calendar__weekday { white-space: nowrap; }

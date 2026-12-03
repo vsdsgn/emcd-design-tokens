@@ -15,7 +15,7 @@
 
 Примеры уже принятых правил:
 - **Input**: `Show inline` (текст внутри поля) по умолчанию выключен. Лейбл виден всегда, внутри — только плейсхолдер-подсказка. `Above` — по умолчанию; `On border` — только поля суммы и калькулятора в карточках-виджетах; в одной форме не смешиваем. Без лейбла — только Search (с aria-label).
-- **Button**: размер по контексту (S таблицы и тулбары · M Web по умолчанию · L App по умолчанию · XL главный CTA); в группе один размер; рядом с полем — размер поля.
+- **Button**: размер по контексту (S таблицы и тулбары · M по умолчанию, Web · L App и главный CTA; XL снят 03.12); в группе один размер; рядом с полем — размер поля.
 - **Уровни поверхностей**: контрол на уровень выше подложки; Secondary — только на level-1.
 
 ## Размер образца (решение 2026-11-16)
@@ -30,7 +30,7 @@
 
 | Высота | Токен | Значение (EMCD) | Где |
 |---|---|---|---|
-| ≥ 40 | `radius/control` | 12 | Button / Icon button M–XL, Chip M, поля, Segmented M–L, Search M, Tooltip |
+| ≥ 40 | `radius/control` | 12 | Button / Icon button M–L, Chip M, поля, Segmented M–L, Search M, Tooltip |
 | 36 | `radius/control-sm` | 10 | Select compact, Nav item |
 | 32 | `radius/sm` | 8 | Button / Icon button S, Chip S, Badge L, Search S, Segmented S, Pagination item S |
 | 24–28 | `radius/control-xs` | 6 | Button / Icon button XS, Badge M, Breadcrumb item, Button Text |

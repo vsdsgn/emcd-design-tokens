@@ -7,7 +7,7 @@ import DsButton from './DsButton.vue';
 import DsIconButton from './DsIconButton.vue';
 import DsIcon from './DsIcon.vue';
 defineProps({
-  size: { type: String, default: 's' },          // s | m | l
+  size: { type: String, default: 'm' },          // s | m | l
   tone: { type: String, default: 'neutral' },    // neutral | accent
   align: { type: String, default: 'start' },     // start | center
   title: String,

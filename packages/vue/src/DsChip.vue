@@ -1,7 +1,7 @@
 <!-- Chip — фильтр или выбор (aria-pressed; Selected — инверсная белая плашка). statusDot — точка статуса. removable → крестик, событие remove. Контракт: docs/components/chip.md -->
 <script setup>
 defineProps({
-  size: { type: String, default: 's' }, // s | m
+  size: { type: String, default: 'm' }, // s | m
   selected: Boolean,
   label: String,
   metaText: [String, Number],

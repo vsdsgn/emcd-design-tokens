@@ -3,7 +3,7 @@
 <script setup>
 import { computed } from 'vue';
 const props = defineProps({
-  size: { type: String, default: 'l' },
+  size: { type: String, default: 'm' },
   layout: { type: String, default: 'vertical' },
   title: String,
   text: String,

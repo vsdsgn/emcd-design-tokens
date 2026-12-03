@@ -1,5 +1,5 @@
 /* Modal — 🟡 beta (Figma «🟡 Modal»: Header Title · Coin · Empty × Footer Single · Stacked · Horizontal · None; Divider, Show close).
-   Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4, радиус radius/container 16 (01.12, как legacy base modal). Кнопки — Button XL на всю ширину. */
+   Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4, радиус radius/container 16 (01.12, как legacy base modal). Кнопки — Button L на всю ширину. */
 .emcd-modal-scrim { display: grid; place-items: center; padding: 24px; background: var(--surface-overlay); }
 .emcd-modal { width: var(--size-modal-md, 560px); max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column;
   border-radius: var(--radius-container, 16px); background: var(--surface-level-1, var(--surface-default)); color: var(--text-primary);
@@ -25,3 +25,7 @@
 .emcd-modal--no-footer .emcd-modal__body { padding-bottom: var(--surface-padding-lg, 24px); }
 @media (prefers-reduced-motion: no-preference) { .emcd-modal[data-open] { animation: emcd-modal-in 200ms cubic-bezier(0.2, 0, 0, 1); } }
 @keyframes emcd-modal-in { from { opacity: 0; transform: scale(0.96); } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-modal__heading > div { flex: 1; min-width: 0; }
+.emcd-modal__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-modal__heading :is(.emcd-modal__title, .emcd-modal__desc) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Header=Coin: заголовок и «тикер · сеть» — по одной строке */

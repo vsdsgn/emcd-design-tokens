@@ -24,3 +24,7 @@
 .emcd-empty__column { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-16, 16px); }
 .emcd-empty--m .emcd-empty__column { gap: var(--space-12, 12px); }
 .emcd-empty--horizontal .emcd-empty__actions { justify-content: flex-start; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-empty__text { max-width: min(100%, var(--size-text-measure, 640px)); min-width: 0; }
+.emcd-empty__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-empty__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

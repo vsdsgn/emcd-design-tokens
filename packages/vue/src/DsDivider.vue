@@ -9,6 +9,6 @@ defineProps({
 </script>
 <template>
   <span v-if="orientation === 'vertical'" role="separator" aria-orientation="vertical" :class="['emcd-divider', 'emcd-divider--vertical', variant === 'dotted' && 'emcd-divider--dotted']" />
-  <div v-else-if="label" role="separator" :class="['emcd-divider', 'emcd-divider--label', variant === 'dotted' && 'emcd-divider--dotted']"><slot>{{ labelText }}</slot></div>
+  <div v-else-if="label" role="separator" :class="['emcd-divider', 'emcd-divider--label', variant === 'dotted' && 'emcd-divider--dotted']"><span class="emcd-divider__label"><slot>{{ labelText }}</slot></span></div>
   <hr v-else :class="['emcd-divider', variant === 'dotted' && 'emcd-divider--dotted']" />
 </template>

@@ -36,3 +36,5 @@
 .emcd-gauge__tick--max { right: 0; bottom: 1.8%; }
 .emcd-gauge__tick--t1 { left: 22.9%; top: 17%; }
 .emcd-gauge__tick--t2 { left: 67%; top: 17%; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-gauge__caption { max-width: var(--size-legend-item-max, 160px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

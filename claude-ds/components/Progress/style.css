@@ -15,3 +15,5 @@
 .emcd-progress--indeterminate .emcd-progress__fill { width: 40%; animation: emcd-progress-run 1400ms var(--motion-easing-standard, ease-in-out) infinite; }
 @keyframes emcd-progress-run { from { left: -40%; } to { left: 100%; } }
 @media (prefers-reduced-motion: reduce) { .emcd-progress__fill { transition: none; } .emcd-progress--indeterminate .emcd-progress__fill { animation-duration: 4200ms; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-progress__value { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }

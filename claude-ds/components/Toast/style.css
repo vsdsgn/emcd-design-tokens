@@ -55,3 +55,6 @@
 .emcd-toast--snack.emcd-toast--warning .emcd-toast__snack-icon { color: var(--status-warning-solid); }
 .emcd-toast--snack.emcd-toast--danger .emcd-toast__snack-icon { color: var(--status-danger-solid); }
 .emcd-toast__snack-action.emcd-btn { flex: none; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-toast__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-toast__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

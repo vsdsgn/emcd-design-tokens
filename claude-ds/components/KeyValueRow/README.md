@@ -2,7 +2,7 @@
 
 Строка «название — значение» в сводке: подтверждение вывода, детали операции, сводка воркеров на Compact.
 
-**Оси (как в Figma «🟡 Key-value row»):** Emphasis Default · Total · Muted × Leader Off · On. Название `text-secondary` body-md (до 2 строк), значение `text-primary` (одна строка до 200), зазор 16, поля 8; Total — линия сверху `border-subtle`, оба Label/MD Medium; Leader — точечная линия `border-strong`.
+**Оси (как в Figma «🟡 Key-value row»):** Emphasis Default · Total · Muted × Leader Off · On. Название `text-secondary` body-md (одна строка, «…» — 03.12), значение `text-primary` (одна строка до 200), зазор 16, поля 8; Total — линия сверху `border-subtle`, оба Label/MD Medium; Leader — точечная линия `border-strong`.
 
 **Правила:** Total — одна на сводку, последней; числа — шрифт текста с табличными цифрами. Нажатие по строке не делаем — для этого List item. В коде название — `label` (`key` занят в React и Vue).
 

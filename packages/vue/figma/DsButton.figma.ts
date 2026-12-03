@@ -14,7 +14,7 @@ const type = instance.getEnum('Type', {
   'Link': 'link',
 })
 const tone = instance.getEnum('Tone', { 'Default': 'default', 'Danger': 'danger', 'Accent': 'accent' })
-const size = instance.getEnum('Size', { 'XS': 'xs', 'S': 's', 'M': 'm', 'L': 'l', 'XL': 'xl' })
+const size = instance.getEnum('Size', { 'XS': 'xs', 'S': 's', 'M': 'm', 'L': 'l' })
 const disabled = instance.getEnum('State', { 'Default': false, 'Hover': false, 'Pressed': false, 'Disabled': true })
 const loading = instance.getBoolean('Loading')
 const hasBadge = instance.getBoolean('Badge')

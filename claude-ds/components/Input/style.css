@@ -56,3 +56,6 @@
 .emcd-field--skeleton .emcd-input > *, .emcd-field--skeleton textarea { visibility: hidden; }
 .emcd-field--skeleton :is(.emcd-field__label, .emcd-field__hint) { width: fit-content; border-radius: var(--radius-xs, 4px); background: var(--skeleton-base); color: transparent; }
 @media (prefers-reduced-motion: reduce) { .emcd-input, .emcd-input::before { transition: none; } .emcd-field__spinner { animation-duration: 0s; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-field__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-field__hint { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

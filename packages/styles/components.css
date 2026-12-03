@@ -9,8 +9,8 @@
 }
 
 /* Button — 🟡 beta (Figma «🟡 Button»: Type × Tone × Size × State; Loading — свойство).
-   Size: XS 24 (только Web с указателем) · S 32 · M 40 · L 48 · XL 56 (только App: один главный CTA внизу экрана; на Web не используется).
-   Замер Figma 19.11: XS h24 поле 4 зазор 2 подпись 12 · S h32 поле 6 зазор 4 · M h40 поле 12 зазор 4 · L h48 поле 12 зазор 4 подпись 16 · XL h56 поле 16 зазор 4;
+   Size: XS 24 (только Web с указателем) · S 32 · M 40 · L 48 (App, главный CTA внизу экрана). XL 56 снят 03.12 → L.
+   Замер Figma 19.11: XS h24 поле 4 зазор 2 подпись 12 · S h32 поле 6 зазор 4 · M h40 поле 12 зазор 4 · L h48 поле 12 зазор 4 подпись 16;
    min-width 64, кроме XS. Иконки — цвета подписи (currentColor).
    Токены DS 2.0 с запасными значениями: до экспорта Foundations в репо часть имён ещё старые. */
 .emcd-btn { --h: var(--control-height-md, 40px); --px: var(--space-12, 12px); --r: var(--radius-control); --fs: 14px; --lh: 20px;
@@ -39,8 +39,7 @@
   --gap: var(--space-2, 2px); min-width: 0; }
 .emcd-btn--s { --h: var(--control-height-sm, 32px); --px: var(--space-6, 6px); --r: var(--radius-sm, 8px); } /* 22.11: радиус по высоте — 24 → 6, 32 → 8, ≥ 40 → 12 */
 .emcd-btn--l { --h: var(--control-height-lg, 48px); --px: var(--space-12, 12px); --fs: 16px; --lh: 24px; }
-.emcd-btn--xl { --h: var(--control-height-xl, 56px); --px: var(--space-16, 16px); --fs: 16px; --lh: 24px; }
-.emcd-btn--l svg, .emcd-btn--xl svg { width: 24px; height: 24px; }
+.emcd-btn--l svg { width: 24px; height: 24px; }
 .emcd-btn--s svg, .emcd-btn--xs svg { width: 16px; height: 16px; }
 /* Type × Tone — матрица Figma 30.11 (02.12 — старые Inverted, Tertiary outline, Text сняты): Primary (Default) · Secondary (Default, Accent, Danger) · Tertiary (Default) · Link (Default, Danger).
    Тон вне матрицы (Primary · Danger, Tertiary · Accent) не рисуется — разрушающее действие = Secondary · Danger. */
@@ -65,6 +64,8 @@
 @media (prefers-reduced-motion: reduce) { .emcd-btn, .emcd-btn::before { transition: none; } .emcd-btn:active { transform: none; } }
 .emcd-btn__badge { flex: none; } /* 22.11: Badge S после подписи (свойство Badge в Figma) */
 .emcd-btn__badge svg { width: 16px; height: 16px; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-btn > span:not([class]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* Icon button — 🟡 beta (Figma «🟡 Icon button»: Type × Tone × Size × State). Size: XS 24 · S 32 · M 40 · L 48 (XL снят 17.11); иконка XS / S 16 · M 20 · L 24. Наследует .emcd-btn: те же заливки, слой состояний, фокус, зона нажатия. */
 .emcd-icon-btn { width: var(--h); min-width: 0; padding: 0; max-width: none; }
@@ -291,6 +292,9 @@
 .emcd-field--skeleton .emcd-input > *, .emcd-field--skeleton textarea { visibility: hidden; }
 .emcd-field--skeleton :is(.emcd-field__label, .emcd-field__hint) { width: fit-content; border-radius: var(--radius-xs, 4px); background: var(--skeleton-base); color: transparent; }
 @media (prefers-reduced-motion: reduce) { .emcd-input, .emcd-input::before { transition: none; } .emcd-field__spinner { animation-duration: 0s; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-field__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-field__hint { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
 /* Textarea — 🟡 beta (Figma «🟡 Textarea», надстройка над _Field base: Size M | L (XL снят 17.11; высота одинаковая, меняются шрифт и отступы) × State; подпись только Above).
    База поля (.emcd-field, подпись, helper, counter, Error / Disabled / Read-only / Skeleton) — в блоке Input. */
@@ -307,7 +311,7 @@
 @media (prefers-reduced-motion: reduce) { .emcd-textarea { transition: none; } }
 
 /* Modal — 🟡 beta (Figma «🟡 Modal»: Header Title · Coin · Empty × Footer Single · Stacked · Horizontal · None; Divider, Show close).
-   Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4, радиус radius/container 16 (01.12, как legacy base modal). Кнопки — Button XL на всю ширину. */
+   Поверхность — _Overlay surface Kind=Modal: surface/level-1, обводка border/subtle, Elevation/4, радиус radius/container 16 (01.12, как legacy base modal). Кнопки — Button L на всю ширину. */
 .emcd-modal-scrim { display: grid; place-items: center; padding: 24px; background: var(--surface-overlay); }
 .emcd-modal { width: var(--size-modal-md, 560px); max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column;
   border-radius: var(--radius-container, 16px); background: var(--surface-level-1, var(--surface-default)); color: var(--text-primary);
@@ -333,6 +337,10 @@
 .emcd-modal--no-footer .emcd-modal__body { padding-bottom: var(--surface-padding-lg, 24px); }
 @media (prefers-reduced-motion: no-preference) { .emcd-modal[data-open] { animation: emcd-modal-in 200ms cubic-bezier(0.2, 0, 0, 1); } }
 @keyframes emcd-modal-in { from { opacity: 0; transform: scale(0.96); } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-modal__heading > div { flex: 1; min-width: 0; }
+.emcd-modal__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-modal__heading :is(.emcd-modal__title, .emcd-modal__desc) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Header=Coin: заголовок и «тикер · сеть» — по одной строке */
 
 /* Counter — 🟡 beta (Figma «🟡 Counter»: Size × Tone). Число у таба, пункта меню, иконки. Не статус.
    Квадрат radius/xs 4 (22.11 радиус по высоте; 17.11 — radius/sm, было капсула); Neutral — как Badge: обводка border/subtle, цифра text/secondary. */
@@ -394,6 +402,8 @@
 .emcd-divider--label { display: flex; align-items: center; gap: var(--space-12, 12px); height: auto; border-top: 0;
   font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); white-space: nowrap; }
 .emcd-divider--label::before, .emcd-divider--label::after { content: ""; flex: 1; border-top: var(--w) var(--st) var(--c); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-divider__label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* Spinner — 🟡 beta (Figma «🟡 Spinner»: Size). Неизвестная длительность; цвет — от родителя (currentColor). */
 .emcd-spinner { display: inline-block; flex: none; width: var(--icon-size-sm, 16px); height: var(--icon-size-sm, 16px); vertical-align: middle; color: inherit;
@@ -445,6 +455,8 @@
 .emcd-progress--indeterminate .emcd-progress__fill { width: 40%; animation: emcd-progress-run 1400ms var(--motion-easing-standard, ease-in-out) infinite; }
 @keyframes emcd-progress-run { from { left: -40%; } to { left: 100%; } }
 @media (prefers-reduced-motion: reduce) { .emcd-progress__fill { transition: none; } .emcd-progress--indeterminate .emcd-progress__fill { animation-duration: 4200ms; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-progress__value { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 
 /* Status bar — 🟠 draft (Figma «🟠 Status bar», 02.12 — вид как в Мониторинге 1:1). Подпись — Label/MD Medium `text/tertiary`; дорожка — высота 16, сегменты `radius/xs`, зазор space/4
    (порядок Danger → Warning → Success → Neutral, ширина — доля, минимум 8); легенда — Marker Bar M (8, полоска 2) + подпись Label/SM Medium `text/tertiary` + число Body/SM `text/primary`,
@@ -461,6 +473,9 @@
 .emcd-status-bar__item { display: inline-flex; align-items: center; gap: var(--space-6, 6px); }
 .emcd-status-bar__label { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); }
 .emcd-status-bar__value { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-status-bar__caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-status-bar__label, .emcd-status-bar__value { white-space: nowrap; }
 
 /* Bulk action bar — 🟠 draft (Figma «🟠 Bulk action bar», 22.11). Поверхность — как у Toast (surface/raised, обводка border/subtle, тень);
    отступы space/8 · space/16 слева · space/8 справа, зазор space/12, радиус radius/control (как Toast). Web — плавающая по центру над низом окна; Compact — над Tab bar. */
@@ -537,6 +552,8 @@
 .emcd-section-header--s .emcd-section-header__text { gap: var(--space-2, 2px); }
 .emcd-section-header--s .emcd-section-header__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
 .emcd-section-header--l .emcd-section-header__title { font: 700 var(--type-heading-lg-size, 24px)/var(--type-heading-lg-line-height, 32px) var(--font-display, var(--font-sans)); letter-spacing: -0.01em; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-section-header__title, .emcd-section-header__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Breadcrumbs — 🟡 beta (Figma «Breadcrumbs»: Items 2 · 3 · 4 · Collapsed; пункт — «Breadcrumb item»). Путь к текущей странице на Web, над заголовком Page header.
    Ряд space/8; разделитель «/» — псевдоэлемент (icon/tertiary, Body/MD), скрыт от читалки. Пункт: Body/MD text/secondary → hover text/primary (120 мс); текущий — Label/MD text/primary, не ссылка.
@@ -576,6 +593,8 @@
 .emcd-page-header--compact .emcd-page-header__actions { flex: none; flex-wrap: nowrap; }
 /* Compact: табы шире корня — горизонтальный скролл (по Tabs) */
 .emcd-page-header--compact .emcd-page-header__tabs { overflow-x: auto; scrollbar-width: none; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-page-header__title, .emcd-page-header__subtitle) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Stat card — 🟡 beta (Figma «🟡 Stat card»: State × Tone × Align). Один показатель: подпись, число, единица, дельта.
    Tone=Neutral — подложка на уровень выше текущей (surface-next) с обводкой; Danger / Warning / Success — status/*-subtle без обводки, значение text/*.
@@ -651,6 +670,8 @@
 .emcd-tooltip-anchor > :is(.emcd-tooltip--top, .emcd-tooltip--bottom).emcd-tooltip--arrow-end { left: auto; right: 50%; transform: translateX(29px); }
 @media (prefers-reduced-motion: reduce) { .emcd-tooltip-anchor > .emcd-tooltip { transition: none; } }
 .emcd-tooltip-anchor[data-hidden] > .emcd-tooltip { opacity: 0; visibility: hidden; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-tooltip__text { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* Toast — 🟡 beta (Figma «🟡 Toast»: Layout Card · Informer × Tone). Отклик на действие; исчезает сам.
    Card — Web, справа сверху: overlay surface (тень Elevation/2: r2 y1 + r24 y8 s-4, цвета shadow-key / shadow-ambient), иконка тона, заголовок, описание, кнопки, таймер, крестик.
@@ -709,6 +730,9 @@
 .emcd-toast--snack.emcd-toast--warning .emcd-toast__snack-icon { color: var(--status-warning-solid); }
 .emcd-toast--snack.emcd-toast--danger .emcd-toast__snack-icon { color: var(--status-danger-solid); }
 .emcd-toast__snack-action.emcd-btn { flex: none; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-toast__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-toast__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
 /* Suggest — 🟡 beta (Figma «🟡 Suggest»: Layout Card · Strip × Tone). Сообщение внутри страницы; заменяет Alert и Banner.
    Тона Info нет: Info = цвет бренда → Accent. Действие — Secondary S у всех тонов (26.11; Primary внутри Suggest не используем).
@@ -746,6 +770,9 @@
 .emcd-suggest--success { --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); --tone-border: var(--status-success-solid); --light: var(--light-status-success); }
 .emcd-suggest--warning { --icon: var(--icon-warning); --tone-fg: var(--status-warning-on-subtle); --tone-border: var(--status-warning-solid); --light: var(--light-status-attention); }
 .emcd-suggest--danger { --icon: var(--icon-danger); --tone-fg: var(--status-danger-on-subtle); --tone-border: var(--status-danger-solid); --light: var(--light-status-error); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-suggest__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-suggest__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* Tabs + Tab — 🟡 beta (Figma «🟡 Tabs»: Size; «🟡 Tab»: Size × Selected × State). Разделы одного экрана; выбранный — подчёркивание border-accent.
    Бар на ширину секции, разделитель снизу border-subtle; не помещается — горизонтальный скролл, без переноса. */
@@ -871,6 +898,10 @@
 .emcd-slider--s.emcd-slider--disabled .emcd-slider__track::before { background: var(--control-track-disabled); }
 .emcd-slider--s .emcd-slider__fill { top: 50%; bottom: auto; height: var(--size-track-sm, 4px); transform: translateY(-50%); }
 .emcd-slider--s .emcd-slider__dot { display: none; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-slider__label-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-slider__value { white-space: nowrap; }
+.emcd-slider__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
 /* List item — 🟡 beta (Figma «🟡 List item»: Size × Content × State; база _List row, Type=List).
    Слот Leading → тексты по Content → слот Trailing. Hover / Pressed — только у строки, которая открывает детали. */
@@ -911,6 +942,9 @@
 :is(.emcd-list-item:disabled, .emcd-list-item--disabled) .emcd-list-item__leading { color: var(--icon-disabled); opacity: .64; }
 .emcd-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .emcd-list-item--interactive::before { transition: none; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-list-item__desc { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-list-item:not(.emcd-tx) > .emcd-list-item__trailing { max-width: 240px; min-width: 0; }
 
 /* Transaction — 🟡 beta (Figma «🟡 Transaction»: Type × Status × State; база _List row, Type=List, Size=M, высота 64).
    Нажимается вся строка. Leading — плашка с иконкой типа; Trailing — Amount со знаком + Status (точка и слово). */
@@ -941,6 +975,8 @@
 .emcd-tx-card__ticker { color: var(--text-tertiary); }
 .emcd-tx-card__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 @media (prefers-reduced-motion: reduce) { .emcd-tx-card::before { transition: none; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-tx .emcd-list-item__desc { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* Transaction: описание — одна строка (контракт) */
 
 /* Menu + Menu item — 🟡 beta (Figma «🟡 Menu»: Size; «🟡 Menu item»: Size × Tone × State; база _List row, Type=Menu).
    Overlay surface Kind=Popover: в Base — surface-raised, обводка border-subtle, тени. Ширина 160–320, высота до 320, дальше скролл. */
@@ -982,6 +1018,10 @@
 :is(.emcd-menu-item:disabled, .emcd-menu-item[aria-disabled="true"])::before { display: none; }
 :is(.emcd-menu-item:disabled, .emcd-menu-item[aria-disabled="true"]) .emcd-menu-item__desc { color: var(--text-disabled); }
 @media (prefers-reduced-motion: reduce) { .emcd-menu-item::before { transition: none; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-menu__group { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-menu-item__desc { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-menu-item__trailing { max-width: 240px; min-width: 0; overflow: hidden; white-space: nowrap; }
 
 /* Select — 🟡 beta (Figma «🟡 Select»: Size × State; корень — Input). Закрытое поле как у Input + шеврон; по нажатию — Menu под полем (на Compact — Sheet).
    База поля — классы .emcd-field / .emcd-input (Input); здесь — триггер, значение, шеврон и меню. Ширина меню = ширине поля. */
@@ -1018,6 +1058,8 @@
 .emcd-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* «Глаз» — Icon button Ghost: в Disabled без подложки, только погашенная иконка */
 .emcd-password .emcd-input__trailing .emcd-btn:disabled { --bg: transparent; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-password__req > span:not(.emcd-sr) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Icon — иконка DS по имени (icons/svg, реестр scripts/icons-code.mjs). Размер — icon/size/*: sm 16 · md 20 (по умолчанию) · lg 24 · xl 32; цвет — currentColor (цвет текста родителя). */
 .emcd-icon { display: inline-block; flex: none; width: var(--icon-size-md, 20px); height: var(--icon-size-md, 20px); vertical-align: middle; color: inherit; overflow: visible; }
@@ -1157,14 +1199,14 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-nav-item--collapsed .emcd-nav-item__counter { position: absolute; top: -4px; inset-inline-end: -4px; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .emcd-nav-item::before { transition: none; } }
 
-/* Key-value row — 🟡 beta (Figma «🟡 Key-value row»: Emphasis × Leader). «Название — значение» в сводке: dt (text-secondary, body-md, до 2 строк) и dd (text-primary, одна строка до 200);
+/* Key-value row — 🟡 beta (Figma «🟡 Key-value row»: Emphasis × Leader). «Название — значение» в сводке: dt (text-secondary, body-md, одна строка «…» — 03.12) и dd (text-primary, одна строка до 200);
    зазор space/16, поля space/8 сверху и снизу. Total — итог: линия сверху border-subtle, поле space/12, оба Label/MD Medium. Muted — значение text-secondary. Leader — точечная линия border-strong.
    Ряд строк — в <dl class="emcd-kv-list">. Числа — шрифт текста с табличными цифрами. */
 .emcd-kv-list { display: flex; flex-direction: column; margin: 0; padding: 0; }
 .emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: 0; padding: var(--space-8, 8px) 0; }
 .emcd-kv__key { flex: 1 1 auto; display: flex; align-items: baseline; min-width: 0; margin: 0; color: var(--text-secondary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
-.emcd-kv__key-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }
+.emcd-kv__key-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* 03.12: название — одна строка (было до 2) */
 .emcd-kv__value { flex: none; max-width: 200px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; color: var(--text-primary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; }
 .emcd-kv--muted .emcd-kv__value { color: var(--text-secondary); }
@@ -1288,6 +1330,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-calendar-pair--plain { padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .emcd-calendar__nav--hidden { visibility: hidden; }
 .emcd-calendar__month-block { display: contents; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-calendar__weekday { white-space: nowrap; }
 
 /* Date range panel — 🟡 beta (Figma «🟡 Date range panel»: Presets On · Off, Show reset). Поверхность material/thick (fill + blur), обводка border/subtle, radius/control, поле space/12,
    зазор space/16, тени shadow/ambient + shadow/key. Слева — пресеты (Menu item, listbox), справа — колонка space/12: Calendar Mode=Range без своей подложки + футер (зазор space/8, по концу):
@@ -1548,6 +1592,9 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-side-item__mark { position: absolute; left: -10px; top: 8px; width: 2px; height: 20px; border-radius: 1px; background: var(--action-primary-default);
   box-shadow: 0 0 15px 6px color-mix(in srgb, var(--action-primary-default) 60%, transparent); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .emcd-side-item::after { transition: none; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-sidebar__account-link, .emcd-sidebar-full__account-link) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-side-item__badge { max-width: var(--size-badge-max, 160px); overflow: hidden; text-overflow: ellipsis; }
 
 /* Chart crosshair — 🟡 beta (Figma «🟡 Chart crosshair»: Target Line · Bar). Перекрестие выбранной точки графика; ставит Chart plot (абсолютно в области графика, left — X точки).
    Line: вертикальная линия border/default (border-width/default) + точка серии (цвет серии: 1 — border/accent, 2–8 — data/N; обводка surface/current border-width/focus; ореол того же цвета 0.24).
@@ -1643,6 +1690,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-chart-plot--interactive .emcd-chart-plot__area-box { touch-action: pan-y; }
 .emcd-chart-plot__tooltip { position: absolute; top: 0; left: 0; z-index: 2; visibility: hidden; }
 .emcd-chart-plot__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-chart-plot__empty { display: block; padding: 0 var(--space-8, 8px); line-height: var(--emcd-chart-h); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Sparkline — 🟠 draft (Figma «🟠 Sparkline»: Type = все виды Chart plot). Мини-график тренда без осей, сетки и подсказки: строка таблицы, плитка, List item.
    80 × 24 по умолчанию, растягивается по ширине контейнера; линия — chart/stroke, как у Chart plot; цвета серий — как у Chart plot (серия 1 — border/accent, далее data/2…8, вторая ось — data/4). */
@@ -1679,6 +1728,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
   font-variant-numeric: tabular-nums; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-chart-card__caption { color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 .emcd-chart-card__tabs { align-self: stretch; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-chart-card__title, .emcd-chart-card__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Top bar — 🟡 beta (Figma «Top bar»: Platform Mobile web · App; Level Root · Inner; Logo, Account, Balance, Cents, Show balance). Шапка мобильного веба: surface/level-0, поля space/8 / space/16, зазор space/12;
    логотип heading-lg Bold display; аккаунт и баланс — label-lg text-primary + шеврон 16 (копейки text-tertiary); «Меню» — Icon button Ghost M справа. */
@@ -1758,6 +1809,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-sheet__footer .emcd-btn { width: 100%; max-width: none; }
 @media (prefers-reduced-motion: no-preference) { .emcd-sheet { animation: emcd-sheet-in 240ms cubic-bezier(0.2, 0, 0, 1); } }
 @keyframes emcd-sheet-in { from { transform: translateY(24px); opacity: 0; } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-sheet__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
 /* Floating button — 🟡 beta (Figma «🟡 Floating button»: Layout × Size × Type × Loading × State). Плавающая кнопка главного действия Compact; одна на экран.
    Скругление как у Button — radius-control 12 (22.11, Стефан: не капсула), тень Elevation/3. Icon — квадрат 56, только Primary. Extended (19.11): Size L 56 (поля 20, зазор 8, label-md) · M 40 (поля 16, зазор 6);
@@ -1866,7 +1919,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Account widget — 🟠 draft (виджет; Figma «Account widget» Type Main · Trading · Mining; 1:1 по составу legacy «Account» Web App). Карточка surface/level-1 + border/subtle, radius/md 12, поля 20, зазор 20.
    Шапка: подпись Label/MD text/tertiary + «i» 16; сумма Display/MD + дробная часть Heading/MD text/tertiary (зазор 4). Main: панель surface/level-2, radius/md, поля сверху 20, зазор 32 —
    строки счетов Label/MD text/tertiary (зазор 12, поля 0 / 20; замок 16, Badge S Accent Solid), Divider, «На выводе»; действия — группа 64 (radius/sm, поля 0 · 8 · 8): основное action/primary (text/on-accent),
-   остальные surface/level-3; иконка 24 + подпись Label/SM; разделители 1 surface/level-2. Trading: изменения за день / за всё время (Label/MD + Heading/MD цвета знака, дробная — text/disabled), Button Secondary XL «Перевести». */
+   остальные surface/level-3; иконка 24 + подпись Label/SM; разделители 1 surface/level-2. Trading: изменения за день / за всё время (Label/MD + Heading/MD цвета знака, дробная — text/disabled), Button Secondary L «Перевести». */
 .emcd-account { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-20, 20px); padding: var(--space-20, 20px); border-radius: var(--radius-md, 12px);
   background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
 .emcd-account--trading { padding: 0; }
@@ -1905,11 +1958,13 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-account__footer { padding: 0 var(--space-8, 8px) var(--space-8, 8px); }
 .emcd-account__transfer { width: 100%; }
 .emcd-account--main, .emcd-account--mining { --marker: 1; } /* Main / Mining — раскладка по умолчанию; Trading — поля у вложенных блоков */
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-account__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Authorization widget — 🟠 draft (виджет; Figma «Authorization widget», 1:1 по составу Geometria «AuthorizationWidget»). Карточка surface/level-1 + border/subtle, radius/sm, поля space/48,
    ширина 436 (Figma; ширина колонки 338 = 436 − 2 × 48). Sign in · Registration: зазор 56 между формой и действиями; форма и поля — 32 (Segmented L, Input L, Password field L);
-   действия — 16: Button Primary XL, Divider «Или» + Button Tertiary XL, Button Text «Забыли пароль?» по центру. Reset password: зазор 32 — Icon button M «назад»,
-   заголовок Heading/XL + описание Body/LG text/tertiary (зазор 16), Input L, Button Primary XL (+ Button Text «Отправить письмо снова»). */
+   действия — 16: Button Primary L, Divider «Или» + Button Tertiary L, Button Text «Забыли пароль?» по центру. Reset password: зазор 32 — Icon button M «назад»,
+   заголовок Heading/XL + описание Body/LG text/tertiary (зазор 16), Input L, Button Primary L (+ Button Text «Отправить письмо снова»). */
 .emcd-auth { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-56, 56px); width: 100%; max-width: 436px; margin: 0; padding: var(--space-48, 48px);
   border-radius: var(--radius-sm, 8px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
 .emcd-auth--reset { gap: var(--space-32, 32px); }
@@ -1921,6 +1976,9 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-auth__header { display: flex; flex-direction: column; gap: var(--space-16, 16px); }
 .emcd-auth__title { margin: 0; color: var(--text-primary); font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); overflow-wrap: anywhere; }
 .emcd-auth__desc { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-lg-size, 16px)/var(--type-body-lg-line-height, 24px) var(--font-sans); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-auth__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-auth__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* Chart axis — 🟠 draft (Figma «🟠 Chart axis»: Position Left · Right · Bottom). Подписи осей рядом с Chart plot: Body/SM, text/tertiary, табличные цифры.
    Left — ширина 48, текст по правому краю; Right — по левому краю; подпись Y центрирована на линии сетки (сверху вниз, равномерно). Bottom — ряд по краям и равномерно.
@@ -1971,6 +2029,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-gauge__tick--max { right: 0; bottom: 1.8%; }
 .emcd-gauge__tick--t1 { left: 22.9%; top: 17%; }
 .emcd-gauge__tick--t2 { left: 67%; top: 17%; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-gauge__caption { max-width: var(--size-legend-item-max, 160px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Currency item — 🟠 draft (виджет; Figma «Currency item», 1:1 по составу Geometria «Currency Item»). Монета Coin XL 40 (Avatar Coin L) + название Label/LG, число Heading/XL; зазор space/8. */
 .emcd-currency-item { display: inline-flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; color: var(--text-primary); }
@@ -2011,6 +2071,10 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-empty__column { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-16, 16px); }
 .emcd-empty--m .emcd-empty__column { gap: var(--space-12, 12px); }
 .emcd-empty--horizontal .emcd-empty__actions { justify-content: flex-start; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-empty__text { max-width: min(100%, var(--size-text-measure, 640px)); min-width: 0; }
+.emcd-empty__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-empty__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* Fleet summary — 🟠 draft (виджет; Figma «Fleet summary», Мониторинг «Главная» — «Устройства» / «Мощность», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md,
    поля space/20, зазор space/40. Три числа в ряд (зазор space/16): подпись Label/MD text/tertiary, через space/8 — значение Heading/XL + единица text/tertiary (зазор space/4).
@@ -2031,6 +2095,9 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-fleet__item-label { color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
 .emcd-fleet__info { display: inline-flex; color: var(--icon-tertiary); cursor: help; }
 .emcd-fleet__info svg { width: 16px; height: 16px; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-fleet__label, .emcd-fleet__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-fleet__item-label { white-space: nowrap; }
 
 /* Period grid · Desktop / Mobile + Period grid item + Time picker wheel — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Выбор месяца / квартала / года и времени в Date range panel.
    Ячейка Desktop 40 (поле 2) — кнопка 36, radius/sm, Label/MD; Mobile 48 (поле 3) — 42, радиус 10, Label/LG. Item: Hover — control/track; Selected — text/primary, текст surface/level-0;
@@ -2076,6 +2143,10 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-profile__label { color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 .emcd-profile__info, .emcd-profile__chevron { display: inline-flex; color: var(--icon-tertiary); }
 .emcd-profile__value { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-profile__label-row { max-width: 100%; }
+.emcd-profile__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-profile__value { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Stacked bar widget — 🟠 draft (виджет; Figma «Stacked bar widget», 1:1 legacy DS Web «bar widget» type=horizont). Карточка surface/level-1 + border/subtle, radius/container, поля 16, зазор space/12.
    Верх: заголовок Label/LG, сумма Display/MD (зазор 12), подпись Body/MD text/tertiary (зазор 8). Полоса 16: сегменты-серии (data/4 · data/5 · data/8 …, до 6), зазор 4, radius/xs, ширина — доля.
@@ -2090,6 +2161,8 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-sbw__track { display: flex; gap: var(--space-4, 4px); height: 16px; }
 .emcd-sbw__segment { flex: 1 1 0; min-width: 4px; border-radius: var(--radius-xs, 4px); background: var(--c); }
 .emcd-sbw__legend { padding-top: var(--space-8, 8px); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-sbw__title, .emcd-sbw__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Stat strip — 🟠 draft (виджет; Figma «Stat strip», WL B2C «Статистика», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md, поля space/28, зазор space/20;
    2–4 показателя на равной ширине: подпись Label/LG text/secondary, через space/8 — значение Heading/LG и подпись Label/MD text/tertiary (зазор space/2); Divider Vertical перед итоговым. */
@@ -2103,6 +2176,8 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-stat-strip__divider { align-self: stretch; height: auto; }
 /* Показатели — по верху (в Figma CENTER при равной высоте; длинное значение переносится — строки не съезжают). Узко (Compact): показатели в колонку, разделитель — горизонтальный */
 @media (max-width: 599px) { .emcd-stat-strip { flex-direction: column; align-items: stretch; } .emcd-stat-strip__divider { width: auto; height: var(--border-width-default, 1px); } }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Stepper vertical + Step text vertical — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Символ 24 (круг): Default — surface/level-2 + border/subtle, text/tertiary;
    Active — surface/level-0 + border/accent, номер text/primary, подпись text/accent; Success — surface/level-0 + status/success/solid, подпись text/success.
@@ -2129,6 +2204,9 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-step-v--icon:is(.emcd-step-v--active, .emcd-step-v--success) .emcd-step-v__symbol { color: var(--icon-primary); }
 /* Маркеры типа и состояния без своих правил (цвета — от --default через переменные корня) */
 .emcd-step-v--default, .emcd-step-v--numbered, .emcd-step-v--bullet { --marker: 1; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-step-v__label { min-width: 0; max-width: var(--size-text-measure, 640px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stepper-v__item, .emcd-step-v { max-width: 100%; }
 
 /* Tab bar · deprecated — 🔴 (02.12: старый набор Figma 66:371 в архиве; код — TabBarDeprecated, для WL со своими пунктами; новый — Tab bar): Safe area, слот Items). Нижняя навигация Compact: 3–5 Tab bar item, ровно один Selected; Action — одна, по центру.
    Ширина экрана, линия сверху edge-hairline; поверхность material-thin (Expressive — стекло, Base — непрозрачная); поля пунктов space-8.
@@ -2151,6 +2229,8 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-tsb__value { color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .emcd-tsb__statuses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4, 4px) var(--space-20, 20px); margin: 0; padding: 0; list-style: none; }
 .emcd-tsb__statuses > li { display: flex; min-width: 0; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-tsb__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Text block — 🟠 draft (Figma «🟠 Text block»: Size M · S × Order; 1:1 legacy DS Web baseTextComp / text with description). Заголовок text/primary, описание text/secondary, зазор 2.
    M — Label/LG 16 + Body/MD 14; S — Label/MD 14 + Body/SM 12. Order: Title first | Description first. */
@@ -2159,6 +2239,9 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-text-block__desc { color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 .emcd-text-block--s .emcd-text-block__title { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 .emcd-text-block--s .emcd-text-block__desc { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-text-block__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-text-block__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* Tooltip tour — 🟡 beta (Figma «🟡 Tooltip tour»: Placement Top · Bottom × Tone Neutral · Accent). Состав legacy base tooltip tour (01.12):
    ширина 320 (size/tooltip/max), поля surface/padding/md 12, зазор space/8, radius/container 16, surface/raised + обводка border/default, тени shadow/key + shadow/ambient.
@@ -2193,3 +2276,5 @@ button.emcd-profile__label-row:focus-visible { box-shadow: 0 0 0 var(--border-wi
 .emcd-tour--accent .emcd-btn--secondary { --bg: var(--action-secondary-default); --fg: var(--text-primary); }
 .emcd-tour--accent .emcd-page-dot { background: color-mix(in srgb, var(--icon-on-accent) 40%, transparent); }
 .emcd-tour--accent .emcd-page-dot[aria-current="true"] { background: var(--icon-on-accent); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-tour__step { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

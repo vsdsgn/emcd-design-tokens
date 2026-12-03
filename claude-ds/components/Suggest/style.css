@@ -34,3 +34,6 @@
 .emcd-suggest--success { --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); --tone-border: var(--status-success-solid); --light: var(--light-status-success); }
 .emcd-suggest--warning { --icon: var(--icon-warning); --tone-fg: var(--status-warning-on-subtle); --tone-border: var(--status-warning-solid); --light: var(--light-status-attention); }
 .emcd-suggest--danger { --icon: var(--icon-danger); --tone-fg: var(--status-danger-on-subtle); --tone-border: var(--status-danger-solid); --light: var(--light-status-error); }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+.emcd-suggest__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-suggest__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

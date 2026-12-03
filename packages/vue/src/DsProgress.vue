@@ -2,7 +2,7 @@
 <script setup>
 import { computed } from 'vue';
 const props = defineProps({
-  size: { type: String, default: 's' },             // s — дорожка 4 | m — 8
+  size: { type: String, default: 'm' },             // s — дорожка 4 | m — 8
   tone: { type: String, default: 'accent' },        // accent | success | warning | danger
   mode: { type: String, default: 'determinate' },   // determinate | indeterminate
   label: String,

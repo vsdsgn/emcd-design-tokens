@@ -35,11 +35,20 @@ Vue: `import { DsButton } from '…/packages/vue/src'` → `<DsButton type="prim
 
 Новый компонент — добавить представительные props в `tests/code/ssr.mjs` (без них стенд падает).
 
+## 03.12 — всё умещается, размер по умолчанию M
+
+| Что | Изменение |
+|---|---|
+| Button | `size="xl"` снят (Figma 03.12): в коде старое значение рисуется как `l`; виджеты Authorization / Account и превью — на `l`; типы — `xs` · `s` · `m` · `l` |
+| Размер по умолчанию `m` | Chip, Status, Avatar, Avatar group, Progress, Segmented, List item, Promo card, Floating button, Empty state (React и Vue; было `s` / `xs` / `l`) — как Figma. Нужен прежний размер — передайте `size` явно |
+| Текст | подписи — одна строка с «…» (`white-space: nowrap; text-overflow: ellipsis`), описания — `-webkit-line-clamp` по контракту: поле — подпись 1, подсказка 2; Modal — заголовок 2 (Header=Coin — 1); Toast — 1 / 2; Suggest — 2 / 3; Tooltip — 3; Empty state — 2 / 3; Sheet — 2; Text block — 1 / 3; Menu item и List item — описание 2 (Transaction — 1); Key-value row — название 1 (было 2); Section header, Page header, Chart card, виджеты — подписи 1 |
+| Разметка | Tooltip — текст в `.emcd-tooltip__text`; Divider с подписью — `.emcd-divider__label`; Slider — `.emcd-slider__label-text` |
+
 ## Приведено к контрактам 17–19.11
 
 | Набор | Что изменилось |
 |---|---|
-| Button | `size`: + `xs` 24 (только Web, без min-width); `xl` — только App (главный CTA внизу экрана); поля и зазор иконка — подпись по замеру Figma 19.11: XS 4 / 2, S 6 / 4, M 12 / 4, L 12 / 4, XL 16 / 4; min-width 64; иконки цвета подписи; Text — без отступов, `action-primary-default` |
+| Button | `size`: + `xs` 24 (только Web, без min-width); `xl` снят 03.12 (→ `l`, главный CTA App); поля и зазор иконка — подпись по замеру Figma 19.11: XS 4 / 2, S 6 / 4, M 12 / 4, L 12 / 4; min-width 64; иконки цвета подписи; Text — без отступов, `action-primary-default` |
 | Icon button | `size`: `xs` · `s` · `m` · `l` (XL снят) |
 | Badge | Subtle · Neutral — `status-neutral-subtle` + обводка `border-subtle`, текст `text-secondary` |
 | Counter | квадрат `radius-sm`; Neutral — обводка `border-subtle`, цифра `text-secondary` |

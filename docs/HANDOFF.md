@@ -53,6 +53,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — код догнал Figma: Button XL снят, умолчание M, всё умещается
+- Button `size="xl"` снят из React / Vue / CSS / типов / Code Connect / превью / README; Authorization widget, Account widget, превью Modal — на `l`; старое `xl` в коде рисуется как `l`.
+- `size` по умолчанию `m` (React и Vue): Chip, Status, Avatar, Avatar group, Progress, Segmented, List item, Promo card, Floating button (Extended), Empty state; демо майнинга — Status явно `s`. Floating button `layout` по умолчанию остался `icon` (в Figma — Extended): Extended без подписи не бывает.
+- Всё умещается: CSS сверен с разделом «Длинный текст» контрактов — подписи одна строка «…», описания line-clamp (поле: подсказка 2; Modal 2, Coin — 1; Toast 1 / 2; Suggest 2 / 3; Tooltip 3; Empty state 2 / 3; Sheet 2; Text block 1 / 3; Menu item / List item описание 2, Transaction 1; Key-value row название 1). Разметка: `.emcd-tooltip__text`, `.emcd-divider__label`, `.emcd-slider__label-text`. Сводка — `packages/README.md`.
+- Проверка: `npm run test:code` — 0; превью Light / Dark и стенд длинного текста (16 наборов) — усечение на месте.
+
 ## 03.12 — размер по умолчанию M, Button XL → L по всем файлам
 - Умолчание Size=M у 18 наборов (Avatar, Badge, Chip, Code cell, Icon button, Marker, Progress, Segment, Status, Accordion, Avatar group, Selection group, Floating button, List item, Pagination, Promo card, Segmented, Empty state): умолчание Figma — левый верхний вариант (min y, затем x), поэтому переставлены полосы Size (M на место прежнего умолчания), без clone; экземпляры не тронуты. lint-lite `defaultNotM` — пусто.
 - Особые: Marker — умолчание Dot · Success · M (точка статуса; блок статусов поднят наверх), Floating button — Extended · M · Primary (у Icon только L), Empty state — M · Vertical (колонка M первой, ряд Vertical сверху).

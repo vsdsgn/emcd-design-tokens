@@ -6,7 +6,7 @@ import DsIcon from './DsIcon.vue';
 const props = defineProps({
   type: { type: String, default: 'primary' }, // primary | secondary | tertiary | link (Figma 30.11)
   tone: { type: String, default: 'default' }, // default | accent | danger
-  size: { type: String, default: 'm' },       // xs 24 (Web) | s | m | l | xl (только App: главный CTA внизу экрана)
+  size: { type: String, default: 'm' },       // xs 24 (Web) | s | m (по умолчанию) | l (App, главный CTA); xl снят 03.12 → l
   label: String,
   badge: String,                              // 22.11: состояние действия после подписи («Авто»)
   badgeIcon: { type: String, default: 'history' },
@@ -15,7 +15,7 @@ const props = defineProps({
   htmlType: { type: String, default: 'button' },
 });
 const TONES = { primary: [], secondary: ['accent', 'danger'], tertiary: [], link: ['danger'] }; // тон вне матрицы не применяется
-const cls = computed(() => ['emcd-btn', `emcd-btn--${TONES[props.type] ? props.type : 'primary'}`, (TONES[props.type] || []).includes(props.tone) && `emcd-btn--${props.tone}`, props.size !== 'm' && `emcd-btn--${props.size}`]);
+const cls = computed(() => ['emcd-btn', `emcd-btn--${TONES[props.type] ? props.type : 'primary'}`, (TONES[props.type] || []).includes(props.tone) && `emcd-btn--${props.tone}`, props.size !== 'm' && `emcd-btn--${props.size === 'xl' ? 'l' : props.size}`]);
 </script>
 <template>
   <button :type="htmlType" :class="cls" :disabled="disabled" :aria-busy="loading || undefined">

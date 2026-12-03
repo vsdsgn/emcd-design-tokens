@@ -8,3 +8,5 @@
 .emcd-section-header--s .emcd-section-header__text { gap: var(--space-2, 2px); }
 .emcd-section-header--s .emcd-section-header__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
 .emcd-section-header--l .emcd-section-header__title { font: 700 var(--type-heading-lg-size, 24px)/var(--type-heading-lg-line-height, 32px) var(--font-display, var(--font-sans)); letter-spacing: -0.01em; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-section-header__title, .emcd-section-header__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

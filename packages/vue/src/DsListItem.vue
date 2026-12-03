@@ -2,7 +2,7 @@
 <script setup>
 import { computed } from 'vue';
 const props = defineProps({
-  size: { type: String, default: 'l' },               // l — Web | m — Compact
+  size: { type: String, default: 'm' },               // l — Web | m — Compact
   content: { type: String, default: 'text-first' },
   label: String,
   description: String,

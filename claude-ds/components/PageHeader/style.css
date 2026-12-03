@@ -18,3 +18,5 @@
 .emcd-page-header--compact .emcd-page-header__actions { flex: none; flex-wrap: nowrap; }
 /* Compact: табы шире корня — горизонтальный скролл (по Tabs) */
 .emcd-page-header--compact .emcd-page-header__tabs { overflow-x: auto; scrollbar-width: none; }
+/* Всё умещается (03.12, BUILD-RULES; пределы строк — контракт, раздел «Длинный текст»): подписи — одна строка «…», описания — line-clamp. */
+:is(.emcd-page-header__title, .emcd-page-header__subtitle) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -14,9 +14,9 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   type?: 'primary' | 'secondary' | 'tertiary' | 'link';
   /** danger — разрушающее действие (только secondary и link); accent — только secondary. Тон вне матрицы не применяется. */
   tone?: 'default' | 'accent' | 'danger';
-  /** xs 24 — мелкие действия в шапке сайдбара и плотных панелях (только Web, без min-width); s 32 — таблицы, тулбары, фильтры; m 40 — Web по умолчанию;
-   *  l 48 — App и мобильный веб по умолчанию, футер Modal; xl 56 — только App: один главный CTA внизу экрана (на Web не используется). */
-  size?: 'xs' | 's' | 'm' | 'l' | 'xl';
+  /** xs 24 — мелкие действия в шапке сайдбара и плотных панелях (только Web, без min-width); s 32 — таблицы, тулбары, фильтры; m 40 — по умолчанию (Web);
+   *  l 48 — App и мобильный веб, главный CTA внизу экрана, футер Modal. XL 56 снят 03.12 → l. */
+  size?: 'xs' | 's' | 'm' | 'l';
   label?: ReactNode;
   /** Иконка слева — цвета подписи (currentColor); зазор до подписи 4 (XS — 2). */
   iconLeft?: ReactNode;
@@ -1695,7 +1695,7 @@ export interface AuthorizationWidgetProps {
   type?: AuthorizationWidgetType;
   defaultType?: AuthorizationWidgetType;
   onTypeChange?: (type: AuthorizationWidgetType, e?: unknown) => void;
-  /** Divider «Или» + Button Tertiary XL (вход через внешний сервис). Только Sign in и Registration. */
+  /** Divider «Или» + Button Tertiary L (вход через внешний сервис). Только Sign in и Registration. */
   showExternalLogin?: boolean;
   /** Button Text «Отправить письмо снова». Только Reset password. */
   showResend?: boolean;
