@@ -786,6 +786,12 @@
        "Skeleton"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Type": "Text",
+      "Network": "Off",
+      "State": "Default"
+     },
      "variants": 46,
      "full": 96,
      "props": [
@@ -928,13 +934,7 @@
        "sw:border/width/strong"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Type": "Text",
-      "Network": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -1543,17 +1543,11 @@
     }
    ],
    "boardMissing": [
-    "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
     "07",
     "08",
     "09",
-    "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -2766,6 +2760,10 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Type": "Bars",
+      "State": "Default"
+     },
      "variants": 28,
      "full": 40,
      "props": [],
@@ -2957,11 +2955,7 @@
        "o:chart/opacity/inactive"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Bars",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -3244,6 +3238,13 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
      "variants": 96,
      "full": 96,
      "props": [],
@@ -3268,18 +3269,10 @@
       ],
       "_Selection control": [
        "gap:space/12",
-       "gap:space/8",
        "maxw:size/field/max"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Status": "Off",
-      "Tone": "Default",
-      "Size": "M",
-      "Control position": "Start",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -4317,6 +4310,11 @@
        "Dotted"
       ]
      },
+     "defaultVariant": {
+      "Orientation": "Horizontal",
+      "Label": "Off",
+      "Style": "Solid"
+     },
      "variants": 6,
      "full": 8,
      "props": [
@@ -4361,12 +4359,7 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Orientation": "Horizontal",
-      "Label": "Off",
-      "Style": "Solid"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -6776,8 +6769,8 @@
      "inBoard": false,
      "axes": {
       "Size": [
-       "MD",
        "SM",
+       "MD",
        "LG"
       ],
       "Header": [
@@ -6792,6 +6785,11 @@
        "Horizontal",
        "None"
       ]
+     },
+     "defaultVariant": {
+      "Size": "MD",
+      "Header": "Title",
+      "Footer": "Single"
      },
      "variants": 48,
      "full": 48,
@@ -6959,12 +6957,7 @@
        "lineHeight:type/body/md/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "MD",
-      "Header": "Title",
-      "Footer": "Single"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -9362,6 +9355,13 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
      "variants": 64,
      "full": 64,
      "props": [],
@@ -9386,18 +9386,10 @@
       ],
       "_Selection control": [
        "gap:space/12",
-       "gap:space/8",
        "maxw:size/field/max"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Status": "Off",
-      "Tone": "Default",
-      "Size": "M",
-      "Control position": "Start",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -9459,6 +9451,10 @@
        "Disabled",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "Status": "Off",
+      "State": "Default"
      },
      "variants": 8,
      "full": 8,
@@ -9581,11 +9577,7 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Status": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -10674,6 +10666,12 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
      "variants": 28,
      "full": 36,
      "props": [
@@ -10767,13 +10765,7 @@
        "maxw:size/field/max"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Checkbox",
-      "Direction": "Vertical",
-      "Size": "M",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -11322,6 +11314,13 @@
        "M"
       ]
      },
+     "defaultVariant": {
+      "Type": "Single",
+      "Steps": "3",
+      "Labels": "On",
+      "State": "Default",
+      "Size": "M"
+     },
      "variants": 56,
      "full": 128,
      "props": [
@@ -11495,14 +11494,7 @@
        "w:icon/size/2xs"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Single",
-      "Steps": "3",
-      "Labels": "On",
-      "State": "Default",
-      "Size": "M"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -12033,17 +12025,10 @@
     }
    ],
    "boardMissing": [
-    "01",
-    "02",
-    "03",
     "04",
     "05",
-    "06",
-    "07",
     "08",
     "09",
-    "10",
-    "11",
     "12"
    ],
    "sets": [
@@ -13847,6 +13832,11 @@
        "Pressed"
       ]
      },
+     "defaultVariant": {
+      "Align": "Start",
+      "Sort": "None",
+      "State": "Default"
+     },
      "variants": 20,
      "full": 24,
      "props": [
@@ -13967,12 +13957,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Align": "Start",
-      "Sort": "None",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -14749,6 +14734,12 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     },
      "variants": 32,
      "full": 32,
      "props": [],
@@ -14773,17 +14764,10 @@
       ],
       "_Selection control": [
        "gap:space/12",
-       "gap:space/8",
        "maxw:size/field/max"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Status": "Off",
-      "Size": "M",
-      "Control position": "End",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -15214,10 +15198,8 @@
     }
    ],
    "boardMissing": [
-    "07",
-    "08",
-    "09",
-    "12"
+    "05",
+    "07"
    ],
    "sets": [
     {
@@ -15250,6 +15232,10 @@
        "Root",
        "Inner"
       ]
+     },
+     "defaultVariant": {
+      "Platform": "Mobile web",
+      "Level": "Root"
      },
      "variants": 4,
      "full": 4,
@@ -15362,11 +15348,7 @@
        "w:control/height/md"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Platform": "Mobile web",
-      "Level": "Root"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "_Top bar trigger",
@@ -15386,6 +15368,9 @@
        "Hover",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 3,
      "full": 3,
@@ -15458,10 +15443,7 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": false,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": false
     }
    ]
   },
@@ -16600,6 +16582,9 @@
        "Neutral"
       ]
      },
+     "defaultVariant": {
+      "Color": "Green"
+     },
      "variants": 3,
      "full": 3,
      "props": [],
@@ -16670,7 +16655,15 @@
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/md/line-height"
       ],
-      "We couldn't process": [
+      "amount": [
+       "f:text/inverse",
+       "f:text/on-accent",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/lg/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/lg/line-height"
+      ],
+      "currency": [
        "f:text/inverse",
        "f:text/on-accent",
        "fontFamily:font/family/display",
@@ -16714,6 +16707,13 @@
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/lg/line-height"
       ],
+      "We couldn't process": [
+       "f:text/on-accent",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/lg/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/lg/line-height"
+      ],
       "Хорошо, я попробую позже": [
        "f:surface/level-0",
        "fontFamily:font/family/text",
@@ -16722,10 +16722,7 @@
        "lineHeight:type/label/lg/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Color": "Green"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "Status screen · Fullscreen · Details",
@@ -16746,6 +16743,9 @@
        "warning",
        "waiting"
       ]
+     },
+     "defaultVariant": {
+      "Status": "success"
      },
      "variants": 4,
      "full": 4,
@@ -16901,10 +16901,7 @@
        "f:border/subtle"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Status": "success"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -17574,6 +17571,9 @@
        "Mining"
       ]
      },
+     "defaultVariant": {
+      "Type": "Main"
+     },
      "variants": 3,
      "full": 3,
      "props": [
@@ -17787,10 +17787,7 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Main"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -18555,6 +18552,9 @@
        "Reset password"
       ]
      },
+     "defaultVariant": {
+      "Type": "Sign in"
+     },
      "variants": 3,
      "full": 3,
      "props": [
@@ -18694,10 +18694,7 @@
        "r:radius/control-xs"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Sign in"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -18766,6 +18763,18 @@
        "type": "BOOLEAN",
        "def": true,
        "bound": 1
+      },
+      {
+       "name": "Show more",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 1
+      },
+      {
+       "name": "More",
+       "type": "TEXT",
+       "def": "+2",
+       "bound": 1
       }
      ],
      "nested": {
@@ -18790,6 +18799,7 @@
       "(root)": [
        "f:surface/level-1",
        "gap2:space/8",
+       "gap:space/20",
        "minw:size/card/min",
        "p:space/16",
        "p:space/20",
@@ -18832,6 +18842,13 @@
       "status · Выкл": [
        "gap:space/6",
        "maxw:size/legend-item/max"
+      ],
+      "more": [
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ]
      },
      "statusFirstLine": true
@@ -19178,6 +19195,12 @@
        "Skeleton"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Label position": "On border",
+      "Lines": "Single",
+      "State": "Default"
+     },
      "nested": [
       "Progress circle",
       "_Focus ring",
@@ -19241,13 +19264,7 @@
       "type/label/md/size",
       "type/label/sm/line-height",
       "type/label/sm/size"
-     ],
-     "defaultVariant": {
-      "Size": "M",
-      "Label position": "On border",
-      "Lines": "Single",
-      "State": "Default"
-     }
+     ]
     }
    ]
   },
@@ -19279,16 +19296,16 @@
        "Pressed"
       ]
      },
+     "defaultVariant": {
+      "State": "Hover"
+     },
      "nested": [],
      "tokens": [
       "radius/control",
       "state/hover",
       "state/layer",
       "state/pressed"
-     ],
-     "defaultVariant": {
-      "State": "Hover"
-     }
+     ]
     },
     {
      "name": "_Hit area",
@@ -19341,6 +19358,11 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Status": "Off",
+      "Tone": "Default",
+      "State": "Default"
+     },
      "nested": [
       "_Focus ring",
       "_State layer"
@@ -19363,12 +19385,7 @@
       "state/hover",
       "state/layer",
       "state/pressed"
-     ],
-     "defaultVariant": {
-      "Status": "Off",
-      "Tone": "Default",
-      "State": "Default"
-     }
+     ]
     },
     {
      "name": "_Radio control",
@@ -19390,6 +19407,11 @@
        "Pressed",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Status": "Off",
+      "Tone": "Default",
+      "State": "Default"
      },
      "nested": [
       "_Focus ring",
@@ -19414,12 +19436,7 @@
       "state/hover",
       "state/layer",
       "state/pressed"
-     ],
-     "defaultVariant": {
-      "Status": "Off",
-      "Tone": "Default",
-      "State": "Default"
-     }
+     ]
     },
     {
      "name": "_Toggle control",
@@ -19441,6 +19458,11 @@
        "Pressed",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Status": "Off",
+      "Size": "M",
+      "State": "Default"
      },
      "nested": [
       "_Focus ring",
@@ -19464,12 +19486,7 @@
       "state/hover",
       "state/layer",
       "state/pressed"
-     ],
-     "defaultVariant": {
-      "Status": "Off",
-      "Size": "M",
-      "State": "Default"
-     }
+     ]
     },
     {
      "name": "_Selection control",
@@ -19493,6 +19510,12 @@
        "Default",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Type": "Box",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
      },
      "nested": [
       "Badge",
@@ -19532,13 +19555,7 @@
       "type/label/md/size",
       "type/label/sm/line-height",
       "type/label/sm/size"
-     ],
-     "defaultVariant": {
-      "Type": "Box",
-      "Size": "M",
-      "Control position": "End",
-      "State": "Default"
-     }
+     ]
     }
    ]
   },
@@ -19574,6 +19591,12 @@
        "Pressed",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Type": "Menu",
+      "Size": "M",
+      "Content": "Text first",
+      "State": "Default"
      },
      "nested": [
       "_Checkbox control",
@@ -19634,13 +19657,7 @@
       "type/label/md/size",
       "type/label/sm/line-height",
       "type/label/sm/size"
-     ],
-     "defaultVariant": {
-      "Type": "Menu",
-      "Size": "M",
-      "Content": "Text first",
-      "State": "Default"
-     }
+     ]
     }
    ]
   },
@@ -19662,6 +19679,9 @@
        "Sheet"
       ]
      },
+     "defaultVariant": {
+      "Kind": "Tooltip"
+     },
      "nested": [],
      "tokens": [
       "material/thick/blur",
@@ -19672,10 +19692,7 @@
       "shadow/key",
       "surface/level-1",
       "surface/raised"
-     ],
-     "defaultVariant": {
-      "Kind": "Tooltip"
-     }
+     ]
     }
    ]
   }

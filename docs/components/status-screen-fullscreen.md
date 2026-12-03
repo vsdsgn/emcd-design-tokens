@@ -15,7 +15,7 @@
 - Правило выбора варианта: не описано — заполнить при переводе в beta.
 
 ## 3. Anatomy
-- Слои с токенами: `20 July 2018 18:25 Copy`, `Something went wrong`, `Text`, `We couldn't process`, `Vector`, `Button`, `Отлично`, `Посмотреть в истории`, `Обменять еще`, `Все детали в истории`, `Хорошо, я попробую позже`.
+- Слои с токенами: `20 July 2018 18:25 Copy`, `Something went wrong`, `Text`, `amount`, `currency`, `Vector`, `Button`, `Отлично`, `Посмотреть в истории`, `Обменять еще`, `Все детали в истории`, `We couldn't process`, `Хорошо, я попробую позже`.
 - Служебные слои (вариантов из 3): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -49,13 +49,15 @@
 - `20 July 2018 18:25 Copy`: заливка / цвет `text/inverse`, `text/on-accent`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `Something went wrong`: заливка / цвет `text/inverse`, `text/on-accent`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`.
 - `Text`: заливка / цвет `text/inverse`, `text/on-accent`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `We couldn't process`: заливка / цвет `text/inverse`, `text/on-accent`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
+- `amount`: заливка / цвет `text/inverse`, `text/on-accent`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
+- `currency`: заливка / цвет `text/inverse`, `text/on-accent`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
 - `Vector`: обводка `border/subtle`, `icon/primary`.
 - `Button`: заливка / цвет `surface/level-0`, `text/primary`.
 - `Отлично`: заливка / цвет `surface/level-0`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `Посмотреть в истории`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `Обменять еще`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - `Все детали в истории`: заливка / цвет `surface/level-0`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `We couldn't process`: заливка / цвет `text/on-accent`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
 - `Хорошо, я попробую позже`: заливка / цвет `surface/level-0`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - Значений без переменной: 187 (напр. `(root):f=#4db051`, `(root):w=375`, `(root):h=812`, `Frame 2085653597:p=40`).
 

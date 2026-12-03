@@ -44,7 +44,7 @@
 
 ## 6. Content / slots
 - Label — что включается («Автовывод»), а не действие («Включить автовывод»).
-- Длинный текст (03.12): ширина — по содержимому до 480 (`size/field/max`): корень и вложенный `_Selection control` HUG, длинная подпись занимает до 480 и дальше «…» (предел подписи = 480 − контрол − зазор: Box M 448, S 452; Toggle M 420, S 432), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2) той же ширины, дальше «…». В колонке фиксированной ширины (Selection group Vertical) экземпляр FILL, слои `_Selection control` → `text` → `label row` FILL — подпись усекается по колонке. Текст 200 % и языки — те же пределы строк.
+- Длинный текст (03.12): ширина — по содержимому до 480 (`size/field/max`): корень и вложенный `_Selection control` HUG, длинная подпись занимает до 480 и дальше «…» (предел подписи = 480 − контрол − зазор `space/12` у обоих размеров: Box 448, Toggle M 420, S 428; Start и End дают одну ширину, волна 8, 03.12), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2) той же ширины, дальше «…». В колонке фиксированной ширины (Selection group Vertical) экземпляр FILL, слои `_Selection control` → `text` → `label row` FILL — подпись усекается по колонке. Текст 200 % и языки — те же пределы строк.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Ползунок в On — у конца строки.
 
 ## 7. Events
@@ -62,7 +62,7 @@
 
 ## 10. Tokens
 - `корень`: maxw `size/field/max`.
-- `_Selection control`: интервал `space/12`, `space/8`; maxw `size/field/max`.
+- `_Selection control`: интервал `space/12`; maxw `size/field/max`.
 - Min / max корня: maxWidth 480 size/field/max.
 
 ## 11. Platforms

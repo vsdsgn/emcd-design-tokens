@@ -15,7 +15,7 @@
 - Правило выбора варианта: не описано — заполнить при переводе в beta.
 
 ## 3. Anatomy
-- Слои с токенами: `total`, `label`, `value`, `statuses`, `status · Сбой`, `status · Риск`, `status · Норма`, `status · Выкл`.
+- Слои с токенами: `total`, `label`, `value`, `statuses`, `status · Сбой`, `status · Риск`, `status · Норма`, `status · Выкл`, `more`.
 - Вложено: `Legend item` ×4.
 - Служебные слои (вариантов из 1): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
@@ -32,10 +32,12 @@
 | Label | текст | «Всего устройств» | 1 из 1 |
 | Total | текст | «120» | 1 из 1 |
 | Show statuses | булево | вкл | 1 из 1 |
+| Show more | булево | выкл | 1 из 1 |
+| More | текст | «+2» | 1 из 1 |
 
 ## 6. Content / slots
-- Label — одна строка, «…»; Total — число, не усекается (03.12)
-- при нехватке ширины группа статусов переходит строкой ниже (wrap, зазор `space/8`)
+- Label — одна строка, ≤ 120, «…»; Total — число, не усекается (03.12)
+- строка не переносится (03.12): группа статусов в одну строку, что не помещается — прячется в «+N» (свойства Show more и More), полный список — по нажатию / в Tooltip
 - min ширины — `size/card/min` 280
 
 ## 7. Events
@@ -48,7 +50,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; gap2 `space/8`; мин. ширина `size/card/min`; отступы `space/16`, `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; gap2 `space/8`; интервал `space/20`; мин. ширина `size/card/min`; отступы `space/16`, `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `total`: интервал `space/8`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
@@ -57,6 +59,7 @@
 - `status · Риск`: интервал `space/6`; maxw `size/legend-item/max`.
 - `status · Норма`: интервал `space/6`; maxw `size/legend-item/max`.
 - `status · Выкл`: интервал `space/6`; maxw `size/legend-item/max`.
+- `more`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 2 (напр. `(root):w=1096`, `(root):h=53`).
 
@@ -72,7 +75,7 @@
 Код в репо: React `packages/react/src/index.js` (`TableSummaryBar`), Vue `packages/vue/src/DsTableSummaryBar.vue`, CSS `claude-ds/components/TableSummaryBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTableSummaryBar>`; Flutter: `DsTableSummaryBar`.
-- Props: `label`: string или слот; `total`: string или слот; `showStatuses`: boolean = true.
+- Props: `label`: string или слот; `total`: string или слот; `showStatuses`: boolean = true; `showMore`: boolean = false; `more`: string или слот.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

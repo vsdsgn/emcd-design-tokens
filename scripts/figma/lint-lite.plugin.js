@@ -5,13 +5,14 @@
 // Исключение (03.12): усечение текста — базы (_*) проверяются, во вложенных экземплярах ловятся переопределения, снявшие усечение или поднявшие предел строк.
 // 03.12 (волна 7): запуск пачками страниц — ARGS = { pages: ['id', …] } (без ARGS — все страницы); пачки гнать последовательно, по одному use_figma: параллельные вызовы видят неполное содержимое экземпляров (См. docs/LESSONS.md#l-069).
 // noTruncateNested — и ширина: текст во вложенном экземпляре с другим layoutSizingHorizontal, чем в главном (FILL ↔ HUG) — переопределение размера; noWidthLimit — ENDING у текста HUG (WIDTH_AND_HEIGHT) без maxWidth не усекает никогда.
+// 03.12 (волна 8): скрытые слои читаются (усечение, предел строк, maxWidth; размеры у скрытых не судим — L-067); во вложенных — и maxWidth (расхождение = устаревшая копия главного); числа с minWidth не считаются noWidthLimit; счётчики seen.own / ownHidden / nested / nestedHidden.
 figma.skipInvisibleInstanceChildren = false;
 const ONLY = (typeof ARGS !== 'undefined' && ARGS && ARGS.pages) ? new Set(ARGS.pages) : null;
 const SKIP = /^(🗄|🧪|🔍|⚑|📖|📋|📐|---|━━)/u;
 const DEF = /^(Frame|Group|Rectangle|Ellipse|Vector|Line|Union|Subtract|Polygon|Text|Instance|Component)( \d+)?$/;
 // 30.11 (См. docs/LESSONS.md#l-044): мёртвые слои, оборванные описания, ссылки на слитые компоненты, цвет в Disabled.
 const MERGED = /Coin stack|Select compact|\bAmount\b(?! input)|— Coin\b|Counter\b/;
-const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {}, foreignVars: {}, foreignStyles: {}, noTruncate: {}, noTruncateNested: {}, noWidthLimit: {}, defaultNotM: [], seen: { pages: 0, own: 0, nested: 0, nestedByPage: {} } };
+const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {}, foreignVars: {}, foreignStyles: {}, noTruncate: {}, noTruncateNested: {}, noWidthLimit: {}, defaultNotM: [], seen: { pages: 0, own: 0, ownHidden: 0, nested: 0, nestedHidden: 0, nestedByPage: {} } };
 // 01.12 (См. docs/LESSONS.md#l-052): после переноса из legacy не должно остаться переменных чужих коллекций (Basic size, Color…) и текстовых стилей не DS; страница «Платформа» — системные значения без привязок.
 const DSC = new Set(['Theme', 'Brand', 'Platform', 'Viewport', 'Style', 'Primitives · Scale', 'Primitives · Color', 'Surface context']);
 const VCOL = {}; const vcol = async (id) => { if (!(id in VCOL)) { const v = await figma.variables.getVariableByIdAsync(id); const c = v && await figma.variables.getVariableCollectionByIdAsync(v.variableCollectionId); VCOL[id] = c ? c.name : ''; } return VCOL[id]; };
@@ -52,14 +53,22 @@ for (const p of figma.root.children) {
       // обход по вариантам через findAll: findAllWithCriteria на наборе до загрузки экземпляров видит не все вложенные тексты (03.12, проверено на Checkbox: 1 из 96)
       let nw = 0;
       for (const v of (c.type === 'COMPONENT_SET' ? c.children : [c])) for (const n of v.findAll((x) => x.type === 'TEXT')) {
+        // 03.12 (волна 8): скрытые слои тоже читаются — усечение, предел строк и maxWidth; размеры (FILL / HUG) у скрытых не судим: чтение даёт FIXED (См. docs/LESSONS.md#l-067)
         let hid = false; for (let q = n; q && q !== v; q = q.parent) if (q.visible === false) { hid = true; break; }
-        if (hid) continue;
-        if (own(n)) { res.seen.own++; if (n.textTruncation !== 'ENDING' || (n.maxLines == null && n.layoutSizingVertical === 'FILL')) nt++; else if (n.textAutoResize === 'WIDTH_AND_HEIGHT' && n.maxWidth == null) nw++; continue; }
-        res.seen.nested++; pageNested++;
+        if (own(n)) {
+          if (hid) { res.seen.ownHidden++; if (n.textTruncation !== 'ENDING') nt++; continue; }
+          res.seen.own++; if (n.textTruncation !== 'ENDING' || (n.maxLines == null && n.layoutSizingVertical === 'FILL')) nt++;
+          // числа и суммы не усекаются, но держат minWidth — это не «нет предела» (BUILD-RULES «Всё умещается»)
+          else if (n.textAutoResize === 'WIDTH_AND_HEIGHT' && n.maxWidth == null && n.minWidth == null) nw++;
+          continue;
+        }
+        if (hid) res.seen.nestedHidden++; else res.seen.nested++; pageNested++;
         const sid = n.id.split(';').pop(); if (!(sid in SRC)) SRC[sid] = await figma.getNodeByIdAsync(sid); const src = SRC[sid];
         if (!src || src.type !== 'TEXT') continue;
-        if ((src.textTruncation === 'ENDING' && n.textTruncation !== 'ENDING') || (src.maxLines != null && (n.maxLines == null || n.maxLines > src.maxLines))) nested.push(`${n.parent.name}/${n.name}: ${n.textTruncation}·${n.maxLines} (в главном ${src.textTruncation}·${src.maxLines})`);
-        else if (src.visible !== false && src.layoutSizingHorizontal !== n.layoutSizingHorizontal) nested.push(`${n.parent.name}/${n.name}: ширина ${n.layoutSizingHorizontal} (в главном ${src.layoutSizingHorizontal})`);
+        if ((src.textTruncation === 'ENDING' && n.textTruncation !== 'ENDING') || (src.maxLines != null && (n.maxLines == null || n.maxLines > src.maxLines))) nested.push(`${n.parent.name}/${n.name}${hid ? ' (скрыт)' : ''}: ${n.textTruncation}·${n.maxLines} (в главном ${src.textTruncation}·${src.maxLines})`);
+        // maxWidth в экземпляре переопределить нельзя: расхождение = экземпляр устаревшей (удалённой / библиотечной) копии главного компонента
+        else if ((src.maxWidth || null) !== (n.maxWidth || null)) nested.push(`${n.parent.name}/${n.name}${hid ? ' (скрыт)' : ''}: maxWidth ${n.maxWidth} (в главном ${src.maxWidth})`);
+        else if (!hid && src.visible !== false && src.layoutSizingHorizontal !== n.layoutSizingHorizontal) nested.push(`${n.parent.name}/${n.name}: ширина ${n.layoutSizingHorizontal} (в главном ${src.layoutSizingHorizontal})`);
       }
       if (nt) res.noTruncate[c.name] = nt; if (nw) res.noWidthLimit[c.name] = nw;
       if (nested.length) res.noTruncateNested[c.name] = `${nested.length}: ` + [...new Set(nested)].slice(0, 4).join('; ');

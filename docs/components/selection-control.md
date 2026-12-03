@@ -73,7 +73,7 @@
 
 ## 6. Content / slots
 - Подпись обязательна — одна строка, «…»; описание — до 2 строк, «…» (03.12, всё умещается; полный текст — `title` / Tooltip). Контрол — у строки подписи.
-- Ширина: по содержимому, max `size/field/max` (480): `text` и `label row` HUG, `maxWidth` подписи и описания = 480 − контрол − зазор (Box M 448 · S 452, Toggle M 420 · S 432; волна 7, 03.12). В колонке фиксированной ширины (Selection group Vertical) — `text` и `label row` FILL, подпись усекается по колонке.
+- Ширина: по содержимому, max `size/field/max` (480): `text` и `label row` HUG, `maxWidth` подписи и описания = 480 − контрол − зазор (зазор контрол ↔ текст — `space/12` у M и S; Box 448, Toggle M 420 · S 428; у Control position=End зазор — правый отступ `text` `space/12`, `maxWidth` у `text` = предел подписи + 12, у `label row` и подписи — предел; Start и End дают одну ширину корня; волна 8, 03.12). В колонке фиксированной ширины (Selection group Vertical) — `text` и `label row` FILL, подпись усекается по колонке.
 - По умолчанию: Checkbox и Radio — Control position = Start, Toggle — End. В одной группе — одинаково.
 - Языки (de, ar, hi, th, ja, kk): те же пределы — подпись 1 строка, описание 2, дальше «…»; контрол не смещается.
 
