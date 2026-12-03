@@ -24,8 +24,8 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1954,
-  "incompleteMatrix": 27,
+  "variants": 1960,
+  "incompleteMatrix": 28,
   "propsNotBoundEverywhere": 24,
   "rawMinMax": 2,
   "withRawValues": 105,
@@ -15454,7 +15454,7 @@
    "boards": [
     {
      "name": "Transaction — борда · шаблон v3",
-     "id": "2831:16237",
+     "id": "2987:4794",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -15481,19 +15481,26 @@
      "id": "172:832",
      "type": "SET",
      "status": "beta",
-     "descLen": 1512,
+     "descLen": 1809,
      "descHeads": [
       "Status:",
       "Level:",
+      "Content (03.",
+      "Icon:",
+      "Когда использовать:",
       "Когда нет:",
       "State:",
       "A11y:",
-      "Когда использовать:",
       "Правила:",
       "Layout (01."
      ],
      "inBoard": false,
      "axes": {
+      "Content": [
+       "Accrual",
+       "Payout",
+       "Wallet"
+      ],
       "Type": [
        "Withdrawal",
        "Deposit",
@@ -15515,11 +15522,18 @@
        "Card"
       ]
      },
-     "variants": 72,
-     "full": 72,
+     "defaultVariant": {
+      "Content": "Accrual",
+      "Type": "Reward",
+      "Status": "Completed",
+      "State": "Default",
+      "Layout": "Row"
+     },
+     "variants": 78,
+     "full": 216,
      "props": [],
      "nested": {
-      "_List row": 36,
+      "_List row": 42,
       "Badge": 36,
       "Avatar": 36
      },
@@ -15533,7 +15547,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 168,
+     "rawCount": 174,
      "raw": [
       "(root):w=400",
       "(root):w=343",
@@ -15611,13 +15625,7 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Withdrawal",
-      "Status": "Completed",
-      "State": "Default",
-      "Layout": "Row"
-     }
+     "statusFirstLine": true
     }
    ]
   },

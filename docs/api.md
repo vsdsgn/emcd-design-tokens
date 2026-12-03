@@ -1301,10 +1301,11 @@ Props нет.
 
 виджет · beta · Vue `<DsTransaction>` · Flutter `DsTransaction` · контракт `docs/components/transaction.md`
 
-Строка операции в истории: вывод, пополнение, начисление, обмен. Нажимается целиком — открывает детали.
+Строка операции в истории — только Compact (App, mobile web): начисление и выплата майнинга, операция кошелька. Нажимается целиком — открывает детали в Sheet.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
+| `content` | accrual \| payout \| wallet | по правилу контракта | ось Content |
 | `type` | withdrawal \| deposit \| reward \| exchange | по правилу контракта | ось Type |
 | `status` | completed \| pending \| failed | по правилу контракта | ось Status |
 | `layout` | row \| card | по правилу контракта | ось Layout |

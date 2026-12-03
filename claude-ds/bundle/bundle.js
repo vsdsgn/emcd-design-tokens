@@ -614,7 +614,11 @@ const TX_TYPE = { withdrawal: [I.arrowUp, 'Вывод'], deposit: [I.arrowDown, 
 const TX_STATUS = { completed: ['success', 'Выполнено'], pending: ['warning', 'В обработке'], failed: ['danger', 'Отклонено'] };
 /** Transaction — операция в истории; нажимается вся строка / карточка (детали). layout: row — строка списка (Web, история); card — карточка App (date, asset, coin, value, ticker, label). Знак суммы — по Type и Status: «−» вывод, «+» пополнение и начисление; обмен и Failed — без знака.
  *  Completed (19.11) — статус не показываем: справа сумма и фиат «≈ $…» (fiat); Status — только у незавершённых (pending, failed). */
-function Transaction({ layout = 'row', type = 'withdrawal', status = 'completed', label, description, date, asset, coin = 'btc', value, ticker, fiat, statusLabel, showLeading = true, href, onClick, className, ...rest }) {
+function Transaction({ layout = 'row', content, type = 'withdrawal', status = 'completed', label, description, date, asset, coin = 'btc', value, ticker, fiat, statusLabel, showLeading = true, explorerHref, explorerLabel = 'В Explorer', onExplorer, href, onClick, className, ...rest }) {
+  // 03.12 (P2, шаг 5): content — строка основного майнинга 1:1 (Figma Content): accrual — тип / дата · «+сумма» / «≈ фиат»; payout — получатель / дата · сумма / Link «В Explorer»; wallet — прежняя строка (Type × Status).
+  // Без content — прежний вид (Wallet); умолчание content="accrual" и showLeading=false — в следующем major (NM-12). См. docs/LESSONS.md#l-081
+  pendingDefault('Transaction', arguments[0], 'content', 'wallet', 'accrual');
+  if (content === 'accrual' || content === 'payout') return TxMining({ content, label, description, coin, value, ticker, fiat, showLeading: arguments[0].showLeading ?? false, explorerHref, explorerLabel, onExplorer, href, onClick, className, rest });
   const [icon, word] = TX_TYPE[type] || TX_TYPE.withdrawal;
   const [tone, stWord] = TX_STATUS[status] || TX_STATUS.completed;
   const sign = status === 'failed' || type === 'exchange' ? 'none' : type === 'withdrawal' ? 'negative' : 'positive';
@@ -633,6 +637,22 @@ function Transaction({ layout = 'row', type = 'withdrawal', status = 'completed'
     leading: showLeading ? h('span', { className: 'emcd-tx__icon' }, icon()) : undefined,
     trailing: status === 'completed' ? h(Amount, { size: 'm', sign, value, ticker, fiat, showFiat: fiat != null, align: 'end' })
       : [h(Amount, { key: 'a', size: 'm', sign, value, ticker, showFiat: false, align: 'end' }), h(Status, { key: 's', size: 's', tone, label: statusLabel ?? stWord })], ...rest });
+}
+
+// Transaction · Content Accrual | Payout (03.12): _List row M; Icon (Coin XL 40) — showLeading, по умолчанию выкл.; Status у начислений и выплат не показываем. Детали — Sheet из Key-value row по нажатию на строку.
+function TxMining({ content, label, description, coin, value, ticker, fiat, showLeading, explorerHref, explorerLabel, onExplorer, href, onClick, className, rest }) {
+  const payout = content === 'payout';
+  const link = payout && (explorerHref || onExplorer) ? h('a', { key: 'x', href: explorerHref, target: explorerHref ? '_blank' : undefined, rel: explorerHref ? 'noopener noreferrer' : undefined,
+    className: 'emcd-btn emcd-btn--link emcd-btn--s emcd-tx__explorer', onClick: (e) => { e.stopPropagation(); if (onExplorer) onExplorer(e); } }, h('span', null, explorerLabel), h(Icon, { name: 'arrow-new-tab', size: 'sm' })) : null;
+  // Строка со ссылкой внутри — не <button>: строка div role="button", ссылка — отдельная цель (без вложенных интерактивных элементов)
+  const nested = !!link && !href;
+  const keys = nested && onClick ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick(e); } } : undefined;
+  return h(ListItem, { size: 'm', label: label ?? (payout ? 'Выплата' : 'Начисление'), description, href, as: nested ? 'div' : undefined,
+    role: nested ? 'button' : undefined, tabIndex: nested ? 0 : undefined, onKeyDown: keys,
+    onClick: onClick ?? (href ? undefined : () => {}),
+    className: cx('emcd-tx', 'emcd-tx--' + content, nested && 'emcd-list-item--interactive', className),
+    leading: showLeading ? h(Coin, { coin, size: 'xl' }) : undefined,
+    trailing: [h(Amount, { key: 'a', size: 'm', sign: payout ? 'none' : 'positive', value, ticker, fiat: payout ? undefined : fiat, showFiat: !payout && fiat != null, align: 'end' }), link], ...rest });
 }
 
 const MenuCtx = React.createContext({ size: 'm', role: 'menu' });

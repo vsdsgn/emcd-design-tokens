@@ -2,7 +2,9 @@
 
 Строка операции в истории: вывод, пополнение, начисление, обмен. Нажимается целиком — открывает детали.
 
-**Оси (как в Figma «🟡 Transaction»):** Type Withdrawal · Deposit · Reward · Exchange × Status Completed · Pending · Failed × State Default · Hover · Pressed (36 вариантов; база `_List row`, Size M, высота 64).
+**Content (03.12, как в Figma; только Compact — App, mobile web):** `content="accrual"` — начисление майнинга: тип («PPLNS начисление») / дата · «+сумма тикер» / «≈ $»; `content="payout"` — выплата: получатель («Кошелек EMCD») / дата · сумма без знака / Link S «В Explorer ↗» (`explorerHref`, `explorerLabel`; ссылка — отдельная цель, строка тогда `div role="button"`); `content="wallet"` — строка операции кошелька ниже. У Accrual / Payout иконки и Status нет по умолчанию (`showLeading` — монета Coin 40). Без `content` — прежний вид (Wallet); умолчание `accrual` — в следующем major (NM-12). Детали — Sheet из Key-value row по нажатию на строку. На Web — Table row.
+
+**Оси Wallet (как в Figma «🟡 Transaction», Content=Wallet):** Type Withdrawal · Deposit · Reward · Exchange × Status Completed · Pending · Failed × State Default · Hover · Pressed (36 вариантов; база `_List row`, Size M, высота 64).
 
 **Когда какой:** Withdrawal — вывод (стрелка вверх); Deposit — пополнение (стрелка вниз); Reward — начисление за майнинг (молния); Exchange — обмен (две стрелки). Completed (19.11) — Status не показываем: справа сумма и фиат «≈ $…» (`fiat`), как в App «История»; Status — только у незавершённых: Pending — «В обработке» (warning); Failed — «Отклонено» (danger).
 
@@ -16,4 +18,4 @@
 
 **Доступность:** строка — `<button>` (или `<a>`) целиком; статус — точкой и словом.
 
-Классы: карточка — `emcd-tx-card`, `__top`, `__date`, `__main`, `__asset`, `__amount`, `__value`, `__ticker`, `__title`; строка — `emcd-list-item emcd-list-item--m emcd-list-item--interactive emcd-tx emcd-tx--{withdrawal|deposit|reward|exchange} emcd-tx--{completed|pending|failed}`; плашка `emcd-tx__icon`; в Trailing — Amount и Status.
+Классы: карточка — `emcd-tx-card`, `__top`, `__date`, `__main`, `__asset`, `__amount`, `__value`, `__ticker`, `__title`; строка — `emcd-list-item emcd-list-item--m emcd-list-item--interactive emcd-tx emcd-tx--{withdrawal|deposit|reward|exchange} emcd-tx--{completed|pending|failed}`; майнинг — `emcd-tx emcd-tx--{accrual|payout}`, ссылка `emcd-tx__explorer`; плашка `emcd-tx__icon`; в Trailing — Amount и Status.

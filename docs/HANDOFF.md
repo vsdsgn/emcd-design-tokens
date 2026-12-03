@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — Transaction по решению 03.12 (P2, шаг 5)
+- Figma: набор `Transaction` (`172:832`, ключ прежний) — новая ось Content Accrual · Payout · Wallet, 78 вариантов: прежние 72 = Wallet, новые Accrual / Payout × State — 1:1 App «История → Начисления / Выплаты» (Link S «В Explorer», без иконки и статуса); по умолчанию Content=Accrual. Булевы набора Show icon / Show status невозможны (Figma не привязывает свойство набора к слоям вложенной базы и её слотов) — Icon = Show leading открытого `_List row`, Status = ось Status. Борда v3 `2987:4794`, стенд 560 в 12 дописан руками (Payout, Wallet Pending). Ворота: lint-lite noTruncate / noTruncateNested / defaultNotM 0, noWidthLimit 108 (прежние, вне волн — OPEN-QUESTIONS); симметрия 26 групп / 78 вариантов — расхождение только слой `state layer` базы в Hover / Pressed (по оси State базы); `contracts:check`, api-diff — 0 ломающих.
+- Код: `content`, `explorerHref`, `explorerLabel`, `onExplorer` только добавлены; без `content` — прежний вид (Wallet); умолчания — NM-12. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).
+- Дальше по плану P2: Profile block, Fleet summary / Table summary bar, Stacked bar deprecated.
+
 ## 03.12 — Account widget по решению 03.12 (P2, шаг 4)
 - Figma: набор `Account widget` (`2741:2791`, ключ прежний) — Type Main | Trading | Mining × Layout Compact | Web, 6 вариантов; Compact — прежние узлы, Web — 1:1 Web App «Все счета» (кнопки справа, подсчета полосой с отводом). Show sub-balances / Show pending; Mining без действий; pool без кошелька — Stat strip «Майнинг счет» + «Вывести», не этот виджет. Борда v3 `2978:7072`, стенд 560 в 12 дописан руками. Ворота: lint-lite 0, симметрия 6/6 (68 путей), свойства 7 × 6/6, `contracts:check` и api-diff — 0 ломающих.
 - Код: новые props только добавлены; без `layout` — прежний вид (Compact); `showChanges` по умолчанию — NM-11. Claude DS — README / preview / style в репо, артефакт не синхронизирован («обнови Claude DS»).

@@ -612,6 +612,14 @@ export interface ListItemProps {
 }
 
 export interface TransactionProps {
+  /** 03.12: строка основного майнинга (Figma Content). accrual — тип / дата · «+сумма» / «≈ фиат»; payout — получатель / дата · сумма / Link «В Explorer»; wallet — прежняя строка (Type × Status). Без content — прежний вид (wallet); умолчание accrual — в следующем major (NM-12). */
+  content?: 'accrual' | 'payout' | 'wallet';
+  /** payout: адрес транзакции в обозревателе — Link «В Explorer» (новая вкладка). */
+  explorerHref?: string;
+  /** payout: подпись ссылки. По умолчанию «В Explorer». */
+  explorerLabel?: ReactNode;
+  /** payout: нажатие на «В Explorer» (не открывает детали строки). */
+  onExplorer?: (e: unknown) => void;
   /** row — строка списка (Web, история; по умолчанию); card — карточка App (01.12, legacy txn-card-history): дата + Badge статуса, монета + asset + сумма, label снизу. */
   layout?: 'row' | 'card';
   /** card: дата и время сверху («03.07.2025 15:01:38»); без date — description. */
@@ -626,7 +634,7 @@ export interface TransactionProps {
   status?: 'completed' | 'pending' | 'failed';
   /** Действие + монета: «Вывод BTC», «Обмен BTC → USDT». */
   label?: ReactNode;
-  /** false — без плашки типа (история начислений App, 17.11). По умолчанию true. */
+  /** false — без плашки типа (история начислений App, 17.11). По умолчанию true; при content accrual / payout — false (Figma Show leading = Off), иконка — Coin 40. */
   showLeading?: boolean;
   /** Дата. */
   description?: ReactNode;
