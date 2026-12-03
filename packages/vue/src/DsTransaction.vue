@@ -33,10 +33,13 @@ const mining = computed(() => props.content === 'accrual' || props.content === '
 const raw = getCurrentInstance()?.vnode.props || {};
 const leadSet = 'showLeading' in raw || 'show-leading' in raw;
 const lead = computed(() => (mining.value && !leadSet ? false : props.showLeading));
-// 03.12: при ссылке «В Explorer» строка никогда не <a> (и при href) — div role="link" | "button", без вложенных интерактивных элементов
-const nested = computed(() => props.content === 'payout' && !!props.explorerHref);
-const activate = (e) => { emit('click', e); if (props.href && !e.defaultPrevented && typeof window !== 'undefined') window.location.assign(props.href); };
-const onKey = (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || (!props.href && e.key === ' '))) { e.preventDefault(); activate(e); } };
+// 03.12 (решение координатора): ни одного вложенного интерактивного элемента. Есть ссылка «В Explorer» — строка обычный контейнер (div, без role / tabindex);
+// детали открывает название строки как Link (href → <a>, только слушатель click → <button>). Ссылка: explorerHref → <a target=_blank>, только слушатель explorer → <button>.
+// Прежнее «вся строка — цель» при ссылке — NM-15 (docs/migration/next-major.md). См. docs/LESSONS.md#l-081
+const hasClick = 'onClick' in raw;
+const hasExplorer = 'onExplorer' in raw;
+const hasLink = computed(() => props.content === 'payout' && (!!props.explorerHref || hasExplorer));
+const detailsTag = computed(() => (hasLink.value && (props.href || hasClick) ? (props.href ? 'a' : 'button') : null));
 const TYPE = {
   withdrawal: ['Вывод', 'M12 19V5M6 11l6-6 6 6'], deposit: ['Пополнение', 'M12 5v14M18 13l-6 6-6-6'],
   reward: ['Начисление', 'M13 2.5L4.5 13.5H12l-1 8 8.5-11H12l1-8z'], exchange: ['Обмен', 'M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7'],
@@ -55,12 +58,13 @@ const sign = computed(() => (props.status === 'failed' || props.type === 'exchan
       <span class="emcd-tx-card__amount"><span class="emcd-tx-card__value">{{ signed }}</span><span v-if="ticker != null" class="emcd-tx-card__ticker">{{ ticker }}</span></span></span>
     <span class="emcd-tx-card__title">{{ label ?? t[0] }}</span>
   </component>
-  <DsListItem v-else-if="mining" size="m" :label="label ?? (content === 'payout' ? 'Выплата' : 'Начисление')" :description="description" :href="nested ? undefined : href"
-    :interactive="!href && !nested" :role="nested ? (href ? 'link' : 'button') : undefined" :tabindex="nested ? 0 : undefined" :class="['emcd-tx', `emcd-tx--${content}`, nested && 'emcd-list-item--interactive']" @click="nested ? activate($event) : $emit('click', $event)" @keydown="nested && onKey($event)">
+  <DsListItem v-else-if="mining" size="m" :description="description" :href="hasLink ? undefined : href"
+    :interactive="!href && !hasLink" :class="['emcd-tx', `emcd-tx--${content}`, hasLink && 'emcd-tx--static']" @click="!hasLink && $emit('click', $event)">
+    <template #label><component :is="detailsTag" v-if="detailsTag" :href="detailsTag === 'a' ? href : undefined" :type="detailsTag === 'button' ? 'button' : undefined" class="emcd-tx__details" @click="$emit('click', $event)">{{ label ?? (content === 'payout' ? 'Выплата' : 'Начисление') }}</component><template v-else>{{ label ?? (content === 'payout' ? 'Выплата' : 'Начисление') }}</template></template>
     <template v-if="lead" #leading><DsCoin :coin="coin" size="xl" /></template>
     <template #trailing>
       <DsAmount size="m" :sign="content === 'payout' ? 'none' : 'positive'" :value="value" :ticker="ticker" :fiat="content === 'payout' ? undefined : fiat" :show-fiat="content !== 'payout' && fiat != null" align="end" />
-      <a v-if="content === 'payout' && explorerHref" class="emcd-btn emcd-btn--link emcd-btn--s emcd-tx__explorer" :href="explorerHref" target="_blank" rel="noopener noreferrer" @click.stop="$emit('explorer', $event)"><span>{{ explorerLabel }}</span><DsIcon name="arrow-new-tab" size="sm" /></a>
+      <component :is="explorerHref ? 'a' : 'button'" v-if="hasLink" class="emcd-btn emcd-btn--link emcd-btn--s emcd-tx__explorer" :href="explorerHref" :type="explorerHref ? undefined : 'button'" :target="explorerHref ? '_blank' : undefined" :rel="explorerHref ? 'noopener noreferrer' : undefined" @click="$emit('explorer', $event)"><span>{{ explorerLabel }}</span><DsIcon name="arrow-new-tab" size="sm" /></component>
     </template>
   </DsListItem>
   <DsListItem v-else size="m" :label="label ?? t[0]" :description="description" :href="href" :interactive="!href" :class="['emcd-tx', `emcd-tx--${type}`, `emcd-tx--${status}`]" @click="$emit('click', $event)">

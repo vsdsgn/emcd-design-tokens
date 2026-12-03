@@ -31,6 +31,21 @@ function checkClasses(html, where) {
   }
 }
 
+// 03.12: без вложенных интерактивных (Transaction Payout со ссылкой «В Explorer»): a / button / role link|button / tabindex внутри такого же — провал.
+const VOID = new Set(['img', 'input', 'br', 'hr', 'meta', 'link', 'source', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'use', 'stop', 'ellipse']);
+function nestedInteractive(html) {
+  const stack = [];
+  for (const m of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>/g)) {
+    const [, close, tag, attrs, self] = m;
+    if (close) { const i = stack.map((x) => x.tag).lastIndexOf(tag); if (i >= 0) stack.length = i; continue; }
+    const inter = tag === 'a' || tag === 'button' || /\brole="(link|button)"/.test(attrs) || /\btabindex="\d+"/.test(attrs);
+    if (inter && stack.some((x) => x.inter)) return `<${tag}${attrs.slice(0, 80)}> внутри интерактивного`;
+    if (!self && !VOID.has(tag)) stack.push({ tag, inter });
+  }
+  return null;
+}
+const TX_NESTED = new Set(['Transaction', 'DsTransaction']);
+
 // Перехват предупреждений: React пишет их в console.error / console.warn.
 const captured = [];
 const orig = { error: console.error, warn: console.warn };
@@ -259,6 +274,10 @@ const RC = {
 // Пачка 02.12 (структурные пункты синка 01.12): новые свойства и компоненты
 RC.Transaction.push(...['completed', 'pending', 'failed'].map((status) => ({ layout: 'card', type: 'withdrawal', status, date: '03.07.2025 15:01:38', asset: 'Bitcoin', value: '0.005', ticker: 'BTC', label: 'Вывод BTC' })),
   { layout: 'card', type: 'deposit', status: 'completed', href: '#', value: '1', ticker: 'USDT', coin: 'usdt' }, { layout: 'card', type: 'exchange', value: '1', ticker: 'LTC', coin: 'ltc', asset: 'Litecoin' });
+// 03.12: Content Accrual / Payout; Payout со ссылкой — без вложенных интерактивных (строка — контейнер, детали — название как Link, ссылка: href → <a>, только onExplorer → <button>)
+const TXM = { content: 'payout', label: 'bc1q…9xk', description: '19.11', value: '0.0012', ticker: 'BTC' };
+RC.Transaction.push({ content: 'accrual', value: '0.0001', ticker: 'BTC', fiat: '≈ $9.5' }, { content: 'accrual', href: '#', value: '1', ticker: 'BTC' }, { ...TXM, explorerHref: 'https://x', href: '#' },
+  { ...TXM, onExplorer: () => {}, onClick: () => {} }, { ...TXM, explorerHref: 'https://x' }, { ...TXM, onExplorer: () => {} });
 RC.Calendar.push({ mode: 'range', months: 2, today: '2026-11-19', defaultValue: { from: '2026-10-28', to: '2026-11-05' } }, { months: 2, today: '2026-11-19' });
 RC.DateRangePanel.push({ months: 2, today: '2026-11-19', defaultValue: { from: '2026-10-20', to: '2026-11-19' } }, { showToday: false, today: '2026-11-19' }, { months: 2, presets: false, today: '2026-11-19', onToday: () => {} });
 RC.LegendSwatch.push({}, ...[1, 4, 8].map((series) => ({ marker: 'bar', series })), ...['success', 'warning', 'danger', 'info', 'neutral'].map((tone) => ({ marker: 'bar', tone })), { marker: 'dot', tone: 'info' }, { size: 's' }, { size: 'l', series: 2 });
@@ -319,6 +338,7 @@ for (const name of exported) {
       try {
         const el = h(R[name], props);
         const html = renderToString(h('div', { 'data-theme': theme }, WRAP[name] ? WRAP[name](el) : el));
+        if (TX_NESTED.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`React ${name}#${i}: ${n}`); }
         stats.react++;
         checkClasses(html, `React ${name}#${i}`);
         if (captured.length) failures.push(`React ${name}#${i} (${theme}): предупреждение — ${captured[0].slice(0, 300)}`);
@@ -480,6 +500,7 @@ const VC = {
     [{ modelValue: 'b', safeArea: false, items: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }, { value: 'c', label: 'C' }] }], [{}, { default: () => 'пункты' }]],
 };
 // Пачка 02.12 (структурные пункты синка 01.12): новые свойства и компоненты
+VC.DsTransaction.push([{ content: 'accrual', value: '0.0001', ticker: 'BTC', fiat: '≈ $9.5' }], [{ ...TXM, explorerHref: 'https://x', href: '#' }], [{ ...TXM, onExplorer: () => {}, onClick: () => {} }], [{ ...TXM, explorerHref: 'https://x' }], [{ ...TXM, onExplorer: () => {} }]);
 VC.DsTransaction.push([{ layout: 'card', type: 'withdrawal', status: 'completed', date: '03.07.2025 15:01:38', asset: 'Bitcoin', value: '0.005', ticker: 'BTC', label: 'Вывод BTC' }], [{ layout: 'card', type: 'deposit', status: 'pending', href: '#', value: '1', ticker: 'USDT', coin: 'usdt' }]);
 VC.DsCalendar.push([{ mode: 'range', months: 2, today: '2026-11-19', modelValue: { from: '2026-10-28', to: '2026-11-05' } }]);
 VC.DsDateRangePanel.push([{ months: 2, today: '2026-11-19', modelValue: { from: '2026-10-20', to: '2026-11-19' } }], [{ showToday: false, today: '2026-11-19' }]);
@@ -536,6 +557,7 @@ for (const f of vueFiles) {
         const html = await vueRender(app);
         stats.vue++;
         checkClasses(html, `Vue ${name}#${i}`);
+        if (TX_NESTED.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`Vue ${name}#${i}: ${n}`); }
         const w = warns[0] || captured[0];
         if (w) failures.push(`Vue ${name}#${i} (${theme}): предупреждение — ${String(w).slice(0, 300)}`);
       } catch (e) { failures.push(`Vue ${name}#${i} (${theme}): ${e.message}`); }
@@ -543,6 +565,15 @@ for (const f of vueFiles) {
   }
 }
 for (const name of Object.keys(VC)) if (!vueFiles.includes(name + '.vue')) failures.push(`Vue ${name}: в тестах есть, файла нет`);
+if (!nestedInteractive('<div><a href="#"><span><button type="button">x</button></span></a></div>') || nestedInteractive('<div><a href="#">x</a><button>y</button></div>')) failures.push('nestedInteractive: самопроверка не прошла');
+// React ↔ Vue: Payout со ссылкой — одинаковые теги цели деталей и ссылки
+{ const tags = (html) => [(html.match(/<(a|button)[^>]*emcd-tx__details/) || [])[1] || '-', (html.match(/<(a|button)[^>]*emcd-tx__explorer/) || [])[1] || '-', /emcd-list-item[^"]*"[^>]*role=|<(a|button)[^>]*class="emcd-list-item/.test(html) ? 'row-interactive' : 'row-static'].join('/');
+  for (const [i, p] of [[0, { ...TXM, explorerHref: 'https://x', href: '#' }], [1, { ...TXM, onExplorer: () => {}, onClick: () => {} }], [2, { ...TXM, explorerHref: 'https://x' }], [3, { ...TXM, onExplorer: () => {} }]]) {
+    const r = tags(renderToString(h(R.Transaction, p)));
+    const Comp = (await import(pathToFileURL(path.join(OUT, 'DsTransaction.mjs')).href)).default;
+    const v = tags(await vueRender(vue.createSSRApp({ render: () => vh(Comp, p) })));
+    if (r !== v) failures.push(`Transaction Payout #${i}: React ${r} ≠ Vue ${v}`);
+  } }
 
 // Предупреждения следующего major срабатывают (модули React и Vue держат свой «один раз», ключи общие): хотя бы эти — из представительных props без свойства.
 for (const k of ['Button.size', 'Chip.size', 'Status.size', 'IconButton.type', 'LegendSwatch.marker', 'Spinner.size']) if (!nextMajorKeys.has(k)) failures.push(`next-major: нет предупреждения ${k} (свойство не передано — должно быть)`);

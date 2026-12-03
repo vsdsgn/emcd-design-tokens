@@ -8,6 +8,11 @@
 /* 03.12 (P2, шаг 5): Content Payout — Link S «В Explorer» под суммой (по концу строки), отдельная цель внутри строки; Accrual / Payout — Coin 40 при showLeading */
 .emcd-tx--payout .emcd-list-item__trailing, .emcd-tx--accrual .emcd-list-item__trailing { align-items: flex-end; }
 .emcd-tx__explorer { flex: none; white-space: nowrap; }
+/* 03.12: строка со ссылкой «В Explorer» — обычный контейнер (emcd-tx--static); детали — название как Link (.emcd-tx__details): одна цель — один элемент, без вложенных интерактивных */
+.emcd-tx--static { cursor: default; }
+.emcd-tx__details { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; text-decoration: none; cursor: pointer; border-radius: var(--radius-xs, 4px); outline: none; }
+.emcd-tx__details:hover { text-decoration: underline; }
+.emcd-tx__details:focus-visible { outline: 2px solid var(--border-focus-ring); outline-offset: 2px; }
 .emcd-tx--payout .emcd-list-item__trailing .emcd-amount { align-self: flex-end; }
 
 /* Layout=Card (01.12, перенос legacy App txn-card-history; 02.12 — surface/next: на ступень выше подложки, в Light level-2 сливался с L0), radius/control, поля и зазор space/16 · space/12.

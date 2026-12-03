@@ -43,6 +43,9 @@
       "api": [] },
     { "id": "NM-14", "title": "Stacked bar widget: удалён (deprecated 03.12)",
       "contract": [],
-      "api": ["StackedBarWidget", "DsStackedBarWidget", ".emcd-sbw"] }
+      "api": ["StackedBarWidget", "DsStackedBarWidget", ".emcd-sbw"] },
+    { "id": "NM-15", "title": "Transaction Payout со ссылкой «В Explorer»: строка — не цель, детали — название как Link (03.12; заметка, content новее снимка API)",
+      "contract": [],
+      "api": [] }
   ]
 }

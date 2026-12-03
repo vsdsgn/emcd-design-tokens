@@ -36,7 +36,7 @@ const tag = computed(() => (props.href ? 'a' : props.interactive ? 'button' : 'd
       </template>
       <span v-else-if="content === 'description-only'" class="emcd-list-item__label">{{ label ?? description }}</span>
       <template v-else>
-        <span v-if="label" class="emcd-list-item__label">{{ label }}</span><span v-if="showDescription && description" class="emcd-list-item__desc">{{ description }}</span>
+        <span v-if="label || $slots.label" class="emcd-list-item__label"><slot name="label">{{ label }}</slot></span><span v-if="showDescription && description" class="emcd-list-item__desc">{{ description }}</span>
       </template>
       <slot />
     </span>

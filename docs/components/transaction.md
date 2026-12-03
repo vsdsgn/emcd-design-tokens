@@ -63,7 +63,7 @@
 - Текст 200 %: те же пределы — заголовок и описание одна строка, «…» (03.12; полный текст — экран деталей); сумма не усекается: до 8 знаков после запятой, при нехватке ширины в коде сумма и статус переходят под заголовок (Trailing слота `_List row` — до 240).
 
 ## 7. Events
-- `click` по строке — открыть детали операции в Sheet (Key-value row).
+- `click` по строке — открыть детали операции в Sheet (Key-value row); у Payout со ссылкой — по названию (Link).
 - `explorer` (Payout) — Link «В Explorer»: транзакция в обозревателе, новая вкладка; детали строки не открывает.
 
 ## 8. Behavior
@@ -74,7 +74,7 @@
 
 ## 9. Accessibility
 - Строка — одна цель (кнопка или ссылка); доступное имя одной фразой: «Вывод BTC, 5 октября 09:25, выполнено, минус 0,005 BTC»; Accrual — «PPLNS начисление, 16 февраля 11:38, плюс 0,00004480 LTC».
-- Payout: Link «В Explorer» — отдельная цель в порядке Tab после строки; строка тогда `div role="button"` (без вложенных интерактивных элементов), ссылка — «открывается в новой вкладке».
+- Payout: Link «В Explorer» — отдельная цель; строка тогда обычный контейнер (без role и tabindex), детали — название строки как Link (первым в порядке Tab), ссылка — вторым, «открывается в новой вкладке». Вложенных интерактивных элементов нет (03.12).
 - Статус и знак — словами, не только цветом. Иконка типа — `aria-hidden`.
 - Клавиатура: Tab — фокус, Enter (+ Пробел у кнопки) — открыть детали.
 
@@ -107,7 +107,7 @@
 - Vue: `<DsTransaction>`; Flutter: `DsTransaction`.
 - Props: `content`: accrual | payout | wallet; `type`: withdrawal | deposit | reward | exchange; `status`: completed | pending | failed; `layout`: row | card.
 - Состояния (Default, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props.
-- Content (03.12, P2 шаг 5) — только добавлено: `content="accrual"` — `label` / `description` слева, справа Amount «+» + `ticker` и `fiat`; `content="payout"` — Amount без знака + Link S «В Explorer» (`explorerHref` / `explorerLabel`, событие `onExplorer` / `explorer`, отдельная цель: строка — `div role="button"`); `content="wallet"` — прежняя строка. Без `content` — прежний вид (Wallet); умолчание `accrual` — следующий major (NM-12). При `content` accrual / payout `showLeading` по умолчанию `false`, иконка — Coin XL 40.
+- Content (03.12, P2 шаг 5) — только добавлено: `content="accrual"` — `label` / `description` слева, справа Amount «+» + `ticker` и `fiat`; `content="payout"` — Amount без знака + Link S «В Explorer» (`explorerHref` / `explorerLabel`, событие `onExplorer` / `explorer`; `explorerHref` → `<a>`, только `onExplorer` → `<button>`). Строка со ссылкой — обычный контейнер, без вложенных интерактивных (03.12): детали — название как Link `.emcd-tx__details` (`href` → `<a>`, только `onClick` → `<button>`), NM-15; `content="wallet"` — прежняя строка. Без `content` — прежний вид (Wallet); умолчание `accrual` — следующий major (NM-12). При `content` accrual / payout `showLeading` по умолчанию `false`, иконка — Coin XL 40.
 - Layout (01.12): `layout="row"` (по умолчанию) — строка списка; `layout="card"` — карточка App (legacy txn-card-history): `date` + Badge S статуса сверху, Coin M 24 (`coin`) + `asset` + сумма со знаком и `ticker`, `label` снизу; `surface/level-2`, `radius/control`, поля 16, зазор 12; Hover / Pressed — слой 6 / 10 %. В Light `surface/level-2` = `surface/level-0` — карточку кладём на поверхность L1.
 - `fiat` — фиат «≈ $…» под суммой, только у `status="completed"` (Status не рендерится, 19.11); у pending / failed — Amount без фиата + Status (`statusLabel` — своё слово).
 

@@ -6,13 +6,14 @@
 // 03.12 (волна 7): запуск пачками страниц — ARGS = { pages: ['id', …] } (без ARGS — все страницы); пачки гнать последовательно, по одному use_figma: параллельные вызовы видят неполное содержимое экземпляров (См. docs/LESSONS.md#l-069).
 // noTruncateNested — и ширина: текст во вложенном экземпляре с другим layoutSizingHorizontal, чем в главном (FILL ↔ HUG) — переопределение размера; noWidthLimit — ENDING у текста HUG (WIDTH_AND_HEIGHT) без maxWidth не усекает никогда.
 // 03.12 (волна 8): скрытые слои читаются (усечение, предел строк, maxWidth; размеры у скрытых не судим — L-067); во вложенных — и maxWidth (расхождение = устаревшая копия главного); числа с minWidth не считаются noWidthLimit; финальная волна: скрытые HUG-тексты тоже в noWidthLimit, число (minWidth + DISABLED) — не noTruncate; счётчики seen.own / ownHidden / nested / nestedHidden.
+// 03.12 (L-085): mixedFontVar — у собственного текста (и скрытого) fontSize / lineHeight / fontFamily / fontWeight привязаны к > 1 переменной по диапазонам.
 figma.skipInvisibleInstanceChildren = false;
 const ONLY = (typeof ARGS !== 'undefined' && ARGS && ARGS.pages) ? new Set(ARGS.pages) : null;
 const SKIP = /^(🗄|🧪|🔍|⚑|📖|📋|📐|---|━━)/u;
 const DEF = /^(Frame|Group|Rectangle|Ellipse|Vector|Line|Union|Subtract|Polygon|Text|Instance|Component)( \d+)?$/;
 // 30.11 (См. docs/LESSONS.md#l-044): мёртвые слои, оборванные описания, ссылки на слитые компоненты, цвет в Disabled.
 const MERGED = /Coin stack|Select compact|\bAmount\b(?! input)|— Coin\b|Counter\b/;
-const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {}, foreignVars: {}, foreignStyles: {}, noTruncate: {}, noTruncateNested: {}, noWidthLimit: {}, defaultNotM: [], seen: { pages: 0, own: 0, ownHidden: 0, nested: 0, nestedHidden: 0, nestedByPage: {} } };
+const res = { noUsage: [], noWhenNot: [], shortDesc: [], defaultNames: {}, rawColor: {}, deadLayers: {}, brokenDesc: [], mergedRef: [], disabledColor: {}, foreignVars: {}, foreignStyles: {}, noTruncate: {}, noTruncateNested: {}, mixedFontVar: {}, noWidthLimit: {}, defaultNotM: [], seen: { pages: 0, own: 0, ownHidden: 0, nested: 0, nestedHidden: 0, nestedByPage: {} } };
 // 01.12 (См. docs/LESSONS.md#l-052): после переноса из legacy не должно остаться переменных чужих коллекций (Basic size, Color…) и текстовых стилей не DS; страница «Платформа» — системные значения без привязок.
 const DSC = new Set(['Theme', 'Brand', 'Platform', 'Viewport', 'Style', 'Primitives · Scale', 'Primitives · Color', 'Surface context']);
 const VCOL = {}; const vcol = async (id) => { if (!(id in VCOL)) { const v = await figma.variables.getVariableByIdAsync(id); const c = v && await figma.variables.getVariableCollectionByIdAsync(v.variableCollectionId); VCOL[id] = c ? c.name : ''; } return VCOL[id]; };
@@ -56,6 +57,8 @@ for (const p of figma.root.children) {
         // 03.12 (волна 8): скрытые слои тоже читаются — усечение, предел строк и maxWidth; размеры (FILL / HUG) у скрытых не судим: чтение даёт FIXED (См. docs/LESSONS.md#l-067)
         let hid = false; for (let q = n; q && q !== v; q = q.parent) if (q.visible === false) { hid = true; break; }
         if (own(n)) {
+          // 03.12: кегль / строка / семейство / вес привязаны к разным переменным по диапазонам текста (частичная перепривязка клона). См. docs/LESSONS.md#l-085
+          { const bv = n.boundVariables || {}; for (const f of ['fontSize', 'lineHeight', 'fontFamily', 'fontWeight']) { const a = bv[f]; if (Array.isArray(a) && new Set(a.map((x) => x && x.id)).size > 1) { const k = c.name; res.mixedFontVar[k] = res.mixedFontVar[k] || []; if (res.mixedFontVar[k].length < 4) res.mixedFontVar[k].push(`${v.name.slice(0, 40)}/${n.name}: ${f}`); else res.mixedFontVar[k].more = (res.mixedFontVar[k].more || 0) + 1; } } }
           // 03.12 (финальная волна): число / сумма — HUG, minWidth, без усечения (DISABLED): не «нет усечения» и не «нет предела»
           const num = n.minWidth != null && n.textTruncation === 'DISABLED' && n.textAutoResize === 'WIDTH_AND_HEIGHT';
           // скрытый HUG-текст без maxWidth / minWidth — тоже noWidthLimit (textAutoResize и maxWidth у скрытых читаются верно; См. docs/LESSONS.md#l-077)
@@ -82,5 +85,6 @@ for (const p of figma.root.children) {
   }
   res.seen.nestedByPage[p.name] = pageNested;
 }
+for (const k in res.mixedFontVar) { const a = res.mixedFontVar[k]; res.mixedFontVar[k] = a.join('; ') + (a.more ? ` … +${a.more}` : ''); }
 for (const k of ['disabledColor', 'foreignVars', 'foreignStyles']) for (const n in res[k]) res[k][n] = [...res[k][n]].slice(0, 6).join(', ');
 return res;

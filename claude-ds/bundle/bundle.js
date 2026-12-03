@@ -640,18 +640,20 @@ function Transaction({ layout = 'row', content, type = 'withdrawal', status = 'c
 }
 
 // Transaction · Content Accrual | Payout (03.12): _List row M; Icon (Coin XL 40) — showLeading, по умолчанию выкл.; Status у начислений и выплат не показываем. Детали — Sheet из Key-value row по нажатию на строку.
+// 03.12 (решение координатора): ни одного вложенного интерактивного элемента. Есть ссылка «В Explorer» — строка обычный контейнер (не <a>, не <button>, без role / tabIndex);
+// детали открывает явная цель — название строки как Link (href → <a>, только onClick → <button>). Ссылка: explorerHref → <a target=_blank>, только onExplorer → <button>. Одна цель — один элемент.
+// Поведение href / onClick строки при ссылке «В Explorer» (раньше — вся строка) — запись NM-15 в docs/migration/next-major.md. См. docs/LESSONS.md#l-081
 function TxMining({ content, label, description, coin, value, ticker, fiat, showLeading, explorerHref, explorerLabel, onExplorer, href, onClick, className, rest }) {
   const payout = content === 'payout';
-  const link = payout && (explorerHref || onExplorer) ? h('a', { key: 'x', href: explorerHref, target: explorerHref ? '_blank' : undefined, rel: explorerHref ? 'noopener noreferrer' : undefined,
-    className: 'emcd-btn emcd-btn--link emcd-btn--s emcd-tx__explorer', onClick: (e) => { e.stopPropagation(); if (onExplorer) onExplorer(e); } }, h('span', null, explorerLabel), h(Icon, { name: 'arrow-new-tab', size: 'sm' })) : null;
-  // Строка со ссылкой внутри — никогда не <a> / <button> (03.12: и при href): строка div role="link" | "button", ссылка — отдельная цель (без вложенных интерактивных элементов)
-  const nested = !!link;
-  const activate = nested ? (e) => { if (onClick) onClick(e); if (href && !e.defaultPrevented && typeof window !== 'undefined') window.location.assign(href); } : undefined;
-  const keys = nested ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || (!href && e.key === ' '))) { e.preventDefault(); activate(e); } } : undefined;
-  return h(ListItem, { size: 'm', label: label ?? (payout ? 'Выплата' : 'Начисление'), description, href: nested ? undefined : href, as: nested ? 'div' : undefined,
-    role: nested ? (href ? 'link' : 'button') : undefined, tabIndex: nested ? 0 : undefined, onKeyDown: keys,
-    onClick: nested ? activate : onClick ?? (href ? undefined : () => {}),
-    className: cx('emcd-tx', 'emcd-tx--' + content, nested && 'emcd-list-item--interactive', className),
+  const hasLink = payout && !!(explorerHref || onExplorer);
+  const link = hasLink ? h(explorerHref ? 'a' : 'button', { key: 'x', href: explorerHref, type: explorerHref ? undefined : 'button', target: explorerHref ? '_blank' : undefined, rel: explorerHref ? 'noopener noreferrer' : undefined,
+    className: 'emcd-btn emcd-btn--link emcd-btn--s emcd-tx__explorer', onClick: onExplorer }, h('span', null, explorerLabel), h(Icon, { name: 'arrow-new-tab', size: 'sm' })) : null;
+  const text = label ?? (payout ? 'Выплата' : 'Начисление');
+  // При ссылке: название — единственная цель деталей (если есть href / onClick), иначе — текст
+  const title = hasLink && (href || onClick) ? h(href ? 'a' : 'button', { href, type: href ? undefined : 'button', onClick, className: 'emcd-tx__details' }, text) : text;
+  return h(ListItem, { size: 'm', label: title, description, href: hasLink ? undefined : href, as: hasLink ? 'div' : undefined,
+    onClick: hasLink ? undefined : onClick ?? (href ? undefined : () => {}),
+    className: cx('emcd-tx', 'emcd-tx--' + content, hasLink && 'emcd-tx--static', className),
     leading: showLeading ? h(Coin, { coin, size: 'xl' }) : undefined,
     trailing: [h(Amount, { key: 'a', size: 'm', sign: payout ? 'none' : 'positive', value, ticker, fiat: payout ? undefined : fiat, showFiat: !payout && fiat != null, align: 'end' }), link], ...rest });
 }
