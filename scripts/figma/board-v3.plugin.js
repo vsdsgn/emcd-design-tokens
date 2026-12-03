@@ -176,10 +176,10 @@ try {
     if (S.migration.length) bullets(block(r, 'Миграция'), S.migration); }
   // 12
   if (S.content.length) { const r = sec('12', 'Локали и RTL', 'Длинный текст, языки, RTL, масштаб текста.'); bullets(r, S.content);
-    const tp = Object.keys(defs).filter(k => defs[k].type === 'TEXT');
-    if (tp.length) { const b = block(r, 'Длинный текст в контейнере 560'); const st = stage(BASE, RW); add(b, st); const box = fixW(F('VERTICAL', 0), 560); box.clipsContent = false; add(st, box); const i = inst(def, 560); add(box, i); // без обрезки: вылет за 560 должен быть виден (ревью 03.12; волна 3: комментарий съедал вставку — см. docs/LESSONS.md#l-058)
-      try { await loadFonts(i); i.setProperties(Object.fromEntries(tp.map(k => [k, 'Очень длинный текст, который не помещается в одну строку и должен усечься или перенестись по правилу компонента']))); } catch (e) { errors.push('12: ' + String(e.message || e).slice(0, 80)); }
-      if (i.width > 560 && S.content.some(x => /усеч/i.test(x))) try { i.layoutSizingHorizontal = 'FILL'; for (const t of i.findAll(n => n.type === 'TEXT' && n.componentPropertyReferences && tp.includes(n.componentPropertyReferences.characters))) { if (t.parent.layoutMode && t.parent.layoutMode !== 'NONE') t.layoutSizingHorizontal = 'FILL'; t.textTruncation = 'ENDING'; t.maxLines = 1; } } catch (e) { errors.push('12 усечение: ' + String(e.message || e).slice(0, 80)); } } // по правилу контракта «усечение»: экземпляр на 560, подпись с многоточием (ревью 03.12, Button 12)
+    const LONG = 'Очень длинный текст, который не помещается в одну строку и должен усечься или перенестись по правилу компонента';
+    const b = block(r, 'Длинный текст в контейнере 560'); const st = stage(BASE, RW); add(b, st); const box = fixW(F('VERTICAL', 0), 560); box.clipsContent = false; add(st, box); const i = def.createInstance(); add(box, i); let nT = 0; // экземпляр 1:1, без rescale; длинный текст — и во вложенных открытых экземплярах (Input, Selection group; 03.12)
+    try { await loadFonts(i); for (const x of [i, ...i.findAll(n => n.type === 'INSTANCE' && n.isExposedInstance)]) { const cp = x.componentProperties; const u = {}; for (const k in cp) { if (cp[k].type === 'TEXT') { u[k] = LONG; nT++; } else if (cp[k].type === 'BOOLEAN' && /^Show (helper|description|caption|subtitle)/i.test(k)) u[k] = true; } if (Object.keys(u).length) x.setProperties(u); } } catch (e) { errors.push('12: ' + String(e.message || e).slice(0, 80)); }
+    if (!nT) b.remove(); else if (i.width > 560) try { i.layoutSizingHorizontal = 'FILL'; } catch (e) { errors.push('12 FILL: ' + String(e.message || e).slice(0, 80)); } // усечение и пределы строк — у самого компонента (BUILD-RULES «Всё умещается»), борда их не дописывает
   } else skip('12 · Локали и RTL');
   // Остальные наборы страницы
   for (const X of D.sets.slice(1)) { const r = sec('13', 'Набор: ' + X.name, X.what); const LX = await live(X.id);

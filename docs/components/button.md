@@ -46,7 +46,7 @@
 |---|---|---|
 | Type | Primary · Secondary · Tertiary · Link | Primary |
 | Tone | Default · Danger · Accent | Default |
-| Size | S · M · L · XS | M |
+| Size | XS · S · M · L | M |
 | State | Default · Hover · Pressed · Disabled | Default |
 
 Матрица: 112 из 192.
@@ -113,7 +113,7 @@
 Код в репо: React `packages/react/src/index.js` (`Button`), Vue `packages/vue/src/DsButton.vue`, CSS `claude-ds/components/Button/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsButton>`; Flutter: `DsButton`.
-- Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: s | m | l | xs; `label`: string или слот; `iconLeft`: boolean = false; `iconRight`: boolean = false; `loading`: boolean = false; `badge`: boolean = false; `disabled`: boolean.
+- Props: `type`: primary | secondary | tertiary | link; `tone`: default | danger | accent; `size`: xs | s | m | l; `label`: string или слот; `iconLeft`: boolean = false; `iconRight`: boolean = false; `loading`: boolean = false; `badge`: boolean = false; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 - `iconLeft` / `iconRight` в коде — слоты, а не boolean + swap.
 - `type`: primary | secondary | tertiary | link; `tone` вне матрицы (Primary · Danger, Tertiary · Accent) код не применяет — класс тона не ставится.

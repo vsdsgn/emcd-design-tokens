@@ -53,6 +53,15 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 03.12 — Figma: всё умещается (база полей, контролы выбора, борды)
+- `_Field base` Size=S (18 вариантов): слоты Leading / Inline / Trailing и 17 ссылок восстановлены по близнецам M (структура = M); Input S отвечает на Label / Show helper / слоты. Skeleton 12 / 14 ссылок — так задумано: слоты скрыты всегда (без Show …), On border без подписи.
+- `_Selection control`: подпись — 1 строка «…», описание — 2 строки «…» (FILL); в Checkbox / Radio / Toggle экземпляр базы FILL; Selection group Vertical — пункты FILL, корень FIXED прежней ширины, подпись и подсказка FILL; Horizontal-варианты разложены сеткой (пересечений 0).
+- Асимметрии ссылок: Date range panel Months=2 — Show today / Show reset привязаны (были потеряны); Step symbol Numbered·Success (галочка), Radio card Off (детали только у выбранной), `_List row` Description only (описание — единственный текст), Toast Snack (без крестика), Chart gauge Empty («—», «Нет данных») — так задумано.
+- Button: порядок Size XS, S, M, L (L-068). Файлы миграции: Account widget в «Таблицах миграции» → Button L, Mining new — 7 Icon button XL → L; повторный обход 11 файлов — Button XL и Icon button XL = 0.
+- Борды v3 пересобраны (26): Input, Selection group, Sidebar, Tooltip, Toast, Section header, Key-value row, Modal, Toggle, Marker, Floating button, Empty state, Chart card, Avatar, Badge, Chip, Code cell, Progress, Segment, Status, Accordion, Avatar group, List item, Pagination, Promo card, Segmented; ручные Checkbox и Radio — стенд длинного текста и текст 12 руками. Генератор 12: см. HOW-IT-WORKS.
+- Контракты: тексты «переносится / обрезки нет» заменены пределами строк (Checkbox, Radio, Toggle, Selection group, Key-value row, Input, Tooltip, Toast, Chart card, Empty state, Modal, Sidebar, Promo card). Дельта манифеста: 30 страниц.
+- Не сделано: борда Button (порядок размеров в таблице 02 обновится при следующей пересборке); Avatar group — свойство More text в Figma осталось; код по умолчанию (Icon button primary, Floating button extended, Progress circle / Spinner m) — не в этой задаче.
+
 ## 03.12 — код догнал Figma: Button XL снят, умолчание M, всё умещается
 - Button `size="xl"` снят из React / Vue / CSS / типов / Code Connect / превью / README; Authorization widget, Account widget, превью Modal — на `l`; старое `xl` в коде рисуется как `l`.
 - `size` по умолчанию `m` (React и Vue): Chip, Status, Avatar, Avatar group, Progress, Segmented, List item, Promo card, Floating button (Extended), Empty state; демо майнинга — Status явно `s`. Floating button `layout` по умолчанию остался `icon` (в Figma — Extended): Extended без подписи не бывает.

@@ -83,7 +83,7 @@
 
 ## 12. Figma projection
 - Набор `Segmented`, вариантов 9 из 9; оси: Size, Items.
-- Борда: «Segmented — борда · шаблон v3», разделов 11.
+- Борда: «Segmented — борда · шаблон v3», разделов 12.
 - Описание: 1290 знаков, разделы: Status: Level: Segmented: Когда использовать: Правила: Длинный текст: Уровни: A11y: Поиск: Legacy:
 
 ## 13. Code projection

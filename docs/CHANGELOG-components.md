@@ -2,6 +2,14 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-03 — Figma: всё умещается, база полей S, порядок Size у Button
+- **`_Field base` S:** слоты и ссылки свойств восстановлены (18 вариантов) — Input S снова отвечает на Label, Helper, слоты.
+- **`_Selection control`:** подпись — одна строка «…», описание — до 2 строк; Checkbox, Radio, Toggle, Selection group тянут подпись по ширине экземпляра.
+- **Date range panel:** Show today / Show reset работают и при Months=2.
+- **Button:** порядок размеров XS, S, M, L. **Selection group:** варианты сеткой.
+- **Миграция:** Button XL и Icon button XL во всех файлах миграции — 0.
+- **Борды:** 26 пересобраны (раздел 12 — длинный текст без масштабирования, вложенные подписи), Checkbox и Radio — стенд длинного текста.
+
 ## 2026-12-03 — код: Button XL снят, умолчание M, усечение текста
 - **Button:** `xl` снят из кода (React, Vue, CSS, типы, превью); виджеты Authorization / Account и превью Modal — `l`.
 - **Умолчание `size="m"`** в коде: Chip, Status, Avatar, Avatar group, Progress, Segmented, List item, Promo card, Floating button, Empty state.

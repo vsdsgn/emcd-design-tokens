@@ -46,8 +46,8 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show reset | булево | вкл | 2 из 4 |
-| Show today | булево | вкл | 2 из 4 |
+| Show reset | булево | вкл | 4 из 4 |
+| Show today | булево | вкл | 4 из 4 |
 
 - Show reset (по умолчанию On) — кнопка «Сбросить» в футере.
 
@@ -75,6 +75,7 @@
 ## 10. Tokens
 - `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/16`; отступы `surface/padding/sm`; радиус `radius/control`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `presets`: ширина `size/date-range/presets`.
+- `Menu item`: maxw `size/menu/max`; мин. ширина `size/menu/min`.
 - `calendar column`: интервал `space/12`.
 - `calendar`: интервал `space/12`.
 - `footer`: интервал `space/8`.
