@@ -12,7 +12,9 @@ const re = new RegExp(ARGS.filter || 'DS 2\\.0$');
 const frames = figma.currentPage.children.filter((n) => n.type === 'FRAME' && re.test(n.name));
 // 04.12 (E-062): ARGS.layouts — каркасы «📐 Лейауты»: варианты наборов «Layout /» и кадры «Окно поверх ·»; слоты SLOT обходятся как фреймы, ROOT-OVERFLOW — дети корня выше кадра.
 if (ARGS.layouts) { frames.length = 0; for (const n of figma.currentPage.children) { if (n.type === 'COMPONENT_SET' && /^Layout \//.test(n.name)) frames.push(...n.children); else if (n.type === 'FRAME' && /^Окно поверх/.test(n.name)) frames.push(n); } }
-const BOX = ARGS.layouts ? ['FRAME', 'INSTANCE', 'SLOT'] : ['FRAME', 'INSTANCE'];
+// 04.12 (E-064): ARGS.screens — образцы «Конструкций» в каркасе: экземпляры «Compact screen · …» (Layout / Compact) и кадры «Окно поверх ·» на странице; содержимое слотов судится как своё. См. docs/LESSONS.md#l-089
+if (ARGS.screens) { frames.length = 0; frames.push(...figma.currentPage.findAll((n) => (n.type === 'INSTANCE' && /^Compact screen/.test(n.name)) || (n.type === 'FRAME' && /^Окно поверх/.test(n.name)))); }
+const BOX = (ARGS.layouts || ARGS.screens) ? ['FRAME', 'INSTANCE', 'SLOT'] : ['FRAME', 'INSTANCE'];
 // 22.11: findAll не заходит в содержимое слотов экземпляров (карточки, строки) — свой обход
 const walkAll = (n, f, acc = []) => { if (f(n)) acc.push(n); for (const c of (n.children || [])) walkAll(c, f, acc); return acc; };
 const inInst = (n) => { let p = n.parent; while (p && p.type !== 'PAGE') { if (p.type === 'INSTANCE') return true; p = p.parent; } return false; };
@@ -28,7 +30,7 @@ for (const f of frames) {
     const pb = p.absoluteBoundingBox, b = n.absoluteBoundingBox; if (!pb || !b) continue;
     const L = pb.x + (p.paddingLeft || 0), R = pb.x + pb.width - (p.paddingRight || 0);
     if (b.x < L - 2 || b.x + b.width > R + 2) iss.push(`OVER ${n.name} в ${p.name}: ${Math.round(b.x - pb.x)}..${Math.round(b.x + b.width - pb.x)}`);
-    if ((n.type === 'FRAME' || (ARGS.layouts && n.type === 'SLOT')) && n.layoutMode && n.layoutMode !== 'NONE') {
+    if ((n.type === 'FRAME' || ((ARGS.layouts || ARGS.screens) && n.type === 'SLOT')) && n.layoutMode && n.layoutMode !== 'NONE') {
       for (const k of ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'itemSpacing']) if (n[k] > 0 && !(n.boundVariables && n.boundVariables[k])) iss.push(`RAW ${n.name} ${k}=${n[k]}`);
       const kids = n.children.filter((c) => c.visible && c.layoutPositioning !== 'ABSOLUTE');
       if (n.layoutSizingVertical === 'FIXED' && kids.length) {
@@ -62,6 +64,6 @@ for (const f of frames) {
     const txt = walkAll(s, (x) => x.type === 'TEXT' && x.visible).map((t) => t.characters).join(' ').toUpperCase();
     if (syms.length && !/\+\s?\d/.test(txt) && !syms.some((x) => txt.includes(TK[x] || x.toUpperCase()) || txt.includes(x.split('-')[0].toUpperCase()))) iss.push(`COIN "${txt.slice(0, 20)}" ← ${syms.join(',')}`);
   }
-  out[f.name] = iss;
+  out[ARGS.screens ? `${f.name} ${f.id}` : f.name] = iss;
 }
 return out;

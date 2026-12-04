@@ -60,7 +60,8 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Таблица «число ↔ токен ↔ продукт» — `docs/patterns.md` §1.7; §1.2 Compact исправлен (Tab bar только App).
 - Старые 5 кадров 23.11 переименованы «23.11 · … (образец с содержимым, до P4)» (E-057).
 - Ждёт: Стефан — Publish Components и принять обновление Foundations в Components (E-061: пока 240 / 48). Открыто: E-056 (Page header «только Tabs» для D2 80), E-058 Table row, E-059 Menu item, E-060 Web-промо для split, E-063.
-- Дальше: образцы «Конструкций» Compact пересобрать в экземплярах `Layout / Compact` (L-088); P4 шаг 6 — экраны по семьям на каркасах.
+- ~~Образцы «Конструкций» Compact пересобрать в экземплярах `Layout / Compact` (L-088)~~ — сделано 04.12 вечер: 31 секция, флоу — экран, Sheet — подтверждение / фильтр, шапки «Отклонения» дописаны; закрыты E-028, E-030…E-033, E-035, E-037, E-039, E-047, E-049…E-051, E-053; частично E-029, E-048, E-052 (находки компонентов, E-072); patterns §7.13 «Образцы Compact в каркасе», L-089.
+- Дальше: P4 шаг 6 — экраны по семьям на каркасах; докрутка компонентов: Fleet summary Layout Stack, Sheet Footer horizontal, Account widget Compact 4 действия, Stat card S Neutral min.
 
 ## 04.12 — Foundations D1 / D3 (ждёт Publish)
 
