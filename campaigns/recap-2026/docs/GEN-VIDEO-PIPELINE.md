@@ -40,6 +40,11 @@ Estimate for a 10-slide film (10 loops, 9 transitions, about 2 attempts each, ~4
 
 Every run is approved separately, after its cost is shown.
 
+## Higgsfield API (04.12)
+- Key aidesign@ is saved as a network secret; auth works.
+- The first run (Kling O3 first/last, genesis → journey, 5 s, pro) returned `403 not_enough_credits`. The API balance (cloud.higgsfield.ai) is separate from the web subscription.
+- Fallback: web UI higgsfield.ai via Claude in Chrome on the Mac (needs the Mac online).
+
 ## Open
 - Weave credit balance on the corporate account. Stefan checks it in Weave.
 - Licence for commercial use of the generations (Kling / Seedance / Veo) for an external release. Check before launch.
