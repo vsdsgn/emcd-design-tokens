@@ -56,6 +56,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 ## 04.12 — адаптация Web → Compact (E-011…E-041), Suggest Strip A, Stat card S
 - Компоненты: Stat card — ось Size (M по умолчанию, S: подпись 12, значение 20, min 96); Suggest Strip — тон (subtle + border), иконка тона в слоте Leading, Tertiary S, перенос кнопок < 560. Код аддитивно: `size="s"`, `toned` / `actionType`; NM-18. Борды v3 Stat card / Suggest не пересобраны — следующий шаг.
 - Образцы: 21 пункт закрыт, 4 частично, 10 открыто (ERRORS-LOG, patterns §7.13 «Правка адаптации»). Вопросы — OPEN-QUESTIONS (E-018, E-040).
+- **Claude DS синхронизирован 04.12 (версия 117, `29c7a46`):** бандл, CSS, типы, README Stat card / Suggest, таблица статусов.
 
 ## 04.12 — Suggest Strip: пересмотр (ждёт «ок»)
 
