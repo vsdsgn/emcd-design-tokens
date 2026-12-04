@@ -297,6 +297,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Майнинг-счёт без кошелька (сверка 03.12):** в `Stat strip` — ячейка «Майнинг счет» + Link «Вывести» (Web 170525:147884, mobile 170525:168729); пустой дашборд — плашка «С возвращением…» + «Вывести» (170525:147678). App — `Card` из `Key-value row` «Будет выплачено…» (112802:82270), счёт с «Вывести» — 111505:14892.
 - **Расхождения:** 3 кнопки на Web vs 4 на App; «скрыть» — ссылка (Web) vs глаз (Профиль-сайдбар); WL Profile — баланс внизу сайдбара.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.1 (3057:198); Web + Compact, Light (P3, 04.12).
 
 ### 3.2 Ряд показателей (Stat card / группа метрик)
 
@@ -307,6 +308,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Шапка полосы (сверка 03.12):** один элемент — `Select compact` (монета, Web 170438:59889) или одна `Button` («Выгрузить отчет» в «Воркерах», 156080:44659). Рефералы — два переключателя монеты BTC / FB + «Выгрузить историю» (170525:311865) — нарушение, §7.11.
 - **Расхождения:** отдельные `Stat card` с зазором vs одна карточка с разделителями (Мониторинг, Web App) — выбрать одно (см. 5). Под сводкой Web App — вложенная плашка L2 «Статус пула» (курс, дневной доход, сложность, блоки) — на Compact становится списком `Key-value row`. `Select compact` монеты (Mining US 637:8846) — допускается один, в шапке полосы, не в ячейке (решение 03.12, §7.2).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «🟣 Monitoring — Migration test», «Geometria Web — Migration test», «Mining US — Migration test», «🟣 Firmware — Migration test», «WL (B2C) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.2 (3060:468); Web + Compact, Light (P3, 04.12).
 
 ### 3.3 Карточка графика с периодом (Chart card)
 
@@ -317,6 +319,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Основной майнинг (сверка 03.12):** Web — период 3 кнопки сверху; Compact — период рядом во всю ширину или под графиком (App); в модалке воркера 4 значения периода (156080:57047). Маркер события на графике (снижение хешрейта, 144210:59321) — кандидат §7.12.
 - **Расхождения:** период кнопками (3 отдельных `Button`: Web App, Geometria, B2B) vs `Chip` по правилу; на Compact 3 кнопки под графиком (Geometria App 1545:10171, WL B2C mobile 13995:48059); легенда снизу — B2B (7479:120012), карточка Mining профиля клиента B2B (7479:76050), Мониторинг (18311:254861, 20756:105452).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «WL (B2B) — Migration test», «🟣 Monitoring — Migration test», «🟣 Firmware — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «WL (B2C) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.3 (3061:627); Web + Compact, Light (P3, 04.12).
 
 ### 3.4 Сводка воркеров по статусам
 
@@ -327,6 +330,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила (предложение):** порядок — Отключённые → Нестабильные → Активные (проблемы первыми, как в Web App и App); статус не только цветом — подпись всегда; клик ведёт на «Воркеры» с фильтром.
 - **Расхождения (порядок, сверка 03.12):** Активные первыми — Geometria Web (2587:75991), WL B2C web (14021:117979), публичная Watcher link (14700:19546), WL B2B (7479:120012), вкладки Geometria App (1871:58053); проблемы первыми — Geometria Web Compact (3450:189489), главная Geometria App (1545:10171), Mining US (637:8846). В B2B один статус назван двумя именами: Inactive / Disconnected (7479:76050). Вид: цветные плитки (Web) vs строки с `Counter` (App, Compact) vs полоса (B2B) — три задачи, правило — §7.3 (приоритетнее §0 п.5 / п.7, решение 03.12).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Geometria Web — Migration test», «WL (B2C) — Migration test», «WL (B2B) — Migration test», «Geometria App — Migration test», «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.4 (3061:1375); Web + Compact, Light (P3, 04.12).
 
 ### 3.5 Фильтры + таблица
 
@@ -338,6 +342,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Не путать с итогом таблицы:** сводка «Всего начислено» в майнинге — левая колонка-сводка §3.6a, а не итог таблицы; правило `Table summary bar` (§6.4) её не затрагивает.
 - **Расхождения:** статусы как `Tabs` с `Counter` (Web App, WL) — контракт Tabs запрещает «табы как фильтр» → `Chip` / `Segmented` или разрешить исключение (см. 5); `Select` со статичной подписью над полем (Web App) vs подпись на рамке (WL, Продукт); «Показать ещё» (B2B) vs без пагинации (Web App). Итог не по правилу (привести к `Table summary bar`, §7.11): первой строкой — WL B2C (14067:237940), Geometria Web (1983:130223), Geometria App (1871:58053), Mining US (509:14797), отчёт Мониторинга (31494:98071); снизу — Мониторинг (18232:101518); у заголовка — B2B (7479:52852).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test», «🟣 Monitoring — Migration test», «WL (B2B) — Migration test», «🟣 Firmware — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.5 (3063:1231); Web + Compact, Light (P3, 04.12).
 
 ### 3.6 История операций
 
@@ -347,6 +352,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Основной майнинг (сверка 03.12):** детали раскрываются на месте строки — Web 137885:57314, mobile web 141366:72668, кошелёк 95249:32162 (§7.11); App — по контракту, `Sheet` (92319:12160). Mobile web — строки без групп по дате, `Action bar` «Фильтры + Выгрузить» (141366:71317) — расхождение с пилотом §0.1. «Выгрузить» на Compact двумя способами — `Action bar` (141366:71317) и `Floating button` (143359:184056) — §7.11, привести к одному.
 - **Расхождения (сверка 03.12):** WL B2C — детали в шторке (14106:363777), как в контракте; раскрытие на месте — основной майнинг (выше), Geometria Web (2430:83398) и Geometria App (2201:54514) — против контракта `Transaction` и §0 п.8; Mining US «История» Web (509:17816) отличается от 3.6a: `Tabs`, одна сводка, кнопка «В блокчейне»; WL B2C Compact «Выплаты» (14100:354389) — без `Suggest`, иконок и групп по дате; выгрузка CSV — форма в полноэкранной шторке (WL) vs кнопка в шапке (Web App «Выгрузить отчёт»); выгрузка истории — кандидат §7.12 п.2.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.6 (3064:1844); Web + Compact, Light (P3, 04.12).
 
 ### 3.6a История → Выплаты (19.11, по Web App «Merged — выплаты»)
 
@@ -355,6 +361,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - Экраны: «История · Выплаты Web / mobile · DS 2.0».
 - **Сверка 03.12:** подтверждено — итог «Всего начислено» в левой колонке-сводке (137885:44690, 170525:200070). Это блок сводки, а не итог таблицы: `Table summary bar` (§6.4) здесь не ставим.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); Mining US «История» Web (509:17816) устроена иначе — 3.6, «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.6a (3064:4439); Web + Compact, Light (P3, 04.12).
 
 ### 3.7 Форма вывода
 
@@ -364,6 +371,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** порядок — что (монета) → куда (адрес) → сколько (сумма) → комиссия и итог (`Key-value row`, Total последней) → кнопка; одна главная кнопка; итог «Будет зачислено» обязателен, если есть комиссия.
 - **Расхождения:** WL — сумма в `Input` с подписью на рамке и `Button` «Min» в суффиксе (по контракту Input «On border» — только калькуляторы); App — нет поля суммы (выводится весь остаток).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); App — счёт с «Вывести» (111505:14892); WL — «WL (B2C) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.7 (3074:3509); Web + Compact, Light (P3, 04.12).
 
 ### 3.8 Результат операции (Status screen)
 
@@ -372,6 +380,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** успех — нейтральный фон + иконка статуса, а не заливка экрана цветом (App красит экран в `status/success` — проверить контраст и Base); одна главная кнопка; крестик закрытия сверху справа.
 - **Расхождения:** зелёный экран (App) vs нейтральный с иллюстрацией (WL) vs `Toast` зелёной полосой сверху (WL «Группа была переименована»).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Geometria App — Migration test», «WL (B2C) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.8 (3075:4031); Web + Compact, Light (P3, 04.12).
 
 ### 3.9 Настройки (группа строк)
 
@@ -382,6 +391,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Основной майнинг (сверка 03.12):** липкая панель порога (`Input` % + `Chip` 25 / 40 / 50 / 75 + «Сохранить», 144210:60768) — **не используем (решение 03.12):** не третий способ сохранения. Правка порога — в Modal MD (Web) / Sheet (Compact) с закреплённым Footer «Сохранить изменения» (как в песочнице «Настройки вывода», §6.3); на странице настроек — общий способ этого раздела. App — «Сохранить» заблокирована до изменений (26744:108538), подтверждает §6.6.
 - **Расхождения:** «Сохранить» вверху справа (прошивка) vs внизу (WL); иконки у строк есть в «Общие» и нет в «Уведомлениях» — в одной странице два вида строки.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «🟣 Firmware — Migration test» (настройки — страницы 46:58483, 55:68024), «WL (B2C) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.9 (3076:4116); Web + Compact, Light (P3, 04.12).
 
 ### 3.9a Настройки уведомлений и Watcher-link (19.11, по Web App)
 
@@ -393,6 +403,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Расхождения:** Mining US — `Toggle` на канал вместо матрицы `Checkbox` каналы × типы.
 - Экраны: «Настройки · Уведомления Web / mobile», «Настройки · Вывод mobile · DS 2.0», «Watcher-link Web / mobile · DS 2.0». Заголовки пока текстом — после Publish заменить на Section header.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Mining US — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.9a (3077:4596); Web + Compact, Light (P3, 04.12).
 
 ### 3.10 Промо-блоки
 
@@ -403,6 +414,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Основной майнинг (сверка 03.12):** на mobile web `Promo card` идут столбиком, не каруселью (127811:87013); карусель — только App. Тон Danger: `Suggest` «Кошелек не прошел проверку» (170525:311865), App `Banner` AML (112802:85886) — Danger допустим для блокирующего статуса (§6.7).
 - **Расхождения:** реферальное предложение — `Suggest` Strip вверху (Web App, Продукт) vs `Promo card` внизу (дашборд) — одна задача, два способа; в основном майнинге оба на одном экране (169169:15186) — §7.11.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Geometria Web — Migration test», «Mining US — Migration test» (промо в Sidebar 756:23974, на пустом дашборде промо первыми).
+- **Образец:** Components → 📐 Конструкции, §3.10 (3078:4950); Web + Compact, Light (P3, 04.12).
 
 ### 3.11 Шаги «Как начать»
 
@@ -413,6 +425,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Основной майнинг (сверка 03.12):** пустой дашборд — шаги + FAQ-`Accordion` «Как это работает?» (170525:146313, App 87332:42156); FAQ — кандидат §7.12.
 - **Расхождения:** карусель vs столбик на Compact.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test» (1543:34507), «Mining US — Migration test» (756:29455).
+- **Образец:** Components → 📐 Конструкции, §3.11 (3078:5620); Web + Compact, Light (P3, 04.12).
 
 ### 3.10a Калькулятор доходности (19.11, по Web App «Калькулятор» REVIEW)
 
@@ -422,6 +435,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Решено 19.11:** заголовки секций — `Section header` (M — «Переводить на Coinhold», S — «Сколько переводить?», «Прогноз доходности»); итог дохода — Amount XL Tone=Success; карточка Coinhold — Card Level 2 с Ambient light (подсветка видна в Expressive).
 - Экраны: «Калькулятор Web · DS 2.0», «Калькулятор mobile · DS 2.0» (Web App — Migration test).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); калькуляторы других продуктов — 7.4.
+- **Образец:** Components → 📐 Конструкции, §3.10a (3079:5224); Web + Compact, Light (P3, 04.12).
 
 ### 3.11a Загрузка (19.11)
 
@@ -432,6 +446,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - Skeleton показываем, если загрузка дольше 1 с; анимация — по контракту Skeleton: общий блик 1.2 с, при «Уменьшить движение» — пульсация прозрачности.
 - Пример: «Дашборд Web · загрузка», «Дашборд mobile · загрузка» (Web App — Migration test, страница «Пересборка · Майнинг Web»).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — Skeleton есть только в «🟣 Monitoring — Migration test» (17647:138150) и «WL (B2B) — Migration test» (7479:115164).
+- **Образец:** Components → 📐 Конструкции, §3.11a (3080:6354); Web + Compact, Light (P3, 04.12).
 
 ### 3.12 Пустое состояние
 
@@ -443,6 +458,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Пустой дашборд майнинга (сверка 03.12):** баннер-статус подключения на месте Promo (170525:146505…147075) — состояние §6.1.
 - Примеры: «Воркеры Web · нет воркеров», «Воркеры mobile · нет воркеров» (Web App — Migration test).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Geometria App — Migration test», «Geometria Web — Migration test», «WL (B2C) — Migration test», «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.12 (3081:6815); Web + Compact, Light (P3, 04.12).
 
 ### 3.13 Мастер шагов (KYC / KYB)
 
@@ -452,6 +468,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** 3–5 шагов; на шаге — одна тема; «Далее» disabled до валидности; после последнего шага — Status screen; статус проверки после отправки — `Suggest` вверху «Профиля» (Warning / Danger + «Пройти заново»).
 - **В продукте (Geometria Web, 03.12):** перед шагами — развилка «Выберите тип аккаунта» (7655:64736); подвал «Сохранить черновик и выйти / Продолжить» (8251:211204); донабор документов после проверки (8242:75392, 8246:187239); AML-статусы (5417:212435). WL B2C — проверка ИИН / БИН при регистрации (14254:17203) — 7.8.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Geometria Web — Migration test», «WL (B2C) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.13 (3082:6985); Web + Compact, Light (P3, 04.12).
 
 ### 3.14 Сводка объекта (профиль / устройство)
 
@@ -460,6 +477,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Web:** мета в ряд; **Compact:** мета столбиком `Key-value row`, UUID наверх.
 - **Расхождения:** детали объекта — отдельная страница (Web App воркер), `Modal` широкий ≈1156 (Мониторинг), `Side panel` (прошивка — только сетка чипов и формы-правки), `Sheet` (мобильный) — см. 5.
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «🟣 Monitoring — Migration test», «🟣 Firmware — Migration test», «WL (B2B) — Migration test», «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.14 (3083:7548); Web + Compact, Light (P3, 04.12).
 
 ### 3.15 Вход, регистрация, 2FA (26.11, по флоу регистрации)
 - **Заголовок экрана шага (26.11, единая иерархия; заменяет запись «Web — Heading/XL, Compact — Display/MD»):** один уровень на всех платформах и во всех окнах — `Display/MD` (28/36), подзаголовок — Body/MD, `text/secondary`, отбивка блока заголовка от контента +8. Один и тот же дескриптор не стоит то с крупным, то с мелким заголовком; заголовок модалки — тот же `Display/MD`, а не текст в шапке.
@@ -499,6 +517,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Антибот:** окно по центру (Web) или нижняя шторка (App), пазл — из продукта; ошибка внутри окна.
 - **Продукты (сверка 03.12, правила выше не меняются):** Mining US — split, панель ≈585 (626:9569), цепочка 2FA без выбора способа и без «назад» (2307:10397…10252); WL B2C — карточка по центру (13984:18140), 2FA — `Modal` при входе (13991:22769); WL B2B — почта + пароль, 2FA только в настройках (3285:25387, 7479:28430), ошибка — `Toast` + красные поля (3284:25276); Geometria App — Госуслуги, логотип на каждом шаге, автопереход без кнопки (1566:7103), полноэкранные шаги (1566:7043); Geometria Web — `Authorization widget` (2671:226021); Мониторинг — split у владельца (2699:10892), активация сотрудника с `Code input` (7395:68151); прошивка — входа нет, только смена пароля (57:70894). Toast на Compact — Informer поверх статус-бара (1880:72916, 1030:27135) — так и в правиле (§6.7, решение 03.12).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Mining US — Migration test», «WL (B2C) — Migration test», «WL (B2B) — Migration test», «Geometria App — Migration test», «Geometria Web — Migration test», «🟣 Monitoring — Migration test», «🟣 Firmware — Migration test».
+- **Образец:** Components → 📐 Конструкции, §3.15 (3084:7913); Web + Compact, Light (P3, 04.12).
 
 ## 4. Шаблоны экранов
 
@@ -659,6 +678,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Шапка полосы (Show header, слот Header trailing — собрано 03.12):** Title + ровно один элемент — селектор (`Button` Tertiary + chevron-down, бывший `Select compact`, 170438:59889), одна `Button` («Выгрузить отчет», 156080:44659) или `Segmented`; два переключателя + кнопка в рефералах (170525:311865) — §7.11. Селектор — в шапке, не рядом с ячейкой (в mobile web 127811:87013 он стоит у первой ячейки — системное отличие).
 - **Не путать:** Payout summary — карточка, а не полоса (Geometria App 2201:55345).
 - **Источник:** основной майнинг (начало §3); «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test», «🟣 Monitoring — Migration test», «🟣 Firmware — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.2 (3093:8321); Web + Compact, Light (P3, 04.12).
 
 ### 7.3 Статусы воркеров — один способ (`Fleet summary`)
 
@@ -668,6 +688,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Приоритет:** это решение приоритетнее §0 п.5 и п.7 (решение 03.12; в §0 — ссылка сюда).
 - **Расхождения:** Порядок статусов по продуктам — 3.4. В B2B один статус назван двумя именами: Inactive / Disconnected (7479:76050).
 - **Источник:** «🟣 Monitoring — Migration test», «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «WL (B2B) — Migration test», «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.3 (3094:8373); Web + Compact, Light (P3, 04.12).
 
 ### 7.4 Калькулятор дохода (WL B2C, Geometria Web / App, Mining US)
 
@@ -677,6 +698,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** итог — одно крупное число на колонку; допущения (курс, комиссия) — в `Key-value row`, не в тексте.
 - **Связь:** страница калькулятора майнинга — 3.10a; модалка — для продуктов без отдельного раздела.
 - **Источник:** «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.4 (3095:8646); Web + Compact, Light (P3, 04.12).
 
 ### 7.5 Реферальная программа (WL B2C «Бонусы за друга», Geometria Web)
 
@@ -684,6 +706,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** ссылка — всегда поле с копированием, не текст; пустая таблица — `Empty state` с подсказкой следующего шага.
 - В Geometria App рефералов нет.
 - **Источник:** «WL (B2C) — Migration test» (14116:410080, 14116:409461), «Geometria Web — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.5 (3096:9045); Web + Compact, Light (P3, 04.12).
 
 ### 7.6 Настройки в модалке (WL B2C, Мониторинг, WL B2B)
 
@@ -693,6 +716,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Geometria App:** настройки — список-меню в «Профиле» (1605:4049); код — 6 ячеек в `Sheet` (1605:18160).
 - **Правила:** модалка — когда настроек ≤ 3 разделов и пользователь не уходит с дашборда; больше — страница с `Tabs` (Geometria Web «Профиль») или страница настроек (3.9). Вложенная модалка — только подтверждение, не глубже 2 слоёв (6.3a).
 - **Источник:** «WL (B2C) — Migration test», «🟣 Monitoring — Migration test», «WL (B2B) — Migration test», «Geometria App — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.6 (3097:9421); Web + Compact, Light (P3, 04.12).
 
 ### 7.7 API-ключ и субаккаунты · Watcher link
 
@@ -702,6 +726,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** секрет — `Input` Read-only + копирование (как `Address`); опасное действие («Отключить») — Secondary с подтверждением `Modal`.
 - **Расхождения:** Mining US — у аккаунтов «Используется / Активировать» вместо `Toggle` (1908:27068).
 - **Источник:** «WL (B2C) — Migration test», «Mining US — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.7.1 (3098:9973); Web + Compact, Light (P3, 04.12).
 
 **7.7.2 Watcher link (WL B2C, Geometria Web / App, Mining US, WL B2B)**
 - **Вариант «одна ссылка»:** одна `Card` со ссылкой, копированием и Danger «Удалить» — Geometria Web 1.1 (2430:120261), Geometria App (2201:60268), Mining US (683:21833).
@@ -709,6 +734,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Публичная страница Watcher link** (без сайдбара) — кандидат, §7.12 п.7.
 - **Расхождения:** удаление без подтверждения — Mining US (683:21833), Geometria App (2201:60268) — §7.11 «§6.2».
 - **Источник:** «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test», «WL (B2B) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.7.2 (3100:10385); Web + Compact, Light (P3, 04.12).
 
 ### 7.8 Верификация (Geometria «KYC Banner», «SettingsVerification»)
 
@@ -718,6 +744,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** один баннер на экран — в профиле баннер в контенте, в сайдбаре скрыт; после верификации баннер исчезает, статус — в `Profile block`.
 - **Расхождения:** Geometria Web в профиле — наоборот (только в сайдбаре); баннер над `Empty state` — два призыва на экране (Geometria App 1871:37236, Geometria Web Compact 1575:83650; 3.12).
 - **Источник:** «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test», «WL (B2C) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.8 (3101:10563); Web + Compact, Light (P3, 04.12).
 
 ### 7.9 Доступ закрыт
 
@@ -726,6 +753,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** нет основного действия, которое решит проблему, — обе кнопки Secondary; есть (продлить подписку, открыть на десктопе) — одна Primary. Текст объясняет причину и что сделать.
 - **Расхождения:** без кнопок — VPN (4601:58549), 404 B2B (7315:12149) — против 3.15 «Тупиковые экраны».
 - **Источник:** «Geometria Web — Migration test», «🟣 Monitoring — Migration test», «Mining US — Migration test», «WL (B2C) — Migration test», «WL (B2B) — Migration test».
+- **Образец:** Components → 📐 Конструкции, §7.9 (3102:10812); Web + Compact, Light (P3, 04.12).
 
 ### 7.10 Виджеты (раздел «━━ ВИДЖЕТЫ ━━», 01–02.12)
 
@@ -892,6 +920,7 @@ Components → страница «📐 Конструкции» (после ра
 - **Правила:** адрес — `Address` (копирование), не `Input` Read-only; шаги — номер + текст, без карточки на шаг и без колонки шагов слева; предупреждение о синхронизации — один `Suggest` над формой; ⓘ нет.
 - **Расхождения:** WL B2C, Geometria Web — двухколоночная модалка ≈ 1000 (шаги слева в плашках, форма справа) → одна колонка MD; Geometria App — шаги карточками с кругом 40, «Внимание» с иконкой; WL B2C — монета и регион в один ряд; основной майнинг и Mining US — `Modal` 540 → MD 560; мобильный веб — отдельная страница с «назад» → `Sheet`.
 - **Источник:** «🟣 Web App — Migration test» 170525:195057 (Web, модалка на пустом дашборде), 170525:195953 (мобильный веб); WL B2C 14038:167204; Geometria Web 2786:180138; Geometria App 1871:56966; Mining US 1030:27663.
+- **Образец:** Components → 📐 Конструкции, §7.14 (3111:10885); Web + Compact, Light (P3, 04.12).
 
 ### 7.15 Выгрузка истории (04.12, P3 b4; из §7.12 п.2)
 
@@ -901,6 +930,7 @@ Components → страница «📐 Конструкции» (после ра
 - **Правила:** формат — `Segmented` (2–4 значения), не `Select`; что выгружать — `Select` (тип операций одним полем), `Checkbox` — только набор колонок отчёта (Мониторинг); подпись поля — Above (§0 п.12, форма); одна кнопка действия, «Сбросить» / «Reset» не делаем; лимит выгрузок и пределы периода — helper поля, не отдельная строка под кнопкой.
 - **Расхождения:** основной майнинг — `Modal` 480, подписи On border → MD 560, Above; WL B2C, Geometria — `Checkbox` «Начисления · Выплаты» и `Select` «Формат файла» → `Select` «Тип транзакции» и `Segmented`; WL B2B — «Clear» у периода и вторая кнопка «Reset»; Мониторинг — поля в две колонки и пояснение слева от кнопки; WL B2C — «Осталось 4 из 5 выгрузок» под кнопкой.
 - **Источник:** «🟣 Web App — Migration test» 121497:12227, 76363:88520 (Web); WL B2C 14111:373696; Geometria Web 2430:83400; Geometria App 2201:55798; WL B2B 7479:48427; Мониторинг 31494:99012.
+- **Образец:** Components → 📐 Конструкции, §7.15 (3112:11293); Web + Compact, Light (P3, 04.12).
 
 ### 7.16 Группы воркеров (04.12, P3 b4; из §7.12 п.3)
 
@@ -911,6 +941,7 @@ Components → страница «📐 Конструкции» (после ра
 - **Правила:** в строке группы и воркера — одно действие «⋯» (§6.4); итог группы — в её строке, итог всех — `Table summary bar` внизу карточки (§6.4), не первой строкой; редактирование и удаление группы — в «⋯»; удаление — подтверждение `Modal` SM (§6.2).
 - **Расхождения:** Geometria Web / App — группы карточками-строками с UUID и копированием, кнопки «карандаш» и шеврон справа; итог первой строкой (Geometria Web, Mining US); Mining US — группа значком у имени воркера; Geometria App — успех создания Status screen с иллюстрацией → `Toast`; App основного майнинга — сортировка `Floating button` (§7.12 п.16).
 - **Источник:** «🟣 Web App — Migration test» 156121:60297 (группы), 156121:67106 (создание); «🟣 App — Migration test» 33254:69343; Geometria Web 1983:130278, 2786:178134; Geometria App 1871:70063, 1880:71543; WL B2C 14070:266870; Mining US 509:14797.
+- **Образец:** Components → 📐 Конструкции, §7.16 (3114:11739); Web + Compact, Light (P3, 04.12).
 
 ## 5. Вопросы и кандидаты в парковку
 
