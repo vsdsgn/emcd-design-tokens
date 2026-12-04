@@ -8,6 +8,7 @@ import DsIcon from './DsIcon.vue';
 import DsBadge from './DsBadge.vue';
 import DsDivider from './DsDivider.vue';
 import DsButton from './DsButton.vue';
+import { nextMajor, isPassed } from './nextMajor.js';
 const props = defineProps({
   type: { type: String, default: 'main' },
   layout: { type: String, default: 'compact' },
@@ -27,6 +28,7 @@ const props = defineProps({
   transferLabel: { type: String, default: 'Перевести' },
 });
 const emit = defineEmits(['action', 'transfer']);
+if (!isPassed('showInfo') && props.info != null) nextMajor('AccountWidget.showInfo', 'без showInfo сейчас ⓘ видна (true), в следующем major будет false (Figma Show info = Off, 04.12) — задайте showInfo явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
 const ICONS = ['plus', 'exchange', 'send'];
 const WEB_ICONS = ['plus', 'refresh', 'send'];
 const web = computed(() => props.layout === 'web');

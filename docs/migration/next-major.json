@@ -46,6 +46,9 @@
       "api": ["StackedBarWidget", "DsStackedBarWidget", ".emcd-sbw"] },
     { "id": "NM-15", "title": "Transaction Payout со ссылкой «В Explorer»: строка — не цель, детали — название как Link (03.12; заметка, content новее снимка API)",
       "contract": [],
+      "api": [] },
+    { "id": "NM-16", "title": "ⓘ по умолчанию Off (правило 04.12): StatCard info, AccountWidget / ProfileBlock showInfo — false (Figma Info / Show info = Off); Input amount и Slider — в коде ⓘ только при переданном info, без изменений",
+      "contract": [["Stat card", "Info"], ["Account widget", "Show info"], ["Profile block", "Show info"]],
       "api": [] }
   ]
 }

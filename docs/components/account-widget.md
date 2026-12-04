@@ -14,6 +14,7 @@
 - Когда нет: одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; разбивка по категориям — Stacked bar widget (deprecated).
 - Правило выбора варианта:
   - Type — по счёту: Main — основной (подсчета, «На выводе», действия), Trading — торговый («Перевести»), Mining — майнинг-счёт, всегда без действий
+  - Show info — по умолчанию Off (ⓘ — исключение, 04.12): заголовок счёта понятен без подсказки; в коде showInfo пока true — NM-16
   - Layout — по вьюпорту: Web на ширине Web (кнопки справа, подсчета полосой с отводом от суммы), Compact в App и mobile web (подсчета списком, действия сегментами снизу, у Trading — кнопка на всю ширину)
 - Не делаем: действия у Mining; подсчета у Trading и Mining; второй способ показать «Майнинг счет + Вывести» в этом виджете — для пула без кошелька это Stat strip
 
@@ -44,7 +45,7 @@
 |---|---|---|---|
 | Amount | текст | «$ 0» | 6 из 6 |
 | Decimals | текст | «.00» | 6 из 6 |
-| Show info | булево | вкл | 6 из 6 |
+| Show info | булево | выкл | 6 из 6 |
 | Show badge | булево | вкл | 6 из 6 |
 | Show changes | булево | выкл | 6 из 6 |
 | Show sub-balances | булево | вкл | 6 из 6 |
@@ -127,7 +128,7 @@
 Код в репо: React `packages/react/src/index.js` (`AccountWidget`), Vue `packages/vue/src/DsAccountWidget.vue`, CSS `claude-ds/components/AccountWidget/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsAccountWidget>`; Flutter: `DsAccountWidget`.
-- Props: `type`: main | trading | mining; `layout`: compact | web; `amount`: string или слот; `decimals`: string или слот; `showInfo`: boolean = true; `showBadge`: boolean = true; `showChanges`: boolean = false; `showSubBalances`: boolean = true; `showPending`: boolean = true.
+- Props: `type`: main | trading | mining; `layout`: compact | web; `amount`: string или слот; `decimals`: string или слот; `showInfo`: boolean = false; `showBadge`: boolean = true; `showChanges`: boolean = false; `showSubBalances`: boolean = true; `showPending`: boolean = true.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

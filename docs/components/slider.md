@@ -16,6 +16,7 @@
   - Type: Single — одно значение из шкалы шагов (плечо, срок, доля реинвеста); Range — диапазон «от–до», два ползунка (фильтры: комиссия, хешрейт).
   - Steps: 3 / 5 / 10 — шкала с шагами (промежуточные числа шагов — тем же устройством); Continuous — непрерывная шкала.
   - Labels: On — подписи шагов под дорожкой, когда значения шагов нужно видеть; Off — значение только в строке «подпись — значение».
+  - Info icon — по умолчанию Off (ⓘ — исключение, 04.12): включать, только когда шкалу без пояснения не понять
   - Size: M — дорожка 18 с точками шагов (legacy base slider, Web); S — дорожка 4, ползунок 12, без точек (legacy amount slider, App).
 - Не делаем: точная сумма или адрес слайдером — Input / Input amount; больше 10 шагов на шкале; значение только положением ползунка, без числа
 
@@ -53,7 +54,7 @@
 | Description | текст | «Чем выше плечо, тем выше риск ликвидации» | 56 из 56 |
 | Show label | булево | вкл | 56 из 56 |
 | Show description | булево | вкл | 56 из 56 |
-| Info icon | булево | вкл | 56 из 56 |
+| Info icon | булево | выкл | 56 из 56 |
 | Focus ring | булево | выкл | 56 из 56 · служебное |
 
 ## 6. Content / slots
@@ -104,7 +105,7 @@
 Код в репо: React `packages/react/src/index.js` (`Slider`), Vue `packages/vue/src/DsSlider.vue`, CSS `claude-ds/components/Slider/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSlider>`; Flutter: `DsSlider`.
-- Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `size`: s | m; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = true; `disabled`: boolean.
+- Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `size`: s | m; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = false; `disabled`: boolean.
 - Состояния (Default, Disabled, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-03)

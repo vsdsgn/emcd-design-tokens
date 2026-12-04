@@ -52,7 +52,7 @@
 | Value | текст | «1 250.00» | 7 из 7 |
 | Description | текст | «От 1000 USDT» | 7 из 7 |
 | Balance | текст | «0.40004192» | 7 из 7 |
-| Info icon | булево | вкл | 7 из 7 |
+| Info icon | булево | выкл | 7 из 7 |
 | Show balance | булево | вкл | 7 из 7 |
 | Message | текст | «Недостаточно средств на балансе» | 7 из 7 |
 | Show currency | булево | вкл | 7 из 7 |
@@ -114,7 +114,7 @@
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsInputAmount>`; Flutter: `DsInputAmount`.
-- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = true; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true; `infoFocusRing`: boolean = false; `error`: boolean; `disabled`: boolean; `skeleton`: boolean.
+- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = false; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true; `infoFocusRing`: boolean = false; `error`: boolean; `disabled`: boolean; `skeleton`: boolean.
 - Состояния (Default, Focus, Error, Disabled, Hover, Skeleton, Filled): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)

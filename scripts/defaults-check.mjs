@@ -203,6 +203,24 @@ for (const [name, { s, def }] of contractDef) {
     }
   }
 }
+// 4b. Булевы свойства из очереди next-major (пара [набор, свойство], а не ось): умолчание кода против Figma (манифест props[].def).
+// 04.12: ⓘ по умолчанию Off (Stat card Info, Account widget / Profile block Show info) — код держит прежнее true до major (NM-16). См. docs/LESSONS.md#l-081
+const BOOL_PROP = { 'Stat card': { Info: 'info' }, 'Account widget': { 'Show info': 'showInfo' }, 'Profile block': { 'Show info': 'showInfo' } };
+let boolCompared = 0;
+for (const it of NEXT.items) for (const [name, prop] of it.contract || []) {
+  const s = sets.get(name); if (!s || (s.axes && prop in s.axes)) continue;
+  const fp = (s.props || []).find((x) => x.name === prop && x.type === 'BOOLEAN');
+  if (!fp) { errors.push(`next-major ${it.id}: у ${name} нет оси или булева свойства «${prop}»`); continue; }
+  const c = CODE[name] || {}; const p = (BOOL_PROP[name] && BOOL_PROP[name][prop]) || camel(prop);
+  const want = String(fp.def);
+  for (const [k, o] of [['React', (c.react || [pascal(name)]).map(reactDefaults).filter(Boolean)[0]], ['Vue', vueDefaults(c.vue || 'Ds' + pascal(name))]]) {
+    if (!o || !(p in o)) { skipped.push(`${name}.${prop}: ${k} — нет prop \`${p}\``); continue; }
+    const got = o[p] === undefined ? 'false' : o[p];
+    compared++; boolCompared++;
+    if (got !== want) { pending.push(`${name}: ${k} \`${p}\` = ${got}, Figma ${prop} = ${fp.def} — ${it.id}`); pendingUsed.add(`${name}.${prop}`); }
+  }
+}
+console.log(`булевы свойства из очереди next-major сверено: ${boolCompared}`);
 console.log(`объяснено (не сверяется по причине): ${explained.length}`);
 for (const e of explained) console.log(`  · ${e}`);
 console.log(`пропущено (оси нет в коде): ${skipped.length}`);

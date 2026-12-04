@@ -18,7 +18,7 @@
   - State: Default — данные есть; Skeleton — данные грузятся дольше 1 с.
   - Label — что и за какой период; Value — крупное число (Heading/XL); Unit — отдельным текстом рядом с числом.
   - Delta: On — есть сравнение с прошлым периодом: Badge S (Success — рост, Danger — падение, Neutral — без изменений) + Delta caption («к вчера»); Off — сравнения нет.
-  - Info: On — у метрики есть определение (тултип).
+  - Info: по умолчанию Off (ⓘ — исключение, правило 04.12, docs/BUILD-RULES.md); On — только когда метрику без определения не понять (расчёт, комиссия, схема начислений): тултип с определением. В коде info пока true — NM-16 (docs/migration/next-major.md).
   - Show footer: On — в слот Footer ставится спарклайн / мини-график или ссылка; по умолчанию Off.
   - Ambient light: On — только у одной герой-карточки на экран (Expressive); в Base пятно прозрачное.
   - В ряду карточки одной высоты.
@@ -58,7 +58,7 @@
 | Label | текст | «Хешрейт · 24 ч» | 8 из 10 |
 | Value | текст | «124.5» | 8 из 10 |
 | Unit | текст | «TH/s» | 8 из 10 |
-| Info | булево | вкл | 8 из 10 |
+| Info | булево | выкл | 8 из 10 |
 | Delta | булево | вкл | 8 из 10 |
 | Delta caption | текст | «к вчера» | 8 из 10 |
 | Show footer | булево | выкл | 8 из 10 |
@@ -114,7 +114,7 @@
 Код в репо: React `packages/react/src/index.js` (`StatCard`), Vue `packages/vue/src/DsStatCard.vue`, CSS `claude-ds/components/StatCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatCard>`; Flutter: `DsStatCard`.
-- Props: `tone`: neutral | danger | warning | success; `align`: start | center; `label`: string или слот; `value`: string или слот; `unit`: string или слот; `info`: boolean = true; `delta`: boolean = true; `deltaCaption`: string или слот; `showFooter`: boolean = false; `footer`: string или слот; `ambientLight`: boolean = false; `link`: boolean = false; `skeleton`: boolean.
+- Props: `tone`: neutral | danger | warning | success; `align`: start | center; `label`: string или слот; `value`: string или слот; `unit`: string или слот; `info`: boolean = false; `delta`: boolean = true; `deltaCaption`: string или слот; `showFooter`: boolean = false; `footer`: string или слот; `ambientLight`: boolean = false; `link`: boolean = false; `skeleton`: boolean.
 - Состояния (Default, Skeleton): `skeleton` — props.
 
 ## 14. Acceptance (2026-12-03)

@@ -10,6 +10,7 @@ import DsStatus from './DsStatus.vue';
 import DsBadge from './DsBadge.vue';
 import DsInput from './DsInput.vue';
 import DsIconButton from './DsIconButton.vue';
+import { nextMajor, isPassed } from './nextMajor.js';
 const props = defineProps({
   login: String,
   initials: String,
@@ -37,6 +38,7 @@ const props = defineProps({
   currencyLabel: { type: String, default: 'Валюта отображения' },
   editLoginLabel: { type: String, default: 'Изменить логин' }, // 03.12: ✎ после логина (Row / Stack) — при слушателе @edit-login
 });
+if (!isPassed('showInfo')) nextMajor('ProfileBlock.showInfo', 'без showInfo сейчас ⓘ у логина видна (true), в следующем major будет false (Figma Show info = Off, 04.12) — задайте showInfo явно.'); // NM-16, см. docs/LESSONS.md#l-081
 const emit = defineEmits(['security', 'last-login', 'copy', 'copy-uuid', 'currency', 'edit-login']);
 const rawProps = getCurrentInstance()?.vnode.props || {};
 const canEdit = 'onEditLogin' in rawProps || 'onEdit-login' in rawProps;

@@ -4,7 +4,8 @@ import DsBadge from './DsBadge.vue';
 import DsTooltip from './DsTooltip.vue';
 import DsIconButton from './DsIconButton.vue';
 import DsIcon from './DsIcon.vue';
-defineProps({
+import { nextMajor, isPassed } from './nextMajor.js';
+const props = defineProps({
   tone: { type: String, default: 'neutral' },        // neutral | danger | warning | success (плитки статусной сводки)
   align: { type: String, default: 'start' },         // start | center (плитки-счётчики статусов)
   label: String,
@@ -23,6 +24,7 @@ defineProps({
   skeleton: Boolean,                                 // загрузка: полосы подписи, числа и дельты (дельта — при delta), высота как у Default; тон — neutral (решает родитель)
 });
 defineEmits(['link']);
+if (!isPassed('info') && props.infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
 </script>
 <template>
   <div v-if="skeleton" :class="['emcd-stat', tone !== 'neutral' && `emcd-stat--${tone}`, align === 'center' && 'emcd-stat--center', 'emcd-stat--skeleton', ambientLight && 'emcd-stat--ambient']" aria-busy="true">

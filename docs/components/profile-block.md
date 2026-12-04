@@ -15,6 +15,7 @@
 - Правило выбора варианта:
   - Layout — по вьюпорту: Row на ширине Web, Stack в App и mobile web
   - верификация и безопасность — Badge S, не Status; Show security включён по умолчанию
+  - Show info — по умолчанию Off (ⓘ — исключение, 04.12): подпись «Логин» понятна без подсказки; в коде showInfo пока true — NM-16
 - Не делаем: Status вместо Badge; второй способ показать UUID или валюту вне виджета
 
 ## 3. Anatomy
@@ -45,7 +46,7 @@
 | Show security | булево | вкл | 2 из 2 |
 | Last login | текст | «Macbook Pro M2 Max • 1 янв 2023, 15:45:55» | 2 из 2 |
 | Show address | булево | вкл | 2 из 2 |
-| Show info | булево | вкл | 2 из 2 |
+| Show info | булево | выкл | 2 из 2 |
 | Show UUID | булево | вкл | 2 из 2 |
 | UUID | текст | «UUID 57a5ee68-902c-4332-8c09-f07da0f23b8f» | 2 из 2 |
 | Show currency | булево | вкл | 2 из 2 |
@@ -107,7 +108,7 @@
 Код в репо: React `packages/react/src/index.js` (`ProfileBlock`), Vue `packages/vue/src/DsProfileBlock.vue`, CSS `claude-ds/components/ProfileBlock/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsProfileBlock>`; Flutter: `DsProfileBlock`.
-- Props: `layout`: stack | row; `login`: string или слот; `showSecurity`: boolean = true; `lastLogin`: string или слот; `showAddress`: boolean = true; `showInfo`: boolean = true; `showUUID`: boolean = true; `uUID`: string или слот; `showCurrency`: boolean = true; `currency`: string или слот.
+- Props: `layout`: stack | row; `login`: string или слот; `showSecurity`: boolean = true; `lastLogin`: string или слот; `showAddress`: boolean = true; `showInfo`: boolean = false; `showUUID`: boolean = true; `uUID`: string или слот; `showCurrency`: boolean = true; `currency`: string или слот.
 
 ## 14. Acceptance (2026-12-03)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
