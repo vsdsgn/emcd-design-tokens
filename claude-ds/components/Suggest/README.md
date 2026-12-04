@@ -17,3 +17,5 @@
 **Доступность:** `<section>`; крестик — Icon button с `aria-label`; тон дублируется иконкой и текстом.
 
 Классы: `emcd-suggest` + слой декора `__decor` / `__light`; `emcd-suggest [emcd-suggest--strip] [emcd-suggest--{accent|success|warning|danger}] [emcd-suggest--no-close]`; внутри `emcd-suggest__leading`, `emcd-suggest__content` (`emcd-suggest__text` → `emcd-suggest__title`, `emcd-suggest__desc`; `emcd-suggest__actions`), `emcd-suggest__close`.
+
+**Strip · toned (04.12, вариант A):** `toned` — подложка `status-*-subtle` (accent — `accent-subtle`), обводка `status-*-border`, иконка тона, кнопка Tertiary S; уже 560 — кнопки под текстом. Сейчас по prop, для strip по умолчанию — в следующем major (NM-18).
