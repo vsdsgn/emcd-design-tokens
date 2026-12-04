@@ -8,6 +8,7 @@ import { nextMajor, isPassed } from './nextMajor.js';
 const props = defineProps({
   tone: { type: String, default: 'neutral' },        // neutral | danger | warning | success (плитки статусной сводки)
   align: { type: String, default: 'start' },         // start | center (плитки-счётчики статусов)
+  size: { type: String, default: 'm' },              // m | s (04.12: плитки в ряд из 3 на Compact)
   label: String,
   value: [String, Number],
   unit: String,
@@ -27,13 +28,13 @@ defineEmits(['link']);
 if (!isPassed('info') && props.infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
 </script>
 <template>
-  <div v-if="skeleton" :class="['emcd-stat', tone !== 'neutral' && `emcd-stat--${tone}`, align === 'center' && 'emcd-stat--center', 'emcd-stat--skeleton', ambientLight && 'emcd-stat--ambient']" aria-busy="true">
+  <div v-if="skeleton" :class="['emcd-stat', tone !== 'neutral' && `emcd-stat--${tone}`, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', 'emcd-stat--skeleton', ambientLight && 'emcd-stat--ambient']" aria-busy="true">
     <div class="emcd-stat__label-row"><span class="emcd-stat__bone" style="width:96px;height:12px" /></div>
     <div class="emcd-stat__value-row"><span class="emcd-stat__bone" style="width:140px;height:28px" /></div>
     <div v-if="delta" class="emcd-stat__delta-row"><span class="emcd-stat__bone" style="width:112px;height:16px" /></div>
     <div v-if="showFooter && $slots.footer" class="emcd-stat__footer"><slot name="footer" /></div>
   </div>
-  <div v-else :class="['emcd-stat', tone !== 'neutral' && `emcd-stat--${tone}`, align === 'center' && 'emcd-stat--center', ambientLight && 'emcd-stat--ambient']">
+  <div v-else :class="['emcd-stat', tone !== 'neutral' && `emcd-stat--${tone}`, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', ambientLight && 'emcd-stat--ambient']">
     <div class="emcd-stat__label-row">
       <span class="emcd-stat__label"><slot name="label">{{ label }}</slot></span>
       <DsTooltip v-if="info && infoText" :text="infoText">

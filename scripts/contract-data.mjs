@@ -2021,6 +2021,7 @@ export const DATA = [
       'Ambient light: On — только у одной герой-карточки на экран (Expressive); в Base пятно прозрачное.',
       'В ряду карточки одной высоты.',
       'Tone (17.11): Neutral — по умолчанию; Danger / Warning / Success — плитки статусной сводки (Отключённые / Нестабильные / Активные): подложка `status/*/subtle`, значение `text/*`. Не для украшения.',
+      'Size (04.12): M — по умолчанию (подпись `type/label/lg` 16, значение Display/MD 28, min `size/field/min` 160); S — плитки в ряд из 3 на Compact (подпись Label/SM 12, значение Heading/LG 20, единица Body/SM, min `size/field/multi-min` 96). На Web — M.',
     ],
     never: 'несколько чисел в одной карточке; анимация счётчика; больше одной карточки с Ambient light на экран.',
     anatomy: [
@@ -2033,7 +2034,7 @@ export const DATA = [
     ],
     group: NONE + '; Skeleton — загрузка',
     states: ['Default — подпись, число, единица, дельта.', 'Skeleton — три полосы на месте подписи, числа и дельты; высота как у Default (118), без прыжка при загрузке.'],
-    defaults: { State: 'Default' },
+    defaults: { State: 'Default', Size: 'M' },
     propsNote: ['Label, Value, Unit, Info, Delta, Delta caption, Show footer, Footer привязаны только к Default; Ambient light — к обоим вариантам.'],
     content: [
       'Длинный текст: Label — одна строка, многоточие (03.12); min ширины — `size/field/min` (160; 04.12, было `size/card/min` 280: плитки статусов в колонке Web 160); Value — одна строка ≤ 240, Unit — ≤ 64, обе с многоточием, единица стоит рядом с числом; Delta caption — одна строка ≤ 160 с многоточием.',
@@ -3010,6 +3011,7 @@ export const DATA = [
       'Primary action / Secondary action: 0, 1 или 2 кнопки; Secondary action без Primary action не включается. Ряд кнопок скрывается вместе с Primary action (13.11).',
       'Show title / Show description: хотя бы одно включено. Show leading — левый блок вкл / выкл; Leading — слот: по умолчанию иконка тона, можно логотип продукта или монету (Coin) (слот с 2026-11-16). Close — крестик, если сообщение можно скрыть.',
       'Кнопка действия — всегда Tertiary S (решение 2026-11-26; заменяет решение 2026-11-16 про Secondary / Primary). Ошибку сервера в форме показываем не Suggest, а плашкой над CTA — `docs/patterns.md` 3.15.',
+      'Strip (04.12, вариант A, ок Стефана; заменяет «в Base все тона нейтральны» 01.12): подложка `status/*/subtle` (Accent — `accent/subtle`), обводка `status/*/border` (Accent — `border/accent`), Neutral — `surface/level-2` + `border/subtle`; иконка тона слева (слот Leading, Show leading); заголовок `text/primary`; кнопка Tertiary S; уже 560 (Compact) — кнопки переносятся под текст (WRAP, текст min `size/field/min`). Код: prop `toned` (сейчас false), умолчание для strip — NM-18 (`docs/migration/next-major.md`).',
     ],
     never: 'больше двух кнопок; автоскрытие по таймеру (это Toast).',
     anatomy: [

@@ -11,6 +11,8 @@ const props = defineProps({
   description: String,
   showDescription: { type: Boolean, default: true },
   showLeading: { type: Boolean, default: undefined }, // по умолчанию: card — вкл; strip — выкл (без иконки), если не передан слот leading
+  toned: Boolean,                               // 04.12 вариант A: подложка и обводка тона, иконка, Tertiary S (умолчание strip — NM-18)
+  actionType: String,                           // secondary | tertiary; по умолчанию secondary, при toned — tertiary
   primaryAction: { type: Boolean, default: true },
   primaryLabel: { type: String, default: 'Подробнее' },
   secondaryAction: Boolean,
@@ -21,14 +23,15 @@ const props = defineProps({
 const emit = defineEmits(['close', 'primary', 'secondary']);
 const shown = ref(true);
 const slots = useSlots();
-const lead = computed(() => props.showLeading ?? (props.layout === 'strip' ? !!slots.leading : true));
+const lead = computed(() => props.showLeading ?? (props.layout === 'strip' ? (props.toned || !!slots.leading) : true));
+const act = computed(() => props.actionType ?? (props.toned ? 'tertiary' : 'secondary'));
 const ICON = {
   neutral: ['M12 11v5M12 8h.01', true], accent: ['M12 11v5M12 8h.01', true], success: ['M8.5 12.5l2.5 2.5 4.5-5', true],
   warning: ['M10.3 4.2L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 10v4M12 17h.01', false], danger: ['M12 8v4.5M12 16h.01', true],
 };
 </script>
 <template>
-  <section v-if="shown" :class="['emcd-suggest', layout === 'strip' && 'emcd-suggest--strip', tone !== 'neutral' && `emcd-suggest--${tone}`, !close && 'emcd-suggest--no-close']">
+  <section v-if="shown" :class="['emcd-suggest', layout === 'strip' && 'emcd-suggest--strip', toned && 'emcd-suggest--toned', tone !== 'neutral' && `emcd-suggest--${tone}`, !close && 'emcd-suggest--no-close']">
     <!-- Декор Expressive (01.12): обводка цвета тона + свечение снизу; в Base не рисуется -->
     <span class="emcd-suggest__decor" aria-hidden="true"><span class="emcd-suggest__light" /></span>
     <span v-if="lead" class="emcd-suggest__leading">
@@ -42,7 +45,7 @@ const ICON = {
       </div>
       <div v-if="primaryAction" class="emcd-suggest__actions">
         <!-- Действие (26.11): Secondary S у всех тонов; Primary внутри Suggest не используем -->
-        <DsButton type="secondary" size="s" :label="primaryLabel" @click="emit('primary')" />
+        <DsButton :type="act" size="s" :label="primaryLabel" @click="emit('primary')" />
         <DsButton v-if="secondaryAction" type="tertiary" size="s" :label="secondaryLabel" @click="emit('secondary')" />
       </div>
     </div>

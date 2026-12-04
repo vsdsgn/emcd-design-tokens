@@ -1,4 +1,4 @@
-# Modal — контракт (2026-12-03)
+# Modal — контракт (2026-12-04)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -127,7 +127,7 @@
 - Прокрутка (03.12, только добавлено, API прежний): `.emcd-modal` — `max-height: calc(100dvh - 2 × var(--layout-margin))`, колонка flex; `.emcd-modal__body` — `overflow-y: auto`, `min-height: 0`; шапка и Footer не прокручиваются.
 - Пределы строк в CSS (03.12): `.emcd-modal__title` — 2 строки «…»; Header=Coin — заголовок и `description` («тикер · сеть») по одной строке «…». Header=Illustration (03.12): `header="illustration"` + слот `illustration` (React prop, Vue `#illustration`) — крестик в строке шапки, ниже иллюстрация, заголовок и описание по центру; описание — до 3 строк «…» (`-webkit-line-clamp: 3`). Size — prop `width` sm · md (по умолчанию) · lg.
 
-## 14. Acceptance (2026-12-03)
+## 14. Acceptance (2026-12-04)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

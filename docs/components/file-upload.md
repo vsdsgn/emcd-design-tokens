@@ -1,4 +1,4 @@
-# File upload — контракт · draft (2026-12-03)
+# File upload — контракт · draft (2026-12-04)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -76,7 +76,7 @@
 - Props: `error`: boolean; `disabled`: boolean.
 - Состояния (Default, Hover, Dragging, Error, Disabled, Pressed): Focus, Hover, Dragging, Pressed — из платформы, не props; `error`, `disabled` — props.
 
-## 14. Acceptance (2026-12-03)
+## 14. Acceptance (2026-12-04)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечаний по манифесту нет.
 

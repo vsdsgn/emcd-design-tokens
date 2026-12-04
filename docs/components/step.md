@@ -1,4 +1,4 @@
-# Step — контракт (2026-12-03)
+# Step — контракт (2026-12-04)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -89,7 +89,7 @@
 - Props: `label`: string или слот; `description`: string или слот; `showDescription`: boolean = false; `current`: boolean; `success`: boolean.
 - Состояния (Default, Current, Success): `current`, `success` — props.
 
-## 14. Acceptance (2026-12-03)
+## 14. Acceptance (2026-12-04)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 120).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

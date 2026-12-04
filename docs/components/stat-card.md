@@ -1,4 +1,4 @@
-# Stat card — контракт (2026-12-03)
+# Stat card — контракт (2026-12-04)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -23,6 +23,7 @@
   - Ambient light: On — только у одной герой-карточки на экран (Expressive); в Base пятно прозрачное.
   - В ряду карточки одной высоты.
   - Tone (17.11): Neutral — по умолчанию; Danger / Warning / Success — плитки статусной сводки (Отключённые / Нестабильные / Активные): подложка `status/*/subtle`, значение `text/*`. Не для украшения.
+  - Size (04.12): M — по умолчанию (подпись `type/label/lg` 16, значение Display/MD 28, min `size/field/min` 160); S — плитки в ряд из 3 на Compact (подпись Label/SM 12, значение Heading/LG 20, единица Body/SM, min `size/field/multi-min` 96). На Web — M.
 - Не делаем: несколько чисел в одной карточке; анимация счётчика; больше одной карточки с Ambient light на экран.
 
 ## 3. Anatomy
@@ -32,8 +33,8 @@
 - `delta row` (зазор `space/6`, max-width 248): Badge S + `delta caption` (`type/body/sm`, `text/tertiary`; max-width 160).
 - Слот `Footer`; `ambient light` — `light/ambient/color` + `light/ambient/blur`.
 - Skeleton — три вложенных Skeleton (`skeleton/base`, `radius/inner`) в строках высотой строки текста.
-- Вложено: иконки ×8, `Badge` ×8, `Icon button` ×8, `Skeleton` ×6.
-- Служебные слои (вариантов из 10): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: иконки ×16, `Badge` ×16, `Icon button` ×16, `Skeleton` ×12.
+- Служебные слои (вариантов из 20): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент; Skeleton — загрузка.
@@ -48,23 +49,24 @@
 | State | Default · Skeleton | Default |
 | Tone | Neutral · Danger · Warning · Success | Neutral |
 | Align | Start · Center | Start |
+| Size | S · M | M |
 
-Матрица: 10 из 16.
+Матрица: 20 из 32.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Хешрейт · 24 ч» | 8 из 10 |
-| Value | текст | «124.5» | 8 из 10 |
-| Unit | текст | «TH/s» | 8 из 10 |
-| Info | булево | выкл | 8 из 10 |
-| Delta | булево | вкл | 8 из 10 |
-| Delta caption | текст | «к вчера» | 8 из 10 |
-| Show footer | булево | выкл | 8 из 10 |
-| Footer | слот | — | 8 из 10 |
-| Ambient light | булево | выкл | 10 из 10 |
-| Link | булево | выкл | 8 из 10 |
+| Label | текст | «Хешрейт · 24 ч» | 16 из 20 |
+| Value | текст | «124.5» | 16 из 20 |
+| Unit | текст | «TH/s» | 16 из 20 |
+| Info | булево | выкл | 16 из 20 |
+| Delta | булево | вкл | 16 из 20 |
+| Delta caption | текст | «к вчера» | 16 из 20 |
+| Show footer | булево | выкл | 16 из 20 |
+| Footer | слот | — | 16 из 20 |
+| Ambient light | булево | выкл | 20 из 20 |
+| Link | булево | выкл | 16 из 20 |
 
 - Label, Value, Unit, Info, Delta, Delta caption, Show footer, Footer привязаны только к Default; Ambient light — к обоим вариантам.
 
@@ -99,14 +101,14 @@
 - `delta caption`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `link`: заливка / цвет `action/secondary/default`; интервал `space/6`; высота `control/height/xs`; радиус `radius/control-xs`; ширина `control/height/xs`.
 - `Skeleton`: заливка / цвет `skeleton/base`; радиус `radius/inner`.
-- Min / max корня: minWidth 160 size/field/min.
+- Min / max корня: minWidth 160 size/field/min (M), minWidth 96 size/field/multi-min (S).
 - Значений без переменной: 10 (напр. `(root):w=280`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Stat card`, вариантов 10 из 16; оси: State, Tone, Align.
+- Набор `Stat card`, вариантов 20 из 32; оси: State, Tone, Align, Size.
 - Борда: «Stat card — борда · шаблон v3», разделов 12.
 - Описание: 1879 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Expressive: Поиск: Legacy: Motion: Expressive (привязано):
 
@@ -114,10 +116,10 @@
 Код в репо: React `packages/react/src/index.js` (`StatCard`), Vue `packages/vue/src/DsStatCard.vue`, CSS `claude-ds/components/StatCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatCard>`; Flutter: `DsStatCard`.
-- Props: `tone`: neutral | danger | warning | success; `align`: start | center; `label`: string или слот; `value`: string или слот; `unit`: string или слот; `info`: boolean = false; `delta`: boolean = true; `deltaCaption`: string или слот; `showFooter`: boolean = false; `footer`: string или слот; `ambientLight`: boolean = false; `link`: boolean = false; `skeleton`: boolean.
+- Props: `tone`: neutral | danger | warning | success; `align`: start | center; `size`: s | m; `label`: string или слот; `value`: string или слот; `unit`: string или слот; `info`: boolean = false; `delta`: boolean = true; `deltaCaption`: string или слот; `showFooter`: boolean = false; `footer`: string или слот; `ambientLight`: boolean = false; `link`: boolean = false; `skeleton`: boolean.
 - Состояния (Default, Skeleton): `skeleton` — props.
 
-## 14. Acceptance (2026-12-03)
+## 14. Acceptance (2026-12-04)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (value 240, unit 64, delta caption 160) и maxWidth 248 у delta row.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

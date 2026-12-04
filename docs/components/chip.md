@@ -1,4 +1,4 @@
-# Chip — контракт (2026-12-03)
+# Chip — контракт (2026-12-04)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -106,7 +106,7 @@
 - Props: `size`: s | m; `selected`: boolean; `label`: string или слот; `meta`: boolean = false; `metaText`: string или слот; `icon`: boolean = false; `remove`: boolean = false; `trailingIcon`: boolean = false; `statusDot`: boolean = false; `disabled`: boolean; `skeleton`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled, Skeleton): Focus, Hover, Pressed — из платформы, не props; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-03)
+## 14. Acceptance (2026-12-04)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 192 @label` числом (корень — `size/chip/max`).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

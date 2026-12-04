@@ -52,6 +52,9 @@
       "api": [] },
     { "id": "NM-17", "title": "Минимальная ширина как в Figma: Stat card — size/field/min 160, Key-value row — size/row/content-min 120 (сейчас в коде min-width 0)",
       "contract": [],
+      "api": [] },
+    { "id": "NM-18", "title": "Suggest Strip — вариант A (04.12): toned по умолчанию для strip (подложка и обводка тона, иконка тона, Tertiary S); сейчас — по prop toned",
+      "contract": [],
       "api": [] }
   ]
 }

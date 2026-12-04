@@ -436,10 +436,10 @@ function PageHeader({ size = 'large', level = 1, title, subtitle, showSubtitle, 
 const DELTA_TONE = { success: 'success', danger: 'danger', neutral: 'neutral' };
 /** Stat card — один показатель. skeleton — полосы на месте подписи, числа и дельты (дельта — если delta), высота как у Default; тон в загрузке — neutral (решает родитель). tone: neutral | danger | warning | success (плитки статусной сводки); align: start | center (плитки статусов).
  *  delta + deltaValue («+4,2 %») + deltaTone: success рост · danger падение · neutral без изменений. link — Icon button XS с шевроном chevron-right, как в Figma (onLink): Danger — Secondary Danger, иначе Tertiary. */
-function StatCard({ tone = 'neutral', align = 'start', label, value, unit, info = true, infoText, delta = true, deltaValue, deltaTone = 'success', deltaCaption, showFooter = false, footer,
+function StatCard({ tone = 'neutral', align = 'start', size = 'm', label, value, unit, info = true, infoText, delta = true, deltaValue, deltaTone = 'success', deltaCaption, showFooter = false, footer,
   link = false, linkLabel = 'Открыть список', onLink, ambientLight = false, skeleton = false, className, ...rest }) {
   if (arguments[0] && arguments[0].info === undefined && infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
-  const cls = cx('emcd-stat', tone !== 'neutral' && 'emcd-stat--' + tone, align === 'center' && 'emcd-stat--center', ambientLight && 'emcd-stat--ambient', skeleton && 'emcd-stat--skeleton', className);
+  const cls = cx('emcd-stat', tone !== 'neutral' && 'emcd-stat--' + tone, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', ambientLight && 'emcd-stat--ambient', skeleton && 'emcd-stat--skeleton', className);
   if (skeleton) {
     return h('div', { className: cls, 'aria-busy': true, ...rest },
       h('div', { className: 'emcd-stat__label-row' }, h('span', { className: 'emcd-stat__bone', style: { width: 96, height: 12 } })),
@@ -516,14 +516,15 @@ function Toast({ layout = 'card', tone = 'info', title, showTitle = true, descri
 const SUGGEST_ICON = { neutral: I.info, accent: I.info, success: I.checkCircle, warning: I.alertTriangle, danger: I.alertCircle };
 /** Suggest — сообщение внутри страницы (Card — в колонке; Strip — вверху на всю ширину). 0–2 кнопки; крестик скрывает. */
 function Suggest({ layout = 'card', tone = 'neutral', title, showTitle = true, description, showDescription = true, showLeading, leading,
-  primaryAction = true, primaryLabel = 'Подробнее', onPrimary, secondaryAction = false, secondaryLabel = 'Позже', onSecondary,
+  primaryAction = true, primaryLabel = 'Подробнее', onPrimary, toned = false, actionType, secondaryAction = false, secondaryLabel = 'Позже', onSecondary,
   close = true, onClose, closeLabel = 'Скрыть', className, children, ...rest }) {
   const [shown, setShown] = React.useState(true);
   if (!shown) return null;
   const strip = layout === 'strip';
   // Strip (17.11, по продукту) — без иконки: левый блок только если явно передан leading или showLeading
-  const lead = showLeading ?? (strip ? leading != null : true);
-  return h('section', { className: cx('emcd-suggest', strip && 'emcd-suggest--strip', tone !== 'neutral' && 'emcd-suggest--' + tone, !close && 'emcd-suggest--no-close', className), ...rest },
+  const lead = showLeading ?? (strip ? (toned || leading != null) : true);
+  const act = actionType ?? (toned ? 'tertiary' : 'secondary'); // toned (04.12) — Tertiary S; умолчание для strip — NM-18
+  return h('section', { className: cx('emcd-suggest', strip && 'emcd-suggest--strip', toned && 'emcd-suggest--toned', tone !== 'neutral' && 'emcd-suggest--' + tone, !close && 'emcd-suggest--no-close', className), ...rest },
     // Декор Expressive (01.12, legacy Banner 2.0): обводка цвета тона (decor/tint) + свечение снизу light/status/<тон> (decor/light); в Base не рисуется
     h('span', { className: 'emcd-suggest__decor', 'aria-hidden': true }, h('span', { className: 'emcd-suggest__light' })),
     lead && h('span', { className: 'emcd-suggest__leading' }, leading ?? (SUGGEST_ICON[tone] || I.info)()),
@@ -533,7 +534,7 @@ function Suggest({ layout = 'card', tone = 'neutral', title, showTitle = true, d
         showDescription && description != null && h('p', { className: 'emcd-suggest__desc' }, description), children),
       primaryAction && h('div', { className: 'emcd-suggest__actions' },
         // Действие (26.11, Figma): Secondary S у всех тонов — подложка нейтральная (surface/level-2), Primary внутри Suggest не используем
-        h(Button, { type: 'secondary', size: 's', label: primaryLabel, onClick: onPrimary }),
+        h(Button, { type: act, size: 's', label: primaryLabel, onClick: onPrimary }),
         secondaryAction && h(Button, { type: 'tertiary', size: 's', label: secondaryLabel, onClick: onSecondary }))),
     close && h(IconButton, { type: 'link', size: 's', label: closeLabel, className: 'emcd-suggest__close', icon: CLOSE, onClick: () => { setShown(false); if (onClose) onClose(); } }));
 }

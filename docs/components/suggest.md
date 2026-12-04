@@ -1,4 +1,4 @@
-# Suggest — контракт (2026-12-03)
+# Suggest — контракт (2026-12-04)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -17,6 +17,7 @@
   - Primary action / Secondary action: 0, 1 или 2 кнопки; Secondary action без Primary action не включается. Ряд кнопок скрывается вместе с Primary action (13.11).
   - Show title / Show description: хотя бы одно включено. Show leading — левый блок вкл / выкл; Leading — слот: по умолчанию иконка тона, можно логотип продукта или монету (Coin) (слот с 2026-11-16). Close — крестик, если сообщение можно скрыть.
   - Кнопка действия — всегда Tertiary S (решение 2026-11-26; заменяет решение 2026-11-16 про Secondary / Primary). Ошибку сервера в форме показываем не Suggest, а плашкой над CTA — `docs/patterns.md` 3.15.
+  - Strip (04.12, вариант A, ок Стефана; заменяет «в Base все тона нейтральны» 01.12): подложка `status/*/subtle` (Accent — `accent/subtle`), обводка `status/*/border` (Accent — `border/accent`), Neutral — `surface/level-2` + `border/subtle`; иконка тона слева (слот Leading, Show leading); заголовок `text/primary`; кнопка Tertiary S; уже 560 (Compact) — кнопки переносятся под текст (WRAP, текст min `size/field/min`). Код: prop `toned` (сейчас false), умолчание для strip — NM-18 (`docs/migration/next-major.md`).
 - Не делаем: больше двух кнопок; автоскрытие по таймеру (это Toast).
 
 ## 3. Anatomy
@@ -49,11 +50,11 @@
 | Show title | булево | вкл | 10 из 10 |
 | Description | текст | «Теперь у него отдельный адрес, и мы установили его автоматически, чтобы сохранить выплаты» | 10 из 10 |
 | Show description | булево | вкл | 10 из 10 |
-| Show leading | булево | вкл | 5 из 10 |
+| Show leading | булево | вкл | 10 из 10 |
 | Primary action | булево | вкл | 10 из 10 |
 | Secondary action | булево | выкл | 10 из 10 |
 | Close | булево | вкл | 10 из 10 |
-| Leading | слот | — | 5 из 10 |
+| Leading | слот | — | 10 из 10 |
 
 ## 6. Content / slots
 - Title — суть одной фразой; Description — что изменилось и что делать; подпись кнопки — глагол.
@@ -107,7 +108,7 @@
 - Props: `layout`: card | strip; `tone`: neutral | accent | success | warning | danger; `title`: string или слот; `showTitle`: boolean = true; `description`: string или слот; `showDescription`: boolean = true; `showLeading`: boolean = true; `primaryAction`: boolean = true; `secondaryAction`: boolean = false; `close`: boolean = true; `leading`: string или слот.
 - Декор Expressive (01.12): слой `emcd-suggest__decor` — обводка цвета тона (`status/<тон>/solid`, Accent — `border/accent`) и свечение снизу `light/status/<тон>` (warning → attention, danger → error, accent → brand) с размытием `light/ambient/blur`; рисуется только под `[data-style="expressive"]`, в Base — нейтрально. Действие — Button Secondary S у всех тонов (26.11). Цвет заголовка Strip — тона (ждёт решения Стефана).
 
-## 14. Acceptance (2026-12-03)
+## 14. Acceptance (2026-12-04)
 - `audit.plugin.js` — не перезапускался после правок 13.11 (ряд кнопок скрывается с Primary action) и 14.11 (Accent — Button Primary).
 - `variables-check.plugin.js` — ширина корня 480 (Card) / 960 (Strip) числом.
 - `audit-parity.plugin.js` — 0 (13.11, прогон по страницам компонентов).

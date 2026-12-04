@@ -435,6 +435,8 @@ export interface StatCardProps {
   tone?: 'neutral' | 'danger' | 'warning' | 'success';
   /** start — по умолчанию; center — плитки-счётчики статусов воркеров: всё по центру, поля 4 по бокам и 32 снизу. */
   align?: 'start' | 'center';
+  /** m — по умолчанию; s — плитки в ряд из 3 на Compact: подпись 12, значение 20, min size-field-multi-min 96 (04.12). */
+  size?: 'm' | 's';
   /** Что и за какой период: «Хешрейт · 24 ч». */
   label?: ReactNode;
   value?: ReactNode;
@@ -518,6 +520,10 @@ export interface SuggestProps {
   /** Слот Leading: по умолчанию иконка тона; логотип продукта или Coin. */
   leading?: ReactNode;
   /** Действие — Button Secondary S у всех тонов (26.11; Primary внутри Suggest не используем). Декор Expressive (обводка тона + свечение) — только при data-style="expressive". */
+  /** 04.12 (вариант A): подложка status-*-subtle (accent — accent-subtle) и обводка status-*-border, иконка тона, кнопка Tertiary S. Сейчас false; для strip в следующем major — true (NM-18). */
+  toned?: boolean;
+  /** Тип кнопки действия: secondary — по умолчанию; при toned — tertiary. */
+  actionType?: 'secondary' | 'tertiary';
   primaryAction?: boolean;
   primaryLabel?: ReactNode;
   onPrimary?: () => void;

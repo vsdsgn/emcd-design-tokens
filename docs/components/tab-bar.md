@@ -1,4 +1,4 @@
-# Tab bar — контракт (2026-12-03)
+# Tab bar — контракт (2026-12-04)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -79,7 +79,7 @@
 - Код (02.12): `TabBar` — новый набор: `selected` / `defaultSelected` / `onChange` (home | mining | earn | assets; Vue `v-model`), `onAction` — центральная кнопка (`actionLabel` — доступное имя), `labels` и `hrefs` по разделам, `safeArea` (env(safe-area-inset-bottom)), `homeIndicator` — полоса iOS только для макетов. Иконки — `nav-dashboard`, `nav-mining`, `nav-earn`, `nav-wallet` (icons/nav из Figma `icon/nav` Default); Active — пока та же форма цвета `icon/accent`.
 - Старый набор (66:371, «Tab bar · deprecated») в коде — `TabBarDeprecated` / `DsTabBarDeprecated` (`items` 3–5 Tab bar item + Action): помечен @deprecated, оставлен для WL-экранов со своими пунктами; новые экраны — `TabBar`.
 
-## 14. Acceptance (2026-12-03)
+## 14. Acceptance (2026-12-04)
 - `audit.plugin.js` — не прогонялся (набор 30.11).
 - `variables-check.plugin.js` — не прогонялся.
 - `audit-parity.plugin.js` — не прогонялся.

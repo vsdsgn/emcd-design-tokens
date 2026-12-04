@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "source": "Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)",
  "summary": {
   "pages": {
@@ -24,7 +24,7 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1965,
+  "variants": 1975,
   "incompleteMatrix": 29,
   "propsNotBoundEverywhere": 24,
   "rawMinMax": 2,
@@ -11707,79 +11707,84 @@
       "Align": [
        "Start",
        "Center"
+      ],
+      "Size": [
+       "M",
+       "S"
       ]
      },
-     "variants": 10,
-     "full": 16,
+     "variants": 20,
+     "full": 32,
      "props": [
       {
        "name": "Label",
        "type": "TEXT",
        "def": "Хешрейт · 24 ч",
-       "bound": 8
+       "bound": 16
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "124.5",
-       "bound": 8
+       "bound": 16
       },
       {
        "name": "Unit",
        "type": "TEXT",
        "def": "TH/s",
-       "bound": 8
+       "bound": 16
       },
       {
        "name": "Info",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 8
+       "bound": 16
       },
       {
        "name": "Delta",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 8
+       "bound": 16
       },
       {
        "name": "Delta caption",
        "type": "TEXT",
        "def": "к вчера",
-       "bound": 8
+       "bound": 16
       },
       {
        "name": "Show footer",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 8
+       "bound": 16
       },
       {
        "name": "Footer",
        "type": "SLOT",
-       "bound": 8
+       "bound": 16
       },
       {
        "name": "Ambient light",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 10
+       "bound": 20
       },
       {
        "name": "Link",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 8
+       "bound": 16
       }
      ],
      "nested": {
-      "(icons)": 8,
-      "Badge": 8,
-      "Icon button": 8,
-      "Skeleton": 6
+      "(icons)": 16,
+      "Badge": 16,
+      "Icon button": 16,
+      "Skeleton": 12
      },
      "minmax": [
-      "minw=160 size/field/min"
+      "minw=160 size/field/min (M)",
+      "minw=96 size/field/multi-min (S)"
      ],
      "layers": {
       "ring": 0,
@@ -11879,7 +11884,8 @@
      "defaultVariant": {
       "State": "Default",
       "Tone": "Neutral",
-      "Align": "Start"
+      "Align": "Start",
+      "Size": "M"
      }
     }
    ]
@@ -12948,7 +12954,7 @@
        "name": "Show leading",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 5
+       "bound": 10
       },
       {
        "name": "Primary action",
@@ -12971,7 +12977,7 @@
       {
        "name": "Leading",
        "type": "SLOT",
-       "bound": 5
+       "bound": 10
       }
      ],
      "nested": {
