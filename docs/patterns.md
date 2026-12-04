@@ -154,10 +154,10 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 
 | Viewport | Основная навигация | Подразделы раздела | Шапка |
 |---|---|---|---|
-| Large+ | `Sidebar` (Collapsed=Off, 240) слева | `Tabs` в `Page header` (Size=Large) | `Page header` |
+| Large+ | `Sidebar` (Collapsed=Off, 252 — D1 04.12) слева | `Tabs` в `Page header` (Size=Large) | `Page header` |
 | Expanded | `Sidebar` (как Large; по контракту Sidebar) | `Tabs` | `Page header` |
 | Medium | `Sidebar` Collapsed=On (72, рейка) | `Tabs` | `Page header` |
-| Compact | `Tab bar` (3–5 пунктов) — App и WL; мобильный веб pool — меню-бургер (расхождение, см. 5) | `Tabs` под шапкой, прокрутка вбок | Top bar + `Page header` Compact на корневых; на вложенных — Top bar с «назад» |
+| Compact | App — `Tab bar` (3–5 пунктов); мобильный веб (pool, WL B2C, Monitoring) — Top bar + бургер → `Sidebar` Layout=Fullscreen, `Tab bar` нет (P4, 04.12; пункт «Tab bar везде» 16.11 устарел) | `Tabs` под Top bar, прокрутка вбок | Top bar (мобильный веб 52, App 64 — D3); на вложенных и во флоу — Top bar с «назад» + главная кнопка внизу |
 
 ### 1.3 Каркас Web (Large, замеры при 1440)
 
@@ -227,6 +227,49 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Продукты (сверка 03.12):** Мониторинг — в Sidebar бывают «Отчеты» (31594:88765) и «Тепловая карта» (30919:92552), подвал — 3 варианта кнопки (26573:132593); WL B2B — 6 пунктов (добавлен Watcher link, 7691:17947), у Analytics нет заголовка, поиск только глобальный (7479:47040) — перенос в карточку списка остаётся нашим решением.
 - Мониторинг 1920 в файле не нарисован: на XLarge контент растёт до `layout/content-max` 1600 и центрируется, поля `layout/margin` 48.
 - Detail объекта (устройство, площадка, пользователь) — отдельная страница с Tabs (Web), Sheet (Compact); широкий Modal не используем (раздел 6.3).
+
+### 1.7 Каркасы-компоненты (P4, 04.12)
+
+Components → «📐 Лейауты»: компоненты `Layout / Web` (Page = Section / Details / Table / Auth / Status × Viewport = Large / XLarge / Expanded / Medium) и `Layout / Compact` (Kind = Mobile web / Mobile web · Inner / Mobile web · Menu / App · Root · Tabs / App · Root / App · Inner / Flow / Auth / Status). Содержимое — в слот `Content`. Режимы Viewport и Platform выставлены на каждом варианте; сетка (layoutGrid) привязана к `layout/columns`, `layout/gutter`, `layout/margin`. Окна поверх — кадры «Окно поверх · …» (Modal MD, Side panel, Toast, два Sheet). Каркасы 23.11 оставлены как «23.11 · … (образец с содержимым, до P4)».
+
+Правило: каждый экран и каждый образец конструкции — экземпляр каркаса, свой каркас не собираем (L-088). Флоу на мобильном (вывод, пополнение, перевод, мастер, форма из нескольких полей) — `Kind=Flow` / `Mobile web · Inner`; Sheet — только выбор значения, фильтры, меню, сортировка, короткое подтверждение.
+
+**Число ↔ токен ↔ продукт**
+
+| Что | Число в каркасе | Токен | Продукт (кадр) |
+|---|---|---|---|
+| Sidebar Web | 252 (до принятия обновления Foundations — 240) | `size/sidebar/expanded` (D1) | Web App 238, Monitoring / прошивка / WL B2C 252 (14026:127191), Geometria 264 во всю высоту |
+| Поле вокруг Sidebar | 12 | `space/12` | Web App, Monitoring 12 |
+| Sidebar свёрнут (Medium) | 72 + 12 | `size/sidebar/collapsed` | в продуктах нет (кнопка у Monitoring 27545:51247) |
+| Поле контента | 40 / 48 / 32 / 24 (Large / XLarge / Expanded / Medium) | `layout/margin` | 40 во всех продуктах на 1440 |
+| Верх контента до Page header | 12 | `space/12` (вровень с Sidebar) | Web App 0 + Tabs y 35 |
+| Page header Large | с Tabs 121, без Tabs 48 | компонент (высоты-токена нет) | 80 (Web App 170438:60069), 77, Monitoring 36 — D2 80, см. E-056 |
+| Шапка → первый блок | 16 / моб. 12 | `layout/gutter` (D8) | Web App 40 / 32, Monitoring 20–24, продукты 20 |
+| Между карточками | 16 / моб. 12 | `layout/gutter` | 16 / 20 / 24; моб. 10 / 16 |
+| Между разделами | 40 / моб. 24 | `space/section` | 40 (Mining US 756:29455), 48; моб. 28–36 |
+| Колонки | 12 / 8 (Medium) / 4 (Compact) | `layout/columns` | layoutGrids в продуктах нет |
+| Ширина контента 1440 | 1108 при 240, 1096 при 252 | вычисляется | 1110 / 1096 |
+| Предел ширины контента | 1440 / 1600 | `layout/content-max` | на 1920 при Sidebar 1572 — предел не достигается (§1.6) |
+| Высота кадра Web | 900 (1440), 1080 (1920), 768 (1024), 1024 (768) | нет (кадр) | 810 / 815 / 940 / 1024 — D9 900 |
+| Top bar мобильный веб | 52 (до принятия — 48) | `size/top-bar/height`, Platform=Mobile web (D3) | 52 (127811:87013, 27547:73292, 13995:48354) |
+| Top bar App | 64 (до принятия — 48) | `size/top-bar/height`, Platform=iOS / Android (D3) | 62–64 (112802:83107), Inner 58 |
+| Tabs раздела Compact | Tabs M, поле 12 | `space/12` | 48 / 52 |
+| Поле Compact | 16 | `layout/margin` | 16; «Счета» 10, App 15 / 20 / 14 |
+| Лист App (Root · Tabs) | отступ 16, зазор 8, верхний радиус 24 | `surface/padding/lg`, `card/gap`, `radius/surface` | 20 / 10 / 12 (112802:83344) |
+| Дашборд App | карточки на L0 (Kind=App · Root) | `layout/margin`, `layout/gutter` | плашки 82270 и карточки 82020 — D5 карточки |
+| Tab bar | 90 (56 + индикатор) | компонент + `os/safe-area/bottom` | 56 + 34 |
+| Флоу: строки формы | 16 | `space/16` | 24 / 40 |
+| Главная кнопка внизу | Action bar (16 / 16 / 24) | `space/16`, `space/24` | Button S 36, fade 60 |
+| Modal | MD 560 по центру окна, затемнение закрывает Sidebar | `size/modal/md`, `material/scrim` | 426–564; широкие 960–1156 → §6.3 |
+| Side panel | 400 справа на всю высоту | `size/side-panel` | прошивка 538 |
+| Toast | справа сверху, отступ 24, ширина 400 | `space/toast/offset`, `size/toast/max` | y 0 без поля (172501:61106) |
+| Sheet (аналог дропдауна) | прижат к низу, радиус 24, отступ 16, строки Menu item без зазора | компонент Sheet | 375 r12/20 (112802:84049), плавающий 345 |
+| Auth Web | split: промо + Authorization widget Panel 585 | нет токена для 585 | WL 13984:18140, Geometria 3716:154119 — D6 split для всех |
+| Auth Compact | Authorization widget Screen, поле 16 | `layout/margin` (D6) | 20 / 28 / 32 |
+| Статус на весь экран | Web — Empty state L по центру, поле 40; Compact — Status screen · Fullscreen | `layout/margin` | Geometria 4601:58549, 4656:194393 |
+| Кнопка поддержки | нет в каркасе | — (хром продукта, D7) | 48 справа снизу (170525:146503) |
+
+Не сверено с продуктом (в продуктах не нарисовано): Viewport XLarge 1920, Expanded 1024, Medium 768, Sidebar Collapsed.
 
 ## 2. Разделы страницы
 

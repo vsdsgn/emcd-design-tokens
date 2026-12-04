@@ -53,6 +53,15 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 04.12 — P4 каркасы: `Layout / Web`, `Layout / Compact` (Components → «📐 Лейауты»)
+- `Layout / Web` 3148:4932: Page = Section / Details / Table / Auth / Status × Viewport = Large 1440×900 (D9) · XLarge 1920 · Expanded 1024 · Medium 768 (Sidebar Collapsed; три последних — «не сверено с продуктом»). Sidebar + `space/12`, main: `layout/margin`, Page header Large → слот Content через `layout/gutter` (D8), сетка на main привязана к `layout/columns|gutter|margin`, Content ≤ `layout/content-max`.
+- `Layout / Compact` 3149:5179: Mobile web (Top bar + Tabs) · Mobile web · Inner (флоу) · Mobile web · Menu (Sidebar Fullscreen) · App · Root · Tabs (лист L1) · App · Root (карточки, D5) · App · Inner · Flow · Auth (D6) · Status. Platform=Mobile web / iOS выставлен на каждом варианте (E-055 для экранов на каркасе).
+- Окна поверх — кадры «Окно поверх ·»: Modal MD по центру окна, Side panel, Toast, Sheet × 2 как аналог дропдауна (выбор монеты, сортировка).
+- Таблица «число ↔ токен ↔ продукт» — `docs/patterns.md` §1.7; §1.2 Compact исправлен (Tab bar только App).
+- Старые 5 кадров 23.11 переименованы «23.11 · … (образец с содержимым, до P4)» (E-057).
+- Ждёт: Стефан — Publish Components и принять обновление Foundations в Components (E-061: пока 240 / 48). Открыто: E-056 (Page header «только Tabs» для D2 80), E-058 Table row, E-059 Menu item, E-060 Web-промо для split, E-063.
+- Дальше: образцы «Конструкций» Compact пересобрать в экземплярах `Layout / Compact` (L-088); P4 шаг 6 — экраны по семьям на каркасах.
+
 ## 04.12 — Foundations D1 / D3 (ждёт Publish)
 
 - Foundations → Platform: `size/sidebar/expanded` 240 → 252 (все режимы); `size/top-bar/height` Web 48 · Mobile web 52 (`dimension/52`) · iOS 64 · Android 64 (`dimension/64`). Экспорт `figma/export-3.json`, `npm run all`, contracts:check, test:code — ок.

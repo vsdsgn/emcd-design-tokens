@@ -11,6 +11,7 @@
   - D7 кнопка поддержки — не в DS, хром продукта (рецепт в patterns);
   - D8 «шапка → первый блок» — `layout/gutter` (16 Web / 12 Compact), как в §2.2;
   - D9 высота кадра Web — 900 (Large 1440 × 900).
+  Каркасы P4 собраны 04.12 по D1–D9: `Layout / Web`, `Layout / Compact`, окна поверх (Components → «📐 Лейауты», patterns §1.7). Парковка: Page header «только Tabs» для D2 80 (E-056), Web-промо для auth split (E-060).
   Изменения Foundations (D1, D3) — внесены в Foundations и в репо 04.12 (`size/sidebar/expanded` 252, `size/top-bar/height` Web 48 · Mobile web 52 · iOS 64 · Android 64; E-054); **ждут Publish Foundations** Стефаном, затем принять обновление в Components.
 
 ## P3 · после находок компонентов (04.12)
