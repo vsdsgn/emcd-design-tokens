@@ -2,7 +2,7 @@
    зазор space/16, поля space/8 сверху и снизу. Total — итог: линия сверху border-subtle, поле space/12, оба Label/MD Medium. Muted — значение text-secondary. Leader — точечная линия border-strong.
    Ряд строк — в <dl class="emcd-kv-list">. Числа — шрифт текста с табличными цифрами. min-width size/row/content-min 120 (04.12, как Figma; до этого 0). */
 .emcd-kv-list { display: flex; flex-direction: column; margin: 0; padding: 0; }
-.emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: var(--size-row-content-min, 120px); padding: var(--space-8, 8px) 0; }
+.emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: 0; /* NM-17: min = size/row/content-min 120 в next-major */ padding: var(--space-8, 8px) 0; }
 .emcd-kv__key { flex: 1 1 auto; display: flex; align-items: baseline; min-width: 0; margin: 0; color: var(--text-secondary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 .emcd-kv__key-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }

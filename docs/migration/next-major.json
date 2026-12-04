@@ -49,6 +49,9 @@
       "api": [] },
     { "id": "NM-16", "title": "ⓘ по умолчанию Off (правило 04.12): StatCard info, AccountWidget / ProfileBlock showInfo — false (Figma Info / Show info = Off); Input amount и Slider — в коде ⓘ только при переданном info, без изменений",
       "contract": [["Stat card", "Info"], ["Account widget", "Show info"], ["Profile block", "Show info"]],
+      "api": [] },
+    { "id": "NM-17", "title": "Минимальная ширина как в Figma: Stat card — size/field/min 160, Key-value row — size/row/content-min 120 (сейчас в коде min-width 0)",
+      "contract": [],
       "api": [] }
   ]
 }

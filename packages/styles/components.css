@@ -651,7 +651,7 @@
    Align=Center — плитки статусов: всё по центру, поля space/4 по бокам и space/32 снизу. Link — Icon button XS в правом нижнем углу.
    min-width size/field/min 160 (04.12, как Figma; до этого 0): плитки статусов — колонка 160 на Web. */
 .emcd-stat { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8, 8px);
-  min-width: var(--size-field-min, 160px); padding: var(--surface-padding-md, 16px); border-radius: var(--radius-container); overflow: hidden;
+  min-width: 0; /* NM-17: min = size/field/min 160 в next-major */ padding: var(--surface-padding-md, 16px); border-radius: var(--radius-container); overflow: hidden;
   --bg: var(--surface-next, var(--surface-level-1)); --edge: var(--border-subtle); --value: var(--text-primary);
   background: var(--bg); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--edge); color: var(--text-primary); }
 .emcd-stat--danger { --bg: var(--status-danger-subtle); --edge: transparent; --value: var(--text-danger); }
@@ -1286,7 +1286,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
    зазор space/16, поля space/8 сверху и снизу. Total — итог: линия сверху border-subtle, поле space/12, оба Label/MD Medium. Muted — значение text-secondary. Leader — точечная линия border-strong.
    Ряд строк — в <dl class="emcd-kv-list">. Числа — шрифт текста с табличными цифрами. min-width size/row/content-min 120 (04.12, как Figma; до этого 0). */
 .emcd-kv-list { display: flex; flex-direction: column; margin: 0; padding: 0; }
-.emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: var(--size-row-content-min, 120px); padding: var(--space-8, 8px) 0; }
+.emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: 0; /* NM-17: min = size/row/content-min 120 в next-major */ padding: var(--space-8, 8px) 0; }
 .emcd-kv__key { flex: 1 1 auto; display: flex; align-items: baseline; min-width: 0; margin: 0; color: var(--text-secondary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 .emcd-kv__key-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }
