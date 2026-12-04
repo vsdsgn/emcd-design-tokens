@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 04.12 — находки P3 по ответам Стефана: min ширины, цвет серии Legend item, прокрутка Tabs, монеты
+
+- Figma Components: Stat card min `size/field/min` 160, Key-value row min `size/row/content-min` 120 (токен был, новый не заводили); Tabs — Clip + Overflow Horizontal у всех Size; Legend item — цвет серии через Color вложенного Marker (exposed; описание и контракт). Борды (раздел 12, тексты min) поправлены.
+- Icons / Symbols: + `symbol/coin/zcash-zec`, `cosmos-atom`, `gram-gram` 1:1 из legacy (аудит монет продуктов и образцов). **Ждут Publish** Components и Icons / Symbols.
+- Код (только добавлено, API тот же): `.emcd-stat` min-width `--size-field-min`, `.emcd-kv` min-width `--size-row-content-min`, `.emcd-tabs` явный `nowrap`. Манифест — дельта min у двух наборов.
+- Образцы «📐 Конструкции»: §3.2 Web 4 пары в ряд; §3.3 / §3.4 реджекты Series 4; §3.4 Web колонка 160; §7.16 Compact 4 вкладки с прокруткой; отклонения в шапках переписаны. Открыто: §3.4 Compact ряд из 3 — нужен Stat card S; `_List row` Leading по умолчанию — legacy `smbl-bitcoin-btc` (правку не дал классификатор). Подробно — `docs/patterns.md` §7.13.
+
 ## 04.12 — P3: ревизия b1–b4 закрыта + ⓘ по умолчанию Off
 
 - 16 пунктов «P3 · образцы — доделать»: 13 исправлено в Figma, 3 записаны отклонением (§3.1 Web — порядок кнопок набора; §7.6 — документы в меню, вопрос в OPEN-QUESTIONS; §7.16 Compact — Tabs S 4 не умещаются). Блок «Ворота · ревизия b1–b4» (3124:12969), patterns §7.13 «Ревизия b1–b4». Ворота (a) и (c) — сканом всей страницы; «…» в продуктовых текстах из 16 пунктов — 0, остались 6 из-за пределов компонентов (записаны в секциях §7.3, §7.5, §7.7.1, §7.7.2).

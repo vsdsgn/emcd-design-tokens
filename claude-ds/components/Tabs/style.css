@@ -1,6 +1,6 @@
 /* Tabs + Tab — 🟡 beta (Figma «🟡 Tabs»: Size; «🟡 Tab»: Size × Selected × State). Разделы одного экрана; выбранный — подчёркивание border-accent.
    Бар на ширину секции, разделитель снизу border-subtle; не помещается — горизонтальный скролл, без переноса. */
-.emcd-tabs { --gap: var(--space-16, 16px); position: relative; display: flex; gap: var(--gap); min-width: 0; overflow-x: auto; overflow-y: hidden;
+.emcd-tabs { --gap: var(--space-16, 16px); position: relative; display: flex; flex-wrap: nowrap; gap: var(--gap); min-width: 0; overflow-x: auto; overflow-y: hidden;
   scrollbar-width: none; box-shadow: inset 0 calc(-1 * var(--border-width-default, 1px)) 0 var(--border-subtle); }
 .emcd-tabs::-webkit-scrollbar { display: none; }
 .emcd-tabs--s { --gap: var(--space-20, 20px); } /* как в Figma: S 20, M 16 (20.11; было наоборот) */

@@ -26,7 +26,7 @@
 - Не делаем: несколько чисел в одной карточке; анимация счётчика; больше одной карточки с Ambient light на экран.
 
 ## 3. Anatomy
-- Корень: Tone=Neutral — `surface/next` (на уровень выше подложки, 15.11), обводка `border/subtle` (`border/width/default`); Danger / Warning / Success — `status/*/subtle` без обводки, значение `text/*`; `radius/container`, отступ `card/padding`, зазор `space/8` (min-width снят 17.11: плитки статусов дашборда 160 в колонке).
+- Корень: Tone=Neutral — `surface/next` (на уровень выше подложки, 15.11), обводка `border/subtle` (`border/width/default`); Danger / Warning / Success — `status/*/subtle` без обводки, значение `text/*`; `radius/container`, отступ `card/padding`, зазор `space/8` (min-width `size/field/min` 160 — 04.12; плитки статусов дашборда 160 в колонке Web).
 - `label row` (зазор `space/4`): `label` (`type/body/sm`, `text/secondary`) + иконка Info.
 - `value row` (зазор `space/6`): `value` (`type/heading/xl`, `font-weight/bold`, `font/family/display`, `text/primary`; по содержимому, max-width 240 — вмещает сумму с 8 знаками и тикером) + `unit` (`type/body/md`, `text/secondary`; max-width 64) — единица сразу за числом.
 - `delta row` (зазор `space/6`, max-width 248): Badge S + `delta caption` (`type/body/sm`, `text/tertiary`; max-width 160).
@@ -69,7 +69,7 @@
 - Label, Value, Unit, Info, Delta, Delta caption, Show footer, Footer привязаны только к Default; Ambient light — к обоим вариантам.
 
 ## 6. Content / slots
-- Длинный текст: Label — одна строка, многоточие (03.12); min ширины — `size/card/min`; Value — одна строка ≤ 240, Unit — ≤ 64, обе с многоточием, единица стоит рядом с числом; Delta caption — одна строка ≤ 160 с многоточием.
+- Длинный текст: Label — одна строка, многоточие (03.12); min ширины — `size/field/min` (160; 04.12, было `size/card/min` 280: плитки статусов в колонке Web 160); Value — одна строка ≤ 240, Unit — ≤ 64, обе с многоточием, единица стоит рядом с числом; Delta caption — одна строка ≤ 160 с многоточием.
 - Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: Label одна строка «…», Value ≤ 240.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Числа, знак дельты и единицы не зеркалятся.
 - Текст 200 %: те же пределы — Label одна строка «…», Value ≤ 240 и Unit ≤ 64 одна строка, Delta caption ≤ 160, «…»; полный текст — Tooltip (иконка Info); иконка Info размер не меняет.
@@ -86,7 +86,7 @@
 - Дельта читается словами: «рост на 2,4 % к вчера».
 
 ## 10. Tokens
-- `корень`: заливка / цвет `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`, `surface/next`; интервал `space/8`; мин. ширина `size/card/min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`, `surface/next`; интервал `space/8`; мин. ширина `size/field/min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `ambient light`: эффект `light/ambient/blur`; заливка / цвет `light/ambient/color`.
 - `label row`: интервал `space/4`.
 - `label`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
@@ -99,7 +99,7 @@
 - `delta caption`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `link`: заливка / цвет `action/secondary/default`; интервал `space/6`; высота `control/height/xs`; радиус `radius/control-xs`; ширина `control/height/xs`.
 - `Skeleton`: заливка / цвет `skeleton/base`; радиус `radius/inner`.
-- Min / max корня: minWidth 280 size/card/min.
+- Min / max корня: minWidth 160 size/field/min.
 - Значений без переменной: 10 (напр. `(root):w=280`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms

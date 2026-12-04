@@ -5983,7 +5983,7 @@
       "Skeleton": 6
      },
      "minmax": [
-      "minw=280 size/card/min"
+      "minw=120 size/row/content-min"
      ],
      "layers": {
       "ring": 0,
@@ -5999,7 +5999,7 @@
      "tokens": {
       "(root)": [
        "gap:space/16",
-       "minw:size/card/min",
+       "minw:size/row/content-min",
        "p:space/12",
        "p:space/8",
        "s:border/subtle",
@@ -11779,7 +11779,7 @@
       "Skeleton": 6
      },
      "minmax": [
-      "minw=280 size/card/min"
+      "minw=160 size/field/min"
      ],
      "layers": {
       "ring": 0,
@@ -11799,7 +11799,7 @@
        "f:status/warning/subtle",
        "f:surface/next",
        "gap:space/8",
-       "minw:size/card/min",
+       "minw:size/field/min",
        "p:space/32",
        "p:space/4",
        "p:surface/padding/md",

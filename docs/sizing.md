@@ -20,7 +20,7 @@
 |---|---|---|
 | `layout/min-viewport` | 320 | граница поддержки, тесты 320 |
 | `size/button/min` | 64 | Button с текстом (не Text, не Icon button) |
-| `size/field/min` | 160 | Input, Select, Textarea, Input amount, Password field, Multiselect |
+| `size/field/min` | 160 | Input, Select, Textarea, Input amount, Password field, Multiselect; Stat card (04.12) |
 | `size/field/max` | 480 | ширина поля в форме на широком экране (правило раскладки формы, не ограничение компонента) |
 | `size/text/measure` | 640 | описания в Alert, Banner, Modal, Empty state |
 | `size/menu/min` / `max` | 160 / 320 | Menu, выпадающие списки |
@@ -30,7 +30,8 @@
 | `size/modal/sm` / `md` / `lg` | 400 / 560 / 720 | Modal; на Compact (< 600) → Sheet |
 | `size/sheet/max` | 640 | Sheet на планшете центрируется |
 | `size/side-panel` | 400 | Side panel; на Compact — на всю ширину |
-| `size/card/min` | 280 | карточки в сетке (Stat card), Alert, Banner |
+| `size/card/min` | 280 | карточки в сетке, Alert, Banner, Chart card |
+| `size/row/content-min` | 120 | Key-value row (04.12), содержимое строки |
 | `size/chip/max` | 240 | Chip, дальше «…» |
 | `size/badge/max` | 160 | Badge, дальше «…» |
 | `size/table-cell/min` | 80 | текстовые колонки таблицы (иконочные — ⋯, Icon, Star, Toggle, Buttons — без минимума); таблица шире экрана скроллится в своём контейнере |

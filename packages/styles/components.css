@@ -648,9 +648,10 @@
 /* Stat card — 🟡 beta (Figma «🟡 Stat card»: State × Tone × Align). Один показатель: подпись, число, единица, дельта.
    Tone=Neutral — подложка на уровень выше текущей (surface-next) с обводкой; Danger / Warning / Success — status/*-subtle без обводки, значение text/*.
    Типографика (01.12, как legacy .stat card): подпись Label/LG 16 Medium, значение Display/MD Bold (28 Compact · 40 Web).
-   Align=Center — плитки статусов: всё по центру, поля space/4 по бокам и space/32 снизу. Link — Icon button XS в правом нижнем углу. min-width снят (17.11). */
+   Align=Center — плитки статусов: всё по центру, поля space/4 по бокам и space/32 снизу. Link — Icon button XS в правом нижнем углу.
+   min-width size/field/min 160 (04.12, как Figma; до этого 0): плитки статусов — колонка 160 на Web. */
 .emcd-stat { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8, 8px);
-  min-width: 0; padding: var(--surface-padding-md, 16px); border-radius: var(--radius-container); overflow: hidden;
+  min-width: var(--size-field-min, 160px); padding: var(--surface-padding-md, 16px); border-radius: var(--radius-container); overflow: hidden;
   --bg: var(--surface-next, var(--surface-level-1)); --edge: var(--border-subtle); --value: var(--text-primary);
   background: var(--bg); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--edge); color: var(--text-primary); }
 .emcd-stat--danger { --bg: var(--status-danger-subtle); --edge: transparent; --value: var(--text-danger); }
@@ -831,7 +832,7 @@
 
 /* Tabs + Tab — 🟡 beta (Figma «🟡 Tabs»: Size; «🟡 Tab»: Size × Selected × State). Разделы одного экрана; выбранный — подчёркивание border-accent.
    Бар на ширину секции, разделитель снизу border-subtle; не помещается — горизонтальный скролл, без переноса. */
-.emcd-tabs { --gap: var(--space-16, 16px); position: relative; display: flex; gap: var(--gap); min-width: 0; overflow-x: auto; overflow-y: hidden;
+.emcd-tabs { --gap: var(--space-16, 16px); position: relative; display: flex; flex-wrap: nowrap; gap: var(--gap); min-width: 0; overflow-x: auto; overflow-y: hidden;
   scrollbar-width: none; box-shadow: inset 0 calc(-1 * var(--border-width-default, 1px)) 0 var(--border-subtle); }
 .emcd-tabs::-webkit-scrollbar { display: none; }
 .emcd-tabs--s { --gap: var(--space-20, 20px); } /* как в Figma: S 20, M 16 (20.11; было наоборот) */
@@ -1283,9 +1284,9 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 
 /* Key-value row — 🟡 beta (Figma «🟡 Key-value row»: Emphasis × Leader). «Название — значение» в сводке: dt (text-secondary, body-md, до 2 строк) и dd (text-primary, одна строка до 200);
    зазор space/16, поля space/8 сверху и снизу. Total — итог: линия сверху border-subtle, поле space/12, оба Label/MD Medium. Muted — значение text-secondary. Leader — точечная линия border-strong.
-   Ряд строк — в <dl class="emcd-kv-list">. Числа — шрифт текста с табличными цифрами. */
+   Ряд строк — в <dl class="emcd-kv-list">. Числа — шрифт текста с табличными цифрами. min-width size/row/content-min 120 (04.12, как Figma; до этого 0). */
 .emcd-kv-list { display: flex; flex-direction: column; margin: 0; padding: 0; }
-.emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: 0; padding: var(--space-8, 8px) 0; }
+.emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: var(--size-row-content-min, 120px); padding: var(--space-8, 8px) 0; }
 .emcd-kv__key { flex: 1 1 auto; display: flex; align-items: baseline; min-width: 0; margin: 0; color: var(--text-secondary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 .emcd-kv__key-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }

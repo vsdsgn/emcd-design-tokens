@@ -438,6 +438,7 @@ const DELTA_TONE = { success: 'success', danger: 'danger', neutral: 'neutral' };
  *  delta + deltaValue («+4,2 %») + deltaTone: success рост · danger падение · neutral без изменений. link — Icon button XS с шевроном chevron-right, как в Figma (onLink): Danger — Secondary Danger, иначе Tertiary. */
 function StatCard({ tone = 'neutral', align = 'start', label, value, unit, info = true, infoText, delta = true, deltaValue, deltaTone = 'success', deltaCaption, showFooter = false, footer,
   link = false, linkLabel = 'Открыть список', onLink, ambientLight = false, skeleton = false, className, ...rest }) {
+  if (arguments[0] && arguments[0].info === undefined && infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
   const cls = cx('emcd-stat', tone !== 'neutral' && 'emcd-stat--' + tone, align === 'center' && 'emcd-stat--center', ambientLight && 'emcd-stat--ambient', skeleton && 'emcd-stat--skeleton', className);
   if (skeleton) {
     return h('div', { className: cls, 'aria-busy': true, ...rest },
@@ -2011,6 +2012,7 @@ function StackedBarWidget({ title, value, caption, segments = [], label, classNa
  *  (первое — Primary; по умолчанию иконки plus · refresh · send) и отдельно «Перевести» (main, trading); подсчета полосой surface/level-2 с отводом от суммы, pending справа.
  *  showSubBalances (= Show sub-balances) и showPending (= Show pending) — по умолчанию true; showInfo / showBadge — как Show info / Show badge. Mining — всегда без действий. */
 function AccountWidget({ type = 'main', layout = 'compact', label, info, amount, decimals, rows = [], pending, actions = [], changes = [], showChanges = true, showSubBalances = true, showPending = true, showInfo = true, showBadge = true, transferLabel = 'Перевести', onTransfer, className, ...rest }) {
+  if (arguments[0] && arguments[0].showInfo === undefined && info != null) nextMajor('AccountWidget.showInfo', 'без showInfo сейчас ⓘ видна (true), в следующем major будет false (Figma Show info = Off, 04.12) — задайте showInfo явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
   const head = h('div', { className: 'emcd-account__header' },
     h('span', { className: 'emcd-account__label-row' }, h('span', { className: 'emcd-account__label' }, label), showInfo && info != null && h('span', { className: 'emcd-account__info', title: typeof info === 'string' ? info : undefined, role: 'img', 'aria-label': typeof info === 'string' ? info : 'Пояснение' }, h(Icon, { name: 'info', size: 'sm' }))),
     h('span', { className: 'emcd-account__amount' }, h('span', { className: 'emcd-account__value' }, amount), decimals != null && h('span', { className: 'emcd-account__decimals' }, decimals)));
@@ -2081,6 +2083,7 @@ function CurrencyItem({ coin = 'btc', name, value, ticker, caption, change, chan
 function ProfileBlock({ login, layout, initials, avatarSrc, showInfo = true, infoLabel = 'Логин для входа', verification = { tone: 'danger', label: 'Не верифицирован' }, verificationLabel = 'Верификация личности',
   showSecurity = false, security, securityLabel = 'Безопасность', lastLogin, lastLoginLabel = 'Последний вход', onLastLogin, showAddress = true, address, addressLabel = 'Ссылка наблюдателя', onCopy, copyLabel = 'Копировать',
   loginLabel = 'Логин', uuid, showUuid = true, onCopyUuid, copyUuidLabel = 'Копировать UUID', showCurrency = true, currency, currencyLabel = 'Валюта отображения', onCurrency, onEditLogin, editLoginLabel = 'Изменить логин', className, ...rest }) {
+  if (arguments[0] && arguments[0].showInfo === undefined) nextMajor('ProfileBlock.showInfo', 'без showInfo сейчас ⓘ у логина видна (true), в следующем major будет false (Figma Show info = Off, 04.12) — задайте showInfo явно.'); // NM-16, см. docs/LESSONS.md#l-081
   if (layout === 'row' || layout === 'stack') return ProfileBlockLayout({ login, initials, avatarSrc, showInfo, infoLabel, loginLabel, verification, verificationLabel, showSecurity, security, securityLabel, lastLogin, lastLoginLabel, onLastLogin,
     showAddress, address, addressLabel, onCopy, copyLabel, layout, uuid, showUuid, onCopyUuid, copyUuidLabel, showCurrency, currency, currencyLabel, onCurrency, onEditLogin, editLoginLabel, className, rest });
   const lab = (t, chevron, onClick) => h(onClick ? 'button' : 'span', { type: onClick ? 'button' : undefined, onClick, className: 'emcd-profile__label-row' }, h('span', { className: 'emcd-profile__label' }, t), chevron && h(Icon, { name: 'chevron-right', size: 'sm', className: 'emcd-profile__chevron' }));
@@ -2260,7 +2263,7 @@ function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout
   const header = showHeader && (title != null || headerTrailing != null);
   // 03.12 (только добавлено): st.info — текст тултипа, ⓘ сразу после подписи (Figma Show info, 1:1 127811:87013 «Прогноз на сегодня»); Hero — без подписей под значениями (App, Figma: caption в Hero скрыт)
   const lab = (st) => (st.info ? h('span', { className: 'emcd-stat-strip__label-row' }, h('span', { className: 'emcd-stat-strip__label' }, st.label),
-    h(Tooltip, { text: st.info }, h('button', { type: 'button', className: 'emcd-stat-strip__info', 'aria-label': 'Что это' }, I.info()))) : h('span', { className: 'emcd-stat-strip__label' }, st.label));
+    h(Tooltip, { text: st.info }, h('button', { type: 'button', className: 'emcd-stat-strip__info', 'aria-label': 'Подробнее: ' + st.label }, I.info()))) : h('span', { className: 'emcd-stat-strip__label' }, st.label));
   const stat = (st, i) => h('div', { key: 's' + i, className: 'emcd-stat-strip__stat' }, lab(st),
     h('div', { className: 'emcd-stat-strip__body' }, h('span', { className: 'emcd-stat-strip__value' }, st.value),
       showCaptions && lay !== 'hero' && st.caption != null && h('span', { className: 'emcd-stat-strip__caption' }, st.caption)));
