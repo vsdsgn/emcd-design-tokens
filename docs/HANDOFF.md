@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 04.12 — Suggest Strip: пересмотр (ждёт «ок»)
+
+- Components → «🟡 Suggest», кадр «Suggest Strip · legacy vs DS 2.0 vs предложение» (3133:2269): legacy DS Web base Banner 2.0 right hug, DS App banner-info и Alert (по ключу 1:1, только тёмная тема); DS Strip Light / Dark × Accent, Warning, Success, Danger; предложение из частей DS на токенах — A / B (цвет заголовка) + Compact 343. Ворота: повторное чтение — 0 отвязанных заливок / отступов, 0 текстов без стиля, 0 сырых фигур.
+- 5 пунктов «что меняем» — в кадре и OPEN-QUESTIONS (P3 · после находок). Компонент не трогали.
+
 ## 04.12 — находки P3 по ответам Стефана: min ширины, цвет серии Legend item, прокрутка Tabs, монеты
 
 - Figma Components: Stat card min `size/field/min` 160, Key-value row min `size/row/content-min` 120 (токен был, новый не заводили); Tabs — Clip + Overflow Horizontal у всех Size; Legend item — цвет серии через Color вложенного Marker (exposed; описание и контракт). Борды (раздел 12, тексты min) поправлены.
