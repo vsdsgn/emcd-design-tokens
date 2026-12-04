@@ -39,6 +39,11 @@ for (const f of frames) {
       }
     }
   }
+  // 04.12 (E-076, E-087, E-105): FLOAT-FLOW — Floating button в образце Compact стоит в потоке слота, а не прибит к низу экрана (рамка fab — ABSOLUTE). См. docs/LESSONS.md#l-090
+  if (ARGS.screens) for (const fb of walkAll(f, (x) => x.visible && x.type === 'INSTANCE' && /^Floating button/.test(x.name))) {
+    let q = fb, pinned = false; while (q && q !== f) { if (q.layoutPositioning === 'ABSOLUTE') { pinned = true; break; } if (q.parent && q.parent.type === 'SLOT') break; q = q.parent; }
+    if (!pinned && !(q && q.layoutPositioning === 'ABSOLUTE')) iss.push(`FLOAT-FLOW ${fb.name} в потоке (${q ? q.name : '?'})`);
+  }
   if (ARGS.layouts && f.layoutMode === 'VERTICAL') { const need = f.children.filter((c) => c.visible).reduce((a, c) => a + c.height, 0) + f.paddingTop + f.paddingBottom; if (need > f.height + 1) iss.push(`ROOT-OVERFLOW ${Math.round(need)} > ${Math.round(f.height)}`); }
   for (const h of walkAll(f, (n) => n.name === 'header row' && n.children.some((c) => /header cell/i.test(c.name)))) {
     const heads = h.children.filter((c) => c.visible && /header cell/i.test(c.name));

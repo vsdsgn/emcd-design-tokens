@@ -67,6 +67,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - Foundations → Platform: `size/sidebar/expanded` 240 → 252 (все режимы); `size/top-bar/height` Web 48 · Mobile web 52 (`dimension/52`) · iOS 64 · Android 64 (`dimension/64`). Экспорт `figma/export-3.json`, `npm run all`, contracts:check, test:code — ок.
 - **Нужен Publish Foundations (Стефан)** → принять обновление в Components. Проверено превью: Sidebar при 252 — дети FILL, пункты и промо тянутся; Top bar 52 / 64 — содержимое по центру, не режется.
+- Ревью адаптации E-074…E-105 — исправлено 04.12 (patterns §7.13 «Ревью адаптации», L-090, ворота FLOAT-FLOW); остаток — OPEN-QUESTIONS «Ревью адаптации — остаток».
 - После Publish: E-055 — Top bar без режима Platform показывает 48; образцы «Конструкций» и экраны Compact — режим Platform на кадре (Mobile web / iOS).
 - Код: `packages/styles/components.css` — Sidebar `var(--size-sidebar-expanded, 240px)` (запасное значение не трогали, L-081).
 
