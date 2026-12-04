@@ -11,7 +11,7 @@
   - D7 кнопка поддержки — не в DS, хром продукта (рецепт в patterns);
   - D8 «шапка → первый блок» — `layout/gutter` (16 Web / 12 Compact), как в §2.2;
   - D9 высота кадра Web — 900 (Large 1440 × 900).
-  Изменения Foundations (D1, D3) — после Publish Foundations Стефаном.
+  Изменения Foundations (D1, D3) — внесены в Foundations и в репо 04.12 (`size/sidebar/expanded` 252, `size/top-bar/height` Web 48 · Mobile web 52 · iOS 64 · Android 64; E-054); **ждут Publish Foundations** Стефаном, затем принять обновление в Components.
 
 ## P3 · после находок компонентов (04.12)
 - ~~**Suggest Strip — пересмотр**~~ — сделано 04.12 по варианту A (Figma Strip: тон, иконка, Tertiary S, перенос < 560; код — prop `toned`, умолчание — NM-18). Было: сравнение «Suggest Strip · legacy vs DS 2.0 vs предложение» (3133:2269) на странице «🟡 Suggest» рядом с «📝 Suggest Strip · цвет заголовка». Находка: в Base все тона Strip (и Card) одинаковые — подложка `surface/level-2`, цветная рамка только в Expressive. Предложение: 1) подложка `status/*/subtle` (Accent — `accent/subtle`) и обводка `status/*/border` (Accent — `border/accent`), как в контракте и legacy; 2) иконка тона `media/status` слева у Strip; 3) заголовок — A `text/primary` (решение 02.12, рекомендую) или B `status/*/on-subtle` (legacy App); 4) Compact < 560 — кнопка под текстом, текст на всю ширину; 5) кнопка Tertiary S по контракту (в наборе Secondary S). API без изменений. Компонент не трогали.
@@ -829,7 +829,7 @@ Monitoring, WL B2B, WL B2C, Web App, legacy DS Web (секция «вся инф
 - Аудит: skeleton/base = цвет L0 и L2 (невидим), surface/sunken светлее фона, Secondary (8 %) на L3 почти сливается. Предложение: skeleton → alpha 8, sunken → neutral/150, Secondary на L3 → 12 % через Surface context. Превью «до / после» — Components, «⚑ Превью переноса из legacy», раздел 3.
 - Стефан 30.11: решать на живых интерфейсах — проверить на пересобранных экранах (Web App, App, Monitoring) в светлой теме, потом править токены.
 
-- [ ] **Top bar — высота по правилам платформ (Стефан 01.12).** Сейчас «как legacy» 48 (ждёт смены `size/top-bar/height` 56 → 48). Дальше — значения по режимам Platform: iOS 44 (UINavigationBar), Android 64 (Top app bar), Mobile web 48, Web — не используется.
+- [x] (04.12, D3: Mobile web 52, iOS / Android 64, Web 48 — в Foundations и репо, ждёт Publish) **Top bar — высота по правилам платформ (Стефан 01.12).** Сейчас «как legacy» 48 (ждёт смены `size/top-bar/height` 56 → 48). Дальше — значения по режимам Platform: iOS 44 (UINavigationBar), Android 64 (Top app bar), Mobile web 48, Web — не используется.
 
 ## Парковка волны 3 (03.12, раунд 1)
 - Chart gauge: тексты без усечения и переноса — длинный заголовок / значение выходят за компонент (12 на борде). Решить: усечение или перенос.

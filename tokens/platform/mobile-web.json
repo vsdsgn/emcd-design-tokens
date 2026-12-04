@@ -929,7 +929,7 @@
     "sidebar": {
       "expanded": {
         "$type": "dimension",
-        "$value": "240px"
+        "$value": "252px"
       },
       "collapsed": {
         "$type": "dimension",
@@ -979,7 +979,7 @@
     "top-bar": {
       "height": {
         "$type": "dimension",
-        "$value": "{dimension.48}"
+        "$value": "{dimension.52}"
       }
     }
   }

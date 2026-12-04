@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 04.12 — Foundations D1 / D3 (ждёт Publish)
+
+- Foundations → Platform: `size/sidebar/expanded` 240 → 252 (все режимы); `size/top-bar/height` Web 48 · Mobile web 52 (`dimension/52`) · iOS 64 · Android 64 (`dimension/64`). Экспорт `figma/export-3.json`, `npm run all`, contracts:check, test:code — ок.
+- **Нужен Publish Foundations (Стефан)** → принять обновление в Components. Проверено превью: Sidebar при 252 — дети FILL, пункты и промо тянутся; Top bar 52 / 64 — содержимое по центру, не режется.
+- После Publish: E-055 — Top bar без режима Platform показывает 48; образцы «Конструкций» и экраны Compact — режим Platform на кадре (Mobile web / iOS).
+- Код: `packages/styles/components.css` — Sidebar `var(--size-sidebar-expanded, 240px)` (запасное значение не трогали, L-081).
+
 ## 04.12 — адаптация Web → Compact (E-011…E-041), Suggest Strip A, Stat card S
 - Компоненты: Stat card — ось Size (M по умолчанию, S: подпись 12, значение 20, min 96); Suggest Strip — тон (subtle + border), иконка тона в слоте Leading, Tertiary S, перенос кнопок < 560. Код аддитивно: `size="s"`, `toned` / `actionType`; NM-18. Борды v3 Stat card / Suggest не пересобраны — следующий шаг.
 - Образцы: 21 пункт закрыт, 4 частично, 10 открыто (ERRORS-LOG, patterns §7.13 «Правка адаптации»). Вопросы — OPEN-QUESTIONS (E-018, E-040).

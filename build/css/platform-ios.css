@@ -68,7 +68,7 @@
   --size-chart-axis-label-max: 4rem;
   --size-page-header-text-min: 12.5rem;
   --size-code-cell-lg: 4.25rem;
-  --size-sidebar-expanded: 15rem;
+  --size-sidebar-expanded: 15.75rem;
   --size-sidebar-collapsed: 4.5rem;
   --size-overlap-xs: -0.25rem;
   --size-overlap-sm: -0.375rem;
@@ -196,7 +196,7 @@
   --size-toggle-knob-sm: var(--dimension-16);
   --size-toggle-knob-md: var(--dimension-20);
   --size-caret-width: var(--stroke-2);
-  --size-top-bar-height: var(--dimension-48);
+  --size-top-bar-height: var(--dimension-64);
   --radius-control: var(--brand-radius-md);
   --radius-container: var(--brand-radius-lg);
   --radius-surface: var(--brand-radius-xl);

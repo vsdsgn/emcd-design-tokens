@@ -38,6 +38,16 @@
 
 Высоты: `touch/min` (Web 24 / касание 44) и размеры контролов S–XL — уже в системе.
 
+### Каркас: Sidebar и Top bar (D1, D3 — 04.12)
+
+| Токен | Web | Mobile web | iOS | Android | Где |
+|---|---|---|---|---|---|
+| `size/sidebar/expanded` | 252 | 252 | 252 | 252 | `Sidebar` Collapsed=Off, Layout=Sidebar (было 240; Monitoring, WL B2C, прошивка — 252) |
+| `size/sidebar/collapsed` | 72 | 72 | 72 | 72 | `Sidebar` Collapsed=On |
+| `size/top-bar/height` | 48 (не используется) | 52 | 64 | 64 | `Top bar` (Mobile web Root / Inner, App Root / Inner); было 48 везде |
+
+Высота Top bar берётся из режима Platform кадра: образец Mobile web — режим Mobile web, App — iOS / Android. Без режима кадр показывает Web (48).
+
 ## В Figma
 
 Значения min / max проставлены в мастерах Components 2026-10-06 (сырыми числами — новые токены ещё не опубликованы). **После публикации Foundations** — запустить `scripts/figma/bind-sizes.plugin.js` в Components (use_figma): привяжет minWidth / maxWidth к `size/*`. Токены от 13.11 (высоты и вложенные слои) привязывает `scripts/figma/bind-sizes-extra.plugin.js` — запущен 13.11.
