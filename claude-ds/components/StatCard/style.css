@@ -24,6 +24,11 @@
 /* Align = Center */
 .emcd-stat--center { align-items: center; text-align: center; padding: var(--surface-padding-md, 16px) var(--space-4, 4px) var(--space-32, 32px); }
 .emcd-stat--center :is(.emcd-stat__label-row, .emcd-stat__value-row, .emcd-stat__delta-row) { justify-content: center; max-width: 100%; }
+/* Size = S (04.12, Figma Stat card Size=S): плитки в ряд из 3 на Compact — подпись Label/SM 12, значение Heading/LG 20, единица Body/SM, min size/field/multi-min 96. Аддитивно: по умолчанию M */
+.emcd-stat--s { min-width: var(--size-field-multi-min, 6rem); }
+.emcd-stat--s .emcd-stat__label { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-stat--s .emcd-stat__value { font-size: var(--type-heading-lg-size, 20px); line-height: var(--type-heading-lg-line-height, 28px); }
+.emcd-stat--s .emcd-stat__unit { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); }
 /* Link — Icon button XS со стрелкой в правом нижнем углу: плитка ведёт в список */
 .emcd-stat__link.emcd-btn { position: absolute; z-index: 1; right: var(--space-12, 12px); bottom: var(--space-12, 12px); }
 .emcd-stat--center .emcd-stat__link.emcd-btn { right: var(--space-4, 4px); bottom: var(--space-4, 4px); }

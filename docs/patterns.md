@@ -344,6 +344,8 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «WL (B2C) — Migration test», «Geometria Web — Migration test», «Geometria App — Migration test», «Mining US — Migration test», «🟣 Monitoring — Migration test», «WL (B2B) — Migration test», «🟣 Firmware — Migration test».
 - **Образец:** Components → 📐 Конструкции, §3.5 (3063:1231); Web + Compact, Light (P3, 04.12).
 
+- **Compact (04.12, E-014):** действие строки — тап по List item → детали (Inner), «⋯» в строке не ставим; главное действие экрана Web («Создать группу», Link в ряду табов) → Floating button; фильтры сверх ряда чипов — Floating «Фильтры» (§6.3). Выгрузка — только если она есть на Web.
+
 ### 3.6 История операций
 
 - **Где:** Web App «История» (таблица: дата, монета, тип, сумма, статус); WL Payouts (мобильный: раскрывающиеся строки с хешем транзакции и «Куда»); App — вкладка «История» в `Tab bar`.
@@ -380,6 +382,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - **Правила:** успех — нейтральный фон + иконка статуса, а не заливка экрана цветом (App красит экран в `status/success` — проверить контраст и Base); одна главная кнопка; крестик закрытия сверху справа.
 - **Расхождения:** зелёный экран (App) vs нейтральный с иллюстрацией (WL) vs `Toast` зелёной полосой сверху (WL «Группа была переименована»).
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Geometria App — Migration test», «WL (B2C) — Migration test».
+- **Порядок (04.12, E-019):** иконка → заголовок → описание → сумма → дата — на всех вьюпортах. Ступень заголовка — по вьюпорту: Web — Modal SM (Heading/LG, ступень окна), Compact — экран (Display/MD, как заголовок шага §3.15).
 - **Образец:** Components → 📐 Конструкции, §3.8 (3075:4031); Web + Compact, Light (P3, 04.12).
 
 ### 3.9 Настройки (группа строк)
@@ -901,8 +904,12 @@ Components → страница «📐 Конструкции» (после ра
 - Legend item — цвет серии: свойство Color вложенного Marker (exposed, Series 1–8 + Success / Warning / Danger / Info / Neutral), по умолчанию Series 1 (как было); отдельную ось на наборе не заводили — дубль свойства и 40 вариантов. Код — `series` / `tone` (были).
 - Tabs — у бара Clip content + Overflow Horizontal (все 4 Size): не умещается — прокрутка, без переноса, как в продуктах. Код уже прокручивался (`overflow-x: auto`), добавлен явный `flex-wrap: nowrap`.
 - Symbols — аудит монет (продукты: «Migration — все продукты», Web App / App Migration test; образцы «📐 Конструкции»): в DS не было ZEC, ATOM, GRAM — перенесены 1:1 (`symbol/coin/zcash-zec`, `cosmos-atom` из «🎛️ Icons, symbols EMCD»; `gram-gram` — из «🎛️ Icons, symbols», в EMCD-файле её нет), 32, цвет как у остальных символов (без токенов). Ждут Publish.
-- Образцы: §3.2 Web — статус пула 4 пары в ряд (зазор `space/24`); §3.3 и §3.4 — реджекты Series 4; §3.4 Web — колонка плиток 160; §7.16 Compact — 4 вкладки с прокруткой. Не закрыто: §3.4 Compact ряд из 3 — нужен Stat card S (подпись 12, min ≈ 96).
+- Образцы: §3.2 Web — статус пула 4 пары в ряд (зазор `space/24`); §3.3 и §3.4 — реджекты Series 4; §3.4 Web — колонка плиток 160; §7.16 Compact — 4 вкладки с прокруткой. §3.4 Compact ряд из 3 — Stat card Size S (04.12: подпись Label/SM 12, значение Heading/LG 20, min `size/field/multi-min` 96; код — `size="s"`, аддитивно).
 - Находка (не правили — запрет классификатора на правку `_List row`): у `_List row` в слоте Leading по умолчанию — legacy `smbl-bitcoin-btc` (remote), а не `symbol/coin/bitcoin-btc`; видно в §3.7.
+
+**Правка адаптации E-011…E-041 (04.12, ревью L-087)** — статусы в `docs/ERRORS-LOG.md`. Исправлено в образцах: §3.1, §3.2, §3.4 (Chart card на Compact, Stat card S в ряд, высоты Web), §3.5, §3.6, §3.6a, §3.8, §3.9, §3.9a, §3.10, §3.10a, §3.11a, §3.12, §3.13, §7.2 (суммы), §7.4 (центр), §7.7.1, §7.8, §7.14. Открыто: E-018, E-029–E-033, E-035, E-037, E-039, E-040.
+- **Каркас Compact-образца (предложение, E-040, ждёт «ок»):** образец показывает конструкцию, а не экран — без Top bar и Tab bar (§1.4 — каркас экрана, не конструкции). Исключения — конструкции, которые на Compact сами являются экраном Inner или Sheet: мастер (§3.13 — Top bar «назад» + прогресс), Sheet (§7.4, §7.14, §7.15 — ручка и шапка Sheet), результат (§3.8 — крестик). После «ок» — снять Top bar с §3.1 и §3.7 (или §3.7 → Sheet, E-018).
+- **Находки компонентов (не правили):** Promo card L — min-height 204 даёт пустой низ (E-022); Stat strip Stack — 3 ячейки (E-028); Fleet summary Capacity — нет раскладки Stack на Compact (E-029); Stat card — порядок оси Size M, S (E-045, L-068).
 
 ### 7.12 Кандидаты в конструкции (по частоте в продуктах)
 

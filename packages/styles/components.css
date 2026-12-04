@@ -671,6 +671,11 @@
 /* Align = Center */
 .emcd-stat--center { align-items: center; text-align: center; padding: var(--surface-padding-md, 16px) var(--space-4, 4px) var(--space-32, 32px); }
 .emcd-stat--center :is(.emcd-stat__label-row, .emcd-stat__value-row, .emcd-stat__delta-row) { justify-content: center; max-width: 100%; }
+/* Size = S (04.12, Figma Stat card Size=S): плитки в ряд из 3 на Compact — подпись Label/SM 12, значение Heading/LG 20, единица Body/SM, min size/field/multi-min 96. Аддитивно: по умолчанию M */
+.emcd-stat--s { min-width: var(--size-field-multi-min, 6rem); }
+.emcd-stat--s .emcd-stat__label { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-stat--s .emcd-stat__value { font-size: var(--type-heading-lg-size, 20px); line-height: var(--type-heading-lg-line-height, 28px); }
+.emcd-stat--s .emcd-stat__unit { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); }
 /* Link — Icon button XS со стрелкой в правом нижнем углу: плитка ведёт в список */
 .emcd-stat__link.emcd-btn { position: absolute; z-index: 1; right: var(--space-12, 12px); bottom: var(--space-12, 12px); }
 .emcd-stat--center .emcd-stat__link.emcd-btn { right: var(--space-4, 4px); bottom: var(--space-4, 4px); }
@@ -819,6 +824,13 @@
 .emcd-suggest--strip .emcd-suggest__text { flex: 1 1 160px; } /* 19.11: в колонке 400 (Калькулятор) и на 375 текст и кнопка в одну строку, заголовок переносится */
 .emcd-suggest--strip .emcd-suggest__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); color: var(--text-primary); } /* 02.12 Стефан, вариант A: заголовок Strip — text/primary, как legacy Banner 2.0; тон — обводкой и иконкой */
 .emcd-suggest--strip .emcd-suggest__close.emcd-btn { position: static; flex: none; }
+/* Strip · toned (04.12, вариант A, ок Стефана; Figma Strip): подложка status/*/subtle (Accent — accent/subtle), обводка status/*/border (Accent — border/accent), иконка тона, кнопка Tertiary S.
+   Аддитивно: включается prop toned; в следующем major — умолчание для strip (NM-18, docs/LESSONS.md#l-081). Neutral — без изменений. */
+.emcd-suggest--strip.emcd-suggest--toned { align-items: flex-start; }
+.emcd-suggest--toned.emcd-suggest--accent { --bg: var(--accent-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-accent); }
+.emcd-suggest--toned.emcd-suggest--success { --bg: var(--status-success-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--status-success-border); }
+.emcd-suggest--toned.emcd-suggest--warning { --bg: var(--status-warning-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--status-warning-border); }
+.emcd-suggest--toned.emcd-suggest--danger { --bg: var(--status-danger-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--status-danger-border); }
 /* Tone */
 .emcd-suggest--accent { --icon: var(--icon-accent); --tone-fg: var(--accent-on-subtle); --tone-border: var(--border-accent); --light: var(--light-status-brand); }
 .emcd-suggest--success { --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); --tone-border: var(--status-success-solid); --light: var(--light-status-success); }

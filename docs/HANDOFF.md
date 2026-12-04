@@ -53,6 +53,10 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 04.12 — адаптация Web → Compact (E-011…E-041), Suggest Strip A, Stat card S
+- Компоненты: Stat card — ось Size (M по умолчанию, S: подпись 12, значение 20, min 96); Suggest Strip — тон (subtle + border), иконка тона в слоте Leading, Tertiary S, перенос кнопок < 560. Код аддитивно: `size="s"`, `toned` / `actionType`; NM-18. Борды v3 Stat card / Suggest не пересобраны — следующий шаг.
+- Образцы: 21 пункт закрыт, 4 частично, 10 открыто (ERRORS-LOG, patterns §7.13 «Правка адаптации»). Вопросы — OPEN-QUESTIONS (E-018, E-040).
+
 ## 04.12 — Suggest Strip: пересмотр (ждёт «ок»)
 
 - Components → «🟡 Suggest», кадр «Suggest Strip · legacy vs DS 2.0 vs предложение» (3133:2269): legacy DS Web base Banner 2.0 right hug, DS App banner-info и Alert (по ключу 1:1, только тёмная тема); DS Strip Light / Dark × Accent, Warning, Success, Danger; предложение из частей DS на токенах — A / B (цвет заголовка) + Compact 343. Ворота: повторное чтение — 0 отвязанных заливок / отступов, 0 текстов без стиля, 0 сырых фигур.
