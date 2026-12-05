@@ -20,6 +20,13 @@
 /* 05.12 (E-121): прокручивается только Body — шапка и Footer на месте; (E-123) выезд — motion-токены: overlay 200 Web / 320 App, кривая enter (out). */
 @media (prefers-reduced-motion: no-preference) { .emcd-sheet { animation: emcd-sheet-in var(--motion-duration-overlay, 200ms) var(--motion-easing-enter, cubic-bezier(0, 0, 0.58, 1)); } }
 @keyframes emcd-sheet-in { from { transform: translateY(24px); opacity: 0; } }
+/* 05.12 (E-126): уход — вниз за край экрана за motion/duration/exit на easing/enter (motion.md п. 3–4, без отскока), затемнение гаснет; во время ухода не нажимается. */
+.emcd-sheet--exit, .emcd-sheet-scrim--exit { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .emcd-sheet.emcd-sheet--exit { animation: emcd-sheet-out var(--motion-duration-exit, 120ms) var(--motion-easing-enter, cubic-bezier(0, 0, 0.58, 1)) forwards; }
+  .emcd-sheet-scrim--exit { animation: emcd-scrim-out var(--motion-duration-exit, 120ms) var(--motion-easing-enter, cubic-bezier(0, 0, 0.58, 1)) forwards; } }
+@keyframes emcd-sheet-out { to { transform: translateY(100%); } }
+@keyframes emcd-scrim-out { to { opacity: 0; } }
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */

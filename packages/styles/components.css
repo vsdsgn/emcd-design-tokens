@@ -63,6 +63,7 @@
 .emcd-btn:disabled::before { opacity: 0 !important; }
 .emcd-btn[aria-busy="true"] { cursor: progress; }
 @media (prefers-reduced-motion: reduce) { .emcd-btn, .emcd-btn::before { transition: none; } .emcd-btn:active { transform: none; } }
+.emcd-btn--full { display: flex; width: 100%; max-width: none; } /* 05.12 (E-083): на всю ширину — иконка и подпись одной группой по центру (подпись не растягивается) */
 .emcd-btn__badge { flex: none; } /* 22.11: Badge S после подписи (свойство Badge в Figma) */
 .emcd-btn__badge svg { width: 16px; height: 16px; }
 
@@ -634,6 +635,9 @@
 .emcd-page-header__subtitle { margin: 0; font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); }
 .emcd-page-header__actions { display: flex; flex: none; align-items: center; gap: var(--space-8, 8px); }
 .emcd-page-header__tabs { min-width: 0; margin-top: calc(var(--_tabs-gap) - var(--_gap)); }
+/* 05.12 (E-056): только Tabs (showTitle=false) — Tabs раздела вместо заголовка; заголовок — только для скринридера */
+.emcd-page-header__title--hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.emcd-page-header--tabs-only { position: relative; }
 .emcd-page-header--compact { --_gap: var(--space-12, 12px); --_tabs-gap: var(--space-12, 12px); padding: var(--space-4, 4px) var(--control-padding-x-lg, 16px) 0; }
 /* Compact (01.12, как legacy mobile navigation header): действие справа от заголовка в одну строку — одна Icon button M; вторичные — в меню «…» */
 .emcd-page-header--compact .emcd-page-header__row { flex-wrap: nowrap; align-items: center; }
@@ -1929,6 +1933,13 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* 05.12 (E-121): прокручивается только Body — шапка и Footer на месте; (E-123) выезд — motion-токены: overlay 200 Web / 320 App, кривая enter (out). */
 @media (prefers-reduced-motion: no-preference) { .emcd-sheet { animation: emcd-sheet-in var(--motion-duration-overlay, 200ms) var(--motion-easing-enter, cubic-bezier(0, 0, 0.58, 1)); } }
 @keyframes emcd-sheet-in { from { transform: translateY(24px); opacity: 0; } }
+/* 05.12 (E-126): уход — вниз за край экрана за motion/duration/exit на easing/enter (motion.md п. 3–4, без отскока), затемнение гаснет; во время ухода не нажимается. */
+.emcd-sheet--exit, .emcd-sheet-scrim--exit { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .emcd-sheet.emcd-sheet--exit { animation: emcd-sheet-out var(--motion-duration-exit, 120ms) var(--motion-easing-enter, cubic-bezier(0, 0, 0.58, 1)) forwards; }
+  .emcd-sheet-scrim--exit { animation: emcd-scrim-out var(--motion-duration-exit, 120ms) var(--motion-easing-enter, cubic-bezier(0, 0, 0.58, 1)) forwards; } }
+@keyframes emcd-sheet-out { to { transform: translateY(100%); } }
+@keyframes emcd-scrim-out { to { opacity: 0; } }
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
@@ -2063,6 +2074,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-account__action-group { display: flex; gap: 1px; border-radius: var(--radius-sm, 8px); overflow: hidden; background: var(--surface-level-2); }
 .emcd-account__action { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4, 4px); min-width: 0; min-height: 64px;
   padding: var(--space-12, 12px) var(--space-8, 8px); margin: 0; border: 0; background: var(--surface-level-3); color: var(--text-primary); cursor: pointer; outline: none; font: inherit; }
+/* 05.12 (E-048): четыре действия (showTransfer) — поля по бокам 2, чтобы «Пополнить» умещалась в 343 */
+.emcd-account__action-group--four .emcd-account__action { padding-inline: var(--space-2, 2px); }
 .emcd-account__action svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); color: var(--icon-primary); }
 .emcd-account__action--primary { background: var(--action-primary-default); color: var(--text-on-accent); }
 .emcd-account__action--primary svg { color: var(--icon-on-accent); }
@@ -2316,6 +2329,11 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-fleet__value { display: inline-flex; align-items: baseline; gap: var(--space-4, 4px); color: var(--text-primary); white-space: nowrap;
   font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
 .emcd-fleet__unit { color: var(--text-tertiary); }
+/* 05.12 (E-029): layout=stack — метрики столбиком (Compact): подпись слева одной строкой, число справа */
+.emcd-fleet--stack .emcd-fleet__metrics { flex-direction: column; gap: var(--space-12, 12px); }
+.emcd-fleet--stack .emcd-fleet__metric { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--space-16, 16px); }
+.emcd-fleet--stack .emcd-fleet__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-fleet--stack .emcd-fleet__value { flex: none; }
 /* 03.12 — только добавлено: заголовок (Label/LG text/primary) и Type Hashrate (WL B2B, зазор карточки space/20) */
 .emcd-fleet__title { margin: 0; color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-fleet[data-type="hashrate"] { gap: var(--space-20, 20px); }

@@ -10,6 +10,9 @@
 .emcd-page-header__subtitle { margin: 0; font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); }
 .emcd-page-header__actions { display: flex; flex: none; align-items: center; gap: var(--space-8, 8px); }
 .emcd-page-header__tabs { min-width: 0; margin-top: calc(var(--_tabs-gap) - var(--_gap)); }
+/* 05.12 (E-056): только Tabs (showTitle=false) — Tabs раздела вместо заголовка; заголовок — только для скринридера */
+.emcd-page-header__title--hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.emcd-page-header--tabs-only { position: relative; }
 .emcd-page-header--compact { --_gap: var(--space-12, 12px); --_tabs-gap: var(--space-12, 12px); padding: var(--space-4, 4px) var(--control-padding-x-lg, 16px) 0; }
 /* Compact (01.12, как legacy mobile navigation header): действие справа от заголовка в одну строку — одна Icon button M; вторичные — в меню «…» */
 .emcd-page-header--compact .emcd-page-header__row { flex-wrap: nowrap; align-items: center; }

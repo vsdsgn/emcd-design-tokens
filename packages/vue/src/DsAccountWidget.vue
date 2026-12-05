@@ -25,6 +25,7 @@ const props = defineProps({
   showPending: { type: Boolean, default: true },
   showInfo: { type: Boolean, default: true },
   showBadge: { type: Boolean, default: true },
+  showTransfer: Boolean, // 05.12 (E-048, только добавлено; compact main): «Перевести» четвёртым действием (событие transfer), иконки actions — как у web
   transferLabel: { type: String, default: 'Перевести' },
 });
 const emit = defineEmits(['action', 'transfer']);
@@ -90,8 +91,9 @@ const subs = computed(() => props.type === 'main' && props.showSubBalances && (p
           <div v-else class="emcd-account__row"><DsIcon v-if="r.lock" name="lock" size="sm" class="emcd-account__lock" /><span class="emcd-account__row-label">{{ r.label }}</span><DsBadge v-if="showBadge && r.badge != null" size="s" tone="accent" variant="solid" :label="r.badge" /><span class="emcd-account__row-value">{{ r.value }}</span></div>
         </template>
       </div>
-      <div v-if="actions.length" class="emcd-account__actions"><div class="emcd-account__action-group">
-        <button v-for="(a, i) in actions.slice(0, 3)" :key="i" type="button" :class="['emcd-account__action', i === 0 && 'emcd-account__action--primary']" @click="emit('action', a)"><DsIcon :name="a.icon || ICONS[i]" /><span class="emcd-account__action-label">{{ a.label }}</span></button>
+      <div v-if="actions.length || showTransfer" class="emcd-account__actions"><div :class="['emcd-account__action-group', showTransfer && Math.min(actions.length, 3) === 3 && 'emcd-account__action-group--four']">
+        <button v-for="(a, i) in actions.slice(0, 3)" :key="i" type="button" :class="['emcd-account__action', i === 0 && 'emcd-account__action--primary']" @click="emit('action', a)"><DsIcon :name="a.icon || (showTransfer ? WEB_ICONS : ICONS)[i]" /><span class="emcd-account__action-label">{{ a.label }}</span></button>
+        <button v-if="showTransfer" type="button" :class="['emcd-account__action', !actions.length && 'emcd-account__action--primary']" @click="emit('transfer', $event)"><DsIcon name="exchange" /><span class="emcd-account__action-label">{{ transferLabel }}</span></button>
       </div></div>
     </div>
     <div v-if="type === 'trading'" class="emcd-account__footer"><DsButton type="secondary" size="l" :label="transferLabel" class="emcd-btn--xl emcd-account__transfer" @click="emit('transfer', $event)" /></div>

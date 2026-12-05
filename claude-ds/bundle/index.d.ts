@@ -25,6 +25,8 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   /** Спиннер вместо иконки, aria-busy. */
   loading?: boolean;
   htmlType?: 'button' | 'submit' | 'reset';
+  /** 05.12 (E-083): на всю ширину контейнера — иконка и подпись одной группой по центру. По умолчанию false. */
+  fullWidth?: boolean;
 }
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
@@ -417,6 +419,8 @@ export interface PageHeaderProps {
   subtitle?: ReactNode;
   /** По умолчанию — есть ли subtitle. */
   showSubtitle?: boolean;
+  /** 05.12 (E-056): false — «только Tabs» (Tabs раздела вместо заголовка): строки заголовка нет, заголовок — только для скринридера. По умолчанию true. */
+  showTitle?: boolean;
   /** Breadcrumbs — только на вложенных страницах Web (2+ уровня): массив пунктов → компонент Breadcrumbs; узел — оборачивается в nav с aria-label. Нет — крошек нет (Figma Breadcrumbs = Off). */
   breadcrumbs?: BreadcrumbItem[] | ReactNode;
   /** aria-label навигации крошек (по умолчанию «Хлебные крошки»). */
@@ -1689,6 +1693,8 @@ export interface AccountWidgetProps {
   showPending?: boolean;
   /** Figma Show badge — бейдж строки (только compact). По умолчанию true. */
   showBadge?: boolean;
+  /** 05.12 (E-048): compact main — «Перевести» четвёртым действием (onTransfer), набор как на Web: Пополнить · Обменять · Вывести · Перевести; иконки actions по умолчанию plus · refresh · send. По умолчанию false. */
+  showTransfer?: boolean;
   amount: ReactNode;
   /** Дробная часть (Heading/MD, text/tertiary). */
   decimals?: ReactNode;
@@ -1866,6 +1872,8 @@ export interface StatStripProps {
 export interface FleetSummaryProps {
   /** hashrate (03.12) — WL B2B: заголовок «Хешрейт», средний / текущий хешрейт, реджекты + Status bar «Воркеры» из трёх статусов. */
   type?: 'statuses' | 'capacity' | 'hashrate';
+  /** 05.12 (E-029): row — три числа в ряд (по умолчанию); stack — метрики столбиком (Compact): подпись слева одной строкой, число справа. */
+  layout?: 'row' | 'stack';
   /** Заголовок карточки (Label/LG); без него — прежний вид. */
   title?: ReactNode;
   metrics?: { label: ReactNode; value: ReactNode; unit?: ReactNode }[];

@@ -1,12 +1,12 @@
 <!-- Sheet (beta) — шторка Compact (App и мобильный веб): грабер, шапка (title h2, слот header-actions, закрытие — событие close), слот default (Body), слот footer (кнопки L на всю ширину).
      full-height — во всю высоту (поток формы); scrim — подложка, тап по ней — close; Esc — close; свайп вниз за грабер / шапку — close. role=dialog, aria-modal.
      Прокручивается только Body (шапка и footer на месте). Контроллер слоёв как у DsModal (overlay.js): фокус, возврат на триггер, блокировка прокрутки, Escape / фон только у верхнего слоя.
-     dismissible (по умолчанию true) — false: Escape, фон и свайп не закрывают. scrim=false — встроено в макет: только стек Escape. Контракт: docs/components/sheet.md -->
+     dismissible (по умолчанию true) — false: Escape, фон и свайп не закрывают. scrim=false — встроено в макет: только стек Escape. open=false — уход за motion/duration/exit (05.12); свайп, после которого close шторку не закрыл, — шторка возвращается. Контракт: docs/components/sheet.md -->
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount, useSlots } from 'vue';
 import DsIcon from './DsIcon.vue';
 import DsIconButton from './DsIconButton.vue';
-import { overlayOpen, overlayScrimDismiss, overlaySwipe } from './overlay.js';
+import { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit } from './overlay.js';
 const props = defineProps({
   open: { type: Boolean, default: true },
   title: String,
@@ -25,13 +25,18 @@ const opts = () => ({ dismissible: props.dismissible, onDismiss: (e) => emit('cl
 let release = null; let unswipe = null;
 const stop = () => { if (unswipe) unswipe(); if (release) release(); release = null; unswipe = null; };
 const sync = () => { stop(); if (props.open && panel.value) { release = overlayOpen(panel.value, opts, props.scrim); unswipe = overlaySwipe(panel.value, opts); } };
+// 05.12 (E-126): уход — open=false: слой снят сразу (фокус, стек, прокрутка), шторка уезжает за motion/duration/exit и только потом снимается из DOM
+const exiting = ref(false);
+let cancelExit = null;
+watch(() => props.open, (v, old) => { if (cancelExit) { cancelExit(); cancelExit = null; } exiting.value = !v && !!old && !!panel.value; });
+watch(exiting, (v) => { if (v && panel.value) cancelExit = overlayExit(panel.value, () => { cancelExit = null; exiting.value = false; }); }, { flush: 'post' });
 onMounted(sync);
 watch(() => [props.open, props.scrim], sync, { flush: 'post' });
-onBeforeUnmount(stop);
+onBeforeUnmount(() => { stop(); if (cancelExit) cancelExit(); });
 </script>
 <template>
-  <div v-if="open && scrim" class="emcd-sheet-scrim" @click.self="overlayScrimDismiss(panel, $event)">
-    <section ref="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-labelledby="title || slots.title ? id : undefined" :class="['emcd-sheet', fullHeight && 'emcd-sheet--full']">
+  <div v-if="(open || exiting) && scrim" :class="['emcd-sheet-scrim', exiting && 'emcd-sheet-scrim--exit']" @click.self="overlayScrimDismiss(panel, $event)">
+    <section ref="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-labelledby="title || slots.title ? id : undefined" :aria-hidden="exiting || undefined" :class="['emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit']">
       <span v-if="showGrabber" class="emcd-sheet__grabber" aria-hidden="true" />
       <div class="emcd-sheet__header">
         <h2 :id="id" class="emcd-sheet__title"><slot name="title">{{ title }}</slot></h2>
@@ -42,7 +47,7 @@ onBeforeUnmount(stop);
       <div v-if="slots.footer" class="emcd-sheet__footer"><slot name="footer" /></div>
     </section>
   </div>
-  <section v-else-if="open" ref="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-labelledby="title || slots.title ? id : undefined" :class="['emcd-sheet', fullHeight && 'emcd-sheet--full']">
+  <section v-else-if="open || exiting" ref="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-labelledby="title || slots.title ? id : undefined" :aria-hidden="exiting || undefined" :class="['emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit']">
     <span v-if="showGrabber" class="emcd-sheet__grabber" aria-hidden="true" />
     <div class="emcd-sheet__header">
       <h2 :id="id" class="emcd-sheet__title"><slot name="title">{{ title }}</slot></h2>

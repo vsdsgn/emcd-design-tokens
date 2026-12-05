@@ -8,6 +8,7 @@ import DsLegendSwatch from './DsLegendSwatch.vue';
 import DsIcon from './DsIcon.vue';
 const props = defineProps({
   type: { type: String, default: 'statuses' }, // statuses | capacity | hashrate
+  layout: { type: String, default: 'row' },    // 05.12 (E-029, только добавлено): row — прежний вид | stack — метрики столбиком (Compact)
   title: String,
   metrics: { type: Array, default: () => [] },
   caption: String,
@@ -19,7 +20,7 @@ const c = computed(() => ({ caption: 'Мощность', usedLabel: 'Испол�
 const share = computed(() => (Number(c.value.total) > 0 ? Math.min(1, Math.max(0, Number(c.value.used) / Number(c.value.total))) : 0));
 </script>
 <template>
-  <section role="group" :aria-label="label ?? title" class="emcd-fleet" :data-type="type">
+  <section role="group" :aria-label="label ?? title" class="emcd-fleet" :class="layout === 'stack' && 'emcd-fleet--stack'" :data-type="type">
     <p v-if="title != null" class="emcd-fleet__title">{{ title }}</p>
     <div class="emcd-fleet__metrics">
       <div v-for="(m, i) in metrics.slice(0, 3)" :key="i" class="emcd-fleet__metric">

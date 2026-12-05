@@ -4,6 +4,8 @@
 //                  стек слоёв (Escape и фон — только верхний), dismissible=false, свайп Sheet за грабер.
 //   Tabs: умолчание — первая доступная вкладка, ровно одна вкладка с tabindex=0 (в т.ч. когда выбранная недоступна).
 //   Tab bar: showAction=false — без центральной кнопки.
+//   05.12: Vue DsModal open / scrim (паритет с React); уход Sheet (класс ухода, слой снят сразу, снятие после анимации; E-126);
+//          свайп, после которого onClose шторку не закрыл, — transform сброшен (E-127).
 //   Контроллер слоёв: блок @overlay-core в packages/react/src/index.js совпадает с packages/vue/src/overlay.js.
 // Запуск: npm run test:code (после ssr.mjs) или node dom.mjs [--root <копия репо>] — --root для доказательства «тест падает без исправления».
 import fs from 'node:fs';
@@ -38,6 +40,10 @@ const check = (name, ok, extra = '') => { if (ok) passed++; else failures.push(n
 const key = (k, init = {}) => { const t = document.activeElement || document.body; t.dispatchEvent(new window.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...init })); };
 const click = (el) => el.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
 const ptr = (el, type, y) => el.dispatchEvent(new window.PointerEvent(type, { bubbles: true, cancelable: true, clientY: y, pointerId: 1, pointerType: 'touch' }));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const stack = () => (globalThis.__emcdOverlay ? globalThis.__emcdOverlay.stack.length : 0);
+// Анимация ухода для проверки ожидания (в jsdom CSS пакета не грузится): 60 мс на классе ухода
+const exitStyle = () => { const st = document.createElement('style'); st.textContent = '.emcd-sheet--exit { animation-name: t; animation-duration: 60ms; }'; document.head.appendChild(st); return () => st.remove(); };
 const label = (el) => (el ? el.getAttribute('aria-label') || el.textContent.trim() || el.className : 'null');
 
 // ───────────── Один контроллер на оба фреймворка ─────────────
@@ -138,6 +144,43 @@ await reactSuite('Sheet', R.Sheet, sheetExtra);
   ptr(g2, 'pointerdown', 0); ptr(g2, 'pointermove', 200); ptr(g2, 'pointerup', 200);
   check('React Sheet: dismissible=false — свайп не закрывает', n === 1, `onClose ×${n}`);
   await m.unmount();
+}
+// 4a. E-127: свайп дошёл до порога, onClose вызван, но шторка не закрыта — вернуть на место
+{
+  const m = await reactMount(); let n = 0;
+  await m.render(h(R.Sheet, { open: true, title: 'x', onClose: () => { n++; }, children: 'тело' }));
+  const el = document.querySelector('.emcd-sheet'); const g = el.querySelector('.emcd-sheet__grabber');
+  ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200);
+  await sleep(20);
+  check('React Sheet: onClose не закрыл после свайпа — transform сброшен', n === 1 && el.style.transform === '', `onClose ×${n}, transform=${el.style.transform}`);
+  await m.unmount();
+}
+// 4b. E-126: уход Sheet — слой снят сразу, шторка доигрывает анимацию (класс ухода), потом снимается
+{
+  const off = exitStyle();
+  const m = await reactMount();
+  const trigger = document.createElement('button'); document.body.appendChild(trigger); trigger.focus();
+  await m.render(h(R.Sheet, { open: true, title: 'x', onClose: () => {}, children: h('button', null, 'a') }));
+  await m.render(h(R.Sheet, { open: false, title: 'x', onClose: () => {}, children: h('button', null, 'a') }));
+  const el = document.querySelector('.emcd-sheet');
+  check('React Sheet: open=false — во время ухода шторка в DOM с классом ухода', !!el && el.classList.contains('emcd-sheet--exit') && document.querySelector('.emcd-sheet-scrim--exit') != null, el ? el.className : 'нет');
+  check('React Sheet: во время ухода слой снят (стек, фокус на триггере, прокрутка)', stack() === 0 && document.activeElement === trigger && document.body.style.overflow === '', `стек ${stack()}, фокус ${label(document.activeElement)}`);
+  await act(async () => { await sleep(150); });
+  check('React Sheet: после анимации ухода шторка снята', !document.querySelector('.emcd-sheet'));
+  await m.render(h(R.Sheet, { open: true, title: 'x', onClose: () => {}, children: 'b' }));
+  await m.render(h(R.Sheet, { open: false, title: 'x', onClose: () => {}, children: 'b' }));
+  await m.render(h(R.Sheet, { open: true, title: 'x', onClose: () => {}, children: 'b' }));
+  await act(async () => { await sleep(150); });
+  const again = document.querySelector('.emcd-sheet');
+  check('React Sheet: открыли снова во время ухода — шторка остаётся, без класса ухода, слой в стеке', !!again && !again.classList.contains('emcd-sheet--exit') && stack() === 1, again ? again.className : 'нет');
+  off();
+  await m.unmount(); trigger.remove();
+  const m2 = await reactMount();
+  await m2.render(h(R.Sheet, { open: true, title: 'x', children: 'b' }));
+  await m2.render(h(R.Sheet, { open: false, title: 'x', children: 'b' }));
+  await act(async () => { await sleep(20); });
+  check('React Sheet: без анимации (reduced motion) — снимается сразу', !document.querySelector('.emcd-sheet'));
+  await m2.unmount();
 }
 
 // 5. Tabs: первая недоступна
@@ -250,6 +293,47 @@ await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
   dismissible.value = false; await tick();
   ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200);
   check('Vue DsSheet: dismissible=false — свайп не закрывает', n === 1, `close ×${n}`);
+  m.unmount();
+}
+{
+  // E-127: close вызван, но open не сменили — шторка возвращается
+  let n = 0;
+  const m = await vueMount(() => vh(DsSheet, { title: 'x', onClose: () => { n++; } }, { default: () => 'тело' }));
+  const el = document.querySelector('.emcd-sheet'); const g = el.querySelector('.emcd-sheet__grabber');
+  ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200);
+  await sleep(20);
+  check('Vue DsSheet: close не закрыл после свайпа — transform сброшен', n === 1 && el.style.transform === '', `close ×${n}, transform=${el.style.transform}`);
+  m.unmount();
+}
+{
+  // E-126: уход DsSheet
+  const off = exitStyle(); const open = vue.ref(true);
+  const trigger = document.createElement('button'); document.body.appendChild(trigger); trigger.focus();
+  const m = await vueMount(() => vh(DsSheet, { title: 'x', open: open.value, onClose: () => { open.value = false; } }, { default: () => vh('button', null, 'a') }));
+  const g = document.querySelector('.emcd-sheet__grabber');
+  ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200); await tick();
+  const el = document.querySelector('.emcd-sheet');
+  check('Vue DsSheet: закрытие свайпом — уход с классом, слой снят', !!el && el.classList.contains('emcd-sheet--exit') && stack() === 0 && document.activeElement === trigger, el ? `${el.className}, стек ${stack()}` : 'нет');
+  await sleep(20);
+  check('Vue DsSheet: во время ухода transform свайпа не сброшен (шторка уезжает дальше)', !!document.querySelector('.emcd-sheet') && el.style.transform !== '', `transform=${el.style.transform}`);
+  await sleep(130); await tick();
+  check('Vue DsSheet: после анимации ухода шторка снята', !document.querySelector('.emcd-sheet'));
+  open.value = true; await tick();
+  const again = document.querySelector('.emcd-sheet');
+  check('Vue DsSheet: открыли снова — без остаточного сдвига и класса ухода', !!again && again.style.transform === '' && !again.classList.contains('emcd-sheet--exit') && stack() === 1, again ? `${again.className} ${again.style.transform}` : 'нет');
+  off(); m.unmount(); trigger.remove();
+}
+{
+  // Vue DsModal: open / scrim — паритет с React
+  const open = vue.ref(false); const scrim = vue.ref(true);
+  const m = await vueMount(() => vh(DsModal, { title: 'M', open: open.value, scrim: scrim.value }, { default: () => vh('button', null, 'a') }));
+  check('Vue DsModal: open=false — окна нет, слой не открыт', !document.querySelector('[role="dialog"]') && stack() === 0);
+  open.value = true; await tick();
+  check('Vue DsModal: open=true — окно с затемнением, слой в стеке, прокрутка заблокирована', !!document.querySelector('.emcd-modal-scrim [role="dialog"]') && stack() === 1 && document.body.style.overflow === 'hidden');
+  scrim.value = false; await tick();
+  check('Vue DsModal: scrim=false — без затемнения, без блокировки прокрутки, слой в стеке (Escape)', !document.querySelector('.emcd-modal-scrim') && !!document.querySelector('.emcd-modal[role="dialog"]') && stack() === 1 && document.body.style.overflow === '', `стек ${stack()}, overflow=${document.body.style.overflow}`);
+  open.value = false; await tick();
+  check('Vue DsModal: open=false — окно снято, слой снят', !document.querySelector('[role="dialog"]') && stack() === 0);
   m.unmount();
 }
 {

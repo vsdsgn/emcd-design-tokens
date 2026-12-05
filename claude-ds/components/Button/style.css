@@ -53,6 +53,7 @@
 .emcd-btn:disabled::before { opacity: 0 !important; }
 .emcd-btn[aria-busy="true"] { cursor: progress; }
 @media (prefers-reduced-motion: reduce) { .emcd-btn, .emcd-btn::before { transition: none; } .emcd-btn:active { transform: none; } }
+.emcd-btn--full { display: flex; width: 100%; max-width: none; } /* 05.12 (E-083): на всю ширину — иконка и подпись одной группой по центру (подпись не растягивается) */
 .emcd-btn__badge { flex: none; } /* 22.11: Badge S после подписи (свойство Badge в Figma) */
 .emcd-btn__badge svg { width: 16px; height: 16px; }
 

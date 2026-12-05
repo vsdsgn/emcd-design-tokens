@@ -76,7 +76,12 @@ function overlayOpen(el, opts, trap = true) {
     if (!st.stack.some((l) => l.trap)) overlayUnlockScroll();
     if (!st.stack.length) { document.removeEventListener('keydown', overlayOnKey); document.removeEventListener('focusin', overlayOnFocusIn); st.listening = false; }
     const t = layer.trigger;
-    if (trap && wasTop && t && t.isConnected && typeof t.focus === 'function' && t !== document.body) { try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); } }
+    if (trap && wasTop && t && t.isConnected && typeof t.focus === 'function' && t !== document.body) {
+      const back = () => { try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); } };
+      back();
+      // окно ещё в DOM (уход, E-126) — фреймворк после коммита может вернуть фокус внутрь (React restoreSelection): повторить после коммита
+      Promise.resolve().then(() => { if (el.isConnected && el.contains(document.activeElement) && t.isConnected) back(); });
+    }
   };
 }
 /** Клик по затемнению: закрыть, только если слой верхний и dismissible ≠ false. */
@@ -90,6 +95,7 @@ function overlayScrimDismiss(el, e) {
 function overlaySwipe(el, opts) {
   if (typeof window === 'undefined' || !el) return () => {};
   let start = null;
+  el.style.transform = ''; // окно открыли снова (в т.ч. во время ухода после свайпа) — без остаточного сдвига
   const handle = (t) => t instanceof Element && t.closest('.emcd-sheet__grabber, .emcd-sheet__header') && !t.closest('button, a, input, select, textarea, [role="button"]');
   const down = (e) => {
     if ((e.pointerType === 'mouse' && e.button !== 0) || !handle(e.target)) return;
@@ -109,11 +115,29 @@ function overlaySwipe(el, opts) {
     start = null;
     el.style.transition = 'transform var(--motion-duration-exit, 150ms) var(--motion-easing-standard, cubic-bezier(0.2, 0, 0, 1))';
     const go = opts().dismissible !== false && e.type === 'pointerup' && (dy > Math.min(120, el.offsetHeight * 0.25) || (dy > 24 && v > 0.5));
-    if (go) { const o = opts(); if (o.onDismiss) o.onDismiss(e); } else el.style.transform = '';
+    if (!go) { el.style.transform = ''; return; }
+    const o = opts(); if (o.onDismiss) o.onDismiss(e);
+    // E-127: onDismiss не закрыл шторку (окно осталось в стеке и не уходит) — вернуть её на место, а не оставлять сдвинутой
+    setTimeout(() => { if (el.isConnected && !el.classList.contains('emcd-sheet--exit') && overlayState().stack.some((l) => l.el === el)) el.style.transform = ''; }, 0);
   };
   el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   return () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
 }
+/** Уход окна (05.12, E-126): ждёт CSS-анимацию ухода на el (класс ухода ставит фреймворк: .emcd-sheet--exit — motion/duration/exit), затем done().
+ *  Слой к этому моменту уже снят (фокус на триггере, стек и прокрутка освобождены) — окно только доигрывает анимацию.
+ *  Нет анимации (reduced motion, SSR, тесты) — done() на следующем такте. Вернёт отмену (окно открыли снова до конца ухода). */
+function overlayExit(el, done) {
+  if (typeof window === 'undefined' || !el) { done(); return () => {}; }
+  let over = false;
+  const onEnd = (e) => { if (e.target === el) finish(); };
+  const finish = () => { if (over) return; over = true; clearTimeout(timer); el.removeEventListener('animationend', onEnd); done(); };
+  const cs = getComputedStyle(el);
+  const ms = String(cs.animationDuration || '').split(',').reduce((m, v) => Math.max(m, (parseFloat(v) || 0) * (/ms\s*$/.test(v) ? 1 : 1000)), 0);
+  const animated = cs.animationName && cs.animationName !== 'none' && ms > 0;
+  if (animated) el.addEventListener('animationend', onEnd);
+  const timer = setTimeout(finish, animated ? ms + 50 : 0);
+  return () => { if (over) return; over = true; clearTimeout(timer); el.removeEventListener('animationend', onEnd); };
+}
 // @overlay-core:end
 
-export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayState };
+export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState };

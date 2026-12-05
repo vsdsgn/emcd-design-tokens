@@ -36,16 +36,17 @@ function pendingDefault(comp, props, prop, now, next) {
 // Точка статуса _Dot S (Status dot у Tab и Chip): success | warning | danger | neutral
 const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone), 'aria-hidden': true });
 
-/** Button — действие. Одна главная (primary) на экран или блок. size: xs 24 (Web) · s 32 · m 40 (Web, по умолчанию) · l 48 (App, главный CTA внизу экрана); xl 56 — устарел (предупреждение), удаление в следующем major. Иконки — цвета подписи. */
+/** Button — действие. Одна главная (primary) на экран или блок. fullWidth (05.12, E-083, только добавлено) — на всю ширину контейнера: иконка и подпись — одной группой по центру.
+ * size: xs 24 (Web) · s 32 · m 40 (Web, по умолчанию) · l 48 (App, главный CTA внизу экрана); xl 56 — устарел (предупреждение), удаление в следующем major. Иконки — цвета подписи. */
 export const Button = React.forwardRef(function Button(
-  { type = 'primary', tone = 'default', size = 'm', label, children, iconLeft, iconRight, badge, badgeIcon = 'history', loading = false, disabled, htmlType = 'button', className, ...rest }, ref) {
+  { type = 'primary', tone = 'default', size = 'm', label, children, iconLeft, iconRight, badge, badgeIcon = 'history', loading = false, disabled, htmlType = 'button', fullWidth = false, className, ...rest }, ref) {
   if (size === 'xl') nextMajor('Button.size', 'size="xl" (56) устарел и будет удалён в следующем major — используйте "l" (48).');
   // 22.11: badge — состояние действия после подписи («Авто» + history); Primary — Neutral Solid, остальные — Accent Subtle
   const onFill = type === 'primary';
   const badgeNode = badge ? h(Badge, { size: 's', tone: onFill ? 'neutral' : 'accent', style: onFill ? 'solid' : 'subtle', className: 'emcd-btn__badge', label: badge, icon: badgeIcon ? h(Icon, { name: badgeIcon }) : null }) : null;
   return h('button', {
     ref, type: htmlType, disabled, 'aria-busy': loading || undefined,
-    className: cx('emcd-btn', ...btnCls(type, tone), SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], className),
+    className: cx('emcd-btn', ...btnCls(type, tone), SIZE_MOD[size] && 'emcd-btn--' + SIZE_MOD[size], fullWidth && 'emcd-btn--full', className),
     ...rest,
   }, loading ? SPINNER() : iconLeft, h('span', null, label ?? children), badgeNode, !loading && iconRight);
 });
@@ -222,7 +223,12 @@ function overlayOpen(el, opts, trap = true) {
     if (!st.stack.some((l) => l.trap)) overlayUnlockScroll();
     if (!st.stack.length) { document.removeEventListener('keydown', overlayOnKey); document.removeEventListener('focusin', overlayOnFocusIn); st.listening = false; }
     const t = layer.trigger;
-    if (trap && wasTop && t && t.isConnected && typeof t.focus === 'function' && t !== document.body) { try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); } }
+    if (trap && wasTop && t && t.isConnected && typeof t.focus === 'function' && t !== document.body) {
+      const back = () => { try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); } };
+      back();
+      // окно ещё в DOM (уход, E-126) — фреймворк после коммита может вернуть фокус внутрь (React restoreSelection): повторить после коммита
+      Promise.resolve().then(() => { if (el.isConnected && el.contains(document.activeElement) && t.isConnected) back(); });
+    }
   };
 }
 /** Клик по затемнению: закрыть, только если слой верхний и dismissible ≠ false. */
@@ -236,6 +242,7 @@ function overlayScrimDismiss(el, e) {
 function overlaySwipe(el, opts) {
   if (typeof window === 'undefined' || !el) return () => {};
   let start = null;
+  el.style.transform = ''; // окно открыли снова (в т.ч. во время ухода после свайпа) — без остаточного сдвига
   const handle = (t) => t instanceof Element && t.closest('.emcd-sheet__grabber, .emcd-sheet__header') && !t.closest('button, a, input, select, textarea, [role="button"]');
   const down = (e) => {
     if ((e.pointerType === 'mouse' && e.button !== 0) || !handle(e.target)) return;
@@ -255,10 +262,28 @@ function overlaySwipe(el, opts) {
     start = null;
     el.style.transition = 'transform var(--motion-duration-exit, 150ms) var(--motion-easing-standard, cubic-bezier(0.2, 0, 0, 1))';
     const go = opts().dismissible !== false && e.type === 'pointerup' && (dy > Math.min(120, el.offsetHeight * 0.25) || (dy > 24 && v > 0.5));
-    if (go) { const o = opts(); if (o.onDismiss) o.onDismiss(e); } else el.style.transform = '';
+    if (!go) { el.style.transform = ''; return; }
+    const o = opts(); if (o.onDismiss) o.onDismiss(e);
+    // E-127: onDismiss не закрыл шторку (окно осталось в стеке и не уходит) — вернуть её на место, а не оставлять сдвинутой
+    setTimeout(() => { if (el.isConnected && !el.classList.contains('emcd-sheet--exit') && overlayState().stack.some((l) => l.el === el)) el.style.transform = ''; }, 0);
   };
   el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   return () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+}
+/** Уход окна (05.12, E-126): ждёт CSS-анимацию ухода на el (класс ухода ставит фреймворк: .emcd-sheet--exit — motion/duration/exit), затем done().
+ *  Слой к этому моменту уже снят (фокус на триггере, стек и прокрутка освобождены) — окно только доигрывает анимацию.
+ *  Нет анимации (reduced motion, SSR, тесты) — done() на следующем такте. Вернёт отмену (окно открыли снова до конца ухода). */
+function overlayExit(el, done) {
+  if (typeof window === 'undefined' || !el) { done(); return () => {}; }
+  let over = false;
+  const onEnd = (e) => { if (e.target === el) finish(); };
+  const finish = () => { if (over) return; over = true; clearTimeout(timer); el.removeEventListener('animationend', onEnd); done(); };
+  const cs = getComputedStyle(el);
+  const ms = String(cs.animationDuration || '').split(',').reduce((m, v) => Math.max(m, (parseFloat(v) || 0) * (/ms\s*$/.test(v) ? 1 : 1000)), 0);
+  const animated = cs.animationName && cs.animationName !== 'none' && ms > 0;
+  if (animated) el.addEventListener('animationend', onEnd);
+  const timer = setTimeout(finish, animated ? ms + 50 : 0);
+  return () => { if (over) return; over = true; clearTimeout(timer); el.removeEventListener('animationend', onEnd); };
 }
 // @overlay-core:end
 function useOverlay(ref, open, opts, trap = true) {
@@ -535,9 +560,17 @@ export function Breadcrumbs({ items = [], collapsed, label = 'Хлебные к�
       items: hidden.map((it, i) => ({ value: i, label: it.label, disabled: it.disabled, onClick: go(it) })) }));
 }
 
-export function PageHeader({ size = 'large', level = 1, title, subtitle, showSubtitle, breadcrumbs, breadcrumbsLabel = 'Хлебные крошки', actions, showActions, tabs, showTabs, className, ...rest }) {
+/** Page header — шапка страницы. showTitle (05.12, E-056, только добавлено; по умолчанию true) — false: вариант «только Tabs» (Tabs раздела вместо заголовка):
+ *  строка заголовка не показывается, заголовок остаётся для скринридера (скрытый h1); действия, если переданы, — отдельной строкой. */
+export function PageHeader({ size = 'large', level = 1, title, subtitle, showSubtitle, showTitle = true, breadcrumbs, breadcrumbsLabel = 'Хлебные крошки', actions, showActions, tabs, showTabs, className, ...rest }) {
   const lv = [1, 2, 3].includes(Number(level)) ? Number(level) : 1;
   const on = (show, v) => (show ?? true) && v != null && v !== false;
+  if (showTitle === false) {
+    return h('header', { className: cx('emcd-page-header', size === 'compact' && 'emcd-page-header--compact', 'emcd-page-header--tabs-only', className), ...rest },
+      title != null && h('h' + lv, { className: 'emcd-page-header__title emcd-page-header__title--hidden' }, title),
+      on(showActions, actions) && h('div', { className: 'emcd-page-header__row' }, h('div', { className: 'emcd-page-header__actions' }, actions)),
+      on(showTabs, tabs) && h('div', { className: 'emcd-page-header__tabs' }, tabs));
+  }
   return h('header', { className: cx('emcd-page-header', size === 'compact' && 'emcd-page-header--compact', className), ...rest },
     Array.isArray(breadcrumbs) ? h(Breadcrumbs, { items: breadcrumbs, label: breadcrumbsLabel, className: 'emcd-page-header__breadcrumbs' })
       : breadcrumbs != null && breadcrumbs !== false && h('nav', { className: 'emcd-page-header__breadcrumbs', 'aria-label': breadcrumbsLabel }, breadcrumbs),
@@ -1768,15 +1801,24 @@ export function ChartCard({ label, title, value, caption, tabs, tab, defaultTab,
 /** Sheet — шторка Compact (App и мобильный веб): грабер, шапка (title heading/md Bold, headerActions, закрытие), body, footer (кнопки L на всю ширину).
  *  role=dialog, aria-modal; Esc / onClose закрывают. fullHeight — во всю высоту (поток формы: «Выгрузить историю»), иначе по контенту до 90 %, прокручивается только Body.
  *  Контроллер слоёв как у Modal (фокус, возврат на триггер, блокировка прокрутки, Escape / фон только у верхнего слоя); свайп вниз за грабер или шапку закрывает.
- *  dismissible (по умолчанию true) — false: Escape, фон и свайп не закрывают (шторка возвращается). */
+ *  dismissible (по умолчанию true) — false: Escape, фон и свайп не закрывают (шторка возвращается). open=false — уход за motion/duration/exit (05.12), затем снятие;
+ *  свайп, после которого onClose шторку не закрыл, — шторка возвращается на место. */
 export function Sheet({ open = true, title, showGrabber = true, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', headerActions, footer, fullHeight = false, scrim = true, children, className, ...rest }) {
   const id = useId();
   const ref = React.useRef(null);
   const opts = { dismissible, onDismiss: (e) => { if (onClose) onClose(e); } };
   useOverlay(ref, open, opts, scrim); // стек слоёв, фокус, прокрутка (E-110, E-112); dismissible=false — без Escape, фона и свайпа (E-111)
   useSwipe(ref, open, opts); // свайп вниз за грабер / шапку (E-113)
-  if (!open) return null;
-  const panel = h('section', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', className), ...rest },
+  // 05.12 (E-126): уход — open=false не снимает шторку сразу: слой снят (фокус, стек, прокрутка), шторка уезжает за motion/duration/exit и только потом пропадает
+  const [shown, setShown] = React.useState(open);
+  const exiting = !open && shown;
+  useIsoLayoutEffect(() => {
+    if (open) { if (!shown) setShown(true); return undefined; }
+    if (!shown) return undefined;
+    return overlayExit(ref.current, () => setShown(false));
+  }, [open, shown]);
+  if (!open && !shown) return null;
+  const panel = h('section', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, 'aria-hidden': exiting || undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit', className), ...rest },
     showGrabber && h('span', { className: 'emcd-sheet__grabber', 'aria-hidden': true }),
     (title != null || showClose || headerActions) && h('div', { className: 'emcd-sheet__header' },
       h('h2', { id, className: 'emcd-sheet__title' }, title),
@@ -1784,7 +1826,7 @@ export function Sheet({ open = true, title, showGrabber = true, showClose = true
       showClose && h(IconButton, { type: 'link', size: 'm', label: closeLabel, icon: h(Icon, { name: 'close' }), onClick: onClose, className: 'emcd-sheet__close' })),
     h('div', { className: 'emcd-sheet__body' }, children),
     footer && h('div', { className: 'emcd-sheet__footer' }, footer));
-  return scrim ? h('div', { className: 'emcd-sheet-scrim', onClick: (e) => { if (e.target === e.currentTarget) overlayScrimDismiss(ref.current, e); } }, panel) : panel;
+  return scrim ? h('div', { className: cx('emcd-sheet-scrim', exiting && 'emcd-sheet-scrim--exit'), onClick: (e) => { if (e.target === e.currentTarget) overlayScrimDismiss(ref.current, e); } }, panel) : panel;
 }
 
 export function TopBar({ platform = 'mobile-web', level = 'root', title, onBack, backLabel = 'Назад', action, logo, account, onAccount, balance, cents, showBalance = true, onBalance, onMenu, menuLabel = 'Меню',
@@ -2136,8 +2178,9 @@ export function StackedBarWidget({ title, value, caption, segments = [], label, 
  *  mining — только сумма. label + info (пояснение у «i»), amount + decimals (дробная часть Heading/MD text/tertiary).
  *  03.12 (Figma Type × Layout, только добавлено — L-081): layout compact (по умолчанию, прежний вид) | web — строка на всю ширину (Web App «Все счета»): сумма слева, справа actions кнопками L
  *  (первое — Primary; по умолчанию иконки plus · refresh · send) и отдельно «Перевести» (main, trading); подсчета полосой surface/level-2 с отводом от суммы, pending справа.
+ *  showTransfer (05.12, E-048, только добавлено; compact main) — четвёртое действие «Перевести» (onTransfer), умолчания иконок actions — как у web (plus · refresh · send).
  *  showSubBalances (= Show sub-balances) и showPending (= Show pending) — по умолчанию true; showInfo / showBadge — как Show info / Show badge. Mining — всегда без действий. */
-export function AccountWidget({ type = 'main', layout = 'compact', label, info, amount, decimals, rows = [], pending, actions = [], changes = [], showChanges = true, showSubBalances = true, showPending = true, showInfo = true, showBadge = true, transferLabel = 'Перевести', onTransfer, className, ...rest }) {
+export function AccountWidget({ type = 'main', layout = 'compact', label, info, amount, decimals, rows = [], pending, actions = [], changes = [], showChanges = true, showSubBalances = true, showPending = true, showInfo = true, showBadge = true, showTransfer = false, transferLabel = 'Перевести', onTransfer, className, ...rest }) {
   if (arguments[0] && arguments[0].showInfo === undefined && info != null) nextMajor('AccountWidget.showInfo', 'без showInfo сейчас ⓘ видна (true), в следующем major будет false (Figma Show info = Off, 04.12) — задайте showInfo явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
   const head = h('div', { className: 'emcd-account__header' },
     h('span', { className: 'emcd-account__label-row' }, h('span', { className: 'emcd-account__label' }, label), showInfo && info != null && h('span', { className: 'emcd-account__info', title: typeof info === 'string' ? info : undefined, role: 'img', 'aria-label': typeof info === 'string' ? info : 'Пояснение' }, h(Icon, { name: 'info', size: 'sm' }))),
@@ -2165,8 +2208,11 @@ export function AccountWidget({ type = 'main', layout = 'compact', label, info, 
         h('span', { className: 'emcd-account__label' }, c.caption), h('span', { className: cx('emcd-account__change-value', c.tone && 'emcd-account__change-value--' + c.tone) }, c.value, c.decimals != null && h('span', { className: 'emcd-account__change-decimals' }, c.decimals)))))) : head,
     type === 'main' && h('div', { className: 'emcd-account__panel' },
       showSubBalances && h('div', { className: 'emcd-account__list' }, rows.map((r, i) => row(r, i)), showPending && pending && h(Divider, { key: 'd' }), showPending && pending && row(pending, 'p')),
-      actions.length > 0 && h('div', { className: 'emcd-account__actions' }, h('div', { className: 'emcd-account__action-group' }, actions.slice(0, 3).map((a, i) => h('button', { key: i, type: 'button', className: cx('emcd-account__action', i === 0 && 'emcd-account__action--primary'), onClick: a.onClick },
-        icon(a.icon ?? ['plus', 'exchange', 'send'][i]), h('span', { className: 'emcd-account__action-label' }, a.label)))))),
+      (actions.length > 0 || showTransfer) && h('div', { className: 'emcd-account__actions' }, h('div', { className: cx('emcd-account__action-group', showTransfer && Math.min(actions.length, 3) === 3 && 'emcd-account__action-group--four') }, actions.slice(0, 3).map((a, i) => h('button', { key: i, type: 'button', className: cx('emcd-account__action', i === 0 && 'emcd-account__action--primary'), onClick: a.onClick },
+        icon(a.icon ?? (showTransfer ? ['plus', 'refresh', 'send'] : ['plus', 'exchange', 'send'])[i]), h('span', { className: 'emcd-account__action-label' }, a.label))),
+        // 05.12 (E-048, только добавлено): showTransfer — «Перевести» четвёртым действием, набор и порядок как на Web: Пополнить · Обменять · Вывести · Перевести
+        showTransfer && h('button', { key: 't', type: 'button', className: cx('emcd-account__action', actions.length === 0 && 'emcd-account__action--primary'), onClick: onTransfer },
+          h(Icon, { name: 'exchange' }), h('span', { className: 'emcd-account__action-label' }, transferLabel))))),
     type === 'trading' && h('div', { className: 'emcd-account__footer' }, h(Button, { type: 'secondary', size: 'l', label: transferLabel, iconLeft: h(Icon, { name: 'exchange' }), onClick: onTransfer, className: 'emcd-btn--xl emcd-account__transfer' })));
 }
 
@@ -2405,12 +2451,13 @@ export function StatStrip({ stats = [], showCaptions = true, showDivider = true,
 /** Fleet summary (draft, виджет; Мониторинг «Главная» — «Устройства» и «Мощность», 1:1 по составу 02.12). Три числа в ряд (metrics: [{ label, value, unit }]: Label/MD text/tertiary,
  *  Heading/XL, единица text/tertiary) и под ними: type='statuses' — Status bar (caption, segments — как у StatusBar); type='capacity' — полоса занятости (control/track + used data/5,
  *  radius/xs, высота 16): capacity = { caption: 'Мощность', used, total, usedLabel, restLabel, usedInfo, restInfo } — легенда «Используемая / Остаток» с «i» (пояснение в title).
+ *  05.12 (E-029, только добавлено): layout='stack' — метрики столбиком (подпись слева в одну строку, число справа) для Compact; по умолчанию 'row' — прежний вид.
  *  03.12 (только добавлено): type='hashrate' — WL B2B «Analytics → Mining» (карточка «Hashrates»): title (Label/LG text/primary) + три числа + Status bar «Воркеры» из трёх статусов; title — у любого type, без него прежний вид. */
-export function FleetSummary({ type = 'statuses', title, metrics = [], caption, segments = [], capacity = {}, label, className, ...rest }) {
+export function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], caption, segments = [], capacity = {}, label, className, ...rest }) {
   const c = { caption: 'Мощность', usedLabel: 'Используемая', restLabel: 'Остаток', ...capacity };
   const share = Number(c.total) > 0 ? Math.min(1, Math.max(0, Number(c.used) / Number(c.total))) : 0;
   const info = (text, k) => h('span', { key: k, className: 'emcd-fleet__info', role: 'img', 'aria-label': text || 'Пояснение', title: text || undefined }, h(Icon, { name: 'info', size: 'sm' }));
-  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-fleet', className), 'data-type': type, ...rest },
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-fleet', layout === 'stack' && 'emcd-fleet--stack', className), 'data-type': type, ...rest },
     title != null && h('p', { className: 'emcd-fleet__title' }, title),
     h('div', { className: 'emcd-fleet__metrics' }, metrics.slice(0, 3).map((m, i) => h('div', { key: i, className: 'emcd-fleet__metric' },
       h('span', { className: 'emcd-fleet__label' }, m.label),

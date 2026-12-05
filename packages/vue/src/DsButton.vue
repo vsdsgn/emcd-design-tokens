@@ -14,9 +14,10 @@ const props = defineProps({
   loading: Boolean,
   disabled: Boolean,
   htmlType: { type: String, default: 'button' },
+  fullWidth: Boolean,                         // 05.12 (E-083, только добавлено): на всю ширину — иконка и подпись группой по центру
 });
 const TONES = { primary: [], secondary: ['accent', 'danger'], tertiary: [], link: ['danger'] }; // тон вне матрицы не применяется
-const cls = computed(() => ['emcd-btn', `emcd-btn--${TONES[props.type] ? props.type : 'primary'}`, (TONES[props.type] || []).includes(props.tone) && `emcd-btn--${props.tone}`, props.size !== 'm' && `emcd-btn--${props.size}`]);
+const cls = computed(() => ['emcd-btn', `emcd-btn--${TONES[props.type] ? props.type : 'primary'}`, (TONES[props.type] || []).includes(props.tone) && `emcd-btn--${props.tone}`, props.size !== 'm' && `emcd-btn--${props.size}`, props.fullWidth && 'emcd-btn--full']);
 if (props.size === 'xl') nextMajor('Button.size', 'size="xl" (56) устарел и будет удалён в следующем major — используйте "l" (48).');
 </script>
 <template>
