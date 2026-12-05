@@ -34,7 +34,7 @@ const onKey = (e) => {
   if (blocked.value) return;
   if (!open.value) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openMenu(); } return; }
   const en = enabled.value; const k = en.indexOf(active.value);
-  if (e.key === 'Escape' || e.key === 'Tab') open.value = false;
+  if (e.key === 'Escape' || e.key === 'Tab') { if (e.key === 'Escape' && open.value) e.preventDefault(); open.value = false; } // E-124
   else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); active.value = en[(k + (e.key === 'ArrowDown' ? 1 : -1) + en.length) % en.length]; }
   else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); active.value = e.key === 'Home' ? en[0] : en[en.length - 1]; }
   else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const o = props.options[active.value]; if (o) choose(o); }

@@ -57,7 +57,7 @@
       "contract": [],
       "api": [] },
     { "id": "NM-19", "title": "Tab bar: showAction по умолчанию false (D4 — центральная кнопка EMCD только pool App; E-114, 05.12); сейчас true",
-      "contract": [],
+      "contract": [["Tab bar", "Show action"]],
       "api": [] }
   ]
 }

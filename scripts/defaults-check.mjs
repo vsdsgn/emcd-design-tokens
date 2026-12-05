@@ -205,7 +205,7 @@ for (const [name, { s, def }] of contractDef) {
 }
 // 4b. Булевы свойства из очереди next-major (пара [набор, свойство], а не ось): умолчание кода против Figma (манифест props[].def).
 // 04.12: ⓘ по умолчанию Off (Stat card Info, Account widget / Profile block Show info) — код держит прежнее true до major (NM-16). См. docs/LESSONS.md#l-081
-const BOOL_PROP = { 'Stat card': { Info: 'info' }, 'Account widget': { 'Show info': 'showInfo' }, 'Profile block': { 'Show info': 'showInfo' } };
+const BOOL_PROP = { 'Stat card': { Info: 'info' }, 'Account widget': { 'Show info': 'showInfo' }, 'Profile block': { 'Show info': 'showInfo' }, 'Tab bar': { 'Show action': 'showAction' } }; // L-081: NM-19
 let boolCompared = 0;
 for (const it of NEXT.items) for (const [name, prop] of it.contract || []) {
   const s = sets.get(name); if (!s || (s.axes && prop in s.axes)) continue;

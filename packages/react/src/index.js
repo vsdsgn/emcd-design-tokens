@@ -843,7 +843,7 @@ export function Select({ size = 'm', labelPosition = 'above', label, hint, error
   const onKey = (e) => {
     if (blocked) return;
     if (!isOpen) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openMenu(); } return; }
-    if (e.key === 'Escape' || e.key === 'Tab') { setOpen(false); return; }
+    if (e.key === 'Escape' || e.key === 'Tab') { if (e.key === 'Escape') e.preventDefault(); setOpen(false); return; } // E-124 (меню открыто — проверено выше): Escape закрывает только меню, не окно
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault(); const k = enabled.indexOf(active); const n = enabled.length;
       setActive(enabled[(k + (e.key === 'ArrowDown' ? 1 : -1) + n) % n]);
@@ -1105,7 +1105,7 @@ export function SelectCompact({ text, label = 'Значение', options, value
   const onKey = (e) => {
     if (disabled) return;
     if (!isOpen) { if (['ArrowDown', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openMenu(); } return; }
-    if (e.key === 'Escape' || e.key === 'Tab') { setOpen(false); return; }
+    if (e.key === 'Escape' || e.key === 'Tab') { if (e.key === 'Escape') e.preventDefault(); setOpen(false); return; } // E-124 (меню открыто — проверено выше): Escape закрывает только меню, не окно
     if (!enabled.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const k = enabled.indexOf(active); const n = enabled.length; setActive(enabled[(k + (e.key === 'ArrowDown' ? 1 : -1) + n) % n]); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (list[active]) choose(list[active]); }

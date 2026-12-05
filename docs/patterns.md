@@ -82,7 +82,7 @@ App: 8 / 4 — как на Web.
 - **Таблица собирается вручную**: строки — фреймы из `Table cell` фиксированной ширины, не тянутся по ширине карточки (последняя колонка упирается в край). Подтверждает кандидата «Table-контейнер» (колонки: доли / fill, липкая шапка).
 - **Шапка раздела** — `Tabs` XL + текстовая кнопка, не `Page header`: в Web App заголовка нет, разделы = табы. Правило: `Page header` Large с Show tabs и пустым Title не делаем — для разделов-табов допустим ряд `Tabs` XL + действие (записать в `Page header`, решение — после пилота Compact).
 - **Отступ шапка → контент** (16.11; заменено D8 — `layout/gutter`, §2.2) 24 (`space/24`) читается лучше, чем `space/section` 64; `space/section` — только между самостоятельными секциями. Раздел 0 п. 14 уточнён.
-- `card/padding` в Foundations = 16 на всех Viewport — для Web-карточек используем Padding вариантов `Card` (L = `space/24`); токен `card/padding` пересмотреть.
+- `card/padding` в Foundations = 16 на всех Viewport — для Web-карточек используем Padding вариантов `Card` (L = `surface/padding/lg` — Web 24 / Compact 16; было `space/24`); токен `card/padding` пересмотреть.
 
 Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Dark · пилот 16.11»: `Page header` Compact (без действий) → `Select compact` (монета) → ряд `Chip` S с прокруткой вбок → `Input` поиска → список `List item` M → `Tab bar` (Воркеры выбран). Поля `layout/margin` (16), зазоры `space/16`.
 Что показал:
