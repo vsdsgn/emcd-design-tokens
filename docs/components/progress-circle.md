@@ -1,4 +1,4 @@
-# Progress circle — контракт (2026-12-04)
+# Progress circle — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -88,7 +88,7 @@
 - Props: `mode`: determinate | indeterminate | timer; `size`: xs | s | m | l | xl; `progress`:  | 100 | 75 | 50 | 25 | 0; `value`: string или слот.
 - Indeterminate в коде — `Spinner`: `size` xs 16 · s 20 · m 24 — имена = Figma XS · S · M, по умолчанию `m` 24 = Figma M (03.12; было s · m · l = 16 · 20 · 24 — MAJOR: s → xs, m → s, l → m); Determinate и Timer — кода нет.
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

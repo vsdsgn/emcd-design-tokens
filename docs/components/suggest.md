@@ -1,4 +1,4 @@
-# Suggest — контракт (2026-12-04)
+# Suggest — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -108,7 +108,7 @@
 - Props: `layout`: card | strip; `tone`: neutral | accent | success | warning | danger; `title`: string или слот; `showTitle`: boolean = true; `description`: string или слот; `showDescription`: boolean = true; `showLeading`: boolean = true; `primaryAction`: boolean = true; `secondaryAction`: boolean = false; `close`: boolean = true; `leading`: string или слот.
 - Декор Expressive (01.12): слой `emcd-suggest__decor` — обводка цвета тона (`status/<тон>/solid`, Accent — `border/accent`) и свечение снизу `light/status/<тон>` (warning → attention, danger → error, accent → brand) с размытием `light/ambient/blur`; рисуется только под `[data-style="expressive"]`, в Base — нейтрально. Действие — Button Secondary S у всех тонов (26.11). Цвет заголовка Strip — тона (ждёт решения Стефана).
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — не перезапускался после правок 13.11 (ряд кнопок скрывается с Primary action) и 14.11 (Accent — Button Primary).
 - `variables-check.plugin.js` — ширина корня 480 (Card) / 960 (Strip) числом.
 - `audit-parity.plugin.js` — 0 (13.11, прогон по страницам компонентов).

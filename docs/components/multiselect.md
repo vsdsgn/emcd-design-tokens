@@ -1,4 +1,4 @@
-# Multiselect — контракт (2026-12-04)
+# Multiselect — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -98,7 +98,7 @@
 - Props: `size`: m | l; `labelPosition`: above | on-border; `display`: count | chips; `error`: boolean; `disabled`: boolean; `skeleton`: boolean.
 - Состояния (Default, Open, Error, Disabled, Hover, Skeleton): Hover — из платформы, не props; Open — из значения или внутреннее, не props; `error`, `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

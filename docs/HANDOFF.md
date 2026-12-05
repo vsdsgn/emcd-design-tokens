@@ -1,6 +1,6 @@
 # DS 2.0 — передача контекста (handoff)
 
-Документ для нового чата / нового исполнителя. Обновлено: 2026-12-04.
+Документ для нового чата / нового исполнителя. Обновлено: 2026-12-05.
 
 ## Где работать (решение Стефана 2026-10-17)
 
@@ -52,6 +52,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 Репо — источник правды по состоянию; чат может обрываться. После каждого заметного шага: обновить этот файл / OPEN-QUESTIONS, `npm run all`, commit, push.
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
+
+## 05.12 — внешний аудит: Figma Tab bar и доки (E-114 Figma, E-116…E-120, E-122)
+- Tab bar (2681:1078): свойство Show action, Off по умолчанию (D4), слоты Fill; pool App = On в `Layout / Compact` App · Root / Root · Tabs. Борда пересобрана (3191:1626), манифест — дельта. **Ждёт Publish Components** (Стефан).
+- Доки: patterns п. 14 (`layout/gutter`, шкала `surface/padding/*`), card / sheet / modal / tabs / tab — через `contract-data.mjs`.
+- Остаток: на борде Tab bar нет примера Show action = On (генератор показывает умолчание); код — `showAction` true до NM-19.
 
 ## 04.12 — P4 каркасы: `Layout / Web`, `Layout / Compact` (Components → «📐 Лейауты»)
 - `Layout / Web` 3148:4932: Page = Section / Details / Table / Auth / Status × Viewport = Large 1440×900 (D9) · XLarge 1920 · Expanded 1024 · Medium 768 (Sidebar Collapsed; три последних — «не сверено с продуктом»). Sidebar + `space/12`, main: `layout/margin`, Page header Large → слот Content через `layout/gutter` (D8), сетка на main привязана к `layout/columns|gutter|margin`, Content ≤ `layout/content-max`.

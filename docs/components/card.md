@@ -1,4 +1,4 @@
-# Card — контракт (2026-12-04)
+# Card — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -16,9 +16,8 @@
   - Ambient light (19.11): On — фоновое пятно `light/ambient` справа сверху (в Base прозрачное, видно в Style=Expressive); одна герой-карточка на экран (Coinhold в Калькуляторе); как у Stat card
   - Level — по вложенности, не для украшения: 1 — на странице, 2 — внутри карточки, 3 — внутри вложенного блока; 0 — белая карточка на подложке L1, только с Border = On.
   - Radius: Surface — крупные блоки страницы; Container — карточки в сетке; Inner — вложенные плашки. Числа 24 / 16 / 8 — для EMCD, у брендов свои (`radius/*`).
-  - Padding: S 12 · M 16 · L 24 — один на группу карточек.
+  - Padding — одна симметричная шкала `surface/padding/*` (23.11, patterns §2.2): S `surface/padding/sm` 12 / 8 · M `surface/padding/md` 16 / 12 · L `surface/padding/lg` 24 / 16 (Web / мобильный); один на группу карточек. Карточка на фоне страницы — L; внутри карточки / листа и плитка — M; плашка — S; карточка-список (только List item / Transaction) — S.
   - Border: On — где подложка сливается с фоном: L0 в светлой теме, соседние уровни, Level 0, Dark; Off — в остальных случаях.
-  - Padding=L (17.11, по продукту Web App): по бокам `space/32`, сверху и снизу `space/24`.
 - Не делаем: тень; Level ради украшения, а не по вложенности; разные Padding в одной группе карточек; Level 0 на L0 без обводки.
 
 ## 3. Anatomy
@@ -83,7 +82,7 @@
 - Vue: `<DsCard>`; Flutter: `DsCard`.
 - Props: `level`: 1 | 2 | 3 | 0; `radius`: container | surface | inner; `padding`: s | m | l; `border`: boolean; `content`: string или слот; `ambientLight`: boolean = false.
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

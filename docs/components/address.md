@@ -1,4 +1,4 @@
-# Address — контракт (2026-12-04)
+# Address — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -92,7 +92,7 @@
 - Props: `format`: short | full; `showQR`: boolean = true.
 - Состояния (Default, Copied): Copied — из значения или внутреннее, не props.
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

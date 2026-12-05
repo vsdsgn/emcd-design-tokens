@@ -1,4 +1,4 @@
-# Avatar — контракт (2026-12-04)
+# Avatar — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -95,7 +95,7 @@
 - Состояния (Default, Skeleton): `skeleton` — props.
 - Инициалы (03.12): React `Avatar` / Vue `DsAvatar` — до 2 заглавных: `initials` или первые буквы имени и фамилии из `name`; у `2xs` и `xs` — 1. CSS: `.emcd-avatar__circle > span` — `max-width` = круг − 2 × `space/4`, одна строка «…».
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — 0 замечаний сверх реестра.
 - `variables-check.plugin.js` — нет: корень — `size/media/xs` / `md` / `lg` / `xl` (привязано 2026-11-16).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

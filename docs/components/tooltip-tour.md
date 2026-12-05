@@ -1,4 +1,4 @@
-# Tooltip tour — контракт (2026-12-04)
+# Tooltip tour — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -107,7 +107,7 @@
 - Props: `placement`: top | bottom; `tone`: neutral | accent; `step`: string или слот; `title`: string или слот; `description`: string или слот; `showStep`: boolean = false; `showSkip`: boolean = false; `showClose`: boolean = true; `showMedia`: boolean = true; `showProgress`: boolean = true.
 - Код (02.12): `TooltipTour` — `title`, `description`, `step` / `total` (точки Page indicator и «Шаг N из M»), `showStep` / `showSkip` (по умолчанию false), `showClose` + `onClose`, `showMedia` + `media` (узел картинки), `showProgress`, `onNext` (на последнем шаге — `doneLabel` «Готово»), `onSkip`; `placement` top | bottom, `tone` neutral | accent; Esc — `onSkip` ?? `onClose`. В Accent «Далее» — `action/secondary/default` + `text/primary`, как в Figma.
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

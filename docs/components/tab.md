@@ -1,4 +1,4 @@
-# Tab — контракт (2026-12-04)
+# Tab — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -84,7 +84,7 @@
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.
-- Размер по умолчанию: Web — L, App и Mobile web — M.
+- Размер по умолчанию — M (набор, React / Vue). Рекомендуемый по сценарию: App и Mobile web — M; Web (разделы внутри страницы) — L, задаётся явно.
 
 ## 12. Figma projection
 - Набор `Tab`, вариантов 36 из 40; оси: Size, Selected, State.
@@ -98,7 +98,7 @@
 - Props: `size`: s | m | l | page; `selected`: boolean; `label`: string или слот; `counter`: boolean = false; `icon`: boolean = false; `statusDot`: boolean = false; `disabled`: boolean; `skeleton`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled, Skeleton): Focus, Hover, Pressed — из платформы, не props; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 240 @label` числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

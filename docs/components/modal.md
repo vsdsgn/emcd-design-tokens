@@ -1,4 +1,4 @@
-# Modal — контракт (2026-12-04)
+# Modal — контракт (2026-12-05)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -13,12 +13,13 @@
 - Когда использовать: удалить, подтвердить вывод, 2FA, выбор из нескольких вариантов.
 - Когда нет: детали объекта или длинная форма — Side panel / Sheet; сообщение без решения — Toast / Alert; на Compact — Sheet.
 - Правило выбора варианта:
-  - Header: Title — заголовок-действие; Coin — действие с монетой (монета 32 + название + описание, legacy coin / coin select); Empty — только крестик, когда заголовок есть в Body.
+  - Header: Title — заголовок-действие (по умолчанию); Coin — действие с монетой (монета 32 + название + строка «тикер · сеть», legacy coin / coin select); Illustration — короткое сообщение с решением: онбординг, предложение, результат шага (иллюстрация из библиотеки Illustrations в слоте Illustration, заголовок и описание по центру, Footer=Stacked; legacy «Небольшое обучение», patterns §6.3); Empty — только крестик, когда заголовок есть в Body. Подтверждение (Size SM) — Title, без иллюстрации.
+  - Тексты шапки: Title — у Title, Coin, Illustration (у Empty нет); Header description — On / Off строки под заголовком у Coin («тикер · сеть») и Illustration (Description — текст описания, до 3 строк); у Title и Empty описания нет — пояснение в Body.
   - Size: SM — `size/modal/sm` 400, подтверждение (patterns 6.2: вопрос с объектом, одна строка последствий, Footer=Horizontal), заголовок Heading/LG (23.11); MD — `size/modal/md` 560, короткая форма (по умолчанию); LG (02.12) — `size/modal/lg` 720, содержимое в две колонки (калькулятор, настройки с меню разделов — WL B2C, Geometria; patterns 7.4, 7.6). В коде — `width="sm" | "md" | "lg"`.
   - Footer: Single — одно действие; Stacked — два, главное сверху; Horizontal — два в ряд, отмена слева, главное справа; None — без кнопок (закрытие крестиком, Esc, фоном).
   - Divider — линия под шапкой, когда Body прокручивается или начинается со списка (legacy divider); иначе Off.
   - Show close — On по умолчанию; Off — только на необратимом шаге, где закрытие запрещено.
-  - Header description — только у Header=Coin: строка «тикер · сеть»; Off — когда сеть не важна.
+  - Header description — Coin: Off, когда сеть не важна; Illustration: Off, когда хватает заголовка.
   - Ширина — ось Size (SM 400 · MD 560 · LG 720) по содержимому; одна задача и одно главное действие на окно.
   - Вложенность (02.12): не больше 2 слоёв — окно (Modal / Side panel / Sheet) и поверх него одно подтверждение (Modal SM: «Удалить?», 2FA, Code input). Третий слой не открываем: следующий шаг — сменой содержимого того же окна (шаги, «Назад») или переходом на страницу; из подтверждения новых окон не открываем; Toast не слой.
   - Высота и прокрутка (03.12, по песочнице «Настройки вывода»): формы и выгрузка — Size MD (560); макс. высота окна = высота экрана − 2 × `layout/margin`; Body прокручивается (в Figma слот Body — clip + overflow Vertical во всех 48 вариантах), Header и Footer закреплены. Новых токенов нет; 480 / 600 не используем. Правка настройки с порогом (липкая панель порога основного майнинга) — Modal / Sheet с закреплённым Footer «Сохранить изменения», не третий способ сохранения (patterns §3.9).
@@ -27,9 +28,9 @@
 - Не делаем: третий слой (окно поверх подтверждения) и новые окна из подтверждения; два главных действия; длинная форма или детали объекта в модалке; закрытие фоном и Esc на необратимом шаге; Header=Empty с Show close = Off.
 
 ## 3. Anatomy
-- Корень — вертикальный стек, `radius/surface` (24), ширина — ось Size: `size/modal/md` 560 · `size/modal/sm` 400 · `size/modal/lg` 720; отступы шапки, Body и Footer slot — `space/32` (верх Body — `space/8`; с Divider после линии 24: линия + `space/16` + `space/8`).
+- Корень — вертикальный стек, `radius/container`, ширина — ось Size: `size/modal/md` 560 · `size/modal/sm` 400 · `size/modal/lg` 720. Отступы — ступень L шкалы поверхностей `surface/padding/lg` (Web 24 / мобильный 16, patterns §2.2): `header` — сверху и по бокам `surface/padding/lg`, снизу `space/16`; Body — по бокам `surface/padding/lg`, сверху и снизу `space/8`; Footer slot — сверху `space/24`, по бокам и снизу `surface/padding/lg`; с Divider — линия + `space/16` + `space/8` (сверено с Figma 05.12, E-119; до 23.11 — `space/32` и `radius/surface`).
 - Поверхность — слой `overlay surface`, экземпляр _Overlay surface (Kind=Modal): `surface/level-1`, обводка `border/subtle` × `border/width/default`, тени `shadow/key` + `shadow/ambient` (Elevation/4).
-- `header` (зазор `space/8`): `title` — Header=Title `font/family/display`, `type/heading/xl` (24 Compact · 32 Large; до 24.11 — `type/display/md`, на Large 48 при 28 в production), bold, `text/primary`; Header=Coin — монета 32 + `title group` (зазор `space/12`) с `type/heading/lg` и `header description` (`type/body/md`, `text/secondary`); `close` — Icon button `control/height/md`.
+- `header` (зазор `space/8`): Header=Illustration — `hero` (по бокам `surface/padding/lg`): слот Illustration, `title` и `description` по центру; `title` — Header=Title `font/family/display`, `type/heading/xl` (24 Compact · 32 Large; до 24.11 — `type/display/md`, на Large 48 при 28 в production), bold, `text/primary`; Header=Coin — монета 32 + `title group` (зазор `space/12`) с `type/heading/lg` и `header description` (`type/body/md`, `text/secondary`); `close` — Icon button `control/height/md`.
 - `divider` — рамка с линией `border/subtle` и отступом снизу `space/16` (Divider, 2026-11-15).
 - Слот Body (зазор `space/12`): образец — `type/body/lg`, `text/secondary`.
 - Слот Footer slot (зазор `space/8` / `space/16`): Button L (`control/height/lg` 48) на всю ширину (до 2026-11-17 — XL 56); подпись под кнопками — текстом в слоте.
@@ -66,7 +67,7 @@
 | Description | текст | «Короткое пояснение: что это и что сделать дальше — одна-две строки.» | 12 из 48 |
 | Illustration | слот | — | 12 из 48 |
 
-- Title — текст заголовка (у Header=Title и Coin); Divider — по умолчанию Off; Show close — On; Header description — On (только Header=Coin).
+- Title — текст заголовка (у Header=Title, Coin и Illustration); Divider — по умолчанию Off; Show close — On; Header description — On (Header=Coin и Illustration); Description — текст описания у Illustration.
 - Body и Footer slot — слоты: контент модалки и кнопки (у Footer=None слота нет).
 
 ## 6. Content / slots
@@ -129,7 +130,7 @@
 - Контроллер слоёв (05.12, E-110 / E-112; общий с Sheet, в React и Vue — `packages/vue/src/overlay.js`, копия в `react/src/index.js`): фокус заперт в окне (Tab / Shift+Tab по кругу), начальный — `[data-autofocus]` или первый контрол (не крестик), после закрытия — на триггер; прокрутка страницы заблокирована; Escape и клик по затемнению — только у верхнего слоя. `scrim={false}` (встроено в макет) — только стек Escape.
 - `dismissible` (05.12, E-111, добавлено; по умолчанию `true` — как было): `false` — необратимый шаг, Escape и клик по затемнению не закрывают; крестик — отдельно (`showClose`).
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

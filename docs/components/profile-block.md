@@ -1,4 +1,4 @@
-# Profile block — контракт · draft (2026-12-04)
+# Profile block — контракт · draft (2026-12-05)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -110,7 +110,7 @@
 - Vue: `<DsProfileBlock>`; Flutter: `DsProfileBlock`.
 - Props: `layout`: stack | row; `login`: string или слот; `showSecurity`: boolean = true; `lastLogin`: string или слот; `showAddress`: boolean = true; `showInfo`: boolean = false; `showUUID`: boolean = true; `uUID`: string или слот; `showCurrency`: boolean = true; `currency`: string или слот.
 
-## 14. Acceptance (2026-12-04)
+## 14. Acceptance (2026-12-05)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечаний по манифесту нет.
 

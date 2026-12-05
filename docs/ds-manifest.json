@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "source": "Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)",
  "summary": {
   "pages": {
@@ -26,7 +26,7 @@
   },
   "variants": 1975,
   "incompleteMatrix": 29,
-  "propsNotBoundEverywhere": 24,
+  "propsNotBoundEverywhere": 23,
   "rawMinMax": 2,
   "withRawValues": 105,
   "withFocusRing": 25,
@@ -13534,7 +13534,7 @@
    "boards": [
     {
      "name": "Tab bar — борда · шаблон v3",
-     "id": "2831:9792",
+     "id": "3191:1626",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -13552,6 +13552,7 @@
     }
    ],
    "boardMissing": [
+    "05",
     "07"
    ],
    "sets": [
@@ -13560,10 +13561,11 @@
      "id": "2681:1078",
      "type": "SET",
      "status": "beta",
-     "descLen": 980,
+     "descLen": 1208,
      "descHeads": [
       "Status:",
       "Level:",
+      "Show action (05.",
       "Selected —",
       "Когда использовать:",
       "Иконки:",
@@ -13578,9 +13580,19 @@
        "Assets"
       ]
      },
+     "defaultVariant": {
+      "Selected": "Home"
+     },
      "variants": 4,
      "full": 4,
-     "props": [],
+     "props": [
+      {
+       "name": "Show action",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 4
+      }
+     ],
      "nested": {
       "(icons)": 16,
       "logo/Brand logo": 4,
@@ -13643,10 +13655,7 @@
        "lineHeight:type/overline/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Selected": "Home"
-     }
+     "statusFirstLine": true
     }
    ]
   },

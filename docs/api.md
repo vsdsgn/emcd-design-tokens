@@ -1,4 +1,4 @@
-# Ожидаемый API компонентов — beta (2026-12-03)
+# Ожидаемый API компонентов — beta (2026-12-05)
 
 Собрано `scripts/agent-docs.mjs` из `docs/ds-manifest.json` — править не здесь, а в Figma (потом манифест) или в `scripts/contract-data.mjs`.
 Это **ожидаемый** API по правилам имён `scripts/parity.mjs`: кода (DSP, Vue `ui-emcd-web`, Flutter) в доступе нет (`docs/dsp-check-2026-11-12.md`). Когда появится манифест кода — `npm run parity` сверит.
@@ -474,7 +474,7 @@ Props нет.
 | `value` | string | — | свойство Value |
 | `description` | string | — | свойство Description |
 | `balance` | string | — | свойство Balance |
-| `infoIcon` | boolean | true | свойство Info icon |
+| `infoIcon` | boolean | false | свойство Info icon |
 | `showBalance` | boolean | true | свойство Show balance |
 | `message` | string | — | свойство Message |
 | `showCurrency` | boolean | true | свойство Show currency |
@@ -975,10 +975,11 @@ Props нет.
 |---|---|---|---|
 | `tone` | neutral \| danger \| warning \| success | по правилу контракта | ось Tone |
 | `align` | start \| center | по правилу контракта | ось Align |
+| `size` | m \| s | по правилу контракта | ось Size |
 | `label` | string | — | свойство Label |
 | `value` | string | — | свойство Value |
 | `unit` | string | — | свойство Unit |
-| `info` | boolean | true | свойство Info |
+| `info` | boolean | false | свойство Info |
 | `delta` | boolean | true | свойство Delta |
 | `deltaCaption` | string | — | свойство Delta caption |
 | `showFooter` | boolean | false | свойство Show footer |
@@ -1122,11 +1123,12 @@ Props нет.
 
 организм · beta · Vue `<DsTabBar>` · Flutter `DsTabBar` · контракт `docs/components/tab-bar.md`
 
-Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets и центральная кнопка со знаком EMCD.
+Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets; центральная кнопка со знаком EMCD — необязательная (Show action).
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `selected` | home \| mining \| earn \| assets | по правилу контракта | ось Selected |
+| `showAction` | boolean | false | свойство Show action |
 
 ## Table cell
 
