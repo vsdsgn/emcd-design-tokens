@@ -126,6 +126,8 @@
 - Props: `width`: sm | md | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `children` (React) / слот по умолчанию (Vue); `actions` (React) / слот `footer` (Vue); `description`: string или слот (описание под заголовком показывается, когда передано); `illustration`: узел (React) / слот `illustration` (Vue).
 - Прокрутка (03.12, только добавлено, API прежний): `.emcd-modal` — `max-height: calc(100dvh - 2 × var(--layout-margin))`, колонка flex; `.emcd-modal__body` — `overflow-y: auto`, `min-height: 0`; шапка и Footer не прокручиваются.
 - Пределы строк в CSS (03.12): `.emcd-modal__title` — 2 строки «…»; Header=Coin — заголовок и `description` («тикер · сеть») по одной строке «…». Header=Illustration (03.12): `header="illustration"` + слот `illustration` (React prop, Vue `#illustration`) — крестик в строке шапки, ниже иллюстрация, заголовок и описание по центру; описание — до 3 строк «…» (`-webkit-line-clamp: 3`). Size — prop `width` sm · md (по умолчанию) · lg.
+- Контроллер слоёв (05.12, E-110 / E-112; общий с Sheet, в React и Vue — `packages/vue/src/overlay.js`, копия в `react/src/index.js`): фокус заперт в окне (Tab / Shift+Tab по кругу), начальный — `[data-autofocus]` или первый контрол (не крестик), после закрытия — на триггер; прокрутка страницы заблокирована; Escape и клик по затемнению — только у верхнего слоя. `scrim={false}` (встроено в макет) — только стек Escape.
+- `dismissible` (05.12, E-111, добавлено; по умолчанию `true` — как было): `false` — необратимый шаг, Escape и клик по затемнению не закрывают; крестик — отдельно (`showClose`).
 
 ## 14. Acceptance (2026-12-04)
 - `audit.plugin.js` — 0 замечаний.

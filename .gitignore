@@ -8,5 +8,6 @@ tests/devices/out/
 claude-ds/out/
 docs/private/
 tests/code/.out/
+tests/code/.out-dom/
 demo/mining/out/
 build/figma/

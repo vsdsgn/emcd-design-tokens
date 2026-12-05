@@ -27,6 +27,8 @@
 .emcd-modal > :not(.emcd-modal__body) { flex: none; }
 .emcd-modal__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .emcd-modal--no-footer .emcd-modal__body { padding-bottom: var(--surface-padding-lg, 24px); }
+/* 05.12: окно фокусируемо программно (tabindex=-1, контроллер слоёв — начальный фокус без контролов); кольцо — у контролов внутри. */
+.emcd-modal:focus { outline: none; }
 @media (prefers-reduced-motion: no-preference) { .emcd-modal[data-open] { animation: emcd-modal-in 200ms cubic-bezier(0.2, 0, 0, 1); } }
 @keyframes emcd-modal-in { from { opacity: 0; transform: scale(0.96); } }
 

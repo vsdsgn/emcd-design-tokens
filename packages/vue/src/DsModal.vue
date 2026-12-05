@@ -1,7 +1,11 @@
-<!-- Modal — диалог. header: title | coin | empty | illustration (слот illustration, заголовок и описание до 3 строк по центру); footer: single | stacked | horizontal | none. На Compact — Sheet. Контракт: docs/components/modal.md -->
+<!-- Modal — диалог. header: title | coin | empty | illustration (слот illustration, заголовок и описание до 3 строк по центру); footer: single | stacked | horizontal | none. На Compact — Sheet.
+     Контроллер слоёв (overlay.js, 05.12): фокус заперт в окне, начальный — [data-autofocus] или первый контрол, после закрытия — на триггер; прокрутка страницы заблокирована;
+     Escape и клик по фону — только у верхнего слоя. dismissible (по умолчанию true) — false для необратимого шага: Escape и фон не закрывают (крестик — отдельно, showClose).
+     Контракт: docs/components/modal.md -->
 <script setup>
-import { onMounted, onBeforeUnmount, useId } from 'vue';
+import { ref, onMounted, onBeforeUnmount, useId } from 'vue';
 import DsIconButton from './DsIconButton.vue';
+import { overlayOpen, overlayScrimDismiss } from './overlay.js';
 const props = defineProps({
   header: { type: String, default: 'title' },
   footer: { type: String, default: 'single' },
@@ -9,18 +13,20 @@ const props = defineProps({
   description: String,
   divider: Boolean,
   showClose: { type: Boolean, default: true },
+  dismissible: { type: Boolean, default: true }, // false — Escape и клик по фону не закрывают (E-111)
   closeLabel: { type: String, default: 'Закрыть' },
   width: { type: String, default: 'md' }, // sm | md | lg
 });
 const emit = defineEmits(['close']);
 const id = useId();
-const onKey = (e) => { if (e.key === 'Escape') emit('close'); };
-onMounted(() => document.addEventListener('keydown', onKey));
-onBeforeUnmount(() => document.removeEventListener('keydown', onKey));
+const dialog = ref(null);
+let release = null;
+onMounted(() => { release = overlayOpen(dialog.value, () => ({ dismissible: props.dismissible, onDismiss: () => emit('close') })); });
+onBeforeUnmount(() => { if (release) release(); });
 </script>
 <template>
-  <div class="emcd emcd-modal-scrim" @click.self="emit('close')">
-    <div :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer']" role="dialog" aria-modal="true" :aria-labelledby="header !== 'empty' ? id : undefined" :aria-label="header === 'empty' ? title : undefined" data-open>
+  <div class="emcd emcd-modal-scrim" @click.self="overlayScrimDismiss(dialog, $event)">
+    <div ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer']" role="dialog" aria-modal="true" :aria-labelledby="header !== 'empty' ? id : undefined" :aria-label="header === 'empty' ? title : undefined" data-open>
       <div :class="['emcd-modal__header', header === 'illustration' && 'emcd-modal__header--illustration']">
         <div v-if="header === 'coin'" class="emcd-modal__heading">
           <slot name="coin"><span class="emcd-modal__coin" /></slot>

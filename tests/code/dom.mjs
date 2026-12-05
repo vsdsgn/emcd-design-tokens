@@ -1,0 +1,281 @@
+#!/usr/bin/env node
+// Поведение окон и вкладок в DOM (jsdom) — React 18 и Vue 3 (05.12, внешний аудит: E-110 … E-115).
+//   Modal / Sheet: начальный фокус, удержание Tab / Shift+Tab, возврат фокуса на триггер, блокировка прокрутки,
+//                  стек слоёв (Escape и фон — только верхний), dismissible=false, свайп Sheet за грабер.
+//   Tabs: умолчание — первая доступная вкладка, ровно одна вкладка с tabindex=0 (в т.ч. когда выбранная недоступна).
+//   Tab bar: showAction=false — без центральной кнопки.
+//   Контроллер слоёв: блок @overlay-core в packages/react/src/index.js совпадает с packages/vue/src/overlay.js.
+// Запуск: npm run test:code (после ssr.mjs) или node dom.mjs [--root <копия репо>] — --root для доказательства «тест падает без исправления».
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { JSDOM } from 'jsdom';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ai = process.argv.indexOf('--root');
+const ROOT = ai > 0 ? path.resolve(process.argv[ai + 1]) : path.resolve(HERE, '../..');
+const OUT = path.join(HERE, '.out-dom');
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+
+// ───────────── DOM ─────────────
+const dom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true });
+const { window } = dom;
+for (const k of ['window', 'document', 'navigator', 'Node', 'Element', 'HTMLElement', 'SVGElement', 'Event', 'KeyboardEvent', 'MouseEvent', 'FocusEvent', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'MutationObserver']) {
+  try { globalThis[k] = k === 'window' ? window : typeof window[k] === 'function' && /^[a-z]/.test(k) ? window[k].bind(window) : window[k]; } catch (e) { /* navigator у Node 22 — только чтение */ Object.defineProperty(globalThis, k, { value: window[k], configurable: true }); }
+}
+if (!window.PointerEvent) {
+  window.PointerEvent = class PointerEvent extends window.MouseEvent {
+    constructor(type, init = {}) { super(type, init); this.pointerId = init.pointerId ?? 1; this.pointerType = init.pointerType ?? 'touch'; }
+  };
+}
+globalThis.PointerEvent = window.PointerEvent;
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+const failures = [];
+let passed = 0;
+const check = (name, ok, extra = '') => { if (ok) passed++; else failures.push(name + (extra ? ` — ${extra}` : '')); };
+const key = (k, init = {}) => { const t = document.activeElement || document.body; t.dispatchEvent(new window.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...init })); };
+const click = (el) => el.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+const ptr = (el, type, y) => el.dispatchEvent(new window.PointerEvent(type, { bubbles: true, cancelable: true, clientY: y, pointerId: 1, pointerType: 'touch' }));
+const label = (el) => (el ? el.getAttribute('aria-label') || el.textContent.trim() || el.className : 'null');
+
+// ───────────── Один контроллер на оба фреймворка ─────────────
+const block = (src) => { const m = src.match(/\/\/ @overlay-core:begin[\s\S]*?\/\/ @overlay-core:end/); return m ? m[0] : null; };
+const reactSrc = fs.readFileSync(path.join(ROOT, 'packages/react/src/index.js'), 'utf8');
+const vueCorePath = path.join(ROOT, 'packages/vue/src/overlay.js');
+{
+  const a = block(reactSrc); const b = fs.existsSync(vueCorePath) ? block(fs.readFileSync(vueCorePath, 'utf8')) : null;
+  check('Контроллер слоёв: блок @overlay-core в React = packages/vue/src/overlay.js', a && b && a === b, !a || !b ? 'блока нет' : 'тексты расходятся');
+}
+
+// ───────────── React ─────────────
+fs.writeFileSync(path.join(OUT, 'react-index.mjs'), reactSrc);
+const React = (await import('react')).default;
+const { createRoot } = await import('react-dom/client');
+const R = await import(pathToFileURL(path.join(OUT, 'react-index.mjs')).href);
+const h = React.createElement;
+const act = React.act || (await import('react-dom/test-utils')).act;
+const origWarn = console.warn; console.warn = (...a) => { if (!String(a[0]).startsWith('[EMCD DS next-major]')) origWarn(...a); };
+
+async function reactMount() {
+  const host = document.createElement('div'); document.body.appendChild(host);
+  const root = createRoot(host);
+  return { host, render: (el) => act(async () => { root.render(el); }), unmount: async () => { await act(async () => root.unmount()); host.remove(); } };
+}
+
+async function reactSuite(name, Comp, extra) {
+  // 1. Фокус: начальный, удержание, возврат; прокрутка
+  const m = await reactMount();
+  const trigger = document.createElement('button'); trigger.textContent = 'Открыть'; document.body.appendChild(trigger); trigger.focus();
+  const ui = (open, props = {}) => h(Comp, { open, title: 'Окно', onClose: () => {}, ...extra(h), ...props });
+  await m.render(ui(true));
+  const dlg = document.querySelector('[role="dialog"]');
+  const first = dlg.querySelector('[data-t="first"]'); const last = [...dlg.querySelectorAll('button')].pop();
+  check(`React ${name}: начальный фокус — первый контрол (не крестик)`, document.activeElement === first, `фокус: ${label(document.activeElement)}`);
+  check(`React ${name}: прокрутка страницы заблокирована`, document.body.style.overflow === 'hidden', `overflow=${document.body.style.overflow}`);
+  last.focus(); key('Tab');
+  check(`React ${name}: Tab с последнего — на первый (фокус заперт)`, dlg.contains(document.activeElement) && document.activeElement !== last, `фокус: ${label(document.activeElement)}`);
+  const firstFocusable = document.activeElement;
+  key('Tab', { shiftKey: true });
+  check(`React ${name}: Shift+Tab с первого — на последний`, document.activeElement === last, `фокус: ${label(document.activeElement)}`);
+  trigger.focus();
+  check(`React ${name}: фокус под окном возвращается в окно`, dlg.contains(document.activeElement), `фокус: ${label(document.activeElement)}`);
+  void firstFocusable;
+  await m.render(ui(false));
+  check(`React ${name}: после закрытия фокус — на триггере`, document.activeElement === trigger, `фокус: ${label(document.activeElement)}`);
+  check(`React ${name}: прокрутка страницы вернулась`, document.body.style.overflow === '', `overflow=${document.body.style.overflow}`);
+  await m.unmount(); trigger.remove();
+
+  // 2. dismissible=false: Escape и фон не закрывают, крестик — закрывает
+  const m2 = await reactMount(); let n = 0;
+  await m2.render(h(Comp, { open: true, title: 'Необратимо', dismissible: false, onClose: () => { n++; }, ...extra(h) }));
+  key('Escape');
+  check(`React ${name}: dismissible=false — Escape не закрывает`, n === 0, `onClose ×${n}`);
+  const scrim = document.querySelector('.emcd-modal-scrim, .emcd-sheet-scrim'); click(scrim);
+  check(`React ${name}: dismissible=false — фон не закрывает`, n === 0, `onClose ×${n}`);
+  click(document.querySelector('.emcd-modal__close, .emcd-sheet__close'));
+  check(`React ${name}: dismissible=false — крестик закрывает`, n === 1, `onClose ×${n}`);
+  await m2.render(h(Comp, { open: true, title: 'Обычное', onClose: () => { n++; }, ...extra(h) }));
+  key('Escape');
+  check(`React ${name}: dismissible по умолчанию — Escape закрывает`, n === 2, `onClose ×${n}`);
+  await m2.unmount();
+}
+const modalExtra = (hh) => ({ children: hh('button', { 'data-t': 'first' }, 'Поле'), actions: [hh('button', { key: 1 }, 'Отмена'), hh('button', { key: 2 }, 'Подтвердить')], footer: 'horizontal' });
+const sheetExtra = (hh) => ({ children: hh('button', { 'data-t': 'first' }, 'Пункт'), footer: hh('button', null, 'Готово') });
+await reactSuite('Modal', R.Modal, modalExtra);
+await reactSuite('Sheet', R.Sheet, sheetExtra);
+
+// 3. Стек: Modal + Sheet поверх — Escape и фон действуют только на верхний
+{
+  const m = await reactMount(); const calls = [];
+  const two = (top) => h(React.Fragment, null,
+    h(R.Modal, { key: 'm', open: true, title: 'Низ', onClose: () => calls.push('modal'), children: h('button', null, 'a') }),
+    top && h(R.Sheet, { key: 's', open: true, title: 'Верх', onClose: () => calls.push('sheet'), children: h('button', null, 'b') }));
+  await m.render(two(true));
+  key('Escape');
+  check('React стек: Escape закрывает только верхний слой', calls.join() === 'sheet', `вызваны: ${calls.join() || '—'}`);
+  click(document.querySelector('.emcd-modal-scrim'));
+  check('React стек: клик по фону нижнего слоя не закрывает его, пока сверху другой', calls.join() === 'sheet', `вызваны: ${calls.join()}`);
+  check('React стек: фокус — в верхнем слое', document.querySelector('.emcd-sheet').contains(document.activeElement), `фокус: ${label(document.activeElement)}`);
+  await m.render(two(false));
+  key('Escape');
+  check('React стек: после закрытия верхнего Escape закрывает нижний', calls.join() === 'sheet,modal', `вызваны: ${calls.join()}`);
+  await m.unmount();
+}
+
+// 4. Свайп Sheet за грабер
+{
+  const m = await reactMount(); let n = 0;
+  await m.render(h(R.Sheet, { open: true, title: 'x', onClose: () => { n++; }, children: 'тело' }));
+  const g = document.querySelector('.emcd-sheet__grabber');
+  ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200);
+  check('React Sheet: свайп вниз за грабер закрывает', n === 1, `onClose ×${n}`);
+  ptr(document.querySelector('.emcd-sheet__body'), 'pointerdown', 0); ptr(document.querySelector('.emcd-sheet__body'), 'pointermove', 200); ptr(document.querySelector('.emcd-sheet__body'), 'pointerup', 200);
+  check('React Sheet: протяжка по Body не закрывает (прокрутка Body)', n === 1, `onClose ×${n}`);
+  await m.render(h(R.Sheet, { open: true, title: 'x', dismissible: false, onClose: () => { n++; }, children: 'тело' }));
+  const g2 = document.querySelector('.emcd-sheet__grabber');
+  ptr(g2, 'pointerdown', 0); ptr(g2, 'pointermove', 200); ptr(g2, 'pointerup', 200);
+  check('React Sheet: dismissible=false — свайп не закрывает', n === 1, `onClose ×${n}`);
+  await m.unmount();
+}
+
+// 5. Tabs: первая недоступна
+const tabState = () => [...document.querySelectorAll('[role="tab"]')].map((t) => ({ v: t.textContent.trim(), sel: t.getAttribute('aria-selected') === 'true', ti: t.getAttribute('tabindex'), dis: t.disabled }));
+const tabsCheck = (fw, what, want) => {
+  const st = tabState(); const stops = st.filter((t) => t.ti === '0');
+  if (want.sel) check(`${fw} Tabs ${what}: выбрана ${want.sel}`, st.find((t) => t.sel)?.v === want.sel, JSON.stringify(st));
+  check(`${fw} Tabs ${what}: ровно одна фокусируемая вкладка (${want.stop})`, stops.length === 1 && stops[0].v === want.stop && !stops[0].dis, JSON.stringify(st));
+};
+{
+  const m = await reactMount();
+  const items = [{ value: 'a', label: 'A', disabled: true }, { value: 'b', label: 'B', skeleton: true }, { value: 'c', label: 'C' }, { value: 'd', label: 'D' }];
+  await m.render(h(R.Tabs, { key: 1, label: 't', items }));
+  tabsCheck('React', 'без value, A disabled, B skeleton', { sel: 'C', stop: 'C' });
+  await m.render(h(R.Tabs, { key: 2, label: 't', children: [h(R.Tab, { key: 'a', value: 'a', label: 'A', disabled: true }), h(R.Tab, { key: 'b', value: 'b', label: 'B' })] }));
+  tabsCheck('React', 'дети Tab, A disabled', { sel: 'B', stop: 'B' });
+  await m.render(h(R.Tabs, { key: 3, label: 't', value: 'a', onChange: () => {}, items: [{ value: 'a', label: 'A', disabled: true }, { value: 'b', label: 'B' }] }));
+  tabsCheck('React', 'выбранная стала disabled', { sel: 'A', stop: 'B' });
+  await m.unmount();
+}
+
+// 6. Tab bar showAction
+{
+  const m = await reactMount();
+  await m.render(h(R.TabBar, { showAction: false }));
+  check('React TabBar: showAction=false — без центральной кнопки', !document.querySelector('.emcd-tab-bar__action') && document.querySelectorAll('.emcd-tab-bar__item').length === 4);
+  await m.render(h(R.TabBar, {}));
+  check('React TabBar: по умолчанию центральная кнопка есть (как было)', !!document.querySelector('.emcd-tab-bar__action'));
+  await m.unmount();
+}
+document.body.innerHTML = ''; document.body.removeAttribute('style');
+
+// ───────────── Vue ─────────────
+const { parse, compileScript } = await import('@vue/compiler-sfc');
+const VUE_SRC = path.join(ROOT, 'packages/vue/src');
+for (const f of fs.readdirSync(VUE_SRC)) {
+  if (f.endsWith('.js') && f !== 'index.js') fs.copyFileSync(path.join(VUE_SRC, f), path.join(OUT, f));
+  if (!f.endsWith('.vue')) continue;
+  const { descriptor } = parse(fs.readFileSync(path.join(VUE_SRC, f), 'utf8'), { filename: f });
+  const out = compileScript(descriptor, { id: f, inlineTemplate: true, isProd: false });
+  fs.writeFileSync(path.join(OUT, f.replace(/\.vue$/, '.mjs')), out.content.replace(/from '\.\/(\w+)\.vue'/g, "from './$1.mjs'"));
+}
+const vue = await import('vue');
+const V = async (n) => (await import(pathToFileURL(path.join(OUT, n + '.mjs')).href)).default;
+const [DsModal, DsSheet, DsTabs, DsTab, DsTabBar] = await Promise.all(['DsModal', 'DsSheet', 'DsTabs', 'DsTab', 'DsTabBar'].map(V));
+const vh = vue.h;
+async function vueMount(render) {
+  const host = document.createElement('div'); document.body.appendChild(host);
+  const app = vue.createApp({ render });
+  app.config.warnHandler = (msg) => failures.push(`Vue предупреждение: ${msg}`);
+  app.mount(host); await vue.nextTick();
+  return { unmount: () => { app.unmount(); host.remove(); } };
+}
+const tick = async () => { await vue.nextTick(); await vue.nextTick(); };
+
+async function vueSuite(name, Comp, slots, openProp) {
+  const open = vue.ref(true); let n = 0;
+  const trigger = document.createElement('button'); trigger.textContent = 'Открыть'; document.body.appendChild(trigger); trigger.focus();
+  const m = await vueMount(() => (open.value || openProp ? vh(Comp, { title: 'Окно', ...(openProp ? { open: open.value } : {}), onClose: () => { n++; } }, slots()) : null));
+  const dlg = document.querySelector('[role="dialog"]');
+  const first = dlg.querySelector('[data-t="first"]'); const last = [...dlg.querySelectorAll('button')].pop();
+  check(`Vue ${name}: начальный фокус — первый контрол (не крестик)`, document.activeElement === first, `фокус: ${label(document.activeElement)}`);
+  check(`Vue ${name}: прокрутка страницы заблокирована`, document.body.style.overflow === 'hidden', `overflow=${document.body.style.overflow}`);
+  last.focus(); key('Tab');
+  check(`Vue ${name}: Tab с последнего — на первый (фокус заперт)`, dlg.contains(document.activeElement) && document.activeElement !== last, `фокус: ${label(document.activeElement)}`);
+  key('Tab', { shiftKey: true });
+  check(`Vue ${name}: Shift+Tab с первого — на последний`, document.activeElement === last, `фокус: ${label(document.activeElement)}`);
+  key('Escape');
+  check(`Vue ${name}: Escape закрывает (dismissible по умолчанию)`, n === 1, `close ×${n}`);
+  open.value = false; await tick();
+  check(`Vue ${name}: после закрытия фокус — на триггере`, document.activeElement === trigger, `фокус: ${label(document.activeElement)}`);
+  check(`Vue ${name}: прокрутка страницы вернулась`, document.body.style.overflow === '', `overflow=${document.body.style.overflow}`);
+  m.unmount(); trigger.remove();
+
+  let k = 0;
+  const m2 = await vueMount(() => vh(Comp, { title: 'Необратимо', dismissible: false, onClose: () => { k++; } }, slots()));
+  key('Escape');
+  check(`Vue ${name}: dismissible=false — Escape не закрывает`, k === 0, `close ×${k}`);
+  click(document.querySelector('.emcd-modal-scrim, .emcd-sheet-scrim'));
+  check(`Vue ${name}: dismissible=false — фон не закрывает`, k === 0, `close ×${k}`);
+  click(document.querySelector('.emcd-modal__close, .emcd-sheet__close'));
+  check(`Vue ${name}: dismissible=false — крестик закрывает`, k === 1, `close ×${k}`);
+  m2.unmount();
+}
+const vModalSlots = () => ({ default: () => vh('button', { 'data-t': 'first' }, 'Поле'), footer: () => [vh('button', null, 'Отмена'), vh('button', null, 'Подтвердить')] });
+const vSheetSlots = () => ({ default: () => vh('button', { 'data-t': 'first' }, 'Пункт'), footer: () => vh('button', null, 'Готово') });
+await vueSuite('DsModal', DsModal, vModalSlots, false);
+await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
+
+{
+  const top = vue.ref(true); const calls = [];
+  const m = await vueMount(() => [vh(DsModal, { title: 'Низ', onClose: () => calls.push('modal') }, { default: () => vh('button', null, 'a') }),
+    top.value ? vh(DsSheet, { title: 'Верх', onClose: () => calls.push('sheet') }, { default: () => vh('button', null, 'b') }) : null]);
+  key('Escape');
+  check('Vue стек: Escape закрывает только верхний слой', calls.join() === 'sheet', `вызваны: ${calls.join() || '—'}`);
+  click(document.querySelector('.emcd-modal-scrim'));
+  check('Vue стек: клик по фону нижнего слоя не закрывает его, пока сверху другой', calls.join() === 'sheet', `вызваны: ${calls.join()}`);
+  top.value = false; await tick();
+  key('Escape');
+  check('Vue стек: после закрытия верхнего Escape закрывает нижний', calls.join() === 'sheet,modal', `вызваны: ${calls.join()}`);
+  m.unmount();
+}
+{
+  let n = 0; const dismissible = vue.ref(false);
+  const m = await vueMount(() => vh(DsSheet, { title: 'x', dismissible: dismissible.value, onClose: () => { n++; } }, { default: () => 'тело' }));
+  dismissible.value = true; await tick();
+  const g = document.querySelector('.emcd-sheet__grabber');
+  ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200);
+  check('Vue DsSheet: свайп вниз за грабер закрывает', n === 1, `close ×${n}`);
+  dismissible.value = false; await tick();
+  ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200);
+  check('Vue DsSheet: dismissible=false — свайп не закрывает', n === 1, `close ×${n}`);
+  m.unmount();
+}
+{
+  const items = [{ value: 'a', label: 'A', disabled: true }, { value: 'b', label: 'B', skeleton: true }, { value: 'c', label: 'C' }, { value: 'd', label: 'D' }];
+  let m = await vueMount(() => vh(DsTabs, { label: 't', items })); await tick();
+  tabsCheck('Vue', 'без v-model, A disabled, B skeleton', { sel: 'C', stop: 'C' }); m.unmount();
+  m = await vueMount(() => vh(DsTabs, { label: 't' }, { default: () => [vh(DsTab, { value: 'a', label: 'A', disabled: true }), vh(DsTab, { value: 'b', label: 'B' })] })); await tick();
+  tabsCheck('Vue', 'дети DsTab, A disabled', { sel: 'B', stop: 'B' }); m.unmount();
+  m = await vueMount(() => vh(DsTabs, { label: 't', modelValue: 'a', items: [{ value: 'a', label: 'A', disabled: true }, { value: 'b', label: 'B' }] })); await tick();
+  tabsCheck('Vue', 'выбранная стала disabled', { sel: 'A', stop: 'B' }); m.unmount();
+}
+{
+  let m = await vueMount(() => vh(DsTabBar, { showAction: false }));
+  check('Vue DsTabBar: showAction=false — без центральной кнопки', !document.querySelector('.emcd-tab-bar__action') && document.querySelectorAll('.emcd-tab-bar__item').length === 4);
+  m.unmount();
+  m = await vueMount(() => vh(DsTabBar, {}));
+  check('Vue DsTabBar: по умолчанию центральная кнопка есть (как было)', !!document.querySelector('.emcd-tab-bar__action'));
+  m.unmount();
+}
+
+console.warn = origWarn;
+fs.rmSync(OUT, { recursive: true, force: true });
+console.log(`dom: проверок ${passed + failures.length}, прошло ${passed}`);
+if (failures.length) {
+  console.log(`ПРОВАЛ (${failures.length}):`);
+  for (const f of failures) console.log('  ✗ ' + f);
+  process.exit(1);
+}
+console.log('ОК: Modal / Sheet / Tabs / Tab bar в DOM (React и Vue)');

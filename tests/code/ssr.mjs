@@ -287,6 +287,11 @@ RC.ChartTooltip.push({ date: '23.06.2025', time: '11:55:34', rows: [{ label: 'П
 RC.ChartCard.push({ title: 'Чистая прибыль', value: '2.08792529 BTC', caption: 'Всего $1 268.22 · 24H', tabs: [{ value: 'a', label: 'Начисления' }, { value: 'b', label: 'Выплаты' }, { value: 'c', label: 'Воркеры', counter: 12 }], children: 'plot' },
   { title: 'Доход', value: '1 BTC', showBottom: false });
 RC.TabBar = [{}, ...['mining', 'earn', 'assets'].map((selected) => ({ selected, onChange: () => {} })), { homeIndicator: true, onAction: () => {}, labels: { home: 'Главная' }, hrefs: { assets: '#' } }, { safeArea: false, defaultSelected: 'earn' }];
+// 05.12 (внешний аудит): showAction (E-114), dismissible (E-111), Tabs с недоступной первой (E-115). Поведение — tests/code/dom.mjs.
+RC.TabBar.push({ showAction: false }, { showAction: true, onAction: () => {} });
+RC.Modal.push({ title: 'Подтвердите вывод', dismissible: false, showClose: false, footer: 'horizontal', actions: h(R.Button, { size: 'l', label: 'Подтвердить' }) });
+RC.Sheet.push({ title: 'x', dismissible: false, children: 'тело' });
+RC.Tabs.push({ label: 'x', items: [{ value: 'a', label: 'A', disabled: true }, { value: 'b', label: 'B', skeleton: true }, { value: 'c', label: 'C' }] });
 RC.EmptyState = [{ title: 'Воркеров пока нет', text: 'Подключите первое устройство.', actions: [h(R.Button, { key: 1, size: 'm', label: 'Добавить' }), h(R.Button, { key: 2, size: 'm', type: 'secondary', label: 'Как подключить' })] },
   { size: 'm', layout: 'horizontal', title: 'x', text: 'y', illustration: h('img', { src: 'a.png', alt: '' }), dashed: true }, { size: 's', title: 'Ничего не найдено', actions: h(R.Button, { type: 'link', size: 's', label: 'Сбросить фильтры' }) },
   { layout: 'horizontal', title: 'x', showText: false, showIllustration: false, showActions: false, titleLevel: 2 }, { size: 'm', title: 'x' }];
@@ -508,6 +513,10 @@ VC.DsLegendSwatch.push([{}], [{ marker: 'bar', tone: 'danger' }], [{ marker: 'do
 VC.DsChartTooltip.push([{ date: '23.06.2025', time: '11:55:34', rows: [{ label: 'Плата 1', value: '32 °C', unit: 'Dollar, $', fiat: '≈ $1 268.22' }, { label: 'Плата 2', value: '30 °C', series: 4 }], showMore: true, moreLabel: '+2' }], [{ showFiat: false, showDate: false, rows: [{ label: 'x', value: '1', fiat: 'y' }] }]);
 VC.DsChartCard.push([{ title: 'Чистая прибыль', value: '2.08792529 BTC', caption: 'Всего $1 268.22 · 24H', tabs: [{ value: 'a', label: 'Начисления' }, { value: 'b', label: 'Выплаты' }, { value: 'c', label: 'Воркеры', counter: 12 }] }]);
 VC.DsTabBar = [[{}], [{ modelValue: 'mining' }], [{ homeIndicator: true, labels: { home: 'Главная' }, hrefs: { assets: '#' } }], [{ safeArea: false }]];
+VC.DsTabBar.push([{ showAction: false }], [{ showAction: true }]);
+VC.DsModal.push([{ title: 'Подтвердите вывод', dismissible: false, showClose: false }]);
+VC.DsSheet.push([{ title: 'x', dismissible: false }, { default: () => 'тело' }]);
+VC.DsTabs.push([{ label: 'x', items: [{ value: 'a', label: 'A', disabled: true }, { value: 'b', label: 'B', skeleton: true }, { value: 'c', label: 'C' }] }]);
 VC.DsEmptyState = [[{ title: 'Воркеров пока нет', text: 'x' }, { actions: () => 'кнопки', illustration: () => vh('img', { src: 'a.png', alt: '' }) }], [{ size: 'm', layout: 'horizontal', title: 'x', text: 'y', dashed: true }], [{ size: 's', title: 'x', showText: false }]];
 VC.DsSidebarNavItem = [[{ label: 'Кошелёк' }], [{ label: 'Майнинг', icon: 'nav-mining', selected: true }], [{ label: 'x', badge: 'Новое', badgeTone: 'accent', lock: true, href: '#' }]];
 VC.DsSidebar.push([{ layout: 'full', language: 'RU', showPlatform: true, balance: { currency: '$', value: '123 456', cents: '.78' }, hotkeys: [{ icon: 'plus', label: 'Пополнить' }], items: [{ label: 'Активы', icon: 'nav-dashboard', selected: true }], secondaryItems: [{ label: 'FAQ', icon: 'nav-faq' }], account: { name: 'A' } }, { promo: () => 'promo' }]);

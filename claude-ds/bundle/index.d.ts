@@ -151,6 +151,8 @@ export interface ModalProps {
   illustration?: ReactNode;
   divider?: boolean;
   showClose?: boolean;
+  /** Закрытие Escape и кликом по затемнению (05.12). По умолчанию true; false — необратимый шаг (крестик — отдельно, showClose). Действует только у верхнего слоя. */
+  dismissible?: boolean;
   onClose?: () => void;
   closeLabel?: string;
   /** Figma Size: sm 400 · md 560 (по умолчанию) · lg 720 — две колонки. */
@@ -1436,6 +1438,8 @@ export interface TabBarProps {
   selected?: TabBarSection;
   defaultSelected?: TabBarSection;
   onChange?: (value: TabBarSection, event?: unknown) => void;
+  /** Центральная кнопка (знак EMCD). D4: только pool App. По умолчанию true; в следующем major — false (NM-19) — передавайте явно. */
+  showAction?: boolean;
   /** Центральная кнопка (знак EMCD) — шит быстрых действий. */
   onAction?: (event: unknown) => void;
   /** Доступное имя центральной кнопки. По умолчанию «Быстрые действия». */
@@ -1486,6 +1490,8 @@ export interface SheetProps {
   /** Грабер сверху. По умолчанию true. */
   showGrabber?: boolean;
   showClose?: boolean;
+  /** Закрытие Escape, тапом по затемнению и свайпом вниз за грабер / шапку (05.12). По умолчанию true; false — необратимый шаг. */
+  dismissible?: boolean;
   onClose?: (e?: unknown) => void;
   closeLabel?: string;
   /** До двух Icon button в шапке. */

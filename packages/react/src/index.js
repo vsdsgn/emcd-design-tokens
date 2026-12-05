@@ -149,15 +149,135 @@ export const Textarea = React.forwardRef(function Textarea(
       onInput: (e) => setLen(e.target.value.length), ...rest }));
 });
 
-/** Modal — диалог. header: title | coin | empty | illustration (иллюстрация, заголовок и описание до 3 строк по центру); footer: single | stacked | horizontal | none. width: sm | md | lg. На Compact — Sheet. */
-export function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, className }) {
+// Контроллер слоёв Modal · Sheet · Side panel (05.12, E-110…E-113): блок @overlay-core — дословная копия packages/vue/src/overlay.js
+// (tests/code/dom.mjs сверяет). Стек общий с Vue (globalThis). См. docs/LESSONS.md#l-081: поведение исправлено, API прежний.
+// @overlay-core:begin
+const OVERLAY_FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable=""], [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+function overlayState() {
+  const g = typeof globalThis !== 'undefined' ? globalThis : {};
+  if (!g.__emcdOverlay) g.__emcdOverlay = { stack: [], scroll: null, listening: false };
+  return g.__emcdOverlay;
+}
+function overlayFocusables(el) {
+  return [...el.querySelectorAll(OVERLAY_FOCUSABLE)].filter((n) => !n.closest('[inert], [aria-hidden="true"]') && !n.hidden && n.getAttribute('tabindex') !== '-1' && !(n.closest('details:not([open])') && n.tagName !== 'SUMMARY'));
+}
+function overlayTop() { const s = overlayState().stack; return s[s.length - 1] || null; }
+function overlayOnKey(e) {
+  const top = overlayTop();
+  if (!top || !top.el.isConnected) return;
+  if (e.key === 'Escape') {
+    if (e.defaultPrevented) return; // Escape уже обработал вложенный контрол (меню Select, поиск)
+    e.preventDefault();
+    if (top.opts().dismissible !== false) top.dismiss(e);
+    return;
+  }
+  if (e.key !== 'Tab' || !top.trap) return;
+  const list = overlayFocusables(top.el);
+  const act = document.activeElement;
+  if (!list.length) { e.preventDefault(); top.el.focus(); return; }
+  const first = list[0]; const last = list[list.length - 1];
+  const inside = top.el.contains(act);
+  if (e.shiftKey && (!inside || act === first || act === top.el)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && (!inside || act === last)) { e.preventDefault(); first.focus(); }
+}
+function overlayOnFocusIn(e) {
+  const top = overlayTop();
+  if (!top || !top.trap || !top.el.isConnected || top.el.contains(e.target)) return;
+  overlayInitialFocus(top.el); // фокус ушёл под верхний слой (клик, программно) — вернуть в верхний
+}
+function overlayInitialFocus(el) {
+  const auto = el.querySelector('[data-autofocus], [autofocus]');
+  const list = overlayFocusables(el);
+  const target = auto || list.find((n) => !n.matches('.emcd-modal__close, .emcd-sheet__close, .emcd-side-panel__close')) || list[0] || el;
+  if (target === el && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
+}
+function overlayLockScroll() {
+  const st = overlayState();
+  if (st.scroll || typeof document === 'undefined') return;
+  const b = document.body; const gap = window.innerWidth - document.documentElement.clientWidth;
+  st.scroll = { overflow: b.style.overflow, paddingRight: b.style.paddingRight };
+  b.style.overflow = 'hidden';
+  if (gap > 0) b.style.paddingRight = `calc(${getComputedStyle(b).paddingRight} + ${gap}px)`;
+}
+function overlayUnlockScroll() {
+  const st = overlayState();
+  if (!st.scroll) return;
+  document.body.style.overflow = st.scroll.overflow; document.body.style.paddingRight = st.scroll.paddingRight;
+  st.scroll = null;
+}
+/** Открыть слой: el — корень окна (role=dialog), opts() — { dismissible, onDismiss(e) } на момент события. Вернёт close() — снять слой.
+ *  trap=false (окно без затемнения, scrim=false: встроено в макет / демо) — только стек Escape, без удержания фокуса и блокировки прокрутки. */
+function overlayOpen(el, opts, trap = true) {
+  if (typeof document === 'undefined' || !el) return () => {};
+  const st = overlayState();
+  const layer = { el, opts, trap, trigger: document.activeElement, dismiss: (e) => { const o = opts(); if (o.onDismiss) o.onDismiss(e); } };
+  st.stack.push(layer);
+  if (!st.listening) { document.addEventListener('keydown', overlayOnKey); document.addEventListener('focusin', overlayOnFocusIn); st.listening = true; }
+  if (trap) { overlayLockScroll(); if (!el.contains(document.activeElement)) overlayInitialFocus(el); }
+  return () => {
+    const i = st.stack.indexOf(layer);
+    if (i < 0) return;
+    const wasTop = i === st.stack.length - 1;
+    st.stack.splice(i, 1);
+    if (!st.stack.some((l) => l.trap)) overlayUnlockScroll();
+    if (!st.stack.length) { document.removeEventListener('keydown', overlayOnKey); document.removeEventListener('focusin', overlayOnFocusIn); st.listening = false; }
+    const t = layer.trigger;
+    if (trap && wasTop && t && t.isConnected && typeof t.focus === 'function' && t !== document.body) { try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); } }
+  };
+}
+/** Клик по затемнению: закрыть, только если слой верхний и dismissible ≠ false. */
+function overlayScrimDismiss(el, e) {
+  const top = overlayTop();
+  if (!top || top.el !== el || top.opts().dismissible === false) return;
+  top.dismiss(e);
+}
+/** Свайп вниз за грабер / шапку Sheet (E-113): Body прокручивается сам, свайп не перехватывает. Порог — 25 % высоты (≤ 120) или быстрый рывок.
+ *  dismissible=false — шторка тянется с сопротивлением и возвращается. Вернёт снятие обработчиков. */
+function overlaySwipe(el, opts) {
+  if (typeof window === 'undefined' || !el) return () => {};
+  let start = null;
+  const handle = (t) => t instanceof Element && t.closest('.emcd-sheet__grabber, .emcd-sheet__header') && !t.closest('button, a, input, select, textarea, [role="button"]');
+  const down = (e) => {
+    if ((e.pointerType === 'mouse' && e.button !== 0) || !handle(e.target)) return;
+    start = { y: e.clientY, t: e.timeStamp, dy: 0, id: e.pointerId };
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* без захвата */ }
+    el.style.transition = 'none';
+  };
+  const move = (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    const dy = Math.max(0, e.clientY - start.y);
+    start.dy = opts().dismissible === false ? dy / 3 : dy;
+    el.style.transform = start.dy ? `translateY(${start.dy}px)` : '';
+  };
+  const up = (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    const { dy } = start; const v = dy / Math.max(1, e.timeStamp - start.t);
+    start = null;
+    el.style.transition = 'transform var(--motion-duration-exit, 150ms) var(--motion-easing-standard, cubic-bezier(0.2, 0, 0, 1))';
+    const go = opts().dismissible !== false && e.type === 'pointerup' && (dy > Math.min(120, el.offsetHeight * 0.25) || (dy > 24 && v > 0.5));
+    if (go) { const o = opts(); if (o.onDismiss) o.onDismiss(e); } else el.style.transform = '';
+  };
+  el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  return () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+}
+// @overlay-core:end
+function useOverlay(ref, open, opts, trap = true) {
+  const o = React.useRef(opts); o.current = opts;
+  useIsoLayoutEffect(() => (open && ref.current ? overlayOpen(ref.current, () => o.current, trap) : undefined), [open, trap]);
+}
+function useSwipe(ref, open, opts) {
+  const o = React.useRef(opts); o.current = opts;
+  React.useEffect(() => (open && ref.current ? overlaySwipe(ref.current, () => o.current) : undefined), [open]);
+}
+
+/** Modal — диалог. header: title | coin | empty | illustration (иллюстрация, заголовок и описание до 3 строк по центру); footer: single | stacked | horizontal | none. width: sm | md | lg. На Compact — Sheet.
+ *  Фокус заперт в окне, начальный — [data-autofocus] или первый контрол, после закрытия — на триггер; прокрутка страницы заблокирована; Escape и фон — только у верхнего слоя.
+ *  dismissible (по умолчанию true) — false для необратимого шага: Escape и клик по фону не закрывают (крестик — отдельно, showClose). scrim=false — встроенный макет: без удержания фокуса. */
+export function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, className }) {
   const id = useId();
-  React.useEffect(() => {
-    if (!open || !onClose) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  const ref = React.useRef(null);
+  // dismissible=false (E-111) — необратимый шаг: Escape и клик по затемнению не закрывают; крестик — по showClose отдельно
+  useOverlay(ref, open, { dismissible, onDismiss: () => { if (onClose) onClose(); } }, scrim);
   if (!open) return null;
   const close = showClose && h(IconButton, { type: 'link', label: closeLabel, className: 'emcd-modal__close', onClick: onClose, icon: CLOSE });
   const head = header === 'coin'
@@ -168,13 +288,13 @@ export function Modal({ open = true, header = 'title', footer = 'single', title,
     h('div', { className: 'emcd-modal__media' }, illustration),
     h('div', { className: 'emcd-modal__hero-text' }, h('h2', { className: 'emcd-modal__title', id }, title), description && h('p', { className: 'emcd-modal__desc' }, description)));
   const labelled = !!head || !!hero;
-  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': labelled ? undefined : title, 'data-open': '' },
+  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': labelled ? undefined : title, 'data-open': '', ref, tabIndex: -1 },
     h('div', { className: cx('emcd-modal__header', hero && 'emcd-modal__header--illustration') }, head, close),
     hero,
     divider && h('hr', { className: 'emcd-modal__divider' }),
     h('div', { className: 'emcd-modal__body' }, typeof children === 'string' ? h('p', null, children) : children),
     footer !== 'none' && h('div', { className: cx('emcd-modal__footer', footer === 'horizontal' && 'emcd-modal__footer--horizontal') }, actions));
-  return scrim ? h('div', { className: 'emcd emcd-modal-scrim', onClick: (e) => { if (e.target === e.currentTarget && onClose) onClose(); } }, dialog) : dialog;
+  return scrim ? h('div', { className: 'emcd emcd-modal-scrim', onClick: (e) => { if (e.target === e.currentTarget) overlayScrimDismiss(ref.current, e); } }, dialog) : dialog;
 }
 
 // ───────────── Пачка 2 ─────────────
@@ -542,24 +662,30 @@ export function Tab({ size, selected, value, label, children, counter, counterTo
   const ctx = React.useContext(TabsCtx);
   const sz = size ?? (ctx && ctx.size) ?? 'm';
   const sel = ctx && value !== undefined ? ctx.value === value : !!selected;
-  return h('button', { type: 'button', role: 'tab', 'aria-selected': sel, tabIndex: ctx ? (sel ? 0 : -1) : undefined, disabled: disabled || skeleton, 'aria-hidden': skeleton || undefined,
+  // Roving tabindex (E-115): в группе фокусируема ровно одна вкладка — выбранная, а если она Disabled / Skeleton — первая доступная
+  const stop = ctx && value !== undefined && ctx.focusValue !== undefined ? ctx.focusValue === value : sel;
+  return h('button', { type: 'button', role: 'tab', 'aria-selected': sel, tabIndex: ctx ? (stop ? 0 : -1) : undefined, disabled: disabled || skeleton, 'aria-hidden': skeleton || undefined,
     className: cx('emcd-tab', sz !== 'm' && 'emcd-tab--' + sz, skeleton && 'emcd-tab--skeleton', className),
     onClick: (e) => { if (ctx && value !== undefined) ctx.select(value, e); if (onClick) onClick(e); }, ...rest },
   icon, statusDot && DOT(statusTone), h('span', { className: 'emcd-tab__label' }, label ?? children),
   counter != null && counter !== false && h(Counter, { size: sz === 'l' || sz === 'page' ? 'm' : 's', tone: counterTone, value: counter }),
   h('span', { className: 'emcd-tab__ring', 'aria-hidden': true }));
 }
-/** Tabs — бар вкладок (2–6). items: [{ value, label, counter, icon, disabled }] или дети Tab с value. Без value — неуправляемый (первая выбрана). */
+/** Tabs — бар вкладок (2–6). items: [{ value, label, counter, icon, disabled }] или дети Tab с value. Без value — неуправляемый (выбрана первая доступная: не Disabled и не Skeleton). */
 export function Tabs({ size = 'm', fill = false, items, value, defaultValue, onChange, label, children, className, ...rest }) {
   const kids = React.Children.toArray(children).filter(React.isValidElement);
-  const first = items ? (items[0] && (items[0].value ?? 0)) : kids[0] && kids[0].props.value;
+  // E-115 (05.12): умолчание — первая доступная вкладка, а не первая по счёту (Disabled / Skeleton с клавиатуры не выбрать)
+  const tabs = items ? items.map((it, i) => ({ value: it.value ?? i, on: !it.disabled && !it.skeleton })) : kids.map((k) => ({ value: k.props.value, on: !k.props.disabled && !k.props.skeleton }));
+  const firstOn = tabs.find((t) => t.on);
+  const first = firstOn ? firstOn.value : tabs[0] && tabs[0].value;
   const [cur, set] = useControllable(value, defaultValue ?? first, onChange);
+  const focusValue = tabs.some((t) => t.on && t.value === cur) ? cur : firstOn ? firstOn.value : undefined;
   const ref = React.useRef(null);
   React.useEffect(() => { // выбранная вкладка — в зоне видимости при открытии
     const bar = ref.current; const el = bar && bar.querySelector('[aria-selected="true"]');
     if (el && (el.offsetLeft < bar.scrollLeft || el.offsetLeft + el.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollLeft = el.offsetLeft - 16;
   }, []);
-  return h(TabsCtx.Provider, { value: { size, value: cur, select: (v, e) => set(v, e) } },
+  return h(TabsCtx.Provider, { value: { size, value: cur, focusValue, select: (v, e) => set(v, e) } },
     h('div', { ref, role: 'tablist', 'aria-label': label, className: cx('emcd-tabs', size !== 'm' && 'emcd-tabs--' + size, fill && 'emcd-tabs--fill', className), onKeyDown: (e) => rovingKeys(e, '[role="tab"]'), ...rest },
       items ? items.map((it, i) => h(Tab, { key: it.value ?? i, ...it, value: it.value ?? i })) : children));
 }
@@ -1640,17 +1766,17 @@ export function ChartCard({ label, title, value, caption, tabs, tab, defaultTab,
  *  app: account — имя; accountOptions + onAccountChange — список аккаунтов (без списка onAccount — открыть свой Sheet); coin — подпись монеты («BTC»), coins — тикеры Coin stack (по умолчанию [coin]);
  *  coinOptions + onCoinChange (или onCoin); onAdd — «Подключить». */
 /** Sheet — шторка Compact (App и мобильный веб): грабер, шапка (title heading/md Bold, headerActions, закрытие), body, footer (кнопки L на всю ширину).
- *  role=dialog, aria-modal; Esc / onClose закрывают. fullHeight — во всю высоту (поток формы: «Выгрузить историю»), иначе по контенту до 90 %. */
-export function Sheet({ open = true, title, showGrabber = true, showClose = true, onClose, closeLabel = 'Закрыть', headerActions, footer, fullHeight = false, scrim = true, children, className, ...rest }) {
+ *  role=dialog, aria-modal; Esc / onClose закрывают. fullHeight — во всю высоту (поток формы: «Выгрузить историю»), иначе по контенту до 90 %, прокручивается только Body.
+ *  Контроллер слоёв как у Modal (фокус, возврат на триггер, блокировка прокрутки, Escape / фон только у верхнего слоя); свайп вниз за грабер или шапку закрывает.
+ *  dismissible (по умолчанию true) — false: Escape, фон и свайп не закрывают (шторка возвращается). */
+export function Sheet({ open = true, title, showGrabber = true, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', headerActions, footer, fullHeight = false, scrim = true, children, className, ...rest }) {
   const id = useId();
-  React.useEffect(() => {
-    if (!open || !onClose) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') onClose(e); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  const ref = React.useRef(null);
+  const opts = { dismissible, onDismiss: (e) => { if (onClose) onClose(e); } };
+  useOverlay(ref, open, opts, scrim); // стек слоёв, фокус, прокрутка (E-110, E-112); dismissible=false — без Escape, фона и свайпа (E-111)
+  useSwipe(ref, open, opts); // свайп вниз за грабер / шапку (E-113)
   if (!open) return null;
-  const panel = h('section', { role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', className), ...rest },
+  const panel = h('section', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', className), ...rest },
     showGrabber && h('span', { className: 'emcd-sheet__grabber', 'aria-hidden': true }),
     (title != null || showClose || headerActions) && h('div', { className: 'emcd-sheet__header' },
       h('h2', { id, className: 'emcd-sheet__title' }, title),
@@ -1658,7 +1784,7 @@ export function Sheet({ open = true, title, showGrabber = true, showClose = true
       showClose && h(IconButton, { type: 'link', size: 'm', label: closeLabel, icon: h(Icon, { name: 'close' }), onClick: onClose, className: 'emcd-sheet__close' })),
     h('div', { className: 'emcd-sheet__body' }, children),
     footer && h('div', { className: 'emcd-sheet__footer' }, footer));
-  return scrim ? h('div', { className: 'emcd-sheet-scrim', onClick: (e) => { if (e.target === e.currentTarget && onClose) onClose(e); } }, panel) : panel;
+  return scrim ? h('div', { className: 'emcd-sheet-scrim', onClick: (e) => { if (e.target === e.currentTarget) overlayScrimDismiss(ref.current, e); } }, panel) : panel;
 }
 
 export function TopBar({ platform = 'mobile-web', level = 'root', title, onBack, backLabel = 'Назад', action, logo, account, onAccount, balance, cents, showBalance = true, onBalance, onMenu, menuLabel = 'Меню',
@@ -1803,11 +1929,14 @@ export function TabBarDeprecated({ items, value, defaultValue, onChange, onActio
 
 const TAB_BAR = [['home', 'Home', 'nav-dashboard'], ['mining', 'Mining', 'nav-mining'], ['earn', 'Earn', 'nav-earn'], ['assets', 'Assets', 'nav-wallet']];
 /** Tab bar (02.12; Figma «Tab bar», набор 2681:1078, перенос 1:1 legacy DS App «--2.0-- tabbar») — нижняя навигация App: 375 × 90 — ряд 56 (5 слотов) + Home indicator 34.
- *  Четыре раздела Home · Mining · Earn · Assets (selected / defaultSelected / onChange(value)) и центральная кнопка со знаком EMCD (onAction, actionLabel — доступное имя).
+ *  Четыре раздела Home · Mining · Earn · Assets (selected / defaultSelected / onChange(value)) и центральная кнопка со знаком EMCD (onAction, actionLabel — доступное имя);
+ *  showAction — центральная кнопка (D4: только pool App; по умолчанию пока true, в следующем major — false, NM-19).
  *  Выбранный — иконка Active (в коде пока форма Default цвета icon/accent) и подпись text/primary; остальные — подпись text/tertiary. labels / hrefs — { home, mining, earn, assets }.
  *  safeArea — нижнее поле env(safe-area-inset-bottom); homeIndicator — полоса iOS (только для макетов). nav aria-label «Основная навигация». */
-export function TabBar({ selected, defaultSelected = 'home', onChange, onAction, actionLabel = 'Быстрые действия', labels = {}, hrefs = {}, safeArea = true, homeIndicator = false,
+export function TabBar({ selected, defaultSelected = 'home', onChange, showAction = true, onAction, actionLabel = 'Быстрые действия', labels = {}, hrefs = {}, safeArea = true, homeIndicator = false,
   label = 'Основная навигация', className, ...rest }) {
+  // showAction (05.12, E-114, решение D4): центральная кнопка EMCD — только pool App. Сейчас по умолчанию true (как было), в major — false (NM-19)
+  pendingDefault('TabBar', arguments[0], 'showAction', 'true', 'false');
   const [cur, set] = useControllable(selected, defaultSelected, onChange);
   const item = ([v, word, ic]) => {
     const on = v === cur; const tag = hrefs[v] ? 'a' : 'button';
@@ -1817,7 +1946,7 @@ export function TabBar({ selected, defaultSelected = 'home', onChange, onAction,
   };
   return h('nav', { 'aria-label': label, className: cx('emcd-tab-bar', !safeArea && 'emcd-tab-bar--no-safe-area', homeIndicator && 'emcd-tab-bar--indicator', className), ...rest },
     h('div', { className: 'emcd-tab-bar__items' }, item(TAB_BAR[0]), item(TAB_BAR[1]),
-      h('span', { className: 'emcd-tab-bar__slot' }, h('button', { type: 'button', className: 'emcd-tab-bar__action', 'aria-label': actionLabel, onClick: onAction }, h(Icon, { name: 'logo-emcd', size: 'lg' }))),
+      showAction && h('span', { key: 'action', className: 'emcd-tab-bar__slot' }, h('button', { type: 'button', className: 'emcd-tab-bar__action', 'aria-label': actionLabel, onClick: onAction }, h(Icon, { name: 'logo-emcd', size: 'lg' }))),
       item(TAB_BAR[2]), item(TAB_BAR[3])),
     homeIndicator && h('span', { className: 'emcd-tab-bar__home-indicator', 'aria-hidden': true }));
 }

@@ -1,0 +1,119 @@
+// Контроллер слоёв Modal · Sheet · Side panel (05.12, E-110 / E-111 / E-112 / E-113, внешний аудит EXT-01…04).
+// Один на все окна и оба фреймворка: блок между маркерами @overlay-core дословно повторён в packages/react/src/index.js
+// (tests/code/dom.mjs сверяет текст). Стек слоёв общий (globalThis) — React- и Vue-окна на одной странице видят друг друга.
+// Что делает: фокус заперт в верхнем слое (Tab / Shift+Tab по кругу), начальный фокус ([data-autofocus] / [autofocus] → первый
+// фокусируемый, кроме крестика → крестик → само окно), возврат фокуса на триггер при закрытии, блокировка прокрутки страницы,
+// Escape и клик по затемнению — только у верхнего слоя и только при dismissible ≠ false; свайп вниз Sheet за грабер / шапку.
+// См. docs/LESSONS.md#l-081 (поведение исправлено, API прежний: dismissible по умолчанию true).
+// @overlay-core:begin
+const OVERLAY_FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable=""], [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+function overlayState() {
+  const g = typeof globalThis !== 'undefined' ? globalThis : {};
+  if (!g.__emcdOverlay) g.__emcdOverlay = { stack: [], scroll: null, listening: false };
+  return g.__emcdOverlay;
+}
+function overlayFocusables(el) {
+  return [...el.querySelectorAll(OVERLAY_FOCUSABLE)].filter((n) => !n.closest('[inert], [aria-hidden="true"]') && !n.hidden && n.getAttribute('tabindex') !== '-1' && !(n.closest('details:not([open])') && n.tagName !== 'SUMMARY'));
+}
+function overlayTop() { const s = overlayState().stack; return s[s.length - 1] || null; }
+function overlayOnKey(e) {
+  const top = overlayTop();
+  if (!top || !top.el.isConnected) return;
+  if (e.key === 'Escape') {
+    if (e.defaultPrevented) return; // Escape уже обработал вложенный контрол (меню Select, поиск)
+    e.preventDefault();
+    if (top.opts().dismissible !== false) top.dismiss(e);
+    return;
+  }
+  if (e.key !== 'Tab' || !top.trap) return;
+  const list = overlayFocusables(top.el);
+  const act = document.activeElement;
+  if (!list.length) { e.preventDefault(); top.el.focus(); return; }
+  const first = list[0]; const last = list[list.length - 1];
+  const inside = top.el.contains(act);
+  if (e.shiftKey && (!inside || act === first || act === top.el)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && (!inside || act === last)) { e.preventDefault(); first.focus(); }
+}
+function overlayOnFocusIn(e) {
+  const top = overlayTop();
+  if (!top || !top.trap || !top.el.isConnected || top.el.contains(e.target)) return;
+  overlayInitialFocus(top.el); // фокус ушёл под верхний слой (клик, программно) — вернуть в верхний
+}
+function overlayInitialFocus(el) {
+  const auto = el.querySelector('[data-autofocus], [autofocus]');
+  const list = overlayFocusables(el);
+  const target = auto || list.find((n) => !n.matches('.emcd-modal__close, .emcd-sheet__close, .emcd-side-panel__close')) || list[0] || el;
+  if (target === el && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
+}
+function overlayLockScroll() {
+  const st = overlayState();
+  if (st.scroll || typeof document === 'undefined') return;
+  const b = document.body; const gap = window.innerWidth - document.documentElement.clientWidth;
+  st.scroll = { overflow: b.style.overflow, paddingRight: b.style.paddingRight };
+  b.style.overflow = 'hidden';
+  if (gap > 0) b.style.paddingRight = `calc(${getComputedStyle(b).paddingRight} + ${gap}px)`;
+}
+function overlayUnlockScroll() {
+  const st = overlayState();
+  if (!st.scroll) return;
+  document.body.style.overflow = st.scroll.overflow; document.body.style.paddingRight = st.scroll.paddingRight;
+  st.scroll = null;
+}
+/** Открыть слой: el — корень окна (role=dialog), opts() — { dismissible, onDismiss(e) } на момент события. Вернёт close() — снять слой.
+ *  trap=false (окно без затемнения, scrim=false: встроено в макет / демо) — только стек Escape, без удержания фокуса и блокировки прокрутки. */
+function overlayOpen(el, opts, trap = true) {
+  if (typeof document === 'undefined' || !el) return () => {};
+  const st = overlayState();
+  const layer = { el, opts, trap, trigger: document.activeElement, dismiss: (e) => { const o = opts(); if (o.onDismiss) o.onDismiss(e); } };
+  st.stack.push(layer);
+  if (!st.listening) { document.addEventListener('keydown', overlayOnKey); document.addEventListener('focusin', overlayOnFocusIn); st.listening = true; }
+  if (trap) { overlayLockScroll(); if (!el.contains(document.activeElement)) overlayInitialFocus(el); }
+  return () => {
+    const i = st.stack.indexOf(layer);
+    if (i < 0) return;
+    const wasTop = i === st.stack.length - 1;
+    st.stack.splice(i, 1);
+    if (!st.stack.some((l) => l.trap)) overlayUnlockScroll();
+    if (!st.stack.length) { document.removeEventListener('keydown', overlayOnKey); document.removeEventListener('focusin', overlayOnFocusIn); st.listening = false; }
+    const t = layer.trigger;
+    if (trap && wasTop && t && t.isConnected && typeof t.focus === 'function' && t !== document.body) { try { t.focus({ preventScroll: true }); } catch (err) { t.focus(); } }
+  };
+}
+/** Клик по затемнению: закрыть, только если слой верхний и dismissible ≠ false. */
+function overlayScrimDismiss(el, e) {
+  const top = overlayTop();
+  if (!top || top.el !== el || top.opts().dismissible === false) return;
+  top.dismiss(e);
+}
+/** Свайп вниз за грабер / шапку Sheet (E-113): Body прокручивается сам, свайп не перехватывает. Порог — 25 % высоты (≤ 120) или быстрый рывок.
+ *  dismissible=false — шторка тянется с сопротивлением и возвращается. Вернёт снятие обработчиков. */
+function overlaySwipe(el, opts) {
+  if (typeof window === 'undefined' || !el) return () => {};
+  let start = null;
+  const handle = (t) => t instanceof Element && t.closest('.emcd-sheet__grabber, .emcd-sheet__header') && !t.closest('button, a, input, select, textarea, [role="button"]');
+  const down = (e) => {
+    if ((e.pointerType === 'mouse' && e.button !== 0) || !handle(e.target)) return;
+    start = { y: e.clientY, t: e.timeStamp, dy: 0, id: e.pointerId };
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* без захвата */ }
+    el.style.transition = 'none';
+  };
+  const move = (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    const dy = Math.max(0, e.clientY - start.y);
+    start.dy = opts().dismissible === false ? dy / 3 : dy;
+    el.style.transform = start.dy ? `translateY(${start.dy}px)` : '';
+  };
+  const up = (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    const { dy } = start; const v = dy / Math.max(1, e.timeStamp - start.t);
+    start = null;
+    el.style.transition = 'transform var(--motion-duration-exit, 150ms) var(--motion-easing-standard, cubic-bezier(0.2, 0, 0, 1))';
+    const go = opts().dismissible !== false && e.type === 'pointerup' && (dy > Math.min(120, el.offsetHeight * 0.25) || (dy > 24 && v > 0.5));
+    if (go) { const o = opts(); if (o.onDismiss) o.onDismiss(e); } else el.style.transform = '';
+  };
+  el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  return () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+}
+// @overlay-core:end
+
+export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayState };

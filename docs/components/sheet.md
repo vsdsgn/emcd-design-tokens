@@ -104,6 +104,9 @@
 
 - Vue: `<DsSheet>`; Flutter: `DsSheet`.
 - Props: `title`: string или слот; `showGrabber`: boolean = true; `showClose`: boolean = true; `showFooter`: boolean = true; `headerActions`: string или слот; `body`: string или слот; `footer`: string или слот; `showHeaderActions`: boolean = false.
+- Контроллер слоёв как у Modal (05.12, E-110 / E-112): фокус заперт, начальный — `[data-autofocus]` или первый контрол, возврат на триггер, блокировка прокрутки страницы, Escape и тап по затемнению — только у верхнего слоя; `scrim={false}` — только стек Escape.
+- `dismissible` (05.12, E-111, добавлено; по умолчанию `true`): `false` — Escape, тап по затемнению и свайп не закрывают (шторка возвращается). Свайп вниз (E-113) — за грабер или шапку (`touch-action: none`), Body прокручивается сам; порог — 25 % высоты (≤ 120) или быстрый рывок.
+- CSS (05.12): высота до 90 % (`dvh`), прокручивается только `.emcd-sheet__body` — шапка и Footer на месте (E-121); выезд — `--motion-duration-overlay` (200 Web / 320 App) и `--motion-easing-enter` вместо 240 мс (E-123).
 
 ## 14. Acceptance (2026-12-04)
 - `audit.plugin.js` — 0 замечаний.
