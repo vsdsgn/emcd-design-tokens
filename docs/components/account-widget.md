@@ -1,4 +1,4 @@
-# Account widget — контракт · draft (2026-12-05)
+# Account widget — контракт · draft (2026-12-06)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -13,7 +13,7 @@
 - Когда использовать: раздел «Активы → Все счета» Web App (Web) и App / mobile web (Compact): сумма счёта, разбивка по подсчетам и быстрые действия со счётом.
 - Когда нет: одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; разбивка по категориям — Stacked bar widget (deprecated).
 - Правило выбора варианта:
-  - Type — по счёту: Main — основной (подсчета, «На выводе», действия), Trading — торговый («Перевести»), Mining — майнинг-счёт, всегда без действий
+  - Type — по счёту: Main — основной (подсчета, «На выводе», 4 действия в порядке §3.1: Пополнить · Обменять · Перевести · Вывести — на Compact все 4, как на Web; 06.12, E-048), Trading — торговый («Перевести»), Mining — майнинг-счёт, всегда без действий
   - Show info — по умолчанию Off (ⓘ — исключение, 04.12): заголовок счёта понятен без подсказки; в коде showInfo пока true — NM-16
   - Layout — по вьюпорту: Web на ширине Web (кнопки справа, подсчета полосой с отводом от суммы), Compact в App и mobile web (подсчета списком, действия сегментами снизу, у Trading — кнопка на всю ширину)
 - Не делаем: действия у Mining; подсчета у Trading и Mining; второй способ показать «Майнинг счет + Вывести» в этом виджете — для пула без кошелька это Stat strip
@@ -22,8 +22,8 @@
 - top — lead (header: label row · amount; changes) и buttons (action buttons · Перевести)
 - panel — list (connector · strip: accounts — строки и separator, pending — divider и «На выводе») и actions (action group)
 - transfer — кнопка «Перевести» (Compact · Trading)
-- Слои с токенами: `top`, `header`, `label row`, `label`, `icon/info`, `amount`, `decimals`, `changes`, `change · Изменение за день`, `caption`, `value`, `change · За все время`, `buttons`, `action buttons`, `button · Пополнить`, `button · Обменять`, `button · Вывести`, `button · Перевести`, `panel`, `list`, `line`, `dot`, `strip`, `accounts`, `row · Кошелек`, `separator · 1`, `row · Coinhold`, `icon/lock`, `badge`, `separator · 2`, `row · P2P`, `pending`, `row · На выводе`, `actions`, `action group`, `action · Пополнить`, `icon/plus`, `separator`, `action · Перевести`, `icon/exchange`, `action · Вывести`, `icon/send`, `transfer`, `button`.
-- Вложено: иконки ×36, `Button` ×30, `Badge` ×6, `Divider` ×6.
+- Слои с токенами: `top`, `header`, `label row`, `label`, `icon/info`, `amount`, `decimals`, `changes`, `change · Изменение за день`, `caption`, `value`, `change · За все время`, `buttons`, `action buttons`, `button · Пополнить`, `button · Обменять`, `button · Вывести`, `button · Перевести`, `panel`, `list`, `line`, `dot`, `strip`, `accounts`, `row · Кошелек`, `separator · 1`, `row · Coinhold`, `icon/lock`, `badge`, `separator · 2`, `row · P2P`, `pending`, `row · На выводе`, `actions`, `action group`, `action · Пополнить`, `icon/plus`, `separator`, `action · Обменять`, `icon/refresh`, `action · Перевести`, `icon/exchange`, `action · Вывести`, `icon/send`, `transfer`, `button`.
+- Вложено: иконки ×42, `Button` ×30, `Badge` ×6, `Divider` ×6.
 - Служебные слои (вариантов из 6): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -104,12 +104,14 @@
 - `row · На выводе`: интервал `space/8`.
 - `actions`: отступы `space/8`.
 - `action group`: радиус `radius/sm`.
-- `action · Пополнить`: заливка / цвет `action/primary/default`; отступы `space/12`, `space/8`.
+- `action · Пополнить`: заливка / цвет `action/primary/default`; отступы `space/12`, `space/2`, `space/8`.
 - `icon/plus`: высота `icon/size/lg`; ширина `icon/size/lg`.
 - `separator`: заливка / цвет `surface/level-2`.
-- `action · Перевести`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/8`.
+- `action · Обменять`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`, `space/8`.
+- `icon/refresh`: высота `icon/size/lg`; ширина `icon/size/lg`.
+- `action · Перевести`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`, `space/8`.
 - `icon/exchange`: высота `icon/size/lg`; ширина `icon/size/lg`.
-- `action · Вывести`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/8`.
+- `action · Вывести`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`, `space/8`.
 - `icon/send`: высота `icon/size/lg`; ширина `icon/size/lg`.
 - `transfer`: отступы `space/8`.
 - `button`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
@@ -130,7 +132,7 @@
 - Vue: `<DsAccountWidget>`; Flutter: `DsAccountWidget`.
 - Props: `type`: main | trading | mining; `layout`: compact | web; `amount`: string или слот; `decimals`: string или слот; `showInfo`: boolean = false; `showBadge`: boolean = true; `showChanges`: boolean = false; `showSubBalances`: boolean = true; `showPending`: boolean = true.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - RAW: `dot:w=6`, `dot:h=6`

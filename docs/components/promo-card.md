@@ -1,4 +1,4 @@
-# Promo card — контракт (2026-12-05)
+# Promo card — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -19,7 +19,7 @@
   - Show description — описание под заголовком; выключается, когда заголовок говорит всё.
   - Show action — действие, всегда одно; выключается, когда нажимается вся карточка.
   - Действие — Button S: в S — Link (ссылка), в M / L — Primary (Accent) или Secondary (Neutral); Show close — крестик Icon button Link S, по умолчанию On (промо закрывается пользователем); заголовок до 2 строк (S — до 3, 19.11, как промо сайдбара в продукте), описание до 3 (решение 2026-11-15).
-  - Show media — картинка справа снизу со свечением, фоном за текстом (абсолютный слой `media`), выходит за край и обрезается карточкой; колонку текста не сужает; только как дополнение к тексту.
+  - Show media — картинка справа снизу со свечением, фоном за текстом (абсолютный слой `media`), выходит за край и обрезается карточкой; колонку текста сужает резервом `media reserve` (виден только при Show media); без картинки текст — на всю ширину колонки (06.12, E-085 / E-096); только как дополнение к тексту.
   - Show badge — Badge S Accent («Новое») рядом с заголовком: новое предложение или раздел.
   - Закрывается пользователем и не возвращается в сессии.
   - Реферальное и партнёрское предложение без картинки — Suggest; ряд из нескольких промо-карточек не делаем (решение 2026-11-16).
@@ -27,7 +27,7 @@
 
 ## 3. Anatomy
 - Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `space/16`, M `space/24`, L `space/24` / `space/32`; мин. высота S 120 · M 178 · L 204.
-- `body` — ряд `column` + `close`; `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` фиксированной ширины (S 124 · M 230 · L 340), в узкой карточке — по ширине колонки (картинка — фон, текст не сужает; 19.11).
+- `body` — ряд `column` + `close`; `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12); при Show media = On справа от колонки — `media reserve` (S 26 · M 25 · L 125 + зазор `space/8`; виден только с Show media), в карточке по умолчанию текст прежний S 124 · M 230 · L 340 (было 19.11: `text` фиксированной ширины всегда — без картинки справа пусто, E-096).
 - `text` — `title row` (`title` + `badge`, зазор `space/8`; заголовок — до 2 строк по ширине `text` (S — до 3), дальше «…»; бейдж — следующим рядом) и `description` (`text/secondary`), зазор S `space/4`, M / L `space/8`; S — `type/label/sm` (12); M / L — заголовок `type/heading/md` (20, Medium), описание `type/body/md` (14).
 - `action` — вложенный Button S (`control/height/sm`).
 - `media` — абсолютный слой под содержимым: `glow` (эллипс: Accent — `action/primary/default`, Neutral — `surface/level-3`; размытие слоя 80 / 160) и `image` (плейсхолдер `surface/level-2`, в макете — заливка картинкой) — S 104 · M 172 · L 272.
@@ -114,7 +114,7 @@
 - Vue: `<DsPromoCard>`; Flutter: `DsPromoCard`.
 - Props: `size`: s | m | l; `tone`: neutral | accent; `align`: start | center; `title`: string или слот; `description`: string или слот; `showDescription`: boolean = true; `showAction`: boolean = true; `showMedia`: boolean = false; `showClose`: boolean = true; `showBadge`: boolean = false.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

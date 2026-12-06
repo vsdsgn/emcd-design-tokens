@@ -1,4 +1,4 @@
-# Segment — контракт (2026-12-05)
+# Segment — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -91,7 +91,7 @@
 - Props: `size`: s | m | l; `selected`: boolean; `tone`: neutral | accent; `label`: string или слот; `showLabel`: boolean = true; `icon`: boolean = false; `disabled`: boolean.
 - Состояния (Default, Hover, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 200 @label` числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

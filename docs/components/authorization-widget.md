@@ -1,4 +1,4 @@
-# Authorization widget — контракт · draft (2026-12-05)
+# Authorization widget — контракт · draft (2026-12-06)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -126,7 +126,7 @@
 - Props: `container`: card | panel | screen | bare; `step`: sign-in | registration | activation | reset-request | new-password | code | welcome; `switch`: tabs | none | link; `showProviders`: boolean = true; `showResend`: boolean = false; `showForgot`: boolean = true; `showPromoCode`: boolean = true; `showLegalNote`: boolean = true; `showSupportLink`: boolean = true; `showOrgID`: boolean = true; `showPaste`: boolean = true; `providers`: string или слот; `error`: boolean.
 - Состояния (Default, Error): `error` — props.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - MATRIX: 36 из 168

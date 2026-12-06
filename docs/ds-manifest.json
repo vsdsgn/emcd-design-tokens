@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "source": "Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)",
  "summary": {
   "pages": {
@@ -24,9 +24,9 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1975,
+  "variants": 1989,
   "incompleteMatrix": 29,
-  "propsNotBoundEverywhere": 23,
+  "propsNotBoundEverywhere": 24,
   "rawMinMax": 2,
   "withRawValues": 105,
   "withFocusRing": 25,
@@ -1668,7 +1668,7 @@
    "boards": [
     {
      "name": "Button — борда · шаблон v3",
-     "id": "2914:2657",
+     "id": "3203:2666",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -1733,6 +1733,12 @@
        "Pressed",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Type": "Primary",
+      "Tone": "Default",
+      "Size": "M",
+      "State": "Default"
      },
      "variants": 112,
      "full": 192,
@@ -1940,13 +1946,7 @@
        "sw:control/safe-margin"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Primary",
-      "Tone": "Default",
-      "Size": "M",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -4007,7 +4007,7 @@
    "boards": [
     {
      "name": "Date range field — борда · шаблон v3",
-     "id": "2929:8598",
+     "id": "3202:23033",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -4047,6 +4047,10 @@
      ],
      "inBoard": false,
      "axes": {
+      "Label position": [
+       "On border",
+       "Above"
+      ],
       "State": [
        "Default",
        "Focus",
@@ -4060,13 +4064,14 @@
       ]
      },
      "defaultVariant": {
+      "Label position": "On border",
       "State": "Default"
      },
-     "variants": 9,
-     "full": 9,
+     "variants": 18,
+     "full": 18,
      "props": [],
      "nested": {
-      "Input": 9
+      "Input": 18
      },
      "minmax": [
       "minw=160 size/field/min"
@@ -4078,7 +4083,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 9,
+     "rawCount": 18,
      "raw": [
       "(root):w=320"
      ],
@@ -5100,7 +5105,7 @@
    "boards": [
     {
      "name": "Page header — борда · шаблон v3",
-     "id": "2375:35128",
+     "id": "3202:18120",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -5145,10 +5150,18 @@
       "Size": [
        "Large",
        "Compact"
+      ],
+      "Content": [
+       "Title",
+       "Tabs only"
       ]
      },
-     "variants": 2,
-     "full": 2,
+     "defaultVariant": {
+      "Size": "Large",
+      "Content": "Title"
+     },
+     "variants": 4,
+     "full": 4,
      "props": [
       {
        "name": "Title",
@@ -5178,7 +5191,7 @@
        "name": "Show actions",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 2
+       "bound": 4
       },
       {
        "name": "Show tabs",
@@ -5189,19 +5202,19 @@
       {
        "name": "Actions",
        "type": "SLOT",
-       "bound": 2
+       "bound": 4
       },
       {
        "name": "Tabs",
        "type": "SLOT",
-       "bound": 2
+       "bound": 4
       }
      ],
      "nested": {
       "Breadcrumbs": 2,
-      "Button": 2,
-      "Tabs": 2,
-      "Icon button": 1
+      "Button": 3,
+      "Tabs": 4,
+      "Icon button": 2
      },
      "minmax": [],
      "layers": {
@@ -5211,18 +5224,21 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 2,
+     "rawCount": 5,
      "raw": [
       "(root):w=1120",
-      "(root):w=375"
+      "(root):w=375",
+      "(root):h=80"
      ],
      "tokens": {
       "(root)": [
        "gap:space/12",
        "gap:space/16",
+       "gap:space/24",
        "p:control/padding-x/lg",
        "p:space/4",
-       "p:space/8"
+       "p:space/8",
+       "s:border/subtle"
       ],
       "breadcrumbs": [
        "gap:space/8"
@@ -5252,7 +5268,9 @@
       ],
       "Actions": [
        "gap2:space/8",
-       "gap:space/8"
+       "gap:space/8",
+       "p:space/24",
+       "p:space/6"
       ],
       "Button": [
        "f:action/primary/default",
@@ -5261,11 +5279,13 @@
        "h:control/height/md",
        "minw:size/button/min",
        "p:space/12",
-       "r:radius/control"
+       "r:radius/control",
+       "r:radius/xs"
       ],
       "Tabs": [
        "gap:space/16",
        "gap:space/24",
+       "gap:space/32",
        "s:border/subtle",
        "sw:border/width/default"
       ],
@@ -5277,10 +5297,7 @@
        "w:control/height/md"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "Large"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -8981,7 +8998,7 @@
    "boards": [
     {
      "name": "Promo card — борда · шаблон v3",
-     "id": "2897:2316",
+     "id": "3202:26820",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -17600,7 +17617,7 @@
    "boards": [
     {
      "name": "Account widget — борда · шаблон v3",
-     "id": "3123:19993",
+     "id": "3202:7692",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -17704,7 +17721,7 @@
       }
      ],
      "nested": {
-      "(icons)": 36,
+      "(icons)": 42,
       "Button": 30,
       "Badge": 6,
       "Divider": 6
@@ -17927,6 +17944,7 @@
       "action · Пополнить": [
        "f:action/primary/default",
        "p:space/12",
+       "p:space/2",
        "p:space/8"
       ],
       "icon/plus": [
@@ -17936,9 +17954,20 @@
       "separator": [
        "f:surface/level-2"
       ],
+      "action · Обменять": [
+       "f:surface/level-3",
+       "p:space/12",
+       "p:space/2",
+       "p:space/8"
+      ],
+      "icon/refresh": [
+       "h:icon/size/lg",
+       "w:icon/size/lg"
+      ],
       "action · Перевести": [
        "f:surface/level-3",
        "p:space/12",
+       "p:space/2",
        "p:space/8"
       ],
       "icon/exchange": [
@@ -17948,6 +17977,7 @@
       "action · Вывести": [
        "f:surface/level-3",
        "p:space/12",
+       "p:space/2",
        "p:space/8"
       ],
       "icon/send": [
@@ -19652,7 +19682,7 @@
    "boards": [
     {
      "name": "Fleet summary — борда · шаблон v3",
-     "id": "3005:973",
+     "id": "3201:1571",
      "v3": true,
      "sections": [
       "01 · Когда применять",
@@ -19693,18 +19723,23 @@
        "Statuses",
        "Capacity",
        "Hashrate"
+      ],
+      "Layout": [
+       "Row",
+       "Stack"
       ]
      },
      "defaultVariant": {
-      "Type": "Statuses"
+      "Type": "Statuses",
+      "Layout": "Row"
      },
-     "variants": 3,
-     "full": 3,
+     "variants": 6,
+     "full": 6,
      "props": [],
      "nested": {
-      "Status bar": 2,
-      "Marker": 2,
-      "(icons)": 2
+      "Status bar": 4,
+      "Marker": 4,
+      "(icons)": 4
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -19716,10 +19751,11 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 4,
+     "rawCount": 8,
      "raw": [
       "(root):w=540",
-      "track:h=16"
+      "track:h=16",
+      "(root):w=343"
      ],
      "tokens": {
       "(root)": [

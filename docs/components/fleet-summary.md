@@ -1,4 +1,4 @@
-# Fleet summary — контракт · draft (2026-12-05)
+# Fleet summary — контракт · draft (2026-12-06)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -14,6 +14,7 @@
 - Когда нет: числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Stat card Tone / Status summary.
 - Правило выбора варианта:
   - Type — по содержанию: Statuses — устройства по статусам, Capacity — мощность, Hashrate — хешрейт и воркеры (3 статуса: Активные / Нестабильные / Отключенные, без «Выкл»)
+  - Layout — по ширине: Row — по умолчанию, Web (три метрики в ряд, ≥ 540); Stack — Compact 343 (метрики столбиком, подпись над числом, подписи целиком; 06.12, E-029)
 - Не делаем: Gauge; второй способ показать хешрейт с воркерами (в основном майнинге — Stat card Tone / строки App)
 
 ## 3. Anatomy
@@ -21,8 +22,8 @@
 - metrics (metric ×3: label · value — value · unit)
 - status bar (Status bar) или capacity bar (caption · track — used · legend)
 - Слои с токенами: `metrics`, `metric`, `label`, `value`, `status bar`, `unit`, `capacity bar`, `caption`, `track`, `used`, `legend`, `item · Используемая`, `marker`, `icon/info-tooltip`, `item · Остаток`, `title`.
-- Вложено: `Status bar` ×2, `Marker` ×2, иконки ×2.
-- Служебные слои (вариантов из 3): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Status bar` ×4, `Marker` ×4, иконки ×4.
+- Служебные слои (вариантов из 6): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Оси State нет.
@@ -33,8 +34,9 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Type | Statuses · Capacity · Hashrate | Statuses |
+| Layout | Row · Stack | Row |
 
-Матрица полная: 3 вариантов.
+Матрица полная: 6 вариантов.
 
 ## 6. Content / slots
 - Title, Label и Caption — одна строка, «…» (03.12)
@@ -69,13 +71,13 @@
 - `item · Остаток`: интервал `space/6`; maxw `size/legend-item/max`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 4 (напр. `(root):w=540`, `track:h=16`).
+- Значений без переменной: 8 (напр. `(root):w=540`, `track:h=16`, `(root):w=343`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Fleet summary`, вариантов 3 из 3; оси: Type.
+- Набор `Fleet summary`, вариантов 6 из 6; оси: Type, Layout.
 - Борда: «Fleet summary — борда · шаблон v3», разделов 11.
 - Описание: 1184 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
 
@@ -83,9 +85,9 @@
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsFleetSummary>`; Flutter: `DsFleetSummary`.
-- Props: `type`: statuses | capacity | hashrate.
+- Props: `type`: statuses | capacity | hashrate; `layout`: row | stack.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:

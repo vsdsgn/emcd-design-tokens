@@ -1,4 +1,4 @@
-# Sidebar — контракт (2026-12-05)
+# Sidebar — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -136,7 +136,7 @@
 - Props: `collapsed`: boolean; `layout`: sidebar | fullscreen | full; `header`: string или слот; `nav`: string или слот; `footer`: string или слот; `promo`: boolean = true.
 - Layout=Full (код 02.12): `layout="full"` — `SidebarFull`: панель 250 / 238, шапка (`showPlatform` / `onPlatform` — чип платформы, `logo`, `language` / `onLanguage`), `balance` { label, currency, value, cents, hideLabel, onHide }, `hotkeys` [{ icon, label, onClick }] — круглые кнопки 40, `items` и `secondaryItems` → `SidebarNavItem` (служебный `_Sidebar nav item`: `label`, `icon` — `nav-*`, `selected`, `lock`, `badge`, `badgeTone` neutral | accent, `href` / `onClick`), `promo` (узел), `account` { name, link, onClick }. Layout=Fullscreen в коде пока нет.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — высота 800 корня — числом (образец).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

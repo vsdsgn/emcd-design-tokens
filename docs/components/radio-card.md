@@ -1,4 +1,4 @@
-# Radio card — контракт (2026-12-05)
+# Radio card — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -105,7 +105,7 @@
 - Props: `status`: boolean; `label`: string или слот; `details`: string или слот; `showDetails`: boolean = true; `disabled`: boolean.
 - Состояния (Default, Hover, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

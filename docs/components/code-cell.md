@@ -1,4 +1,4 @@
-# Code cell — контракт (2026-12-05)
+# Code cell — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -90,7 +90,7 @@
 - Props: `size`: m | l; `digit`: string или слот; `empty`: boolean; `error`: boolean; `success`: boolean; `disabled`: boolean.
 - Состояния (Empty, Focus, Filled, Error, Success, Disabled): Focus — из платформы, не props; Filled — из значения или внутреннее, не props; `empty`, `error`, `success`, `disabled` — props.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

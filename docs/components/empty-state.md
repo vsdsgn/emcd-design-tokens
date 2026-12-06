@@ -1,4 +1,4 @@
-# Empty state — контракт (2026-12-05)
+# Empty state — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -104,7 +104,7 @@
 - Props: `size`: s | m | l; `layout`: horizontal | vertical; `title`: string или слот; `text`: string или слот; `showText`: boolean = true; `showIllustration`: boolean = true; `showActions`: boolean = true; `illustration`: string или слот; `actions`: string или слот; `dashedBackground`: boolean = false.
 - Код (02.12): `EmptyState` — `size` s | m | l, `layout` vertical | horizontal (M, L), `title`, `text` + `showText`, `illustration` — слот «media (заменить)» (без него — заглушка `surface/disabled` того же размера; `showIllustration=false` — без слота), `actions` + `showActions`, `dashed` (Dashed background), `titleLevel`.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня числом (560 / 320 / 280 / 720 / 520).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

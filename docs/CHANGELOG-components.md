@@ -2,6 +2,15 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-06 — находки адаптации: Button FILL, Promo card без медиа, Date range field Label position, Page header Tabs only, Fleet summary Stack, Account widget 4 действия
+- **Figma · Button** (`218:16966`, 112 вар.): `label` HUG (WIDTH_AND_HEIGHT) + `maxWidth` 288, ENDING / 1 строка — в кнопке на всю ширину иконка и подпись парой по центру (legacy `baseButton`); умолчания свойств не менялись. Код — без изменений (уже `justify-content: center`).
+- **Figma · Promo card** (`1662:1174`): `text` FILL, `title` без `maxWidth`; новый слой `media reserve` в `body` (видимость = Show media; S 26 · M 25 · L 125, Center 0.01) — без медиа текст на всю ширину. Код — уже так (`--text-w` только с `--media`).
+- **Figma · Date range field** (`1611:115`): ось Label position On border (умолчание) | Above — 9 новых вариантов, вложенный Input Label position=Above.
+- **Figma · Page header** (`67:410`): ось Content Title (умолчание) | Tabs only — 2 новых варианта (Large 1120×80: слот Tabs с Tabs Page + слот Actions с Button Link M, линия `border/subtle`; Compact 375: Tabs M + Icon button M); слоты привязаны к прежним свойствам Tabs / Actions, Show tabs в Tabs only не действует (`partial-bound.mjs`).
+- **Figma · Fleet summary** (`2774:1053`): ось Layout Row (умолчание) | Stack — 3 новых варианта 343, метрики столбиком.
+- **Figma · Account widget** (`2741:2791`): «action · Обменять» (`icon/refresh`) вторым в `action group` всех 6 вариантов, виден у Main; Main Compact — поля сегментов `space/2` (подписи целиком на 343).
+- Борды v3 пересобраны (6), манифест — дельта, контракты — `npm run contracts`.
+
 ## 2026-12-03 — Stat strip: Layout Row · Stack · Hero и шапка; Stacked bar widget → deprecated; Modal: прокрутка Body (решения 03.12)
 - **Figma · Stat strip** (набор `3032:545`; прежний компонент `2771:9037` стал вариантом Layout=Row — узел прежний, экземпляры не отвязались): ось Layout — Row (прежний вид) · Stack (1:1 основной майнинг mobile web 127811:87013: столбиком, итог последним за Divider Horizontal, Label/MD, зазоры 12 · 4, поля 20, radius/container, 343) · Hero (1:1 App 112802:82270: крупное значение Label/SM + Display/MD по центру, Divider Horizontal, ячейки stat 3 | stat 4 через Divider Vertical, Label/SM tertiary + Label/MD Bold). Новые свойства: Show header (Off), Title («Доход»), слот Header trailing (по умолчанию — селектор Button Tertiary S + chevron-down, бывший Select compact). Один скелет слоёв (30 путей) во всех 3 вариантах, свойства 3 / 3.
 - **Figma · Stacked bar widget** (`2736:1037`): имя «Stacked bar widget · deprecated», описание с DEPRECATED и рецептом замены (patterns §7.10); не удалён.

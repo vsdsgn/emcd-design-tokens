@@ -1,4 +1,4 @@
-# Sheet — контракт (2026-12-05)
+# Sheet — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -108,7 +108,7 @@
 - `dismissible` (05.12, E-111, добавлено; по умолчанию `true`): `false` — Escape, тап по затемнению и свайп не закрывают (шторка возвращается). Свайп вниз (E-113) — за грабер или шапку (`touch-action: none`), Body прокручивается сам; порог — 25 % высоты (≤ 120) или быстрый рывок.
 - CSS (05.12): высота до 90 % (`dvh`), прокручивается только `.emcd-sheet__body` — шапка и Footer на месте (E-121); выезд — `--motion-duration-overlay` (200 Web / 320 App) и `--motion-easing-enter` вместо 240 мс (E-123).
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 375 — числом (max — `size/sheet/max`).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

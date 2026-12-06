@@ -1,4 +1,4 @@
-# Legend item — контракт (2026-12-05)
+# Legend item — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -108,7 +108,7 @@
 - Состояния (Default, Hover, Skeleton): Focus, Hover — из платформы, не props; `skeleton` — props.
 - Маркер по умолчанию — `marker="bar"` (01.12, Marker Shape=Bar); `tone` — статусный маркер (легенда Chart gauge).
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 96).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

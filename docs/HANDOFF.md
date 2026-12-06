@@ -53,6 +53,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 06.12 — находки адаптации в компонентах (E-029, E-048, E-056, E-083/E-101/E-105, E-085/E-096, E-104, E-109)
+- Начало пакета Figma — 06.12 ≈ 00:00 (откат — Version history).
+- Button: `label` HUG + `maxWidth` 288 — в FILL иконка и подпись по центру (legacy `baseButton`). Promo card: `text` FILL + `media reserve` (только Show media). Date range field: ось Label position (18 вар.). Page header: ось Content Title | Tabs only (Large 80). Fleet summary: ось Layout Row | Stack. Account widget Main: «Обменять» 2-м, Compact — 4 сегмента.
+- Борды пересобраны генератором v3: Button 3203:2666, Promo card 3202:26820, Date range field 3202:23033, Page header 3202:18120, Fleet summary 3201:1571, Account widget 3202:7692; манифест — дельта (6 страниц).
+- Образцы: §3.1, §7.3, §7.15 обновлены; правило фильтров Compact — patterns §3.5 (E-109). **Ждёт Publish Components** (Стефан).
+
 ## 05.12 — внешний аудит: Figma Tab bar и доки (E-114 Figma, E-116…E-120, E-122)
 - Tab bar (2681:1078): свойство Show action, Off по умолчанию (D4), слоты Fill; pool App = On в `Layout / Compact` App · Root / Root · Tabs. Борда пересобрана (3191:1626), манифест — дельта. **Ждёт Publish Components** (Стефан).
 - Доки: patterns п. 14 (`layout/gutter`, шкала `surface/padding/*`), card / sheet / modal / tabs / tab — через `contract-data.mjs`.

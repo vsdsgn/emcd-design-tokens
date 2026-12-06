@@ -1,4 +1,4 @@
-# Select compact · deprecated — контракт (2026-12-05)
+# Select compact · deprecated — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -105,7 +105,7 @@
 - Props: `size`: s | m | l; `text`: string или слот; `showLeading`: boolean = true; `leading`: string или слот; `disabled`: boolean.
 - Состояния (Default, Hover, Open, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; Open — из значения или внутреннее, не props; `disabled` — props.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (text 122).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

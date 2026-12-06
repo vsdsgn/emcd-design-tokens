@@ -1,4 +1,4 @@
-# Page header — контракт (2026-12-05)
+# Page header — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -18,6 +18,7 @@
   - Show tabs: On — табы разделов; в слоте Tabs — Tabs того же размера, что шапка (M / L); табы — последним элементом, контент сразу под ними.
   - Show subtitle: подзаголовок — сводка одной строкой, не описание раздела.
   - Compact: Show actions по умолчанию On (свойство общее для Size); на корневых экранах App действия — в Top bar, в экземпляре Show actions = Off.
+  - Content (06.12, E-056, D2): Title — по умолчанию (заголовок, подзаголовок, табы под ним по Show tabs); Tabs only — раздел, где Tabs раздела стоят вместо заголовка (Web App: Дашборд · Воркеры · История…, прод 170438:60069): Tabs + действие справа (Button Link M «Подключить»), линия `border/subtle` под всей шапкой; Large — высота 80 (D2), Tabs Size=Page, низ по линии; Compact — Tabs M + Icon button M. Заголовок, подзаголовок и крошки в Tabs only не выводятся (свойства действуют в Title); Show tabs не действует — вкладки и есть содержимое.
 - Не делаем: breadcrumbs на корневых страницах; больше двух действий; Tabs другого размера, чем шапка, или не последним элементом; описание раздела в подзаголовке.
 
 ## 3. Anatomy
@@ -27,8 +28,8 @@
 - `title` — `font/family/display`, bold, `text/primary`: Large `type/heading/xl`, Compact `type/heading/lg`.
 - `subtitle` — `type/body/md`, `text/secondary`.
 - Слот Tabs — Tabs, линия `border/subtle`, зазоры `space/16` / `space/24`.
-- Вложено: `Breadcrumbs` ×2, `Button` ×2, `Tabs` ×2, `Icon button` ×1.
-- Служебные слои (вариантов из 2): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Breadcrumbs` ×2, `Button` ×3, `Tabs` ×4, `Icon button` ×2.
+- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент; интерактивны вложенные Breadcrumbs, Button, Tabs.
@@ -41,21 +42,22 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Size | Large · Compact | Large |
+| Content | Title · Tabs only | Title |
 
-Матрица полная: 2 вариантов.
+Матрица полная: 4 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Title | текст | «Воркеры» | 2 из 2 |
-| Subtitle | текст | «12 активных из 14 · хешрейт 1.42 PH/s» | 2 из 2 |
-| Show subtitle | булево | вкл | 2 из 2 |
-| Breadcrumbs | булево | выкл | 2 из 2 |
-| Show actions | булево | вкл | 2 из 2 |
-| Show tabs | булево | выкл | 2 из 2 |
-| Actions | слот | — | 2 из 2 |
-| Tabs | слот | — | 2 из 2 |
+| Title | текст | «Воркеры» | 2 из 4 · так задумано: Content=Tabs only (06.12, E-056): заголовка нет — Tabs раздела вместо заголовка (D2, прод 80) |
+| Subtitle | текст | «12 активных из 14 · хешрейт 1.42 PH/s» | 2 из 4 · так задумано: Content=Tabs only: подзаголовка нет |
+| Show subtitle | булево | вкл | 2 из 4 · так задумано: Content=Tabs only: подзаголовка нет |
+| Breadcrumbs | булево | выкл | 2 из 4 · так задумано: Content=Tabs only: крошек нет (верхний уровень раздела) |
+| Show actions | булево | вкл | 4 из 4 |
+| Show tabs | булево | выкл | 2 из 4 · так задумано: Content=Tabs only (06.12, E-056): вкладки — само содержимое шапки, слот Tabs показан всегда; свойство действует в Content=Title |
+| Actions | слот | — | 4 из 4 |
+| Tabs | слот | — | 4 из 4 |
 
 - Title, Subtitle — текст; Show subtitle, Show actions — по умолчанию On; Breadcrumbs, Show tabs — Off.
 - Actions, Tabs — слоты; текст стенда в содержимое слотов не попадает.
@@ -79,24 +81,24 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Breadcrumbs, Button, Tabs.
 
 ## 10. Tokens
-- `корень`: интервал `space/12`, `space/16`; отступы `control/padding-x/lg`, `space/4`, `space/8`.
+- `корень`: интервал `space/12`, `space/16`, `space/24`; отступы `control/padding-x/lg`, `space/4`, `space/8`; обводка `border/subtle`.
 - `breadcrumbs`: интервал `space/8`.
 - `title row`: интервал `space/16`.
 - `text`: интервал `space/4`; мин. ширина `size/page-header/text-min`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`, `type/heading/xl`.
 - `subtitle`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
-- `Actions`: gap2 `space/8`; интервал `space/8`.
-- `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
-- `Tabs`: интервал `space/16`, `space/24`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `Actions`: gap2 `space/8`; интервал `space/8`; отступы `space/24`, `space/6`.
+- `Button`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`, `radius/xs`.
+- `Tabs`: интервал `space/16`, `space/24`, `space/32`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `Icon button`: заливка / цвет `action/primary/default`; интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
-- Значений без переменной: 2 (напр. `(root):w=1120`, `(root):w=375`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 5 (напр. `(root):w=1120`, `(root):w=375`, `(root):h=80`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Large — Web (Large+); Compact — App и мобильный веб, под Top bar на корневых экранах.
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Page header`, вариантов 2 из 2; оси: Size.
+- Набор `Page header`, вариантов 4 из 4; оси: Size, Content.
 - Борда: «Page header — борда · шаблон v3», разделов 11.
 - Описание: 1235 знаков, разделы: Status: Level: Шапка страницы: Size: Правила: A11y: Когда использовать: Поиск: Legacy: Compact (01.
 
@@ -104,11 +106,11 @@
 Код в репо: React `packages/react/src/index.js` (`PageHeader`), Vue `packages/vue/src/DsPageHeader.vue`, CSS `claude-ds/components/PageHeader/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsPageHeader>`; Flutter: `DsPageHeader`.
-- Props: `size`: large | compact; `title`: string или слот; `subtitle`: string или слот; `showSubtitle`: boolean = true; `breadcrumbs`: boolean = false; `showActions`: boolean = true; `showTabs`: boolean = false; `actions`: string или слот; `tabs`: string или слот.
+- Props: `size`: large | compact; `content`: title | tabs-only; `title`: string или слот; `subtitle`: string или слот; `showSubtitle`: boolean = true; `breadcrumbs`: boolean = false; `showActions`: boolean = true; `showTabs`: boolean = false; `actions`: string или слот; `tabs`: string или слот.
 - `breadcrumbs`, `actions`, `tabs` — слоты; булевы Figma (Breadcrumbs, Show actions, Show tabs) в коде — наличие слота, `showActions` / `showTabs` / `showSubtitle` по умолчанию — есть ли содержимое; крошки оборачиваются в `nav` (`breadcrumbsLabel`, по умолчанию «Хлебные крошки»).
 - `level` — уровень заголовка 1–3 (по умолчанию `h1`). Фильтры и сортировка экрана (Select, Segmented) — не Actions: остаются в меню экрана рядом с шапкой.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня числом (1120 / 375).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

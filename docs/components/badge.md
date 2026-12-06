@@ -1,4 +1,4 @@
-# Badge — контракт (2026-12-05)
+# Badge — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -90,7 +90,7 @@
 - Props: `size`: xs | s | m | l; `tone`: neutral | accent | success | warning | danger; `style`: subtle | solid; `content`: text | number; `label`: string или слот; `icon`: boolean = false; `value`: string или слот; `skeleton`: boolean.
 - Состояния (Skeleton, Default): `skeleton` — props.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 112 @label` числом (корень — `size/badge/max`).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

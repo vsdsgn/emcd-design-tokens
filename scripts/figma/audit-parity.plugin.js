@@ -50,7 +50,7 @@ const rep = {}; const add = (k, msg) => { (rep[k] = rep[k] || new Set()).add(msg
 const paintCount = (v) => { let bound = 0, raw = 0; walk(v, false, n => { if (SKIP.test(n.name) || n.visible === false || n.type === 'TEXT') return; for (const kk of ['fills', 'strokes']) if (Array.isArray(n[kk])) for (const p of n[kk]) if (p.visible !== false && p.type === 'SOLID') { if (p.boundVariables && p.boundVariables.color) bound++; else raw++; } }); return { bound, raw }; };
 // Записанные исключения docs/exceptions.md: min / max корня числом (набор → значения, например { Counter: ['maxWidth=40'] }). Сейчас — 7 наборов, чьи токены size/* заведены 13.11 и ждут Publish Foundations (после привязки bind-sizes-extra строки убрать).
 // 03.12: свойство привязано не во всех вариантах по замыслу — как scripts/partial-bound.mjs
-const PARTIAL_OK = { 'Sparkline': ['End point'] };
+const PARTIAL_OK = { 'Sparkline': ['End point'], 'Page header': ['Show tabs'] }; // Page header Content=Tabs only — E-056, scripts/partial-bound.mjs
 const MINMAX_OK = {}; // с 2026-11-13 пуст: size/* опубликованы и привязаны
 const okName = n => n.replace(/ · пилот$/, '');
 const bySet = {};

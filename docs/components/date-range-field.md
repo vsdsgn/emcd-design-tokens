@@ -1,4 +1,4 @@
-# Date range field — контракт (2026-12-05)
+# Date range field — контракт (2026-12-06)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -16,14 +16,15 @@
   - Ограничение периода показывается в подсказке до выбора, ошибка — после; одновременно — одно сообщение.
   - Формат даты — по локали (дд.мм.гг в ru); стрелка между датами направленная; ввод с клавиатуры допустим.
   - База — Input Size=M, Label position=On border; длинная подпись — Label position=Above. Ширина не меньше `size/field/min` (160).
+  - Label position (06.12, E-104; как у Input): On border — по умолчанию (как Input); Above — в форме, где остальные поля Above (§0 п.12, выгрузка §7.15): подпись полей одной формы — одного вида. Вариант — вложенный Input с той же осью.
 - Не делаем: ограничение периода только в тексте ошибки; дефис или другой ненаправленный разделитель между датами.
 
 ## 3. Anatomy
 - Корень — экземпляр Input (Size=M, Label position=On border), min-width `size/field/min`: подпись на рамке (`notch text` в `_Field base`, одна строка ≤ 240), значение, подсказка / ошибка под полем.
 - Справа — иконка `icon/calendar` в слоте Trailing.
 - Своих служебных слоёв нет: кольцо фокуса, зона нажатия и безопасное поле — из Input.
-- Вложено: `Input` ×9.
-- Служебные слои (вариантов из 9): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Input` ×18.
+- Служебные слои (вариантов из 18): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): Поле ввода: состояние — цветом рамки и сообщения; Hover — обводка `control/border/hover` + слой; Disabled — токены `*/disabled`; Skeleton — загрузка (всё из Input).
@@ -39,9 +40,10 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
+| Label position | On border · Above | On border |
 | State | Default · Focus · Filled · Error · Disabled · Hover · Skeleton · Read-only · Loading | Default |
 
-Матрица полная: 9 вариантов.
+Матрица полная: 18 вариантов.
 
 - Своих свойств у набора нет: подпись, значение и подсказка — свойства слоя `Field` во вложенном Input.
 
@@ -71,14 +73,14 @@
 - `корень`: мин. ширина `size/field/min`.
 - `field`: мин. ширина `size/field/min`.
 - Min / max корня: minWidth 160 size/field/min.
-- Значений без переменной: 9 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 18 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — только с указателем (Web); на касании Hover нет.
 
 ## 12. Figma projection
-- Набор `Date range field`, вариантов 9 из 9; оси: State.
+- Набор `Date range field`, вариантов 18 из 18; оси: Label position, State.
 - Борда: «Date range field — борда · шаблон v3», разделов 12.
 - Описание: 1174 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Read-only —
 
@@ -86,10 +88,10 @@
 Код в репо: React `packages/react/src/index.js` (`DateRangeField`), Vue `packages/vue/src/DsDateRangeField.vue`, CSS `claude-ds/components/DateRangeField/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsDateRangeField>`; Flutter: `DsDateRangeField`.
-- Props: `error`: boolean; `disabled`: boolean; `skeleton`: boolean; `readonly`: boolean; `loading`: boolean.
+- Props: `labelPosition`: on-border | above; `error`: boolean; `disabled`: boolean; `skeleton`: boolean; `readonly`: boolean; `loading`: boolean.
 - Состояния (Default, Focus, Filled, Error, Disabled, Hover, Skeleton, Read-only, Loading): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `skeleton`, `readonly`, `loading` — props.
 
-## 14. Acceptance (2026-12-05)
+## 14. Acceptance (2026-12-06)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).
