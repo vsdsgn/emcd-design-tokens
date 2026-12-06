@@ -1,7 +1,7 @@
 ## 06.12 — после волны находок адаптации (ждёт Стефана)
 - **Publish Components:** Button (подпись HUG, E-083), Promo card (`media reserve`, E-096), Date range field (Label position, E-104), Page header (Content=Tabs only, E-056), Fleet summary (Layout Stack, E-029), Account widget (4 действия Compact, E-048). После Publish — `Layout / Web` Section: Page header → Content=Tabs only (D2 80).
 - **Код (паритет, аддитивно):** нет props `content` (Page header), `labelPosition` (Date range field), `layout="stack"` (Fleet summary), 4-го действия «Обменять» в Account widget compact — `npm run defaults` показывает как «пропущено»; по L-081 — только новые props со старым умолчанием.
-- **Открыто:** E-022 (Promo card — пустой низ от min-height), E-127 (Status bar — `value` легенды без предела), E-128 (узел lint-lite ≠ файл), E-129 (Date range field: Input M или L).
+- **Открыто:** E-022 (Promo card — пустой низ от min-height), E-136 (Status bar — `value` легенды без предела), E-137 (узел lint-lite ≠ файл), E-138 (Date range field: Input M или L).
 
 ## Решения 04.12 (вечер) — мобильные флоу, каркасы P4
 - **Флоу на мобильном — экран, не Sheet (Стефан).** Вывод, пополнение, перевод, подключение, мастер, форма из нескольких полей — отдельный экран (Inner, Top bar «назад», главная кнопка внизу). Sheet — аналог веб-дропдаунов и мелких функций: выбор значения, фильтры, меню действий, сортировка, короткое подтверждение. E-018: §3.7 на Compact — экран.
