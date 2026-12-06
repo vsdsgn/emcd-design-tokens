@@ -8,7 +8,7 @@ const props = defineProps({
   title: String,
   subtitle: String,
   showSubtitle: { type: Boolean, default: undefined }, // по умолчанию — есть ли subtitle
-  showTitle: { type: Boolean, default: true },     // 05.12 (E-056, только добавлено): false — «только Tabs» (Tabs раздела вместо заголовка), заголовок — только для скринридера
+  content: { type: String, default: 'title' },     // 06.12 (E-132, = Figma Content, только добавлено): title — прежний вид | tabs-only — Tabs раздела вместо заголовка в одну строку с действиями, заголовок — только для скринридера
   breadcrumbs: Array,                              // [{ label, href }] — DsBreadcrumbs (последний — текущая страница); иначе слот breadcrumbs
   breadcrumbsLabel: { type: String, default: 'Хлебные крошки' },
   showActions: { type: Boolean, default: undefined },  // по умолчанию — есть ли слот actions
@@ -21,10 +21,12 @@ const hasActions = computed(() => (props.showActions ?? true) && !!slots.actions
 const hasTabs = computed(() => (props.showTabs ?? true) && !!slots.tabs);
 </script>
 <template>
-  <header v-if="!showTitle" :class="['emcd-page-header', size === 'compact' && 'emcd-page-header--compact', 'emcd-page-header--tabs-only']">
+  <header v-if="content === 'tabs-only'" :class="['emcd-page-header', size === 'compact' && 'emcd-page-header--compact', 'emcd-page-header--tabs-only']">
     <component :is="tag" v-if="title != null || $slots.title" class="emcd-page-header__title emcd-page-header__title--hidden"><slot name="title">{{ title }}</slot></component>
-    <div v-if="hasActions" class="emcd-page-header__row"><div class="emcd-page-header__actions"><slot name="actions" /></div></div>
-    <div v-if="hasTabs" class="emcd-page-header__tabs"><slot name="tabs" /></div>
+    <div class="emcd-page-header__row">
+      <div v-if="$slots.tabs" class="emcd-page-header__tabs"><slot name="tabs" /></div>
+      <div v-if="hasActions" class="emcd-page-header__actions"><slot name="actions" /></div>
+    </div>
   </header>
   <header v-else :class="['emcd-page-header', size === 'compact' && 'emcd-page-header--compact']">
     <DsBreadcrumbs v-if="breadcrumbs" class="emcd-page-header__breadcrumbs" :items="breadcrumbs" :label="breadcrumbsLabel" />

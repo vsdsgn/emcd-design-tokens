@@ -9,11 +9,8 @@
 .emcd-fleet__value { display: inline-flex; align-items: baseline; gap: var(--space-4, 4px); color: var(--text-primary); white-space: nowrap;
   font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
 .emcd-fleet__unit { color: var(--text-tertiary); }
-/* 05.12 (E-029): layout=stack — метрики столбиком (Compact): подпись слева одной строкой, число справа */
-.emcd-fleet--stack .emcd-fleet__metrics { flex-direction: column; gap: var(--space-12, 12px); }
-.emcd-fleet--stack .emcd-fleet__metric { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--space-16, 16px); }
-.emcd-fleet--stack .emcd-fleet__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.emcd-fleet--stack .emcd-fleet__value { flex: none; }
+/* layout=stack (05.12 E-029; 06.12 E-131 — по Figma Layout=Stack, Compact 343): метрики столбиком через 16, в метрике подпись над числом через 8 (как Row), подписи целиком */
+.emcd-fleet--stack .emcd-fleet__metrics { flex-direction: column; gap: var(--space-16, 16px); }
 /* 03.12 — только добавлено: заголовок (Label/LG text/primary) и Type Hashrate (WL B2B, зазор карточки space/20) */
 .emcd-fleet__title { margin: 0; color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-fleet[data-type="hashrate"] { gap: var(--space-20, 20px); }

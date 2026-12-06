@@ -8,7 +8,7 @@ import DsLegendSwatch from './DsLegendSwatch.vue';
 import DsIcon from './DsIcon.vue';
 const props = defineProps({
   type: { type: String, default: 'statuses' }, // statuses | capacity | hashrate
-  layout: { type: String, default: 'row' },    // 05.12 (E-029, только добавлено): row — прежний вид | stack — метрики столбиком (Compact)
+  layout: { type: String, default: 'row' },    // 05.12 (E-029, только добавлено): row — прежний вид | stack — метрики столбиком (Compact), подпись над числом (E-131)
   title: String,
   metrics: { type: Array, default: () => [] },
   caption: String,

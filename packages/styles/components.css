@@ -635,9 +635,13 @@
 .emcd-page-header__subtitle { margin: 0; font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); }
 .emcd-page-header__actions { display: flex; flex: none; align-items: center; gap: var(--space-8, 8px); }
 .emcd-page-header__tabs { min-width: 0; margin-top: calc(var(--_tabs-gap) - var(--_gap)); }
-/* 05.12 (E-056): только Tabs (showTitle=false) — Tabs раздела вместо заголовка; заголовок — только для скринридера */
+/* Content=Tabs only (06.12, E-132; content='tabs-only') — Tabs раздела вместо заголовка (заголовок — только для скринридера): одна строка — tabs слева (прижаты к низу), actions справа;
+   линия border/subtle под всей шапкой (inset, совпадает с линией Tabs); Large — высота 80: отдельного токена нет, исключение «Высота 80 корня» в docs/exceptions.md (D2). */
 .emcd-page-header__title--hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.emcd-page-header--tabs-only { position: relative; }
+.emcd-page-header--tabs-only { position: relative; justify-content: flex-end; gap: 0; padding-top: 0; min-height: 80px; box-shadow: inset 0 calc(-1 * var(--border-width-default, 1px)) 0 var(--border-subtle); }
+.emcd-page-header--tabs-only .emcd-page-header__row { flex-wrap: nowrap; align-items: center; }
+.emcd-page-header--tabs-only .emcd-page-header__tabs { flex: 1 1 auto; align-self: flex-end; margin-top: 0; }
+.emcd-page-header--tabs-only.emcd-page-header--compact { min-height: 0; }
 .emcd-page-header--compact { --_gap: var(--space-12, 12px); --_tabs-gap: var(--space-12, 12px); padding: var(--space-4, 4px) var(--control-padding-x-lg, 16px) 0; }
 /* Compact (01.12, как legacy mobile navigation header): действие справа от заголовка в одну строку — одна Icon button M; вторичные — в меню «…» */
 .emcd-page-header--compact .emcd-page-header__row { flex-wrap: nowrap; align-items: center; }
@@ -2074,7 +2078,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-account__action-group { display: flex; gap: 1px; border-radius: var(--radius-sm, 8px); overflow: hidden; background: var(--surface-level-2); }
 .emcd-account__action { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4, 4px); min-width: 0; min-height: 64px;
   padding: var(--space-12, 12px) var(--space-8, 8px); margin: 0; border: 0; background: var(--surface-level-3); color: var(--text-primary); cursor: pointer; outline: none; font: inherit; }
-/* 05.12 (E-048): четыре действия (showTransfer) — поля по бокам 2, чтобы «Пополнить» умещалась в 343 */
+/* 05.12 (E-048; 06.12 E-133): четыре действия (actions × 4) — поля по бокам 2, чтобы «Пополнить» умещалась в 343 */
 .emcd-account__action-group--four .emcd-account__action { padding-inline: var(--space-2, 2px); }
 .emcd-account__action svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); color: var(--icon-primary); }
 .emcd-account__action--primary { background: var(--action-primary-default); color: var(--text-on-accent); }
@@ -2329,11 +2333,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-fleet__value { display: inline-flex; align-items: baseline; gap: var(--space-4, 4px); color: var(--text-primary); white-space: nowrap;
   font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
 .emcd-fleet__unit { color: var(--text-tertiary); }
-/* 05.12 (E-029): layout=stack — метрики столбиком (Compact): подпись слева одной строкой, число справа */
-.emcd-fleet--stack .emcd-fleet__metrics { flex-direction: column; gap: var(--space-12, 12px); }
-.emcd-fleet--stack .emcd-fleet__metric { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--space-16, 16px); }
-.emcd-fleet--stack .emcd-fleet__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.emcd-fleet--stack .emcd-fleet__value { flex: none; }
+/* layout=stack (05.12 E-029; 06.12 E-131 — по Figma Layout=Stack, Compact 343): метрики столбиком через 16, в метрике подпись над числом через 8 (как Row), подписи целиком */
+.emcd-fleet--stack .emcd-fleet__metrics { flex-direction: column; gap: var(--space-16, 16px); }
 /* 03.12 — только добавлено: заголовок (Label/LG text/primary) и Type Hashrate (WL B2B, зазор карточки space/20) */
 .emcd-fleet__title { margin: 0; color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-fleet[data-type="hashrate"] { gap: var(--space-20, 20px); }

@@ -23,7 +23,7 @@
 .emcd-account__action-group { display: flex; gap: 1px; border-radius: var(--radius-sm, 8px); overflow: hidden; background: var(--surface-level-2); }
 .emcd-account__action { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4, 4px); min-width: 0; min-height: 64px;
   padding: var(--space-12, 12px) var(--space-8, 8px); margin: 0; border: 0; background: var(--surface-level-3); color: var(--text-primary); cursor: pointer; outline: none; font: inherit; }
-/* 05.12 (E-048): четыре действия (showTransfer) — поля по бокам 2, чтобы «Пополнить» умещалась в 343 */
+/* 05.12 (E-048; 06.12 E-133): четыре действия (actions × 4) — поля по бокам 2, чтобы «Пополнить» умещалась в 343 */
 .emcd-account__action-group--four .emcd-account__action { padding-inline: var(--space-2, 2px); }
 .emcd-account__action svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); color: var(--icon-primary); }
 .emcd-account__action--primary { background: var(--action-primary-default); color: var(--text-on-accent); }

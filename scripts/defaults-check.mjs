@@ -52,6 +52,7 @@ const CODE = {
   Textarea: { logic: { 'Label position': 'только Above — prop нет' } },
   'Table header cell': { props: { Sort: { react: 'defaultSort' } }, logic: { Sort: { vue: 'v-model:sort; без него — своё состояние, начальное none' } } },
   Slider: { logic: { Steps: 'по данным: steps — число делений (3 / 5 / 10), без steps — Continuous (step 1)' } },
+  'Page header': { props: { Content: 'content' } }, // 06.12 (E-132): ось Content (Title · Tabs only) ↔ prop content: 'title' | 'tabs-only' (было showTitle — до выпуска). См. docs/LESSONS.md#l-092
   'Authorization widget': { props: { Step: 'defaultType' } }, // 03.12: ось Type → Step; начальный шаг — defaultType (прежнее имя), defaultStep — без умолчания (см. docs/LESSONS.md#l-081)
   'Tab bar': { props: { Selected: { react: 'defaultSelected', vue: 'modelValue' } }, logic: { Selected: { vue: 'v-model; без него — своё состояние, начальное home' } } },
 };

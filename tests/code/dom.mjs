@@ -6,6 +6,7 @@
 //   Tab bar: showAction=false — без центральной кнопки.
 //   05.12: Vue DsModal open / scrim (паритет с React); уход Sheet (класс ухода, слой снят сразу, снятие после анимации; E-126);
 //          свайп, после которого onClose шторку не закрыл, — transform сброшен (E-127).
+//   06.12: Page header content=tabs-only (E-132), Account widget — до 4 действий по порядку §3.1 (E-133), CSS Fleet summary Stack (E-131).
 //   Контроллер слоёв: блок @overlay-core в packages/react/src/index.js совпадает с packages/vue/src/overlay.js.
 // Запуск: npm run test:code (после ssr.mjs) или node dom.mjs [--root <копия репо>] — --root для доказательства «тест падает без исправления».
 import fs from 'node:fs';
@@ -211,6 +212,36 @@ const tabsCheck = (fw, what, want) => {
   check('React TabBar: по умолчанию центральная кнопка есть (как было)', !!document.querySelector('.emcd-tab-bar__action'));
   await m.unmount();
 }
+// 7. 06.12 (E-131…E-133): Fleet summary Stack, Page header content, Account widget — до 4 действий по порядку §3.1
+const ORDER = ['Пополнить', 'Обменять', 'Перевести', 'Вывести'];
+const labels = (sel) => [...document.querySelectorAll(sel)].map((el) => el.textContent.trim());
+{
+  const m = await reactMount();
+  await m.render(h(R.PageHeader, { content: 'tabs-only', title: 'Воркеры', tabs: h('div', { className: 't-tabs' }, 'табы'), actions: h('button', { className: 't-act' }, 'Подключить'), subtitle: 'x', breadcrumbs: [{ label: 'a' }] }));
+  const hd = document.querySelector('.emcd-page-header');
+  const row = hd && hd.querySelector('.emcd-page-header__row');
+  check('React PageHeader content=tabs-only: одна строка — tabs слева, actions справа; заголовок скрыт для скринридера; без подзаголовка и крошек',
+    hd.classList.contains('emcd-page-header--tabs-only') && hd.querySelectorAll('.emcd-page-header__row').length === 1 && row.children.length === 2
+      && row.children[0].matches('.emcd-page-header__tabs') && row.children[1].matches('.emcd-page-header__actions')
+      && !!hd.querySelector('h1.emcd-page-header__title--hidden') && !hd.querySelector('.emcd-page-header__subtitle, .emcd-page-header__breadcrumbs, .emcd-page-header__text'), hd.outerHTML.slice(0, 300));
+  await m.render(h(R.PageHeader, { title: 'Воркеры', subtitle: 'x' }));
+  check('React PageHeader: по умолчанию content=title — видимый заголовок (как было)', !!document.querySelector('h1.emcd-page-header__title:not(.emcd-page-header__title--hidden)') && !document.querySelector('.emcd-page-header--tabs-only'));
+  await m.render(h(R.AccountWidget, { label: 'Основной счет', amount: '$ 0', actions: ORDER.map((label) => ({ label })) }));
+  check('React AccountWidget compact: 4 действия по порядку §3.1, группа --four', labels('.emcd-account__action-label').join(' · ') === ORDER.join(' · ') && !!document.querySelector('.emcd-account__action-group--four'), labels('.emcd-account__action-label').join(' · '));
+  await m.render(h(R.AccountWidget, { label: 'x', amount: '$ 0', actions: [{ label: 'Пополнить' }, { label: 'Обменять' }, { label: 'Вывести' }] }));
+  check('React AccountWidget compact: 3 действия — прежний вид (без --four)', labels('.emcd-account__action-label').length === 3 && !document.querySelector('.emcd-account__action-group--four'));
+  await m.render(h(R.AccountWidget, { label: 'x', amount: '$ 0', actions: [...ORDER, 'Лишнее'].map((label) => ({ label })) }));
+  check('React AccountWidget compact: больше 4 — первые 4', labels('.emcd-account__action-label').join(' · ') === ORDER.join(' · '));
+  await m.unmount();
+}
+{
+  // CSS (jsdom не применяет стили): Stack — подпись над числом (колонка), метрики через 16; Tabs only — 80 и линия border/subtle
+  const css = fs.readFileSync(path.join(ROOT, 'packages/styles/components.css'), 'utf8');
+  const rule = (sel) => { const i = css.indexOf(sel + ' {'); return i < 0 ? '' : css.slice(i, css.indexOf('}', i)); };
+  check('CSS Fleet summary Stack: метрика не в строку (подпись над числом, как Row)', !/flex-direction:\s*row/.test(rule('.emcd-fleet--stack .emcd-fleet__metric')) && /flex-direction:\s*column/.test(rule('.emcd-fleet__metric')));
+  check('CSS Fleet summary Stack: метрики столбиком через space/16', /flex-direction:\s*column/.test(rule('.emcd-fleet--stack .emcd-fleet__metrics')) && /--space-16/.test(rule('.emcd-fleet--stack .emcd-fleet__metrics')));
+  check('CSS Page header Tabs only: высота 80 и линия border/subtle', /min-height:\s*80px/.test(rule('.emcd-page-header--tabs-only')) && /--border-subtle/.test(rule('.emcd-page-header--tabs-only')));
+}
 document.body.innerHTML = ''; document.body.removeAttribute('style');
 
 // ───────────── Vue ─────────────
@@ -225,7 +256,7 @@ for (const f of fs.readdirSync(VUE_SRC)) {
 }
 const vue = await import('vue');
 const V = async (n) => (await import(pathToFileURL(path.join(OUT, n + '.mjs')).href)).default;
-const [DsModal, DsSheet, DsTabs, DsTab, DsTabBar] = await Promise.all(['DsModal', 'DsSheet', 'DsTabs', 'DsTab', 'DsTabBar'].map(V));
+const [DsModal, DsSheet, DsTabs, DsTab, DsTabBar, DsPageHeader, DsAccountWidget] = await Promise.all(['DsModal', 'DsSheet', 'DsTabs', 'DsTab', 'DsTabBar', 'DsPageHeader', 'DsAccountWidget'].map(V));
 const vh = vue.h;
 async function vueMount(render) {
   const host = document.createElement('div'); document.body.appendChild(host);
@@ -351,6 +382,27 @@ await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
   m.unmount();
   m = await vueMount(() => vh(DsTabBar, {}));
   check('Vue DsTabBar: по умолчанию центральная кнопка есть (как было)', !!document.querySelector('.emcd-tab-bar__action'));
+  m.unmount();
+}
+
+{
+  let m = await vueMount(() => vh(DsPageHeader, { content: 'tabs-only', title: 'Воркеры', subtitle: 'x' }, { tabs: () => 'табы', actions: () => 'Подключить' }));
+  let hd = document.querySelector('.emcd-page-header'); let row = hd && hd.querySelector('.emcd-page-header__row');
+  check('Vue DsPageHeader content=tabs-only: одна строка — tabs слева, actions справа; заголовок скрыт; без подзаголовка',
+    hd.classList.contains('emcd-page-header--tabs-only') && row.children.length === 2 && row.children[0].matches('.emcd-page-header__tabs') && row.children[1].matches('.emcd-page-header__actions')
+      && !!hd.querySelector('h1.emcd-page-header__title--hidden') && !hd.querySelector('.emcd-page-header__subtitle, .emcd-page-header__text'), hd ? hd.outerHTML.slice(0, 300) : 'нет');
+  m.unmount();
+  m = await vueMount(() => vh(DsPageHeader, { title: 'Воркеры' }));
+  check('Vue DsPageHeader: по умолчанию content=title (как было)', !!document.querySelector('h1.emcd-page-header__title:not(.emcd-page-header__title--hidden)') && !document.querySelector('.emcd-page-header--tabs-only'));
+  m.unmount();
+  const got = [];
+  m = await vueMount(() => vh(DsAccountWidget, { label: 'x', amount: '$ 0', actions: ORDER.map((label) => ({ label })), onAction: (a) => got.push(a.label) }));
+  check('Vue DsAccountWidget compact: 4 действия по порядку §3.1, группа --four', labels('.emcd-account__action-label').join(' · ') === ORDER.join(' · ') && !!document.querySelector('.emcd-account__action-group--four'), labels('.emcd-account__action-label').join(' · '));
+  click(document.querySelectorAll('.emcd-account__action')[2]); await tick();
+  check('Vue DsAccountWidget: третье действие — событие action «Перевести»', got[0] === 'Перевести', got.join(','));
+  m.unmount();
+  m = await vueMount(() => vh(DsAccountWidget, { label: 'x', amount: '$ 0', actions: [{ label: 'Пополнить' }, { label: 'Обменять' }, { label: 'Вывести' }] }));
+  check('Vue DsAccountWidget compact: 3 действия — прежний вид (без --four)', labels('.emcd-account__action-label').length === 3 && !document.querySelector('.emcd-account__action-group--four'));
   m.unmount();
 }
 

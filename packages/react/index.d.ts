@@ -419,8 +419,9 @@ export interface PageHeaderProps {
   subtitle?: ReactNode;
   /** По умолчанию — есть ли subtitle. */
   showSubtitle?: boolean;
-  /** 05.12 (E-056): false — «только Tabs» (Tabs раздела вместо заголовка): строки заголовка нет, заголовок — только для скринридера. По умолчанию true. */
-  showTitle?: boolean;
+  /** 06.12 (E-132) = Figma Content. title — по умолчанию (заголовок, подзаголовок, табы под ним); tabs-only — Tabs раздела вместо заголовка: одна строка (tabs слева, actions справа),
+   *  линия border/subtle под шапкой, Large — высота 80; крошки и подзаголовок не выводятся, showTabs не действует; заголовок — только для скринридера. */
+  content?: 'title' | 'tabs-only';
   /** Breadcrumbs — только на вложенных страницах Web (2+ уровня): массив пунктов → компонент Breadcrumbs; узел — оборачивается в nav с aria-label. Нет — крошек нет (Figma Breadcrumbs = Off). */
   breadcrumbs?: BreadcrumbItem[] | ReactNode;
   /** aria-label навигации крошек (по умолчанию «Хлебные крошки»). */
@@ -1693,15 +1694,13 @@ export interface AccountWidgetProps {
   showPending?: boolean;
   /** Figma Show badge — бейдж строки (только compact). По умолчанию true. */
   showBadge?: boolean;
-  /** 05.12 (E-048): compact main — «Перевести» четвёртым действием (onTransfer), набор как на Web: Пополнить · Обменять · Вывести · Перевести; иконки actions по умолчанию plus · refresh · send. По умолчанию false. */
-  showTransfer?: boolean;
   amount: ReactNode;
   /** Дробная часть (Heading/MD, text/tertiary). */
   decimals?: ReactNode;
   rows?: { label: ReactNode; value: ReactNode; lock?: boolean; badge?: ReactNode }[];
   /** «На выводе» — под разделителем. */
   pending?: { label: ReactNode; value: ReactNode };
-  /** До трёх: первое — основное (action/primary). */
+  /** compact — до четырёх в заданном порядке (06.12, E-133; полный набор §3.1: Пополнить · Обменять · Перевести · Вывести, иконки plus · refresh · exchange · send), web — до трёх; первое — основное (action/primary). */
   actions?: { label: ReactNode; icon?: string | ReactNode; onClick?: (e: unknown) => void }[];
   changes?: { caption: ReactNode; value: ReactNode; decimals?: ReactNode; tone?: 'success' | 'danger' }[];
   showChanges?: boolean;
@@ -1872,7 +1871,7 @@ export interface StatStripProps {
 export interface FleetSummaryProps {
   /** hashrate (03.12) — WL B2B: заголовок «Хешрейт», средний / текущий хешрейт, реджекты + Status bar «Воркеры» из трёх статусов. */
   type?: 'statuses' | 'capacity' | 'hashrate';
-  /** 05.12 (E-029): row — три числа в ряд (по умолчанию); stack — метрики столбиком (Compact): подпись слева одной строкой, число справа. */
+  /** 05.12 (E-029): row — три числа в ряд (по умолчанию); stack — метрики столбиком через 16 (Compact), подпись над числом через 8 (06.12, E-131). */
   layout?: 'row' | 'stack';
   /** Заголовок карточки (Label/LG); без него — прежний вид. */
   title?: ReactNode;

@@ -560,16 +560,18 @@ export function Breadcrumbs({ items = [], collapsed, label = 'Хлебные к�
       items: hidden.map((it, i) => ({ value: i, label: it.label, disabled: it.disabled, onClick: go(it) })) }));
 }
 
-/** Page header — шапка страницы. showTitle (05.12, E-056, только добавлено; по умолчанию true) — false: вариант «только Tabs» (Tabs раздела вместо заголовка):
- *  строка заголовка не показывается, заголовок остаётся для скринридера (скрытый h1); действия, если переданы, — отдельной строкой. */
-export function PageHeader({ size = 'large', level = 1, title, subtitle, showSubtitle, showTitle = true, breadcrumbs, breadcrumbsLabel = 'Хлебные крошки', actions, showActions, tabs, showTabs, className, ...rest }) {
+/** Page header — шапка страницы. content (06.12, E-132; = Figma ось Content, только добавлено; по умолчанию 'title'): 'title' — прежний вид (заголовок, подзаголовок, табы под ним);
+ *  'tabs-only' — Tabs раздела вместо заголовка: одна строка (tabs слева, actions справа), линия border/subtle под всей шапкой, Large — высота 80 (docs/exceptions.md), Compact — Tabs M + Icon button;
+ *  крошки и подзаголовок не выводятся, showTabs не действует (вкладки — само содержимое), заголовок остаётся для скринридера (скрытый h1). */
+export function PageHeader({ size = 'large', content = 'title', level = 1, title, subtitle, showSubtitle, breadcrumbs, breadcrumbsLabel = 'Хлебные крошки', actions, showActions, tabs, showTabs, className, ...rest }) {
   const lv = [1, 2, 3].includes(Number(level)) ? Number(level) : 1;
   const on = (show, v) => (show ?? true) && v != null && v !== false;
-  if (showTitle === false) {
+  if (content === 'tabs-only') {
     return h('header', { className: cx('emcd-page-header', size === 'compact' && 'emcd-page-header--compact', 'emcd-page-header--tabs-only', className), ...rest },
       title != null && h('h' + lv, { className: 'emcd-page-header__title emcd-page-header__title--hidden' }, title),
-      on(showActions, actions) && h('div', { className: 'emcd-page-header__row' }, h('div', { className: 'emcd-page-header__actions' }, actions)),
-      on(showTabs, tabs) && h('div', { className: 'emcd-page-header__tabs' }, tabs));
+      h('div', { className: 'emcd-page-header__row' },
+        tabs != null && tabs !== false && h('div', { className: 'emcd-page-header__tabs' }, tabs),
+        on(showActions, actions) && h('div', { className: 'emcd-page-header__actions' }, actions)));
   }
   return h('header', { className: cx('emcd-page-header', size === 'compact' && 'emcd-page-header--compact', className), ...rest },
     Array.isArray(breadcrumbs) ? h(Breadcrumbs, { items: breadcrumbs, label: breadcrumbsLabel, className: 'emcd-page-header__breadcrumbs' })
@@ -2173,15 +2175,18 @@ export function StackedBarWidget({ title, value, caption, segments = [], label, 
     h('ul', { className: 'emcd-legend emcd-sbw__legend' }, list.map((sg, i) => h('li', { key: i }, h(LegendItem, { label: sg.label, series: sg.series ?? SBW_SERIES[i] })))));
 }
 
+const ACC_ICONS4 = ['plus', 'refresh', 'exchange', 'send']; // §3.1: Пополнить · Обменять · Перевести · Вывести (Figma: icon/plus · icon/refresh · icon/exchange · icon/send)
 /** Account widget (draft, виджет; 1:1 по составу legacy «Account» Web App) — баланс счёта. type: main — сумма + панель счетов (rows: [{ label, value, lock, badge }], pending — «На выводе» под разделителем)
  *  и три быстрых действия (actions: [{ label, icon, onClick }], первое — основное); trading — сумма + изменения (changes: [{ caption, value, decimals, tone }], showChanges) + кнопка «Перевести» (onTransfer);
  *  mining — только сумма. label + info (пояснение у «i»), amount + decimals (дробная часть Heading/MD text/tertiary).
  *  03.12 (Figma Type × Layout, только добавлено — L-081): layout compact (по умолчанию, прежний вид) | web — строка на всю ширину (Web App «Все счета»): сумма слева, справа actions кнопками L
  *  (первое — Primary; по умолчанию иконки plus · refresh · send) и отдельно «Перевести» (main, trading); подсчета полосой surface/level-2 с отводом от суммы, pending справа.
- *  showTransfer (05.12, E-048, только добавлено; compact main) — четвёртое действие «Перевести» (onTransfer), умолчания иконок actions — как у web (plus · refresh · send).
+ *  06.12 (E-133, только добавлено; compact main): actions — до 4 в заданном порядке; полный набор §3.1 — Пополнить · Обменять · Перевести · Вывести (иконки по умолчанию plus · refresh · exchange · send);
+ *  с тремя actions — прежний вид (иконки plus · exchange · send).
  *  showSubBalances (= Show sub-balances) и showPending (= Show pending) — по умолчанию true; showInfo / showBadge — как Show info / Show badge. Mining — всегда без действий. */
-export function AccountWidget({ type = 'main', layout = 'compact', label, info, amount, decimals, rows = [], pending, actions = [], changes = [], showChanges = true, showSubBalances = true, showPending = true, showInfo = true, showBadge = true, showTransfer = false, transferLabel = 'Перевести', onTransfer, className, ...rest }) {
+export function AccountWidget({ type = 'main', layout = 'compact', label, info, amount, decimals, rows = [], pending, actions = [], changes = [], showChanges = true, showSubBalances = true, showPending = true, showInfo = true, showBadge = true, transferLabel = 'Перевести', onTransfer, className, ...rest }) {
   if (arguments[0] && arguments[0].showInfo === undefined && info != null) nextMajor('AccountWidget.showInfo', 'без showInfo сейчас ⓘ видна (true), в следующем major будет false (Figma Show info = Off, 04.12) — задайте showInfo явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
+  const acts = actions.slice(0, 4); // E-133 (06.12): до 4 действий в заданном порядке (§3.1: Пополнить · Обменять · Перевести · Вывести)
   const head = h('div', { className: 'emcd-account__header' },
     h('span', { className: 'emcd-account__label-row' }, h('span', { className: 'emcd-account__label' }, label), showInfo && info != null && h('span', { className: 'emcd-account__info', title: typeof info === 'string' ? info : undefined, role: 'img', 'aria-label': typeof info === 'string' ? info : 'Пояснение' }, h(Icon, { name: 'info', size: 'sm' }))),
     h('span', { className: 'emcd-account__amount' }, h('span', { className: 'emcd-account__value' }, amount), decimals != null && h('span', { className: 'emcd-account__decimals' }, decimals)));
@@ -2208,11 +2213,8 @@ export function AccountWidget({ type = 'main', layout = 'compact', label, info, 
         h('span', { className: 'emcd-account__label' }, c.caption), h('span', { className: cx('emcd-account__change-value', c.tone && 'emcd-account__change-value--' + c.tone) }, c.value, c.decimals != null && h('span', { className: 'emcd-account__change-decimals' }, c.decimals)))))) : head,
     type === 'main' && h('div', { className: 'emcd-account__panel' },
       showSubBalances && h('div', { className: 'emcd-account__list' }, rows.map((r, i) => row(r, i)), showPending && pending && h(Divider, { key: 'd' }), showPending && pending && row(pending, 'p')),
-      (actions.length > 0 || showTransfer) && h('div', { className: 'emcd-account__actions' }, h('div', { className: cx('emcd-account__action-group', showTransfer && Math.min(actions.length, 3) === 3 && 'emcd-account__action-group--four') }, actions.slice(0, 3).map((a, i) => h('button', { key: i, type: 'button', className: cx('emcd-account__action', i === 0 && 'emcd-account__action--primary'), onClick: a.onClick },
-        icon(a.icon ?? (showTransfer ? ['plus', 'refresh', 'send'] : ['plus', 'exchange', 'send'])[i]), h('span', { className: 'emcd-account__action-label' }, a.label))),
-        // 05.12 (E-048, только добавлено): showTransfer — «Перевести» четвёртым действием, набор и порядок как на Web: Пополнить · Обменять · Вывести · Перевести
-        showTransfer && h('button', { key: 't', type: 'button', className: cx('emcd-account__action', actions.length === 0 && 'emcd-account__action--primary'), onClick: onTransfer },
-          h(Icon, { name: 'exchange' }), h('span', { className: 'emcd-account__action-label' }, transferLabel))))),
+      actions.length > 0 && h('div', { className: 'emcd-account__actions' }, h('div', { className: cx('emcd-account__action-group', acts.length === 4 && 'emcd-account__action-group--four') }, acts.map((a, i) => h('button', { key: i, type: 'button', className: cx('emcd-account__action', i === 0 && 'emcd-account__action--primary'), onClick: a.onClick },
+        icon(a.icon ?? (acts.length === 4 ? ACC_ICONS4 : ['plus', 'exchange', 'send'])[i]), h('span', { className: 'emcd-account__action-label' }, a.label)))))),
     type === 'trading' && h('div', { className: 'emcd-account__footer' }, h(Button, { type: 'secondary', size: 'l', label: transferLabel, iconLeft: h(Icon, { name: 'exchange' }), onClick: onTransfer, className: 'emcd-btn--xl emcd-account__transfer' })));
 }
 
@@ -2451,7 +2453,7 @@ export function StatStrip({ stats = [], showCaptions = true, showDivider = true,
 /** Fleet summary (draft, виджет; Мониторинг «Главная» — «Устройства» и «Мощность», 1:1 по составу 02.12). Три числа в ряд (metrics: [{ label, value, unit }]: Label/MD text/tertiary,
  *  Heading/XL, единица text/tertiary) и под ними: type='statuses' — Status bar (caption, segments — как у StatusBar); type='capacity' — полоса занятости (control/track + used data/5,
  *  radius/xs, высота 16): capacity = { caption: 'Мощность', used, total, usedLabel, restLabel, usedInfo, restInfo } — легенда «Используемая / Остаток» с «i» (пояснение в title).
- *  05.12 (E-029, только добавлено): layout='stack' — метрики столбиком (подпись слева в одну строку, число справа) для Compact; по умолчанию 'row' — прежний вид.
+ *  05.12 (E-029, только добавлено): layout='stack' — метрики столбиком через 16 для Compact (06.12, E-131: подпись над числом, как в Figma Layout=Stack); по умолчанию 'row' — прежний вид.
  *  03.12 (только добавлено): type='hashrate' — WL B2B «Analytics → Mining» (карточка «Hashrates»): title (Label/LG text/primary) + три числа + Status bar «Воркеры» из трёх статусов; title — у любого type, без него прежний вид. */
 export function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], caption, segments = [], capacity = {}, label, className, ...rest }) {
   const c = { caption: 'Мощность', usedLabel: 'Используемая', restLabel: 'Остаток', ...capacity };
