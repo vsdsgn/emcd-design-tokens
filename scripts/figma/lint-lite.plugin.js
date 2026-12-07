@@ -29,6 +29,7 @@ for (const p of figma.root.children) {
     if (!skipDesc && d.length < 200) res.shortDesc.push(`${c.name} (${d.length})`);
     const bal = (a, b) => (d.split(a).length - d.split(b).length);
     if (d && (bal('(', ')') || bal('«', '»') || /…\s*$|[,:(]\s*$/.test(d))) res.brokenDesc.push(c.name);
+    if (d && /&(amp|lt|gt|quot);/.test(d)) res.brokenDesc.push(c.name + ': HTML-сущности (&lt; …) — Figma хранит «<» как &lt;, в описании пишем без угловых скобок (E-166). См. docs/LESSONS.md#l-095');
     const dNow = d.replace(/(бывш|был |была |слит|до \d\d\.\d\d|Helper \+ Counter|Helper, Counter|Show counter|счётчик символов)[^.;)\n]*/gi, ''); // история слияний и счётчик символов поля — не ошибка
     if (!/deprecated/.test(c.name) && MERGED.test(dNow)) res.mergedRef.push(`${c.name}: ${dNow.match(MERGED)[0]}`);
     const own = (n) => { let q = n.parent; while (q && q !== c) { if (q.type === 'INSTANCE') return false; q = q.parent; } return true; };

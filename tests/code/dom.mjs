@@ -7,6 +7,7 @@
 //   05.12: Vue DsModal open / scrim (паритет с React); уход Sheet (класс ухода, слой снят сразу, снятие после анимации; E-126);
 //          свайп, после которого onClose шторку не закрыл, — transform сброшен (E-127).
 //   06.12: Page header content=tabs-only (E-132), Account widget — до 4 действий по порядку §3.1 (E-133), CSS Fleet summary Stack (E-131).
+//   07.12: Status bar — статус с нулём «—» в легенде (E-158); CSS Fleet summary пункт легенды ≤ 160 «…» (E-161).
 //   Контроллер слоёв: блок @overlay-core в packages/react/src/index.js совпадает с packages/vue/src/overlay.js.
 // Запуск: npm run test:code (после ssr.mjs) или node dom.mjs [--root <копия репо>] — --root для доказательства «тест падает без исправления».
 import fs from 'node:fs';
@@ -234,12 +235,21 @@ const labels = (sel) => [...document.querySelectorAll(sel)].map((el) => el.textC
   check('React AccountWidget compact: больше 4 — первые 4', labels('.emcd-account__action-label').join(' · ') === ORDER.join(' · '));
   await m.unmount();
 }
+// 8. 07.12 (E-158): Status bar — статус с нулём: сегмента нет, пункт легенды остаётся «—» (React и Vue одинаково)
+const ZERO = [{ tone: 'danger', label: 'Сбой', count: 3 }, { tone: 'success', label: 'Норма', count: 7, value: '7' }, { tone: 'neutral', label: 'Выкл', count: 0 }];
+{
+  const m = await reactMount();
+  await m.render(h(R.StatusBar, { caption: 'Статусы', segments: ZERO }));
+  check('React StatusBar: count 0 — сегмента нет, в легенде «—»', document.querySelectorAll('.emcd-status-bar__segment').length === 2 && labels('.emcd-status-bar__value').join(' · ') === '3 · 7 · —' && /Выкл —/.test(document.querySelector('.emcd-status-bar__track').getAttribute('aria-label')), labels('.emcd-status-bar__value').join(' · '));
+  await m.unmount();
+}
 {
   // CSS (jsdom не применяет стили): Stack — подпись над числом (колонка), метрики через 16; Tabs only — 80 и линия border/subtle
   const css = fs.readFileSync(path.join(ROOT, 'packages/styles/components.css'), 'utf8');
   const rule = (sel) => { const i = css.indexOf(sel + ' {'); return i < 0 ? '' : css.slice(i, css.indexOf('}', i)); };
   check('CSS Fleet summary Stack: метрика не в строку (подпись над числом, как Row)', !/flex-direction:\s*row/.test(rule('.emcd-fleet--stack .emcd-fleet__metric')) && /flex-direction:\s*column/.test(rule('.emcd-fleet__metric')));
   check('CSS Fleet summary Stack: метрики столбиком через space/16', /flex-direction:\s*column/.test(rule('.emcd-fleet--stack .emcd-fleet__metrics')) && /--space-16/.test(rule('.emcd-fleet--stack .emcd-fleet__metrics')));
+  check('CSS Fleet summary: пункт легенды ≤ 160 и подпись «…» под emcd-fit (E-161)', /max-width:\s*var\(--size-legend-item-max, 160px\)/.test(rule(':where(.emcd-fit) .emcd-fleet__item')) && /text-overflow:\s*ellipsis/.test(rule(':where(.emcd-fit) .emcd-fleet__item-label')));
   check('CSS Page header Tabs only: высота 80 и линия border/subtle', /min-height:\s*80px/.test(rule('.emcd-page-header--tabs-only')) && /--border-subtle/.test(rule('.emcd-page-header--tabs-only')));
 }
 document.body.innerHTML = ''; document.body.removeAttribute('style');
@@ -256,7 +266,7 @@ for (const f of fs.readdirSync(VUE_SRC)) {
 }
 const vue = await import('vue');
 const V = async (n) => (await import(pathToFileURL(path.join(OUT, n + '.mjs')).href)).default;
-const [DsModal, DsSheet, DsTabs, DsTab, DsTabBar, DsPageHeader, DsAccountWidget] = await Promise.all(['DsModal', 'DsSheet', 'DsTabs', 'DsTab', 'DsTabBar', 'DsPageHeader', 'DsAccountWidget'].map(V));
+const [DsModal, DsSheet, DsTabs, DsTab, DsTabBar, DsPageHeader, DsAccountWidget, DsStatusBar] = await Promise.all(['DsModal', 'DsSheet', 'DsTabs', 'DsTab', 'DsTabBar', 'DsPageHeader', 'DsAccountWidget', 'DsStatusBar'].map(V));
 const vh = vue.h;
 async function vueMount(render) {
   const host = document.createElement('div'); document.body.appendChild(host);
@@ -403,6 +413,9 @@ await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
   m.unmount();
   m = await vueMount(() => vh(DsAccountWidget, { label: 'x', amount: '$ 0', actions: [{ label: 'Пополнить' }, { label: 'Обменять' }, { label: 'Вывести' }] }));
   check('Vue DsAccountWidget compact: 3 действия — прежний вид (без --four)', labels('.emcd-account__action-label').length === 3 && !document.querySelector('.emcd-account__action-group--four'));
+  m.unmount();
+  m = await vueMount(() => vh(DsStatusBar, { caption: 'Статусы', segments: ZERO }));
+  check('Vue DsStatusBar: count 0 — сегмента нет, в легенде «—» (как React)', document.querySelectorAll('.emcd-status-bar__segment').length === 2 && labels('.emcd-status-bar__value').join(' · ') === '3 · 7 · —', labels('.emcd-status-bar__value').join(' · '));
   m.unmount();
 }
 

@@ -1,5 +1,5 @@
 <!-- Promo card — промо: заголовок, описание, одно действие (событие action), картинка справа. size: s (сайдбар) · m (мобильный) · l (дашборд Web); tone: neutral | accent; align: start | center (анонс).
-     Действие — Button S: в S — Text, в M / L — Primary (Accent) / Secondary (Neutral). showMedia + media (src) или слот media; showClose — крестик (событие close), закрытая скрывается; showBadge — Badge S Accent. Контракт: docs/components/promo-card.md -->
+     Действие — Button S: в S — Link, в M / L — Primary (Accent) / Secondary (Neutral). showMedia + media (src) или слот media; showClose — крестик (событие close), закрытая скрывается; showBadge — Badge S Accent. Контракт: docs/components/promo-card.md -->
 <script setup>
 import { pendingDefault } from './nextMajor.js';
 import { ref } from 'vue';

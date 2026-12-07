@@ -54,8 +54,8 @@
 ## 6. Content / slots
 - Заголовок счёта — одна строка, «…»: Compact FILL до ⓘ, Web ≤ 240
 - подписи подсчетов — одна строка, «…»: Compact FILL, Web ≤ 160
-- суммы (Amount + Decimals, значения строк) — числа, не усекаются: длиннее ширины — код сокращает до K / M («$ 12.4K»)
-- подписи действий — одна строка по центру колонки, «…»; Compact Main, 4 сегмента: место под подпись (W − 59) / 4 − 4 — все 4 подписи целиком от ширины виджета 327 (343 — 66.5; «Пополнить» 63 в Roobert PRO 12 Medium); уже 327 (телефон 320 → 288) — «Попол…», полное имя — aria-label; правило для узких — OPEN-QUESTIONS (07.12, E-153)
+- суммы (Amount + Decimals, значения строк) — числа, не усекаются: длиннее ширины — продукт сокращает до K / M («$ 12.4K») до передачи, в коде DS сокращения нет (E-159)
+- подписи действий — одна строка по центру колонки, «…»; Compact Main, 4 сегмента: место под подпись (W − 61) / 4 − 4 (поля карточки 2 × 21, поля actions 2 × 8, 3 разделителя по 1, поля сегмента 2 × 2): 343 — 66.5, 329 — 63, 288 — 52.75; «Пополнить» 63 (рамка текста в Figma, Roobert PRO 12 Medium; глифы 61.3) — все 4 подписи целиком от ширины виджета 329 (E-170); уже 329 (телефон 320 → 288) — «Попол…», полное имя — aria-label; правило для узких — OPEN-QUESTIONS (07.12, E-153)
 - min ширины — `size/card/min` 280 (Compact), `size/modal/md` 560 (Web: на узкой ширине кнопки и подсчета переносятся, кнопки — не уже `size/field/max` 480)
 
 ## 7. Events
@@ -104,14 +104,14 @@
 - `row · На выводе`: интервал `space/8`.
 - `actions`: отступы `space/8`.
 - `action group`: радиус `radius/sm`.
-- `action · Пополнить`: заливка / цвет `action/primary/default`; отступы `space/12`, `space/2`, `space/8`.
+- `action · Пополнить`: заливка / цвет `action/primary/default`; отступы `space/12`, `space/2`.
 - `icon/plus`: высота `icon/size/lg`; ширина `icon/size/lg`.
 - `separator`: заливка / цвет `surface/level-2`.
-- `action · Обменять`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`, `space/8`.
+- `action · Обменять`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`.
 - `icon/refresh`: высота `icon/size/lg`; ширина `icon/size/lg`.
-- `action · Перевести`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`, `space/8`.
+- `action · Перевести`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`.
 - `icon/exchange`: высота `icon/size/lg`; ширина `icon/size/lg`.
-- `action · Вывести`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`, `space/8`.
+- `action · Вывести`: заливка / цвет `surface/level-3`; отступы `space/12`, `space/2`.
 - `icon/send`: высота `icon/size/lg`; ширина `icon/size/lg`.
 - `transfer`: отступы `space/8`.
 - `button`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/lg`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
@@ -124,13 +124,13 @@
 ## 12. Figma projection
 - Набор `Account widget`, вариантов 6 из 6; оси: Type, Layout.
 - Борда: «Account widget — борда · шаблон v3», разделов 11.
-- Описание: 2272 знаков, разделы: Status: Level: Источник: Type: Layout: Web (03. Свойства: Правила: A11y: Когда использовать: Когда нет:
+- Описание: 2908 знаков, разделы: Status: Level: Источник: Type: Layout: Web (03. Свойства: Правила: A11y: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`AccountWidget`), Vue `packages/vue/src/DsAccountWidget.vue`, CSS `claude-ds/components/AccountWidget/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsAccountWidget>`; Flutter: `DsAccountWidget`.
-- Props: `type`: main | trading | mining; `layout`: compact | web; `amount`: string или слот; `decimals`: string или слот; `showInfo`: boolean = false; `showBadge`: boolean = true; `showChanges`: boolean = false; `showSubBalances`: boolean = true; `showPending`: boolean = true.
+- Props: `type`: main | trading | mining; `layout`: compact | web; `label`, `amount`, `decimals`: строка или слот; `rows`, `pending`, `actions`, `changes`: данные; `showInfo`: boolean = true (Figma Show info = Off; false — в следующем major, NM-16); `showBadge`: boolean = true; `showChanges`: boolean = true (Figma Show changes = Off; false — в следующем major, NM-11); `showSubBalances`: boolean = true; `showPending`: boolean = true; `onTransfer`, `transferLabel`.
 
 ## 14. Acceptance (2026-12-07)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

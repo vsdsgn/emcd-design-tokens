@@ -26,4 +26,5 @@
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) :is(.emcd-fleet__label, .emcd-fleet__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where(.emcd-fit) .emcd-fleet__item-label { white-space: nowrap; }
+:where(.emcd-fit) .emcd-fleet__item { max-width: var(--size-legend-item-max, 160px); } /* 07.12 (E-161): пункт легенды Capacity ≤ 160, как Figma 2774:1037 / 1045 (NM-08) */
+:where(.emcd-fit) .emcd-fleet__item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

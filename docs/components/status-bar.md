@@ -12,7 +12,10 @@
 - Полоса статусов парка: подпись, дорожка из сегментов по статусам (Danger → Warning → Success → Neutral, ширина — доля, минимум 8; дорожка — слот Track, ширины задаются на экземпляре) и легенда «Status + число». Новый набор 21.11 (Мониторинг «Главная», B2B Analytics «Workers»).
 - Когда использовать: сводка парка устройств / воркеров по статусам на дашборде; счётчики статусов у таблицы (только легенда).
 - Когда нет: одна доля «занято / всего» — Progress; 2–3 статуса крупными числами с переходом — Status summary; динамика — Chart card.
-- Правило выбора варианта: не описано — заполнить при переводе в beta.
+- Правило выбора варианта:
+  - порядок сегментов фиксирован: Danger → Warning → Success → Neutral
+  - статус с нулём — сегмента в дорожке нет, пункт легенды остаётся со значением «—» (E-158)
+  - Show danger / warning / success / neutral = Off — только если статуса нет в продукте: сегмент и пункт легенды скрываются вместе
 
 ## 3. Anatomy
 - Слои с токенами: `caption`, `Track`, `segment · Danger`, `segment · Warning`, `segment · Success`, `segment · Neutral`, `legend`, `item · Danger`, `marker`, `label`, `value`, `item · Warning`, `item · Success`, `item · Neutral`.
@@ -41,12 +44,18 @@
 | Neutral value | текст | «61» | 1 из 1 |
 | Show neutral | булево | вкл | 1 из 1 |
 | Track | слот | — | 1 из 1 |
+| Danger label | текст | «Сбой» | 1 из 1 |
+| Warning label | текст | «Риск» | 1 из 1 |
+| Success label | текст | «Норма» | 1 из 1 |
+| Neutral label | текст | «Выкл» | 1 из 1 |
 
 ## 6. Content / slots
 - Подпись — одна строка, «…» (03.12)
-- Подпись пункта легенды — одна строка, не шире 120, дальше «…»; полное имя — во всплывающей подсказке (title) пункта (07.12, E-146; Figma после E-136; код — под `emcd-fit`, NM-20)
-- Значения легенды — числа, одна строка, не усекаются, min-width 24: больше 5 цифр — код сокращает до K («32.6K»)
+- Подпись пункта легенды — одна строка, не шире 120, дальше «…»; полное имя — во всплывающей подсказке (title) пункта (07.12, E-146; Figma после E-136; код — под `emcd-fit`, NM-08)
+- Значения легенды — числа, одна строка, не усекаются, min-width 24; больше 5 цифр — продукт сокращает до K («32.6K») до передачи, в коде DS сокращения нет (E-159)
 - min ширины — `size/card/min` 280
+- Языки (de, ar, hi, th, ja, kk): подписи легенды — до 120, «…»; числа целиком; легенда переносится на следующий ряд
+- RTL: порядок сегментов и пунктов легенды зеркалится (Danger справа), маркер — перед подписью по направлению текста; цифры не зеркалятся
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -81,14 +90,14 @@
 
 ## 12. Figma projection
 - Компонент `Status bar`; оси: нет.
-- Борда: «Status bar — борда · шаблон v3», разделов 8.
-- Описание: 1281 знаков, разделы: Status: Level: Полоса статусов парка: Когда использовать: Когда нет: Правила: A11y:
+- Борда: «Status bar — борда · шаблон v3», разделов 9.
+- Описание: 1473 знаков, разделы: Status: Level: Полоса статусов парка: Когда использовать: Когда нет: Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatusBar`), Vue `packages/vue/src/DsStatusBar.vue`, CSS `claude-ds/components/StatusBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatusBar>`; Flutter: `DsStatusBar`.
-- Props: `caption`: string или слот; `showCaption`: boolean = true; `showLegend`: boolean = true; `dangerValue`: string или слот; `showDanger`: boolean = true; `warningValue`: string или слот; `showWarning`: boolean = true; `successValue`: string или слот; `showSuccess`: boolean = true; `neutralValue`: string или слот; `showNeutral`: boolean = true; `track`: string или слот.
+- Props: `caption`: строка или слот; `showCaption`: boolean = true; `showLegend`: boolean = true; `segments`: [{ tone: danger | warning | success | neutral, label, count, value }] — вместо свойств Figma «Danger label», «Danger value», «Show danger» и т. д.: сегмент дорожки — при count > 0, пункт легенды — у каждого статуса, значение `value` или count, при нуле «—» (E-158); статуса нет в продукте — не передавать.
 
 ## 14. Acceptance (2026-12-07)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

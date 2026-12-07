@@ -8,7 +8,7 @@ import { nextMajor, isPassed } from './nextMajor.js';
 const props = defineProps({
   tone: { type: String, default: 'neutral' },        // neutral | danger | warning | success (плитки статусной сводки)
   align: { type: String, default: 'start' },         // start | center (плитки-счётчики статусов)
-  size: { type: String, default: 'm' },              // m | s (04.12: плитки в ряд из 3 на Compact)
+  size: { type: String, default: 'm' },              // s | m (как Figma S, M; 04.12: плитки в ряд из 3 на Compact)
   label: String,
   value: [String, Number],
   unit: String,

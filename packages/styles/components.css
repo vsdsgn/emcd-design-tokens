@@ -1563,8 +1563,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 }
 
 /* Promo card — 🟡 beta (Figma «🟡 Promo card»: Size × Tone × Align; Title, Description, Show description / action / media / close / badge).
-   Подложка surface/level-1, обводка border/subtle (Accent — градиент border/accent → border/subtle), обрезка по краю. S — сайдбар: поля 16, radius/container, мин. высота 120, текст label-sm;
-   M — мобильный: поля 24, radius/surface, 178, заголовок heading-md Medium, описание body-md; L — дашборд Web: поля 24 / 32, 204. Текст при картинке — фиксированной ширины (124 · 230 · 340), не уже колонки.
+   Подложка surface/level-1, обводка border/subtle (Accent — градиент border/accent → border/subtle), обрезка по краю. S — сайдбар: поля surface/padding/md, radius/container, текст label-sm;
+   M — мобильный: поля surface/padding/lg, radius/surface, заголовок heading-md Medium, описание body-md; L — дашборд Web: поля surface/padding/lg (E-169). Высота с картинкой — 120 · 178 · 204. Текст при картинке — фиксированной ширины (124 · 230 · 340), не уже колонки.
    Media — абсолютный фон справа снизу за текстом (inset-inline-end / bottom): свечение (Accent — action/primary/default, Neutral — surface/level-3) и картинка 104 · 172 · 272, выходит за край. Center — бейдж над заголовком, всё по центру. */
 .emcd-promo { --pad: var(--surface-padding-md, 16px); --gap: var(--space-8, 8px); --tgap: var(--space-4, 4px); --text-w: 124px; --media: 104px; --min-h: 120px; --glow: var(--surface-level-3);
   --tfs: var(--type-label-sm-size, 12px); --tlh: var(--type-label-sm-line-height, 16px); --tff: var(--font-sans); --dfs: var(--type-label-sm-size, 12px); --dlh: var(--type-label-sm-line-height, 16px);
@@ -1576,7 +1576,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-promo--m { --pad: var(--surface-padding-lg, 24px); --gap: var(--space-16, 16px); --text-w: 230px; --media: 172px; --min-h: 178px; }
 .emcd-promo--l { --pad: var(--surface-padding-lg, 24px); --gap: var(--space-24, 24px); --text-w: 340px; --media: 272px; --min-h: 204px; }
 .emcd-promo--accent { --glow: var(--action-primary-default); box-shadow: none; }
-/* 07.12 (E-022, NM-20): высота по содержимому, как legacy banner; min-height (S 120 · M 178 · L 204) — только с картинкой. Сейчас — под .emcd-fit, в следующем major безусловно. */
+/* 07.12 (E-022, NM-20): высота по содержимому (решение 2.0; legacy Sidebar banner — 216 × 120 всегда с картинкой, E-169); min-height (S 120 · M 178 · L 204) — только с картинкой. Сейчас — под .emcd-fit, в следующем major безусловно. */
 :where(.emcd-fit) .emcd-promo:not(.emcd-promo--media) { min-height: 0; }
 /* Accent — градиентная обводка 1 px: рамка-маска поверх подложки */
 .emcd-promo--accent::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; padding: var(--border-width-default, 1px); pointer-events: none;
@@ -2358,7 +2358,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) :is(.emcd-fleet__label, .emcd-fleet__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where(.emcd-fit) .emcd-fleet__item-label { white-space: nowrap; }
+:where(.emcd-fit) .emcd-fleet__item { max-width: var(--size-legend-item-max, 160px); } /* 07.12 (E-161): пункт легенды Capacity ≤ 160, как Figma 2774:1037 / 1045 (NM-08) */
+:where(.emcd-fit) .emcd-fleet__item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Period grid · Desktop / Mobile + Period grid item + Time picker wheel — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Выбор месяца / квартала / года и времени в Date range panel.
    Ячейка Desktop 40 (поле 2) — кнопка 36, radius/sm, Label/MD; Mobile 48 (поле 3) — 42, радиус 10, Label/LG. Item: Hover — control/track; Selected — text/primary, текст surface/level-0;

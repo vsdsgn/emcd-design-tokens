@@ -13,7 +13,7 @@
 - Когда использовать: серия графика в легенде и тултипе (Size L 12); точка статуса внутри Status, Chip, Tab (Size S 6 / M 8).
 - Когда нет: статус с подписью — Status (в нём Marker); число — Badge Content=Number.
 - Правило выбора варианта:
-  - Shape: Dot — точки графика и статусы; Bar — квадрат: серии столбцов и областей (Bars, Stacked bars, Area) в легенде и тултипе; Line — линии графика (только Size L).
+  - Shape: Dot — точки графика и статусы; Bar — квадрат: серии столбцов и областей (Bars, Stacked bars, Area) в легенде и тултипе; статусы Bar — M 2×8 (Status bar) и L 2×12 (07.12: легенда полосы занятости Fleet summary Capacity — «Остаток» Neutral L рядом с серией L, как legacy Мониторинг); Line — линии графика (только Size L).
   - Color: Series 1–8 — серии графика (Series 1 = `border/accent`, 2–8 = `data/*`); Success · Warning · Danger · Info · Neutral — статусы (`status/*/solid`).
   - Size: S 6 / M 8 (по умолчанию) — точка статуса; L 12 — легенда и тултип графика.
   - Series: 1–8 = `data/1`…`data/8`; не больше 8 серий.
@@ -22,7 +22,7 @@
 
 ## 3. Anatomy
 - Корень `size/legend-swatch` (12 × 12); `marker` — точка или отрезок, цвет `data/1`…`data/8`, `radius/chip`; у Line — линия толщиной `chart/stroke`, Series 5–8 пунктиром.
-- Служебные слои (вариантов из 44): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Служебные слои (вариантов из 49): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент.
@@ -37,7 +37,7 @@
 | Color | Series 1 · Series 2 · Series 3 · Series 4 · Series 5 · Series 6 · Series 7 · Series 8 · Success · Warning · Danger · Info · Neutral | Success |
 | Size | S · M · L | M |
 
-Матрица: 44 из 117.
+Матрица: 49 из 117.
 
 ## 6. Content / slots
 - Текста нет; название серии — в Legend item.
@@ -65,9 +65,9 @@
 - Цвета `data/*` зависят только от темы; от бренда и режима Platform не зависят.
 
 ## 12. Figma projection
-- Набор `Marker`, вариантов 44 из 117; оси: Shape, Color, Size.
+- Набор `Marker`, вариантов 49 из 117; оси: Shape, Color, Size.
 - Борда: «Marker — борда · шаблон v3», разделов 12.
-- Описание: 714 знаков, разделы: Status: Level: Метка — Серия 1 — Когда использовать: Shape=Bar (01.
+- Описание: 957 знаков, разделы: Status: Level: Метка — Серия 1 — Когда использовать: Shape=Bar (01.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

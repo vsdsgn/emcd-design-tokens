@@ -16,7 +16,7 @@
   - Align (19.11): Start — по умолчанию (дашборд-сводки, ряд метрик); Center — плитки-счётчики статусов воркеров (Web и мобильный дашборд, как в продукте): подпись, число и дельта по центру; у Center боковые поля `space/4` — три плитки в ряд на 375, подпись одна строка «…».
   - Link (18.11): Icon button XS со стрелкой в правом нижнем углу — плитка ведёт в список (статусы воркеров); Danger — Secondary Danger, остальные — Tertiary
   - State: Default — данные есть; Skeleton — данные грузятся дольше 1 с.
-  - Label — что и за какой период; Value — крупное число (Heading/XL); Unit — отдельным текстом рядом с числом.
+  - Label — что и за какой период; Value — крупное число (M — Display/MD, S — Heading/LG; 07.12, E-172 — было «Heading/XL»); Unit — отдельным текстом рядом с числом.
   - Delta: On — есть сравнение с прошлым периодом: Badge S (Success — рост, Danger — падение, Neutral — без изменений) + Delta caption («к вчера»); Off — сравнения нет.
   - Info: по умолчанию Off (ⓘ — исключение, правило 04.12, docs/BUILD-RULES.md); On — только когда метрику без определения не понять (расчёт, комиссия, схема начислений): тултип с определением. В коде info пока true — NM-16 (docs/migration/next-major.md).
   - Show footer: On — в слот Footer ставится спарклайн / мини-график или ссылка; по умолчанию Off.
@@ -28,8 +28,8 @@
 
 ## 3. Anatomy
 - Корень: Tone=Neutral — `surface/next` (на уровень выше подложки, 15.11), обводка `border/subtle` (`border/width/default`); Danger / Warning / Success — `status/*/subtle` без обводки, значение `text/*`; `radius/container`, отступ `card/padding`, зазор `space/8` (min-width `size/field/min` 160 — 04.12; плитки статусов дашборда 160 в колонке Web).
-- `label row` (зазор `space/4`): `label` (`type/body/sm`, `text/secondary`) + иконка Info.
-- `value row` (зазор `space/6`): `value` (`type/heading/xl`, `font-weight/bold`, `font/family/display`, `text/primary`; по содержимому, max-width 240 — вмещает сумму с 8 знаками и тикером) + `unit` (`type/body/md`, `text/secondary`; max-width 64) — единица сразу за числом.
+- `label row` (зазор `space/4`): `label` (M `type/label/lg`, S `type/label/sm`; `text/secondary`) + иконка Info.
+- `value row` (зазор `space/6`): `value` (M `type/display/md`, S `type/heading/lg`; `font-weight/bold`, `font/family/display`, `text/primary`; по содержимому, max-width 240 — вмещает сумму с 8 знаками и тикером) + `unit` (M `type/body/md`, S `type/body/sm`; `text/secondary`; max-width 64) — единица сразу за числом.
 - `delta row` (зазор `space/6`, max-width 248): Badge S + `delta caption` (`type/body/sm`, `text/tertiary`; max-width 160).
 - Слот `Footer`; `ambient light` — `light/ambient/color` + `light/ambient/blur`.
 - Skeleton — три вложенных Skeleton (`skeleton/base`, `radius/inner`) в строках высотой строки текста.
@@ -39,7 +39,7 @@
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент; Skeleton — загрузка.
 - Default — подпись, число, единица, дельта.
-- Skeleton — три полосы на месте подписи, числа и дельты; высота как у Default (118), без прыжка при загрузке.
+- Skeleton — три полосы на месте подписи, числа и дельты; высота как у Default того же Size и Align (M 120 / Center 140, S 104 / Center 124; E-150), без прыжка при загрузке.
 
 ## 5. Properties
 Оси (варианты):
@@ -88,7 +88,7 @@
 - Дельта читается словами: «рост на 2,4 % к вчера».
 
 ## 10. Tokens
-- `корень`: заливка / цвет `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`, `surface/next`; интервал `space/8`; мин. ширина `size/field/min`, `size/field/multi-min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`, `surface/next`; интервал `space/8`; мин. ширина `size/field/min`, `size/field/multi-min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`, `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`; толщина обводки `border/width/default`.
 - `ambient light`: эффект `light/ambient/blur`; заливка / цвет `light/ambient/color`.
 - `label row`: интервал `space/4`.
 - `label`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/sm`.
@@ -110,7 +110,7 @@
 ## 12. Figma projection
 - Набор `Stat card`, вариантов 20 из 32; оси: State, Tone, Align, Size.
 - Борда: «Stat card — борда · шаблон v3», разделов 12.
-- Описание: 2241 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Expressive: Поиск: Legacy: Motion: Expressive (привязано):
+- Описание: 2548 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Expressive: Поиск: Legacy: Motion: Expressive (привязано):
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatCard`), Vue `packages/vue/src/DsStatCard.vue`, CSS `claude-ds/components/StatCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

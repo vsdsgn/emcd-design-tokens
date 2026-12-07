@@ -59,9 +59,13 @@ const roles = L => { const st = L.axes.find(a => a.name === 'State'); const size
 // Вариант: оси из want — обязательно, остальные — как можно ближе к варианту по умолчанию.
 const pickV = (L, want) => { const dp = L.P.get(L.def); let best = null, bs = -1; for (const v of L.variants) { const p = L.P.get(v); if (Object.entries(want).some(([a, b]) => p[a] !== b)) continue; const sc = L.axes.filter(a => p[a.name] === dp[a.name]).length; if (sc > bs) { best = v; bs = sc; } } return best; };
 // Матрица вариантов (срез): столбцы — State (без него — ось облика с наибольшим числом значений), строки — сочетания остальных осей облика. Не помещается по ширине — ячейки с подписью и переносом.
+// Оси размера и раскладки (≤ 3 значения) — тоже строки матрицы, если ячеек ≤ 48 (E-168, E-171; как board-v3).
+const mAxes = L => { const R = roles(L); const colAx = R.st || [...R.look].sort((a, b) => b.options.length - a.options.length)[0] || L.axes[L.axes.length - 1]; const rowAxes = R.look.filter(a => a !== colAx);
+  const cand = [R.size, ...R.other].filter(a => a && a !== colAx && a.options.length > 1 && a.options.length <= 3); const n = [...rowAxes, ...cand].reduce((m, a) => m * a.options.length, colAx.options.length);
+  return { R, colAx, rowAxes: n <= 48 ? [...rowAxes, ...cand] : rowAxes }; };
 const matrix = (L, W) => { const { axes, P } = L; const box = F('VERTICAL', 20);
   if (!axes.length) return add(box, inst(L.variants[0], W));
-  const R = roles(L); const colAx = R.st || [...R.look].sort((a, b) => b.options.length - a.options.length)[0] || axes[axes.length - 1]; const rowAxes = R.look.filter(a => a !== colAx);
+  const { R, colAx, rowAxes } = mAxes(L);
   const combos = rowAxes.reduce((acc, a) => acc.flatMap(c => a.options.map(o => ({ ...c, [a.name]: o }))), [{}]);
   const cell = new Map(); for (const c of combos) for (const o of colAx.options) { const v = pickV(L, { ...c, [colAx.name]: o }); if (v) cell.set(JSON.stringify(c) + '|' + o, v); }
   const keyOfC = c => rowAxes.map(a => c[a.name]).join(' · '); const liveC = combos.filter(c => colAx.options.some(o => cell.has(JSON.stringify(c) + '|' + o)));
@@ -106,7 +110,7 @@ for (const [bid, sid] of ARGS.pairs) { const res = { bid };
   // 04: срез вместо полной матрицы
   { const s = secOf('04'); const r = right(s); if (r) { for (const c of [...r.children]) if (isBlock(c, /^(Светлая|Тёмная) тема/)) c.remove();
     if (!R.st && !R.look.length) { if (!r.children.length) { s.remove(); res.s04 = 'убран'; } else { const nt = s.children[0].children[2]; if (nt) { await figma.loadFontAsync(nt.fontName); nt.characters = 'Оси State у набора нет: правила состояний — текстом; варианты — в 03.'; } res.s04 = 'только текст'; } }
-    else { const fixed = [R.size, ...R.other].filter(Boolean).map(a => a.name + ' = ' + L.P.get(def)[a.name]); const lc = s.children[0];
+    else { const MA = L.axes.length ? mAxes(L).rowAxes : []; const fixed = [R.size, ...R.other].filter(a => a && !MA.includes(a)).map(a => a.name + ' = ' + L.P.get(def)[a.name]); const lc = s.children[0];
       const tt = lc.children[1], nt = lc.children[2]; await figma.loadFontAsync(tt.fontName); tt.characters = R.st ? 'Состояния' : 'Варианты облика';
       if (nt) { await figma.loadFontAsync(nt.fontName); nt.characters = (R.st ? 'Одна логика состояний' : 'Оси облика') + ' в светлой и тёмной теме.' + (fixed.length ? ' Срез: ' + fixed.join(', ') + '. Полная матрица — в наборе.' : ''); }
       s.name = '04 · ' + tt.characters;

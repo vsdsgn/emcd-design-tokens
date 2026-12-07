@@ -66,7 +66,7 @@
 - `used`: заливка / цвет `data/5`; радиус `radius/xs`.
 - `legend`: интервал `space/24`.
 - `item · Используемая`: интервал `space/6`; maxw `size/legend-item/max`.
-- `marker`: высота `size/dot/md`, `size/legend-swatch`; ширина `size/dot/md`, `size/legend-swatch`.
+- `marker`: высота `size/legend-swatch`; ширина `size/legend-swatch`.
 - `icon/info-tooltip`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `item · Остаток`: интервал `space/6`; maxw `size/legend-item/max`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
@@ -79,7 +79,7 @@
 ## 12. Figma projection
 - Набор `Fleet summary`, вариантов 6 из 6; оси: Type, Layout.
 - Борда: «Fleet summary — борда · шаблон v3», разделов 11.
-- Описание: 1654 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет:
+- Описание: 1849 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

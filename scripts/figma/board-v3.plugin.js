@@ -69,9 +69,13 @@ const roles = L => { const st = L.axes.find(a => a.name === 'State'); const size
 // Вариант: оси из want — обязательно, остальные — как можно ближе к варианту по умолчанию.
 const pickV = (L, want) => { const dp = L.P.get(L.def); let best = null, bs = -1; for (const v of L.variants) { const p = L.P.get(v); if (Object.entries(want).some(([a, b]) => p[a] !== b)) continue; const sc = L.axes.filter(a => p[a.name] === dp[a.name]).length; if (sc > bs) { best = v; bs = sc; } } return best; };
 // Матрица вариантов (срез): столбцы — State (без него — ось облика с наибольшим числом значений), строки — сочетания остальных осей облика. Не помещается по ширине — ячейки с подписью и переносом.
+// Оси размера и раскладки (≤ 3 значения) — тоже строки матрицы, если ячеек ≤ 48: иначе варианты Size=S / Label position=Above на борде не видны (E-168, E-171; 07.12).
+const mAxes = L => { const R = roles(L); const colAx = R.st || [...R.look].sort((a, b) => b.options.length - a.options.length)[0] || L.axes[L.axes.length - 1]; const rowAxes = R.look.filter(a => a !== colAx);
+  const cand = [R.size, ...R.other].filter(a => a && a !== colAx && a.options.length > 1 && a.options.length <= 3); const n = [...rowAxes, ...cand].reduce((m, a) => m * a.options.length, colAx.options.length);
+  return { R, colAx, rowAxes: n <= 48 ? [...rowAxes, ...cand] : rowAxes }; };
 const matrix = (L, W) => { const { axes, P } = L; const box = F('VERTICAL', 20);
   if (!axes.length) return add(box, inst(L.variants[0], W));
-  const R = roles(L); const colAx = R.st || [...R.look].sort((a, b) => b.options.length - a.options.length)[0] || axes[axes.length - 1]; const rowAxes = R.look.filter(a => a !== colAx);
+  const { R, colAx, rowAxes } = mAxes(L);
   const combos = rowAxes.reduce((acc, a) => acc.flatMap(c => a.options.map(o => ({ ...c, [a.name]: o }))), [{}]);
   const cell = new Map(); for (const c of combos) for (const o of colAx.options) { const v = pickV(L, { ...c, [colAx.name]: o }); if (v) cell.set(JSON.stringify(c) + '|' + o, v); }
   const keyOfC = c => rowAxes.map(a => c[a.name]).join(' · '); const liveC = combos.filter(c => colAx.options.some(o => cell.has(JSON.stringify(c) + '|' + o)));
@@ -128,7 +132,7 @@ try {
         const st = stage(BASE, RW, 32); add(b, st); add(st, T(a.name, 13, 'Semi Bold', V['text/primary'])); const w = wrap(RW - 64, 24); w.counterAxisAlignItems = 'MAX'; add(st, w);
         for (const [o, v] of vs) add(w, add(F('VERTICAL', 8), cap(o, 11), inst(v, cw))); } } }
   // 04
-  { const R = roles(L); const fixed = [R.size, ...R.other].filter(Boolean).map(a => a.name + ' = ' + L.P.get(def)[a.name]);
+  { const R = roles(L); const MA = axes.length ? mAxes(L).rowAxes : []; const fixed = [R.size, ...R.other].filter(a => a && !MA.includes(a)).map(a => a.name + ' = ' + L.P.get(def)[a.name]);
     if (!R.st && !R.look.length) { if (S.states.length) bullets(sec('04', 'Состояния', 'Оси State и осей облика у набора нет.'), S.states); else skip('04 · Состояния', 'нет оси State и осей облика: варианты — в 03 «Раскладка и содержимое»'); } else {
     const r = sec('04', R.st ? 'Состояния' : 'Варианты облика', (R.st ? 'Одна логика состояний' : 'Оси облика') + ' в светлой и тёмной теме.' + (fixed.length ? ' Срез: ' + fixed.join(', ') + '. Полная матрица — в наборе.' : '')); if (S.states.length) bullets(r, S.states);
     for (const [t, name] of [['Light', 'Светлая тема'], ['Dark', 'Тёмная тема']]) { const b = block(r, name); const st = stage({ ...BASE, Theme: t }, RW); add(b, st); add(st, matrix(L, RW - 96)); } } }
@@ -181,6 +185,10 @@ try {
     const b = block(r, 'Длинный текст в контейнере 560'); const st = stage(BASE, RW); add(b, st); const box = fixW(F('VERTICAL', 0), 560); box.clipsContent = false; add(st, box); const i = def.createInstance(); add(box, i); let nT = 0; // экземпляр 1:1, без rescale; длинный текст — и во вложенных открытых экземплярах (Input, Selection group; 03.12)
     try { await loadFonts(i); for (const x of [i, ...i.findAll(n => n.type === 'INSTANCE' && n.isExposedInstance)]) { const cp = x.componentProperties; const u = {}; const numK = new Set(); const mc = await x.getMainComponentAsync(); if (mc) for (const t of mc.findAll(n => n.type === 'TEXT')) { const rf = t.componentPropertyReferences; if (rf && rf.characters && t.minWidth != null && t.textTruncation === 'DISABLED') numK.add(rf.characters); } for (const k in cp) { if (cp[k].type === 'TEXT') { u[k] = numK.has(k) ? LONG_NUM : LONG; nT++; } else if (cp[k].type === 'BOOLEAN' && /^Show (helper|description|caption|subtitle)/i.test(k)) u[k] = true; } if (Object.keys(u).length) x.setProperties(u); } } catch (e) { errors.push('12: ' + String(e.message || e).slice(0, 80)); }
     if (!nT) b.remove(); else if (i.width > 560) try { i.layoutSizingHorizontal = 'FILL'; } catch (e) { errors.push('12 FILL: ' + String(e.message || e).slice(0, 80)); } // усечение и пределы строк — у самого компонента (BUILD-RULES «Всё умещается»), борда их не дописывает
+    // Узкая ширина (E-170, 07.12): текст по умолчанию на min корня и ширинах телефона (288 — контент 320, 343 — контент 375); D.narrow — свой список из board-data.
+    const NW = D.narrow || (def.minWidth != null && def.width <= 400 ? [def.minWidth, 288, 343] : []); const nw = [...new Set(NW.filter(w => w >= (def.minWidth || 0)))].sort((a, b) => a - b);
+    if (nw.length) { const nb = block(r, 'Узкая ширина: ' + nw.join(' · ')); add(nb, T('Текст по умолчанию; подписи, которым не хватает места, усечены «…», числа — целиком.', 13, 'Regular', GREY, RW)); const ns = stage(BASE, RW); add(nb, ns); const row = F('HORIZONTAL', 32); row.counterAxisAlignItems = 'MIN'; add(ns, row);
+      for (const w of nw) { const ni = def.createInstance(); add(row, add(F('VERTICAL', 8), cap(w + ' px', 11), ni)); try { ni.resize(w, ni.height); } catch (e) { errors.push('12 узкая ' + w + ': ' + String(e.message || e).slice(0, 60)); } } }
   } else skip('12 · Локали и RTL');
   // Остальные наборы страницы
   for (const X of D.sets.slice(1)) { const r = sec('13', 'Набор: ' + X.name, X.what); const LX = await live(X.id);

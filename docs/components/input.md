@@ -41,7 +41,7 @@
 - Disabled — фон `control/surface/disabled`, все тексты `text/disabled`; причина — рядом.
 - Read-only — фон как у Disabled, рамка `border/subtle`, значение `text/primary`, без рамки фокуса; значение копируется.
 - Loading — спиннер в конце поля.
-- Skeleton — фон `skeleton/base`; слоты, подсказка и счётчик скрыты (свойства Show … не действуют).
+- Skeleton — фон `skeleton/base`; слоты и счётчик скрыты; подсказка (Show helper) остаётся — высота Skeleton = Default, поле не прыгает при загрузке (07.12, E-164; в коде подсказка — плашкой).
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
 
 ## 5. Properties
@@ -95,7 +95,7 @@
 ## 12. Figma projection
 - Набор `Input`, вариантов 54 из 54; оси: Size, Label position, State.
 - Борда: «Input — борда · шаблон v3», разделов 12.
-- Описание: 2819 знаков, разделы: Status: Level: Когда использовать: Длинный текст: Helper и Counter — Матрица: Размеры (01. Legacy: Текстовое поле. • Leading — • Inline — • Trailing —
+- Описание: 2879 знаков, разделы: Status: Level: Когда использовать: Длинный текст: Helper и Counter — Матрица: Размеры (01. Legacy: Текстовое поле. • Leading — • Inline — • Trailing —
 - Оси менять на корне; свойства — у слоя `Field` (раскрытый экземпляр `_Field base`).
 - Экземпляров в файле (13.11): 272, у всех первый слой — `Field`; «Show counter без Show helper» — 0.
 
@@ -103,10 +103,10 @@
 Код в репо: React `packages/react/src/index.js` (`Input`), Vue `packages/vue/src/DsInput.vue`, CSS `claude-ds/components/Input/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsInput>`; Flutter: `DsInput`.
-- Props: `size`: s | m | l; `labelPosition`: on-border | above; `error`: boolean; `disabled`: boolean; `readonly`: boolean; `loading`: boolean; `skeleton`: boolean.
-- Состояния (Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `readonly`, `loading`, `skeleton` — props.
+- Props: `size`: s | m | l (без size — m); `labelPosition`: on-border | above; `state`: default | error | disabled | readonly | loading | skeleton (одним prop); `label`, `hint`, `error`, `counter`, `suffix`: текст; `leading`, `trailing`: узлы слотов; остальные атрибуты — нативному `input` (value, placeholder, onChange).
+- Состояния (Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; Error, Disabled, Read-only, Loading, Skeleton — значения prop `state` (07.12, E-173; было «булевы props»); `error` — текст ошибки, при нём поле в Error.
 - Vue `Input` (DSP) — сверка не сделана, код недоступен.
-- Свойства базы (слой `Field`) — props: `label`, `showLabel`, `value` (v-model), `helper`, `showHelper`, `counter`, `showCounter`, слоты `leading` / `inline` / `trailing`; `readonly`, `disabled`, `loading`, `skeleton`.
+- Свойства базы (слой `Field`) в коде (07.12, E-173): Label → `label`, Value → `value` (Vue — v-model), Helper → `hint`, Counter → `counter`, Leading / Trailing → `leading` / `trailing`, Inline (единица) → `suffix`; Show … — по наличию значения; состояние — один prop `state`.
 
 ## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 (2026-11-13).
@@ -119,7 +119,7 @@
 - Legacy: DS Web input (подпись в разрыве рамки, XL 56 · r 12 · отступы 16, курсор перед значением, подсказка под полем). Докрутка 2.0: S 40 / M 48 / L 56 (поле), Read-only, подпись над полем, кольцо фокуса, зоны, слоты.
 - 2026-11-13, MAJOR для макетов: свойства Label, Value, Helper, Counter, Show …, слоты — теперь на слое `Field`, у корня остались только оси Size, Label position, State. Значения свойств в экземплярах внутри Components перенесены скриптом; в продуктовых файлах при обновлении библиотеки оверрайды свойств сбросятся — выставить заново на слое `Field`.
 - Высота с подсказкой: +4 px (зазор подсказки базы `space/6` вместо 2): M 88 → 92.
-- Skeleton скрывает слоты, подсказку и счётчик.
+- Skeleton скрывает слоты; строка подсказки остаётся (плашкой), высота = Default (E-164).
 - Потребители в библиотеке: Password field (4), Select (24), Dropdown panel (2), Menu (2) — пересобраны на новом наборе.
 - Потери при замене: содержимое слота Trailing у трёх архивных экземпляров (32:1250, 32:1496, 170:1691) не восстановлено; на бордах сброшены единичные оверрайды текста. Откат — точка в Version history от 13.11.
 

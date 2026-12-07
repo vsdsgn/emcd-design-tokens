@@ -32,9 +32,9 @@ const share = computed(() => (Number(c.value.total) > 0 ? Math.min(1, Math.max(0
       <p v-if="c.caption != null" class="emcd-fleet__caption">{{ c.caption }}</p>
       <div class="emcd-fleet__track" role="img" :aria-label="`${c.usedLabel} ${Math.round(share * 100)} %`"><span class="emcd-fleet__used" :style="{ width: share * 100 + '%' }" /></div>
       <ul class="emcd-fleet__legend">
-        <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" :series="5" size="l" /><span class="emcd-fleet__item-label">{{ c.usedLabel }}</span>
+        <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" :series="5" size="l" /><span class="emcd-fleet__item-label" :title="typeof c.usedLabel === 'string' ? c.usedLabel : undefined">{{ c.usedLabel }}</span>
           <span class="emcd-fleet__info" role="img" :aria-label="c.usedInfo || 'Пояснение'" :title="c.usedInfo"><DsIcon name="info" size="sm" /></span></li>
-        <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" tone="neutral" size="m" /><span class="emcd-fleet__item-label">{{ c.restLabel }}</span>
+        <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" tone="neutral" size="l" /><span class="emcd-fleet__item-label" :title="typeof c.restLabel === 'string' ? c.restLabel : undefined">{{ c.restLabel }}</span>
           <span class="emcd-fleet__info" role="img" :aria-label="c.restInfo || 'Пояснение'" :title="c.restInfo"><DsIcon name="info" size="sm" /></span></li>
       </ul>
     </div>

@@ -444,15 +444,17 @@ function Progress({ size = 's', tone = 'accent', mode = 'determinate', label, va
  *  segments: [{ tone: 'danger'|'warning'|'success'|'neutral', label, value, count }] — порядок Danger → Warning → Success → Neutral, ширина сегмента — доля count (минимум 8 px). */
 const STATUS_BAR_ORDER = ['danger', 'warning', 'success', 'neutral'];
 function StatusBar({ caption, showCaption = true, showLegend = true, segments = [], className, ...rest }) {
-  const segs = segments.filter((x) => x && Number(x.count) > 0 || (x && x.value != null)).slice().sort((a, b) => STATUS_BAR_ORDER.indexOf(a.tone) - STATUS_BAR_ORDER.indexOf(b.tone));
+  // 07.12 (E-158): пункт легенды есть у каждого статуса; статус с нулём — сегмента в дорожке нет, значение «—» (как Vue и контракт).
+  const segs = segments.filter(Boolean).slice().sort((a, b) => STATUS_BAR_ORDER.indexOf(a.tone) - STATUS_BAR_ORDER.indexOf(b.tone));
+  const shown = (x) => x.value ?? (Number(x.count) > 0 ? x.count : '—');
   const total = segs.reduce((a, x) => a + (Number(x.count) || 0), 0);
-  const summary = segs.map((x) => `${x.label} ${x.value ?? x.count}`).join(', ');
+  const summary = segs.map((x) => `${x.label} ${shown(x)}`).join(', ');
   return h('div', { className: cx('emcd-status-bar', className), ...rest },
     showCaption && caption != null && h('p', { className: 'emcd-status-bar__caption' }, caption),
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
       segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), style: { flexGrow: total ? Number(x.count) / total : 1 } }))),
     showLegend && h('ul', { className: 'emcd-status-bar__legend', 'aria-hidden': true },
-      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label', title: typeof x.label === 'string' ? x.label : undefined }, x.label), h('span', { className: 'emcd-status-bar__value' }, x.value ?? x.count)))));
+      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label', title: typeof x.label === 'string' ? x.label : undefined }, x.label), h('span', { className: 'emcd-status-bar__value' }, shown(x))))));
 }
 
 /** Bulk action bar — полоса массовых действий над выбранными строками (draft, 22.11): «Выбрано N из M», до двух действий (Button Tertiary M),
@@ -1494,7 +1496,7 @@ function Table({ columns = [], rows = [], density = 'compact', sort, defaultSort
 }
 
 /** Promo card — промо: заголовок, описание, одно действие, картинка справа. size: s (сайдбар 222) · m (мобильный, 335) · l (дашборд Web, 545); tone: neutral | accent (главная акция: градиентная обводка, Primary);
- *  align: start | center (анонс без картинки и закрытия, бейдж над заголовком). Действие — Button S: в S — Text, в M / L — Primary (Accent) / Secondary (Neutral).
+ *  align: start | center (анонс без картинки и закрытия, бейдж над заголовком). Действие — Button S: в S — Link, в M / L — Primary (Accent) / Secondary (Neutral).
  *  showMedia + media (src или узел) — картинка со свечением, обрезается краем; showClose — крестик (onClose), закрытая не возвращается; showBadge — Badge S Accent («Новое»). */
 function PromoCard({ size = 's', tone = 'neutral', align = 'start', title, description, showDescription = true, showAction = true, actionLabel = 'Подробнее', onAction,
   showMedia = false, media, showClose = true, onClose, closeLabel = 'Скрыть', showBadge = false, badgeLabel = 'Новое', className, children, ...rest }) {
@@ -2456,7 +2458,7 @@ function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout
 }
 
 /** Fleet summary (draft, виджет; Мониторинг «Главная» — «Устройства» и «Мощность», 1:1 по составу 02.12). Три числа в ряд (metrics: [{ label, value, unit }]: Label/MD text/tertiary,
- *  Heading/XL, единица text/tertiary) и под ними: type='statuses' — Status bar (caption, segments — как у StatusBar); type='capacity' — полоса занятости (control/track + used data/5,
+ *  Heading/LG, единица text/tertiary) и под ними: type='statuses' — Status bar (caption, segments — как у StatusBar); type='capacity' — полоса занятости (control/track + used data/5,
  *  radius/xs, высота 16): capacity = { caption: 'Мощность', used, total, usedLabel, restLabel, usedInfo, restInfo } — легенда «Используемая / Остаток» с «i» (пояснение в title).
  *  05.12 (E-029, только добавлено): layout='stack' — метрики столбиком через 16 для Compact (06.12, E-131: подпись над числом, как в Figma Layout=Stack); по умолчанию 'row' — прежний вид.
  *  03.12 (только добавлено): type='hashrate' — WL B2B «Analytics → Mining» (карточка «Hashrates»): title (Label/LG text/primary) + три числа + Status bar «Воркеры» из трёх статусов; title — у любого type, без него прежний вид. */
@@ -2474,8 +2476,8 @@ function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], 
         c.caption != null && h('p', { className: 'emcd-fleet__caption' }, c.caption),
         h('div', { className: 'emcd-fleet__track', role: 'img', 'aria-label': `${c.usedLabel} ${Math.round(share * 100)} %` }, h('span', { className: 'emcd-fleet__used', style: { width: share * 100 + '%' } })),
         h('ul', { className: 'emcd-fleet__legend' },
-          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.usedLabel), info(c.usedInfo)),
-          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'm' }), h('span', { className: 'emcd-fleet__item-label' }, c.restLabel), info(c.restInfo))))
+          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.usedLabel === 'string' ? c.usedLabel : undefined }, c.usedLabel), info(c.usedInfo)),
+          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.restLabel === 'string' ? c.restLabel : undefined }, c.restLabel), info(c.restInfo))))
       : h(StatusBar, { caption, segments }));
 }
 window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, TableSummaryBar, StatStrip, FleetSummary };

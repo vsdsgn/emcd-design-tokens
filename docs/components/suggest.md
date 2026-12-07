@@ -25,7 +25,7 @@
 - Иконка `icon/size/md` по тону (`icon/info`, `icon/check-circle`, `icon/alert-triangle`, `icon/alert-circle`) → `content` (`space/12`): `text` (`space/4`; `title` — `type/label/lg`, `text/primary`; `description` — `type/label/md`, `text/secondary`) и `actions` (`space/8`).
 - `primary` — вложенная Button `control/height/sm`: Tertiary S во всех вариантах (2026-11-26: Secondary / Primary на тонированной подложке сливались с цветом сообщения, кнопка выглядела полупрозрачной); `secondary` — Button с обводкой (`action/tertiary/default`, `control/border/default`).
 - `close` — Icon button `control/height/sm` в правом верхнем углу.
-- Вложено: `media/status` ×3, `Button` ×20, `Icon button` ×10, иконки ×2.
+- Вложено: `media/status` ×6, `Button` ×20, `Icon button` ×10, иконки ×4.
 - Служебные слои (вариантов из 10): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -77,14 +77,14 @@
 - Кнопки достижимы по Tab в порядке чтения. Кольцо фокуса и зоны нажатия — у вложенных Button и крестика.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-2`; интервал `space/16`; мин. ширина `size/card/min`; отступы `space/16`, `space/48`, `surface/padding/md`, `surface/padding/sm`; радиус `radius/control`, `radius/control-sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `accent/subtle`, `status/danger/subtle`, `status/success/subtle`, `status/warning/subtle`, `surface/level-2`; интервал `space/16`; мин. ширина `size/card/min`; отступы `space/16`, `space/48`, `surface/padding/md`, `surface/padding/sm`; радиус `radius/control`, `radius/control-sm`; обводка `border/accent`, `border/subtle`, `status/danger/border`, `status/success/border`, `status/warning/border`; толщина обводки `border/width/default`.
 - `light`: эффект `light/ambient/blur`; заливка / цвет `light/status/attention`, `light/status/brand`, `light/status/error`, `light/status/neutral`, `light/status/success`; видимость `decor/light`.
-- `content`: интервал `space/12`.
-- `text`: интервал `space/4`.
+- `content`: gap2 `space/12`; интервал `space/12`.
+- `text`: интервал `space/4`; мин. ширина `size/field/min`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
 - `description`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `actions`: интервал `space/8`.
-- `primary`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`.
+- `primary`: заливка / цвет `action/secondary/default`, `action/tertiary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`; обводка `control/border/default`; толщина обводки `border/width/default`.
 - `secondary`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`; обводка `control/border/default`; толщина обводки `border/width/default`.
 - `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `colored border`: радиус `radius/control`, `radius/control-sm`; обводка `border/accent`, `status/danger/solid`, `status/success/solid`, `status/warning/solid`; толщина обводки `border/width/default`; видимость `decor/tint`.
@@ -99,7 +99,7 @@
 ## 12. Figma projection
 - Набор `Suggest`, вариантов 10 из 10; оси: Layout, Tone.
 - Борда: «Suggest — борда · шаблон v3», разделов 11.
-- Описание: 2356 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Card — Кнопки (26. Перенос 1:
+- Описание: 2704 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Card — Кнопки (26. Перенос 1: Strip (04.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Suggest`), Vue `packages/vue/src/DsSuggest.vue`, CSS `claude-ds/components/Suggest/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

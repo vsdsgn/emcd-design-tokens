@@ -199,6 +199,11 @@ function build(d) {
 }
 
 // ---------- draft ----------
+// 07.12 (E-163): у draft-наборов с кодом §13 — из кода, а не из свойств Figma: умолчания кода до major (пометка NM). См. docs/LESSONS.md#l-092
+const DRAFT_CODE = {
+  'Status bar': { codeProps: ['`caption`: строка или слот', '`showCaption`: boolean = true', '`showLegend`: boolean = true', '`segments`: [{ tone: danger | warning | success | neutral, label, count, value }] — вместо свойств Figma «Danger label», «Danger value», «Show danger» и т. д.: сегмент дорожки — при count > 0, пункт легенды — у каждого статуса, значение `value` или count, при нуле «—» (E-158); статуса нет в продукте — не передавать'] },
+  'Account widget': { codeProps: ['`type`: main | trading | mining', '`layout`: compact | web', '`label`, `amount`, `decimals`: строка или слот', '`rows`, `pending`, `actions`, `changes`: данные', '`showInfo`: boolean = true (Figma Show info = Off; false — в следующем major, NM-16)', '`showBadge`: boolean = true', '`showChanges`: boolean = true (Figma Show changes = Off; false — в следующем major, NM-11)', '`showSubBalances`: boolean = true', '`showPending`: boolean = true', '`onTransfer`, `transferLabel`'] },
+};
 const TBD = '- Не описано: заполнить при переводе в beta.';
 const DRAFT = new Map(fs.readFileSync('scripts/contract-draft-data.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#'))
   .map((l) => { const [name, what, use, dont, a11y, legacy, rule, anatomy, never, behavior, content] = l.split(' | ').map((x) => x.trim()); return [name, { what, use, dont, a11y, legacy, rule, anatomy, never, behavior, content }]; }));
@@ -260,7 +265,7 @@ function buildDraft(s) {
   L.push(`- ${s.type === 'SET' ? `Набор \`${s.name}\`, вариантов ${s.variants} из ${s.full}` : `Компонент \`${s.name}\``}; оси: ${Object.keys(s.axes || {}).join(', ') || 'нет'}.`);
   L.push(`- Борда: ${board ? `«${board.name}», разделов ${board.sections.length}` : 'шаблона v3 нет'}.`);
   L.push(`- Описание: ${s.descLen} знаков, разделы: ${(s.descHeads || []).join(' ') || '—'}`);
-  L.push('', '## 13. Code projection', codeBlock(s, {}));
+  L.push('', '## 13. Code projection', codeBlock(s, DRAFT_CODE[s.name] || {}));
   L.push('', `## 14. Acceptance (${date})`);
   L.push(base && !B.props ? `- Плагины \`audit\`, \`variables-check\`, \`audit-parity\` прогнаны после замены (${B.date}): \`audit\` 0, OVERLAY и SERVICE 0; остаток (числа min / max и др.) — в замечаниях ниже и в \`${B.doc}\`, раздел 14. Стенд — на пилоте базы.`
     : base ? `- Плагины \`audit\`, \`variables-check\`, \`audit-parity\` прогнаны после замены (${DRAFT_BASE[base].date}): по набору 0; замечания базы — \`${DRAFT_BASE[base].doc}\`, раздел 14. Стенд — на пилоте базы.`
@@ -285,6 +290,8 @@ fs.mkdirSync('docs/components', { recursive: true });
 for (const [name, make] of out) {
   const file = `docs/components/${kebab(name)}.md`;
   const text = make();
+  // 07.12 (E-159): сокращение чисел до K / M делает продукт — в коде DS форматирования нет; контракт не приписывает коду поведение, которого нет. См. docs/LESSONS.md#l-094
+  if (/код (DS )?сокращает/.test(text)) throw new Error(`contract-build: ${file} — «код сокращает»: в коде DS сокращения чисел нет, пишите «продукт сокращает до передачи» (E-159)`);
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   if (old === text) continue;
   changed++;

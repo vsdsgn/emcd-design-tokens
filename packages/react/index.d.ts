@@ -443,7 +443,7 @@ export interface StatCardProps {
   /** start — по умолчанию; center — плитки-счётчики статусов воркеров: всё по центру, поля 4 по бокам и 32 снизу. */
   align?: 'start' | 'center';
   /** m — по умолчанию; s — плитки в ряд из 3 на Compact: подпись 12, значение 20, min size-field-multi-min 96 (04.12). */
-  size?: 'm' | 's';
+  size?: 's' | 'm';
   /** Что и за какой период: «Хешрейт · 24 ч». */
   label?: ReactNode;
   value?: ReactNode;

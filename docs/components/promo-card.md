@@ -26,7 +26,7 @@
 - Не делаем: больше одной промо-карточки на экран; два действия; картинка, несущая смысл без текста; возврат закрытой карточки в той же сессии.
 
 ## 3. Anatomy
-- Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `space/16`, M `space/24`, L `space/24` / `space/32`; высота — по содержимому (07.12, E-022, как legacy banner: HUG без min-height); с Show media — по картинке через `media reserve`: S 120 · M 178 · L 204 (было до 07.12: min-height 120 / 178 / 204 у всех — без картинки пустой низ).
+- Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `surface/padding/md`, M / L `surface/padding/lg` (по платформе: Web 16 / 24, Mobile 12 / 16; 07.12, E-169 — было «space/16 · 24 · 24 / 32»); высота — по содержимому: без картинки HUG без min-height (решение 2.0, 07.12, E-022; legacy DS Web `Sidebar banner` — фиксированный 216 × 120 всегда с картинкой, E-169); с Show media — по картинке через `media reserve`: S 120 (= legacy 120) · M 178 · L 204 (было до 07.12: min-height 120 / 178 / 204 у всех — без картинки пустой низ).
 - `body` — ряд `column` + `close`; `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12); при Show media = On справа от колонки — `media reserve` (S 26 · M 25 · L 125 + зазор `space/8`; виден только с Show media), в карточке по умолчанию текст прежний S 124 · M 230 · L 340 (было 19.11: `text` фиксированной ширины всегда — без картинки справа пусто, E-096).
 - `text` — `title row` (`title` + `badge`, зазор `space/8`; заголовок — до 2 строк по ширине `text` (S — до 3), дальше «…»; бейдж — следующим рядом) и `description` (`text/secondary`), зазор S `space/4`, M / L `space/8`; S — `type/label/sm` (12); M / L — заголовок `type/heading/md` (20, Medium), описание `type/body/md` (14).
 - `action` — вложенный Button S (`control/height/sm`).
@@ -58,8 +58,8 @@
 | Description | текст | «Получи каталог ASIC по выгодным ценам» | 12 из 12 |
 | Show description | булево | вкл | 12 из 12 |
 | Show action | булево | вкл | 12 из 12 |
-| Show media | булево | выкл | 12 из 12 |
-| Show close | булево | вкл | 12 из 12 |
+| Show media | булево | выкл | 6 из 12 |
+| Show close | булево | вкл | 6 из 12 |
 | Show badge | булево | выкл | 12 из 12 |
 
 - Title, Description — текст; Show description (вкл.), Show action (вкл.), Show media (выкл.), Show close (вкл., 2026-11-15), Show badge (выкл., 2026-11-17).
@@ -94,7 +94,7 @@
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/heading/md`, `type/label/sm`.
 - `badge`: заливка / цвет `accent/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
 - `description`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/body/md`, `type/label/sm`.
-- `action`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
+- `action`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`, `radius/xs`.
 - `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - Значений без переменной: 12 (напр. `(root):w=222`, `(root):w=335`, `(root):w=545`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -105,7 +105,7 @@
 ## 12. Figma projection
 - Набор `Promo card`, вариантов 12 из 12; оси: Size, Tone, Align.
 - Борда: «Promo card — борда · шаблон v3», разделов 12.
-- Описание: 1241 знаков, разделы: Status: Level: Промо-карточка: Когда использовать: Правила: A11y: Legacy: Токены: Действие —
+- Описание: 1508 знаков, разделы: Status: Level: Промо-карточка: Когда использовать: Правила: A11y: Legacy: Токены: Действие —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PromoCard`), Vue `packages/vue/src/DsPromoCard.vue`, CSS `claude-ds/components/PromoCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

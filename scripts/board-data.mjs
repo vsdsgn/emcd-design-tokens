@@ -75,6 +75,8 @@ function parse(name) {
 }
 
 // Где набор вложен в другие наборы — для раздела 07 «Примеры в составе».
+// Стенд «Узкая ширина» в разделе 12 со своим списком ширин (E-170, 07.12: порог 4 подписей сегментов Account widget — 329).
+const NARROW = { 'Account widget': [280, 288, 329, 343] };
 const usedIn = {};
 for (const p of manifest.pages) for (const s of p.sets) for (const k of Object.keys(s.nested || {})) (usedIn[k] = usedIn[k] || []).push({ name: s.name, id: s.id });
 // Уровень в шапке борды — из манифеста (поле level страницы, docs/levels.md), а не по разделу страниц в файле (ревью 03.12: Chart plot, Transaction, виджеты).
@@ -93,7 +95,7 @@ for (const p of manifest.pages) for (const b of p.boards || []) {
   if (!sets.length) { skipped.push(`${bname}: набора или контракта нет`); continue; }
   // Дополнительным наборам борды нужны только назначение, правило выбора и токены.
   for (let i = 1; i < sets.length; i++) { const { id, name, what, rule, tokens } = sets[i]; sets[i] = { id, name, what, rule, tokens }; }
-  const D = { board: b.id, boardName: b.name, pageId: p.pageId, page: p.page, name: bname, level: LEVEL[p.level] || '', generated: manifest.generated, sets, usedIn: used(names) };
+  const D = { board: b.id, boardName: b.name, pageId: p.pageId, page: p.page, name: bname, level: LEVEL[p.level] || '', generated: manifest.generated, sets, usedIn: used(names), ...(NARROW[bname] ? { narrow: NARROW[bname] } : {}) };
   fs.writeFileSync(`${out}/${b.id.replace(':', '-')}.json`, JSON.stringify(D));
   done.push(`${b.id} ${bname} · наборов ${sets.length} · ${sets[0].status}`);
 }
@@ -110,7 +112,7 @@ if (only) for (const p of manifest.pages) {
   if (!sets.length) continue;
   for (let i = 1; i < sets.length; i++) { const { id, name, what, rule, tokens } = sets[i]; sets[i] = { id, name, what, rule, tokens }; }
   const main = sets[0];
-  const D = { boardName: `${main.name} — борда · шаблон v3`, pageId: p.pageId, page: p.page, name: main.name, level: LEVEL[p.level] || '', generated: manifest.generated, sets, usedIn: used(sets.map((x) => x.name)) };
+  const D = { boardName: `${main.name} — борда · шаблон v3`, pageId: p.pageId, page: p.page, name: main.name, level: LEVEL[p.level] || '', generated: manifest.generated, sets, usedIn: used(sets.map((x) => x.name)), ...(NARROW[main.name] ? { narrow: NARROW[main.name] } : {}) };
   fs.writeFileSync(`${out}/new-${main.id.replace(':', '-')}.json`, JSON.stringify(D));
   done.push(`новая ${sets.map((s) => s.name).join(' + ')} · ${main.status}`);
 }

@@ -40,7 +40,7 @@
 - Disabled — фон `control/surface/disabled`, все тексты `text/disabled`.
 - Read-only — фон как у Disabled, рамка `border/subtle`, текст `text/primary`; копируется.
 - Loading — спиннер в конце поля.
-- Skeleton — фон `skeleton/base`; подсказка и счётчик скрыты.
+- Skeleton — фон `skeleton/base`; счётчик скрыт, подсказка (Show helper) остаётся — высота = Default (07.12, E-164, как Input).
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
 
 ## 5. Properties
@@ -90,7 +90,7 @@
 ## 12. Figma projection
 - Набор `Textarea`, вариантов 18 из 18; оси: Size, Label position, State.
 - Борда: «Textarea — борда · шаблон v3», разделов 12.
-- Описание: 1141 знаков, разделы: Status: Level: Многострочное поле: Когда использовать: Skeleton: Состояния: A11y: Зона нажатия — Матрица: Legacy:
+- Описание: 1196 знаков, разделы: Status: Level: Многострочное поле: Когда использовать: Skeleton: Состояния: A11y: Зона нажатия — Матрица: Legacy:
 - Оси менять на корне; свойства — у слоя `Field` (раскрытый экземпляр `_Field base`).
 - Экземпляров в файле (13.11): 152; значения свойств перенесены у 72; обрезаний родительскими рамками — 0; «Show counter без Show helper» — 0.
 
@@ -98,10 +98,10 @@
 Код в репо: React `packages/react/src/index.js` (`Textarea`), Vue `packages/vue/src/DsTextarea.vue`, CSS `claude-ds/components/Textarea/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTextarea>`; Flutter: `DsTextarea`.
-- Props: `size`: m | l; `labelPosition`: above; `error`: boolean; `disabled`: boolean; `readonly`: boolean; `loading`: boolean; `skeleton`: boolean.
-- Состояния (Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `readonly`, `loading`, `skeleton` — props.
+- Props: `size`: s | m | l (без size — m); `state`: default | error | disabled | readonly | skeleton (одним prop; Vue — без skeleton, E-173); `label`, `hint`, `error`, `counter`: текст; `maxLength` (Vue — `maxlength`): число (счётчик «N/max»); остальные атрибуты — нативному `textarea`; Loading в коде нет.
+- Состояния (Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; Error, Disabled, Read-only, Skeleton — значения prop `state` (07.12, E-173); `error` — текст ошибки; Loading — только в Figma (база), в коде Textarea нет.
 - Vue `Textarea` (DSP) — сверка не сделана, код недоступен; HTML/CSS — есть (описание набора).
-- Свойства базы (слой `Field`) — props: `label`, `showLabel`, `value` (v-model), `helper`, `showHelper`, `counter`, `showCounter`, `rows` (минимум 3); `readonly`, `disabled`, `loading`, `skeleton`.
+- Свойства базы (слой `Field`) в коде (07.12, E-173): Label → `label`, Value → `value` (Vue — v-model), Helper → `hint`, Counter → `counter` (или `maxLength`); `rows` — нативный атрибут (минимум 3); состояние — один prop `state`.
 
 ## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 (2026-11-13).
@@ -113,7 +113,7 @@
 ## 15. Migration
 - Legacy: DS Web textarea.
 - 2026-11-13, MAJOR для макетов: 14 свойств набора удалены, свойства — на слое `Field`; в продуктовых файлах оверрайды свойств сбросятся при обновлении библиотеки.
-- Высота с подсказкой: 144 → 148 (зазор подсказки базы). Skeleton скрывает подсказку и счётчик: 144 → 122.
+- Высота с подсказкой: 144 → 148 (зазор подсказки базы). Skeleton скрывал подсказку и счётчик: 144 → 122 (до 07.12; с E-164 подсказка остаётся — высота Skeleton = Default).
 - Счётчик живёт в строке подсказки: показать счётчик без подсказки — Show helper + пустой Helper.
 
 Осталось доделать (после пакета правок beta 2026-11-13):

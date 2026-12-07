@@ -49,7 +49,7 @@
 - Своих свойств у набора нет: Label, Description, Subvalue, слоты Leading и Trailing, Divider, Focus ring, Show hit area, Safe margin — на раскрытом экземпляре базы `_List row` (слой `_List row`). Таблица — `list-row.md`, раздел 5.
 
 ## 6. Content / slots
-- Label — одна строка, Description — до 2 строк, дальше многоточие (`_List row`, 03.12). Сумма в Trailing (value, ticker, fiat) — одна строка, не усекается: до 8 знаков после запятой, длиннее — код сокращает (K / M). Min ширины — `size/card/min`.
+- Label — одна строка, Description — до 2 строк, дальше многоточие (`_List row`, 03.12). Сумма в Trailing (value, ticker, fiat) — одна строка, не усекается: до 8 знаков после запятой, длиннее — продукт сокращает до передачи (K / M). Min ширины — `size/card/min`.
 - Trailing — до 240 по ширине, текст — одна строка с многоточием (слот `_List row`, 2026-11-16).
 - Big value при 200 % — многоточие в пределах 240 (тот же предел Trailing, 2026-11-16).
 - Языки (de, ar, hi, th, ja, kk): те же пределы — название одна строка, описание до 2, дальше «…».
