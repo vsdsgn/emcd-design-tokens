@@ -6,28 +6,28 @@
 ## 1. Identity
 - Набор: `Chart card`. Status: beta. Level: organism.
 - Figma: Components, страница «Chart card» (`367:45869`), компонент `99:802`. Платформы: Web, Mobile web, iOS, Android.
-- Organism, один вариант без осей; слоты Top, Content, Bottom. Вложены Tabs, Chart plot и Legend item (3).
+- Organism, один вариант без осей; слоты Top, Content, Bottom. Вложены Chip (3, период), Chart plot и Legend item (3).
 
 ## 2. Intent
-- Виджет графика: показатель + график + легенда. Сверху подпись, значение и итог с мини-табами, в центре Chart plot с подписями оси, снизу легенда и итог за период.
+- Виджет графика: показатель + график + легенда. Сверху подпись, значение и итог, справа период — ряд Chip S, в центре Chart plot с подписями оси, снизу легенда и итог за период.
 - Когда использовать: график с заголовком, периодом и метрикой.
 - Когда нет: одно число без графика — Stat card; таблица данных — таблица из Table row (patterns §3.5); несколько графиков в одной карточке.
 - Правило выбора варианта:
   - Одна карточка — один график; форма графика — свойство Type вложенного Chart plot (оси Type у карточки нет, решение 2026-11-15).
   - Порядок (19.11, по продукту Web App и App): метрики и период сверху (Top), легенда — над графиком в конце Top (единицы в подписях: «Хешрейт, TH/s»), график по центру (Content); Bottom — итог за период, если нужен.
   - Show bottom: On — по умолчанию, легенда и итог за период; Off — серия одна и итог не нужен.
-  - Мини-табы в Top — Tabs S; подписи оси — текстовым стилем в слоте Content.
+  - Период в Top по умолчанию — ряд Chip S «1 день · 7 дней · 30 дней» справа от показателя (patterns §0 п.4; 07.12, E-314, было Tabs S разделов); Tabs S — только когда переключается сам показатель (разделы данных); подписи оси — текстовым стилем в слоте Content.
   - Ширина — по колонке, минимум 280.
   - Skeleton и Empty — состояния вложенного Chart plot, у карточки своих нет.
 - Не делаем: два графика в одной карточке; легенда сверху или сбоку от графика; своё состояние загрузки у карточки вместо Chart plot Skeleton.
 
 ## 3. Anatomy
 - Корень — `surface/next` (на уровень выше подложки, 15.11), обводка `border/subtle` × `border/width/default`, `radius/container`, отступ `surface/padding/lg` (Web 24 / мобильный 16; 23.11, было 28), зазор `surface/gap`; ширина 580 числом, min-width `size/card/min` (280).
-- Слот Top (зазор `space/16`): `stat` (`space/4`) — `label` (`type/label/md`, `text/primary`), `value` (`font/family/display`, `type/heading/xl` — 24 Compact · 32 Large; 24.11, было `type/display/md` — 48 на Large при 24–30 в production; bold, `text/primary`), `caption` (`type/body/md`, `text/secondary`); Tabs (зазор `space/20`, линия `border/subtle`).
+- Слот Top (зазор `space/16`): `stat` (`space/4`) — `label` (`type/label/md`, `text/primary`), `value` (`font/family/display`, `type/heading/xl` — 24 Compact · 32 Large; 24.11, было `type/display/md` — 48 на Large при 24–30 в production; bold, `text/primary`), `caption` (`type/body/md`, `text/secondary`) — в ряду `stat + period` (зазор `space/24`) слева, справа `period` — Chip S × 3 (зазор `space/8`; 07.12, E-314).
 - Слот Content (зазор `space/8`): Chart plot + подписи оси (max-width `size/chart-axis-label/max`, `type/body/sm`, `text/tertiary`).
 - Слот Bottom (зазор `space/16`): `legend` — Legend item × 3 (зазор `space/6`, max-width `size/legend-item/max`) + `sum` (`type/body/md`, `text/secondary`; одна строка по содержимому, без усечения).
 - Служебных слоёв нет.
-- Вложено: `Tabs` ×1, `Chart plot` ×1, `Legend item` ×3.
+- Вложено: `Chip` ×3, `Chart plot` ×1, `Legend item` ×3.
 - Служебные слои (вариантов из 1): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -73,11 +73,13 @@
 ## 10. Tokens
 - `корень`: заливка / цвет `surface/next`; интервал `surface/gap`; мин. ширина `size/card/min`; отступы `surface/padding/lg`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `Top`: интервал `space/16`.
+- `stat + period`: интервал `space/24`.
 - `stat`: интервал `space/4`.
 - `label`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font-weight/regular`, `font/family/text`, `type/body/sm`, `type/label/lg`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`.
 - `caption`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
-- `Tabs`: интервал `space/20`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `period`: интервал `space/8`.
+- `Chip`: заливка / цвет `action/inverse/default`; интервал `space/4`; высота `control/height/sm`; maxw `size/chip/max`; отступы `space/8`; радиус `radius/control-sm`; обводка `control/border/default`; толщина обводки `border/width/default`.
 - `Content`: интервал `space/8`.
 - `Chart plot`: интервал `space/4`.
 - `axis label`: maxw `size/chart-axis-label/max`.

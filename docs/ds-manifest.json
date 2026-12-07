@@ -2341,7 +2341,7 @@
       }
      ],
      "nested": {
-      "Tabs": 1,
+      "Chip": 3,
       "Chart plot": 1,
       "Legend item": 3
      },
@@ -2372,6 +2372,9 @@
       "Top": [
        "gap:space/16"
       ],
+      "stat + period": [
+       "gap:space/24"
+      ],
       "stat": [
        "gap:space/4"
       ],
@@ -2400,9 +2403,17 @@
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/md/line-height"
       ],
-      "Tabs": [
-       "gap:space/20",
-       "s:border/subtle",
+      "period": [
+       "gap:space/8"
+      ],
+      "Chip": [
+       "f:action/inverse/default",
+       "gap:space/4",
+       "h:control/height/sm",
+       "maxw:size/chip/max",
+       "p:space/8",
+       "r:radius/control-sm",
+       "s:control/border/default",
        "sw:border/width/default"
       ],
       "Content": [
@@ -13282,6 +13293,11 @@
        "Skeleton"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Selected": "Off",
+      "State": "Default"
+     },
      "variants": 36,
      "full": 40,
      "props": [
@@ -13347,15 +13363,13 @@
       "hit": 36,
       "safe": 36
      },
-     "rawCount": 120,
+     "rawCount": 96,
      "raw": [
       "hit area · web:w=60",
       "hit area · web:h=48",
-      "indicator:r=1",
       "indicator:w=60",
       "hit area · web:w=69",
       "hit area · web:h=56",
-      "indicator:r=1.5",
       "indicator:w=69",
       "hit area · web:w=64",
       "hit area · web:w=76",
@@ -13437,7 +13451,9 @@
        "f:border/strong",
        "f:control/border/disabled",
        "h:size/tab-indicator/lg",
-       "h:size/tab-indicator/sm"
+       "h:size/tab-indicator/sm",
+       "r:radius/full",
+       "r:radius/none"
       ],
       "skeleton": [
        "f:skeleton/base",
@@ -13445,12 +13461,7 @@
        "r:radius/control-xs"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Selected": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -16694,10 +16705,11 @@
      "id": "2730:4323",
      "type": "SET",
      "status": "draft",
-     "descLen": 896,
+     "descLen": 847,
      "descHeads": [
       "Status:",
       "Level:",
+      "Base (07.",
       "Когда использовать:",
       "Когда нет:"
      ],
@@ -16715,7 +16727,14 @@
      "variants": 3,
      "full": 3,
      "props": [],
-     "nested": {},
+     "nested": {
+      "OS status bar": 3,
+      "Icon button": 3,
+      "status": 3,
+      "Status": 3,
+      "Action bar": 3,
+      "Home indicator": 3
+     },
      "minmax": [],
      "layers": {
       "ring": 0,
@@ -16724,179 +16743,69 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 187,
+     "rawCount": 6,
      "raw": [
-      "(root):f=#4db051",
       "(root):w=375",
-      "(root):h=812",
-      "Frame 2085653597:p=40",
-      "Frame 2085653597:gap=40",
-      "Frame 2085653596:gap=12",
-      "Label frame:gap=4",
-      "Frame 2085653597:gap=12",
-      "Frame 1948755068:f=#ffffff",
-      "Frame 1948755068:p=12",
-      "Frame 1948755068:p=6",
-      "Frame 1948755068:gap=4",
-      "Frame 1948755068:r=12",
-      "Ellipse 1:f=#fafafa",
-      "Vector:s=#0a0a0a",
-      "Vector:sw=1.5",
-      "Frame 1410095001:p=40",
-      "Frame 1410095001:p=16",
-      "Frame 1410095001:gap=12",
-      "Button:p=24",
-      "Button:gap=10",
-      "Button:r=12",
-      "Button:f=#ffffff",
-      "rectangle:f=#fafafa",
-      "rectangle:o=0.1",
-      "BG:f=#d6d9dd",
-      "Rectangle:s=#fafafa",
-      "Rectangle:sw=1",
-      "Rectangle:o=0.35",
-      "Combined Shape:f=#fafafa"
+      "(root):h=812"
      ],
      "tokens": {
-      "20 July 2018 18:25 Copy": [
-       "f:text/inverse",
-       "f:text/on-accent",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+      "(root)": [
+       "f:surface/level-0"
       ],
-      "Something went wrong": [
-       "f:text/inverse",
-       "f:text/on-accent",
+      "top": [
+       "p:layout/margin",
+       "p:space/12"
+      ],
+      "Icon button": [
+       "gap:space/6",
+       "h:control/height/md",
+       "r:radius/control",
+       "w:control/height/md"
+      ],
+      "hero": [
+       "gap:space/12",
+       "p:layout/margin",
+       "p:space/40"
+      ],
+      "Status": [
+       "gap:space/8"
+      ],
+      "text": [
+       "gap:space/8"
+      ],
+      "title": [
+       "f:text/primary",
        "fontFamily:font/family/display",
        "fontSize:type/display/md/size",
        "fontWeight:font-weight/bold",
        "lineHeight:type/display/md/line-height"
       ],
-      "type": [
-       "f:text/on-accent",
+      "description": [
+       "f:text/secondary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "separator": [
-       "f:text/inverse",
-       "f:text/on-accent",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "term": [
-       "f:text/on-accent",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "share": [
-       "f:text/inverse",
-       "f:text/on-accent",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
       ],
       "amount": [
-       "f:text/inverse",
-       "f:text/on-accent",
+       "f:text/primary",
        "fontFamily:font/family/display",
        "fontSize:type/heading/lg/size",
        "fontWeight:font-weight/bold",
        "lineHeight:type/heading/lg/line-height"
       ],
-      "currency": [
-       "f:text/inverse",
-       "f:text/on-accent",
-       "fontFamily:font/family/display",
-       "fontSize:type/heading/lg/size",
-       "fontWeight:font-weight/bold",
-       "lineHeight:type/heading/lg/line-height"
-      ],
-      "remaining": [
-       "f:text/inverse",
-       "f:text/on-accent",
+      "date": [
+       "f:text/secondary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
       ],
-      "Vector": [
-       "s:border/subtle",
-       "s:icon/primary"
-      ],
-      "Button": [
+      "Action bar": [
        "f:surface/level-0",
-       "f:text/primary"
-      ],
-      "Отлично": [
-       "f:surface/level-0",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
-      ],
-      "Посмотреть в истории": [
-       "f:text/primary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
-      ],
-      "from currency": [
-       "f:text/inverse",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "arrow": [
-       "f:text/inverse",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "to currency": [
-       "f:text/inverse",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "Обменять еще": [
-       "f:text/primary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
-      ],
-      "Все детали в истории": [
-       "f:surface/level-0",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
-      ],
-      "description": [
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "Хорошо, я попробую позже": [
-       "f:surface/level-0",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "gap:space/8",
+       "p:space/16",
+       "p:space/24"
       ]
      },
      "statusFirstLine": true
@@ -16906,10 +16815,11 @@
      "id": "2730:8687",
      "type": "SET",
      "status": "draft",
-     "descLen": 856,
+     "descLen": 834,
      "descHeads": [
       "Status:",
       "Level:",
+      "Base (07.",
       "Когда использовать:",
       "Когда нет:"
      ],
@@ -16928,7 +16838,15 @@
      "variants": 4,
      "full": 4,
      "props": [],
-     "nested": {},
+     "nested": {
+      "OS status bar": 4,
+      "Icon button": 4,
+      "status": 4,
+      "Status": 4,
+      "Key-value row": 16,
+      "Action bar": 4,
+      "Home indicator": 4
+     },
      "minmax": [],
      "layers": {
       "ring": 0,
@@ -16937,146 +16855,66 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 464,
+     "rawCount": 8,
      "raw": [
       "(root):w=375",
-      "(root):h=812",
-      "Border:s=#ffffff",
-      "Border:r=2.67",
-      "Border:sw=1",
-      "Border:o=0.35",
-      "Cap:f=#ffffff",
-      "Cap:o=0.4",
-      "Capacity:f=#ffffff",
-      "Capacity:r=1.33",
-      "Wifi:f=#ffffff",
-      "Wifi-path:f=#000000",
-      "Cellular Connection:f=#ffffff",
-      "Cellular-Connection-path:f=#000000",
-      "Time:f=#ffffff",
-      "Time:font=raw",
-      "#display:p=16",
-      "#display:gap=8",
-      "Stroke-1:s=#ffffff",
-      "Stroke-1:sw=1.7",
-      "Solid:f=#ffffff",
-      "Vector:s=#fafafa",
-      "Vector:sw=1.7",
-      ".img frame:p=16",
-      "Ellipse 2886:sw=12",
-      "Ellipse 2896:sw=12",
-      "Ellipse 2897:f=#43a047",
-      "Ellipse 2900:f=#000000",
-      "Ellipse 2900:o=0.3",
-      "Ellipse 2901:sw=1"
+      "(root):h=812"
      ],
      "tokens": {
       "(root)": [
-       "f:surface/level-1"
+       "f:surface/level-0"
       ],
-      "modal header / fullscreen": [
-       "f:surface/level-1"
+      "top": [
+       "p:layout/margin",
+       "p:space/12"
       ],
-      "Modal bar": [
-       "f:surface/level-1"
+      "Icon button": [
+       "gap:space/6",
+       "h:control/height/md",
+       "r:radius/control",
+       "w:control/height/md"
       ],
-      "Solid": [
-       "f:icon/on-accent",
-       "f:icon/primary"
+      "hero": [
+       "gap:space/12",
+       "p:layout/margin",
+       "p:space/24"
       ],
-      "Vector": [
-       "s:icon/primary"
+      "Status": [
+       "gap:space/8"
       ],
-      "divider": [
-       "f:border/subtle"
-      ],
-      "margin": [
-       "f:surface/level-1"
-      ],
-      "fade": [
-       "f:status/danger/solid",
-       "f:status/success/solid",
-       "f:status/warning/solid",
-       "f:text/disabled"
-      ],
-      "Ellipse 2899": [
-       "f:surface/inverse"
+      "text": [
+       "gap:space/8"
       ],
       "title": [
-       "f:text/on-accent",
+       "f:text/primary",
        "fontFamily:font/family/display",
        "fontSize:type/display/md/size",
        "fontWeight:font-weight/bold",
        "lineHeight:type/display/md/line-height"
       ],
-      "text": [
-       "f:text/on-accent",
-       "f:text/tertiary",
+      "description": [
+       "f:text/secondary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
       ],
-      ".sum list group": [
-       "f:surface/level-2"
+      "details": [
+       "f:surface/level-1",
+       "gap:space/8",
+       "p:surface/padding/md",
+       "r:radius/container"
       ],
-      "label string": [
-       "f:text/tertiary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+      "Key-value row": [
+       "gap:space/16",
+       "minw:size/row/content-min",
+       "p:space/8"
       ],
-      "Ellipse 2": [
-       "f:icon/on-accent"
-      ],
-      "line": [
-       "s:border/subtle"
-      ],
-      "value string": [
-       "f:text/primary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
-      ],
-      "description string": [
-       "f:text/tertiary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/sm/line-height"
-      ],
-      "button group": [
-       "f:surface/level-1"
-      ],
-      "bg": [
-       "f:surface/level-1"
-      ],
-      "Button": [
-       "f:action/primary/default"
-      ],
-      "Send more": [
-       "f:text/primary",
-       "fontFamily:font/family/text",
-       "fontSize:type/label/lg/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
-      ],
-      "home indicator": [
-       "f:surface/level-1"
-      ],
-      "Сначала прими условия": [
-       "fontFamily:font/family/text",
-       "fontSize:type/label/sm/size",
-       "fontWeight:font-weight/medium",
-       "lineHeight:type/label/sm/line-height"
-      ],
-      "Ellipse 1": [
-       "f:border/subtle"
-      ],
-      "history": [
-       "f:border/subtle"
+      "Action bar": [
+       "f:surface/level-0",
+       "gap:space/8",
+       "p:space/16",
+       "p:space/24"
       ]
      },
      "statusFirstLine": true

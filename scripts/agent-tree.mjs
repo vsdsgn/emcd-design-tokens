@@ -126,7 +126,7 @@ const LAYOUT_ROWS = {
   'Layout / Compact|Kind=App · Inner': 'App: вложенный экран, детали (Top bar «назад», главная кнопка L)',
   'Layout / Compact|Kind=Flow': 'App: флоу — вывод, пополнение, перевод, мастер, форма (Top bar «назад» + Action bar, кнопка L; 2FA — Sheet поверх)',
   'Layout / Compact|Kind=Auth': 'Compact: вход, регистрация (Authorization widget Screen)',
-  'Layout / Compact|Kind=Status': 'Compact: итог операции с деньгами (Status screen · Fullscreen / · Details) — после пересборки набора (draft, E-316); сейчас — Kind=Flow без Top bar по образцу patterns §3.8',
+  'Layout / Compact|Kind=Status': 'Compact: итог операции с деньгами — Status screen · Fullscreen (без деталей) / · Details (сумма и строки), пересобраны на токенах 07.12 (E-340); образец patterns §3.8',
 };
 const LAYOUT_AXIS = { 'Layout / Web': 'Page', 'Layout / Compact': 'Kind' };
 const layouts = manifest.layouts || [];
@@ -184,7 +184,7 @@ L.push('');
 L.push(`Viewport Web: ${viewports.join(', ') || '—'} (Large 1440 — основной, Medium 768 — Sidebar свёрнут). Свой каркас не собираем: экран — экземпляр каркаса, содержимое в слот Content (L-088). Окна — поверх каркаса.`);
 L.push('');
 L.push('### 7.3 Разделы страницы (patterns §2.1, §2.2)');
-L.push('Сверху вниз, Web и Compact одинаково: 1) Page header → 2) тулбар (необязательно; глобальный период — Segmented) → 3) сообщение страницы — одно Suggest Strip (необязательно) → 4) главный блок-сводка → 5) рабочие блоки (Chart card, таблица / список, формы) → 6) вторичное (промо — Promo card, сколько на экран — не решено, patterns §3.10; «Как начать», Accordion). Отступы: шапка → блок и между карточками `layout/gutter`, между разделами `space/section`, поле `layout/margin`.');
+L.push('Сверху вниз, Web и Compact одинаково: 1) Page header → 2) тулбар (необязательно; глобальный период — Segmented) → 3) сообщение страницы — одно Suggest Strip (необязательно) → 4) главный блок-сводка → 5) рабочие блоки (Chart card, таблица / список, формы) → 6) вторичное (промо — Promo card: дашборд — ряд до 3 (App — Promo carousel, мобильный веб — столбик), остальные экраны — одна, patterns §3.10; «Как начать», Accordion). Отступы: шапка → блок и между карточками `layout/gutter`, между разделами `space/section`, поле `layout/margin`.');
 L.push('');
 L.push(`### 7.4 Конструкции (patterns ${SECTIONS.map((x) => '§' + x).join(', ')} — по docs/levels.md)`);
 L.push('| Конструкция | Раздел |');

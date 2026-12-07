@@ -448,12 +448,12 @@
    0
   ],
   "board:Status screen · Fullscreen": [
-   "Итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.",
+   "Итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).",
    "Нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
    0
   ],
   "board:Status screen · Fullscreen · Details": [
-   "Итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.",
+   "Итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).",
    "Деталей нет — Status screen · Fullscreen; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
    0
   ],
@@ -988,12 +988,12 @@
    0
   ],
   "Status screen · Fullscreen": [
-   "итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.",
+   "итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).",
    "нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
    0
   ],
   "Status screen · Fullscreen · Details": [
-   "итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.",
+   "итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).",
    "деталей нет — Status screen · Fullscreen; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
    0
   ],

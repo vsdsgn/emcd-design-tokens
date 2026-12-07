@@ -1,4 +1,5 @@
 ## Решения координатора 07.12 (Стефан: «по решениям давай сам»)
+- **Применено 07.12 (E1):** Status screen · Fullscreen / · Details пересобраны на токенах (Base), Kind=Status каркаса — на них, образец §3.8 Compact — Kind=Status · Details (E-340, E-351); §3.13 Web — страница мастера (E-341); Chart card — период Chip S по умолчанию (E-314); индикатор Tab — radius/full, исключение снято (E-294); подтверждение / 2FA на Compact — Sheet, поверх Sheet — второй Sheet (E-330); промо — дашборд до 3, остальные 1 (E-336); legacy «проверить» — 2 слиты (Input amount, Badge Number), 2 кандидата (Avatar group вертикально, Select в две строки). **Ждёт Publish Components** (Tab, Chart card, Status screen ×2, Layout / Compact).
 - Подтверждение на Compact — Sheet (Modal на Compact не используем); 2FA во флоу App — Sheet с Code input; правка patterns §6.2 / §6.3a / §1.7, страница «📖 Как собрать экран».
 - Status screen · Fullscreen / · Details — пересобрать на токенах DS (Base: фон surface, статус — иллюстрация status + тон текста), legacy-вид тёмный с заливкой — только как исходник; Kind=Status каркаса — на новом наборе.
 - Промо на экране: дашборд — ряд до 3 Promo card (продукт), остальные экраны — одна; §5 п.11 уточнить.
@@ -11,17 +12,17 @@
 
 ## 07.12 — P5, круг 2 (ждёт Стефана)
 1. **Publish Components**: описания 18 наборов и борды 01, блоки 01 в разделах 13 (Period grid · Mobile, Time picker wheel, Period grid item · Mobile, Status screen · Fullscreen · Details, Step text vertical), страница «📖 Как собрать экран», образцы §3.4 / §3.7 / §3.8 / §3.12 / §7.5.
-2. **Status screen · Fullscreen / · Details** (E-340): наборы — legacy DS App 1:1 (тёмный, Green заливает экран), вариант каркаса Kind=Status их и показывает. Предложение: пересобрать по §3.8 (нейтральный фон, media/status, сумма текстом, Button L), затем итог на Compact — Kind=Status; до того — Kind=Flow без Top bar (так записано).
-3. **Сколько промо на экран** (E-336): ряд из 3 Promo card на дашборде (продукт, контракт Promo carousel) против «одна промо-карточка на экран» (§5 п.11). Предложение: одна промо-зона на экран — ряд до 3 на Web / Promo carousel на App / столбик на мобильном вебе + одна карточка в Sidebar.
+2. ~~**Status screen · Fullscreen / · Details** (E-340): наборы — legacy DS App 1:1 (тёмный, Green заливает экран), вариант каркаса Kind=Status их и показывает. Предложение: пересобрать по §3.8 (нейтральный фон, media/status, сумма текстом, Button L), затем итог на Compact — Kind=Status; до того — Kind=Flow без Top bar (так записано).~~ — сделано 07.12 (E1)
+3. ~~**Сколько промо на экран** (E-336): ряд из 3 Promo card на дашборде (продукт, контракт Promo carousel) против «одна промо-карточка на экран» (§5 п.11). Предложение: одна промо-зона на экран — ряд до 3 на Web / Promo carousel на App / столбик на мобильном вебе + одна карточка в Sidebar.~~ — сделано 07.12 (E1)
 4. **Статус-фильтр в списке воркеров** (E-335): записано по решению 03.12 — Web Tabs с Badge Content=Number, Compact — ряд Chip (исключение в контрактах Tabs / Tab). Подтвердить или свести к Chip везде.
-5. **Образец §3.13 Web** (E-341): мастер KYC — страница вместо Side panel 760 (правило §4.4, контракт Side panel). Пересобрать?
+5. ~~**Образец §3.13 Web** (E-341): мастер KYC — страница вместо Side panel 760 (правило §4.4, контракт Side panel). Пересобрать?~~ — сделано 07.12 (E1)
 6. **Итог операции на Web** (E-316): записано — в том же окне, Modal MD Header=Illustration (размер не меняется, §6.3a). Подтвердить.
 
 ## 07.12 — правки проверки C, круг 1 (ждёт Стефана)
 1. **Publish Components**: описания 116 наборов, борды 01, Layout / Compact (Flow и App · Inner — Button L), страница «📖 Как собрать экран» — в библиотеке после Publish; Claude DS — по «обнови Claude DS» (README синхронизированы в репо).
-2. **Chart card — содержимое Top по умолчанию** (E-314): Tabs S разделов в шапке против §0 п.4 (период — Chip). Предложение: умолчание — ряд Chip S «1 день · 7 дней · 30 дней» справа от показателя (как образец §3.3); затем код (L-092).
-3. **Токен `radius/indicator`** (E-294): радиус 1 / 1.5 у индикатора Tab — исключение до 2026-12-21. Предложение: завести `radius/indicator` = половина толщины или оставить исключение бессрочно.
-4. **Legacy «проверить» (E-303)**: pair vertical (coinstack), coins merge, summ / input amount action, notification DS App — сверить с legacy и закрыть или завести кандидатами.
+2. ~~**Chart card — содержимое Top по умолчанию** (E-314): Tabs S разделов в шапке против §0 п.4 (период — Chip). Предложение: умолчание — ряд Chip S «1 день · 7 дней · 30 дней» справа от показателя (как образец §3.3); затем код (L-092).~~ — сделано 07.12 (E1)
+3. ~~**Токен `radius/indicator`** (E-294): радиус 1 / 1.5 у индикатора Tab — исключение до 2026-12-21. Предложение: завести `radius/indicator` = половина толщины или оставить исключение бессрочно.~~ — сделано 07.12 (E1)
+4. ~~**Legacy «проверить» (E-303)**: pair vertical (coinstack), coins merge, summ / input amount action, notification DS App — сверить с legacy и закрыть или завести кандидатами.~~ — сделано 07.12 (E1)
 5. **Пороги выбора (E-299)** — применены: 2–4 Radio / Segmented, 5–15 Select, больше 15 / поиск — Dropdown panel; 2–7 Selection group, 8+ Multiselect; Tabs 2–6. Подтвердить числа 15 и 7.
 
 ## 07.12 — P5 «Правила» (ждёт Стефана)

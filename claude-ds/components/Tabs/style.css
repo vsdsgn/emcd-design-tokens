@@ -20,7 +20,7 @@
 /* Слой состояния — плашка под подписью; индикатор — полоса снизу на ширину таба */
 .emcd-tab::before { content: ""; position: absolute; inset: 4px -6px; border-radius: var(--radius-inner); background: var(--state-layer, var(--text-primary)); opacity: 0; pointer-events: none;
   transition: opacity var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
-.emcd-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--ind); border-radius: var(--ind) var(--ind) 0 0; background: var(--ind-c);
+.emcd-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--ind); border-radius: var(--radius-full, 9999px) var(--radius-full, 9999px) 0 0; /* radius/full по толщине, как Figma (07.12) */ background: var(--ind-c);
   transition: background-color var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
 .emcd-tab:hover { --fg: var(--text-primary); }
 .emcd-tab:hover::before { opacity: var(--state-hover, .06); }

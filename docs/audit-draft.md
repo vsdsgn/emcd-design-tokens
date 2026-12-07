@@ -7,7 +7,7 @@
 
 - Наборов не в beta: 39 (draft 28, другой статус 11: Amount · deprecated (deprecated), _Sidebar avatar trigger (нет), _Sidebar nav item (нет), _Page dot (service), Search · deprecated (deprecated), Select compact · deprecated (deprecated), _Step segment (service), _Tooltip arrow (service), _Top bar trigger (нет), Status screen (template), Stacked bar widget · deprecated (deprecated)).
 - Без замечаний по манифесту: 9 (Bulk action bar, File upload, _Page dot, Side panel, Status bar, _Step segment, _Tooltip arrow, Status screen, Profile block).
-- Наборов с замечанием: DESC — 27, RAW — 19, SERVICE — 7, AXES — 6, MATRIX — 4, BOARD — 2, MINMAX — 1.
+- Наборов с замечанием: DESC — 27, RAW — 17, SERVICE — 7, AXES — 6, MATRIX — 4, BOARD — 2, MINMAX — 1.
 
 Коды: DESC — разделы описания; MATRIX — неполная матрица осей; AXES — булева ось (кроме осей выбора Status / Selected и списка BOOL_OK) или Left / Right; PROPS — свойство не привязано ни в одном варианте; MINMAX — min / max числом; RAW — значения без переменной (без размеров образца на корне и зоны нажатия; строки реестра docs/exceptions.md — в списке RAW_OK); SERVICE — у набора с Hover / Pressed / Focus нет служебных слоёв; BOARD — нет борды v3 или её разделов (разделы, которых у набора нет по смыслу, перечисляет блок «Не собрано в этой версии» на самой борде).
 
@@ -51,8 +51,8 @@
 | Period grid · Mobile | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Range` — Left / Right вместо Start / End<br>RAW: `(root):p=3`, `PeriodGridItem.Mobile:p=3`, `PeriodGridItem.Mobile:p=2`, `PeriodGridItem.Mobile:r=10` и ещё 1 |
 | Side panel | Side panel | 2 | — |
 | Status screen | Шаблоны экранов (не Base) | 3 | — |
-| Status screen · Fullscreen | Status screen · Fullscreen | 3 | DESC: нет: Правила:, A11y:<br>RAW: `(root):f=#4db051`, `Frame 2085653597:p=40`, `Frame 2085653597:gap=40`, `Frame 2085653596:gap=12` и ещё 24 |
-| Status screen · Fullscreen · Details | Status screen · Fullscreen | 4 | DESC: нет: Правила:, A11y:<br>RAW: `Border:s=#ffffff`, `Border:r=2.67`, `Border:sw=1`, `Border:o=0.35` и ещё 24 |
+| Status screen · Fullscreen | Status screen · Fullscreen | 3 | DESC: нет: Правила:, A11y: |
+| Status screen · Fullscreen · Details | Status screen · Fullscreen | 4 | DESC: нет: Правила:, A11y: |
 | Time picker wheel | Period grid | 1 | DESC: нет: Правила:, A11y:<br>RAW: `(root):r=12`, `(root):sw=1`, `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7` и ещё 1 |
 
 ## Виджеты (8)
