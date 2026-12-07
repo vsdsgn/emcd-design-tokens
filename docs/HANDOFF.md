@@ -59,6 +59,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Узлы генератора: lint-lite и board-v3 = файлам (суммы в E-137). Генератор: число-свойства в стенде 12 — длинное число.
 - Код (аддитивно): Fleet summary heading-lg (draft); Promo card — min-height только с картинкой под `emcd-fit` (NM-20); Date range field `size` (Vue prop, React props), умолчание m — NM-21. Манифест — дельта 6 страниц, контракты.
 - Открыто: E-141 — у Web-образцов «Конструкций» нет режима Viewport (рендер в Compact) — отдельной волной.
+- **Claude DS синхронизирован 07.12 (версия 127, `2b00a00`):** bundle.css, index.d.ts, README Fleet summary / Promo card / Date range field, индекс `lastChange`.
 
 ## 06.12 — находки адаптации в компонентах (E-029, E-048, E-056, E-083/E-101/E-105, E-085/E-096, E-104, E-109)
 - Начало пакета Figma — 06.12 ≈ 00:00 (откат — Version history).
