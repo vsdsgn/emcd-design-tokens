@@ -1,3 +1,14 @@
+## Решения координатора 07.12 (Стефан: «по решениям давай сам»)
+- Подтверждение на Compact — Sheet (Modal на Compact не используем); 2FA во флоу App — Sheet с Code input; правка patterns §6.2 / §6.3a / §1.7, страница «📖 Как собрать экран».
+- Status screen · Fullscreen / · Details — пересобрать на токенах DS (Base: фон surface, статус — иллюстрация status + тон текста), legacy-вид тёмный с заливкой — только как исходник; Kind=Status каркаса — на новом наборе.
+- Промо на экране: дашборд — ряд до 3 Promo card (продукт), остальные экраны — одна; §5 п.11 уточнить.
+- Статус-фильтр списка воркеров: Web — Tabs с Badge Number, Compact — ряд Chip — подтверждено.
+- KYC на Web — отдельная страница (мастер), образец §3.13 пересобрать.
+- Итог операции на Web — в том же окне, Modal MD Header=Illustration — подтверждено.
+- Chart card по умолчанию — период рядом Chip S «1 день · 7 дней · 30 дней» (§0 п.4).
+- Токен `radius/indicator` не заводим: индикатор Tab — `radius/full` по толщине (исключение снять).
+- Legacy «проверить» (E-303): сверить и закрыть или завести кандидатами — в E1.
+
 ## 07.12 — P5, круг 2 (ждёт Стефана)
 1. **Publish Components**: описания 18 наборов и борды 01, блоки 01 в разделах 13 (Period grid · Mobile, Time picker wheel, Period grid item · Mobile, Status screen · Fullscreen · Details, Step text vertical), страница «📖 Как собрать экран», образцы §3.4 / §3.7 / §3.8 / §3.12 / §7.5.
 2. **Status screen · Fullscreen / · Details** (E-340): наборы — legacy DS App 1:1 (тёмный, Green заливает экран), вариант каркаса Kind=Status их и показывает. Предложение: пересобрать по §3.8 (нейтральный фон, media/status, сумма текстом, Button L), затем итог на Compact — Kind=Status; до того — Kind=Flow без Top bar (так записано).
