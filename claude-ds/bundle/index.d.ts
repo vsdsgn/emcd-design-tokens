@@ -1378,7 +1378,7 @@ export interface PromoCarouselProps {
   className?: string;
 }
 export interface ActionBarProps {
-  /** 1 — Primary; 2 — Tertiary поровну. */
+  /** 1 — Primary; 2 — Tertiary поровну. Размер кнопок — M; во флоу App — `size: 'l'` у действия (patterns §7.0 п. 3, E-279). */
   actions?: (Omit<ButtonProps, 'iconLeft'> & { iconLeft?: IconSlot })[];
   /** Бейдж автодействия (Badge S Neutral Subtle) над последней кнопкой, справа сверху (19.11; только с actions). По умолчанию false. */
   badge?: boolean;

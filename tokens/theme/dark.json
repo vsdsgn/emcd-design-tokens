@@ -527,7 +527,7 @@
       },
       "selection": {
         "$type": "color",
-        "$value": "{color.alpha.white.32}"
+        "$value": "{color.alpha.white.40}"
       },
       "focus": {
         "$type": "color",

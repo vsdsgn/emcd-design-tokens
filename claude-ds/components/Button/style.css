@@ -41,7 +41,7 @@
 .emcd-btn--secondary.emcd-btn--danger { --fg: var(--text-danger); }
 .emcd-btn--tertiary { --bg: var(--action-tertiary-default, transparent); --fg: var(--text-primary); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--control-border-default); }
 /* Link — без подложки и полей, высота = строка; Hover / Pressed — меняется сам текст (Default: action/primary/default → text/accent-hover → text/accent-pressed; Danger — text/danger), без подчёркивания (Figma 30.11). */
-.emcd-btn--link { --bg: transparent; --fg: var(--action-primary-default); --fg-hover: var(--text-accent-hover, var(--text-link-hover)); --fg-pressed: var(--text-accent-pressed, var(--text-link-hover));
+.emcd-btn--link { --bg: transparent; --fg: var(--text-link); /* E-352: текст ссылки — text/link (4.5:1), не заливка action/primary */ --fg-hover: var(--text-accent-hover, var(--text-link-hover)); --fg-pressed: var(--text-accent-pressed, var(--text-link-hover));
   height: auto; padding: 0; --gap: var(--space-4, 4px); --r: var(--radius-control-xs, 6px); max-width: none; min-width: 0; }
 .emcd-btn--link.emcd-btn--danger { --fg: var(--text-danger); --fg-hover: var(--text-danger); --fg-pressed: var(--text-danger); }
 .emcd-btn--link::before { display: none; }

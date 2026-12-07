@@ -41,7 +41,7 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Layout | Card · Informer · Snack | Card |
-| Tone | Info · Success · Warning · Danger · Neutral | Info (в Figma сейчас Danger — исправить в Figma) |
+| Tone | Info · Success · Warning · Danger · Neutral | Info |
 
 Матрица полная: 15 вариантов.
 

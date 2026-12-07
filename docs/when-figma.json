@@ -444,7 +444,7 @@
   ],
   "board:Status screen": [
    "Статус всей страницы на Web без окна — доступ закрыт, ссылка устарела, итог мастера-страницы (шаблон экрана в Layout / Web Page=Status, не Base; patterns §3.8, §4.7).",
-   "Итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — экран Kind=Flow без Top bar (§3.8).",
+   "Итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — `Layout / Compact` Kind=Status со Status screen · Fullscreen / · Details (§3.8, E-395).",
    0
   ],
   "board:Status screen · Fullscreen": [
@@ -984,7 +984,7 @@
   ],
   "Status screen": [
    "статус всей страницы на Web без окна — доступ закрыт, ссылка устарела, итог мастера-страницы (шаблон экрана в Layout / Web Page=Status, не Base; patterns §3.8, §4.7).",
-   "итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — экран Kind=Flow без Top bar (§3.8).",
+   "итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — `Layout / Compact` Kind=Status со Status screen · Fullscreen / · Details (§3.8, E-395).",
    0
   ],
   "Status screen · Fullscreen": [

@@ -14631,7 +14631,7 @@
      },
      "defaultVariant": {
       "Layout": "Card",
-      "Tone": "Danger"
+      "Tone": "Info"
      },
      "variants": 15,
      "full": 15,
@@ -16186,17 +16186,22 @@
      "inBoard": false,
      "axes": {
       "Spacing": [
-       "False",
-       "True"
+       "Off",
+       "On"
       ],
       "Leading Text": [
-       "False",
-       "True"
+       "Off",
+       "On"
       ],
       "Trail Type": [
        "Line",
        "Dotted"
       ]
+     },
+     "defaultVariant": {
+      "Spacing": "Off",
+      "Leading Text": "Off",
+      "Trail Type": "Line"
      },
      "variants": 8,
      "full": 8,
@@ -16210,11 +16215,10 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 108,
+     "rawCount": 68,
      "raw": [
       "(root):w=24",
       "(root):h=360",
-      "Step Symbol:r=32",
       "Step Symbol:sw=1",
       "Step Trail:gap=3"
      ],
@@ -16263,9 +16267,13 @@
       ],
       "Step Symbol": [
        "f:surface/level-2",
+       "r:radius/full",
        "s:border/subtle"
       ],
       "Rect": [
+       "f:surface/level-3"
+      ],
+      "circle": [
        "f:surface/level-3"
       ],
       "Text": [
@@ -16274,17 +16282,9 @@
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/md/line-height"
-      ],
-      "circle": [
-       "f:surface/level-3"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Spacing": "False",
-      "Leading Text": "False",
-      "Trail Type": "Line"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "Step text vertical",
@@ -16301,8 +16301,8 @@
      "inBoard": false,
      "axes": {
       "Leading Text": [
-       "True",
-       "False"
+       "On",
+       "Off"
       ],
       "Type": [
        "Numbered",
@@ -16315,6 +16315,11 @@
        "Active",
        "Success"
       ]
+     },
+     "defaultVariant": {
+      "Leading Text": "On",
+      "Type": "Numbered",
+      "State": "Default"
      },
      "variants": 24,
      "full": 24,
@@ -16330,13 +16335,10 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 94,
+     "rawCount": 46,
      "raw": [
-      "Step Symbol:r=32",
       "Step Symbol:sw=1",
-      "Vector:s=#ffffff",
-      "Vector:sw=1.13",
-      "Vector:s=#fafafa"
+      "Vector:sw=1.13"
      ],
      "tokens": {
       "1": [
@@ -16357,9 +16359,22 @@
        "f:surface/level-0",
        "f:surface/level-2",
        "f:surface/level-3",
+       "r:radius/full",
        "s:border/accent",
        "s:border/subtle",
        "s:status/success/solid"
+      ],
+      "Solid": [
+       "f:icon/primary",
+       "f:icon/tertiary"
+      ],
+      "Vector": [
+       "s:icon/on-accent",
+       "s:icon/primary"
+      ],
+      "Circle": [
+       "f:text/primary",
+       "f:text/tertiary"
       ],
       "Text": [
        "f:text/accent",
@@ -16369,22 +16384,9 @@
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/md/line-height"
-      ],
-      "Solid": [
-       "f:icon/primary",
-       "f:icon/tertiary"
-      ],
-      "Circle": [
-       "f:text/primary",
-       "f:text/tertiary"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Leading Text": "True",
-      "Type": "Numbered",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },

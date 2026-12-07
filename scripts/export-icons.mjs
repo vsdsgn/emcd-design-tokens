@@ -19,10 +19,15 @@ const api = async (p) => { const r = await fetch('https://api.figma.com/v1' + p,
 
 // 1. Find components inside the icons frame
 const file = await api(`/files/${FILE_KEY}?depth=4`);
+// С 30.11 иконки лежат на странице «Icons» в секциях «icon · <группа> (N)»; старый фрейм icons/ui — запасной путь (E-365).
 const find = (n) => (n.name === FRAME_NAME ? n : (n.children || []).map(find).find(Boolean));
 const frame = file.document.children.map(find).find(Boolean);
-if (!frame) throw new Error(`Frame "${FRAME_NAME}" not found`);
-const comps = frame.children.filter((c) => c.type === 'COMPONENT');
+const page = file.document.children.find((p) => p.name === 'Icons');
+const sections = page ? (page.children || []).filter((n) => n.type === 'SECTION' && /^icon · /.test(n.name)) : [];
+const comps = frame ? frame.children.filter((c) => c.type === 'COMPONENT') : sections.flatMap((s) => (s.children || []).filter((c) => c.type === 'COMPONENT'));
+if (!comps.length) throw new Error(`No icons: frame "${FRAME_NAME}" and page «Icons» sections «icon · …» not found or empty`);
+const declared = sections.reduce((a, s) => a + (+(s.name.match(/\((\d+)\)$/) || [0, 0])[1]), 0);
+if (sections.length && declared !== comps.length) throw new Error(`Icons: sections declare ${declared}, found ${comps.length} — missing data is not a pass`);
 const meta = file.components || {};
 console.log(`Found ${comps.length} icons`);
 
@@ -61,5 +66,8 @@ for (const { name } of manifest) {
     outlined++;
   } catch { /* picosvg missing or failed for this icon — web SVG still exported */ }
 }
+manifest.sort((a, b) => a.name.localeCompare(b.name));
 writeFileSync('icons/manifest.json', JSON.stringify({ source: `figma:icons`, count: manifest.length, icons: manifest }, null, 2) + '\n');
 console.log(`Wrote ${manifest.length} web SVGs, ${outlined} Flutter SVGs`);
+// 07.12 (E-403): без picosvg Flutter-папка очищалась и «0 Flutter SVGs» выглядело успехом — теперь ошибка. См. docs/LESSONS.md#l-103
+if (outlined !== manifest.length) { console.error(`Flutter: ${outlined} из ${manifest.length} — нужен picosvg (python3 -m venv .venv && .venv/bin/pip install picosvg)`); process.exit(1); }

@@ -15,7 +15,7 @@
 - Правило выбора варианта: не описано — заполнить при переводе в beta.
 
 ## 3. Anatomy
-- Слои с токенами: `1`, `Step Symbol`, `Text`, `Solid`, `Circle`.
+- Слои с токенами: `1`, `Step Symbol`, `Solid`, `Vector`, `Circle`, `Text`.
 - Служебные слои (вариантов из 24): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -26,7 +26,7 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Leading Text | True · False | True |
+| Leading Text | On · Off | On |
 | Type | Numbered · Icon · Bullet · Checked | Numbered |
 | State | Default · Active · Success | Default |
 
@@ -48,12 +48,13 @@
 ## 10. Tokens
 - `1`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `корень`: интервал `space/10`; maxw `size/text/measure`.
-- `Step Symbol`: заливка / цвет `action/primary/default`, `status/success/solid`, `surface/level-0`, `surface/level-2`, `surface/level-3`; обводка `border/accent`, `border/subtle`, `status/success/solid`.
-- `Text`: заливка / цвет `text/accent`, `text/success`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `Step Symbol`: заливка / цвет `action/primary/default`, `status/success/solid`, `surface/level-0`, `surface/level-2`, `surface/level-3`; радиус `radius/full`; обводка `border/accent`, `border/subtle`, `status/success/solid`.
 - `Solid`: заливка / цвет `icon/primary`, `icon/tertiary`.
+- `Vector`: обводка `icon/on-accent`, `icon/primary`.
 - `Circle`: заливка / цвет `text/primary`, `text/tertiary`.
+- `Text`: заливка / цвет `text/accent`, `text/success`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - Min / max корня: maxWidth 640 size/text/measure.
-- Значений без переменной: 94 (напр. `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13`).
+- Значений без переменной: 46 (напр. `Step Symbol:sw=1`, `Vector:sw=1.13`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
@@ -74,8 +75,8 @@
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
-  - AXES: `Leading Text` — булева ось (True | False)
-  - RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13` и ещё 1
+  - AXES: `Leading Text` — булева ось (On | Off)
+  - RAW: `Step Symbol:sw=1`, `Vector:sw=1.13`
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

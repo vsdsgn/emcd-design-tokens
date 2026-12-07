@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stepper-vertical",
  "name": "Stepper vertical",
- "version": "7fa749f9ac6a",
+ "version": "a793b9d61e08",
  "revised": "2026-12-07",
  "kind": "draft",
  "identity": {
@@ -66,20 +66,20 @@
    {
     "name": "Spacing",
     "values": [
-     "False",
-     "True"
+     "Off",
+     "On"
     ],
-    "default": "False",
-    "figmaDefault": "False"
+    "default": "Off",
+    "figmaDefault": "Off"
    },
    {
     "name": "Leading Text",
     "values": [
-     "False",
-     "True"
+     "Off",
+     "On"
     ],
-    "default": "False",
-    "figmaDefault": "False"
+    "default": "Off",
+    "figmaDefault": "Off"
    },
    {
     "name": "Trail Type",
@@ -153,9 +153,13 @@
    ],
    "Step Symbol": [
     "f:surface/level-2",
+    "r:radius/full",
     "s:border/subtle"
    ],
    "Rect": [
+    "f:surface/level-3"
+   ],
+   "circle": [
     "f:surface/level-3"
    ],
    "Text": [
@@ -164,15 +168,13 @@
     "fontSize:type/label/md/size",
     "fontWeight:font-weight/medium",
     "lineHeight:type/label/md/line-height"
-   ],
-   "circle": [
-    "f:surface/level-3"
    ]
   },
   "all": [
    "border/subtle",
    "font-weight/medium",
    "font/family/text",
+   "radius/full",
    "size/text/measure",
    "space/10",
    "space/8",
@@ -183,11 +185,10 @@
    "type/label/md/size"
   ],
   "minmax": [],
-  "rawCount": 108,
+  "rawCount": 68,
   "raw": [
    "(root):w=24",
    "(root):h=360",
-   "Step Symbol:r=32",
    "Step Symbol:sw=1",
    "Step Trail:gap=3"
   ]
@@ -302,15 +303,15 @@
    },
    {
     "code": "AXES",
-    "text": "`Spacing` — булева ось (False | True)"
+    "text": "`Spacing` — булева ось (Off | On)"
    },
    {
     "code": "AXES",
-    "text": "`Leading Text` — булева ось (False | True)"
+    "text": "`Leading Text` — булева ось (Off | On)"
    },
    {
     "code": "RAW",
-    "text": "`Step Symbol:r=32`, `Step Symbol:sw=1`, `Step Trail:gap=3`"
+    "text": "`Step Symbol:sw=1`, `Step Trail:gap=3`"
    }
   ],
   "done": [

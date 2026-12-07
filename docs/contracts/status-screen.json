@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-screen",
  "name": "Status screen",
- "version": "12686db8a199",
+ "version": "665d2c7e8645",
  "revised": "2026-12-07",
  "kind": "template",
  "identity": {
@@ -27,7 +27,7 @@
  "intent": {
   "purpose": null,
   "when": "статус всей страницы на Web без окна — доступ закрыт, ссылка устарела, итог мастера-страницы (шаблон экрана в Layout / Web Page=Status, не Base; patterns §3.8, §4.7).",
-  "whenNot": "итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — экран Kind=Flow без Top bar (§3.8).",
+  "whenNot": "итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — `Layout / Compact` Kind=Status со Status screen · Fullscreen / · Details (§3.8, E-395).",
   "choice": [],
   "never": null,
   "limits": {

@@ -869,7 +869,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "01a72de8bb53",
+   "version": "0e40a690d743",
    "file": "segmented.json",
    "md": "docs/components/segmented.md"
   },
@@ -1034,7 +1034,7 @@
    "kind": "template",
    "status": "template",
    "level": "organism",
-   "version": "12686db8a199",
+   "version": "665d2c7e8645",
    "file": "status-screen.json",
    "md": null
   },
@@ -1122,7 +1122,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "ea0e213adf58",
+   "version": "09e8855fdee5",
    "file": "step-text-vertical.json",
    "md": "docs/components/step-text-vertical.md"
   },
@@ -1144,7 +1144,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "7fa749f9ac6a",
+   "version": "a793b9d61e08",
    "file": "stepper-vertical.json",
    "md": "docs/components/stepper-vertical.md"
   },
@@ -1287,7 +1287,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "902f99e4418c",
+   "version": "5c6d028f0f5c",
    "file": "toast.json",
    "md": "docs/components/toast.md"
   },

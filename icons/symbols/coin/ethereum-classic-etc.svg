@@ -1,0 +1,13 @@
+<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#emcd-coin-etc-1)">
+<path d="M32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32C24.8366 32 32 24.8366 32 16Z" fill="#1D7D3B"/>
+<path d="M16.0013 25.7779V20.6158L22.223 16.8892L16.0013 25.7779ZM16.0013 19.5552L9.77863 16.0386L16.0013 13.3335V19.5552ZM22.223 15.9996L16.0013 13.3199V6.22221L22.223 15.9996Z" fill="white" fill-opacity="0.602"/>
+<path d="M16.0013 20.6148V25.7779L9.77863 16.8892L16.0013 20.6148ZM16.0013 13.3199L9.77863 15.9996L16.0013 6.22221V13.3199Z" fill="white"/>
+<path d="M16.0004 19.5555L22.2227 16.0384L16.0004 13.3333V19.5555Z" fill="white" fill-opacity="0.2"/>
+</g>
+<defs>
+<clipPath id="emcd-coin-etc-1">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

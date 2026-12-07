@@ -1,6 +1,6 @@
 {
   "source": "figma:icons",
-  "count": 115,
+  "count": 167,
   "icons": [
     {
       "name": "add-phone-number",
@@ -11,6 +11,11 @@
       "name": "add-wallet",
       "figma": "icon/add-wallet",
       "description": "Добавить кошелёк.\nПоиск: добавить кошелёк, кошелёк, адрес, вывод, add wallet, address, rjitkёr, фвв цфддуе\nLegacy: ic-add-wallet.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "alarm",
+      "figma": "icon/alarm",
+      "description": "Будильник, напоминание.\nПоиск: будильник, напоминание, таймер, alarm, reminder, timer, фдфкь\nLegacy: ic-alarm.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "alert",
@@ -46,6 +51,11 @@
       "name": "arrow-left",
       "figma": "icon/arrow-left",
       "description": "Стрелка влево.\nПоиск: стрелка влево, назад, влево, arrow left, back, yfpfl, фккщц дуае\nLegacy: ic-arrow-left.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular.\nRTL: зеркалится (направленная иконка)."
+    },
+    {
+      "name": "arrow-left-right",
+      "figma": "icon/arrow-left-right",
+      "description": "Обмен в обе стороны, переключение пары.\nПоиск: обмен, своп, туда-обратно, поменять, swap, exchange, left right, switch, фккщц-дуае-кшпре\nLegacy: ic-arrow-swap.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "arrow-new-tab",
@@ -98,6 +108,21 @@
       "description": "Закладка.\nПоиск: закладка, избранное, сохранить, bookmark, save, ищщльфкл\nLegacy: ic-bookmark.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "bookmark-add",
+      "figma": "icon/bookmark-add",
+      "description": "Добавить в закладки.\nПоиск: закладка, добавить, сохранить, избранное, bookmark add, save, favorite, ищщльфкл-фвв\nLegacy: ic-bookmark-add.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "box",
+      "figma": "icon/box",
+      "description": "Блок, коробка, продукт.\nПоиск: куб, блок, коробка, пакет, продукт, box, cube, block, package, ищч\nLegacy: ic-cube.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "building",
+      "figma": "icon/building",
+      "description": "Здание, реальные активы (RWA), компания.\nПоиск: здание, rwa, недвижимость, компания, офис, building, rwa, real estate, company, office, игшдвштп\nLegacy: ic-rwa.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "calculator",
       "figma": "icon/calculator",
       "description": "Калькулятор.\nПоиск: калькулятор, расчёт, доходность, calculator, calculate, сфдсгдфещк\nLegacy: ic-calculator.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -113,6 +138,21 @@
       "description": "Звонок.\nПоиск: звонок, телефон, позвонить, call, phone, ntktajy, сфдд\nLegacy: ic-call.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "camera",
+      "figma": "icon/camera",
+      "description": "Камера, фото.\nПоиск: камера, фото, снимок, camera, photo, сфьукф\nLegacy: ic-camera.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "candlestick-chart",
+      "figma": "icon/candlestick-chart",
+      "description": "Свечной график, торговля.\nПоиск: свечи, график, торговля, биржа, трейдинг, candlestick, chart, trading, exchange"
+    },
+    {
+      "name": "car",
+      "figma": "icon/car",
+      "description": "Автомобиль.\nПоиск: машина, авто, автомобиль, car, auto, vehicle, сфк\nLegacy: ic-car.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "card",
       "figma": "icon/card",
       "description": "Карта.\nПоиск: карта, банковская карта, оплата, card, bank card, payment, сфкв\nLegacy: ic-card. Восстановлена по пропорциям legacy 2026-10-16 (была меньше остальных).\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -121,6 +161,16 @@
       "name": "chart-bar",
       "figma": "icon/chart-bar",
       "description": "Столбчатый график.\nПоиск: график, статистика, столбцы, chart, bar chart, stats, uhfabr\nLegacy: ic-chart (кнопка графика в таблице воркеров Web App).\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "chart-bars-up",
+      "figma": "icon/chart-bars-up",
+      "description": "Столбчатый график роста.\nПоиск: график, столбцы, рост, статистика, chart, bars, growth, stats, increasing, срфке-ифкы-гз\nLegacy: ic-charttree-line.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "chart-pie",
+      "figma": "icon/chart-pie",
+      "description": "Круговая диаграмма, доли.\nПоиск: диаграмма, круговая, доли, распределение, pie, chart, share, allocation, срфке-зшу\nLegacy: ic-pie-chart.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "chat",
@@ -163,6 +213,16 @@
       "description": "Шеврон вверх.\nПоиск: шеврон вверх, свернуть, chevron up, collapse, срумкщт гз\nLegacy: ic-chevron-up.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "chevrons-right",
+      "figma": "icon/chevrons-right",
+      "description": "Перейти дальше на большой шаг (год, конец).\nПоиск: дальше, вперед, следующий год, в конец, chevrons right, next, forward, last, срумкщты-кшпре\nLegacy: ic-navigate-year-next.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "clock",
+      "figma": "icon/clock",
+      "description": "Время.\nПоиск: время, часы, ожидание, clock, time, wait, сдщсл\nLegacy: ic-time.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "close",
       "figma": "icon/close",
       "description": "Закрыть.\nПоиск: закрыть, крестик, отмена, close, cancel, x, rhtcnbr, сдщыу\nLegacy: ic-close.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -188,9 +248,19 @@
       "description": "Coinhold.\nПоиск: coinhold, монеты, вклад, накопления, coins, savings, сщштрщдв\nLegacy: ic-coinhold-coins.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "coins",
+      "figma": "icon/coins",
+      "description": "Монеты, токены.\nПоиск: монеты, токен, токены, крипта, активы, coins, token, tokens, crypto, assets, сщшты\nLegacy: ic-token.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "copy",
       "figma": "icon/copy",
       "description": "Копировать.\nПоиск: копировать, скопировать, дублировать, copy, duplicate, crjgbhjdfnm, сщзн\nLegacy: ic-copy.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "crosshair",
+      "figma": "icon/crosshair",
+      "description": "Выбор точки, прицел.\nПоиск: точка, прицел, выбрать, цель, crosshair, target, select point, скщыырфшк\nLegacy: ic-select-point.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "delete",
@@ -203,6 +273,11 @@
       "description": "Мобильное устройство.\nПоиск: мобильное устройство, телефон, смартфон, mobile, device, phone, ьщишду\nLegacy: ic-device-mobile.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "device-shield",
+      "figma": "icon/device-shield",
+      "description": "Защищённое устройство.\nПоиск: устройство, телефон, защита, безопасность, device, phone, shield, security, вумшсу-ыршудв\nLegacy: ic-mobile-shield.\nВременно: каркас smartphone, нужна своя метафора.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "devices",
       "figma": "icon/devices",
       "description": "Устройства.\nПоиск: устройства, компьютер, сеансы, devices, desktop, sessions, вумшсуы\nLegacy: ic-devices.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -211,6 +286,11 @@
       "name": "dispute",
       "figma": "icon/dispute",
       "description": "Спор.\nПоиск: спор, весы, арбитраж, p2p, dispute, scales, arbitration, вшызгеу\nLegacy: ic-dispute.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "document",
+      "figma": "icon/document",
+      "description": "Документ.\nПоиск: документ, файл, отчёт, страница, document, file, report, text"
     },
     {
       "name": "document-api",
@@ -238,6 +318,11 @@
       "description": "Скачать.\nПоиск: скачать, загрузка, экспорт, download, export, вщцтдщфв\nLegacy: ic-download.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "earth",
+      "figma": "icon/earth",
+      "description": "Земля, мир, регион.\nПоиск: земля, мир, глобус, регион, earth, world, globe, region, уфкер\nLegacy: ic-earth.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "edit",
       "figma": "icon/edit",
       "description": "Редактировать.\nПоиск: редактировать, карандаш, изменить, edit, pencil, увше\nLegacy: ic-edit.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -258,6 +343,16 @@
       "description": "Скрыть.\nПоиск: скрыть, глаз перечёркнут, скрыть баланс, hide, eye off, ршву\nLegacy: ic-eye-off.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "fast",
+      "figma": "icon/fast",
+      "description": "Быстро, ускорить.\nПоиск: быстро, ускорить, перемотка, fast, fast forward, speed, афые\nLegacy: ic-fast.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "file-clock",
+      "figma": "icon/file-clock",
+      "description": "Журнал событий, лог.\nПоиск: журнал, лог, история, файл, время, log, history, file, clock, ашду-сдщсл\nLegacy: ic-history-log.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "file-csv",
       "figma": "icon/file-csv",
       "description": "CSV-файл.\nПоиск: csv, файл, выгрузка, таблица, csv file, export, сым\nLegacy: ic-file-csv.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -273,14 +368,39 @@
       "description": "PDF-файл.\nПоиск: pdf, документ, pdf file, зва\nLegacy: ic-file-pdf.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "file-text",
+      "figma": "icon/file-text",
+      "description": "Документ с текстом.\nПоиск: документ, файл, текст, договор, document, file, text, paper, ашду-еуче\nLegacy: ic-document-paper.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "file-xls",
       "figma": "icon/file-xls",
       "description": "XLS-файл.\nПоиск: xls, таблица, xls file, чды\nLegacy: ic-file-xls.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "files",
+      "figma": "icon/files",
+      "description": "Несколько документов, копии.\nПоиск: документы, файлы, копии, несколько, files, documents, copies, ашдуы\nLegacy: ic-document-copy.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "filter",
       "figma": "icon/filter",
       "description": "Фильтр.\nПоиск: фильтр, воронка, отбор, filter, funnel, ашдеук\nLegacy: ic-filter.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "filter-off",
+      "figma": "icon/filter-off",
+      "description": "Сбросить фильтр.\nПоиск: фильтр, сбросить, отменить, убрать, filter off, clear filter, reset, ашдеук-щаа\nLegacy: ic-filter-cancel.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "flashlight",
+      "figma": "icon/flashlight",
+      "description": "Фонарик включён.\nПоиск: фонарик, вспышка, свет, flashlight, torch, light, адфырдшпре\nLegacy: ic-flashlight-on.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "flashlight-off",
+      "figma": "icon/flashlight-off",
+      "description": "Фонарик выключен.\nПоиск: фонарик, выключить, вспышка, flashlight off, torch off, адфырдшпре-щаа\nLegacy: ic-flashlight-off.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "folder",
@@ -303,9 +423,24 @@
       "description": "Заморозить.\nПоиск: заморозить, снежинка, блокировка карты, freeze, snowflake, акууяу\nLegacy: ic-freeze.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "gamepad",
+      "figma": "icon/gamepad",
+      "description": "Игры.\nПоиск: игры, геймпад, джойстик, gamepad, games, gaming, пфьузфв\nLegacy: ic-gamepad.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "gift",
       "figma": "icon/gift",
       "description": "Подарок.\nПоиск: подарок, бонус, промо, реферал, gift, bonus, reward, пшае\nLegacy: ic-gift.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "grip",
+      "figma": "icon/grip",
+      "description": "Перетащить, захват.\nПоиск: перетащить, точки, ручка, захват, grip, drag, handle, dots, пкшз\nLegacy: ic-dot-menu-square.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "hand-coins",
+      "figma": "icon/hand-coins",
+      "description": "Выплата, доход в руку.\nПоиск: выплата, доход, монеты, рука, вознаграждение, payout, income, hand, coins, reward, рфтв-сщшты\nLegacy: ic-hand-coins.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "heart",
@@ -331,6 +466,11 @@
       "name": "info",
       "figma": "icon/info",
       "description": "Информация.\nПоиск: информация, подсказка, i, info, information, hint, штащ\nLegacy: ic-info.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "info-tooltip",
+      "figma": "icon/info-tooltip",
+      "description": "Подсказка «i» рядом с подписью: открывает Tooltip. Серая двухтоновая — круг surface/disabled, знак icon/tertiary (замена legacy ic-info-tooltip / ic-info-tooltip-small). Не красится по контексту: цвета фиксированы токенами.\nКогда использовать: триггер тултипа у подписи поля, заголовка колонки, метрики. Когда нет: статус или сообщение — icon/info (линейная, цвет тона).\nПоиск: подсказка, тултип, i, info, tooltip, hint.\nLegacy: ic-info-tooltip, ic-info-tooltip-small."
     },
     {
       "name": "key",
@@ -363,6 +503,11 @@
       "description": "Список.\nПоиск: список, перечень, строки, list, дшые\nLegacy: ic-list.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular.\nRTL: зеркалится (направленная иконка)."
     },
     {
+      "name": "list-history",
+      "figma": "icon/list-history",
+      "description": "Список операций, выписка.\nПоиск: история, список, выписка, операции, history, list, statement, records, дшые-ршыещкн\nLegacy: ic-history-list.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "lock",
       "figma": "icon/lock",
       "description": "Замок.\nПоиск: замок, безопасность, закрыто, lock, secure, дщсл\nLegacy: ic-lock.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -388,6 +533,11 @@
       "description": "Меню.\nПоиск: меню, бургер, навигация, menu, burger, hamburger, ьутг\nLegacy: ic-menu.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "messages",
+      "figma": "icon/messages",
+      "description": "Сообщения, переписка.\nПоиск: сообщения, чат, переписка, поддержка, messages, chat, conversation, support, ьуыыфпуы\nLegacy: ic-essentials-chat.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "mining-coin",
       "figma": "icon/mining-coin",
       "description": "Майнинг.\nПоиск: майнинг, монета, добыча, mining, coin, ьштштп\nLegacy: ic-mining-coin.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -396,6 +546,11 @@
       "name": "minus",
       "figma": "icon/minus",
       "description": "Минус.\nПоиск: минус, уменьшить, убрать, minus, remove, decrease, ьштгы\nLegacy: ic-minus.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "moon",
+      "figma": "icon/moon",
+      "description": "Тёмная тема, ночь.\nПоиск: луна, ночь, темная тема, moon, dark mode, night, ьщщт\nLegacy: ic-moon.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "more-horizontal",
@@ -408,14 +563,44 @@
       "description": "Ещё (вертикально).\nПоиск: ещё, кебаб, меню действий, more vertical, kebab, ьщку\nLegacy: ic-more-vertical.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "news",
+      "figma": "icon/news",
+      "description": "Новости.\nПоиск: новости, газета, статьи, блог, news, newspaper, articles, blog, туцы\nLegacy: ic-news.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "notebook",
+      "figma": "icon/notebook",
+      "description": "Блокнот, заметки.\nПоиск: блокнот, заметки, записи, тетрадь, notebook, notes, journal, тщеуищщл\nLegacy: ic-notebook.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "part",
+      "figma": "icon/part",
+      "description": "Частично, в процессе.\nПоиск: часть, частично, пунктир, в процессе, part, partial, dashed, pending, зфке\nLegacy: ic-part.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "passkey",
       "figma": "icon/passkey",
       "description": "Ключ доступа.\nПоиск: ключ доступа, passkey, отпечаток, биометрия, fingerprint, biometrics, зфыылун\nLegacy: ic-passkey.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "pause-circle",
+      "figma": "icon/pause-circle",
+      "description": "Пауза.\nПоиск: пауза, приостановить, остановить, pause, hold, зфгыу-сшксду\nLegacy: ic-pause-circle.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "percentage",
       "figma": "icon/percentage",
       "description": "Процент.\nПоиск: процент, доходность, apy, скидка, percent, зуксуте\nLegacy: ic-percentage.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "pin",
+      "figma": "icon/pin",
+      "description": "Закрепить.\nПоиск: закрепить, пин, кнопка, pin, attach, fix, зшт\nLegacy: ic-pin.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "plane",
+      "figma": "icon/plane",
+      "description": "Самолёт, путешествия.\nПоиск: самолет, путешествие, перелет, plane, airplane, travel, здфту\nLegacy: ic-airplane.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "play",
@@ -478,6 +663,21 @@
       "description": "Ракета.\nПоиск: ракета, запуск, буст, rocket, launch, boost, кщслуе\nLegacy: ic-rocket.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "rotate",
+      "figma": "icon/rotate",
+      "description": "Повернуть, вернуть назад.\nПоиск: повернуть, вращать, отменить, назад, rotate, undo, reset, кщефеу\nLegacy: ic-round-refresh.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "scan",
+      "figma": "icon/scan",
+      "description": "Сканирование.\nПоиск: скан, сканировать, qr, камера, scan, qr, scanning, ысфт\nLegacy: ic-qr-scan-process.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "scan-face",
+      "figma": "icon/scan-face",
+      "description": "Проверка лица, верификация.\nПоиск: лицо, face id, верификация, kyc, scan face, face id, verification, kyc, ысфт-афсу\nLegacy: ic-profile-scan.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "search",
       "figma": "icon/search",
       "description": "Поиск.\nПоиск: поиск, лупа, найти, search, find, magnifier, kegf, ыуфкср\nLegacy: ic-search.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -491,6 +691,11 @@
       "name": "settings",
       "figma": "icon/settings",
       "description": "Настройки.\nПоиск: настройки, шестерёнка, параметры, settings, gear, preferences, ыуеештпы\nLegacy: ic-settings.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "share",
+      "figma": "icon/share",
+      "description": "Поделиться.\nПоиск: поделиться, отправить, шеринг, share, send, social, ырфку\nLegacy: ic-share.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "shield",
@@ -533,9 +738,19 @@
       "description": "Запрет.\nПоиск: запрет, нельзя, стоп, stop, forbidden, ban, ыещз\nLegacy: ic-stop.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "store",
+      "figma": "icon/store",
+      "description": "Магазин, маркетплейс.\nПоиск: магазин, маркет, маркетплейс, витрина, store, shop, market, marketplace, ыещку\nLegacy: ic-market.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "suitcase",
       "figma": "icon/suitcase",
       "description": "Портфель.\nПоиск: портфель, бизнес, работа, briefcase, business, икшуасфыу\nLegacy: ic-suitcase.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "sun",
+      "figma": "icon/sun",
+      "description": "Светлая тема, день.\nПоиск: солнце, день, светлая тема, sun, light mode, day, ыгт\nLegacy: Sun.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "swap-vertical",
@@ -553,6 +768,11 @@
       "description": "Настройка.\nПоиск: настройка, ползунки, параметры, фильтры, tuning, sliders, adjust, егтштп\nLegacy: ic-tuning.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "upload",
+      "figma": "icon/upload",
+      "description": "Загрузить, выгрузить.\nПоиск: загрузить, выгрузить, аплоад, upload, export, гздщфв\nLegacy: ic-upload.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "user",
       "figma": "icon/user",
       "description": "Пользователь.\nПоиск: пользователь, профиль, аккаунт, user, profile, account, гыук\nLegacy: ic-profile.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -563,9 +783,34 @@
       "description": "Добавить пользователя.\nПоиск: добавить пользователя, пригласить, add user, invite, фвв гыук\nLegacy: ic-user-add.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "user-check",
+      "figma": "icon/user-check",
+      "description": "Пользователь подтверждён, разблокирован.\nПоиск: разбан, разблокировать, подтвержден, пользователь, user check, unban, verified, гыук-срусл\nLegacy: ic-unban.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "user-circle",
+      "figma": "icon/user-circle",
+      "description": "Профиль пользователя.\nПоиск: профиль, аккаунт, пользователь, user circle, profile, account, гыук-сшксду\nLegacy: ic-profile-person.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "user-edit",
+      "figma": "icon/user-edit",
+      "description": "Изменить профиль, имя.\nПоиск: изменить, имя, профиль, редактировать, user edit, rename, profile edit, гыук-увше\nLegacy: ic-add-username.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
       "name": "users",
       "figma": "icon/users",
       "description": "Пользователи.\nПоиск: пользователи, группа, команда, рефералы, users, team, group, гыукы\nLegacy: ic-users.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "volume",
+      "figma": "icon/volume",
+      "description": "Звук включён.\nПоиск: звук, громкость, включить, volume, sound on, мщдгьу\nLegacy: ic-volume-on.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "volume-off",
+      "figma": "icon/volume-off",
+      "description": "Звук выключен.\nПоиск: звук, выключить, без звука, volume off, mute, мщдгьу-щаа\nLegacy: ic-volume-off.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
       "name": "wallet",
@@ -581,6 +826,16 @@
       "name": "web",
       "figma": "icon/web",
       "description": "Веб.\nПоиск: веб, интернет, сайт, глобус, web, globe, website, цуи\nLegacy: ic-web.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "widgets",
+      "figma": "icon/widgets",
+      "description": "Виджеты, плитки.\nПоиск: виджеты, плитки, сетка, раскладка, widgets, grid, tiles, layout, цшвпуеы\nLegacy: ic-widgets.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "zoom-in",
+      "figma": "icon/zoom-in",
+      "description": "Увеличить масштаб.\nПоиск: увеличить, масштаб, зум, приблизить, zoom in, magnify, scale, ящщь-шт\nLegacy: ic-zoom-in.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     }
   ]
 }

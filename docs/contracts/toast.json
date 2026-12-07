@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "toast",
  "name": "Toast",
- "version": "902f99e4418c",
+ "version": "5c6d028f0f5c",
  "revised": "2026-12-07",
  "kind": "full",
  "identity": {
@@ -113,7 +113,7 @@
      "Neutral"
     ],
     "default": "Info",
-    "figmaDefault": "Danger"
+    "figmaDefault": "Info"
    }
   ],
   "variants": 15,

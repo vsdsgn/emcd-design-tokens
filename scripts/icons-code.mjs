@@ -29,8 +29,9 @@ export const LIST = [
   'device-mobile',
 ];
 // Монеты: тикер → файл icons/symbols/coin
-const COIN_FILES = { btc: 'bitcoin-btc', kas: 'kaspa-kas', ltc: 'litecoin-ltc', doge: 'dogecoin-doge', eth: 'ethereum-eth', usdt: 'tether-usdt',
-  jkc: 'junkcoin-jkc', bel: 'bellscoin-bel', lky: 'lucky-lky', pep: 'pepecoin-pep' };
+// Все файлы icons/symbols/coin/<название>-<тикер>.svg (scripts/export-coins.mjs, E-366); тикер — последнее слово имени.
+const COIN_FILES = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'icons/symbols/coin')).filter((f) => f.endsWith('.svg')).sort()
+  .map((f) => f.slice(0, -4)).map((f) => [f.split('-').pop(), f]));
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 function parse(svg, where) {

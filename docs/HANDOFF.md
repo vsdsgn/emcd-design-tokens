@@ -53,6 +53,15 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — GOAL-6 E3-правки (единственный писатель Figma)
+- Foundations: `control/border/selection` = border/strong (E-354); «не для текста» у 9 токенов (E-358); codeSyntax iOS / Android у 496 переменных = ключи Flutter JSON (E-361); Brand-копии `radius/focus-ring*` скрыты, `dimension/18` (E-362); scopes [] у 110 не-размеров (E-363). `figma/export-1/2.json`, `npm run all`. **Ждёт Publish Foundations.**
+- Components: Button Link → `text/link` (E-352, код тоже); Chip Selected — `state/layer-inverse` (E-375, код); Slider Range слой на ползунке (E-374); List item Disabled Trailing (E-376); Notification clip (E-377); Address Copied без скачка (E-378); Suggest заголовок (E-381); Toast умолчание Info (E-373); сырые значения → токены в 8 наборах (E-382); Stepper vertical On / Off (E-383). **Ждёт Publish Components.**
+- P4: WL B2C Web — Page header Content=Title (E-387/388); Status summary на 2 экранах не сжат (E-389); Web App — Select монеты (E-390).
+- Icons: экспорт 167 иконок + Flutter (скрипт под секции, E-365/E-403), 29 монет (`scripts/export-coins.mjs`, E-366), ключи и ALIAS → logo/Logo (E-367), флаг / deprecated (E-369). `npm run code`. **Ждёт Publish Icons** (dash-dash).
+- Репо: patterns §0 п.3 / п.5, §1.6, §1.7 (Content=Title, разреженная матрица), бриф §7.0 п.5 / п.7, контракты Segmented / Status screen → JSON / md / Figma / снимок when. Манифест — дельта Toast и Stepper vertical.
+- На решение — OPEN-QUESTIONS «07.12 — E3-правки» (17 пунктов). Открыто без решения: E-359 (a11y-пары, E8), E-368 (icons.md 20×20), E-391 / E-400 / E-401 (образцы «📐 Конструкций» — пакет), E-385 / E-384 (низкий).
+- Ворота: см. отчёт — манифест переснят только для Toast и Stepper vertical; токены остальных 11 страниц (Button, Chip, Slider, List item, Notification, Address, Suggest, Marker, Tooltip tour, Text block, Chart tooltip) — дельтой после Publish.
+
 ## 07.12 — GOAL-6 E2: единый машиночитаемый контракт
 - `docs/contracts/<id>.json` — 123 файла (full 92, draft 24, platform 6, template 1), схема `docs/contracts/schema.json`, реестр `index.json`. Собирает `npm run contracts` (`scripts/contract-json.mjs` → JSON → md). Правка — только в источниках (см. `docs/component-contract.md`, раздел contract.json).
 - Из JSON читают: `docs/components/*.md` (байт в байт, кроме строки «Собрано …»), `agent-tree` (§7.5), `when-check` (Figma + README Claude DS), `agent-docs` (intent), `claude-ds.mjs` (блок `<!-- claude-ds:contract -->` в README компонента: «Когда» при отсутствии своих строк, запрещённые сочетания осей, реализации).

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step-text-vertical",
  "name": "Step text vertical",
- "version": "ea0e213adf58",
+ "version": "09e8855fdee5",
  "revised": "2026-12-07",
  "kind": "draft",
  "identity": {
@@ -70,11 +70,11 @@
    {
     "name": "Leading Text",
     "values": [
-     "True",
-     "False"
+     "On",
+     "Off"
     ],
-    "default": "True",
-    "figmaDefault": "True"
+    "default": "On",
+    "figmaDefault": "On"
    },
    {
     "name": "Type",
@@ -134,9 +134,22 @@
     "f:surface/level-0",
     "f:surface/level-2",
     "f:surface/level-3",
+    "r:radius/full",
     "s:border/accent",
     "s:border/subtle",
     "s:status/success/solid"
+   ],
+   "Solid": [
+    "f:icon/primary",
+    "f:icon/tertiary"
+   ],
+   "Vector": [
+    "s:icon/on-accent",
+    "s:icon/primary"
+   ],
+   "Circle": [
+    "f:text/primary",
+    "f:text/tertiary"
    ],
    "Text": [
     "f:text/accent",
@@ -146,14 +159,6 @@
     "fontSize:type/label/md/size",
     "fontWeight:font-weight/medium",
     "lineHeight:type/label/md/line-height"
-   ],
-   "Solid": [
-    "f:icon/primary",
-    "f:icon/tertiary"
-   ],
-   "Circle": [
-    "f:text/primary",
-    "f:text/tertiary"
    ]
   },
   "all": [
@@ -162,8 +167,10 @@
    "border/subtle",
    "font-weight/medium",
    "font/family/text",
+   "icon/on-accent",
    "icon/primary",
    "icon/tertiary",
+   "radius/full",
    "size/text/measure",
    "space/10",
    "status/success/solid",
@@ -180,13 +187,10 @@
   "minmax": [
    "maxw=640 size/text/measure"
   ],
-  "rawCount": 94,
+  "rawCount": 46,
   "raw": [
-   "Step Symbol:r=32",
    "Step Symbol:sw=1",
-   "Vector:s=#ffffff",
-   "Vector:sw=1.13",
-   "Vector:s=#fafafa"
+   "Vector:sw=1.13"
   ]
  },
  "dependencies": {
@@ -311,11 +315,11 @@
    },
    {
     "code": "AXES",
-    "text": "`Leading Text` — булева ось (True | False)"
+    "text": "`Leading Text` — булева ось (On | Off)"
    },
    {
     "code": "RAW",
-    "text": "`Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13` и ещё 1"
+    "text": "`Step Symbol:sw=1`, `Vector:sw=1.13`"
    }
   ],
   "done": [

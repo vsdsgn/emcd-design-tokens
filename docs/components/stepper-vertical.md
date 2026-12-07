@@ -16,7 +16,7 @@
   - Step text vertical — только внутри Stepper vertical
 
 ## 3. Anatomy
-- Слои с токенами: `1`, `2`, `3`, `4`, `5`, `Step Text - Vertical`, `Step Symbol`, `Rect`, `Text`, `circle`.
+- Слои с токенами: `1`, `2`, `3`, `4`, `5`, `Step Text - Vertical`, `Step Symbol`, `Rect`, `circle`, `Text`.
 - Служебные слои (вариантов из 8): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -27,8 +27,8 @@
 
 | Ось | Значения | По умолчанию |
 |---|---|---|
-| Spacing | False · True | False |
-| Leading Text | False · True | False |
+| Spacing | Off · On | Off |
+| Leading Text | Off · On | Off |
 | Trail Type | Line · Dotted | Line |
 
 Матрица полная: 8 вариантов.
@@ -54,11 +54,11 @@
 - `5`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `корень`: интервал `space/8`.
 - `Step Text - Vertical`: интервал `space/10`; maxw `size/text/measure`.
-- `Step Symbol`: заливка / цвет `surface/level-2`; обводка `border/subtle`.
+- `Step Symbol`: заливка / цвет `surface/level-2`; радиус `radius/full`; обводка `border/subtle`.
 - `Rect`: заливка / цвет `surface/level-3`.
-- `Text`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `circle`: заливка / цвет `surface/level-3`.
-- Значений без переменной: 108 (напр. `(root):w=24`, `(root):h=360`, `Step Symbol:r=32`, `Step Symbol:sw=1`).
+- `Text`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- Значений без переменной: 68 (напр. `(root):w=24`, `(root):h=360`, `Step Symbol:sw=1`, `Step Trail:gap=3`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
@@ -78,9 +78,9 @@
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
-  - AXES: `Spacing` — булева ось (False | True)
-  - AXES: `Leading Text` — булева ось (False | True)
-  - RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Step Trail:gap=3`
+  - AXES: `Spacing` — булева ось (Off | On)
+  - AXES: `Leading Text` — булева ось (Off | On)
+  - RAW: `Step Symbol:sw=1`, `Step Trail:gap=3`
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

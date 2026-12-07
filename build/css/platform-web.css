@@ -132,7 +132,6 @@
   --card-padding: var(--dimension-16);
   --card-gap: var(--dimension-8);
   --modal-padding: var(--dimension-24);
-  --radius-focus-ring-lg: var(--brand-radius-focus-ring-lg);
   --border-width-default: var(--stroke-1);
   --border-width-focus: var(--stroke-2);
   --border-width-focus-ring: var(--stroke-2);
@@ -205,6 +204,7 @@
   --radius-control-sm: var(--brand-radius-control-sm);
   --radius-focus-ring-sm: var(--brand-radius-focus-ring-sm);
   --radius-focus-ring: var(--brand-radius-focus-ring);
+  --radius-focus-ring-lg: var(--brand-radius-focus-ring-lg);
   --radius-focus-ring-xs: var(--brand-radius-focus-ring-xs);
   --radius-focus-ring-inner: var(--brand-radius-focus-ring-inner);
   --radius-focus-ring-surface: var(--brand-radius-focus-ring-surface);

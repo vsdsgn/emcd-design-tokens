@@ -239,7 +239,7 @@
       },
       "focus-ring-lg": {
         "$type": "dimension",
-        "$value": "18px"
+        "$value": "{dimension.18}"
       },
       "focus-ring-xs": {
         "$type": "dimension",
