@@ -1865,7 +1865,7 @@ export function TopBar({ platform = 'mobile-web', level = 'root', title, onBack,
 
 const SUMMARY = [{ tone: 'danger', label: 'Отключённые' }, { tone: 'warning', label: 'Нестабильные' }, { tone: 'neutral', label: 'Активные' }];
 /** Status summary (draft) — сводка воркеров: 3 × Stat card Align=Center (Отключённые → Нестабильные → Активные) со стрелкой-ссылкой. layout: column (Web, колонка у графика) | row (Compact, ряд + «Все воркеры»).
- *  offline / unstable / active — числа (или items: [{ tone, label, value }]); onItem(item) — переход в «Воркеры» с фильтром; showAllLink + onAllLink — ссылка «Все воркеры» (только row).
+ *  offline / unstable / active — числа (или items: [{ tone, label, value }]); onItem(item) — переход в «Воркеры» с фильтром; showAllLink + onAllLink — ссылка «Все воркеры» (row и column; column — с 07.12, E-198, как в Figma).
  *  skeleton — загрузка: плитки Stat card Skeleton, тон neutral (до данных неизвестен), та же высота; «Все воркеры» остаётся. */
 export function StatusSummary({ layout = 'column', offline, unstable, active, items, onItem, showAllLink = true, allLinkLabel = 'Все воркеры', onAllLink, skeleton = false, className, ...rest }) {
   const list = items ?? SUMMARY.map((d, i) => ({ ...d, value: [offline, unstable, active][i] }));
@@ -1874,7 +1874,7 @@ export function StatusSummary({ layout = 'column', offline, unstable, active, it
       ? h(StatCard, { key: i, tone: 'neutral', align: 'center', delta: false, skeleton: true, className: 'emcd-status-summary__tile' })
       : h(StatCard, { key: i, tone: it.tone, align: 'center', label: it.label, value: it.value, delta: false, info: false,
       link: true, linkLabel: `${it.label}, ${it.value ?? ''}`.replace(/, $/, ''), onLink: (e) => { if (onItem) onItem(it, e); }, className: 'emcd-status-summary__tile' }))),
-    layout === 'row' && showAllLink && h(Button, { type: 'link', size: 's', label: allLinkLabel, iconRight: h(Icon, { name: 'chevron-right', size: 'sm' }), onClick: onAllLink, className: 'emcd-status-summary__all' }));
+    showAllLink && h(Button, { type: 'link', size: 's', label: allLinkLabel, iconRight: h(Icon, { name: 'chevron-right', size: 'sm' }), onClick: onAllLink, className: 'emcd-status-summary__all' }));
 }
 
 /** Promo carousel (draft) — промо внизу мобильного дашборда: слайды (Promo card M, ширина 311, следующая подглядывает) с прокруткой scroll-snap + Page indicator, синхронный с прокруткой.

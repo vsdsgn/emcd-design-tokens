@@ -2333,8 +2333,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Fleet summary — 🟠 draft (виджет; Figma «Fleet summary», Мониторинг «Главная» — «Устройства» / «Мощность», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md,
    поля space/20, зазор space/40. Три числа в ряд (зазор space/16): подпись Label/MD text/tertiary, через space/8 — значение Heading/LG (07.12, E-140; как legacy Мониторинг 24) + единица text/tertiary (зазор space/4).
    Statuses — Status bar; Capacity — подпись Label/MD, полоса 16 (control/track, занято data/5, radius/xs), легенда Marker Bar + Label/SM text/tertiary + «i» (зазор space/6, между space/24). */
-.emcd-fleet { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-40, 40px); width: 100%; min-width: 0; padding: var(--space-20, 20px);
-  border-radius: var(--radius-md, 12px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
+.emcd-fleet { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--surface-gap, 16px); width: 100%; min-width: 0; padding: var(--surface-padding-lg, 24px);
+  border-radius: var(--radius-container, 16px); /* 07.12 E-205: как соседние карточки — radius/container, surface/padding/lg, surface/gap (patterns §2.2) */ background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
 .emcd-fleet__metrics { display: flex; gap: var(--space-16, 16px); min-width: 0; }
 .emcd-fleet__metric { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-fleet__label, .emcd-fleet__caption { margin: 0; color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
@@ -2468,8 +2468,8 @@ button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-fo
 
 /* Stat strip — 🟠 draft (виджет; Figma «Stat strip», WL B2C «Статистика», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md, поля space/28, зазор space/20;
    2–4 показателя на равной ширине: подпись Label/LG text/secondary, через space/8 — значение Heading/LG и подпись Label/MD text/tertiary (зазор space/2); Divider Vertical перед итоговым. */
-.emcd-stat-strip { box-sizing: border-box; display: flex; align-items: stretch; gap: var(--space-20, 20px); width: 100%; min-width: 0; padding: var(--space-28, 28px);
-  border-radius: var(--radius-md, 12px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
+.emcd-stat-strip { box-sizing: border-box; display: flex; align-items: stretch; gap: var(--surface-gap, 16px); width: 100%; min-width: 0; padding: var(--surface-padding-lg, 24px);
+  border-radius: var(--radius-container, 16px); /* 07.12 E-205: radius/container, surface/padding/lg, surface/gap (patterns §2.2) */ background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
 .emcd-stat-strip__stat { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-stat-strip__label { color: var(--text-secondary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
 /* 03.12: ⓘ сразу после подписи (Figma Show info, label row HUG до ширины ячейки) */
@@ -2495,7 +2495,7 @@ button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-fo
 .emcd-stat-strip__stats { display: flex; align-items: stretch; gap: var(--space-20, 20px); min-width: 0; }
 .emcd-stat-strip--row .emcd-stat-strip__stats { flex-direction: row; }
 /* Stack — основной майнинг mobile web (127811:87013): поля 20, ячейки столбиком через 20, подпись Label/MD, зазоры 12 · 4, итог последним за линией */
-.emcd-stat-strip--stack, .emcd-stat-strip--hero { padding: var(--space-20, 20px); border-radius: var(--radius-container, 16px); }
+/* 07.12 E-205: Stack / Hero — отступ и радиус общие с корнем (surface/padding/lg, radius/container) */
 .emcd-stat-strip--stack .emcd-stat-strip__stats { flex-direction: column; }
 .emcd-stat-strip--stack .emcd-stat-strip__stat { gap: var(--space-12, 12px); }
 .emcd-stat-strip--stack .emcd-stat-strip__label { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }

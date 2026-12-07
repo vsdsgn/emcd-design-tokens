@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — P4: правки по проверке B, круг 1 (E-191…E-229)
+- Экраны P4 в трёх файлах исправлены: единицы, оси Chart axis, «Статус пула» Key-value row, строки воркеров на Compact, тексты оригинала, Brand WL / Geometria, deprecated сняты, Page=Table, Chip S, Icon button XS, Divider, Chart card в Geometria, Top bar 375. Отклонения у экранов дополнены «Правки 07.12».
+- Components (ждут Publish): Chart axis растягивается, Suggest без пустого ряда, Table row 64, Top bar с усечением имени, Promo card M резерв 96, Fleet summary / Stat strip на surface-токенах, Status summary Column со «Все воркеры». Код: CSS Fleet / Stat strip, StatusSummary (React / Vue) — ссылка в обоих Layout.
+- layout-audit `ARGS.screens`: свой слой — всё в слотах; EDGE / CLIP / NOSTYLE / DEPRECATED / BRAND (L-098). Решения — OPEN-QUESTIONS «07.12 — после проверки B».
+
 ## 07.12 — P4: доказательство каркасов на реальных экранах (E-179…E-190)
 - Страницы «🧪 Пересборка · P4 · лейауты» в трёх файлах: «🟣 Web App — Migration test» (дашборд Web + мобильный веб), «🟣 App — Migration test» (История · начисления), «🟣 Migration — все продукты» (Мониторинг Площадки, WL B2B Users, WL B2C Web + мобильный веб, Mining US, Geometria App). Каждый экран — экземпляр `Layout / Web` / `Layout / Compact`, содержимое в слоте, оригинал слева (в общем файле — снимок из копии продукта), рамка «Отклонения» справа.
 - Перенос блоков между файлами — сериализация дерева (ключи компонентов + свойства + тексты + слоты) и сборка в целевом файле; в общем файле библиотека старой версии (E-184, L-097).

@@ -6,6 +6,7 @@
 //  TABLE      — ширины колонок шапки ≠ ширины ячеек строк, выравнивание содержимого ячейки ≠ шапке;
 //  WORD-BREAK — слово шире текстового блока (перенос по буквам);
 //  COIN       — символ монеты не совпадает с подписью (KAS с Tether).
+//  в ARGS.screens ещё EDGE / CLIP / NOSTYLE / DEPRECATED / BRAND (07.12, E-211).
 // Внутренние слои экземпляров не трогает и не судит (кроме содержимого слотов).
 await figma.setCurrentPageAsync(await figma.getNodeByIdAsync(ARGS.page));
 const re = new RegExp(ARGS.filter || 'DS 2\\.0$');
@@ -19,7 +20,9 @@ const BOX = (ARGS.layouts || ARGS.screens) ? ['FRAME', 'INSTANCE', 'SLOT'] : ['F
 // 22.11: findAll не заходит в содержимое слотов экземпляров (карточки, строки) — свой обход
 const walkAll = (n, f, acc = []) => { if (f(n)) acc.push(n); for (const c of (n.children || [])) walkAll(c, f, acc); return acc; };
 const inInst = (n) => { let p = n.parent; while (p && p.type !== 'PAGE') { if (p.type === 'INSTANCE') return true; p = p.parent; } return false; };
-const own = (n) => !inInst(n) || (n.parent && n.parent.type === 'SLOT');
+// 07.12 (E-211): свой слой = не внутренности экземпляра. Раньше своим считался только прямой ребёнок слота — ручные рамки внутри слотов каркаса (оси графиков, «Статус пула») не судились. Теперь подъём вверх перескакивает слот к его экземпляру: всё, что лежит в слоте на любой глубине до следующего экземпляра, — своё. См. docs/LESSONS.md#l-098
+const own = (n) => { let c = n; while (c && c.type !== 'PAGE') { if (c.type === 'SLOT') { let p = c.parent; while (p && p.type !== 'INSTANCE') p = p.parent; c = p ? p.parent : null; continue; } if (c !== n && c.type === 'INSTANCE') return false; c = c.parent; } return true; };
+const scrolly = (n, top) => { let p = n.parent; while (p && p !== top) { if (/chips|scroll|track|Slides|carousel|tabs/i.test(p.name) || (p.overflowDirection && p.overflowDirection !== 'NONE')) return true; p = p.parent; } return false; };
 const TK = { 'tether-usdt': 'USDT', 'kaspa-kas': 'KAS', 'bitcoin-btc': 'BTC', 'litecoin-ltc': 'LTC', 'dogecoin-doge': 'DOGE', 'ethereum-eth': 'ETH' };
 const out = {};
 for (const f of frames) {
@@ -44,6 +47,27 @@ for (const f of frames) {
   if (ARGS.screens) for (const fb of walkAll(f, (x) => x.visible && x.type === 'INSTANCE' && /^Floating button/.test(x.name))) {
     let q = fb, pinned = false; while (q && q !== f) { if (q.layoutPositioning === 'ABSOLUTE') { pinned = true; break; } if (q.parent && q.parent.type === 'SLOT') break; q = q.parent; }
     if (!pinned && !(q && q.layoutPositioning === 'ABSOLUTE')) iss.push(`FLOAT-FLOW ${fb.name} в потоке (${q ? q.name : '?'})`);
+  }
+  // 07.12 (E-211, E-192, E-193, E-194): EDGE — любой видимый слой экрана (и хром каркаса: Top bar, Tab bar) вылезает за левый / правый край кадра;
+  // CLIP — текст обрезан рамкой с clipsContent (числа плиток, тикер строки); NOSTYLE — свой текст без текстового стиля (E-216); DEPRECATED — свой экземпляр deprecated-набора (E-214);
+  // BRAND — режим Brand кадра не совпадает с продуктом из имени (E-202). См. docs/LESSONS.md#l-098
+  if (ARGS.screens) {
+    const fb = f.absoluteBoundingBox, seen = new Set();
+    const under = (n) => { let p = n.parent; while (p && p !== f) { if (seen.has(p.id)) return true; p = p.parent; } return false; };
+    for (const n of walkAll(f, (x) => x !== f && x.visible && ['INSTANCE', 'TEXT', 'VECTOR', 'FRAME'].includes(x.type))) {
+      const b = n.absoluteBoundingBox; if (!b || b.width < 1 || under(n) || scrolly(n, f)) continue;
+      if (b.x < fb.x - 1 || b.x + b.width > fb.x + fb.width + 1) { seen.add(n.id); iss.push(`EDGE ${n.name} ${Math.round(b.x - fb.x)}..${Math.round(b.x + b.width - fb.x)} при ширине ${Math.round(fb.width)}`); }
+    }
+    for (const t of walkAll(f, (x) => x.type === 'TEXT' && x.visible && x.characters.trim().length > 0)) {
+      if (scrolly(t, f)) continue;
+      let p = t.parent; while (p && p !== f && !p.clipsContent) p = p.parent; if (!p || p === f) continue;
+      const b = t.absoluteRenderBounds || t.absoluteBoundingBox, pb = p.absoluteBoundingBox; if (!b || !pb) continue;
+      if (b.y + b.height > pb.y + pb.height + 1 || b.y < pb.y - 1 || b.x + b.width > pb.x + pb.width + 1 || b.x < pb.x - 1) iss.push(`CLIP "${t.characters.slice(0, 20)}" обрезан рамкой ${p.name}`);
+    }
+    for (const t of walkAll(f, (x) => x.type === 'TEXT' && x.visible && own(x))) if (!t.textStyleId) iss.push(`NOSTYLE "${t.characters.slice(0, 24)}"`);
+    for (const i of walkAll(f, (x) => x.type === 'INSTANCE' && x !== f && x.visible && own(x))) { const m = await i.getMainComponentAsync(); const nm = m ? ((m.parent && m.parent.type === 'COMPONENT_SET') ? m.parent.name : m.name) : ''; if (/deprecated/i.test(nm)) iss.push(`DEPRECATED ${nm}`); }
+    const want = /WL/.test(f.name) ? 'WL Default' : /Geometria/.test(f.name) ? 'Geometria' : 'EMCD';
+    for (const [cid, mid] of Object.entries(f.resolvedVariableModes || {})) { const col = await figma.variables.getVariableCollectionByIdAsync(cid); if (!col || !/^Brand$/i.test(col.name)) continue; const m = col.modes.find((x) => x.modeId === mid); if (m && m.name !== want) iss.push(`BRAND ${m.name}, нужен ${want}`); }
   }
   if (ARGS.layouts && f.layoutMode === 'VERTICAL') { const need = f.children.filter((c) => c.visible).reduce((a, c) => a + c.height, 0) + f.paddingTop + f.paddingBottom; if (need > f.height + 1) iss.push(`ROOT-OVERFLOW ${Math.round(need)} > ${Math.round(f.height)}`); }
   for (const h of walkAll(f, (n) => n.name === 'header row' && n.children.some((c) => /header cell/i.test(c.name)))) {

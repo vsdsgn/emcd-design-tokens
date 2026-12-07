@@ -53,7 +53,7 @@
 - карточка — group с именем; числа читаются с единицей; статусы и легенда — текстом, не только цветом; «i» — подсказка с aria-label.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-1`; интервал `space/20`, `space/40`; мин. ширина `size/card/min`; отступы `space/20`; радиус `radius/md`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `корень`: заливка / цвет `surface/level-1`; интервал `surface/gap`; мин. ширина `size/card/min`; отступы `surface/padding/lg`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `metrics`: интервал `space/16`.
 - `metric`: интервал `space/8`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.

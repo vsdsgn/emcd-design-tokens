@@ -14162,7 +14162,7 @@
      "tokens": {
       "(root)": [
        "f:accent/subtle",
-       "h:size/table/row-lg",
+       "h:size/row/lg",
        "h:size/table/row-sm",
        "s:border/subtle",
        "sw:border/width/default"
@@ -19623,12 +19623,10 @@
      "tokens": {
       "(root)": [
        "f:surface/level-1",
-       "gap:space/20",
+       "gap:surface/gap",
        "minw:size/card/min",
-       "p:space/20",
-       "p:space/28",
+       "p:surface/padding/lg",
        "r:radius/container",
-       "r:radius/md",
        "s:border/subtle",
        "sw:border/width/default"
       ],
@@ -19811,11 +19809,10 @@
      "tokens": {
       "(root)": [
        "f:surface/level-1",
-       "gap:space/20",
-       "gap:space/40",
+       "gap:surface/gap",
        "minw:size/card/min",
-       "p:space/20",
-       "r:radius/md",
+       "p:surface/padding/lg",
+       "r:radius/container",
        "s:border/subtle",
        "sw:border/width/default"
       ],
