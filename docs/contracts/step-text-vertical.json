@@ -1,0 +1,392 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "step-text-vertical",
+ "name": "Step text vertical",
+ "version": "ea0e213adf58",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Step text vertical",
+  "figmaName": "Step text vertical",
+  "figmaId": "2731:2656",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "molecule",
+  "page": "Stepper vertical",
+  "pageId": "2731:3",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Номер и подпись шага — 1:1 из legacy DS Web «Step text vertical» (01.12).",
+  "when": "только внутри Stepper vertical — номер и подпись одного шага.",
+  "whenNot": "отдельно на экране — Text block; горизонтальные шаги — Step / Step progress.",
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [
+    "maxw=640 size/text/measure"
+   ],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": [
+   "Default",
+   "Active",
+   "Success"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 24,
+   "full": 24,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Leading Text",
+    "values": [
+     "True",
+     "False"
+    ],
+    "default": "True",
+    "figmaDefault": "True"
+   },
+   {
+    "name": "Type",
+    "values": [
+     "Numbered",
+     "Icon",
+     "Bullet",
+     "Checked"
+    ],
+    "default": "Numbered",
+    "figmaDefault": "Numbered"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Active",
+     "Success"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 24,
+  "full": 24,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Подпись — одна строка, «…» (FILL), корень не шире `size/text/measure` (03.12)",
+  "номер — одна строка, 1–2 цифры"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {
+   "1": [
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "(root)": [
+    "gap:space/10",
+    "maxw:size/text/measure"
+   ],
+   "Step Symbol": [
+    "f:action/primary/default",
+    "f:status/success/solid",
+    "f:surface/level-0",
+    "f:surface/level-2",
+    "f:surface/level-3",
+    "s:border/accent",
+    "s:border/subtle",
+    "s:status/success/solid"
+   ],
+   "Text": [
+    "f:text/accent",
+    "f:text/success",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "Solid": [
+    "f:icon/primary",
+    "f:icon/tertiary"
+   ],
+   "Circle": [
+    "f:text/primary",
+    "f:text/tertiary"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "border/accent",
+   "border/subtle",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/primary",
+   "icon/tertiary",
+   "size/text/measure",
+   "space/10",
+   "status/success/solid",
+   "surface/level-0",
+   "surface/level-2",
+   "surface/level-3",
+   "text/accent",
+   "text/primary",
+   "text/success",
+   "text/tertiary",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "maxw=640 size/text/measure"
+  ],
+  "rawCount": 94,
+  "raw": [
+   "Step Symbol:r=32",
+   "Step Symbol:sw=1",
+   "Vector:s=#ffffff",
+   "Vector:sw=1.13",
+   "Vector:s=#fafafa"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Stepper vertical — борда · шаблон v3",
+   "id": "2821:21996",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "06 · На поверхностях",
+    "11 · Код и токены",
+    "13 · Набор: Step text vertical",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 335,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "StepTextVertical",
+  "vue": "DsStepTextVertical",
+  "flutter": "DsStepTextVertical",
+  "service": false,
+  "props": [
+   "`leadingText`: boolean",
+   "`type`: numbered | icon | bullet | checked",
+   "`active`: boolean",
+   "`success`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Active",
+    "Success"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`active`",
+    "`success`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2731:2656"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "StepTextVertical",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "state",
+    "index",
+    "label",
+    "icon",
+    "showLabel",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsStepTextVertical",
+   "file": "packages/vue/src/DsStepTextVertical.vue",
+   "props": [
+    "type",
+    "state",
+    "index",
+    "label",
+    "icon",
+    "showLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "DESC",
+    "text": "нет: Правила:, A11y:"
+   },
+   {
+    "code": "AXES",
+    "text": "`Leading Text` — булева ось (True | False)"
+   },
+   {
+    "code": "RAW",
+    "text": "`Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13` и ещё 1"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "3 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "Step Symbol | Step Trail | Step Text H/V | Stepper H/V",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · Stepper vertical / Step text vertical — 1:1 из legacy (01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

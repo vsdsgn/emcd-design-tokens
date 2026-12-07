@@ -1,0 +1,456 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "fleet-summary",
+ "name": "Fleet summary",
+ "version": "0d526ab99845",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Fleet summary",
+  "figmaName": "Fleet summary",
+  "figmaId": "2774:1053",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "widget",
+  "page": "Fleet summary",
+  "pageId": "2774:968",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Сводка парка устройств или воркеров: три числа в ряд и под ними полоса — Type Statuses (Status bar по статусам), Capacity (занятость мощности), Hashrate (заголовок «Хешрейт», средний / текущий хешрейт, реджекты и Status bar «Воркеры» из трёх статусов — WL B2B, 03.12).",
+  "when": "сводка парка на дашборде: Мониторинг «Главная» (Statuses, Capacity), WL B2B «Analytics → Mining» (Hashrate).",
+  "whenNot": "числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Status summary.",
+  "choice": [
+   "Type — по содержанию: Statuses — устройства по статусам, Capacity — мощность, Hashrate — хешрейт и воркеры (3 статуса: Активные / Нестабильные / Отключенные, без «Выкл»)",
+   "Layout — по ширине: Row — по умолчанию, Web (три метрики в ряд, ≥ 540: ячейка (W − 2 × 20 − 2 × 1 обводка − 2 × 16) / 3 = (W − 74) / 3 = 155.3 при 540 (07.12, E-155) вмещает «24.14 TH/s» Heading/LG — 114 на Medium–Large, 132 на XLarge; 07.12, E-140); Stack — Compact 343 и всё, что уже 540 (метрики столбиком, подпись над числом, подписи целиком; 06.12, E-029)"
+  ],
+  "never": "Gauge; второй способ показать хешрейт с воркерами (в основном майнинге — Stat card Tone / строки App)",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Value и Unit — число Heading/LG (07.12, E-140: как legacy Мониторинг 24 на Web; было Heading/XL — 32 на Large не умещалось в ячейку 156), одна строка, HUG с minWidth, не усекаются: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать",
+    "подписи легенды — до 160 (`size/legend-item/max`), «…»; min ширины — `size/card/min` 280",
+    "Layout — по ширине: Row — по умолчанию, Web (три метрики в ряд, ≥ 540: ячейка (W − 2 × 20 − 2 × 1 обводка − 2 × 16) / 3 = (W − 74) / 3 = 155.3 при 540 (07.12, E-155) вмещает «24.14 TH/s» Heading/LG — 114 на Medium–Large, 132 на XLarge; 07.12, E-140); Stack — Compact 343 и всё, что уже 540 (метрики столбиком, подпись над числом, подписи целиком; 06.12, E-029)"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "title (только Hashrate)",
+   "metrics (metric ×3: label · value — value · unit)",
+   "status bar (Status bar) или capacity bar (caption · track — used · legend)"
+  ],
+  "nested": {
+   "Status bar": 4,
+   "Marker": 4,
+   "(icons)": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 6,
+   "full": 6,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Statuses",
+     "Capacity",
+     "Hashrate"
+    ],
+    "default": "Statuses",
+    "figmaDefault": "Statuses"
+   },
+   {
+    "name": "Layout",
+    "values": [
+     "Row",
+     "Stack"
+    ],
+    "default": "Row",
+    "figmaDefault": "Row"
+   }
+  ],
+  "variants": 6,
+  "full": 6,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Title, Label и Caption — одна строка, «…» (03.12)",
+  "Value и Unit — число Heading/LG (07.12, E-140: как legacy Мониторинг 24 на Web; было Heading/XL — 32 на Large не умещалось в ячейку 156), одна строка, HUG с minWidth, не усекаются: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать",
+  "подписи легенды — до 160 (`size/legend-item/max`), «…»; min ширины — `size/card/min` 280"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [
+   "порядок статусов в легенде — по Status bar (Сбой → Норма), не по продукту"
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "карточка — group с именем; числа читаются с единицей; статусы и легенда — текстом, не только цветом; «i» — подсказка с aria-label."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-1",
+    "gap:surface/gap",
+    "minw:size/card/min",
+    "p:surface/padding/lg",
+    "r:radius/container",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "metrics": [
+    "gap:space/16"
+   ],
+   "metric": [
+    "gap:space/8"
+   ],
+   "label": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "gap:space/4",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "status bar": [
+    "gap:space/12",
+    "minw:size/card/min"
+   ],
+   "unit": [
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "capacity bar": [
+    "gap:space/12"
+   ],
+   "caption": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "track": [
+    "f:control/track",
+    "r:radius/xs"
+   ],
+   "used": [
+    "f:data/5",
+    "r:radius/xs"
+   ],
+   "legend": [
+    "gap:space/24"
+   ],
+   "item · Используемая": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "marker": [
+    "h:size/legend-swatch",
+    "w:size/legend-swatch"
+   ],
+   "icon/info-tooltip": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "item · Остаток": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "control/track",
+   "data/5",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/sm",
+   "radius/container",
+   "radius/xs",
+   "size/card/min",
+   "size/legend-item/max",
+   "size/legend-swatch",
+   "space/12",
+   "space/16",
+   "space/24",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/gap",
+   "surface/level-1",
+   "surface/padding/lg",
+   "text/primary",
+   "text/tertiary",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 8,
+  "raw": [
+   "(root):w=540",
+   "track:h=16",
+   "(root):w=343"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Status bar",
+    "count": 4
+   },
+   {
+    "name": "Marker",
+    "count": 4
+   },
+   {
+    "name": "icons",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Fleet summary — борда · шаблон v3",
+   "id": "3201:1571",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1843,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Источник:",
+   "Правила:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "FleetSummary",
+  "vue": "DsFleetSummary",
+  "flutter": "DsFleetSummary",
+  "service": false,
+  "props": [
+   "`type`: statuses | capacity | hashrate",
+   "`layout`: row | stack"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2774:1053"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "FleetSummary",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "layout",
+    "title",
+    "metrics",
+    "caption",
+    "segments",
+    "capacity",
+    "label",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsFleetSummary",
+   "file": "packages/vue/src/DsFleetSummary.vue",
+   "props": [
+    "type",
+    "layout",
+    "title",
+    "metrics",
+    "caption",
+    "segments",
+    "capacity",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/FleetSummary",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "DESC",
+    "text": "нет: A11y:"
+   },
+   {
+    "code": "RAW",
+    "text": "`track:h=16`"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "2 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Мониторинг «Главная» 18311:254861 (Statuses, Capacity); WL B2B «Analytics» 7479:120012 (Hashrate)"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

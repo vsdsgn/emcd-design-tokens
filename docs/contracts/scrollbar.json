@@ -1,0 +1,345 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "scrollbar",
+ "name": "Scrollbar",
+ "version": "162d49656825",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Scrollbar",
+  "figmaName": "Scrollbar",
+  "figmaId": "149:1690",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Scrollbar",
+  "pageId": "367:1043",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Полоса прокрутки для своих скролл-контейнеров: выпадающие списки, панели, таблицы. Источник — legacy DS Web «Scrollbar» и сырой «Scroll» 4 px в продуктах.",
+  "when": "Web, где системный скроллбар ломает вид (тёмные панели, списки в оверлеях).",
+  "whenNot": "App и мобильный веб — системный оверлей-скроллбар; основная страница — системный.",
+  "choice": [
+   "Orientation: Vertical — у правого (в RTL — левого) края контейнера; Horizontal — у нижнего.",
+   "State — не выбирается в макете, отражает взаимодействие: Default — покой, Hover — указатель над областью, Dragging — перетаскивание ползунка.",
+   "Длина ползунка — доля видимого содержимого, не меньше 48."
+  ],
+  "never": "занимать место в раскладке — лежит поверх содержимого; быть единственным способом прокрутки.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длина ползунка — доля видимого содержимого, не меньше 48."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — область `size/scrollbar` (12); в Hover / Dragging — дорожка `action/secondary/default`, `radius/chip`.",
+   "`thumb` — ползунок: Default — `size/track/sm` (4), `scrollbar/thumb`; Hover — `size/track/md` (8), `scrollbar/thumb-hover`; Dragging — `size/track/md`, `scrollbar/thumb-hover`.",
+   "`state layer` — `state/layer` × `state/hover`, `radius/chip`."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` на дорожке; свои состояния Default / Hover / Dragging, Disabled и фокуса нет",
+  "items": [
+   "Default — тонкий ползунок 4, дорожки нет; виден при прокрутке и наведении, затем гаснет.",
+   "Hover — ползунок 8 `scrollbar/thumb-hover` и дорожка.",
+   "Dragging — ползунок 8 `scrollbar/thumb-hover` и дорожка. Дорожка — подсказка, носитель — ползунок: в Dark на L0 дорожка слабая, это допустимо (стенд и решение 15.11)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Dragging"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 6,
+   "full": 6,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Orientation",
+    "values": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "default": "Vertical",
+    "figmaDefault": "Vertical"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Dragging"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 6,
+  "full": 6,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Текста нет: длинный текст, языки и 200 % не применимы.",
+  "RTL: Vertical переезжает к левому краю; Horizontal не меняется."
+ ],
+ "events": [
+  "Своих нет: прокрутку ведёт контейнер."
+ ],
+ "behavior": {
+  "items": [
+   "Появляется при прокрутке и наведении, затем гаснет.",
+   "Наведение / перетаскивание: ползунок 4 → 8, появляется дорожка.",
+   "В коде: `scrollbar-width: thin`, `scrollbar-color` из токенов, кастом — через `::-webkit-scrollbar`."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Прокрутка доступна колёсиком, клавишами и тачем — скроллбар не единственный способ.",
+  "Своей роли и фокуса нет: это оформление прокрутки контейнера."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:action/secondary/default",
+    "h:size/scrollbar",
+    "r:radius/chip",
+    "w:size/scrollbar"
+   ],
+   "thumb": [
+    "f:scrollbar/thumb",
+    "f:scrollbar/thumb-hover",
+    "h:size/track/md",
+    "h:size/track/sm",
+    "r:radius/chip",
+    "r:radius/xs",
+    "w:size/track/md",
+    "w:size/track/sm"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "r:radius/chip"
+   ]
+  },
+  "all": [
+   "action/secondary/default",
+   "radius/chip",
+   "radius/xs",
+   "scrollbar/thumb",
+   "scrollbar/thumb-hover",
+   "size/scrollbar",
+   "size/track/md",
+   "size/track/sm",
+   "state/hover",
+   "state/layer"
+  ],
+  "minmax": [],
+  "rawCount": 12,
+  "raw": [
+   "(root):h=120",
+   "thumb:h=48",
+   "(root):w=120",
+   "thumb:w=48"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Только Web с указателем. Mobile web, iOS, Android — системный оверлей-скроллбар, компонент не используется."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Scrollbar — борда · шаблон v3",
+   "id": "2189:7718",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1034,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Default —",
+   "A11y:",
+   "Правила:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "Scrollbar",
+  "vue": "DsScrollbar",
+  "flutter": "DsScrollbar",
+  "service": false,
+  "props": [
+   "`orientation`: vertical | horizontal"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Dragging"
+   ],
+   "platform": [
+    "Hover",
+    "Dragging"
+   ],
+   "inner": [],
+   "props": [],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "149:1690"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web; iOS / Android формально — компонент только для Web); текста и булевых свойств нет — длинный текст, языки и 200 % не применимы; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web; iOS / Android формально — компонент только для Web); текста и булевых свойств нет — длинный текст, языки и 200 % не применимы; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `Scrollbar` (base scrollbar, scroll controller) и сырой `Scroll` 4 px в продуктах → Scrollbar (Orientation Vertical | Horizontal, State Default | Hover | Dragging)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base scrollbar",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "ios-face-id-prompt",
+ "name": "iOS Face ID prompt",
+ "version": "05fa64d85da1",
+ "revised": "2026-12-07",
+ "kind": "platform",
+ "identity": {
+  "name": "iOS Face ID prompt",
+  "figmaName": "iOS Face ID prompt",
+  "figmaId": "2730:2232",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "platform",
+  "page": "Платформа",
+  "pageId": "2590:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": null,
+  "when": null,
+  "whenNot": null,
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": [
+   "Authenticating",
+   "Success"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 2,
+   "full": 2,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Authenticating",
+     "Success"
+    ],
+    "default": "Authenticating",
+    "figmaDefault": "Authenticating"
+   }
+  ],
+  "variants": 2,
+  "full": 2,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {},
+  "all": [],
+  "minmax": [],
+  "rawCount": 12,
+  "raw": [
+   "(root):w=402",
+   "(root):h=852",
+   "Bezel:f=#000000",
+   "Bezel:r=42",
+   "Face ID Symbol:f=#a1f293",
+   "Face ID Symbol:font=raw",
+   "Touch ID Symbol:f=#a1f293",
+   "Touch ID Symbol:font=raw"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": null,
+  "descriptionLength": 472,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": null,
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2730:2232"
+  },
+  "react": {
+   "status": "not-applicable"
+  },
+  "vue": {
+   "status": "not-applicable"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": []
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "iOS 26 / Face ID Prompt | Permition Alert",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — iOS Face ID prompt / iOS Permission alert (страница Платформа, цвета системные)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

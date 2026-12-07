@@ -1,0 +1,304 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "step-segment",
+ "name": "_Step segment",
+ "version": "b634c7e2541d",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "_Step segment",
+  "figmaName": "_Step segment",
+  "figmaId": "149:1778",
+  "figmaType": "component-set",
+  "status": "service",
+  "level": "atom",
+  "page": "Step segment",
+  "pageId": "1012:22",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Служебный набор (имя с «_», Status: service, с 2026-11-15): не публикуется, в макетах напрямую не используется — только внутри Step progress."
+  ]
+ },
+ "intent": {
+  "purpose": "Один сегмент полоски Step progress: шаг пройден, текущий или впереди.",
+  "when": "только внутри Step progress — один сегмент на шаг.",
+  "whenNot": "доля выполнения — Progress; шаги с названиями — Step (ряд Step · Step trail).",
+  "choice": [
+   "State: Done — шаг пройден; Current — текущий шаг; Upcoming — шаг впереди.",
+   "Ширина — поровну на все сегменты ряда; высота — `size/track/sm`."
+  ],
+  "never": "сегменты разной ширины в одном ряду; сегмент вне Step progress.",
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — полоска высотой `size/track/sm`: заливка `control/checked` (Done, Current) или `control/track` (Upcoming), радиус `radius/chip`. Вложенных слоёв и текста нет."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Done и Current — акцент, выглядят одинаково: текущий шаг определяется позицией и озвучкой Step progress.",
+   "Upcoming — `control/track`."
+  ],
+  "axis": [
+   "Done",
+   "Current",
+   "Upcoming"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 3,
+   "full": 3,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Done",
+     "Current",
+     "Upcoming"
+    ],
+    "default": "Done",
+    "figmaDefault": "Done"
+   }
+  ],
+  "variants": 3,
+  "full": 3,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Текста нет: длинный текст, языки и 200 % на сегмент не влияют.",
+  "RTL: сам сегмент симметричен; порядок сегментов в ряду зеркалит Step progress."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен. Смену State задаёт Step progress."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Декоративный; позицию озвучивает Step progress («Шаг 2 из 5»)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:control/checked",
+    "f:control/track",
+    "h:size/track/sm",
+    "r:radius/chip"
+   ]
+  },
+  "all": [
+   "control/checked",
+   "control/track",
+   "radius/chip",
+   "size/track/sm"
+  ],
+  "minmax": [],
+  "rawCount": 3,
+  "raw": [
+   "(root):w=40"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": [
+   "Step progress"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Step segment — борда · шаблон v3",
+   "id": "2164:6",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 508,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Сегмент Step progress.",
+   "Когда использовать:",
+   "Правила:",
+   "A11y:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": false,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "StepSegment",
+  "vue": "DsStepSegment",
+  "flutter": "DsStepSegment",
+  "service": true,
+  "props": [
+   "`done`: boolean",
+   "`current`: boolean",
+   "`upcoming`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Done",
+    "Current",
+    "Upcoming"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`done`",
+    "`current`",
+    "`upcoming`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "service",
+   "id": "149:1778"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; текста и булевых свойств нет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; текста и булевых свойств нет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "not-captured",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Legacy в описании не указан: новый атом для Step progress (State Done | Current | Upcoming).",
+   "2026-11-15: `Step segment` → служебный `_Step segment` (не публикуется); в макетах — Step progress."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json"
+ ]
+}

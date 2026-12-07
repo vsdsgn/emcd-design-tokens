@@ -1,0 +1,666 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "tab",
+ "name": "Tab",
+ "version": "0ae3b6e25d1f",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Tab",
+  "figmaName": "Tab",
+  "figmaId": "45:155",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Tab",
+  "pageId": "1012:8",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Переключение разделов одного экрана (История: Начисления / Выплаты / Воркеры). Выбранный — подчёркивание.",
+  "when": "только внутри Tabs — один из 2–6 разделов одного уровня, контент меняется под табами.",
+  "whenNot": "выбор значения или режима — Segmented; фильтр списка — Chip (кроме статусов в списке воркеров на Web, patterns §7.3); переход на другой экран — навигация.",
+  "choice": [
+   "Size: S 32 — мини-табы внутри виджета или карточки; M 48 — App и мобильный веб; L 56 — Web, разделы внутри страницы; Page 64 (до 2026-11-17 — XL; текст 20, `type/heading/md`, Medium — 16.11 по продукту Web App) — табы-заголовок страницы, не размер контрола. В одном баре один размер.",
+   "Counter — `Badge` Content=Number, Tone Neutral; Accent / Danger — только если требует действия.",
+   "Icon — редко, только если у всех табов.",
+   "Status dot (18.11): точка статуса `Marker` (Shape=Dot, Size=S) перед подписью — табы-фильтры по статусу («Активные» Success, «Нестабильные» Warning, «Отключённые» Danger); тон — у открытого экземпляра `status dot`"
+  ],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст: одна строка, усечение многоточием по max-width 240 (подпись); полный текст — в `title` / тултипе. Подпись FILL по центру — усекается и в табах равной ширины (03.12).",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`.",
+    "Size: S 32 — мини-табы внутри виджета или карточки; M 48 — App и мобильный веб; L 56 — Web, разделы внутри страницы; Page 64 (до 2026-11-17 — XL; текст 20, `type/heading/md`, Medium — 16.11 по продукту Web App) — табы-заголовок страницы, не размер контрола. В одном баре один размер."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: `icon` · `label` · `Badge` (Content=Number, свойство Counter); `indicator` — подчёркивание выбранного (3 px у L / Page, 2 px у S / M).",
+   "Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`."
+  ],
+  "nested": {
+   "(icons)": 36,
+   "Marker": 32,
+   "Badge": 36
+  },
+  "serviceLayers": {
+   "ring": 36,
+   "hitWeb": 36,
+   "hitApp": 36,
+   "safe": 36
+  }
+ },
+ "states": {
+  "group": "Навигация: индикатор `border/accent`; Hover / Pressed — слой состояния и цвет текста",
+  "items": [
+   "Default, Hover, Pressed, Disabled × Selected Off | On; Skeleton — загрузка (без Selected: 36 из 40).",
+   "Индикатор: Selected=On — `border/accent`; Pressed (Off) — `border/strong`; Disabled·On — `control/border/disabled`.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 36,
+   "full": 40,
+   "allowed": [
+    "Size=L, Selected=Off, State=Default",
+    "Size=L, Selected=Off, State=Disabled",
+    "Size=L, Selected=Off, State=Hover",
+    "Size=L, Selected=Off, State=Pressed",
+    "Size=L, Selected=Off, State=Skeleton",
+    "Size=L, Selected=On, State=Default",
+    "Size=L, Selected=On, State=Disabled",
+    "Size=L, Selected=On, State=Hover",
+    "Size=L, Selected=On, State=Pressed",
+    "Size=M, Selected=Off, State=Default",
+    "Size=M, Selected=Off, State=Disabled",
+    "Size=M, Selected=Off, State=Hover",
+    "Size=M, Selected=Off, State=Pressed",
+    "Size=M, Selected=Off, State=Skeleton",
+    "Size=M, Selected=On, State=Default",
+    "Size=M, Selected=On, State=Disabled",
+    "Size=M, Selected=On, State=Hover",
+    "Size=M, Selected=On, State=Pressed",
+    "Size=Page, Selected=Off, State=Default",
+    "Size=Page, Selected=Off, State=Disabled",
+    "Size=Page, Selected=Off, State=Hover",
+    "Size=Page, Selected=Off, State=Pressed",
+    "Size=Page, Selected=Off, State=Skeleton",
+    "Size=Page, Selected=On, State=Default",
+    "Size=Page, Selected=On, State=Disabled",
+    "Size=Page, Selected=On, State=Hover",
+    "Size=Page, Selected=On, State=Pressed",
+    "Size=S, Selected=Off, State=Default",
+    "Size=S, Selected=Off, State=Disabled",
+    "Size=S, Selected=Off, State=Hover",
+    "Size=S, Selected=Off, State=Pressed",
+    "Size=S, Selected=Off, State=Skeleton",
+    "Size=S, Selected=On, State=Default",
+    "Size=S, Selected=On, State=Disabled",
+    "Size=S, Selected=On, State=Hover",
+    "Size=S, Selected=On, State=Pressed"
+   ],
+   "forbidden": [
+    "Size=S, Selected=On, State=Skeleton",
+    "Size=M, Selected=On, State=Skeleton",
+    "Size=L, Selected=On, State=Skeleton",
+    "Size=Page, Selected=On, State=Skeleton"
+   ],
+   "forbiddenPairs": [
+    {
+     "Selected": "On",
+     "State": "Skeleton"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L",
+     "Page"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Selected",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 36,
+  "full": 40,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Воркеры",
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Counter",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon · swap",
+    "type": "instance-swap",
+    "default": "icon/plus",
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 36,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 36,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 36,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Status dot",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 32,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon · swap",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Длинный текст: одна строка, усечение многоточием по max-width 240 (подпись); полный текст — в `title` / тултипе. Подпись FILL по центру — усекается и в табах равной ширины (03.12).",
+  "Overflow: бар скроллится по горизонтали, без «Ещё».",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Порядок табов и направление скролла зеркалятся."
+ ],
+ "events": [
+  "Собственных нет: `change` / `update:modelValue` испускает Tabs."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Смена выбранного: индикатор переезжает (в Tabs); хаптик `haptic/selection` на касании.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`role=\"tab\"` в `role=\"tablist\"`, `aria-selected`, `aria-controls` → панель.",
+  "← / → — переход, Home / End — края, Tab — выход в панель."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/6",
+    "gap:space/8",
+    "h:control/height/2xl",
+    "h:control/height/lg",
+    "h:control/height/sm",
+    "h:control/height/xl"
+   ],
+   "icon": [
+    "h:icon/size/md",
+    "h:icon/size/sm",
+    "h:icon/size/xs",
+    "w:icon/size/md",
+    "w:icon/size/sm",
+    "w:icon/size/xs"
+   ],
+   "status dot": [
+    "h:size/dot/sm",
+    "w:size/dot/sm"
+   ],
+   "label": [
+    "f:text/disabled",
+    "f:text/primary",
+    "f:text/secondary",
+    "fontFamily:font/family/display",
+    "fontFamily:font/family/text",
+    "fontSize:type/heading/md/size",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/heading/md/line-height",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "counter": [
+    "f:status/neutral/subtle",
+    "maxw:size/counter/max",
+    "minh:size/counter-height/md",
+    "minh:size/counter-height/sm",
+    "minw:size/counter-height/md",
+    "minw:size/counter-height/sm",
+    "p:space/2xs",
+    "p:space/6",
+    "r:radius/full",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring-inner",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "indicator": [
+    "f:border/accent",
+    "f:border/default",
+    "f:border/strong",
+    "f:control/border/disabled",
+    "h:size/tab-indicator/lg",
+    "h:size/tab-indicator/sm",
+    "r:radius/full",
+    "r:radius/none"
+   ],
+   "skeleton": [
+    "f:skeleton/base",
+    "r:radius/chip",
+    "r:radius/control-xs"
+   ]
+  },
+  "all": [
+   "border/accent",
+   "border/default",
+   "border/focus-ring",
+   "border/strong",
+   "border/subtle",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/border/disabled",
+   "control/height/2xl",
+   "control/height/lg",
+   "control/height/sm",
+   "control/height/xl",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/md",
+   "icon/size/sm",
+   "icon/size/xs",
+   "radius/chip",
+   "radius/control-xs",
+   "radius/focus-ring-inner",
+   "radius/full",
+   "radius/none",
+   "size/counter-height/md",
+   "size/counter-height/sm",
+   "size/counter/max",
+   "size/dot/sm",
+   "size/tab-indicator/lg",
+   "size/tab-indicator/sm",
+   "skeleton/base",
+   "space/2xs",
+   "space/6",
+   "space/8",
+   "status/danger/solid",
+   "status/neutral/subtle",
+   "status/success/solid",
+   "text/disabled",
+   "text/primary",
+   "text/secondary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/heading/md/line-height",
+   "type/heading/md/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 96,
+  "raw": [
+   "hit area · web:w=60",
+   "hit area · web:h=48",
+   "indicator:w=60",
+   "hit area · web:w=69",
+   "hit area · web:h=56",
+   "indicator:w=69",
+   "hit area · web:w=64",
+   "hit area · web:w=76",
+   "hit area · web:h=64",
+   "indicator:w=76",
+   "hit area · web:w=80",
+   "hit area · web:h=32",
+   "hit area · web:w=40"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 36
+   },
+   {
+    "name": "Marker",
+    "count": 32
+   },
+   {
+    "name": "Badge",
+    "count": 36
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Tabs"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.",
+   "Размер по умолчанию — M (набор, React / Vue). Рекомендуемый по сценарию: App и Mobile web — M; Web (разделы внутри страницы) — L, задаётся явно."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Tab — борда · шаблон v3",
+   "id": "2915:9916",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 1732,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Таб:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Матрица:",
+   "Overflow:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:",
+   "Размеры (01."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Tab",
+  "vue": "DsTab",
+  "flutter": "DsTab",
+  "service": false,
+  "props": [
+   "`size`: s | m | l | page",
+   "`selected`: boolean",
+   "`label`: string или слот",
+   "`counter`: boolean = false",
+   "`icon`: boolean = false",
+   "`statusDot`: boolean = false",
+   "`disabled`: boolean",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled",
+    "Skeleton"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`",
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "45:155"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Tab",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "selected",
+    "value",
+    "label",
+    "counter",
+    "counterTone",
+    "icon",
+    "statusDot",
+    "statusTone",
+    "disabled",
+    "skeleton"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTab",
+   "file": "packages/vue/src/DsTab.vue",
+   "props": [
+    "size",
+    "selected",
+    "value",
+    "label",
+    "counter",
+    "counterTone",
+    "statusDot",
+    "statusTone",
+    "disabled",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Tab",
+   "readme": false
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "`maxWidth 240 @label` числом",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "`maxWidth 240 @label` числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката)"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `base tab item`, `tab item`: size mobile | desktop → Size M | L (44 → 48, 60 → 56); selected → Selected; state skeleton | default | hover | pressed | disabled → State; focus → Focus ring; counter badge → Counter (Badge Content=Number).",
+   "`widget Navigation header / .tab` → Size Page / M; `.tabs` в bar widget (30) → Size S (32)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base tab item | base tabbar",
+    "status": "перенесён",
+    "origin": "1:1 реплика legacy (30.11)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

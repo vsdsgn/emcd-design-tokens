@@ -1,0 +1,442 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "segmented",
+ "name": "Segmented",
+ "version": "01a72de8bb53",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Segmented",
+  "figmaName": "Segmented",
+  "figmaId": "46:549",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Segmented",
+  "pageId": "355:33993",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Выбор одного значения из 2–4 взаимоисключающих; результат применяется сразу (период графика, Купить / Продать, вид список / сетка).",
+  "when": "режим или вид из 2–4 коротких вариантов в карточке, виджете, тулбаре — применяется сразу; глобальный период страницы (patterns §2.1).",
+  "whenNot": "разделы экрана — Tabs; 5 и больше вариантов или длинные подписи — Select; значение поля формы — Radio; период графика — Chip; множественный выбор — Chip.",
+  "choice": [
+   "Size = размер соседнего поля или кнопки: S 32 · M 40 · L 48 (XL снят 2026-11-17: на Web — M, в App — L).",
+   "Items: 2, 3 или 4 — по числу значений; больше 4 — Select. При Items=4 — короткие подписи («24 ч», «7 д», «30 д», «Год»).",
+   "Сегменты равной ширины.",
+   "Тон выбранного — по правилам Segment: Neutral или Accent (тинт).",
+   "Только иконки — Show label = off у вложенных Segment, обязательно `aria-label`.",
+   "Ставится на L1 и L2: подложка полупрозрачная.",
+   "Период графика в шапке Chart card — не Segmented, а ряд Chip S (patterns §0 п.4, 22.11; умолчание Chart card 07.12, E-314); Segmented — общий период страницы в тулбаре.",
+   "Ширина — Items × сегмент (S 64 · M 80 · L 96) + дорожка; сегменты равной ширины (16.11, по продукту Web App: «Список / Группы» в продукте 220, в DS — M). Длинная подпись («Начисления») — растянуть экземпляр, сегменты делят ширину поровну; на всю ширину контейнера — Fill (мобильные формы)."
+  ],
+  "never": "больше 4 сегментов; длинные подписи; сегменты разной ширины; навигация между разделами экрана.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст: одна строка, по центру сегмента, усечение многоточием по ширине сегмента; подписи не накладываются.",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`. Слои — у Segment."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — дорожка `control/segment-track` (отступ `space/4`, зазор `space/2`, `radius/control` / `radius/sm`).",
+   "`segment 1` … `segment 4` — экземпляры Segment; выбранный — на подложке `control/segment`; подпись — Fill, по центру, одна строка.",
+   "Подпись, иконка и Show label открыты у вложенных Segment; своих свойств у набора нет.",
+   "Служебные слои (кольцо фокуса, зоны, безопасное поле) — у Segment."
+  ],
+  "nested": {
+   "Segment": 27
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "наследует от Segment: Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Оси State у набора нет: Default, Hover, Pressed, Disabled и Selected — у вложенных Segment.",
+   "Выбран всегда ровно один сегмент.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 9,
+   "full": 9,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Items",
+    "values": [
+     "2",
+     "3",
+     "4"
+    ],
+    "default": "2",
+    "figmaDefault": "2"
+   }
+  ],
+  "variants": 9,
+  "full": 9,
+  "props": [],
+  "notes": [
+   "Свойств у набора нет: подпись, иконка, Show label, Selected и Tone — у вложенных Segment.",
+   "Сегменты всегда делят ширину поровну (26.11: корень фиксированной ширины, сегменты Fill — растянутый экземпляр делит ширину; в коде `block`)."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Подписи — одно короткое слово («День», «Неделя», «Купить»); длинные подписи — это Select. При Items=4 в S сегмент ≈ 57: «Неделя» не помещается — сокращения («7 д»).",
+  "Длинный текст: одна строка, по центру сегмента, усечение многоточием по ширине сегмента; подписи не накладываются.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — одна строка, «…» внутри сегмента.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.",
+  "Текст 200 %: те же пределы — подпись одна строка, «…» по ширине сегмента; полный текст — `title` / Tooltip."
+ ],
+ "events": [
+  "`change` — выбран другой сегмент; результат применяется сразу, без подтверждения."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Смена выбранного и хаптик — по контракту Segment.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`. Слои — у Segment."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`role=radiogroup`, сегмент — `role=radio` + `aria-checked`.",
+  "← / → — переход и выбор, Tab — выход из группы.",
+  "Сегменты только с иконками — `aria-label` у каждого."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:control/segment-track",
+    "gap:space/2",
+    "p:space/4",
+    "r:radius/control",
+    "r:radius/lg",
+    "r:radius/sm"
+   ],
+   "segment 1": [
+    "f:control/segment",
+    "gap:space/6",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "h:control/height/xs",
+    "p:control/padding-x/lg",
+    "p:control/padding-x/sm",
+    "p:space/12",
+    "r:radius/control-sm",
+    "r:radius/sm",
+    "r:radius/xs"
+   ],
+   "segment 2": [
+    "gap:space/6",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "h:control/height/xs",
+    "p:control/padding-x/lg",
+    "p:control/padding-x/sm",
+    "p:space/12",
+    "r:radius/control-sm",
+    "r:radius/sm",
+    "r:radius/xs"
+   ],
+   "segment 3": [
+    "gap:space/6",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "h:control/height/xs",
+    "p:control/padding-x/lg",
+    "p:control/padding-x/sm",
+    "p:space/12",
+    "r:radius/control-sm",
+    "r:radius/sm",
+    "r:radius/xs"
+   ],
+   "segment 4": [
+    "gap:space/6",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "h:control/height/xs",
+    "p:control/padding-x/lg",
+    "p:control/padding-x/sm",
+    "p:space/12",
+    "r:radius/control-sm",
+    "r:radius/sm",
+    "r:radius/xs"
+   ]
+  },
+  "all": [
+   "control/height/lg",
+   "control/height/md",
+   "control/height/xs",
+   "control/padding-x/lg",
+   "control/padding-x/sm",
+   "control/segment",
+   "control/segment-track",
+   "radius/control",
+   "radius/control-sm",
+   "radius/lg",
+   "radius/sm",
+   "radius/xs",
+   "space/12",
+   "space/2",
+   "space/4",
+   "space/6"
+  ],
+  "minmax": [],
+  "rawCount": 9,
+  "raw": [
+   "(root):w=143",
+   "(root):w=204",
+   "(root):w=270",
+   "(root):w=171",
+   "(root):w=252",
+   "(root):w=334",
+   "(root):w=202",
+   "(root):w=300",
+   "(root):w=398"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Segment",
+    "count": 27
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Authorization widget"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Segmented — борда · шаблон v3",
+   "id": "2897:5139",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1419,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Segmented:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Длинный текст:",
+   "Уровни:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Segmented",
+  "vue": "DsSegmented",
+  "flutter": "DsSegmented",
+  "service": false,
+  "props": [
+   "`size`: s | m | l",
+   "`items`: 2 | 3 | 4"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "46:549"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Segmented",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "items",
+    "tone",
+    "label",
+    "block",
+    "children"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSegmented",
+   "file": "packages/vue/src/DsSegmented.vue",
+   "props": [
+    "size",
+    "items",
+    "tone",
+    "label",
+    "block"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Segmented",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (вложенный Segment, label)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; код — HTML/CSS",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (вложенный Segment, label)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; код — HTML/CSS"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `base segmented picker group / text` | `/ icon only` → Segmented (Size, Items 2 | 3 | 4); icon only → Show label = off у вложенных Segment."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base segmented picker",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-05",
+    "title": "Размер по умолчанию M: Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state",
+    "axes": [
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

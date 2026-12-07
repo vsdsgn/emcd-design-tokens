@@ -1,0 +1,381 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "step-symbol",
+ "name": "Step symbol",
+ "version": "372728e3bcd9",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Step symbol",
+  "figmaName": "Step symbol",
+  "figmaId": "108:1416",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Step symbol",
+  "pageId": "1012:11",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Кружок шага в Step: номер, иконка или точка в одном из трёх состояний.",
+  "when": "только внутри Step — символ шага.",
+  "whenNot": "отдельно в макете; счётчик — Badge Content=Number; статус — Status.",
+  "choice": [
+   "Type: Numbered — шаги по порядку (в State=Success вместо номера — галочка); Icon — шаг со смысловой иконкой; Bullet — шаги без номера. В одном ряду — один тип.",
+   "State: Default — шаг впереди; Current — текущий (ровно один); Success — пройден.",
+   "Number — номер шага, 1–2 цифры; есть только у Type=Numbered (в Success скрыт галочкой).",
+   "Bullet · Default — точка `border/strong` (было `border/default`, в Dark на L0 не видна; решение 2026-11-16)."
+  ],
+  "never": "разные типы в одном ряду; два Current в ряду; символ вне Step; Number длиннее двух цифр.",
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — круг `size/media/sm` (24), `radius/chip`: Default — `status/neutral/subtle` + обводка `border/default` (`border/width/default`); Current — `control/checked`; Success — `status/success/solid`.",
+   "`number` — цифра (`type/label/sm`, `font-weight/medium`): `text/secondary` в Default, `text/on-accent` в Current; в Success вместо цифры — галочка `text/on-accent`.",
+   "Иконка (Icon; галочка у Numbered · Success) — по центру круга; `bullet` — точка без круга: `border/strong` / `control/checked` / `status/success/solid`."
+  ],
+  "nested": {
+   "(icons)": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Default — серый круг с обводкой (у Bullet — серая точка): шаг впереди.",
+   "Current — заливка `control/checked`, содержимое `text/on-accent`: текущий шаг.",
+   "Success — заливка `status/success/solid`: шаг пройден."
+  ],
+  "axis": [
+   "Default",
+   "Current",
+   "Success"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 9,
+   "full": 9,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Numbered",
+     "Icon",
+     "Bullet"
+    ],
+    "default": "Numbered",
+    "figmaDefault": "Numbered"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Current",
+     "Success"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 9,
+  "full": 9,
+  "props": [
+   {
+    "name": "Number",
+    "type": "text",
+    "default": "1",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon · swap",
+    "type": "instance-swap",
+    "default": "icon/star",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon · swap",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Number — 1–2 цифры, одна строка (`maxLines` 1, 03.12); «99» вмещается в круг. Больше 99 шагов не бывает: длиннее не передавать.",
+  "Цифры не переводятся: языки на символ не влияют.",
+  "Текст 200 %: круг не меняет размер; число — одна строка, те же пределы («99» вмещается).",
+  "RTL: содержимое круга не зеркалится; порядок шагов зеркалит Stepper."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен. Смену State задаёт Step."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Декоративный: номер и состояние озвучивает Step («Шаг 2 из 4, текущий»).",
+  "Иконка скрыта от читалки."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:control/checked",
+    "f:status/neutral/subtle",
+    "f:status/success/solid",
+    "h:size/media/sm",
+    "r:radius/chip",
+    "s:border/default",
+    "sw:border/width/default",
+    "w:size/media/sm"
+   ],
+   "number": [
+    "f:text/on-accent",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "bullet": [
+    "f:border/strong",
+    "f:control/checked",
+    "f:status/success/solid"
+   ]
+  },
+  "all": [
+   "border/default",
+   "border/strong",
+   "border/width/default",
+   "control/checked",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/chip",
+   "size/media/sm",
+   "status/neutral/subtle",
+   "status/success/solid",
+   "text/on-accent",
+   "text/secondary",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Step"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Step symbol — борда · шаблон v3",
+   "id": "2818:17616",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 796,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Символ шага:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "StepSymbol",
+  "vue": "DsStepSymbol",
+  "flutter": "DsStepSymbol",
+  "service": false,
+  "props": [
+   "`type`: numbered | icon | bullet",
+   "`number`: string или слот",
+   "`current`: boolean",
+   "`success`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Current",
+    "Success"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`current`",
+    "`success`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "108:1416"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; булевых свойств нет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; булевых свойств нет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web Stepper: Step Symbol (Type, State) → Step symbol (Type Numbered | Icon | Bullet, State Default | Current | Success). MAJOR 2026-11-15: Type=Checked удалён → Numbered + State=Success (галочка вместо номера)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "Step Symbol | Step Trail | Step Text H/V | Stepper H/V",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · Stepper vertical / Step text vertical — 1:1 из legacy (01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

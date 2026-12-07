@@ -1,0 +1,747 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "account-widget",
+ "name": "Account widget",
+ "version": "c1c5aa42ddf9",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Account widget",
+  "figmaName": "Account widget",
+  "figmaId": "2741:2791",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "widget",
+  "page": "Account widget",
+  "pageId": "2741:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Баланс счёта пользователя в основном майнинге: заголовок счёта с подсказкой ⓘ, сумма с дробной частью; Type Main — подсчета (Кошелек, Coinhold, P2P), «На выводе» и действия, Trading — «Перевести», Mining — только сумма; Layout Compact — карточка 355 (App, mobile web), Web — строка на всю ширину контента (03.12).",
+  "when": "раздел «Активы → Все счета» Web App (Web) и App / mobile web (Compact): сумма счёта, разбивка по подсчетам и быстрые действия со счётом.",
+  "whenNot": "одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; доли одного итога по категориям — Status bar + Legend item (patterns §7.10).",
+  "choice": [
+   "Type — по счёту: Main — основной (подсчета, «На выводе», 4 действия в порядке §3.1: Пополнить · Обменять · Перевести · Вывести — на Compact все 4, как на Web; 06.12, E-048), Trading — торговый («Перевести»), Mining — майнинг-счёт, всегда без действий",
+   "Show info — по умолчанию Off (ⓘ — исключение, 04.12): заголовок счёта понятен без подсказки; в коде showInfo пока true — NM-16",
+   "Layout — по вьюпорту: Web на ширине Web (кнопки справа, подсчета полосой с отводом от суммы), Compact в App и mobile web (подсчета списком, действия сегментами снизу, у Trading — кнопка на всю ширину)"
+  ],
+  "never": "действия у Mining; подсчета у Trading и Mining; второй способ показать «Майнинг счет + Вывести» в этом виджете — для пула без кошелька это Stat strip",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min",
+    "minw=560 size/modal/md"
+   ],
+   "text": [
+    "Заголовок счёта — одна строка, «…»: Compact FILL до ⓘ, Web ≤ 240",
+    "подписи подсчетов — одна строка, «…»: Compact FILL, Web ≤ 160"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "top — lead (header: label row · amount; changes) и buttons (action buttons · Перевести)",
+   "panel — list (connector · strip: accounts — строки и separator, pending — divider и «На выводе») и actions (action group)",
+   "transfer — кнопка «Перевести» (Compact · Trading)"
+  ],
+  "nested": {
+   "(icons)": 42,
+   "Button": 30,
+   "Badge": 6,
+   "Divider": 6
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 6,
+   "full": 6,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Main",
+     "Trading",
+     "Mining"
+    ],
+    "default": "Main",
+    "figmaDefault": "Main"
+   },
+   {
+    "name": "Layout",
+    "values": [
+     "Compact",
+     "Web"
+    ],
+    "default": "Compact",
+    "figmaDefault": "Compact"
+   }
+  ],
+  "variants": 6,
+  "full": 6,
+  "props": [
+   {
+    "name": "Amount",
+    "type": "text",
+    "default": "$ 0",
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Decimals",
+    "type": "text",
+    "default": ".00",
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show info",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show badge",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show changes",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show sub-balances",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show pending",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Заголовок счёта — одна строка, «…»: Compact FILL до ⓘ, Web ≤ 240",
+  "подписи подсчетов — одна строка, «…»: Compact FILL, Web ≤ 160",
+  "суммы (Amount + Decimals, значения строк) — числа, не усекаются: длиннее ширины — продукт сокращает до K / M («$ 12.4K») до передачи, в коде DS сокращения нет (E-159)",
+  "подписи действий — одна строка по центру колонки, «…»; Compact Main, 4 сегмента: место под подпись (W − 61) / 4 − 4 (поля карточки 2 × 21, поля actions 2 × 8, 3 разделителя по 1, поля сегмента 2 × 2): 343 — 66.5, 329 — 63, 288 — 52.75; «Пополнить» 63 (рамка текста в Figma, Roobert PRO 12 Medium; глифы 61.3) — все 4 подписи целиком от ширины виджета 329 (E-170); уже 329 (телефон 320 → 288) — «Попол…», полное имя — aria-label; правило для узких — OPEN-QUESTIONS (07.12, E-153)",
+  "min ширины — `size/card/min` 280 (Compact), `size/modal/md` 560 (Web: на узкой ширине кнопки и подсчета переносятся, кнопки — не уже `size/field/max` 480)"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [
+   "действия — кнопки (Web — Button L, Compact — сегменты 64 с иконкой и подписью); ⓘ — Tooltip на Web, Sheet в App; Show changes — изменения за день / за всё время, тон по знаку"
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "карточка — group с именем счёта; ⓘ — кнопка с подсказкой (aria-label); сумма читается целиком, целая и дробная часть вместе; действия — кнопки с подписью текстом, иконки декоративные."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-1",
+    "gap:space/20",
+    "gap:space/8",
+    "minw:size/card/min",
+    "minw:size/modal/md",
+    "p:space/20",
+    "p:space/32",
+    "r:radius/md",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "top": [
+    "gap2:space/16",
+    "gap:space/20",
+    "gap:space/24",
+    "p:space/20"
+   ],
+   "header": [
+    "gap:space/4"
+   ],
+   "label row": [
+    "gap:space/4"
+   ],
+   "label": [
+    "f:text/on-accent",
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "icon/info": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "amount": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontWeight:font-weight/bold",
+    "gap:space/4",
+    "lineHeight:type/display/md/line-height"
+   ],
+   "decimals": [
+    "f:text/disabled",
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/md/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/md/line-height"
+   ],
+   "changes": [
+    "gap:space/20",
+    "p:space/20"
+   ],
+   "change · Изменение за день": [
+    "gap:space/4"
+   ],
+   "caption": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "value": [
+    "f:text/danger",
+    "f:text/success",
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontFamily:font/family/text",
+    "fontSize:type/heading/md/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/bold",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/heading/md/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "change · За все время": [
+    "gap:space/4"
+   ],
+   "buttons": [
+    "gap2:space/8",
+    "gap:space/32",
+    "minw:size/field/max"
+   ],
+   "action buttons": [
+    "gap2:space/8",
+    "gap:space/8"
+   ],
+   "button · Пополнить": [
+    "f:action/primary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "button · Обменять": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "button · Вывести": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "button · Перевести": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "panel": [
+    "f:surface/level-2",
+    "gap:space/32",
+    "p:space/20",
+    "r:radius/md"
+   ],
+   "list": [
+    "gap:space/16"
+   ],
+   "line": [
+    "s:border/default",
+    "sw:border/width/default"
+   ],
+   "dot": [
+    "f:surface/level-1",
+    "s:border/default",
+    "sw:border/width/default"
+   ],
+   "strip": [
+    "f:surface/level-2",
+    "gap:space/12",
+    "gap:space/20",
+    "p:space/12",
+    "p:space/20",
+    "r:radius/md"
+   ],
+   "accounts": [
+    "gap2:space/8",
+    "gap:space/12",
+    "gap:space/20"
+   ],
+   "row · Кошелек": [
+    "gap:space/8"
+   ],
+   "separator · 1": [
+    "f:border/subtle"
+   ],
+   "row · Coinhold": [
+    "gap:space/8"
+   ],
+   "icon/lock": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "badge": [
+    "f:control/checked",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs"
+   ],
+   "separator · 2": [
+    "f:border/subtle"
+   ],
+   "row · P2P": [
+    "gap:space/8"
+   ],
+   "pending": [
+    "gap:space/12"
+   ],
+   "row · На выводе": [
+    "gap:space/8"
+   ],
+   "actions": [
+    "p:space/8"
+   ],
+   "action group": [
+    "r:radius/sm"
+   ],
+   "action · Пополнить": [
+    "f:action/primary/default",
+    "p:space/12",
+    "p:space/2"
+   ],
+   "icon/plus": [
+    "h:icon/size/lg",
+    "w:icon/size/lg"
+   ],
+   "separator": [
+    "f:surface/level-2"
+   ],
+   "action · Обменять": [
+    "f:surface/level-3",
+    "p:space/12",
+    "p:space/2"
+   ],
+   "icon/refresh": [
+    "h:icon/size/lg",
+    "w:icon/size/lg"
+   ],
+   "action · Перевести": [
+    "f:surface/level-3",
+    "p:space/12",
+    "p:space/2"
+   ],
+   "icon/exchange": [
+    "h:icon/size/lg",
+    "w:icon/size/lg"
+   ],
+   "action · Вывести": [
+    "f:surface/level-3",
+    "p:space/12",
+    "p:space/2"
+   ],
+   "icon/send": [
+    "h:icon/size/lg",
+    "w:icon/size/lg"
+   ],
+   "transfer": [
+    "p:space/8"
+   ],
+   "button": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "action/secondary/default",
+   "border/default",
+   "border/subtle",
+   "border/width/default",
+   "control/checked",
+   "control/height/lg",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/lg",
+   "icon/size/sm",
+   "radius/control",
+   "radius/control-xs",
+   "radius/md",
+   "radius/sm",
+   "size/badge-height/sm",
+   "size/badge/max",
+   "size/button/min",
+   "size/card/min",
+   "size/field/max",
+   "size/modal/md",
+   "space/12",
+   "space/16",
+   "space/2",
+   "space/20",
+   "space/24",
+   "space/32",
+   "space/4",
+   "space/8",
+   "surface/level-1",
+   "surface/level-2",
+   "surface/level-3",
+   "text/danger",
+   "text/disabled",
+   "text/on-accent",
+   "text/primary",
+   "text/success",
+   "text/tertiary",
+   "type/display/md/line-height",
+   "type/display/md/size",
+   "type/heading/md/line-height",
+   "type/heading/md/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min",
+   "minw=560 size/modal/md"
+  ],
+  "rawCount": 18,
+  "raw": [
+   "(root):w=355",
+   "dot:w=6",
+   "dot:h=6",
+   "(root):w=1110"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 42
+   },
+   {
+    "name": "Button",
+    "count": 30
+   },
+   {
+    "name": "Badge",
+    "count": 6
+   },
+   {
+    "name": "Divider",
+    "count": 6
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Account widget — борда · шаблон v3",
+   "id": "3242:7692",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 3001,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Источник:",
+   "Type:",
+   "Layout:",
+   "Web (03.",
+   "Свойства:",
+   "Правила:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "AccountWidget",
+  "vue": "DsAccountWidget",
+  "flutter": "DsAccountWidget",
+  "service": false,
+  "props": [
+   "`type`: main | trading | mining",
+   "`layout`: compact | web",
+   "`label`, `amount`, `decimals`: строка или слот",
+   "`rows`, `pending`, `actions`, `changes`: данные",
+   "`showInfo`: boolean = true (Figma Show info = Off; false — в следующем major, NM-16)",
+   "`showBadge`: boolean = true",
+   "`showChanges`: boolean = true (Figma Show changes = Off; false — в следующем major, NM-11)",
+   "`showSubBalances`: boolean = true",
+   "`showPending`: boolean = true",
+   "`onTransfer`, `transferLabel`"
+  ],
+  "propsSource": "code",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2741:2791"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "AccountWidget",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "layout",
+    "label",
+    "info",
+    "showInfo",
+    "showSubBalances",
+    "showPending",
+    "showBadge",
+    "amount",
+    "decimals",
+    "rows",
+    "pending",
+    "actions",
+    "changes",
+    "showChanges",
+    "transferLabel",
+    "onTransfer",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsAccountWidget",
+   "file": "packages/vue/src/DsAccountWidget.vue",
+   "props": [
+    "type",
+    "layout",
+    "label",
+    "info",
+    "amount",
+    "decimals",
+    "rows",
+    "pending",
+    "actions",
+    "changes",
+    "showChanges",
+    "showSubBalances",
+    "showPending",
+    "showInfo",
+    "showBadge",
+    "transferLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/AccountWidget",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "RAW",
+    "text": "`dot:w=6`, `dot:h=6`"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "1 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [
+   {
+    "source": "Web App (продуктовая библиотека)",
+    "set": "Account (Основной 1 | Торговый | Майнинг)",
+    "status": "перенесён",
+    "origin": "1:1 по составу из legacy (01.12) — структура снята с legacy, собрана из DS"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-11",
+    "title": "Account widget: showChanges по умолчанию false (Figma Show changes = Off, 03.12)",
+    "axes": [
+     "Show changes"
+    ]
+   },
+   {
+    "id": "NM-16",
+    "title": "ⓘ по умолчанию Off (правило 04.12): StatCard info, AccountWidget / ProfileBlock showInfo — false (Figma Info / Show info = Off); Input amount и Slider — в коде ⓘ только при переданном info, без изменений",
+    "axes": [
+     "Show info"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "legacy «Account» (Web App, 3 варианта — сейчас Layout=Compact, прежний вид кода без `layout`); Web App «Все счета» Web 49380:48203 / 81344:41086, Compact 49889:30177 / 155916:35524"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

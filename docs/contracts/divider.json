@@ -1,0 +1,393 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "divider",
+ "name": "Divider",
+ "version": "9fa17f7c86bd",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Divider",
+  "figmaName": "Divider",
+  "figmaId": "107:1275",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Divider",
+  "pageId": "367:164",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Разделитель: линия 1 px между группами содержимого, с необязательной подписью «или».",
+  "when": "разделить группы без карточек.",
+  "whenNot": "между каждой строкой списка — хватает отступов.",
+  "choice": [
+   "Orientation: Horizontal — между блоками, на всю ширину контейнера; Vertical — между элементами в строке, по высоте строки.",
+   "Label: Off — по умолчанию; On — только «или» между равноправными способами (вход, оплата); есть только у Horizontal.",
+   "Style: Solid — по умолчанию; правило применения Dotted не задано.",
+   "Толщина `border/width/default`, цвет `border/subtle` — у обоих стилей; другие не используем."
+  ],
+  "never": "первой или последней строкой блока; рядом с границей карточки; другая толщина или цвет.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Label text — по умолчанию «или»; короткое слово, одна строка (`maxLines` 1, усечение «…» — 03.12). Длинное — это заголовок раздела (Section header), не подпись разделителя."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Линия `Rectangle`: `border/subtle`, толщина `border/width/default`; у Dotted — штрих того же цвета.",
+   "`label` — подпись между двумя линиями (`text/tertiary`, `type/body/sm`), зазор `space/12` (только Label=On)."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Состояний нет."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": false,
+   "variants": 6,
+   "full": 8,
+   "allowed": [
+    "Orientation=Horizontal, Label=Off, Style=Dotted",
+    "Orientation=Horizontal, Label=Off, Style=Solid",
+    "Orientation=Horizontal, Label=On, Style=Dotted",
+    "Orientation=Horizontal, Label=On, Style=Solid",
+    "Orientation=Vertical, Label=Off, Style=Dotted",
+    "Orientation=Vertical, Label=Off, Style=Solid"
+   ],
+   "forbidden": [
+    "Orientation=Vertical, Label=On, Style=Solid",
+    "Orientation=Vertical, Label=On, Style=Dotted"
+   ],
+   "forbiddenPairs": [
+    {
+     "Orientation": "Vertical",
+     "Label": "On"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Orientation",
+    "values": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "default": "Horizontal",
+    "figmaDefault": "Horizontal"
+   },
+   {
+    "name": "Label",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "Style",
+    "values": [
+     "Solid",
+     "Dotted"
+    ],
+    "default": "Solid",
+    "figmaDefault": "Solid"
+   }
+  ],
+  "variants": 6,
+  "full": 8,
+  "props": [
+   {
+    "name": "Label text",
+    "type": "text",
+    "default": "или",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Матрица 6 из 8: Orientation=Vertical с Label=On не существует. Label text — только у Label=On."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Label text — по умолчанию «или»; короткое слово, одна строка (`maxLines` 1, усечение «…» — 03.12). Длинное — это заголовок раздела (Section header), не подпись разделителя.",
+  "Текст 200 % и языки: те же пределы — подпись одна строка, «…»; линии по центру подписи; длинная подпись — это Section header (проверено на стенде).",
+  "RTL: симметричен, зеркалить нечего."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Декоративный — `aria-hidden`; делит смысловые группы — `hr` / `role=\"separator\"`.",
+  "Подпись Label читается как обычный текст."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12"
+   ],
+   "line": [
+    "f:border/subtle",
+    "h:border/width/default",
+    "s:border/subtle",
+    "sw:border/width/default",
+    "w:border/width/default"
+   ],
+   "label": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "font-weight/regular",
+   "font/family/text",
+   "space/12",
+   "text/tertiary",
+   "type/body/sm/line-height",
+   "type/body/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 8,
+  "raw": [
+   "(root):w=320",
+   "(root):w=1",
+   "(root):h=40"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": [
+   "Account widget",
+   "Authorization widget",
+   "Profile block",
+   "Stat strip"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Divider — борда · шаблон v3",
+   "id": "2818:6810",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1060,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Разделитель:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Матрица:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Divider",
+  "vue": "DsDivider",
+  "flutter": "DsDivider",
+  "service": false,
+  "props": [
+   "`orientation`: horizontal | vertical",
+   "`label`: boolean",
+   "`style`: solid | dotted",
+   "`labelText`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "107:1275"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Divider",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "orientation",
+    "label",
+    "labelText",
+    "style"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsDivider",
+   "file": "packages/vue/src/DsDivider.vue",
+   "props": [
+    "orientation",
+    "label",
+    "labelText",
+    "variant"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Divider",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; длинный текст и языки — только на варианте без подписи; булевых свойств нет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; длинный текст и языки — только на варианте без подписи; булевых свойств нет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS App `divider text --1.0` → Orientation=Horizontal, Label=On + Label text.",
+   "DS Web: разделители внутри компонентов → Divider (Orientation Horizontal | Vertical, Label=Off)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base divider layout | base divider text",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · «divider text» в legacy — линия без надписи, Divider покрывает"
+   },
+   {
+    "source": "DS App",
+    "set": "divider layout | divider text",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · «divider text» в legacy — линия без надписи, Divider покрывает"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

@@ -1,0 +1,442 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "key-value-row",
+ "name": "Key-value row",
+ "version": "26581f8dd475",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Key-value row",
+  "figmaName": "Key-value row",
+  "figmaId": "199:227",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Key-value row",
+  "pageId": "364:4625",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Лежит на странице Payout summary."
+  ]
+ },
+ "intent": {
+  "purpose": "Строка «название — значение» в сводке: название в начале строки, значение в конце.",
+  "when": "пара «название — значение» в сводке: подтверждение вывода, детали операции, параметры тарифа.",
+  "whenNot": "нажимаемая строка — List item; сравнение по колонкам — таблица из Table row.",
+  "choice": [
+   "State (19.11): Default | Skeleton — ключ остаётся, значение — плашка той же высоты",
+   "Emphasis: Default — обычная строка; Total — итог: одна на сводку, последней, с линией сверху; Muted — второстепенные строки.",
+   "Название — в начале строки, значение — в конце; числа — моноширинные.",
+   "Название и значение — по одной строке, дальше «…» (03.12).",
+   "Leader: Off — по умолчанию; On — точечная линия между ключом и значением, когда строка широкая и взгляду нужно вести от названия к значению (детали устройства; опора — Firmware «детали устройства»).",
+   "Между строками — `space/12`."
+  ],
+  "never": "две строки Total в одной сводке; Total не последней; перенос значения; нажатие по строке.",
+  "limits": {
+   "figma": [
+    "minw=120 size/row/content-min"
+   ],
+   "text": [
+    "Длинный текст: название — одна строка, многоточие (03.12); значение — одна строка до 200, дальше многоточие (сумму продукт сокращает до передачи: до 8 знаков после запятой, затем K / M; в коде DS сокращения нет, E-159). Min ширины — `size/row/content-min` (120; 04.12, было `size/card/min` 280: 4 пары в ряд на Web, пары 2 × 2 в узкой карточке). Название не сжимается в столбец: значение уступает ширину.",
+    "Текст 200 %: те же пределы — название одна строка «…», значение одна строка до 200, «…»; полный текст — `title` / тултип."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — горизонтальный ряд, зазор `space/16`, вертикальные отступы `space/8` / `space/12`; у Total — линия сверху `border/subtle` (`border/width/default`).",
+   "`key` — `text/secondary`, Body/MD Regular; у Total — Label/MD Medium.",
+   "`value` — Default: `text/primary`, `font/family/text`; Muted: `text/secondary`; Total: Label/MD Medium, `font/family/text` (как Default: числа в столбце выравниваются; 2026-11-16, пилот «Вывод»); max-width 200.",
+   "`leader` (Leader=On) — точечная линия между `key` и `value`: обводка `border/strong`, пунктир; заполняет промежуток."
+  ],
+  "nested": {
+   "Skeleton": 6
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "State: Default | Skeleton — ключ остаётся, значение заменяется плашкой той же высоты (как в правиле выбора)."
+  ],
+  "axis": [
+   "Default",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 12,
+   "full": 12,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Emphasis",
+    "values": [
+     "Default",
+     "Total",
+     "Muted"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Leader",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 12,
+  "full": 12,
+  "props": [
+   {
+    "name": "Key",
+    "type": "text",
+    "default": "Комиссия сети",
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "0.00050000 BTC",
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Key — название параметра; Value — значение с единицей («0.00050000 BTC»; десятичная точка во всех локалях, решение 17.11).",
+  "Длинный текст: название — одна строка, многоточие (03.12); значение — одна строка до 200, дальше многоточие (сумму продукт сокращает до передачи: до 8 знаков после запятой, затем K / M; в коде DS сокращения нет, E-159). Min ширины — `size/row/content-min` (120; 04.12, было `size/card/min` 280: 4 пары в ряд на Web, пары 2 × 2 в узкой карточке). Название не сжимается в столбец: значение уступает ширину.",
+  "Языки (de, ar, hi, th, ja, kk): название и значение в одну строку, дальше «…».",
+  "RTL: название и значение меняются местами (порядок зеркалит контейнер); числа и тикеры не зеркалятся.",
+  "Текст 200 %: те же пределы — название одна строка «…», значение одна строка до 200, «…»; полный текст — `title` / тултип."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статична."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "В коде — `dl` / `dt` / `dd`: название — `dt`, значение — `dd`.",
+  "Итог отличается не только цветом: линия сверху и Medium."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/16",
+    "minw:size/row/content-min",
+    "p:space/12",
+    "p:space/8",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "key": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "leader": [
+    "s:border/strong",
+    "sw:border/width/default"
+   ],
+   "skeleton · value": [
+    "f:skeleton/base",
+    "r:radius/container"
+   ]
+  },
+  "all": [
+   "border/strong",
+   "border/subtle",
+   "border/width/default",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/text",
+   "radius/container",
+   "size/row/content-min",
+   "skeleton/base",
+   "space/12",
+   "space/16",
+   "space/8",
+   "text/primary",
+   "text/secondary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=120 size/row/content-min"
+  ],
+  "rawCount": 12,
+  "raw": [
+   "(root):w=360"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Skeleton",
+    "count": 6
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Status screen · Fullscreen · Details"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Key-value row — борда · шаблон v3",
+   "id": "2895:18797",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1173,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Строка «название —",
+   "Default —",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Длинный текст:",
+   "Legacy:",
+   "Min-width 120 —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "KeyValueRow",
+  "vue": "DsKeyValueRow",
+  "flutter": "DsKeyValueRow",
+  "service": false,
+  "props": [
+   "`emphasis`: default | total | muted",
+   "`leader`: boolean",
+   "`key`: string или слот",
+   "`value`: string или слот",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Skeleton"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "199:227"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "KeyValueRow",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "emphasis",
+    "leader",
+    "label",
+    "value",
+    "skeleton",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsKeyValueRow",
+   "file": "packages/vue/src/DsKeyValueRow.vue",
+   "props": [
+    "emphasis",
+    "leader",
+    "label",
+    "value",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/KeyValueRow",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (value 200)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; правка длинного текста 13.11 стендом не перепроверена; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (value 200)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; правка длинного текста 13.11 стендом не перепроверена; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Web App `.sum list group` (88 вхождений) → Key-value row: Emphasis Default | Total | Muted, Key, Value.",
+   "Firmware «детали устройства» (ключ — точечная линия — значение) → Leader=On."
+  ],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "Success screen | status screen | sum list item",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Status screen · Fullscreen (3) / · Details (4); sum list item = Key-value row"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

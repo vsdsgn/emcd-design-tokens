@@ -39,6 +39,8 @@
 - **beta** — заполнены 1–6, 9, 10, 12, 15 и пройден чеклист 14 в Figma.
 - **stable** — всё, включая 7, 11, 13 и сверку с кодом (DSP).
 
-## contract.json (для Claude Design и DSP)
+## contract.json — единый машиночитаемый контракт (E2, 07.12)
 
-Та же схема, ключи = разделы: `identity`, `intent`, `anatomy`, `states`, `properties`, `slots`, `events`, `behavior`, `a11y`, `tokens`, `platforms`, `figma`, `code`, `acceptance`, `migration`. Лежит в `claude-ds/components/<Comp>/contract.json`, README компонента в Claude DS собирается из него. Пилот — Button (этап 3).
+Один файл на набор: `docs/contracts/<id>.json` (id = имя набора в kebab-case без « · deprecated»), схема — `docs/contracts/schema.json`, реестр — `docs/contracts/index.json`. Ключи — те же 15 разделов (`identity`, `intent`, `anatomy`, `states`, `properties`, `slots` / `content`, `events`, `behavior`, `a11y`, `tokens`, `platforms`, `figma`, `code`, `acceptance`, `migration`) плюс `dependencies` (вложенные наборы, база, кто вкладывает), `states.combinations` (допустимые и запрещённые сочетания осей, для разреженных матриц — явно), `implementations` (Figma, React, Vue, Claude DS, DSP Vue, Flutter; нет данных — `unknown`), `tests`, `version` (хеш содержимого), `kind` (full / draft / deprecated / template / platform).
+
+Цепочка: источники (`docs/ds-manifest.json`, `docs/contracts/sources/figma-variants.json`, `scripts/contract-data.mjs`, `scripts/contract-draft-data.txt`, `scripts/no-contract.mjs`, код `packages/*`, `claude-ds/status.json`, `docs/migration/*`) → `scripts/contract-json.mjs` → JSON → `docs/components/<id>.md`, дерево агентов (`scripts/agent-tree.mjs`), «Когда» в Figma и README Claude DS (`scripts/when-check.mjs`), блок контракта в README Claude DS (`scripts/claude-ds.mjs`), `docs/api.md` / `design.md` (`scripts/agent-docs.mjs`). Правка — в источнике, затем `npm run contracts`; руками JSON и md не правим. `npm run contracts:check` падает, если JSON не равен сборке, не проходит схему, md не равен JSON или данных не хватает (снимок сочетаний не совпал с манифестом).

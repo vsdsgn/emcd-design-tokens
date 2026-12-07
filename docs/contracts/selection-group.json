@@ -1,0 +1,522 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "selection-group",
+ "name": "Selection group",
+ "version": "4f785300dcaf",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Selection group",
+  "figmaName": "Selection group",
+  "figmaId": "631:1256",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Selection group",
+  "pageId": "1012:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Checkbox group», уровень — молекула. Собран из вложенных Checkbox (по 3 в каждом варианте); подписи вариантов, Status, Tone и служебные слои — свойства вложенных Checkbox."
+  ]
+ },
+ "intent": {
+  "purpose": "Группа выбора: подпись группы, варианты (Checkbox, Radio или Toggle), под ними подсказка или ошибка. 22.11: Checkbox group, Radio group и Toggle group слиты.",
+  "when": "2–7 независимых вариантов одной темы на виду (фильтры, подписки, согласия).",
+  "whenNot": "8 и больше вариантов — Multiselect; варианты с пояснением — Radio card; режим или вид — Segmented.",
+  "choice": [
+   "Type: Checkbox — несколько независимых вариантов; Radio — один из нескольких; Toggle — настройки, применяются сразу (только Vertical, без Error).",
+   "Show label = Off — только при заголовке группы снаружи (секция, карточка), связь `aria-labelledby` (решение 2026-11-15).",
+   "Direction: Vertical — по умолчанию; Horizontal — только 2–3 коротких варианта.",
+   "Size: S | M (по умолчанию) — как у Checkbox; в группе один размер и одно положение контрола.",
+   "State: Default; Error — группа не прошла проверку; Disabled — вся группа неактивна, причина — в подсказке.",
+   "Show label — включено: подпись группы обязательна и формулирует вопрос или тему.",
+   "Show helper — подсказка или ошибка под группой; в Error — текст ошибки, в Disabled — причина."
+  ],
+  "never": "группа без подписи; разные размеры или положение контрола в одной группе; Horizontal для длинных подписей или больше 3 вариантов.",
+  "limits": {
+   "figma": [
+    "maxw=480 size/field/max"
+   ],
+   "text": [
+    "Длинный текст: подпись — одна строка, подсказка — до 2 строк (`maxLines` 2), дальше «…» (03.12); ширина группы ≤ 480; варианты в Horizontal уходят на следующий ряд (раскладка, не текст). Подписи вариантов — одна строка, «…» (как у Checkbox, Radio, Toggle).",
+    "Языки (de, ar, hi, th, ja, kk): подпись группы и подписи вариантов — одна строка, подсказка — до 2 строк, дальше «…» (03.12)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: колонка `label` → `items` → `helper`; max-width `size/field/max` (480).",
+   "`label` — подпись группы (`type/label/md`); `items` — вложенные Checkbox в колонку или рядами (Horizontal: варианты уходят на следующий ряд, max-width `size/field/max`); `helper` — подсказка или ошибка (`type/label/sm`).",
+   "Зазоры — токены `space/*`: корень `space/8` / `space/12`, `items` — `space/8`…`space/24`. Значения описания (M 8 / 12 / 24, S 6 / 8 / 16) с набором не совпадали — описание исправлено 2026-11-16.",
+   "Служебных слоёв у набора нет: кольцо фокуса, зоны нажатия и безопасное поле — у вложенных Checkbox."
+  ],
+  "nested": {
+   "Checkbox": 36,
+   "Radio": 36,
+   "Toggle": 12
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет своей: состояния наведения и нажатия — у вложенных Checkbox (Контрол выбора: слой `state/layer` на глифе, выбранное — `control/checked`)",
+  "items": [
+   "Default — подпись `text/primary`, подсказка `text/secondary`.",
+   "Error — подсказка `text/danger`, у вариантов Tone = Danger (красная обводка коробочек).",
+   "Disabled — подпись, варианты и подсказка `text/disabled`, вложенные Checkbox в Disabled.",
+   "Hover / Pressed / фокус — у отдельного варианта, не у группы. Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Error",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 28,
+   "full": 36,
+   "allowed": [
+    "Type=Checkbox, Direction=Horizontal, Size=M, State=Default",
+    "Type=Checkbox, Direction=Horizontal, Size=M, State=Disabled",
+    "Type=Checkbox, Direction=Horizontal, Size=M, State=Error",
+    "Type=Checkbox, Direction=Horizontal, Size=S, State=Default",
+    "Type=Checkbox, Direction=Horizontal, Size=S, State=Disabled",
+    "Type=Checkbox, Direction=Horizontal, Size=S, State=Error",
+    "Type=Checkbox, Direction=Vertical, Size=M, State=Default",
+    "Type=Checkbox, Direction=Vertical, Size=M, State=Disabled",
+    "Type=Checkbox, Direction=Vertical, Size=M, State=Error",
+    "Type=Checkbox, Direction=Vertical, Size=S, State=Default",
+    "Type=Checkbox, Direction=Vertical, Size=S, State=Disabled",
+    "Type=Checkbox, Direction=Vertical, Size=S, State=Error",
+    "Type=Radio, Direction=Horizontal, Size=M, State=Default",
+    "Type=Radio, Direction=Horizontal, Size=M, State=Disabled",
+    "Type=Radio, Direction=Horizontal, Size=M, State=Error",
+    "Type=Radio, Direction=Horizontal, Size=S, State=Default",
+    "Type=Radio, Direction=Horizontal, Size=S, State=Disabled",
+    "Type=Radio, Direction=Horizontal, Size=S, State=Error",
+    "Type=Radio, Direction=Vertical, Size=M, State=Default",
+    "Type=Radio, Direction=Vertical, Size=M, State=Disabled",
+    "Type=Radio, Direction=Vertical, Size=M, State=Error",
+    "Type=Radio, Direction=Vertical, Size=S, State=Default",
+    "Type=Radio, Direction=Vertical, Size=S, State=Disabled",
+    "Type=Radio, Direction=Vertical, Size=S, State=Error",
+    "Type=Toggle, Direction=Vertical, Size=M, State=Default",
+    "Type=Toggle, Direction=Vertical, Size=M, State=Disabled",
+    "Type=Toggle, Direction=Vertical, Size=S, State=Default",
+    "Type=Toggle, Direction=Vertical, Size=S, State=Disabled"
+   ],
+   "forbidden": [
+    "Type=Toggle, Direction=Vertical, Size=S, State=Error",
+    "Type=Toggle, Direction=Vertical, Size=M, State=Error",
+    "Type=Toggle, Direction=Horizontal, Size=S, State=Default",
+    "Type=Toggle, Direction=Horizontal, Size=S, State=Error",
+    "Type=Toggle, Direction=Horizontal, Size=S, State=Disabled",
+    "Type=Toggle, Direction=Horizontal, Size=M, State=Default",
+    "Type=Toggle, Direction=Horizontal, Size=M, State=Error",
+    "Type=Toggle, Direction=Horizontal, Size=M, State=Disabled"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Toggle",
+     "Direction": "Horizontal"
+    },
+    {
+     "Type": "Toggle",
+     "State": "Error"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Checkbox",
+     "Radio",
+     "Toggle"
+    ],
+    "default": "Checkbox",
+    "figmaDefault": "Checkbox"
+   },
+   {
+    "name": "Direction",
+    "values": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "default": "Vertical",
+    "figmaDefault": "Vertical"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Error",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 28,
+  "full": 36,
+  "props": [
+   {
+    "name": "Show label",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 28,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show helper",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 28,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Уведомления",
+    "boundIn": 28,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Helper",
+    "type": "text",
+    "default": "Можно выбрать несколько",
+    "boundIn": 28,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Свойства набора: Show label, Show helper, Label, Helper. Подписи вариантов, Status и Tone — у вложенных Checkbox."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Label — тема или вопрос группы; Helper — подсказка, в Error — текст ошибки, в Disabled — причина.",
+  "Длинный текст: подпись — одна строка, подсказка — до 2 строк (`maxLines` 2), дальше «…» (03.12); ширина группы ≤ 480; варианты в Horizontal уходят на следующий ряд (раскладка, не текст). Подписи вариантов — одна строка, «…» (как у Checkbox, Radio, Toggle).",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.",
+  "Языки (de, ar, hi, th, ja, kk): подпись группы и подписи вариантов — одна строка, подсказка — до 2 строк, дальше «…» (03.12).",
+  "Текст 200 %: те же пределы — подпись группы и подписи вариантов одна строка, подсказка 2, дальше «…»; Horizontal — варианты рядами в пределах 480."
+ ],
+ "events": [
+  "`change` у каждого варианта (Checkbox); значение группы — набор отмеченных. У Disabled событий нет."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0. Отклик — у вложенных Checkbox.",
+   "Ошибка показывается под группой вместо подсказки; варианты независимы, выбор одного не меняет другие."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0. Отклик — у вложенных Checkbox."
+  ]
+ },
+ "a11y": [
+  "`fieldset` с `legend` (или `role=\"group\"` с `aria-labelledby`); подсказка и ошибка — `aria-describedby`, ошибка — `aria-invalid` на группе.",
+  "Disabled — `aria-disabled` у каждого варианта.",
+  "Клавиатура: Tab — по вариантам, Пробел переключает (как Checkbox).",
+  "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`. Слои — во вложенных Checkbox."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12",
+    "gap:space/8",
+    "maxw:size/field/max"
+   ],
+   "label": [
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "items": [
+    "gap2:space/16",
+    "gap2:space/24",
+    "gap:space/12",
+    "gap:space/16",
+    "gap:space/24",
+    "gap:space/8",
+    "maxw:size/field/max"
+   ],
+   "Checkbox": [
+    "maxw:size/field/max"
+   ],
+   "helper": [
+    "f:text/danger",
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "Radio": [
+    "maxw:size/field/max"
+   ],
+   "Toggle": [
+    "maxw:size/field/max"
+   ]
+  },
+  "all": [
+   "font-weight/medium",
+   "font/family/text",
+   "size/field/max",
+   "space/12",
+   "space/16",
+   "space/24",
+   "space/8",
+   "text/danger",
+   "text/disabled",
+   "text/primary",
+   "text/secondary",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "maxw=480 size/field/max"
+  ],
+  "rawCount": 16,
+  "raw": [
+   "(root):w=258",
+   "(root):w=295",
+   "(root):w=149",
+   "(root):w=171",
+   "(root):w=360"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Checkbox",
+    "count": 36
+   },
+   {
+    "name": "Radio",
+    "count": 36
+   },
+   {
+    "name": "Toggle",
+    "count": 12
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Selection group — борда · шаблон v3",
+   "id": "2914:12971",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1607,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Type:",
+   "Type=Checkbox:",
+   "• Direction:",
+   "• Error —",
+   "• M:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Show label = Off —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "SelectionGroup",
+  "vue": "DsSelectionGroup",
+  "flutter": "DsSelectionGroup",
+  "service": false,
+  "props": [
+   "`type`: checkbox | radio | toggle",
+   "`direction`: vertical | horizontal",
+   "`size`: s | m",
+   "`showLabel`: boolean = true",
+   "`showHelper`: boolean = true",
+   "`label`: string или слот",
+   "`helper`: string или слот",
+   "`error`: boolean",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Error",
+    "Disabled"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`error`",
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "631:1256"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (label 436, helper 436)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; длинный текст и языки — только в подписи группы и подсказке, подписи вариантов не проверялись; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (label 436, helper 436)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; длинный текст и языки — только в подписи группы и подсказке, подписи вариантов не проверялись; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Legacy-группы нет (DS Web / App); варианты — Checkbox (DS Web `baseCheckbox with text`); подпись и ошибка группы — по образцу DS App `Radiogroup`."
+  ],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "toggle | checkbox | radio | Radiogroup",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": "Selection group · Type=Checkbox (22.11; набор переименован)"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

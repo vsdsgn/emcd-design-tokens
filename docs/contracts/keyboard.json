@@ -1,0 +1,184 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "keyboard",
+ "name": "Keyboard",
+ "version": "3ccc4d34e485",
+ "revised": "2026-12-07",
+ "kind": "platform",
+ "identity": {
+  "name": "Keyboard",
+  "figmaName": "Keyboard",
+  "figmaId": "2590:2522",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "platform",
+  "page": "Платформа",
+  "pageId": "2590:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": null,
+  "when": null,
+  "whenNot": null,
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "Keyboard": 2
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 2,
+   "full": 2,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Platform",
+    "values": [
+     "iOS",
+     "Android"
+    ],
+    "default": "iOS",
+    "figmaDefault": "iOS"
+   }
+  ],
+  "variants": 2,
+  "full": 2,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {},
+  "all": [],
+  "minmax": [],
+  "rawCount": 4,
+  "raw": [
+   "(root):w=402",
+   "(root):h=398",
+   "(root):w=412",
+   "(root):h=338"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Keyboard",
+    "count": 2
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Keyboard"
+  ]
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": null,
+  "descriptionLength": 305,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Платформа (26.",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": null,
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "2590:2522"
+  },
+  "react": {
+   "status": "not-applicable"
+  },
+  "vue": {
+   "status": "not-applicable"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": []
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "docs/when-figma.json"
+ ]
+}

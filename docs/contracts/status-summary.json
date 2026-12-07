@@ -1,0 +1,402 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "status-summary",
+ "name": "Status summary",
+ "version": "3bb893f55581",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Status summary",
+  "figmaName": "Status summary",
+  "figmaId": "2309:3299",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Status summary",
+  "pageId": "2309:3033",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Status summary», конструкция (`docs/patterns.md`, раздел 0.2). Вложены Stat card (3 на вариант) и Button Link «Все воркеры» (Layout=Row). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно."
+  ]
+ },
+ "intent": {
+  "purpose": "Сводка воркеров по статусам: три плитки Stat card Align=Center — Отключённые · Нестабильные · Активные; плитка ведёт в «Воркеры» с фильтром.",
+  "when": "дашборд основного майнинга на Web: плитки воркеров по статусам с переходом к списку «Все воркеры» (Layout=Column, колонка справа от графика; patterns §3.4, §7.3).",
+  "whenNot": "Compact (App и мобильный веб) — строки List item со Status и числом (patterns §7.3, §0 п. 7); Layout=Row — не применять, пока не решено (OPEN-QUESTIONS п. 6, E-203); обзор парка с долями статусов — Fleet summary (Status bar внутри); одна метрика — Stat card.",
+  "choice": [
+   "Layout: Column — Web, колонка справа от графика, плитки делят высоту, ниже ссылка «Все воркеры»; Row — три равные плитки в ряд + «Все воркеры». На Compact сводка воркеров — строки Status + число и Button «Все воркеры» (patterns §0 п.7, §7.3, решение 03.12; Row — до решения Стефана, E-203).",
+   "Порядок фиксирован, проблемы первыми: Danger (Отключённые) → Warning (Нестабильные) → Neutral (Активные).",
+   "Плитка — Stat card Align=Center, Tone по статусу, Link=On (стрелка — «Воркеры» с фильтром статуса); Delta и Info выключены.",
+   "Show all link — Row и Column (07.12, E-198: в Mining US и WL B2C ссылка есть у колонки); по умолчанию On.",
+   "Загрузка — плитки Stat card State=Skeleton, Tone=Neutral (тон до данных неизвестен), та же высота; «Все воркеры» остаётся."
+  ],
+  "never": "другой порядок плиток; статус только цветом без подписи; Tone для украшения; Status summary в App.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст, языки и текст 200 % — по правилам Stat card (Label одна строка «…», Value одна строка ≤ 240); Row на 375 — три плитки, подпись одна строка «…» (Center, боковые поля `space/4`)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек, зазор `space/12` / `space/8`; ширина образца числом (Column 160, Row 343).",
+   "`tiles` — плитки, зазор `space/8`: Column — колонкой, Row — рядом поровну.",
+   "`tile · Отключённые` — Stat card Tone=Danger (`status/danger/subtle`); `tile · Нестабильные` — Warning (`status/warning/subtle`); `tile · Активные` — Neutral (`surface/next`, обводка `border/subtle`, `border/width/default`). У всех `radius/container`, отступы `card/padding` / `space/32` / `space/4` (у Center боковые поля `space/4`).",
+   "`all link` — Button Link S «Все воркеры» со стрелкой: `radius/control-xs`, min-width `size/button/min`, зазор `space/4` (Row)."
+  ],
+  "nested": {
+   "Stat card": 6,
+   "Button": 1
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны вложенные Stat card (стрелка Link) и Button",
+  "items": [
+   "Оси State нет: Hover / Pressed / Focus — у стрелки Stat card (Icon button XS) и Button Link.",
+   "Skeleton — через вложенные Stat card State=Skeleton (в коде `skeleton`)."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 2,
+   "full": 2,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Layout",
+    "values": [
+     "Column",
+     "Row"
+    ],
+    "default": "Column",
+    "figmaDefault": "Column"
+   }
+  ],
+  "variants": 2,
+  "full": 2,
+  "props": [
+   {
+    "name": "Show all link",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Show all link — по умолчанию On; привязано только к Layout=Row (1 из 2).",
+   "Подписи и числа — у вложенных Stat card."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Подписи фиксированы: «Отключённые», «Нестабильные», «Активные»; значение — число воркеров.",
+  "Длинный текст, языки и текст 200 % — по правилам Stat card (Label одна строка «…», Value одна строка ≤ 240); Row на 375 — три плитки, подпись одна строка «…» (Center, боковые поля `space/4`).",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Порядок плиток зеркалится, числа — нет."
+ ],
+ "events": [
+  "`item` (React `onItem(item, e)`) — стрелка плитки: переход в «Воркеры» с фильтром статуса.",
+  "`all` (React `onAllLink`) — «Все воркеры» (Row)."
+ ],
+ "behavior": {
+  "items": [
+   "Статична; смена чисел — без анимации счётчика (по Stat card).",
+   "Column — плитки делят высоту колонки у графика."
+  ],
+  "motion": [
+   "Статична; смена чисел — без анимации счётчика (по Stat card)."
+  ]
+ },
+ "a11y": [
+  "Статус не только цветом: подпись всегда.",
+  "Стрелка плитки — Icon button с именем «подпись, число» («Отключённые, 9»).",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо — у вложенных Icon button и Button."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12",
+    "gap:space/8"
+   ],
+   "tiles": [
+    "gap:space/8"
+   ],
+   "tile · Отключённые": [
+    "f:status/danger/subtle",
+    "gap:space/8",
+    "p:space/32",
+    "p:space/4",
+    "p:surface/padding/md",
+    "r:radius/container"
+   ],
+   "tile · Нестабильные": [
+    "f:status/warning/subtle",
+    "gap:space/8",
+    "p:space/32",
+    "p:space/4",
+    "p:surface/padding/md",
+    "r:radius/container"
+   ],
+   "tile · Активные": [
+    "f:surface/next",
+    "gap:space/8",
+    "p:space/32",
+    "p:space/4",
+    "p:surface/padding/md",
+    "r:radius/container",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "all link": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "radius/container",
+   "radius/xs",
+   "size/button/min",
+   "space/12",
+   "space/32",
+   "space/4",
+   "space/8",
+   "status/danger/subtle",
+   "status/warning/subtle",
+   "surface/next",
+   "surface/padding/md"
+  ],
+  "minmax": [],
+  "rawCount": 2,
+  "raw": [
+   "(root):w=160",
+   "(root):w=343"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Stat card",
+    "count": 6
+   },
+   {
+    "name": "Button",
+    "count": 1
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Column — Web (Large+); Row — мобильный веб (Compact). App — не используется: List item × 3 с Badge Content=Number.",
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Status summary — борда · шаблон v3",
+   "id": "2819:6662",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1277,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Layout:",
+   "Правила:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Поиск:",
+   "A11y:",
+   "Beta (20."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "StatusSummary",
+  "vue": "DsStatusSummary",
+  "flutter": "DsStatusSummary",
+  "service": false,
+  "props": [
+   "`layout`: column | row",
+   "`showAllLink`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "`offline` / `unstable` / `active` — числа или `items: [{ tone, label, value }]`; `skeleton` — загрузка; `allLinkLabel` — по умолчанию «Все воркеры»; «Все воркеры» рисуется только при `layout=\"row\"`."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "2309:3299"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "StatusSummary",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "layout",
+    "offline",
+    "unstable",
+    "active",
+    "items",
+    "onItem",
+    "showAllLink",
+    "allLinkLabel",
+    "onAllLink",
+    "skeleton",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsStatusSummary",
+   "file": "packages/vue/src/DsStatusSummary.vue",
+   "props": [
+    "layout",
+    "offline",
+    "unstable",
+    "active",
+    "items",
+    "showAllLink",
+    "allLinkLabel",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/StatusSummary",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "variablesCheck": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "auditParity": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "notChecked": "стенд (Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS), манифеста кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "стенд (Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS), манифеста кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Web App «Дашборд» — плитки статусов справа от графика → Layout=Column; мобильный веб — ряд плиток → Layout=Row."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Figma: Status в описании набора → beta; добавить разделы «Когда использовать:» и «A11y:» (draft-audit DESC).",
+  "Плагины audit / variables-check / audit-parity и стенд."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

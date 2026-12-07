@@ -1,0 +1,635 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "profile-block",
+ "name": "Profile block",
+ "version": "e330e7b31df3",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Profile block",
+  "figmaName": "Profile block",
+  "figmaId": "2995:1584",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "widget",
+  "page": "Profile block",
+  "pageId": "2746:56576",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Сводка аккаунта основного майнинга: аватар, логин ⓘ, UUID с копированием; ячейки «Верификация личности» (Badge Neutral с точкой статуса), ✎ после логина, «Безопасность» › (Badge «Низкая»), «Валюта отображения» ›, «Последний вход» ›; ссылка наблюдателя (Show address). Layout Row — Web, Stack — App и mobile web (03.12, 1:1 Web App «Профиль»).",
+  "when": "вверху раздела «Профиль» / настроек: кто вошёл, UUID, верификация, безопасность, валюта отображения, последний вход.",
+  "whenNot": "аватар с именем в шапке или меню — Avatar + текст / Menu item; строка контрагента — List item; Sheet аккаунта в App (переключение аккаунтов) — экран продукта.",
+  "choice": [
+   "Layout — по вьюпорту: Row на ширине Web, Stack в App и mobile web",
+   "верификация и безопасность — Badge S, не Status; Show security включён по умолчанию",
+   "Show info — по умолчанию Off (ⓘ — исключение, 04.12): подпись «Логин» понятна без подсказки; в коде showInfo пока true — NM-16"
+  ],
+  "never": "Status вместо Badge; второй способ показать UUID или валюту вне виджета",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Row: подписи и валюта — HUG ≤ 240 (`size/chip/max`), UUID ≤ 360 (`size/popover/max`), «Последний вход» — HUG ≤ 360; на узкой ширине UUID и ячейки переносятся (шапка — min `size/card/min`)",
+    "логин — HUG ≤ 200 числом, «…», сразу за ним ✎ (icon/edit 16, icon/tertiary)"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "head (user: avatar · login — label row, login row: login · ✎ edit; uuid: id · copy)",
+   "facts — ячейки verification · security · currency · last login (divider · row: body — label row · значение; chevron)",
+   "watcher link — Input L Read-only"
+  ],
+  "nested": {
+   "Avatar": 4,
+   "(icons)": 16,
+   "Icon button": 2,
+   "Divider": 8,
+   "Badge": 4,
+   "Input": 2
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 2,
+   "full": 2,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Layout",
+    "values": [
+     "Stack",
+     "Row"
+    ],
+    "default": "Stack",
+    "figmaDefault": "Stack"
+   }
+  ],
+  "variants": 2,
+  "full": 2,
+  "props": [
+   {
+    "name": "Login",
+    "type": "text",
+    "default": "Alexandrewang",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show security",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Last login",
+    "type": "text",
+    "default": "Macbook Pro M2 Max • 1 янв 2023, 15:45:55",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show address",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show info",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show UUID",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "UUID",
+    "type": "text",
+    "default": "UUID 57a5ee68-902c-4332-8c09-f07da0f23b8f",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show currency",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Currency",
+    "type": "text",
+    "default": "Рубль",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Login, Last login, UUID, валюта и подписи ячеек — одна строка, «…» (03.12)",
+  "Row: подписи и валюта — HUG ≤ 240 (`size/chip/max`), UUID ≤ 360 (`size/popover/max`), «Последний вход» — HUG ≤ 360; на узкой ширине UUID и ячейки переносятся (шапка — min `size/card/min`)",
+  "Stack: всё FILL по ширине карточки",
+  "логин — HUG ≤ 200 числом, «…», сразу за ним ✎ (icon/edit 16, icon/tertiary)",
+  "подпись «Логин» с иконкой — max 221 числом",
+  "min ширины — `size/card/min` 280"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [
+  "строки с шевроном — кнопки с подписью ячейки; «копировать» — Icon button «Копировать UUID» / «Копировать ссылку»; бейджи — текстом, не только цветом"
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-1",
+    "gap:space/24",
+    "gap:space/32",
+    "minw:size/card/min",
+    "p:space/16",
+    "p:space/20",
+    "p:space/24",
+    "p:space/32",
+    "r:radius/sm",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "head": [
+    "gap2:space/16",
+    "gap:space/16",
+    "gap:space/24"
+   ],
+   "user": [
+    "gap:space/16",
+    "minw:size/card/min"
+   ],
+   "avatar": [
+    "h:size/media/xl",
+    "w:size/media/xl"
+   ],
+   "login": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/xl/size",
+    "fontWeight:font-weight/bold",
+    "gap:space/4",
+    "lineHeight:type/heading/xl/line-height"
+   ],
+   "label row": [
+    "gap:space/4"
+   ],
+   "label": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "icon/info": [
+    "h:icon/size/2xs",
+    "w:icon/size/2xs"
+   ],
+   "login row": [
+    "gap:space/4"
+   ],
+   "edit": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "uuid": [
+    "f:surface/level-2",
+    "gap:space/4",
+    "p:space/12",
+    "p:space/4",
+    "p:space/8",
+    "r:radius/full"
+   ],
+   "id": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "copy": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ],
+   "facts": [
+    "gap2:space/16",
+    "gap:space/40"
+   ],
+   "row": [
+    "gap:space/8",
+    "p:space/16"
+   ],
+   "body": [
+    "gap:space/8"
+   ],
+   "badge": [
+    "f:status/danger/subtle",
+    "f:status/neutral/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "icon/chevron-right": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "chevron": [
+    "h:icon/size/lg",
+    "w:icon/size/lg"
+   ],
+   "currency": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "gap:space/8",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "symbol": [
+    "h:size/media/xs",
+    "w:size/media/xs"
+   ],
+   "watcher link": [
+    "minw:size/field/min"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "control/height/sm",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/2xs",
+   "icon/size/lg",
+   "icon/size/sm",
+   "radius/control-xs",
+   "radius/full",
+   "radius/sm",
+   "size/badge-height/sm",
+   "size/badge/max",
+   "size/card/min",
+   "size/field/min",
+   "size/media/xl",
+   "size/media/xs",
+   "space/12",
+   "space/16",
+   "space/20",
+   "space/24",
+   "space/32",
+   "space/4",
+   "space/40",
+   "space/6",
+   "space/8",
+   "status/danger/subtle",
+   "status/neutral/subtle",
+   "surface/level-1",
+   "surface/level-2",
+   "text/primary",
+   "text/tertiary",
+   "type/heading/xl/line-height",
+   "type/heading/xl/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 2,
+  "raw": [
+   "(root):w=343",
+   "(root):w=1110"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Avatar",
+    "count": 4
+   },
+   {
+    "name": "icons",
+    "count": 16
+   },
+   {
+    "name": "Icon button",
+    "count": 2
+   },
+   {
+    "name": "Divider",
+    "count": 8
+   },
+   {
+    "name": "Badge",
+    "count": 4
+   },
+   {
+    "name": "Input",
+    "count": 2
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Profile block — борда · шаблон v3",
+   "id": "3123:29394",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "06 · На поверхностях",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1505,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Источник:",
+   "Правила:",
+   "Когда использовать:",
+   "Когда нет:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "ProfileBlock",
+  "vue": "DsProfileBlock",
+  "flutter": "DsProfileBlock",
+  "service": false,
+  "props": [
+   "`layout`: stack | row",
+   "`login`: string или слот",
+   "`showSecurity`: boolean = true",
+   "`lastLogin`: string или слот",
+   "`showAddress`: boolean = true",
+   "`showInfo`: boolean = false",
+   "`showUUID`: boolean = true",
+   "`uUID`: string или слот",
+   "`showCurrency`: boolean = true",
+   "`currency`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2995:1584"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "ProfileBlock",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "login",
+    "initials",
+    "avatarSrc",
+    "showInfo",
+    "infoLabel",
+    "loginLabel",
+    "verification",
+    "verificationLabel",
+    "showSecurity",
+    "security",
+    "securityLabel",
+    "lastLogin",
+    "lastLoginLabel",
+    "onLastLogin",
+    "showAddress",
+    "address",
+    "addressLabel",
+    "onCopy",
+    "copyLabel",
+    "layout",
+    "uuid",
+    "showUuid",
+    "onCopyUuid",
+    "copyUuidLabel",
+    "showCurrency",
+    "currency",
+    "currencyLabel",
+    "onCurrency",
+    "className",
+    "onEditLogin",
+    "editLoginLabel"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsProfileBlock",
+   "file": "packages/vue/src/DsProfileBlock.vue",
+   "props": [
+    "login",
+    "initials",
+    "avatarSrc",
+    "showInfo",
+    "infoLabel",
+    "loginLabel",
+    "verification",
+    "verificationLabel",
+    "showSecurity",
+    "security",
+    "securityLabel",
+    "lastLogin",
+    "lastLoginLabel",
+    "showAddress",
+    "address",
+    "addressLabel",
+    "copyLabel",
+    "layout",
+    "uuid",
+    "showUuid",
+    "copyUuidLabel",
+    "showCurrency",
+    "currency",
+    "currencyLabel",
+    "editLoginLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/ProfileBlock",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "pass",
+    "evidence": "0 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [
+   {
+    "id": "NM-13",
+    "title": "Profile block: layout по умолчанию stack, showSecurity по умолчанию true (Figma 03.12: Layout=Stack, Show security = On); без layout — прежний вид Geometria",
+    "axes": [
+     "Layout"
+    ]
+   },
+   {
+    "id": "NM-16",
+    "title": "ⓘ по умолчанию Off (правило 04.12): StatCard info, AccountWidget / ProfileBlock showInfo — false (Figma Info / Show info = Off); Input amount и Slider — в коде ⓘ только при переданном info, без изменений",
+    "axes": [
+     "Show info"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Geometria Web / App, Mining US «Profile block»; основной майнинг — Web App «Профиль» (Web, mobile web)"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/next-major.json"
+ ]
+}

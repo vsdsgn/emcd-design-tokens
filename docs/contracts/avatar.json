@@ -1,0 +1,720 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "avatar",
+ "name": "Avatar",
+ "version": "c36e18836b82",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Avatar",
+  "figmaName": "Avatar",
+  "figmaId": "108:1270",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Avatar",
+  "pageId": "367:265",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Круглое медиа: пользователь, субаккаунт, контрагент (инициал, иконка, фото) или монета (Type=Coin, бывший набор Coin, 22.11).",
+  "when": "пользователь, субаккаунт, контрагент — в шапке, списках, карточках.",
+  "whenNot": "устройство и раздел — Icon; несколько аватаров или монет стопкой — Avatar group.",
+  "choice": [
+   "Type: Image — есть фото; Text — фото нет, известно имя (1–2 заглавные буквы — имя и фамилия, 03.12); Icon — нет ни фото, ни имени.",
+   "Type=Coin — монета (свойство Coin) и бейдж сети (Network On + Network coin); от темы не зависит.",
+   "Size — одна шкала для людей и монет (22.11): 2XS 16 — монета в тексте и чипах; XS 20 — строки таблиц, Select compact; S 24 — списки App, поля; M 32 — списки и шапка; L 40 — карточки; XL 56 — профиль.",
+   "Status — точка «в сети» (`status/success/solid`); только там, где присутствие имеет смысл (чат поддержки, команда)."
+  ],
+  "never": "три и более символа в инициалах; цвет фона как носитель смысла; квадратная форма; нажатие без обёртки-кнопки.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Initials — 1–2 символа (решение 03.12), одна строка (`maxLines` 1, усечение «…»), внутренний отступ от края круга — `space/4` с каждой стороны: `maxWidth` = размер − 2 × `space/4` (2XS 8 · XS 12 · S 16 · M 24 · L 32 · XL 48), «…» остаётся внутри круга. У 2XS и XS два символа не помещаются — один символ. Длиннее 2 не передавать: код берёт первые буквы имени и фамилии до передачи."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "`circle` (обрезает содержимое, `radius/full`; фон `status/neutral/subtle`, у Icon — `accent/subtle`) → `initials` (`text/tertiary`, как legacy — 24.11; было `accent/on-subtle`) | `icon` (`icon/size/md`) | `image (заменить)` + `placeholder`. Type=Text — все 6 размеров (2XS и S добавлены 24.11 по production).",
+   "`status` — точка с обводкой `surface/current` (`border/width/strong`): на любой поверхности L0–L3 обводка совпадает с фоном."
+  ],
+  "nested": {
+   "(icons)": 8,
+   "symbol/coin/bitcoin-btc": 18,
+   "symbol/coin/tether-usdt": 18
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; Skeleton — загрузка",
+  "items": [
+   "Default; Skeleton — круг `skeleton/base` того же размера: данные грузятся.",
+   "Нажимаемый аватар — внутри Button / Icon button / строки списка: фокус и зона нажатия — у обёртки."
+  ],
+  "axis": [
+   "Default",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 46,
+   "full": 96,
+   "allowed": [
+    "Size=2XS, Type=Coin, Network=Off, State=Default",
+    "Size=2XS, Type=Coin, Network=Off, State=Skeleton",
+    "Size=2XS, Type=Text, Network=Off, State=Default",
+    "Size=2XS, Type=Text, Network=Off, State=Skeleton",
+    "Size=L, Type=Coin, Network=Off, State=Default",
+    "Size=L, Type=Coin, Network=Off, State=Skeleton",
+    "Size=L, Type=Coin, Network=On, State=Default",
+    "Size=L, Type=Coin, Network=On, State=Skeleton",
+    "Size=L, Type=Icon, Network=Off, State=Default",
+    "Size=L, Type=Icon, Network=Off, State=Skeleton",
+    "Size=L, Type=Image, Network=Off, State=Default",
+    "Size=L, Type=Image, Network=Off, State=Skeleton",
+    "Size=L, Type=Text, Network=Off, State=Default",
+    "Size=L, Type=Text, Network=Off, State=Skeleton",
+    "Size=M, Type=Coin, Network=Off, State=Default",
+    "Size=M, Type=Coin, Network=Off, State=Skeleton",
+    "Size=M, Type=Coin, Network=On, State=Default",
+    "Size=M, Type=Coin, Network=On, State=Skeleton",
+    "Size=M, Type=Icon, Network=Off, State=Default",
+    "Size=M, Type=Icon, Network=Off, State=Skeleton",
+    "Size=M, Type=Image, Network=Off, State=Default",
+    "Size=M, Type=Image, Network=Off, State=Skeleton",
+    "Size=M, Type=Text, Network=Off, State=Default",
+    "Size=M, Type=Text, Network=Off, State=Skeleton",
+    "Size=S, Type=Coin, Network=Off, State=Default",
+    "Size=S, Type=Coin, Network=Off, State=Skeleton",
+    "Size=S, Type=Coin, Network=On, State=Default",
+    "Size=S, Type=Coin, Network=On, State=Skeleton",
+    "Size=S, Type=Text, Network=Off, State=Default",
+    "Size=S, Type=Text, Network=Off, State=Skeleton",
+    "Size=XL, Type=Icon, Network=Off, State=Default",
+    "Size=XL, Type=Icon, Network=Off, State=Skeleton",
+    "Size=XL, Type=Image, Network=Off, State=Default",
+    "Size=XL, Type=Image, Network=Off, State=Skeleton",
+    "Size=XL, Type=Text, Network=Off, State=Default",
+    "Size=XL, Type=Text, Network=Off, State=Skeleton",
+    "Size=XS, Type=Coin, Network=Off, State=Default",
+    "Size=XS, Type=Coin, Network=Off, State=Skeleton",
+    "Size=XS, Type=Coin, Network=On, State=Default",
+    "Size=XS, Type=Coin, Network=On, State=Skeleton",
+    "Size=XS, Type=Icon, Network=Off, State=Default",
+    "Size=XS, Type=Icon, Network=Off, State=Skeleton",
+    "Size=XS, Type=Image, Network=Off, State=Default",
+    "Size=XS, Type=Image, Network=Off, State=Skeleton",
+    "Size=XS, Type=Text, Network=Off, State=Default",
+    "Size=XS, Type=Text, Network=Off, State=Skeleton"
+   ],
+   "forbidden": [
+    "Size=2XS, Type=Text, Network=On, State=Default",
+    "Size=2XS, Type=Text, Network=On, State=Skeleton",
+    "Size=2XS, Type=Icon, Network=Off, State=Default",
+    "Size=2XS, Type=Icon, Network=Off, State=Skeleton",
+    "Size=2XS, Type=Icon, Network=On, State=Default",
+    "Size=2XS, Type=Icon, Network=On, State=Skeleton",
+    "Size=2XS, Type=Image, Network=Off, State=Default",
+    "Size=2XS, Type=Image, Network=Off, State=Skeleton",
+    "Size=2XS, Type=Image, Network=On, State=Default",
+    "Size=2XS, Type=Image, Network=On, State=Skeleton",
+    "Size=2XS, Type=Coin, Network=On, State=Default",
+    "Size=2XS, Type=Coin, Network=On, State=Skeleton",
+    "Size=XS, Type=Text, Network=On, State=Default",
+    "Size=XS, Type=Text, Network=On, State=Skeleton",
+    "Size=XS, Type=Icon, Network=On, State=Default",
+    "Size=XS, Type=Icon, Network=On, State=Skeleton",
+    "Size=XS, Type=Image, Network=On, State=Default",
+    "Size=XS, Type=Image, Network=On, State=Skeleton",
+    "Size=S, Type=Text, Network=On, State=Default",
+    "Size=S, Type=Text, Network=On, State=Skeleton",
+    "Size=S, Type=Icon, Network=Off, State=Default",
+    "Size=S, Type=Icon, Network=Off, State=Skeleton",
+    "Size=S, Type=Icon, Network=On, State=Default",
+    "Size=S, Type=Icon, Network=On, State=Skeleton",
+    "Size=S, Type=Image, Network=Off, State=Default",
+    "Size=S, Type=Image, Network=Off, State=Skeleton",
+    "Size=S, Type=Image, Network=On, State=Default",
+    "Size=S, Type=Image, Network=On, State=Skeleton",
+    "Size=M, Type=Text, Network=On, State=Default",
+    "Size=M, Type=Text, Network=On, State=Skeleton",
+    "Size=M, Type=Icon, Network=On, State=Default",
+    "Size=M, Type=Icon, Network=On, State=Skeleton",
+    "Size=M, Type=Image, Network=On, State=Default",
+    "Size=M, Type=Image, Network=On, State=Skeleton",
+    "Size=L, Type=Text, Network=On, State=Default",
+    "Size=L, Type=Text, Network=On, State=Skeleton",
+    "Size=L, Type=Icon, Network=On, State=Default",
+    "Size=L, Type=Icon, Network=On, State=Skeleton",
+    "Size=L, Type=Image, Network=On, State=Default",
+    "Size=L, Type=Image, Network=On, State=Skeleton",
+    "Size=XL, Type=Text, Network=On, State=Default",
+    "Size=XL, Type=Text, Network=On, State=Skeleton",
+    "Size=XL, Type=Icon, Network=On, State=Default",
+    "Size=XL, Type=Icon, Network=On, State=Skeleton",
+    "Size=XL, Type=Image, Network=On, State=Default",
+    "Size=XL, Type=Image, Network=On, State=Skeleton",
+    "Size=XL, Type=Coin, Network=Off, State=Default",
+    "Size=XL, Type=Coin, Network=Off, State=Skeleton",
+    "Size=XL, Type=Coin, Network=On, State=Default",
+    "Size=XL, Type=Coin, Network=On, State=Skeleton"
+   ],
+   "forbiddenPairs": [
+    {
+     "Size": "2XS",
+     "Type": "Icon"
+    },
+    {
+     "Size": "2XS",
+     "Type": "Image"
+    },
+    {
+     "Size": "S",
+     "Type": "Icon"
+    },
+    {
+     "Size": "S",
+     "Type": "Image"
+    },
+    {
+     "Size": "XL",
+     "Type": "Coin"
+    },
+    {
+     "Size": "2XS",
+     "Network": "On"
+    },
+    {
+     "Size": "XL",
+     "Network": "On"
+    },
+    {
+     "Type": "Text",
+     "Network": "On"
+    },
+    {
+     "Type": "Icon",
+     "Network": "On"
+    },
+    {
+     "Type": "Image",
+     "Network": "On"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "2XS",
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Type",
+    "values": [
+     "Text",
+     "Icon",
+     "Image",
+     "Coin"
+    ],
+    "default": "Text",
+    "figmaDefault": "Text"
+   },
+   {
+    "name": "Network",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 46,
+  "full": 96,
+  "props": [
+   {
+    "name": "Initials",
+    "type": "text",
+    "default": "E",
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Status",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 28,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Coin",
+    "type": "instance-swap",
+    "default": "symbol/coin/bitcoin-btc",
+    "boundIn": 18,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Network coin",
+    "type": "instance-swap",
+    "default": "symbol/coin/tether-usdt",
+    "boundIn": 18,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Coin",
+   "type": "instance-swap"
+  },
+  {
+   "name": "Network coin",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Initials — 1–2 символа (решение 03.12), одна строка (`maxLines` 1, усечение «…»), внутренний отступ от края круга — `space/4` с каждой стороны: `maxWidth` = размер − 2 × `space/4` (2XS 8 · XS 12 · S 16 · M 24 · L 32 · XL 48), «…» остаётся внутри круга. У 2XS и XS два символа не помещаются — один символ. Длиннее 2 не передавать: код берёт первые буквы имени и фамилии до передачи.",
+  "Изображение — заполняет круг (cover), центр кадра; не загрузилось — Type=Text или Icon.",
+  "Текст 200 %: круг и инициалы не меняют размер — фиксирован осью Size (кегль в px); инициалы 1–2 символа, «…» внутри круга (отступ `space/4`).",
+  "RTL: точка статуса — у конца строки (зеркалится), содержимое круга — нет."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен. Смена Type при загрузке фото — без анимации.",
+   "Skeleton — блик `Skeleton` (1.2 с; «Уменьшить движение» — пульсация прозрачности)."
+  ],
+  "motion": [
+   "Статичен. Смена Type при загрузке фото — без анимации.",
+   "Skeleton — блик `Skeleton` (1.2 с; «Уменьшить движение» — пульсация прозрачности)."
+  ]
+ },
+ "a11y": [
+  "Рядом есть имя — `aria-hidden`; имени рядом нет — `alt` / доступное имя = имя пользователя.",
+  "Status — в доступном имени («в сети»), не только цветом."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:skeleton/base",
+    "h:size/media/2xs",
+    "h:size/media/lg",
+    "h:size/media/md",
+    "h:size/media/sm",
+    "h:size/media/xl",
+    "h:size/media/xs",
+    "r:radius/full",
+    "w:size/media/2xs",
+    "w:size/media/lg",
+    "w:size/media/md",
+    "w:size/media/sm",
+    "w:size/media/xl",
+    "w:size/media/xs"
+   ],
+   "circle": [
+    "f:accent/subtle",
+    "f:status/neutral/subtle",
+    "h:size/media/2xs",
+    "h:size/media/lg",
+    "h:size/media/md",
+    "h:size/media/sm",
+    "h:size/media/xl",
+    "h:size/media/xs",
+    "r:radius/full",
+    "w:size/media/2xs",
+    "w:size/media/lg",
+    "w:size/media/md",
+    "w:size/media/sm",
+    "w:size/media/xl",
+    "w:size/media/xs"
+   ],
+   "initials": [
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontFamily:font/family/text",
+    "fontSize:type/heading/sm/size",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/bold",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/heading/sm/line-height",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "status": [
+    "f:status/success/solid",
+    "h:size/dot/md",
+    "h:size/dot/sm",
+    "s:surface/current",
+    "sw:border/width/strong",
+    "w:size/dot/md",
+    "w:size/dot/sm"
+   ],
+   "icon": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "image (заменить)": [
+    "f:accent/subtle",
+    "h:size/media/lg",
+    "h:size/media/md",
+    "h:size/media/xl",
+    "h:size/media/xs",
+    "w:size/media/lg",
+    "w:size/media/md",
+    "w:size/media/xl",
+    "w:size/media/xs"
+   ],
+   "placeholder": [
+    "f:text/accent",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "coin": [
+    "h:size/media/2xs",
+    "h:size/media/lg",
+    "h:size/media/md",
+    "h:size/media/sm",
+    "h:size/media/xs",
+    "w:size/media/2xs",
+    "w:size/media/lg",
+    "w:size/media/md",
+    "w:size/media/sm",
+    "w:size/media/xs"
+   ],
+   "network": [
+    "r:radius/full",
+    "s:surface/current",
+    "sw:border/width/strong"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "border/width/strong",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/md",
+   "radius/full",
+   "size/dot/md",
+   "size/dot/sm",
+   "size/media/2xs",
+   "size/media/lg",
+   "size/media/md",
+   "size/media/sm",
+   "size/media/xl",
+   "size/media/xs",
+   "skeleton/base",
+   "status/neutral/subtle",
+   "status/success/solid",
+   "surface/current",
+   "text/accent",
+   "text/tertiary",
+   "type/heading/sm/line-height",
+   "type/heading/sm/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 18,
+  "raw": [
+   "circle:o=0",
+   "network:o=0"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 8
+   },
+   {
+    "name": "symbol/coin/bitcoin-btc",
+    "count": 18
+   },
+   {
+    "name": "symbol/coin/tether-usdt",
+    "count": 18
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Avatar group",
+   "Currency item",
+   "Profile block",
+   "Select compact · deprecated",
+   "Transaction",
+   "_Sidebar avatar trigger"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Avatar — борда · шаблон v3",
+   "id": "2929:4405",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1103,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Type:",
+   "Правила:",
+   "Когда использовать:",
+   "Когда нет:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Avatar",
+  "vue": "DsAvatar",
+  "flutter": "DsAvatar",
+  "service": false,
+  "props": [
+   "`size`: 2xs | xs | s | m | l | xl",
+   "`type`: text | icon | image | coin",
+   "`network`: boolean",
+   "`initials`: string или слот",
+   "`status`: boolean = false",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Skeleton"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "Инициалы (03.12): React `Avatar` / Vue `DsAvatar` — до 2 заглавных: `initials` или первые буквы имени и фамилии из `name`; у `2xs` и `xs` — 1. CSS: `.emcd-avatar__circle > span` — `max-width` = круг − 2 × `space/4`, одна строка «…»."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "108:1270"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Avatar",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "type",
+    "initials",
+    "name",
+    "src",
+    "alt",
+    "icon",
+    "status",
+    "skeleton"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsAvatar",
+   "file": "packages/vue/src/DsAvatar.vue",
+   "props": [
+    "size",
+    "type",
+    "initials",
+    "name",
+    "src",
+    "alt",
+    "status",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Avatar",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний сверх реестра",
+  "variablesCheck": "нет: корень — `size/media/xs` / `md` / `lg` / `xl` (привязано 2026-11-16)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячейки — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, Status = On; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний сверх реестра"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "нет: корень — `size/media/xs` / `md` / `lg` / `xl` (привязано 2026-11-16)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячейки — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, Status = On; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web: avatar (status, size md / sm, state), base avatar / single → Avatar (Size XS–L, Type, Status); интерактивные state убраны — у обёртки; загрузка — State=Skeleton."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base avatar / single | group line | with small avatar",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS Web",
+    "set": "base coinstack / *",
+    "status": "кандидат",
+    "origin": "слит в DS 2.0"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-05",
+    "title": "Размер по умолчанию M: Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state",
+    "axes": [
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": "основа: Type Text · Icon · Image · Coin, Size 2XS 16 · XS 20 · S 24 · M 32 · L 40 · XL 56 (22.11; бывшие XS 20 · S 32 · M 40 · L 56)"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

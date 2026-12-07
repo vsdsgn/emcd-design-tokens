@@ -1,0 +1,213 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "ios-permission-alert",
+ "name": "iOS Permission alert",
+ "version": "76df6b65c944",
+ "revised": "2026-12-07",
+ "kind": "platform",
+ "identity": {
+  "name": "iOS Permission alert",
+  "figmaName": "iOS Permission alert",
+  "figmaId": "2730:3250",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "platform",
+  "page": "Платформа",
+  "pageId": "2590:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": null,
+  "when": null,
+  "whenNot": null,
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 7,
+   "full": 7,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Notification",
+     "Contact",
+     "Camera",
+     "Photos",
+     "Location",
+     "Mic",
+     "Activity Tracker"
+    ],
+    "default": "Notification",
+    "figmaDefault": "Notification"
+   }
+  ],
+  "variants": 7,
+  "full": 7,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {},
+  "all": [],
+  "minmax": [],
+  "rawCount": 374,
+  "raw": [
+   "(root):p=14",
+   "(root):gap=24",
+   "(root):w=315",
+   "Mask:f=#ffffff",
+   "Shape:f=#000000",
+   "Shape:r=34",
+   "Blur:f=#000000",
+   "Blur:r=34",
+   "Fill:f=#cccccc",
+   "Fill:f=#000000",
+   "Fill:f=#ffffff",
+   "Fill:r=34",
+   "Fill:o=0.67",
+   "Glass Effect:r=34",
+   "Stack:p=8",
+   "Stack:gap=10",
+   "«EMCD» хочет отправлять вам уведомления:f=#ffffff",
+   "«EMCD» хочет отправлять вам уведомления:font=raw",
+   "Уведомления могут включать оповещения, звуки и значки на иконках. Их можно настроить в Настройках:f=#ebebf5",
+   "Button - Content Area:f=#767680",
+   "Button - Content Area:p=20",
+   "Button - Content Area:p=14",
+   "Button - Content Area:r=1000",
+   "Label:f=#ffffff",
+   "Label:font=raw",
+   "Button - Content Area:f=#0091ff",
+   "(root):gap=10",
+   "App Icon:p=4",
+   "Приложение «EMCD» запрашивает доступ к Контактам:f=#ffffff",
+   "Разреши доступ к контактам, чтобы переводить быстрее:f=#ebebf5"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": null,
+  "descriptionLength": 440,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": null,
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2730:3250"
+  },
+  "react": {
+   "status": "not-applicable"
+  },
+  "vue": {
+   "status": "not-applicable"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": []
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "iOS 26 / Face ID Prompt | Permition Alert",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — iOS Face ID prompt / iOS Permission alert (страница Платформа, цвета системные)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "file-upload",
+ "name": "File upload",
+ "version": "0d73ed8f6fbe",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "File upload",
+  "figmaName": "File upload",
+  "figmaId": "179:3057",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "organism",
+  "page": "File upload",
+  "pageId": "355:1829",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Зона загрузки файла: документы KYC, скриншоты в поддержку.",
+  "when": "загрузка файла: документы KYC, вложения в поддержку.",
+  "whenNot": "аватар — отдельный сценарий с обрезкой; ввод текста — Textarea.",
+  "choice": [
+   "подсказка заранее называет форматы и лимит; ошибка — что не так и что сделать",
+   "на Compact — кнопка и системный выбор; загруженный файл — строкой с удалением"
+  ],
+  "never": null,
+  "limits": {
+   "figma": [
+    "minw=160 size/field/min"
+   ],
+   "text": [
+    "Заголовок — одна строка, «…»; подсказка (форматы, размер) — до 2 строк (`maxLines` 2), дальше «…» (03.12)"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "(icons)": 6,
+   "_Hit area": 12,
+   "_Safe margin": 6
+  },
+  "serviceLayers": {
+   "ring": 6,
+   "hitWeb": 6,
+   "hitApp": 6,
+   "safe": 6
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": [
+   "Default",
+   "Hover",
+   "Dragging",
+   "Error",
+   "Disabled",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 6,
+   "full": 6,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Dragging",
+     "Error",
+     "Disabled",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 6,
+  "full": 6,
+  "props": [
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Заголовок — одна строка, «…»; подсказка (форматы, размер) — до 2 строк (`maxLines` 2), дальше «…» (03.12)",
+  "min ширины — `size/field/min`"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:accent/subtle",
+    "gap:space/8",
+    "minw:size/field/min",
+    "p:space/16",
+    "p:space/24",
+    "r:radius/container",
+    "s:border/accent",
+    "s:control/border/default",
+    "s:control/border/disabled",
+    "s:control/border/error",
+    "sw:border/width/default"
+   ],
+   "icon/download": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "title": [
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "hint": [
+    "f:text/danger",
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring-lg",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/container"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "border/accent",
+   "border/focus-ring",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/border/default",
+   "control/border/disabled",
+   "control/border/error",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/text",
+   "icon/size/md",
+   "radius/container",
+   "radius/focus-ring-lg",
+   "size/field/min",
+   "space/16",
+   "space/24",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/danger",
+   "text/disabled",
+   "text/primary",
+   "text/secondary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=160 size/field/min"
+  ],
+  "rawCount": 18,
+  "raw": [
+   "(root):w=360",
+   "hit area · web:w=360",
+   "hit area · web:h=122"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 6
+   },
+   {
+    "name": "_Hit area",
+    "count": 12
+   },
+   {
+    "name": "_Safe margin",
+    "count": 6
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "File upload — борда · шаблон v3",
+   "id": "2832:10670",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "11 · Код и токены",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 770,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Зона загрузки файла:",
+   "На Compact —",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "FileUpload",
+  "vue": "DsFileUpload",
+  "flutter": "DsFileUpload",
+  "service": false,
+  "props": [
+   "`error`: boolean",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Dragging",
+    "Error",
+    "Disabled",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Dragging",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`error`",
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "179:3057"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/FileUpload",
+   "readme": false
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "pass",
+    "evidence": "0 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Legacy нет (DS Web / App — «—»; File upload · file — 0 использований); опоры в проде нет: KYC идёт через QR → приложение (`docs/migration/prod-refs-2026-11-14.md`) — draft, не развиваем (парковка)."
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "claude-ds/status.json"
+ ]
+}

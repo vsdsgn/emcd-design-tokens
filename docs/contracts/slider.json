@@ -1,0 +1,808 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "slider",
+ "name": "Slider",
+ "version": "6ac01a0097fa",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Slider",
+  "figmaName": "Slider",
+  "figmaId": "107:1423",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "molecule",
+  "page": "Slider",
+  "pageId": "367:192",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Слайдер: Type=Single — значение из шкалы шагов (3 / 5 / 10: плечо, срок, доля реинвеста); Type=Range — диапазон «от–до» на непрерывной шкале, два ползунка, заливка между ними (фильтры: комиссия, хешрейт; вернули 23.11 по B2B Coins).",
+  "when": "выбор значения или диапазона, когда важна наглядность шкалы и точность ±шаг; диапазон в фильтрах Side panel / Sheet — вместе с полями «от / до» или вместо них.",
+  "whenNot": "точное число (сумма, адрес) — Input / Input amount; 2–4 варианта — Segmented.",
+  "choice": [
+   "Type: Single — одно значение из шкалы шагов (плечо, срок, доля реинвеста); Range — диапазон «от–до», два ползунка (фильтры: комиссия, хешрейт).",
+   "Steps: 3 / 5 / 10 — шкала с шагами (промежуточные числа шагов — тем же устройством); Continuous — непрерывная шкала.",
+   "Labels: On — подписи шагов под дорожкой, когда значения шагов нужно видеть; Off — значение только в строке «подпись — значение».",
+   "Info icon — по умолчанию Off (ⓘ — исключение, 04.12): включать, только когда шкалу без пояснения не понять",
+   "Size: M — дорожка 18 с точками шагов (legacy base slider, Web); S — дорожка 4, ползунок 12, без точек (legacy amount slider, App)."
+  ],
+  "never": "точная сумма или адрес слайдером — Input / Input amount; больше 10 шагов на шкале; значение только положением ползунка, без числа",
+  "limits": {
+   "figma": [
+    "minw=160 size/field/min"
+   ],
+   "text": [
+    "Описание — до 2 строк, дальше «…»"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Строка «подпись — значение» (`label row`): Label, Value, Info icon.",
+   "Дорожка (`track`): фон `control/track`, заливка `control/checked` до ползунка, точки шагов (6, `size/dot/sm`; у S нет), ползунок `control/knob` с обводкой.",
+   "Подписи шагов (`step labels`) — при Labels = On.",
+   "Описание (`description`) — Show description."
+  ],
+  "nested": {
+   "(icons)": 56
+  },
+  "serviceLayers": {
+   "ring": 56,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": [
+   "Default",
+   "Disabled",
+   "Hover",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 56,
+   "full": 128,
+   "allowed": [
+    "Type=Range, Steps=Continuous, Labels=Off, State=Default, Size=M",
+    "Type=Range, Steps=Continuous, Labels=Off, State=Default, Size=S",
+    "Type=Range, Steps=Continuous, Labels=Off, State=Disabled, Size=M",
+    "Type=Range, Steps=Continuous, Labels=Off, State=Disabled, Size=S",
+    "Type=Range, Steps=Continuous, Labels=Off, State=Hover, Size=M",
+    "Type=Range, Steps=Continuous, Labels=Off, State=Hover, Size=S",
+    "Type=Range, Steps=Continuous, Labels=Off, State=Pressed, Size=M",
+    "Type=Range, Steps=Continuous, Labels=Off, State=Pressed, Size=S",
+    "Type=Single, Steps=10, Labels=Off, State=Default, Size=M",
+    "Type=Single, Steps=10, Labels=Off, State=Default, Size=S",
+    "Type=Single, Steps=10, Labels=Off, State=Disabled, Size=M",
+    "Type=Single, Steps=10, Labels=Off, State=Disabled, Size=S",
+    "Type=Single, Steps=10, Labels=Off, State=Hover, Size=M",
+    "Type=Single, Steps=10, Labels=Off, State=Hover, Size=S",
+    "Type=Single, Steps=10, Labels=Off, State=Pressed, Size=M",
+    "Type=Single, Steps=10, Labels=Off, State=Pressed, Size=S",
+    "Type=Single, Steps=10, Labels=On, State=Default, Size=M",
+    "Type=Single, Steps=10, Labels=On, State=Default, Size=S",
+    "Type=Single, Steps=10, Labels=On, State=Disabled, Size=M",
+    "Type=Single, Steps=10, Labels=On, State=Disabled, Size=S",
+    "Type=Single, Steps=10, Labels=On, State=Hover, Size=M",
+    "Type=Single, Steps=10, Labels=On, State=Hover, Size=S",
+    "Type=Single, Steps=10, Labels=On, State=Pressed, Size=M",
+    "Type=Single, Steps=10, Labels=On, State=Pressed, Size=S",
+    "Type=Single, Steps=3, Labels=Off, State=Default, Size=M",
+    "Type=Single, Steps=3, Labels=Off, State=Default, Size=S",
+    "Type=Single, Steps=3, Labels=Off, State=Disabled, Size=M",
+    "Type=Single, Steps=3, Labels=Off, State=Disabled, Size=S",
+    "Type=Single, Steps=3, Labels=Off, State=Hover, Size=M",
+    "Type=Single, Steps=3, Labels=Off, State=Hover, Size=S",
+    "Type=Single, Steps=3, Labels=Off, State=Pressed, Size=M",
+    "Type=Single, Steps=3, Labels=Off, State=Pressed, Size=S",
+    "Type=Single, Steps=3, Labels=On, State=Default, Size=M",
+    "Type=Single, Steps=3, Labels=On, State=Default, Size=S",
+    "Type=Single, Steps=3, Labels=On, State=Disabled, Size=M",
+    "Type=Single, Steps=3, Labels=On, State=Disabled, Size=S",
+    "Type=Single, Steps=3, Labels=On, State=Hover, Size=M",
+    "Type=Single, Steps=3, Labels=On, State=Hover, Size=S",
+    "Type=Single, Steps=3, Labels=On, State=Pressed, Size=M",
+    "Type=Single, Steps=3, Labels=On, State=Pressed, Size=S",
+    "Type=Single, Steps=5, Labels=Off, State=Default, Size=M",
+    "Type=Single, Steps=5, Labels=Off, State=Default, Size=S",
+    "Type=Single, Steps=5, Labels=Off, State=Disabled, Size=M",
+    "Type=Single, Steps=5, Labels=Off, State=Disabled, Size=S",
+    "Type=Single, Steps=5, Labels=Off, State=Hover, Size=M",
+    "Type=Single, Steps=5, Labels=Off, State=Hover, Size=S",
+    "Type=Single, Steps=5, Labels=Off, State=Pressed, Size=M",
+    "Type=Single, Steps=5, Labels=Off, State=Pressed, Size=S",
+    "Type=Single, Steps=5, Labels=On, State=Default, Size=M",
+    "Type=Single, Steps=5, Labels=On, State=Default, Size=S",
+    "Type=Single, Steps=5, Labels=On, State=Disabled, Size=M",
+    "Type=Single, Steps=5, Labels=On, State=Disabled, Size=S",
+    "Type=Single, Steps=5, Labels=On, State=Hover, Size=M",
+    "Type=Single, Steps=5, Labels=On, State=Hover, Size=S",
+    "Type=Single, Steps=5, Labels=On, State=Pressed, Size=M",
+    "Type=Single, Steps=5, Labels=On, State=Pressed, Size=S"
+   ],
+   "forbidden": [
+    "Type=Single, Steps=Continuous, Labels=On, State=Default, Size=S",
+    "Type=Single, Steps=Continuous, Labels=On, State=Default, Size=M",
+    "Type=Single, Steps=Continuous, Labels=On, State=Disabled, Size=S",
+    "Type=Single, Steps=Continuous, Labels=On, State=Disabled, Size=M",
+    "Type=Single, Steps=Continuous, Labels=On, State=Hover, Size=S",
+    "Type=Single, Steps=Continuous, Labels=On, State=Hover, Size=M",
+    "Type=Single, Steps=Continuous, Labels=On, State=Pressed, Size=S",
+    "Type=Single, Steps=Continuous, Labels=On, State=Pressed, Size=M",
+    "Type=Single, Steps=Continuous, Labels=Off, State=Default, Size=S",
+    "Type=Single, Steps=Continuous, Labels=Off, State=Default, Size=M",
+    "Type=Single, Steps=Continuous, Labels=Off, State=Disabled, Size=S",
+    "Type=Single, Steps=Continuous, Labels=Off, State=Disabled, Size=M",
+    "Type=Single, Steps=Continuous, Labels=Off, State=Hover, Size=S",
+    "Type=Single, Steps=Continuous, Labels=Off, State=Hover, Size=M",
+    "Type=Single, Steps=Continuous, Labels=Off, State=Pressed, Size=S",
+    "Type=Single, Steps=Continuous, Labels=Off, State=Pressed, Size=M",
+    "Type=Range, Steps=3, Labels=On, State=Default, Size=S",
+    "Type=Range, Steps=3, Labels=On, State=Default, Size=M",
+    "Type=Range, Steps=3, Labels=On, State=Disabled, Size=S",
+    "Type=Range, Steps=3, Labels=On, State=Disabled, Size=M",
+    "Type=Range, Steps=3, Labels=On, State=Hover, Size=S",
+    "Type=Range, Steps=3, Labels=On, State=Hover, Size=M",
+    "Type=Range, Steps=3, Labels=On, State=Pressed, Size=S",
+    "Type=Range, Steps=3, Labels=On, State=Pressed, Size=M",
+    "Type=Range, Steps=3, Labels=Off, State=Default, Size=S",
+    "Type=Range, Steps=3, Labels=Off, State=Default, Size=M",
+    "Type=Range, Steps=3, Labels=Off, State=Disabled, Size=S",
+    "Type=Range, Steps=3, Labels=Off, State=Disabled, Size=M",
+    "Type=Range, Steps=3, Labels=Off, State=Hover, Size=S",
+    "Type=Range, Steps=3, Labels=Off, State=Hover, Size=M",
+    "Type=Range, Steps=3, Labels=Off, State=Pressed, Size=S",
+    "Type=Range, Steps=3, Labels=Off, State=Pressed, Size=M",
+    "Type=Range, Steps=5, Labels=On, State=Default, Size=S",
+    "Type=Range, Steps=5, Labels=On, State=Default, Size=M",
+    "Type=Range, Steps=5, Labels=On, State=Disabled, Size=S",
+    "Type=Range, Steps=5, Labels=On, State=Disabled, Size=M",
+    "Type=Range, Steps=5, Labels=On, State=Hover, Size=S",
+    "Type=Range, Steps=5, Labels=On, State=Hover, Size=M",
+    "Type=Range, Steps=5, Labels=On, State=Pressed, Size=S",
+    "Type=Range, Steps=5, Labels=On, State=Pressed, Size=M",
+    "Type=Range, Steps=5, Labels=Off, State=Default, Size=S",
+    "Type=Range, Steps=5, Labels=Off, State=Default, Size=M",
+    "Type=Range, Steps=5, Labels=Off, State=Disabled, Size=S",
+    "Type=Range, Steps=5, Labels=Off, State=Disabled, Size=M",
+    "Type=Range, Steps=5, Labels=Off, State=Hover, Size=S",
+    "Type=Range, Steps=5, Labels=Off, State=Hover, Size=M",
+    "Type=Range, Steps=5, Labels=Off, State=Pressed, Size=S",
+    "Type=Range, Steps=5, Labels=Off, State=Pressed, Size=M",
+    "Type=Range, Steps=10, Labels=On, State=Default, Size=S",
+    "Type=Range, Steps=10, Labels=On, State=Default, Size=M",
+    "Type=Range, Steps=10, Labels=On, State=Disabled, Size=S",
+    "Type=Range, Steps=10, Labels=On, State=Disabled, Size=M",
+    "Type=Range, Steps=10, Labels=On, State=Hover, Size=S",
+    "Type=Range, Steps=10, Labels=On, State=Hover, Size=M",
+    "Type=Range, Steps=10, Labels=On, State=Pressed, Size=S",
+    "Type=Range, Steps=10, Labels=On, State=Pressed, Size=M",
+    "Type=Range, Steps=10, Labels=Off, State=Default, Size=S",
+    "Type=Range, Steps=10, Labels=Off, State=Default, Size=M",
+    "Type=Range, Steps=10, Labels=Off, State=Disabled, Size=S",
+    "Type=Range, Steps=10, Labels=Off, State=Disabled, Size=M",
+    "Type=Range, Steps=10, Labels=Off, State=Hover, Size=S",
+    "Type=Range, Steps=10, Labels=Off, State=Hover, Size=M",
+    "Type=Range, Steps=10, Labels=Off, State=Pressed, Size=S",
+    "Type=Range, Steps=10, Labels=Off, State=Pressed, Size=M",
+    "Type=Range, Steps=Continuous, Labels=On, State=Default, Size=S",
+    "Type=Range, Steps=Continuous, Labels=On, State=Default, Size=M",
+    "Type=Range, Steps=Continuous, Labels=On, State=Disabled, Size=S",
+    "Type=Range, Steps=Continuous, Labels=On, State=Disabled, Size=M",
+    "Type=Range, Steps=Continuous, Labels=On, State=Hover, Size=S",
+    "Type=Range, Steps=Continuous, Labels=On, State=Hover, Size=M",
+    "Type=Range, Steps=Continuous, Labels=On, State=Pressed, Size=S",
+    "Type=Range, Steps=Continuous, Labels=On, State=Pressed, Size=M"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Single",
+     "Steps": "Continuous"
+    },
+    {
+     "Type": "Range",
+     "Steps": "3"
+    },
+    {
+     "Type": "Range",
+     "Steps": "5"
+    },
+    {
+     "Type": "Range",
+     "Steps": "10"
+    },
+    {
+     "Type": "Range",
+     "Labels": "On"
+    },
+    {
+     "Steps": "Continuous",
+     "Labels": "On"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Single",
+     "Range"
+    ],
+    "default": "Single",
+    "figmaDefault": "Single"
+   },
+   {
+    "name": "Steps",
+    "values": [
+     "3",
+     "5",
+     "10",
+     "Continuous"
+    ],
+    "default": "3",
+    "figmaDefault": "3"
+   },
+   {
+    "name": "Labels",
+    "values": [
+     "On",
+     "Off"
+    ],
+    "default": "On",
+    "figmaDefault": "On"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Disabled",
+     "Hover",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   }
+  ],
+  "variants": 56,
+  "full": 128,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Плечо",
+    "boundIn": 56,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "x3",
+    "boundIn": 56,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "default": "Чем выше плечо, тем выше риск ликвидации",
+    "boundIn": 56,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show label",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 56,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show description",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 56,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Info icon",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 56,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 56,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Подпись — одна строка, «…» (FILL, `maxLines` 1); значение — в той же строке справа, одна строка, не усекается, по локали (разделители, единицы) (03.12)",
+  "Подписи шагов — число или одно слово, одна строка: длинные не помещаются под точкой шага",
+  "Описание — до 2 строк, дальше «…»",
+  "min ширины — `size/field/min`",
+  "RTL: шкала зеркалится (минимум справа), ←/→ следуют направлению; цифры не зеркалятся."
+ ],
+ "events": [],
+ "behavior": {
+  "items": [
+   "Ползунок следует за пальцем без задержки; при отпускании «примагничивается» к ближайшему шагу за `motion/duration/feedback`.",
+   "Хаптик `haptic/selection` на каждом шаге (App).",
+   "←/→ — шаг, Home / End — края шкалы."
+  ],
+  "motion": [
+   "Ползунок следует за пальцем без задержки; при отпускании «примагничивается» к ближайшему шагу за `motion/duration/feedback`."
+  ]
+ },
+ "a11y": [
+  "role=slider, aria-valuemin / max / now / valuetext; у Range два ползунка с именами «от» / «до»; ←/→ — шаг, Home / End — края."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/16",
+    "minw:size/field/min"
+   ],
+   "label row": [
+    "gap:space/8"
+   ],
+   "label": [
+    "gap:space/4"
+   ],
+   "label text": [
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "value": [
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "bg": [
+    "f:control/track",
+    "f:control/track-disabled",
+    "h:size/track/sm",
+    "r:radius/chip"
+   ],
+   "fill": [
+    "f:control/checked",
+    "f:control/knob-disabled",
+    "h:size/track/sm",
+    "r:radius/chip"
+   ],
+   "step": [
+    "f:control/knob-disabled",
+    "f:icon/on-accent",
+    "f:icon/tertiary",
+    "h:size/dot/sm",
+    "w:size/dot/sm"
+   ],
+   "thumb": [
+    "f:control/knob",
+    "f:control/knob-disabled",
+    "h:icon/size/2xs",
+    "s:control/checked",
+    "w:icon/size/2xs"
+   ],
+   "step label": [
+    "f:text/disabled",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "description": [
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "focus ring": [
+    "r:radius/chip",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · fine": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · coarse": [
+    "visible:touch/is-coarse"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed"
+   ],
+   "thumb · start": [
+    "f:control/knob",
+    "f:control/knob-disabled",
+    "h:icon/size/2xs",
+    "s:control/checked",
+    "w:icon/size/2xs"
+   ],
+   "thumb · end": [
+    "f:control/knob",
+    "f:control/knob-disabled",
+    "h:icon/size/2xs",
+    "s:control/checked",
+    "w:icon/size/2xs"
+   ]
+  },
+  "all": [
+   "border/focus-ring",
+   "border/width/focus-ring",
+   "control/checked",
+   "control/knob",
+   "control/knob-disabled",
+   "control/track",
+   "control/track-disabled",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/text",
+   "icon/on-accent",
+   "icon/size/2xs",
+   "icon/tertiary",
+   "radius/chip",
+   "size/dot/sm",
+   "size/field/min",
+   "size/track/sm",
+   "space/16",
+   "space/4",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "text/disabled",
+   "text/primary",
+   "text/secondary",
+   "text/tertiary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=160 size/field/min"
+  ],
+  "rawCount": 348,
+  "raw": [
+   "(root):w=343",
+   "track:h=18",
+   "thumb:sw=3",
+   "thumb:w=18",
+   "thumb:h=18",
+   "hit area · fine:w=24",
+   "hit area · fine:h=24",
+   "thumb · start:sw=3",
+   "thumb · end:sw=3",
+   "bg:r=2",
+   "fill:r=2"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 56
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Slider — борда · шаблон v3",
+   "id": "3123:6240",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1553,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Слайдер:",
+   "Движение:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Хаптик:",
+   "Поиск:",
+   "Legacy:",
+   "01.",
+   "Size (01."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Slider",
+  "vue": "DsSlider",
+  "flutter": "DsSlider",
+  "service": false,
+  "props": [
+   "`type`: single | range",
+   "`steps`: 3 | 5 | 10 | continuous",
+   "`labels`: boolean",
+   "`size`: s | m",
+   "`label`: string или слот",
+   "`value`: string или слот",
+   "`description`: string или слот",
+   "`showLabel`: boolean = true",
+   "`showDescription`: boolean = true",
+   "`infoIcon`: boolean = false",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Disabled",
+    "Hover",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "107:1423"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Slider",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "size",
+    "label",
+    "showLabel",
+    "info",
+    "value",
+    "defaultValue",
+    "onChange",
+    "min",
+    "max",
+    "step",
+    "steps",
+    "labels",
+    "format",
+    "valueText",
+    "description",
+    "disabled",
+    "startLabel",
+    "endLabel",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSlider",
+   "file": "packages/vue/src/DsSlider.vue",
+   "props": [
+    "type",
+    "size",
+    "label",
+    "showLabel",
+    "min",
+    "max",
+    "step",
+    "steps",
+    "labels",
+    "format",
+    "valueText",
+    "description",
+    "disabled",
+    "startLabel",
+    "endLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/Slider",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "DESC",
+    "text": "нет: Правила:"
+   },
+   {
+    "code": "MATRIX",
+    "text": "56 из 128"
+   },
+   {
+    "code": "AXES",
+    "text": "`Labels` — булева ось (On | Off)"
+   },
+   {
+    "code": "RAW",
+    "text": "`track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 4"
+   },
+   {
+    "code": "SERVICE",
+    "text": "нет безопасного поля"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "5 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base slider",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12)"
+   },
+   {
+    "source": "DS App",
+    "set": "amount slider",
+    "status": "кандидат",
+    "origin": "1:1 из legacy (01.12)"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-06",
+    "title": "Slider: labels по умолчанию true",
+    "axes": [
+     "Labels"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "base slider (var, with num, label, description, value in label, info icon) (DS Web)"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

@@ -1,0 +1,529 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "select-compact",
+ "name": "Select compact",
+ "version": "146b8c143126",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Select compact",
+  "figmaName": "Select compact · deprecated",
+  "figmaId": "75:1449",
+  "figmaType": "component-set",
+  "status": "deprecated",
+  "level": "molecule",
+  "page": "Select compact",
+  "pageId": "2093:1269",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Лежит на странице Select."
+  ]
+ },
+ "intent": {
+  "purpose": "Компактный селектор без лейбла: выбор монеты, сети, валюты внутри строки, карточки, шапки виджета («USDT ▾»). По нажатию открывает Menu, на Compact — Sheet.",
+  "when": "значение выбирается «на месте», рядом с суммой или заголовком.",
+  "whenNot": "поле формы с лейблом и ошибкой — Select.",
+  "choice": [
+   "State: Default — покой; Hover — указатель; Open — список открыт (шеврон вверх); Disabled — выбор недоступен (legacy Inactive); Pressed — нажатие.",
+   "Show leading: On — у значения есть монета или иконка; Off — только текст (сеть, валюта без знака).",
+   "Leading — слот: принимает Coin или Coin stack (перетащить компонент в слот); по умолчанию одна монета.",
+   "Высота `size/row/compact` (36), ширина — по содержимому, не больше `size/select-compact/max` (200).",
+   "Один в строке; список — Menu, на Compact — Sheet."
+  ],
+  "never": "лейбл и текст ошибки; два Select compact в одной строке; замена Select в форме.",
+  "limits": {
+   "figma": [
+    "maxw=200 size/select-compact/max"
+   ],
+   "text": [
+    "Длинный текст: одна строка, `text` усекается многоточием по max-width 122 (= 200 − отступы 8 + 8 − зазор 16 − шеврон 16 − монета 24 − зазор 6); шеврон всегда внутри подложки.",
+    "Текст 200 %: те же пределы — одна строка, «…» по max-width 122; высота остаётся 36.",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`.",
+    "Высота `size/row/compact` (36), ширина — по содержимому, не больше `size/select-compact/max` (200)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: подложка `action/secondary/default`, `radius/control-sm`, отступ `space/8`, зазор `space/16` между значением и шевроном; высота `size/row/compact`, max-width `size/select-compact/max`.",
+   "`value` (зазор `space/6`): слот `Leading` (атом Coin, `size/media/sm` 24) + `text` (`type/label/md`, `font-weight/medium`, `text/primary`; max-width 122) → шеврон 16.",
+   "`state layer` — `state/layer` × `state/hover` / `state/pressed`, `radius/control-sm`.",
+   "Служебные слои: `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`."
+  ],
+  "nested": {
+   "Avatar": 15,
+   "(icons)": 15,
+   "_Hit area": 30,
+   "_Safe margin": 15
+  },
+  "serviceLayers": {
+   "ring": 15,
+   "hitWeb": 15,
+   "hitApp": 15,
+   "safe": 15
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — подложка `action/secondary/default`.",
+   "Hover — слой `state/hover`; Pressed — слой `state/pressed`.",
+   "Open — подложка `action/secondary/default` (без `*-pressed`), шеврон вверх; держится, пока открыт список.",
+   "Disabled — подложка `action/disabled`, текст `text/disabled`, шеврон `icon/disabled`, монета погашена. Подложка по значению совпадает с Default (как у Button Secondary): Disabled отличают погашенные текст, шеврон и монета (стенд и решение 15.11).",
+   "Монета во всех состояниях совпадает с подписью (USDT — монета USDT).",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Open",
+   "Disabled",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 15,
+   "full": 15,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "M",
+     "S",
+     "L"
+    ],
+    "default": "S",
+    "figmaDefault": "S"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Open",
+     "Disabled",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 15,
+  "full": 15,
+  "props": [
+   {
+    "name": "Text",
+    "type": "text",
+    "default": "USDT",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show leading",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Leading",
+    "type": "slot",
+    "default": null,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 5,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 5,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 5,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Leading",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Длинный текст: одна строка, `text` усекается многоточием по max-width 122 (= 200 − отступы 8 + 8 − зазор 16 − шеврон 16 − монета 24 − зазор 6); шеврон всегда внутри подложки.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: одна строка, «…», шеврон внутри.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.",
+  "Текст 200 %: те же пределы — одна строка, «…» по max-width 122; высота остаётся 36."
+ ],
+ "events": [
+  "`click` — открывает Menu (Compact — Sheet).",
+  "`change` — выбрано другое значение; список закрывается.",
+  "Переключатель языка (RU / EN) — Select compact; не Button с переопределённой заливкой (аудит 26.11: Monitoring, WL)."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Open держится, пока открыт список; закрытие — выбор или Esc.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`button` с `aria-haspopup=\"listbox\"` и `aria-expanded`.",
+  "Доступное имя — что выбирается и текущее значение: «Монета: USDT».",
+  "Enter / Space / ↓ — открыть, ↑ / ↓ — выбор, Enter — подтвердить, Esc — закрыть."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:action/disabled",
+    "f:action/secondary/default",
+    "gap:space/16",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "maxw:size/select-compact/max",
+    "p:space/8",
+    "r:radius/control-sm"
+   ],
+   "value": [
+    "gap:space/6"
+   ],
+   "coin": [
+    "h:size/media/sm",
+    "w:size/media/sm"
+   ],
+   "text": [
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring-sm",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/control-sm"
+   ]
+  },
+  "all": [
+   "action/disabled",
+   "action/secondary/default",
+   "border/focus-ring",
+   "border/width/focus-ring",
+   "control/height/lg",
+   "control/height/md",
+   "control/height/sm",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/control-sm",
+   "radius/focus-ring-sm",
+   "size/media/sm",
+   "size/select-compact/max",
+   "space/16",
+   "space/6",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/disabled",
+   "text/primary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "maxw=200 size/select-compact/max"
+  ],
+  "rawCount": 30,
+  "raw": [
+   "hit area · web:w=114",
+   "hit area · web:h=40",
+   "hit area · web:h=32",
+   "hit area · web:h=48"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Avatar",
+    "count": 15
+   },
+   {
+    "name": "icons",
+    "count": 15
+   },
+   {
+    "name": "_Hit area",
+    "count": 30
+   },
+   {
+    "name": "_Safe margin",
+    "count": 15
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.",
+   "Список: Web — Menu, Compact — Sheet."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Select compact — борда · шаблон v3",
+   "id": "2350:1085",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 207,
+  "descriptionHeads": [
+   "DEPRECATED 26."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": false,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "SelectCompact",
+  "vue": "DsSelectCompact",
+  "flutter": "DsSelectCompact",
+  "service": false,
+  "props": [
+   "`size`: s | m | l",
+   "`text`: string или слот",
+   "`showLeading`: boolean = true",
+   "`leading`: string или слот",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Open",
+    "Disabled",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [
+    "Open"
+   ],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "deprecated",
+   "id": "75:1449"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "SelectCompact",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "text",
+    "label",
+    "options",
+    "value",
+    "defaultValue",
+    "onChange",
+    "open",
+    "defaultOpen",
+    "onOpenChange",
+    "leading",
+    "showLeading",
+    "disabled",
+    "menuSize",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSelectCompact",
+   "file": "packages/vue/src/DsSelectCompact.vue",
+   "props": [
+    "text",
+    "label",
+    "options",
+    "showLeading",
+    "disabled",
+    "menuSize"
+   ]
+  },
+  "claudeDs": {
+   "status": "deprecated",
+   "folder": "claude-ds/components/SelectCompact",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (text 122)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (text 122)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "not-captured",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `Selector small` (Type=Default | Inactive) → Select compact (State Default | Disabled); Hover, Open, Pressed — новые."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

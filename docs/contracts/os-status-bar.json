@@ -1,0 +1,186 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "os-status-bar",
+ "name": "OS status bar",
+ "version": "55b48f05a3bb",
+ "revised": "2026-12-07",
+ "kind": "platform",
+ "identity": {
+  "name": "OS status bar",
+  "figmaName": "OS status bar",
+  "figmaId": "2644:498",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "platform",
+  "page": "Платформа",
+  "pageId": "2590:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": null,
+  "when": null,
+  "whenNot": null,
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "Status Bar - iPhone": 1,
+   "Building Blocks/status-bar": 1
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 2,
+   "full": 2,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Platform",
+    "values": [
+     "iOS",
+     "Android"
+    ],
+    "default": "iOS",
+    "figmaDefault": "iOS"
+   }
+  ],
+  "variants": 2,
+  "full": 2,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {},
+  "all": [],
+  "minmax": [],
+  "rawCount": 2,
+  "raw": [
+   "(root):w=375"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Status Bar - iPhone",
+    "count": 1
+   },
+   {
+    "name": "Building Blocks/status-bar",
+    "count": 1
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Status screen · Fullscreen",
+   "Status screen · Fullscreen · Details"
+  ]
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": null,
+  "descriptionLength": 434,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": null,
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "2644:498"
+  },
+  "react": {
+   "status": "not-applicable"
+  },
+  "vue": {
+   "status": "not-applicable"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": []
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "docs/when-figma.json"
+ ]
+}

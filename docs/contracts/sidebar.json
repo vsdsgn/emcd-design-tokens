@@ -1,0 +1,713 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "sidebar",
+ "name": "Sidebar",
+ "version": "c18ca2d1ff4f",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Sidebar",
+  "figmaName": "Sidebar",
+  "figmaId": "66:370",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Navigation",
+  "pageId": "366:3392",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Navigation», организм. Слоты Header (логотип), Nav (Nav item), Footer (настройки, профиль); промо-карточка — вложенный Promo card (свойство Promo). Служебных слоёв у корня нет."
+  ]
+ },
+ "intent": {
+  "purpose": "Сайдбар: основная навигация Web на Expanded и шире. Плавающая панель L1 на `bg/base` с отступом 12 (как в продуктах).",
+  "when": "основная навигация Web (Web App, Monitoring, WL): Expanded и шире — Collapsed=Off, Medium — рейка Collapsed=On; мобильный веб — Layout=Fullscreen по бургеру из Top bar (Layout / Compact Kind=Mobile web · Menu, patterns §1.2).",
+  "whenNot": "App — Tab bar; подразделы экрана — Tabs; Tab bar на мобильном вебе нет (patterns §1.2).",
+  "choice": [
+   "Collapsed: Off (240) — Large+ по умолчанию; On (72) — Medium или по кнопке «свернуть», подписи пунктов — в Tooltip.",
+   "Все Nav item в сайдбаре — в одном значении Collapsed с корнем; Selected — ровно один пункт.",
+   "Promo: On — промо-карточка (Promo card) в развёрнутом сайдбаре; при Collapsed=On промо нет.",
+   "Header — `brand` (логотип продукта / бренда, WL подставляет свой; справа язык — Button Tertiary XS (19.11, по экрану Figma — нейтральная)) и `cta` — Button Primary S на всю ширину («Подключить оборудование»); Footer — настройки и `account` (переключатель профиля). По актуальному сайдбару майнинга из DS Web (17.11); баланс и кнопки CHW — не наши.",
+   "Порядок (16.11, по продукту Web App): Header → Nav → Promo card → Footer; промо стоит над профилем, Nav занимает оставшуюся высоту.",
+   "Зазор пунктов Nav — `space/2` (17.11, по макету сайдбара)."
+  ],
+  "never": "сайдбар на Compact; развёрнутые и свёрнутые пункты в одном сайдбаре; два выбранных пункта; сайдбар на подложке L1–L3 (он сам — L1 на `bg/base`).",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Пункты — по правилу Nav item: подпись одна строка, многоточие; бейдж пункта — одна строка ≤ `size/badge/max`, «…» (03.12); имя аккаунта и «Профиль» — одна строка, «…»; баланс — одна строка, не усекается (сокращение — как в Top bar); промо — по правилу Promo card (заголовок до 2 строк, описание до 3)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек, отступ `space/12`, зазор `space/8`, `radius/container`; ширина `size/sidebar/expanded` / `collapsed` (240 / 72), высота 800 — числом (образец).",
+   "Поверхность: Expressive — `material/regular/fill` + `material/regular/blur`, кромка `edge/hairline`; Base — непрозрачная поверхность без блюра.",
+   "Header (вертикальный, зазор `space/12`, отступ снизу `space/12`): `brand` — ряд высотой 48 (`logo (placeholder)` — `font/family/display`, `type/heading/lg`, `font-weight/bold`, `text/primary`; `language` — Button Tertiary XS), `cta` — Button Primary S.",
+   "`promo` — Promo card Size=S с картинкой (Show media = On): `surface/level-1`, `radius/container`, отступ `space/16`, обводка `border/subtle`.",
+   "Nav (зазор `space/4`): Nav item (`size/row/compact`, `radius/control`); `divider` — линия `border/subtle` между группами.",
+   "Footer (зазор `space/4`): Nav item настроек и `account` — ряд (заливка `surface/level-2`, `radius/control`, отступ и зазор `space/8`): Avatar M, имя (`type/label/md`, `text/primary`, усечение), ссылка «Профиль» (`type/label/sm`, `text/accent`), шеврон вниз; при Collapsed=On — только Avatar."
+  ],
+  "nested": {
+   "logo/Brand logo": 4,
+   "Button": 2,
+   "Nav item": 21,
+   "Promo card": 3,
+   "_List row": 2,
+   "_Sidebar avatar trigger": 1,
+   "Icon button": 1,
+   "(icons)": 6,
+   "_Sidebar nav item": 12
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Контейнер: своих состояний нет; Hover / Pressed / Selected / Focus — у вложенных Nav item и Promo card",
+  "items": [
+   "Collapsed=Off — иконка + подпись, промо-карточка, Badge Content=Number справа.",
+   "Collapsed=On — только иконки 36 × 36, Badge Content=Number поверх иконки, логотип — монограмма; подпись — в Tooltip справа.",
+   "Selected пункта — подложка и полоса слева (Nav item).",
+   "Пункты Layout=Full — служебный набор `_Sidebar nav item` (State Default / Hover / Pressed, Selected, тон бейджа), триггер аккаунта — `_Sidebar avatar trigger` (State Default / Hover / Pressed): их состояния — на странице Navigation, у этих наборов."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": false,
+   "variants": 4,
+   "full": 6,
+   "allowed": [
+    "Collapsed=Off, Layout=Full",
+    "Collapsed=Off, Layout=Fullscreen",
+    "Collapsed=Off, Layout=Sidebar",
+    "Collapsed=On, Layout=Sidebar"
+   ],
+   "forbidden": [
+    "Collapsed=On, Layout=Fullscreen",
+    "Collapsed=On, Layout=Full"
+   ],
+   "forbiddenPairs": [
+    {
+     "Collapsed": "On",
+     "Layout": "Fullscreen"
+    },
+    {
+     "Collapsed": "On",
+     "Layout": "Full"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Collapsed",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "On"
+   },
+   {
+    "name": "Layout",
+    "values": [
+     "Sidebar",
+     "Fullscreen",
+     "Full"
+    ],
+    "default": "Sidebar",
+    "figmaDefault": "Sidebar"
+   }
+  ],
+  "variants": 4,
+  "full": 6,
+  "props": [
+   {
+    "name": "Header",
+    "type": "slot",
+    "default": null,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Nav",
+    "type": "slot",
+    "default": null,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Footer",
+    "type": "slot",
+    "default": null,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Promo",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Header, Nav, Footer — слоты; Promo — по умолчанию On (привязано к Collapsed=Off).",
+   "Текстовых свойств нет: тексты — во вложенных Nav item и Promo card."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Header",
+   "type": "slot"
+  },
+  {
+   "name": "Nav",
+   "type": "slot"
+  },
+  {
+   "name": "Footer",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Пункты — по правилу Nav item: подпись одна строка, многоточие; бейдж пункта — одна строка ≤ `size/badge/max`, «…» (03.12); имя аккаунта и «Профиль» — одна строка, «…»; баланс — одна строка, не усекается (сокращение — как в Top bar); промо — по правилу Promo card (заголовок до 2 строк, описание до 3).",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.",
+  "Языки (de, ar, hi, th, ja, kk): подписи пунктов и действия промо — одна строка, «…» (03.12), полный текст — в Tooltip у Collapsed. Подпись действия промо — 1–2 слова. Иконка выбранного пункта — `icon/accent` в обоих Collapsed (переопределение в экземпляре снято 15.11).",
+  "Текст 200 %: те же пределы — подписи пунктов, имя аккаунта и действие промо одна строка «…» (полный текст — Tooltip); Nav на Fill с клипом (в коде — прокрутка), Header и Footer на месте (исправлено 2026-11-15).",
+  "Promo card: подпись действия — 1–2 слова; длинная подпись в узком сайдбаре (215) режется."
+ ],
+ "events": [
+  "`click` по Nav item → переход в раздел.",
+  "`click` по кнопке «свернуть» → Collapsed Off ↔ On.",
+  "`click` по промо → действие Promo card."
+ ],
+ "behavior": {
+  "items": [
+   "Высота — на всю высоту окна; не помещается — Nav прокручивается внутри, Header и Footer на месте.",
+   "Collapsed=On: подпись пункта — в Tooltip при наведении / фокусе.",
+   "Expressive: `material/regular`; свечение и кромка у активного пункта (`decor/light`)."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`nav` с `aria-label` «Основная навигация»; текущий пункт — `aria-current=\"page\"`.",
+  "Кнопка «свернуть» — `aria-expanded`.",
+  "Collapsed=On: доступное имя пункта — подпись (не только Tooltip).",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Nav item."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "effects:material/regular/blur",
+    "f:material/regular/fill",
+    "gap:space/8",
+    "p:space/12",
+    "r:radius/container",
+    "s:edge/hairline",
+    "sw:border/width/default",
+    "w:size/sidebar/collapsed",
+    "w:size/sidebar/expanded"
+   ],
+   "Header": [
+    "gap:space/12",
+    "p:space/12",
+    "p:space/20"
+   ],
+   "brand": [
+    "p:space/12",
+    "p:space/4"
+   ],
+   "logo": [
+    "gap:space/12"
+   ],
+   "language": [
+    "f:action/secondary/default",
+    "f:surface/level-2",
+    "gap:space/2",
+    "h:control/height/xs",
+    "p:space/10",
+    "p:space/4",
+    "r:radius/control-xs"
+   ],
+   "Nav": [
+    "gap:space/2"
+   ],
+   "Nav item": [
+    "f:action/secondary/default",
+    "gap:space/12",
+    "gap:space/8",
+    "h:control/height/md",
+    "p:space/6",
+    "p:space/8",
+    "r:radius/control",
+    "w:size/row/compact"
+   ],
+   "divider": [
+    "p:space/6",
+    "p:space/8"
+   ],
+   "line": [
+    "f:border/subtle",
+    "h:border/width/default"
+   ],
+   "promo": [
+    "f:surface/level-1",
+    "gap:space/8",
+    "p:surface/padding/md",
+    "r:radius/container",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "Footer": [
+    "gap:space/12",
+    "gap:space/4",
+    "p:space/16",
+    "p:space/8"
+   ],
+   "account": [
+    "f:surface/level-2",
+    "gap:space/12",
+    "p:space/8",
+    "r:radius/control"
+   ],
+   "close": [
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ],
+   "Navbar wrapper": [
+    "f:surface/level-1",
+    "p:space/12",
+    "r:radius/container",
+    "s:edge/hairline",
+    "sw:border/width/default"
+   ],
+   "platform": [
+    "f:surface/level-2",
+    "p:space/4",
+    "p:space/6",
+    "r:radius/control-xs"
+   ],
+   "RU": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size"
+   ],
+   "Balance": [
+    "gap:space/4",
+    "p:space/12",
+    "p:space/20",
+    "p:space/24"
+   ],
+   "Баланс": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size"
+   ],
+   "Value": [
+    "gap:space/4"
+   ],
+   "$": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/md/size"
+   ],
+   "123 456": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "lineHeight:type/display/md/line-height"
+   ],
+   ".78": [
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/md/size"
+   ],
+   "Скрыть баланс": [
+    "f:text/accent",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size"
+   ],
+   "Hotkeys": [
+    "gap:space/16",
+    "p:space/12",
+    "p:space/20",
+    "p:space/24"
+   ],
+   "Circle button": [
+    "f:surface/level-2",
+    "r:radius/full"
+   ],
+   "Primary navigation": [
+    "gap:space/4",
+    "p:space/10"
+   ],
+   "Divider": [
+    "p:space/16"
+   ],
+   "Rectangle": [
+    "f:surface/level-3"
+   ],
+   "Secondary navigation": [
+    "gap:space/4",
+    "p:space/10"
+   ],
+   "Account": [
+    "f:surface/level-2",
+    "gap:space/4",
+    "p:space/8",
+    "r:radius/control"
+   ],
+   "icon": [
+    "p:space/4"
+   ],
+   "Text": [
+    "p:space/6",
+    "p:space/8"
+   ],
+   "Alexandrewang": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "lineHeight:type/label/lg/line-height"
+   ],
+   "Профиль": [
+    "f:text/accent",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size"
+   ]
+  },
+  "all": [
+   "action/secondary/default",
+   "border/subtle",
+   "border/width/default",
+   "control/height/md",
+   "control/height/xs",
+   "edge/hairline",
+   "font/family/display",
+   "font/family/text",
+   "material/regular/blur",
+   "material/regular/fill",
+   "radius/container",
+   "radius/control",
+   "radius/control-xs",
+   "radius/full",
+   "size/row/compact",
+   "size/sidebar/collapsed",
+   "size/sidebar/expanded",
+   "space/10",
+   "space/12",
+   "space/16",
+   "space/2",
+   "space/20",
+   "space/24",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/level-1",
+   "surface/level-2",
+   "surface/level-3",
+   "surface/padding/md",
+   "text/accent",
+   "text/primary",
+   "text/tertiary",
+   "type/display/md/line-height",
+   "type/display/md/size",
+   "type/heading/md/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 10,
+  "raw": [
+   "(root):h=800",
+   "(root):w=375",
+   "(root):h=812",
+   "actions:gap=8",
+   "(root):h=1030",
+   "Header:p=18",
+   "language:p=3"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "logo/Brand logo",
+    "count": 4
+   },
+   {
+    "name": "Button",
+    "count": 2
+   },
+   {
+    "name": "Nav item",
+    "count": 21
+   },
+   {
+    "name": "Promo card",
+    "count": 3
+   },
+   {
+    "name": "_List row",
+    "count": 2
+   },
+   {
+    "name": "_Sidebar avatar trigger",
+    "count": 1
+   },
+   {
+    "name": "Icon button",
+    "count": 1
+   },
+   {
+    "name": "icons",
+    "count": 6
+   },
+   {
+    "name": "_Sidebar nav item",
+    "count": 12
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Только Web: Expanded и шире — Collapsed=Off, Medium — Collapsed=On.",
+   "Compact (App, мобильный веб) — Tab bar."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Sidebar — борда · шаблон v3",
+   "id": "2895:5011",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 2699,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Сайдбар:",
+   "Слоты:",
+   "Правила:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Expressive:",
+   "Поиск:",
+   "Legacy:",
+   "Expressive (привязано):"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Sidebar",
+  "vue": "DsSidebar",
+  "flutter": "DsSidebar",
+  "service": false,
+  "props": [
+   "`collapsed`: boolean",
+   "`layout`: sidebar | fullscreen | full",
+   "`header`: string или слот",
+   "`nav`: string или слот",
+   "`footer`: string или слот",
+   "`promo`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Layout=Full (код 02.12): `layout=\"full\"` — `SidebarFull`: панель 250 / 238, шапка (`showPlatform` / `onPlatform` — чип платформы, `logo`, `language` / `onLanguage`), `balance` { label, currency, value, cents, hideLabel, onHide }, `hotkeys` [{ icon, label, onClick }] — круглые кнопки 40, `items` и `secondaryItems` → `SidebarNavItem` (служебный `_Sidebar nav item`: `label`, `icon` — `nav-*`, `selected`, `lock`, `badge`, `badgeTone` neutral | accent, `href` / `onClick`), `promo` (узел), `account` { name, link, onClick }. Layout=Fullscreen в коде пока нет."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "66:370"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Sidebar",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "layout",
+    "showPlatform",
+    "onPlatform",
+    "platformLabel",
+    "balance",
+    "hotkeys",
+    "secondaryItems",
+    "collapsed",
+    "onCollapsedChange",
+    "header",
+    "logo",
+    "language",
+    "onLanguage",
+    "cta",
+    "nav",
+    "items",
+    "promo",
+    "footer",
+    "account",
+    "label",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSidebar",
+   "file": "packages/vue/src/DsSidebar.vue",
+   "props": [
+    "layout",
+    "platformLabel",
+    "showPlatform",
+    "balance",
+    "hotkeys",
+    "secondaryItems",
+    "collapsible",
+    "collapseLabel",
+    "expandLabel",
+    "logo",
+    "language",
+    "items",
+    "promo",
+    "account",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Sidebar",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "высота 800 корня — числом (образец)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; набор только Web — iOS / Android-ячейки для формы; Expressive не снят; RTL на стенде не зеркалится; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "высота 800 корня — числом (образец)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; набор только Web — iOS / Android-ячейки для формы; Expressive не снят; RTL на стенде не зеркалится; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `sidebar / default` → Sidebar (Collapsed Off | On, слоты Header / Nav / Footer); `Sidebar banner` → Promo card в Sidebar (свойство Promo)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "widget Sidebar (sidebar / default | usa | banner | group header | footer | item)",
+    "status": "частично",
+    "origin": "1:1 реплика legacy (30.11)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

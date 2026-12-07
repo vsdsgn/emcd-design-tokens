@@ -1,0 +1,538 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "top-bar",
+ "name": "Top bar",
+ "version": "a345354da2ac",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Top bar",
+  "figmaName": "Top bar",
+  "figmaId": "2312:35",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Top bar",
+  "pageId": "2312:2",
+  "platforms": [
+   "iOS",
+   "Android",
+   "Mobile web"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Top bar», конструкция (`docs/patterns.md`, разделы 0.2, 1.4, 1.5). Вложены Logo (Mobile web · Root), Icon button M («Меню», «+», «Назад», действие) и Select compact (App · Root: аккаунт, монета с Coin stack). Platform App — 19.11, Level Inner — 20.11 (Publish 21.11). Beta 21.11 по репо: Status в описании набора в Figma меняется отдельно."
+  ]
+ },
+ "intent": {
+  "purpose": "Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота 56, подложка `surface/level-0`.",
+  "when": "корневые экраны мобильного веба и App (над Tabs M раздела или листом Card L1); вложенные экраны (Калькулятор, детали, вывод) — Level=Inner.",
+  "whenNot": "Web — Sidebar + Page header (глобального Top bar на Web нет, `docs/patterns.md` 0); заголовок раздела с действиями и табами — Page header Compact под Top bar; модальный поток — шапка Sheet.",
+  "choice": [
+   "Platform: Mobile web — мобильный веб пула; App — приложение (iOS / Android). Размеры одинаковые: высота 56, поля `space/8` / `space/16`.",
+   "Level: Root — корневой экран раздела; Inner — вложенный экран, куда пришли из раздела.",
+   "Mobile web · Root: слот Logo (по умолчанию Brand logo · Brand=EMCD, Type=Mark, 24) → аккаунт (имя + шеврон) → баланс (Show balance, копейки `text/tertiary`) → Icon button Link M «Меню» в конце; зазор `space/12`.",
+   "App · Root: Select compact аккаунта (без leading) в начале → в конце Select compact монеты (leading — Coin stack) и Icon button Tertiary M «+» («Подключить»); без логотипа, баланса и меню; зазор `space/8`.",
+   "Inner (обе Platform): Icon button Link M «Назад» (`chevron-left`) → Title по центру (Label/LG Medium, одна строка) → место 40 под одно действие; зазор `space/8`.",
+   "Show action (Inner): Off по умолчанию; On — одно действие экрана, Icon button Link M. Место 40 справа остаётся и при Off — заголовок всегда по центру.",
+   "Show balance (Mobile web · Root): On по умолчанию."
+  ],
+  "never": "Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; заголовок в две строки; логотип, баланс или «Меню» на App; «Назад» на корневом экране.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.",
+    "Баланс не переносится, цифры табличные (`tabular-nums`); копейки — отдельным текстом Cents."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — ряд, выравнивание по центру, отступы `space/8` (верх / низ) / `space/16` (бока), зазор `space/12` (Mobile web · Root) / `space/8` (App, Inner), подложка `surface/level-0`; ширина 375 и высота 56 — числом (образец).",
+   "Слот `Logo` (Mobile web · Root) — Logo EMCD Mono 24.",
+   "`account` — Mobile web: кнопка-текст, `account name` (`type/label/lg`, Medium, `text/primary`) + шеврон 16, зазор `space/4`; App: Select compact (`size/row/compact`, `action/secondary/default`, `radius/control-sm`, max-width `size/select-compact/max`, отступ `space/8`).",
+   "`balance` — сумма `type/label/lg`, `text/primary` + `cents` (`text/tertiary`) + шеврон, зазор `space/4`.",
+   "`menu` — Icon button Link M (`control/height/md`, `radius/control`), прижат к концу.",
+   "`end` (App · Root, зазор `space/8`): `coin` — Select compact с Coin stack (те же токены, что у `account` App); `add` — Icon button Tertiary M (`action/secondary/default`, `control/height/md`, `radius/control`).",
+   "`back` — Icon button Link M (`control/height/md`, `radius/control`).",
+   "`title` — `type/label/lg`, Medium, `text/primary`, по центру, занимает остаток ширины.",
+   "`action` — место `control/height/md` (40) под Icon button Link M (Show action)."
+  ],
+  "nested": {
+   "logo/Brand logo": 1,
+   "_Top bar trigger": 2,
+   "Icon button": 6,
+   "Button": 2
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны вложенные Icon button, Select compact и кнопки аккаунта / баланса (Mobile web · Root)",
+  "items": [
+   "Оси State нет: Hover / Pressed / Focus / Disabled — у вложенных Icon button и Select compact.",
+   "Аккаунт и баланс Mobile web — текстовые кнопки: кольцо фокуса у текста, подложки нет."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Platform",
+    "values": [
+     "Mobile web",
+     "App"
+    ],
+    "default": "Mobile web",
+    "figmaDefault": "Mobile web"
+   },
+   {
+    "name": "Level",
+    "values": [
+     "Root",
+     "Inner"
+    ],
+    "default": "Root",
+    "figmaDefault": "Root"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Logo",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show balance",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Калькулятор",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show action",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Mobile web · Root: Logo — слот; Account, Balance, Cents — текст; Show balance — по умолчанию On.",
+   "Inner: Title — текст; Show action — по умолчанию Off. App · Root: текстовых свойств нет — подписи во вложенных Select compact."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Logo",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.",
+  "Баланс не переносится, цифры табличные (`tabular-nums`); копейки — отдельным текстом Cents.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. «Назад» (`chevron-left`) отражается."
+ ],
+ "events": [
+  "React: `onBack` (Inner), `onAccount`, `onBalance`, `onMenu` (Mobile web), `onAccountChange` / `onCoinChange` (со списком) или `onAccount` / `onCoin` (свой Sheet), `onAdd` (App).",
+  "Vue: события `back`, `account`, `balance`, `menu`, `coin`, `add`."
+ ],
+ "behavior": {
+  "items": [
+   "Статична. Список аккаунтов / монет — Menu listbox Select compact (`accountOptions` / `coinOptions`) или свой Sheet экрана.",
+   "«Назад» возвращает на предыдущий экран; навигацию делает экран."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Корень — `header`; Inner: Title — `h1`.",
+  "Icon button с именами: «Назад», «Меню», «Подключить» (`backLabel`, `menuLabel`, `addLabel`).",
+  "Баланс озвучивается одной фразой («Баланс $123 456.78»); Select compact — «Аккаунт: …», «Монета: …»; логотип — «EMCD».",
+  "Кнопки аккаунта и баланса: зона нажатия по высоте ≥ `touch/min`.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Icon button и Select compact."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-0",
+    "gap:space/12",
+    "gap:space/8",
+    "h:size/top-bar/height",
+    "p:space/16",
+    "p:space/8"
+   ],
+   "account": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/md",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "balance": [
+    "gap:space/4"
+   ],
+   "menu": [
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ],
+   "end": [
+    "gap:space/8",
+    "h:control/height/md",
+    "w:control/height/md"
+   ],
+   "coin": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/md",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "add": [
+    "f:action/secondary/default",
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ],
+   "back": [
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height"
+   ],
+   "action": [
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ]
+  },
+  "all": [
+   "action/secondary/default",
+   "control/height/md",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/control",
+   "size/button/min",
+   "size/top-bar/height",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/level-0",
+   "text/primary",
+   "type/label/lg/line-height",
+   "type/label/lg/size"
+  ],
+  "minmax": [],
+  "rawCount": 4,
+  "raw": [
+   "(root):w=375"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "logo/Brand logo",
+    "count": 1
+   },
+   {
+    "name": "_Top bar trigger",
+    "count": 2
+   },
+   {
+    "name": "Icon button",
+    "count": 6
+   },
+   {
+    "name": "Button",
+    "count": 2
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Только Compact: App (iOS, Android) и мобильный веб. Web — Sidebar + Page header.",
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Top bar — борда · шаблон v3",
+   "id": "2820:1043",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 2229,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Под ней —",
+   "Platform:",
+   "Правила:",
+   "Поиск:",
+   "Level (20.",
+   "Когда использовать:",
+   "Когда нет:",
+   "A11y:",
+   "Beta (21.",
+   "Mobile web:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "TopBar",
+  "vue": "DsTopBar",
+  "flutter": "DsTopBar",
+  "service": false,
+  "props": [
+   "`platform`: mobile-web | app",
+   "`level`: root | inner",
+   "`logo`: string или слот",
+   "`showBalance`: boolean = true",
+   "`title`: string или слот",
+   "`showAction`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "`platform`: mobile-web (по умолчанию) | app; `level`: root (по умолчанию) | inner.",
+   "Inner: `title`, `onBack`, `backLabel` (по умолчанию «Назад»), `action` — слот одного действия (Show action в Figma = наличие `action`).",
+   "Mobile web: `logo` (по умолчанию знак EMCD, 24), `account`, `balance`, `cents`, `showBalance`, `onMenu`, `menuLabel` (по умолчанию «Меню»).",
+   "App: `account` + `accountOptions` / `accountValue` / `onAccountChange`; `coin` + `coins` (тикеры Coin stack, по умолчанию `[coin]`) + `coinOptions` / `coinValue` / `onCoinChange`; `onAdd`, `addLabel` (по умолчанию «Подключить»)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "2312:35"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "TopBar",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "platform",
+    "level",
+    "title",
+    "onBack",
+    "backLabel",
+    "action",
+    "logo",
+    "account",
+    "onAccount",
+    "accountOptions",
+    "accountValue",
+    "onAccountChange",
+    "coin",
+    "coins",
+    "coinOptions",
+    "coinValue",
+    "onCoinChange",
+    "onCoin",
+    "onAdd",
+    "addLabel",
+    "addIcon",
+    "balance",
+    "cents",
+    "showBalance",
+    "onBalance",
+    "onMenu",
+    "menuLabel",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTopBar",
+   "file": "packages/vue/src/DsTopBar.vue",
+   "props": [
+    "platform",
+    "level",
+    "title",
+    "backLabel",
+    "logo",
+    "account",
+    "balance",
+    "cents",
+    "showBalance",
+    "menuLabel",
+    "accountOptions",
+    "coin",
+    "coins",
+    "coinOptions",
+    "addLabel",
+    "addIcon"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/TopBar",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не прогонялся: перевод в beta 21.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "variablesCheck": "не прогонялся (ширина 375 и высота 56 корня — числом, образец)",
+  "auditParity": "не прогонялся: перевод в beta 21.11 по репо",
+  "notChecked": "стенд (Light / Dark × бренды × платформы, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS, демо майнинга App и мобильный веб), манифеста кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 21.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "not-run",
+    "evidence": "не прогонялся (ширина 375 и высота 56 корня — числом, образец)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 21.11 по репо"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "стенд (Light / Dark × бренды × платформы, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS, демо майнинга App и мобильный веб), манифеста кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Мобильный веб пула: шапка с логотипом, аккаунтом ▾, балансом ▾ и бургером (52 в проде) → Top bar Mobile web · Root (56).",
+   "DS App шапка (`navigation bar`, ≈44 в проде: аккаунт ▾, монета ▾, настройки) → Top bar App · Root; «назад» + заголовок на вложенных экранах (и `Page header` Compact вместо него) → Top bar Level=Inner."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "navigation header / desktop | mobile adaptive",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "navigation bar | logo-app-emcd",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Figma: Status в описании набора → beta; добавить разделы «Когда использовать:» и «A11y:» (draft-audit DESC).",
+  "Плагины audit / variables-check / audit-parity и стенд.",
+  "Mobile web · Root держит «Меню», а решение 16.11 — бургер мобильного веба → Tab bar (`docs/patterns.md`): сверить, остаётся ли «Меню».",
+  "Show balance = Off: случай применения не описан.",
+  "RTL: отражение `chevron-left` в коде не проверено."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

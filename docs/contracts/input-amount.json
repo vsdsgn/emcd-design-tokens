@@ -1,0 +1,654 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "input-amount",
+ "name": "Input amount",
+ "version": "18d0c171fd01",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Input amount",
+  "figmaName": "Input amount",
+  "figmaId": "106:1358",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Input amount",
+  "pageId": "353:1785",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (Select compact). Ошибка — рамка `control/border/error` и сообщение снизу.",
+  "when": "суммы вывода и перевода с монетой и «Макс».",
+  "whenNot": "обычное число — Input.",
+  "choice": [
+   "State: Default — суммы нет, плейсхолдер (`text/tertiary`); Hover — указатель над полем; Focus — идёт ввод; Filled — сумма введена (`text/primary`); Error — сумма не прошла проверку (рамка, красное описание и сообщение снизу); Disabled — ввод недоступен; Skeleton — данные грузятся. Как у семьи полей: Filled — значение State, не ось (7 вариантов).",
+   "«Макс» подставляет доступную сумму с учётом комиссии.",
+   "Сумма — Numeric в коде, разделители тысяч пробелом; ввод десятичных — по точности монеты."
+  ],
+  "never": null,
+  "limits": {
+   "figma": [
+    "minw=160 size/field/min"
+   ],
+   "text": [
+    "Длинный текст: подпись — одна строка ≤ 180, многоточие; Balance — одна строка до 160 с многоточием, «Макс» не сжимается; Value и Description — одна строка с многоточием (15.11).",
+    "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись ≤ 180 и Balance ≤ 160 в одну строку, «…». RTL: цифры суммы и тикер не зеркалятся.",
+    "Текст 200 %: сумма, описание и Select compact помещаются; подпись усекается; Message в Error — до 2 строк (`maxLines` 2), дальше «…» (03.12).",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: подложка `control/surface/default`, рамка `control/border/*`, `radius/control`, отступы `space/20`, зазор `space/16`; min-width `size/field/min` (160).",
+   "`header` (`space/12`): `label` (`label text` + иконка info, Info icon) и `balance` (`balance value` + `max` — вложенный Button Type=Link Size=S «Макс»; Show balance — оба вместе).",
+   "`input row`: `amount` (`value` — `type/heading/lg`, `font/family/display`; под ним `description` — `type/label/sm`) и `currency` — Select compact (Show currency).",
+   "`message` — текст ошибки (`text/danger`), виден в State=Error.",
+   "Служебные слои: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`."
+  ],
+  "nested": {
+   "(icons)": 7,
+   "Button": 14,
+   "_Hit area": 14,
+   "_Safe margin": 7
+  },
+  "serviceLayers": {
+   "ring": 7,
+   "hitWeb": 7,
+   "hitApp": 7,
+   "safe": 7
+  }
+ },
+ "states": {
+  "group": "Поле: Hover — слой `state/layer` × `state/hover`, обводка остаётся `control/border/default`; Pressed нет; Focus — `control/border/focus` + кольцо; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — рамка `control/border/default`, сумма цветом плейсхолдера; Filled — та же рамка, сумма основным цветом.",
+   "Focus — рамка `control/border/focus`.",
+   "Error — рамка `control/border/error` толщиной `border/width/default`, как у семьи полей (было 2 px, исправлено 15.11); описание красным (`text/danger`), снизу сообщение; поле выше на строку.",
+   "Disabled — заливка `control/surface/disabled`, рамка `control/border/disabled`; подпись, баланс, «Макс», сумма и описание — `text/disabled`, иконка info — `icon/disabled`, Select compact — в Disabled.",
+   "Hover — слой `state/layer` × `state/hover` поверх поля.",
+   "Skeleton — плашка `skeleton/base` вместо поля.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Focus",
+   "Error",
+   "Disabled",
+   "Hover",
+   "Skeleton",
+   "Filled"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 7,
+   "full": 7,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Focus",
+     "Error",
+     "Disabled",
+     "Hover",
+     "Skeleton",
+     "Filled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 7,
+  "full": 7,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Пополняю",
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "1 250.00",
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "default": "От 1000 USDT",
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Balance",
+    "type": "text",
+    "default": "0.40004192",
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Info icon",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show balance",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Message",
+    "type": "text",
+    "default": "Недостаточно средств на балансе",
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show currency",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 7,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 7,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 7,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Info focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Label — что делает сумма («Пополняю»); Value — число с разделителем тысяч пробелом; Description — лимит («От 1000 USDT»); Balance — доступная сумма; Message — причина ошибки («Недостаточно средств на балансе»).",
+  "Длинный текст: подпись — одна строка ≤ 180, многоточие; Balance — одна строка до 160 с многоточием, «Макс» не сжимается; Value и Description — одна строка с многоточием (15.11).",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись ≤ 180 и Balance ≤ 160 в одну строку, «…». RTL: цифры суммы и тикер не зеркалятся.",
+  "Текст 200 %: сумма, описание и Select compact помещаются; подпись усекается; Message в Error — до 2 строк (`maxLines` 2), дальше «…» (03.12)."
+ ],
+ "events": [
+  "`input` / `change` — ввод суммы; `focus` / `blur`.",
+  "`click` по «Макс» — подставляет доступную сумму с учётом комиссии.",
+  "Выбор монеты — события вложенного Select compact."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Проверка суммы — State=Error: рамка, красное описание, сообщение снизу.",
+   "Хаптик: `haptic/error` при ошибке суммы.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "Label связан с полем; описание и ошибка — `aria-describedby`; ошибка различается не только цветом — текстом.",
+  "«Макс» — кнопка с `aria-label` «Подставить максимальную сумму»."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:control/surface/default",
+    "f:control/surface/disabled",
+    "f:skeleton/base",
+    "gap:space/16",
+    "minw:size/field/min",
+    "p:surface/padding/md",
+    "r:radius/control",
+    "s:control/border/default",
+    "s:control/border/disabled",
+    "s:control/border/error",
+    "s:control/border/focus",
+    "sw:border/width/default"
+   ],
+   "header": [
+    "gap:space/12"
+   ],
+   "label": [
+    "gap:space/4"
+   ],
+   "label text": [
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "info": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring",
+    "r:radius/full",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "balance": [
+    "gap:space/8"
+   ],
+   "balance value": [
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "max": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "input row": [
+    "gap:space/8"
+   ],
+   "amount": [
+    "gap:space/4"
+   ],
+   "value": [
+    "f:text/disabled",
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "description": [
+    "f:text/danger",
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "currency": [
+    "f:action/disabled",
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/md",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "message": [
+    "f:text/danger",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "r:radius/control"
+   ]
+  },
+  "all": [
+   "action/disabled",
+   "action/secondary/default",
+   "border/focus-ring",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/border/default",
+   "control/border/disabled",
+   "control/border/error",
+   "control/border/focus",
+   "control/height/md",
+   "control/safe-margin",
+   "control/surface/default",
+   "control/surface/disabled",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/sm",
+   "radius/control",
+   "radius/focus-ring",
+   "radius/full",
+   "radius/xs",
+   "size/button/min",
+   "size/field/min",
+   "skeleton/base",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "status/danger/solid",
+   "status/success/solid",
+   "surface/padding/md",
+   "text/danger",
+   "text/disabled",
+   "text/primary",
+   "text/secondary",
+   "text/tertiary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=160 size/field/min"
+  ],
+  "rawCount": 23,
+  "raw": [
+   "(root):w=395",
+   "hit area · web:w=395",
+   "hit area · web:h=110",
+   "hit area · web:h=142",
+   "header:o=0",
+   "input row:o=0",
+   "hit area · web:h=108"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 7
+   },
+   {
+    "name": "Button",
+    "count": 14
+   },
+   {
+    "name": "_Hit area",
+    "count": 14
+   },
+   {
+    "name": "_Safe margin",
+    "count": 7
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Input amount — борда · шаблон v3",
+   "id": "3123:2590",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1388,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Хаптик:",
+   "Поиск:",
+   "Legacy:",
+   "State:",
+   "Info focus ring —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "InputAmount",
+  "vue": "DsInputAmount",
+  "flutter": "DsInputAmount",
+  "service": false,
+  "props": [
+   "`label`: string или слот",
+   "`value`: string или слот",
+   "`description`: string или слот",
+   "`balance`: string или слот",
+   "`infoIcon`: boolean = false",
+   "`showBalance`: boolean = true",
+   "`message`: string или слот",
+   "`showCurrency`: boolean = true",
+   "`infoFocusRing`: boolean = false",
+   "`error`: boolean",
+   "`disabled`: boolean",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Focus",
+    "Error",
+    "Disabled",
+    "Hover",
+    "Skeleton",
+    "Filled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover"
+   ],
+   "inner": [
+    "Filled"
+   ],
+   "props": [
+    "`error`",
+    "`disabled`",
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "106:1358"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (label text 180)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (label text 180)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web widget `Input amount` (Info icon, Input message, State Default / Error / Focus, Filled) → Input amount: Info icon, Message, State Default | Focus | Error, Filled → State=Filled; Disabled, Hover и Skeleton — новые; кнопка Max → Button Type=Link Size=S; Show balance, Show currency — новые свойства; `Selector small` → Select compact.",
+   "MAJOR 2026-11-15: ось Filled удалена → State=Filled (было 11 вариантов, стало 7); на `_Field base` не пересажен — паттерн-исключение семьи полей (другая анатомия).",
+   "DS App `input amount` + `amount slider` → Input amount; слайдер суммы (DS Web `base slider`) не переносим: набора Slider в библиотеке нет."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "widget Input amount",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "input amount",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "input amount · summ | input amount action",
+    "status": "слит",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

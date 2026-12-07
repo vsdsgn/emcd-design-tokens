@@ -1,0 +1,588 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "table-header-cell",
+ "name": "Table header cell",
+ "version": "32de6841f73d",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Table header cell",
+  "figmaName": "Table header cell",
+  "figmaId": "62:67",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Table header cell",
+  "pageId": "2093:1270",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Часть Table (страница «Table», молекула). Вне таблицы не используется."
+  ]
+ },
+ "intent": {
+  "purpose": "Заголовок колонки таблицы; у сортируемой колонки — кнопка сортировки со стрелкой.",
+  "when": "заголовок колонки таблицы (ряд над строками Table row).",
+  "whenNot": "заголовок блока или карточки — текстовый стиль Heading; вне таблицы не используется.",
+  "choice": [
+   "Select all (22.11): Checkbox перед подписью — только в первой колонке таблицы с выбором строк; Off / Indeterminate (выбрана часть) / On (все строки страницы); строки выбираются Checkbox первой ячейкой, выбранная — Table row Selected=On; при выборе — Bulk action bar.",
+   "Sortable (18.11, по продукту): у сортируемой колонки в Sort=None — иконка `icon/sort` (`text/tertiary`) перед подписью; Descending — `icon/sort-line-down`, Ascending — `icon/sort-line-up` (`text/primary`); Sortable = Off — колонка без сортировки, без иконки",
+   "Align: Start — текст, даты, статусы; End — числа и суммы (заголовок у конца строки, стрелка перед текстом). Start / End — логические стороны, в RTL зеркалятся.",
+   "Sort: None — колонка не отсортирована или не сортируется (`text/tertiary`); Ascending / Descending — активная сортировка (`text/primary` + стрелка).",
+   "Клик по сортируемому заголовку: None → Descending → Ascending.",
+   "Show filter — у колонки есть фильтр (иконка перед подписью, у End — перед стрелкой); Show info — у заголовка есть пояснение (иконка после подписи).",
+   "Ширина — по колонке.",
+   "Подпись — `type/label/md` (14, 16.11 — по продукту Web App «Воркеры»; было `type/label/lg` 16); несортированная колонка — `text/tertiary`, отсортированная — `text/primary`.",
+   "Align=Start (17.11, по продукту): стрелка сортировки перед подписью, как в Web App «Воркеры»."
+  ],
+  "never": "активная сортировка без стрелки; Align End для текстовых колонок; заголовок вне таблицы.",
+  "limits": {
+   "figma": [
+    "minw=80 size/table-cell/min"
+   ],
+   "text": [
+    "Длинный текст: одна строка, усечение многоточием по ширине колонки (в коде — `min-width: 0` + `text-overflow: ellipsis`; в Figma у Align=Start подпись по содержимому — длинную сокращать в макете); полный текст — в `title` / тултипе.",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: высота `size/table/header`, отступы `space/12`, зазор `space/4`, min-width `size/table-cell/min`, ширина — по колонке.",
+   "`label` — Align=Start: по содержимому, стрелка сортировки сразу после подписи (16.11, по продукту); Align=End: Fill с выравниванием к концу; `type/label/md/*`, `font-weight/medium`; стрелка сортировки, иконки фильтра и info (Show filter / Show info).",
+   "Служебные: `state layer` (`state/layer` × `state/hover` / `state/pressed`), `focus ring` (внутри ячейки), зоны `hit area · web` / `· app`, `safe area · outer`; `skeleton` (`skeleton/base`, `radius/chip`)."
+  ],
+  "nested": {
+   "Checkbox": 20,
+   "(icons)": 36
+  },
+  "serviceLayers": {
+   "ring": 20,
+   "hitWeb": 20,
+   "hitApp": 20,
+   "safe": 20
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`; Skeleton — загрузка",
+  "items": [
+   "Skeleton — полоса вместо текста, только при Sort=None (Start / End), отсюда 20 из 24.",
+   "Default — покой; Hover — слой `state/hover`; Pressed — `state/pressed`; Hover и фокус — только у сортируемого заголовка.",
+   "Disabled нет: несортируемая колонка — Sort=None без Hover.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо — внутри ячейки, без смещения (исключение, `docs/exceptions.md`)."
+  ],
+  "axis": [
+   "Skeleton",
+   "Default",
+   "Hover",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 20,
+   "full": 24,
+   "allowed": [
+    "Align=End, Sort=Ascending, State=Default",
+    "Align=End, Sort=Ascending, State=Hover",
+    "Align=End, Sort=Ascending, State=Pressed",
+    "Align=End, Sort=Descending, State=Default",
+    "Align=End, Sort=Descending, State=Hover",
+    "Align=End, Sort=Descending, State=Pressed",
+    "Align=End, Sort=None, State=Default",
+    "Align=End, Sort=None, State=Hover",
+    "Align=End, Sort=None, State=Pressed",
+    "Align=End, Sort=None, State=Skeleton",
+    "Align=Start, Sort=Ascending, State=Default",
+    "Align=Start, Sort=Ascending, State=Hover",
+    "Align=Start, Sort=Ascending, State=Pressed",
+    "Align=Start, Sort=Descending, State=Default",
+    "Align=Start, Sort=Descending, State=Hover",
+    "Align=Start, Sort=Descending, State=Pressed",
+    "Align=Start, Sort=None, State=Default",
+    "Align=Start, Sort=None, State=Hover",
+    "Align=Start, Sort=None, State=Pressed",
+    "Align=Start, Sort=None, State=Skeleton"
+   ],
+   "forbidden": [
+    "Align=Start, Sort=Ascending, State=Skeleton",
+    "Align=Start, Sort=Descending, State=Skeleton",
+    "Align=End, Sort=Ascending, State=Skeleton",
+    "Align=End, Sort=Descending, State=Skeleton"
+   ],
+   "forbiddenPairs": [
+    {
+     "Sort": "Ascending",
+     "State": "Skeleton"
+    },
+    {
+     "Sort": "Descending",
+     "State": "Skeleton"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Align",
+    "values": [
+     "Start",
+     "End"
+    ],
+    "default": "Start",
+    "figmaDefault": "Start"
+   },
+   {
+    "name": "Sort",
+    "values": [
+     "None",
+     "Ascending",
+     "Descending"
+    ],
+    "default": "None",
+    "figmaDefault": "None"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Skeleton",
+     "Default",
+     "Hover",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 20,
+  "full": 24,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Сумма",
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show info",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 18,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Select all",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring · info",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 18,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Label — текст заголовка (по умолчанию «Сумма»); Focus ring, Show hit area, Safe margin — служебные; Show filter, Show info — нет у Skeleton."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Длинный текст: одна строка, усечение многоточием по ширине колонки (в коде — `min-width: 0` + `text-overflow: ellipsis`; в Figma у Align=Start подпись по содержимому — длинную сокращать в макете); полный текст — в `title` / тултипе.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — одна строка, «…» по ширине колонки.",
+  "Текст 200 %: те же пределы — подпись одна строка, «…» по ширине колонки; полный текст — `title` / тултип.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет."
+ ],
+ "events": [
+  "`click` по сортируемому заголовку — смена Sort (None → Descending → Ascending)."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`th scope=\"col\"` с `aria-sort`; сортировка — кнопка внутри `th`.",
+  "Клавиатура: Tab — по сортируемым заголовкам, Enter / Space — сменить сортировку."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/4",
+    "h:size/row/min",
+    "minw:size/table-cell/min",
+    "p:space/12"
+   ],
+   "select all": [
+    "maxw:size/field/max"
+   ],
+   "sort": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "label": [
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "focus ring": [
+    "r:radius/sm",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "info icon": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed"
+   ],
+   "skeleton": [
+    "f:skeleton/base",
+    "r:radius/chip"
+   ]
+  },
+  "all": [
+   "border/focus-ring",
+   "border/width/focus-ring",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/sm",
+   "radius/chip",
+   "radius/sm",
+   "size/field/max",
+   "size/row/min",
+   "size/table-cell/min",
+   "skeleton/base",
+   "space/12",
+   "space/4",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/primary",
+   "text/tertiary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=80 size/table-cell/min"
+  ],
+  "rawCount": 60,
+  "raw": [
+   "(root):w=160",
+   "hit area · web:w=160",
+   "hit area · web:h=40"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Checkbox",
+    "count": 20
+   },
+   {
+    "name": "icons",
+    "count": 36
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Table header cell — борда · шаблон v3",
+   "id": "2297:1737",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1972,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Правила:",
+   "Длинный текст:",
+   "A11y:",
+   "Часть Table.",
+   "Поиск:",
+   "Legacy:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Матрица:",
+   "Иконки:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "TableHeaderCell",
+  "vue": "DsTableHeaderCell",
+  "flutter": "DsTableHeaderCell",
+  "service": false,
+  "props": [
+   "`align`: start | end",
+   "`sort`: none | ascending | descending",
+   "`label`: string или слот",
+   "`showInfo`: boolean = false",
+   "`selectAll`: boolean = false",
+   "`focusRingInfo`: boolean = false",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Skeleton",
+    "Default",
+    "Hover",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "Сортировка (01.12): иконка — только у активной колонки (`sort` descending | ascending → `sort-line-down` / `sort-line-up`); у `none` — без иконки, клик по подписи сортирует. `selectAll` + `selectStatus` (off | on | indeterminate) + `onSelectAll` — Checkbox перед подписью; `showInfo` — «i» отдельной кнопкой после подписи (своя остановка Tab, `onInfo` / Vue `info` — открыть Tooltip, `infoLabel` — имя). `showFilter` — устарело (фильтр — в шапке блока)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "62:67"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "TableHeaderCell",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "align",
+    "sort",
+    "defaultSort",
+    "onSort",
+    "sortable",
+    "label",
+    "showFilter",
+    "showInfo",
+    "infoLabel",
+    "onInfo",
+    "selectAll",
+    "selectStatus",
+    "onSelectAll",
+    "selectLabel",
+    "skeleton",
+    "width",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTableHeaderCell",
+   "file": "packages/vue/src/DsTableHeaderCell.vue",
+   "props": [
+    "align",
+    "sort",
+    "sortable",
+    "label",
+    "showFilter",
+    "showInfo",
+    "infoLabel",
+    "selectAll",
+    "selectStatus",
+    "selectLabel",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/TableHeaderCell",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; усечение подписи после правки стендом не перепроверено; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; усечение подписи после правки стендом не перепроверено; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `.table` / column title → Table header cell (Align, Sort, State; Show filter, Show info)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "table",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

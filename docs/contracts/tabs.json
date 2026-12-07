@@ -1,0 +1,454 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "tabs",
+ "name": "Tabs",
+ "version": "3444fad7d604",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Tabs",
+  "figmaName": "Tabs",
+  "figmaId": "45:250",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Tabs",
+  "pageId": "355:33524",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Бар табов: переключение между разделами одного контекста. Внутри — экземпляры Tab, первый выбран; снизу разделитель `border/subtle` на всю ширину контейнера.",
+  "when": "2–6 разделов одного контекста.",
+  "whenNot": "фильтры — Chip / Segmented (исключение — статусы в списке воркеров на Web: Tabs с Badge Content=Number, patterns §7.3); основная навигация — Nav item / Tab bar; больше 6 разделов — пересобрать навигацию.",
+  "choice": [
+   "Ширина (20.11): Compact (мобильный веб, App) — вкладки делят ширину поровну (Tab — Fill; в коде `fill`), если все помещаются без прокрутки; не помещаются (6 разделов майнинга на 375) — по содержимому с прокруткой. Web (Large+) — всегда по содержимому.",
+   "Size — по месту: S — мини-табы внутри виджета или карточки; M (зазор 16) — App и мобильный веб; L (зазор 24) — Web, разделы внутри страницы; Page — табы-заголовок страницы (до 2026-11-17 — XL). В одном баре один размер. Умолчание набора — M (BUILD-RULES, 03.12); L на Web выбирают явно — это рекомендация сценария, не второе умолчание.",
+   "Tab 3 – Tab 6: число вкладок 2–6, включать по порядку.",
+   "Выбрана одна вкладка; в макете — первая.",
+   "Бар растягивается на ширину секции; не помещается — горизонтальный скролл, вкладки в один ряд (как в продуктах). В Figma (04.12) у бара Clip content + Overflow Horizontal: на Compact (343) лишние вкладки уходят за край; в коде `overflow-x: auto`, без переноса."
+  ],
+  "never": "перенос вкладок на вторую строку; табы как фильтр.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст: подпись вкладки — одна строка, многоточие по max-width 240 (Tab); бар — один ряд, лишнее уходит в скролл.",
+    "Текст 200 %: те же пределы — подпись вкладки одна строка, «…» по max-width 240 (полный текст — `title` / Tooltip); бар — один ряд, лишнее в скролл; Badge (Content=Number) — число не усекается.",
+    "Size — по месту: S — мини-табы внутри виджета или карточки; M (зазор 16) — App и мобильный веб; L (зазор 24) — Web, разделы внутри страницы; Page — табы-заголовок страницы (до 2026-11-17 — XL). В одном баре один размер. Умолчание набора — M (BUILD-RULES, 03.12); L на Web выбирают явно — это рекомендация сценария, не второе умолчание."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: ряд вкладок, зазор `space/16` – `space/32` по Size, разделитель снизу `border/subtle`.",
+   "`tab 1` … `tab 6` — экземпляры Tab (высота `control/height/sm` / `lg` / `xl` / `2xl`, зазор `space/6` / `space/8`); у выбранной — индикатор `border/accent`.",
+   "Подпись, счётчик и иконка открыты у вложенных Tab; у набора — только Tab 3 – Tab 6."
+  ],
+  "nested": {
+   "Tab": 24
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "наследует Tab: навигация — индикатор `border/accent`, Hover / Pressed — слой состояния и цвет текста",
+  "items": [
+   "Оси State у набора нет: Default, Hover, Pressed, Disabled × Selected Off | On и Skeleton — у вложенных Tab.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо — у вложенного Tab."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L",
+     "Page"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Tab 3",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Tab 4",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Tab 5",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Tab 6",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Tab 3 и Tab 4 включены по умолчанию (4 вкладки), Tab 5 и Tab 6 — выключены. Подпись, счётчик и иконка — у вложенных Tab."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Длинный текст: подпись вкладки — одна строка, многоточие по max-width 240 (Tab); бар — один ряд, лишнее уходит в скролл.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись вкладки одна строка, «…».",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Порядок табов и направление скролла зеркалятся.",
+  "Текст 200 %: те же пределы — подпись вкладки одна строка, «…» по max-width 240 (полный текст — `title` / Tooltip); бар — один ряд, лишнее в скролл; Badge (Content=Number) — число не усекается."
+ ],
+ "events": [
+  "`change` / `update:modelValue` — выбрана другая вкладка."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Смена выбранного: индикатор переезжает.",
+   "Бар скроллится по горизонтали; выбранная вкладка при открытии прокручивается в зону видимости.",
+   "Хаптик `haptic/selection` (App).",
+   "Зоны нажатия — у вложенных Tab."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`role=\"tablist\"`, вкладки — `role=\"tab\"` с `aria-selected`, панель — `role=\"tabpanel\"`.",
+  "← / → перемещают фокус между вкладками, Tab уходит в панель.",
+  "Выбранная вкладка видна без прокрутки."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/16",
+    "gap:space/20",
+    "gap:space/24",
+    "gap:space/32",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "tab 1": [
+    "gap:space/6",
+    "gap:space/8",
+    "h:control/height/2xl",
+    "h:control/height/lg",
+    "h:control/height/sm",
+    "h:control/height/xl"
+   ],
+   "tab 2": [
+    "gap:space/6",
+    "gap:space/8",
+    "h:control/height/2xl",
+    "h:control/height/lg",
+    "h:control/height/sm",
+    "h:control/height/xl"
+   ],
+   "tab 3": [
+    "gap:space/6",
+    "gap:space/8",
+    "h:control/height/2xl",
+    "h:control/height/lg",
+    "h:control/height/sm",
+    "h:control/height/xl"
+   ],
+   "tab 4": [
+    "gap:space/6",
+    "gap:space/8",
+    "h:control/height/2xl",
+    "h:control/height/lg",
+    "h:control/height/sm",
+    "h:control/height/xl"
+   ],
+   "tab 5": [
+    "gap:space/6",
+    "gap:space/8",
+    "h:control/height/2xl",
+    "h:control/height/lg",
+    "h:control/height/sm",
+    "h:control/height/xl"
+   ],
+   "tab 6": [
+    "gap:space/6",
+    "gap:space/8",
+    "h:control/height/2xl",
+    "h:control/height/lg",
+    "h:control/height/sm",
+    "h:control/height/xl"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "control/height/2xl",
+   "control/height/lg",
+   "control/height/sm",
+   "control/height/xl",
+   "space/16",
+   "space/20",
+   "space/24",
+   "space/32",
+   "space/6",
+   "space/8"
+  ],
+  "minmax": [],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Tab",
+    "count": 24
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Dropdown panel",
+   "Page header"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет.",
+   "Размер по умолчанию — M (набор, React / Vue). Рекомендуемый по сценарию: App и Mobile web — M; Web (разделы внутри страницы) — L, задаётся явно."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Tabs — борда · шаблон v3",
+   "id": "2915:13752",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1692,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Бар табов.",
+   "Правила:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Хаптик:",
+   "Поиск:",
+   "Legacy:",
+   "A11y:",
+   "Ширина (20.",
+   "Прокрутка (04."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Tabs",
+  "vue": "DsTabs",
+  "flutter": "DsTabs",
+  "service": false,
+  "props": [
+   "`size`: s | m | l | page",
+   "`tab3`: boolean = true",
+   "`tab4`: boolean = true",
+   "`tab5`: boolean = false",
+   "`tab6`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "45:250"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Tabs",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "fill",
+    "items",
+    "label",
+    "children"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTabs",
+   "file": "packages/vue/src/DsTabs.vue",
+   "props": [
+    "size",
+    "fill",
+    "items",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Tabs",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; рост Counter при 200 % повторно не проверен; код — HTML/CSS",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; рост Counter при 200 % повторно не проверен; код — HTML/CSS"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `tabs`, `base tabbar` → Tabs (Size; число вкладок — Tab 3 – Tab 6); подпись, счётчик, иконка — у вложенных Tab."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base tab item | base tabbar",
+    "status": "перенесён",
+    "origin": "1:1 реплика legacy (30.11)"
+   },
+   {
+    "source": "DS App",
+    "set": "tabs / fill | fix",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "tabs",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

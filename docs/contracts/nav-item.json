@@ -1,0 +1,577 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "nav-item",
+ "name": "Nav item",
+ "version": "0ac4eff86d93",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Nav item",
+  "figmaName": "Nav item",
+  "figmaId": "65:82",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Nav item",
+  "pageId": "1012:23",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Пункт основной навигации в сайдбаре Web: иконка и подпись; в свёрнутом сайдбаре — только иконка.",
+  "when": "пункт основной навигации в Sidebar: Web (Expanded и шире; на Medium — рейка) и меню мобильного веба (Sidebar Layout=Fullscreen).",
+  "whenNot": "переключение внутри страницы — Tabs; App — Tab bar item (Tab bar только в App, patterns §1.2).",
+  "choice": [
+   "Подпись — `type/label/lg` (16, 18.11, по продукту: иконка не крупнее подписи); иконка 24 (19.11, по экрану Figma: подпись с x 66 = поле 6 + иконка 24 + зазор 12). В коде и в наборе Figma — одна иконка 24 во всех состояниях и при Collapsed=On.",
+   "Collapsed: Off — развёрнутый сайдбар (иконка + подпись); On — свёрнутый (только иконка, подпись — в Tooltip справа). Все пункты сайдбара — в одном значении.",
+   "Selected=On — текущий раздел, ровно один на сайдбар; у выбранного есть Hover / Pressed.",
+   "Icon · swap — обязательна, одна стилистика (Icons). Label — одно-два слова.",
+   "Counter (Badge Content=Number) — только для того, что требует действия (Danger), не для количества.",
+   "5–8 пунктов верхнего уровня.",
+   "Badge (16.11): метка справа от подписи — акция, условие, «Новое» («0% Комиссия», «14% APY»); Badge S, тон и текст — у вложенного экземпляра; только Collapsed=Off. Число — Counter, не Badge; Badge и Counter вместе не включаем.",
+   "Зазор иконка → подпись `space/12` (17.11, по продукту Web App: подпись с x 66); шаг пунктов 38 (36 + `space/2`)."
+  ],
+  "never": "пункт без иконки; два выбранных пункта; Badge Content=Number как счётчик количества; развёрнутые и свёрнутые пункты в одном сайдбаре.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Label — одно-два слова. Длинный текст: одна строка, усечение многоточием; ширина пункта от текста не меняется (218); полный текст — Tooltip.",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — одна строка, «…»; у ar зазор у многоточия задаёт код (RTL ниже).",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: высота `size/row/compact` (36), радиус `radius/control-sm` (36 → 10, 22.11), отступы `space/6`, зазор `space/12`; `icon` 24 × 24 (`icon/size/lg`) → `label` (`type/label/lg`, `font-weight/medium`) → `counter` (вложенный Counter, `status/danger/solid`).",
+   "Collapsed=On: корень `size/row/compact` × `size/row/compact`, подписи нет, `counter` — в правом верхнем углу поверх иконки.",
+   "Selected=On: плашка `action/secondary/default` (нейтральная, без тинта бренда) + `indicator` слева — `border/accent`, 2 × 20 (`size/tab-indicator/sm` × `icon/size/md`).",
+   "`accent glow` — свечение за иконкой у Selected (`light/accent/color`, блюр `light/accent/blur`), только в Expressive (`decor/light`).",
+   "Служебные: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`."
+  ],
+  "nested": {
+   "(icons)": 12,
+   "Badge": 18
+  },
+  "serviceLayers": {
+   "ring": 12,
+   "hitWeb": 12,
+   "hitApp": 12,
+   "safe": 12
+  }
+ },
+ "states": {
+  "group": "Навигация: выбранное — нейтральная плашка + индикатор `border/accent`; Hover / Pressed — слой `state/layer` × `state/hover` / `state/pressed`; Disabled нет",
+  "items": [
+   "Default — без подложки, подпись `text/primary`, иконка `icon/tertiary` (16.11, по продукту Web App: подписи белые, иконки приглушённые); Hover / Pressed — слой состояния.",
+   "Selected=On — плашка `action/secondary/default`, индикатор `border/accent` слева, подпись `text/primary`; Hover / Pressed выбранного — слой состояния поверх плашки.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 12,
+   "full": 12,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Collapsed",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "Selected",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 12,
+  "full": 12,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Дашборд",
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon · swap",
+    "type": "instance-swap",
+    "default": "icon/dots-grid",
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Counter",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 12,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 12,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 12,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Badge",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon · swap",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Label — одно-два слова. Длинный текст: одна строка, усечение многоточием; ширина пункта от текста не меняется (218); полный текст — Tooltip.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — одна строка, «…»; у ar зазор у многоточия задаёт код (RTL ниже).",
+  "RTL: иконка и подпись меняются местами, Badge (Counter) уходит к левому краю; Tooltip свёрнутого пункта — слева.",
+  "Текст 200 %: те же пределы — подпись одна строка, «…» (полный текст — Tooltip); плашка остаётся 36; Badge (Content=Number) — число не усекается.",
+  "RTL: зазор `space/12` между иконкой и подписью — через `gap`, не `margin-left` (в коде — логические свойства); стенд направление не переключает (2026-11-16)."
+ ],
+ "events": [
+  "`click` — переход в раздел (в коде это ссылка)."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Collapsed=On: подпись — в Tooltip справа.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`nav` → `a`; текущий пункт — `aria-current=\"page\"`.",
+  "Collapsed=On: `aria-label` = подпись.",
+  "Tab — фокус, Enter — переход."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:action/secondary/default",
+    "gap:space/12",
+    "gap:space/8",
+    "h:control/height/md",
+    "p:space/6",
+    "r:radius/control",
+    "w:size/row/compact"
+   ],
+   "icon": [
+    "h:icon/size/nav",
+    "w:icon/size/nav"
+   ],
+   "label": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "Badge": [
+    "f:status/neutral/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "counter": [
+    "f:action/danger/default",
+    "maxw:size/counter/max",
+    "minh:size/counter-height/sm",
+    "minw:size/counter-height/sm",
+    "p:space/2xs",
+    "r:radius/full"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring-sm",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/control"
+   ],
+   "indicator": [
+    "f:border/accent",
+    "h:icon/size/md",
+    "r:radius/full",
+    "w:size/tab-indicator/sm"
+   ],
+   "accent glow": [
+    "effects:light/accent/blur",
+    "f:light/accent/color",
+    "visible:decor/light"
+   ]
+  },
+  "all": [
+   "action/danger/default",
+   "action/secondary/default",
+   "border/accent",
+   "border/focus-ring",
+   "border/subtle",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/height/md",
+   "control/safe-margin",
+   "decor/light",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/md",
+   "icon/size/nav",
+   "light/accent/blur",
+   "light/accent/color",
+   "radius/control",
+   "radius/control-xs",
+   "radius/focus-ring-sm",
+   "radius/full",
+   "size/badge-height/sm",
+   "size/badge/max",
+   "size/counter-height/sm",
+   "size/counter/max",
+   "size/row/compact",
+   "size/tab-indicator/sm",
+   "space/12",
+   "space/2xs",
+   "space/4",
+   "space/6",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/neutral/subtle",
+   "status/success/solid",
+   "text/primary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 30,
+  "raw": [
+   "(root):w=218",
+   "hit area · web:w=218",
+   "hit area · web:h=40",
+   "hit area · web:w=36"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 12
+   },
+   {
+    "name": "Badge",
+    "count": 18
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Sidebar"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Только Web, сайдбар на Large+; в App и на Compact — Tab bar item.",
+   "Hover — только с указателем."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Nav item — борда · шаблон v3",
+   "id": "2818:53692",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 1618,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Правила:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Expressive:",
+   "Поиск:",
+   "Legacy:",
+   "Expressive (привязано):",
+   "Badge (16.",
+   "Подпись 14 (Label/MD, 26."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "NavItem",
+  "vue": "DsNavItem",
+  "flutter": "DsNavItem",
+  "service": false,
+  "props": [
+   "`collapsed`: boolean",
+   "`selected`: boolean",
+   "`label`: string или слот",
+   "`counter`: boolean = false",
+   "`badge`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "65:82"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "NavItem",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "label",
+    "icon",
+    "href",
+    "selected",
+    "collapsed",
+    "counter",
+    "badge",
+    "badgeLabel",
+    "badgeTone",
+    "disabled",
+    "onClick",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsNavItem",
+   "file": "packages/vue/src/DsNavItem.vue",
+   "props": [
+    "label",
+    "icon",
+    "href",
+    "selected",
+    "collapsed",
+    "counter",
+    "badge",
+    "badgeLabel",
+    "badgeTone",
+    "disabled"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/NavItem",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; Expressive (свечение) не проверен; Selected по модели «Навигация» (14.11) стендом не перепроверен; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; Expressive (свечение) не проверен; Selected по модели «Навигация» (14.11) стендом не перепроверен; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `Navbar в sidebar / default` → Nav item: Collapsed Off | On, Selected Off | On, State Default | Hover | Pressed, Counter. Опора — Web App: выбранный пункт — нейтральная плашка + индикатор слева."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "widget Sidebar (sidebar / default | usa | banner | group header | footer | item)",
+    "status": "частично",
+    "origin": "1:1 реплика legacy (30.11)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

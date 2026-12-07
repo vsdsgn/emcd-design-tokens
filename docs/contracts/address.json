@@ -1,0 +1,398 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "address",
+ "name": "Address",
+ "version": "f52964922108",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Address",
+  "figmaName": "Address",
+  "figmaId": "171:126",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Address",
+  "pageId": "364:4435",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Адрес кошелька или хэш с копированием и QR: подпись, строка с адресом и двумя кнопками, статус «Адрес скопирован».",
+  "when": "адрес кошелька или хеш транзакции с копированием: реквизиты пополнения, детали операции, строка кошелька.",
+  "whenNot": "ввод адреса — Input с проверкой сети; ссылка (реферальная, Watcher link) — Input Read-only с копированием; ID, IP и другой короткий текст — Icon button copy рядом (patterns §6.7).",
+  "choice": [
+   "Format: Short — в строках и таблицах (первые 6 и последние 6 символов, между ними «•••» с тонкими шпациями: «bc1q8c ••• x7k2pa»); Full — адрес TRC20 и везде, где адрес сверяют или вводят вручную: целиком, моноширинным, до 3 строк по символам (адрес — данные, не подпись).",
+   "State: Default — обычный вид; Copied — 2 с после нажатия «Копировать».",
+   "Копирование — всегда; QR — только для адресов пополнения (открывает Address QR); в остальных местах Show QR = Off (свойство с 2026-11-16)."
+  ],
+  "never": "перевод адреса или смена регистра; Short там, где адрес сверяют или вводят вручную; адрес без копирования.",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Адрес не переводится и не меняет регистр. Short — всегда 6 + «•••» + 6; полный адрес — по копированию и в тултипе. Full — адрес целиком, перенос по символам, до 3 строк (`maxLines` 3): на min-ширине `size/card/min` 280 вмещается адрес до 69 знаков (bech32 — 62); статус «Адрес скопирован» — одна строка, «…» (03.12).",
+    "Подпись — монета и сеть («Адрес BTC», «Адрес USDT · TRC20»). Длинный текст: `label` — одна строка, многоточие.",
+    "Текст 200 %: те же пределы — подпись и статус одна строка «…», Short — 6 + «•••» + 6, Full — до 3 строк; полный адрес — копированием и в тултипе; кнопки не меняют размер (`control/height/sm`).",
+    "Format: Short — в строках и таблицах (первые 6 и последние 6 символов, между ними «•••» с тонкими шпациями: «bc1q8c ••• x7k2pa»); Full — адрес TRC20 и везде, где адрес сверяют или вводят вручную: целиком, моноширинным, до 3 строк по символам (адрес — данные, не подпись)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек (`space/6`), ширина 360 числом: `label` (`text/secondary`, `type/body/sm`; в Copied — `status`) → `row`.",
+   "`row` — плашка `surface/next` (на уровень выше подложки, 15.11), `radius/control`, отступы `space/12` / `space/6` / `space/4`, зазор `space/4`: `address` (`text/primary`, `font/family/mono`, `type/body/md`) и кнопки `copy` и `show QR` (`control/height/sm`, `radius/control-sm`).",
+   "Copied: вместо `copy` — `copied` (галочка), `status` «Адрес скопирован» (`text/success`, `type/body/sm`) встаёт на место `label` — высота как у Default (15.11)."
+  ],
+  "nested": {
+   "Icon button": 8
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "состояния нажатия — у кнопок внутри (по модели Icon button); у набора — только Default / Copied",
+  "items": [
+   "Default — иконка копирования и QR.",
+   "Copied — галочка на месте копирования и статус «Адрес скопирован» на месте подписи на 2 с, затем возврат в Default. Высота не меняется (15.11).",
+   "Hover / Pressed / Focus / Disabled кнопок в наборе не нарисованы."
+  ],
+  "axis": [
+   "Default",
+   "Copied"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Format",
+    "values": [
+     "Short",
+     "Full"
+    ],
+    "default": "Short",
+    "figmaDefault": "Short"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Copied"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Show QR",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Адрес не переводится и не меняет регистр. Short — всегда 6 + «•••» + 6; полный адрес — по копированию и в тултипе. Full — адрес целиком, перенос по символам, до 3 строк (`maxLines` 3): на min-ширине `size/card/min` 280 вмещается адрес до 69 знаков (bech32 — 62); статус «Адрес скопирован» — одна строка, «…» (03.12).",
+  "Подпись — монета и сеть («Адрес BTC», «Адрес USDT · TRC20»). Длинный текст: `label` — одна строка, многоточие.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись и статус одна строка «…». RTL: адрес изолируется по направлению (остаётся слева направо), подпись и статус — по направлению письма.",
+  "Текст 200 %: те же пределы — подпись и статус одна строка «…», Short — 6 + «•••» + 6, Full — до 3 строк; полный адрес — копированием и в тултипе; кнопки не меняют размер (`control/height/sm`)."
+ ],
+ "events": [
+  "`click` «Копировать» — адрес целиком в буфер, State → Copied на 2 с.",
+  "`click` QR — открывает Address QR."
+ ],
+ "behavior": {
+  "items": [
+   "Copied держится 2 с и возвращается в Default; в App — хаптик success."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Кнопки с именами «Копировать адрес» и «Показать QR-код»; статус копирования — `role=status`.",
+  "Полный адрес доступен читалке и в Short (`aria-label`).",
+  "Клавиатура: Tab — по кнопкам, Enter / Пробел — действие."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/6",
+    "minw:size/card/min"
+   ],
+   "label": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "row": [
+    "f:surface/next",
+    "gap:space/4",
+    "p:space/12",
+    "p:space/4",
+    "p:space/6",
+    "r:radius/control"
+   ],
+   "address": [
+    "f:text/primary",
+    "fontFamily:font/family/mono",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "copy": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ],
+   "show QR": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ],
+   "status": [
+    "f:text/success",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "copied": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ]
+  },
+  "all": [
+   "control/height/sm",
+   "font-weight/regular",
+   "font/family/mono",
+   "font/family/text",
+   "radius/control",
+   "radius/sm",
+   "size/card/min",
+   "space/12",
+   "space/4",
+   "space/6",
+   "surface/next",
+   "text/primary",
+   "text/secondary",
+   "text/success",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 4,
+  "raw": [
+   "(root):w=360"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Icon button",
+    "count": 8
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Хаптик success при копировании — только App."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Address — борда · шаблон v3",
+   "id": "2818:18657",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1420,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Short —",
+   "Копировать —",
+   "Когда использовать:",
+   "Когда нет:",
+   "A11y:",
+   "Формат адреса:",
+   "Правила:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "Address",
+  "vue": "DsAddress",
+  "flutter": "DsAddress",
+  "service": false,
+  "props": [
+   "`format`: short | full",
+   "`showQR`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Copied"
+   ],
+   "platform": [],
+   "inner": [
+    "Copied"
+   ],
+   "props": [],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "171:126"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Legacy нет (DS Web / App — «—»): адрес набирался текстом с отдельной кнопкой копирования → Address (Format, State). Продуктовый экран в таблицах не назван, нужен скрин прода."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json"
+ ]
+}

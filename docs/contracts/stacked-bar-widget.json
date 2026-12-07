@@ -1,0 +1,495 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "stacked-bar-widget",
+ "name": "Stacked bar widget",
+ "version": "67a89d1e9498",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Stacked bar widget",
+  "figmaName": "Stacked bar widget · deprecated",
+  "figmaId": "2736:1037",
+  "figmaType": "component",
+  "status": "deprecated",
+  "level": "widget",
+  "page": "Bar widget",
+  "pageId": "2736:799",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Bar widget», виджет, один компонент `Stacked bar widget · deprecated` (без осей)."
+  ]
+ },
+ "intent": {
+  "purpose": "Устаревший виджет: заголовок, сумма, подпись и полоса долей одного итога с легендой (до 6 сегментов).",
+  "when": "не использовать в новых макетах. Доли одного итога — рецепт из частей: `Card` + `Section header` (селектор периода / монеты — Button Tertiary с chevron-down) + сумма текстом (Heading) + `Status bar` с пропорциональными сегментами + `Legend item`.",
+  "whenNot": "новые экраны — рецепт §7.10; одна величина — Chart card; доли статусов строкой — Status bar; динамика во времени — Chart card.",
+  "choice": [
+   "Замена (03.12): `Card` → `Section header` (Title + один селектор) → сумма Heading + подпись `text/tertiary` → `Status bar` (ширина сегмента — доля итога) → `Legend item` в ряд с переносом.",
+   "Существующие экземпляры — оставить до пересборки экрана; при пересборке — рецепт §7.10."
+  ],
+  "never": "новые экземпляры; новые свойства и варианты; доли разных итогов в одной полосе.",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Title и Caption — одна строка, «…» (03.12); Value — сумма, одна строка, не усекается: длиннее ширины — продукт сокращает до передачи (до 4 знаков после запятой, затем K / M; в коде DS сокращения нет, E-159); подписи легенды — Legend item, до 160 (`size/legend-item/max`), «…»."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — `surface/level-1`, обводка `border/subtle`, `radius/container`, отступ `surface/padding/lg`, зазор `space/12`; min ширины `size/card/min` 280.",
+   "`top` → `metric` (`title` Label/LG, `value` Display/MD bold, `caption` Body/MD `text/tertiary`); `track` — сегменты `data/*` с `radius/xs`, зазор `space/4`; `legend` — Legend item ×6 (`size/legend-item/max`)."
+  ],
+  "nested": {
+   "Legend item": 6
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Своих состояний нет."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 1,
+   "full": 1,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [],
+  "variants": 1,
+  "full": 1,
+  "props": [
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Transactions",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "3.08792529 BTC",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Caption",
+    "type": "text",
+    "default": "Total",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show caption",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show legend",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show segment 4",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show segment 5",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show segment 6",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Title и Caption — одна строка, «…» (03.12); Value — сумма, одна строка, не усекается: длиннее ширины — продукт сокращает до передачи (до 4 знаков после запятой, затем K / M; в коде DS сокращения нет, E-159); подписи легенды — Legend item, до 160 (`size/legend-item/max`), «…».",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`section` с именем по заголовку; доли — текстом в легенде (процент или сумма), не только цветом."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-1",
+    "gap:space/12",
+    "minw:size/card/min",
+    "p:surface/padding/lg",
+    "r:radius/container",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "top": [
+    "gap:space/8"
+   ],
+   "metric": [
+    "gap:space/12"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/display/md/line-height"
+   ],
+   "caption": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "track": [
+    "gap:space/4"
+   ],
+   "segment 1": [
+    "f:data/4",
+    "r:radius/xs"
+   ],
+   "segment 2": [
+    "f:data/5",
+    "r:radius/xs"
+   ],
+   "segment 3": [
+    "f:data/8",
+    "r:radius/xs"
+   ],
+   "segment 4": [
+    "f:data/6",
+    "r:radius/xs"
+   ],
+   "segment 5": [
+    "f:data/7",
+    "r:radius/xs"
+   ],
+   "segment 6": [
+    "f:data/3",
+    "r:radius/xs"
+   ],
+   "legend": [
+    "gap2:space/4",
+    "gap:space/16",
+    "p:space/8"
+   ],
+   "legend · Income": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "legend · Payouts": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "legend · Mining account": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "legend · Label 4": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "legend · Label 5": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "legend · Label 6": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "data/3",
+   "data/4",
+   "data/5",
+   "data/6",
+   "data/7",
+   "data/8",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "radius/container",
+   "radius/xs",
+   "size/card/min",
+   "size/legend-item/max",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/level-1",
+   "surface/padding/lg",
+   "text/primary",
+   "text/tertiary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/display/md/line-height",
+   "type/display/md/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 1,
+  "raw": [
+   "(root):w=580"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Legend item",
+    "count": 6
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Stacked bar widget · deprecated — борда · шаблон v3",
+   "id": "3035:976",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1381,
+  "descriptionHeads": [
+   "DEPRECATED 03.",
+   "Status:",
+   "Level:",
+   "Источник:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Ширина сегмента —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": false,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "StackedBarWidget",
+  "vue": "DsStackedBarWidget",
+  "flutter": "DsStackedBarWidget",
+  "service": false,
+  "props": [
+   "`title`: string или слот",
+   "`value`: string или слот",
+   "`caption`: string или слот",
+   "`showCaption`: boolean = true",
+   "`showLegend`: boolean = true",
+   "`showSegment4`: boolean = false",
+   "`showSegment5`: boolean = false",
+   "`showSegment6`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "React `StackedBarWidget` / Vue `DsStackedBarWidget` — `@deprecated` (03.12), в разработке одно предупреждение `[EMCD DS next-major] StackedBarWidget: …` (console.warn); API не менялся; удаление — следующий major (NM-14, `docs/migration/next-major.md`)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "deprecated",
+   "id": "2736:1037"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "StackedBarWidget",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "title",
+    "value",
+    "caption",
+    "segments",
+    "label",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsStackedBarWidget",
+   "file": "packages/vue/src/DsStackedBarWidget.vue",
+   "props": [
+    "title",
+    "value",
+    "caption",
+    "segments",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "deprecated",
+   "folder": "claude-ds/components/StackedBarWidget",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не прогонялся: набор deprecated (03.12)",
+  "variablesCheck": "не прогонялся",
+  "auditParity": "не прогонялся",
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "not-run",
+    "evidence": "не прогонялся: набор deprecated (03.12)"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "not-run",
+    "evidence": "не прогонялся"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "not-run",
+    "evidence": "не прогонялся"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката)"
+   },
+   {
+    "id": "description-when",
+    "status": "not-captured",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "legacy DS Web «bar widget» type=horizont → Stacked bar widget (01.12) → deprecated 03.12: рецепт из частей (§7.10)."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": "03.12 (решение по плану виджетов): источник — только WL B2B «Transactions» (8616:27756), в остальных продуктах аналога нет; доли одного итога собираются из частей — рецепт `docs/patterns.md` §7.10. Набор не удалён, экземпляры работают; удаление кода — следующий major (NM-14).",
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

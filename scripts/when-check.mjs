@@ -1,6 +1,7 @@
 // Сверка «Когда использовать» / «Когда нет»: описания наборов в Figma ↔ контракты docs/components/*.md (E-297, 07.12).
 // См. docs/LESSONS.md#l-100 — дерево решений (agent-brief §7.5) строится из контрактов, а описания Figma расходились с ними; сверки не было.
-// Источник текста — контракт (scripts/contract-data.mjs, scripts/contract-draft-data.txt → npm run contracts); Figma получает те же две строки.
+// Источник текста — контракт docs/contracts/<id>.json (intent.when / intent.whenNot; E2 07.12 — один источник; собирается npm run contracts
+// из scripts/contract-data.mjs, scripts/contract-draft-data.txt, scripts/no-contract.mjs); Figma и README Claude DS получают те же две строки.
 // Снимок Figma — docs/when-figma.json ({ generated, sets: { имя: [use, not, extra] } }), снимается scripts/figma/when-read.plugin.js.
 // Запуск:
 //   node scripts/when-check.mjs                 — сверка снимка с контрактами (код 1 при расхождении; входит в npm run contracts:check)
@@ -8,28 +9,20 @@
 //   node scripts/when-check.mjs --boards [--part=i/N] — { набор: id борды | 'id|13 · Набор: X' } для ARGS.boards плагина
 //   node scripts/when-check.mjs --canon [--part=i/N] — { id: [use, not] } из контрактов: что записать в описание Figma
 //   node scripts/when-check.mjs --merge <файл.json>… [--date=ГГГГ-ММ-ДД] — влить ответы плагина в docs/when-figma.json
-//   node scripts/when-check.mjs --fix-claude-ds — переписать «**Когда:** / **Когда нет:**» в claude-ds/components/*/README.md из контрактов
+//   node scripts/when-check.mjs --fix-claude-ds — переписать «**Когда:** / **Когда нет:**» в claude-ds/components/*/README.md из docs/contracts/*.json
 // Третья копия — README Claude DS: строки «**Когда:**» / «**Когда использовать:**» и «**Когда нет:**» = контракт (сверка в той же команде).
 // Опубликованный набор — как в scripts/agent-tree.mjs (манифест, без «_», deprecated, service). Платформа без контракта — не сверяется.
 import fs from 'node:fs';
-import { NO_CONTRACT } from './no-contract.mjs';
+import { loadContracts, usageOf } from './contract-json.mjs';
 
 const SNAP = 'docs/when-figma.json';
 const args = process.argv.slice(2);
 const manifest = JSON.parse(fs.readFileSync('docs/ds-manifest.json', 'utf8'));
 const published = manifest.pages.flatMap((p) => p.sets.map((s) => ({ ...s, level: p.level })))
   .filter((s) => !/^_/.test(s.name) && s.status !== 'deprecated' && !/deprecated/i.test(s.name) && s.status !== 'service');
-const kebab = (s) => s.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
 const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-const contract = (name) => {
-  const f = `docs/components/${kebab(name)}.md`;
-  if (fs.existsSync(f)) {
-    const t = fs.readFileSync(f, 'utf8');
-    const u = (t.match(/^- Когда использовать: (.*)$/m) || [])[1], n = (t.match(/^- Когда нет: (.*)$/m) || [])[1];
-    if (u && n && !/^не описано/.test(u)) return [norm(u), norm(n)];
-  }
-  return NO_CONTRACT[name] ? NO_CONTRACT[name].map(norm) : null;
-};
+const CONTRACTS = loadContracts();
+const contract = (name) => { const u = usageOf(CONTRACTS, name); return u ? u.map(norm) : null; };
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const djb2 = (s) => { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; return x; };
 const part = (list) => { const m = (args.find((a) => a.startsWith('--part=')) || '').match(/=(\d+)\/(\d+)$/); if (!m) return list; const [i, n] = [+m[1], +m[2]]; const k = Math.ceil(list.length / n); return list.slice((i - 1) * k, i * k); };

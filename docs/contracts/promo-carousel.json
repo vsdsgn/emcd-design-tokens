@@ -1,0 +1,353 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "promo-carousel",
+ "name": "Promo carousel",
+ "version": "bb0bcfc7775a",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Promo carousel",
+  "figmaName": "Promo carousel",
+  "figmaId": "2310:3",
+  "figmaType": "component",
+  "status": "beta",
+  "level": "organism",
+  "page": "Promo carousel",
+  "pageId": "2310:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Promo carousel», конструкция (`docs/patterns.md`, раздел 0.2); компонент без осей. Вложены Promo card (образец содержимого слота Slides) и Page indicator. Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно."
+  ]
+ },
+ "intent": {
+  "purpose": "Промо-карусель Compact: слот Slides — 2–5 Promo card M шириной 311 (следующая подглядывает), под ней Page indicator.",
+  "when": "промо и анонсы внизу мобильного дашборда.",
+  "whenNot": "один баннер — Promo card; данные и рабочие блоки — не в карусели; Web — ряд Promo card.",
+  "choice": [
+   "Слайды — только Promo card M шириной 311; 2–5 слайдов (как Count у Page indicator).",
+   "Слайды одной высоты (07.12, E-022): Promo card — Fill по высоте слота; высота ряда — по самой высокой карточке.",
+   "Одна карусель на экран, ниже рабочих блоков.",
+   "Page indicator — по центру под дорожкой, отступ `space/12`; Count = число слайдов."
+  ],
+  "never": "больше 5 слайдов; данные, формы или рабочие блоки в слайдах; две карусели на экране; карусель на Web.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Текст — у Promo card (заголовок до 2 строк, описание до 3, многоточие)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек, зазор `space/12`; ширина образца 343 числом.",
+   "Слот `Slides` — ряд слайдов, зазор `space/8`, горизонтальная прокрутка; следующий слайд подглядывает.",
+   "`Promo card` — Promo card M (`surface/level-1`, `radius/surface`, отступ `space/24`, обводка `border/subtle`) — образец содержимого слота.",
+   "`page indicator` — Page indicator, зазор точек `space/6`."
+  ],
+  "nested": {
+   "Promo card": 3,
+   "Page indicator": 1
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны слайды (Promo card) и точки Page indicator",
+  "items": [
+   "Оси State нет; текущий слайд — Selected у Page indicator. Состояния действия и закрытия — у Promo card."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 1,
+   "full": 1,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [],
+  "variants": 1,
+  "full": 1,
+  "props": [
+   {
+    "name": "Slides",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Slides — слот; содержимое — экземпляры Promo card M."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Slides",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Текст — у Promo card (заголовок до 2 строк, описание до 3, многоточие).",
+  "RTL: порядок слайдов и точек зеркалится."
+ ],
+ "events": [
+  "`update:index` (React `onIndexChange(index)`) — сменился текущий слайд: прокрутка, фокус на слайде или точка.",
+  "Точки Page indicator — `click`: переход на слайд."
+ ],
+ "behavior": {
+  "items": [
+   "Свайп; слайд прилипает к началу дорожки (scroll-snap); Page indicator синхронен с прокруткой.",
+   "Фокус на слайде делает его текущим.",
+   "«Уменьшить движение» — переход к слайду без плавной прокрутки."
+  ],
+  "motion": [
+   "«Уменьшить движение» — переход к слайду без плавной прокрутки."
+  ]
+ },
+ "a11y": [
+  "Регион `section` с `aria-label` «Промо» и `aria-roledescription` «карусель».",
+  "Слайд — группа «1 из 3» (`aria-roledescription` «слайд»); свайп дублируется фокусом: Tab по слайдам.",
+  "Картинки в Promo card — пустой `alt`."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12"
+   ],
+   "Slides": [
+    "gap:space/8"
+   ],
+   "Promo card": [
+    "f:surface/level-1",
+    "gap:space/8",
+    "p:surface/padding/lg",
+    "r:radius/surface",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "page indicator": [
+    "gap:space/6"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "radius/surface",
+   "space/12",
+   "space/6",
+   "space/8",
+   "surface/level-1",
+   "surface/padding/lg"
+  ],
+  "minmax": [],
+  "rawCount": 1,
+  "raw": [
+   "(root):w=343"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Promo card",
+    "count": 3
+   },
+   {
+    "name": "Page indicator",
+    "count": 1
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Compact — App и мобильный веб; Web — ряд Promo card, карусель не используется.",
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Promo carousel — борда · шаблон v3",
+   "id": "2819:10490",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 996,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Правила:",
+   "Когда использовать:",
+   "Когда нет:",
+   "A11y:",
+   "Поиск:",
+   "Beta (20.",
+   "Слайды одной высоты:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "PromoCarousel",
+  "vue": "DsPromoCarousel",
+  "flutter": "DsPromoCarousel",
+  "service": false,
+  "props": [
+   "`slides`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "`slides` — массив узлов или `children`; `index` / `defaultIndex` / `onIndexChange` — текущий слайд с 0 (Vue — `v-model:index`); `label` — по умолчанию «Промо». При одном слайде Page indicator не рисуется."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "2310:3"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "PromoCarousel",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "slides",
+    "children",
+    "label",
+    "index",
+    "defaultIndex",
+    "onIndexChange",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsPromoCarousel",
+   "file": "packages/vue/src/DsPromoCarousel.vue",
+   "props": []
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/PromoCarousel",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "variablesCheck": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "auditParity": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "notChecked": "стенд (Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS), манифеста кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "стенд (Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS), манифеста кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "App «Дашборд» — баннеры-карусель с точками → Promo carousel (слайды — Promo card M)."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Figma: Status в описании набора → beta; добавить раздел «Когда использовать:» (draft-audit DESC).",
+  "Плагины audit / variables-check / audit-parity и стенд."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

@@ -1,0 +1,450 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "select",
+ "name": "Select",
+ "version": "78879aca3142",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Select",
+  "figmaName": "Select",
+  "figmaId": "51:1753",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Select",
+  "pageId": "353:6",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Поле выбора одного значения из списка (сеть вывода, кошелёк, монета, валюта). Поле как у Input (размеры, лейбл, helper, ошибка), справа шеврон; по нажатию открывает Menu (на Compact — Sheet).",
+  "when": "один выбор из 5–15 вариантов без поиска или варианты с длинными названиями.",
+  "whenNot": "2–4 варианта — Radio (поле формы) / Segmented (режим в карточке); больше 15 вариантов, категории или поиск — Dropdown panel; ввод с подсказками — Input + Menu (combobox); множественный выбор — Multiselect.",
+  "choice": [
+   "Шеврон (19.11): справа в слоте Trailing — `icon/chevron-down` (в Open — `chevron-up`), `icon/secondary` (Disabled — `icon/disabled`); единица «USDT» из базы поля в Select не ставится; подсказка по умолчанию выключена (в Error — текст ошибки)",
+   "Size: M | L = размер соседних полей формы (тот же Size, что у Input рядом); XL снят 2026-11-17.",
+   "State: Default — пусто, плейсхолдер «Выберите …»; Hover — наведение указателя; Open — список открыт; Filled — значение выбрано; Error — ошибка выбора; Disabled — выбор недоступен; Loading — варианты грузятся; Skeleton — форма грузится.",
+   "Лейбл: Above — по умолчанию (формы); On border — в разрыве рамки, только в панелях фильтров и калькуляторах (patterns.md 0, п. 12; экраны «История» 19.11) — как Label position у Input. В одной панели одно положение. Плейсхолдер — «Выберите …» (что выбрать).",
+   "Ширина Menu = ширине поля; выбранный пункт в Menu — Selected (галочка).",
+   "Монета / сеть / иконка выбранного значения — в слот Leading (Show leading): Coin или Coin stack."
+  ],
+  "never": "Select для 2–4 вариантов; ввод текста в поле Select; множественный выбор в Select; Menu уже или шире поля; лейбл сбоку или внутри поля.",
+  "limits": {
+   "figma": [
+    "minw=160 size/field/min"
+   ],
+   "text": [
+    "Длинный текст: значение, плейсхолдер и лейбл — одна строка, усечение многоточием; helper / ошибка — до 2 строк, дальше «…» (03.12).",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — лейбл и значение одна строка «…» (de усекается), helper до 2 строк.",
+    "Текст 200 %: те же пределы — лейбл и значение одна строка «…», ошибка до 2 строк; высота поля не меняется; в Loading плейсхолдер усекается «…» из-за спиннера."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — раскрытый экземпляр базы `_Field base` (как Input; 22.11 вложенный Input снят): лейбл (Above) или подпись в разрыве рамки (On border), поле, helper / ошибка; оси Size × Label position × State — 32 варианта; свойства Label, Value, Helper, Show label, Show leading, слот Leading — у слоя `_Field base` (`field-base.md`); min-width — `size/field/min`.",
+   "Справа в поле — шеврон (иконка в слоте Trailing): `icon/chevron-down`, в Open — `icon/chevron-up`; в Loading перед шевроном — спиннер; слева — необязательный слот Leading (Show leading у слоя `_Field base`).",
+   "Служебный слой `focus ring` (`border/focus-ring`, `border/width/focus-ring`, радиусы `radius/focus-ring-sm` / `radius/focus-ring-inner`) — свойство Focus ring."
+  ],
+  "nested": {
+   "_Field base": 32
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Поле: Hover — обводка `control/border/hover` + слой `state/layer` × `state/hover`; Pressed нет; Focus — обводка `control/border/focus` + кольцо; Disabled — токены `*/disabled`; Skeleton — загрузка (всё из `_Field base` вложенного Input)",
+  "items": [
+   "Default — плейсхолдер «Выберите …», helper под полем.",
+   "Hover — обводка `control/border/hover` и слой состояния (из `_Field base`): отличается от Default и Disabled.",
+   "Open — рамка фокуса, шеврон вверх (`icon/chevron-up`), без каретки, значение `text/primary`; под полем — Menu / Sheet.",
+   "Filled — выбранное значение основным цветом текста.",
+   "Error — рамка ошибки, сообщение вместо helper.",
+   "Disabled — лейбл, значение, helper и шеврон (`icon/disabled`) погашены.",
+   "Loading — спиннер перед шевроном, плейсхолдер; список ещё не получен.",
+   "Skeleton — плашка поля скелетоном, лейбл виден, helper скрыт.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Open",
+   "Filled",
+   "Error",
+   "Disabled",
+   "Loading",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 32,
+   "full": 32,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Label position",
+    "values": [
+     "Above",
+     "On border"
+    ],
+    "default": "Above",
+    "figmaDefault": "Above"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Open",
+     "Filled",
+     "Error",
+     "Disabled",
+     "Loading",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 32,
+  "full": 32,
+  "props": [],
+  "notes": [
+   "Своих свойств у набора нет: лейбл, helper, плейсхолдер, значение, Show leading и Focus ring меняются у слоя `_Field base`."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Длинный текст: значение, плейсхолдер и лейбл — одна строка, усечение многоточием; helper / ошибка — до 2 строк, дальше «…» (03.12).",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — лейбл и значение одна строка «…» (de усекается), helper до 2 строк.",
+  "Текст 200 %: те же пределы — лейбл и значение одна строка «…», ошибка до 2 строк; высота поля не меняется; в Loading плейсхолдер усекается «…» из-за спиннера.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Шеврон вниз / вверх от направления не зависит."
+ ],
+ "events": [
+  "`click` / Enter / Space / ↓ по полю — открыть Menu (на Compact — Sheet), State=Open.",
+  "`change` — выбран пункт, список закрывается, State=Filled.",
+  "Esc — закрыть без изменения."
+ ],
+ "behavior": {
+  "items": [
+   "Loading — пока грузятся варианты; Skeleton — пока грузится вся форма.",
+   "Hover — только с указателем; движение рамки и Hover — из Input."
+  ],
+  "motion": [
+   "Hover — только с указателем; движение рамки и Hover — из Input."
+  ]
+ },
+ "a11y": [
+  "`role=combobox`, `aria-expanded`, `aria-controls` → `listbox`; лейбл связан с полем.",
+  "Клавиатура: Enter / Space / ↓ — открыть; ↑ / ↓ — выбор; Enter — подтвердить; Esc — закрыть; ввод букв — прыжок к пункту.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "minw:size/field/min"
+   ],
+   "Field": [
+    "gap:space/6",
+    "minw:size/field/min",
+    "p:space/8"
+   ]
+  },
+  "all": [
+   "size/field/min",
+   "space/6",
+   "space/8"
+  ],
+  "minmax": [
+   "minw=160 size/field/min"
+  ],
+  "rawCount": 32,
+  "raw": [
+   "(root):w=320"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Field base",
+    "count": 32
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Multiselect"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Select — борда · шаблон v3",
+   "id": "2818:65959",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 1518,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Select:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Состояния:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Select",
+  "vue": "DsSelect",
+  "flutter": "DsSelect",
+  "service": false,
+  "props": [
+   "`size`: m | l",
+   "`labelPosition`: above | on-border",
+   "`error`: boolean",
+   "`disabled`: boolean",
+   "`loading`: boolean",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Open",
+    "Filled",
+    "Error",
+    "Disabled",
+    "Loading",
+    "Skeleton"
+   ],
+   "platform": [
+    "Focus",
+    "Hover"
+   ],
+   "inner": [
+    "Open",
+    "Filled"
+   ],
+   "props": [
+    "`error`",
+    "`disabled`",
+    "`loading`",
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "React `Select` / Vue `DsSelect`: `labelPosition: 'above' | 'on-border'` (19.11), по умолчанию `above` — формы; `on-border` — панели фильтров и калькуляторы (История Web, «Монета» на мобильном). Класс поля `emcd-field--on-border`, как у Input / Date range field.",
+   "Остальные props: `size` (`m` | `l`), `label`, `hint`, `error`, `state`, `placeholder`, `options`, `value` / `defaultValue` / `onChange`, `open` / `defaultOpen` / `onOpenChange`, `leading`, `menuSize`."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "51:1753"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Select",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "labelPosition",
+    "label",
+    "hint",
+    "error",
+    "state",
+    "placeholder",
+    "options",
+    "open",
+    "defaultOpen",
+    "onOpenChange",
+    "leading",
+    "menuSize"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSelect",
+   "file": "packages/vue/src/DsSelect.vue",
+   "props": [
+    "size",
+    "label",
+    "labelPosition",
+    "hint",
+    "error",
+    "state",
+    "placeholder",
+    "options",
+    "menuSize"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Select",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; правки Open и Disabled стендом не перепроверены; RTL стенд не проверяет; код — HTML/CSS",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; правки Open и Disabled стендом не перепроверены; RTL стенд не проверяет; код — HTML/CSS"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `Selector small`, `Dropdown` (Type=Net / Wallet / Coins …) → Select (Size M | L, State); иконка сети / кошелька / монеты — слот Leading вложенного Input (Coin / Coin stack)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "Selector small",
+    "status": "слит",
+    "origin": "слит в DS 2.0"
+   },
+   {
+    "source": "DS App",
+    "set": "input / text line | password | single select | coin selector",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "input / coins merge",
+    "status": "кандидат",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Борда: нет разделов 05, 07, 08.",
+  "Свойство Label position у набора Select в Figma (сейчас только Above) — при Publish, по образцу Input."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "menu",
+ "name": "Menu",
+ "version": "0d7516caf263",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Menu",
+  "figmaName": "Menu",
+  "figmaId": "51:195",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Menu",
+  "pageId": "364:6",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Menu», организм. Собран из вложенных _Overlay surface (Kind=Popover), Input (поиск) и Menu item в слоте Items; служебных слоёв у корня нет."
+  ]
+ },
+ "intent": {
+  "purpose": "Меню (Dropdown): всплывающий список действий или вариантов. В слоте Items — Menu item, подписи групп и разделители; сверху — необязательный поиск.",
+  "when": "действия «⋯» у строки / карточки, выбор из списка у Select, переключатель аккаунта.",
+  "whenNot": "2–4 варианта на виду — Segmented / Chip; навигация по разделам — Tabs / навигация; длинный список с категориями и поиском — Dropdown panel.",
+  "choice": [
+   "Size: M — меню действий и выпадающие списки (Menu item M 44); L — выбор монеты, кошелька, сети и меню в Sheet на Compact (Menu item L 56). В одном меню — один размер пунктов.",
+   "Search: On — от 10 пунктов; меньше — Off.",
+   "Ширина ≥ ширины триггера (у Select — ширина поля), в пределах `size/menu/min` 160 … `size/menu/max` 320.",
+   "Max-height — `size/menu/max-height` (320, ~8 пунктов, на слое `Items`), дальше скролл.",
+   "Разрушающее действие — Menu item Tone=Danger последним, после разделителя.",
+   "На Compact (мобилка) меню открывается шторкой (Sheet) с Menu item размера L."
+  ],
+  "never": "поиск в меню короче 10 пунктов; разные размеры пунктов в одном меню; Danger не последним или без разделителя; меню уже триггера.",
+  "limits": {
+   "figma": [
+    "minw=160 size/menu/min",
+    "maxw=320 size/menu/max"
+   ],
+   "text": [
+    "Пункты — по правилу Menu item: подпись одна строка, описание до 2 строк, дальше многоточие. Подпись группы (`type/label/sm`, `text/secondary`) — одна строка с многоточием (исправлено 2026-11-15; в уже вставленных экземплярах слот хранит старую копию).",
+    "Ширина ≥ ширины триггера (у Select — ширина поля), в пределах `size/menu/min` 160 … `size/menu/max` 320."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек, отступ `space/8`, зазор `space/4`, `radius/control`, ширина `size/menu/min` … `size/menu/max` (на стенде 300 числом).",
+   "Поверхность — слой `overlay surface`, экземпляр _Overlay surface (Kind=Popover): `material/thick/fill` + `material/thick/blur` (в Base — `surface/raised`), обводка `border/subtle` × `border/width/default`, тени `shadow/key` + `shadow/ambient` (Elevation/2).",
+   "`search` — Input (min-width `size/field/min`), только при Search=On.",
+   "Слот Items: `group label` (отступы `space/10` / `space/12`; текст `type/label/sm`, `text/secondary`) → Menu item → `line` — разделитель `border/subtle`."
+  ],
+  "nested": {
+   "_Overlay surface": 2,
+   "Input": 2,
+   "Menu item": 8
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны вложенные Menu item и Input",
+  "items": [
+   "Оси State нет: Hover / Pressed / Disabled / Focus — у вложенных Menu item и Input.",
+   "Size=M — пункты 44; Size=L — пункты 56 с крупной иконкой."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 2,
+   "full": 2,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   }
+  ],
+  "variants": 2,
+  "full": 2,
+  "props": [
+   {
+    "name": "Items",
+    "type": "slot",
+    "default": null,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Search",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Items — слот (Menu item, подписи групп, разделители); Search — по умолчанию Off."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Items",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Пункты — по правилу Menu item: подпись одна строка, описание до 2 строк, дальше многоточие. Подпись группы (`type/label/sm`, `text/secondary`) — одна строка с многоточием (исправлено 2026-11-15; в уже вставленных экземплярах слот хранит старую копию).",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись 1 строка, описание 2, дальше «…».",
+  "Текст 200 %: те же пределы — подпись пункта одна строка, описание 2, дальше «…» (полный текст — `title` / Tooltip)."
+ ],
+ "events": [
+  "`click` / Enter по пункту — действие или выбор; меню закрывается.",
+  "`input` в поиске (Search=On) — фильтр пунктов.",
+  "Esc — закрыть и вернуть фокус на триггер; Tab — закрыть."
+ ],
+ "behavior": {
+  "items": [
+   "Открытие: fade + scale 0.98 → 1 от точки вызова, 120 мс; закрытие 100 мс. «Уменьшить движение»: длительности ≈ 0.",
+   "Больше ~8 пунктов — скролл внутри меню.",
+   "Compact — Sheet с Menu item L."
+  ],
+  "motion": [
+   "Открытие: fade + scale 0.98 → 1 от точки вызова, 120 мс; закрытие 100 мс. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "Триггер — `aria-haspopup` + `aria-expanded`; при открытии фокус на первый пункт.",
+  "Esc — закрыть и вернуть фокус на триггер; Tab — закрыть.",
+  "Пункты — `role=\"menuitem\"` (Menu item).",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Menu item и Input."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/4",
+    "maxw:size/menu/max",
+    "minw:size/menu/min",
+    "p:space/8",
+    "r:radius/control"
+   ],
+   "overlay surface": [
+    "effects:material/thick/blur",
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:material/thick/fill",
+    "r:radius/control",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "search": [
+    "minw:size/field/min"
+   ],
+   "Items": [
+    "maxh:size/menu/max-height"
+   ],
+   "group label": [
+    "p:space/10",
+    "p:space/12"
+   ],
+   "Воркеры": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "line": [
+    "f:border/subtle"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "font-weight/medium",
+   "font/family/text",
+   "material/thick/blur",
+   "material/thick/fill",
+   "radius/control",
+   "shadow/ambient",
+   "shadow/key",
+   "size/field/min",
+   "size/menu/max",
+   "size/menu/max-height",
+   "size/menu/min",
+   "space/10",
+   "space/12",
+   "space/4",
+   "space/8",
+   "text/secondary",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=160 size/menu/min",
+   "maxw=320 size/menu/max"
+  ],
+  "rawCount": 2,
+  "raw": [
+   "(root):w=300"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Overlay surface",
+    "count": 2
+   },
+   {
+    "name": "Input",
+    "count": 2
+   },
+   {
+    "name": "Menu item",
+    "count": 8
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Multiselect"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Menu — борда · шаблон v3",
+   "id": "2203:8468",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1398,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Меню (Dropdown):",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Цвета:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:",
+   "Motion:",
+   "Expressive (привязано):"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Menu",
+  "vue": "DsMenu",
+  "flutter": "DsMenu",
+  "service": false,
+  "props": [
+   "`size`: m | l",
+   "`items`: string или слот",
+   "`search`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "51:195"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Menu",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "search",
+    "searchPlaceholder",
+    "onSearch",
+    "items",
+    "role",
+    "label",
+    "children"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsMenu",
+   "file": "packages/vue/src/DsMenu.vue",
+   "props": [
+    "size",
+    "search",
+    "searchPlaceholder",
+    "role",
+    "label",
+    "listId"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Menu",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "ширина корня 300 — числом (min / max — токены)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; скролл после ~8 пунктов не проверен (в меню 4 пункта); RTL на стенде не зеркалится; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня 300 — числом (min / max — токены)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; скролл после ~8 пунктов не проверен (в меню 4 пункта); RTL на стенде не зеркалится; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web Dropdown (Type=Menu / Multiselect / Coins / …) → Menu (Size, Search, пункты Menu item в слоте Items); разбор по типам в описании не дан."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "Dropdown | Dropdown item | Search",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "menu",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

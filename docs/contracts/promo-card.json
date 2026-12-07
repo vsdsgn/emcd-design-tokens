@@ -1,0 +1,581 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "promo-card",
+ "name": "Promo card",
+ "version": "552f0e126def",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Promo card",
+  "figmaName": "Promo card",
+  "figmaId": "1662:1174",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Promo card",
+  "pageId": "1662:1097",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Промо-карточка: заголовок, необязательные описание и действие, необязательная картинка справа.",
+  "when": "предложение продукта или акции в сайдбаре и на экране («Нет оборудования? Получи каталог»).",
+  "whenNot": "системное сообщение, объявление или предупреждение — Suggest; отклик на действие — Toast.",
+  "choice": [
+   "Align (19.11): Start — по умолчанию (текст слева, картинка справа); Center — анонс без картинки и без закрытия (07.12, E-148: в Figma у Center `media`, `media reserve` и `close` отвязаны от Show media / Show close и скрыты; в коде так и было) (верхний баннер «Мониторинг» на мобильном дашборде): бейдж над заголовком, текст и действие по центру.",
+   "Center (19.11): заголовок на всю ширину колонки, ряд «бейдж + заголовок» — столбиком (было: Wrap и max-width 230 — с бейджем заголовок сжимался до ширины бейджа).",
+   "Size: S — сайдбар (ширина 222); M — экран мобильного веба и App (335; в контенте Compact — FILL 343); L — дашборд Web (545) и контент Web шире 545, в том числе тело Modal (FILL). По эталону Web App «Баннеры» (17.11). S шире сайдбара не растягиваем (07.12, E-154).",
+   "Tone: Neutral — по умолчанию (обводка `border/subtle`, действие Button Secondary); Accent — главная акция экрана (градиентная обводка `border/accent` → `border/subtle`, свечение `action/primary/default`, действие Button Primary).",
+   "Show description — описание под заголовком; выключается, когда заголовок говорит всё.",
+   "Show action — действие, всегда одно; выключается, когда нажимается вся карточка.",
+   "Действие — Button S: в S — Link (ссылка), в M / L — Primary (Accent) или Secondary (Neutral), как legacy мобильный баннер (baseButton Secondary accent Small; Figma выровнена 07.12, E-151 — было Link во всех размерах); Show close — крестик Icon button Link S, по умолчанию On (промо закрывается пользователем); заголовок до 2 строк (S — до 3, 19.11, как промо сайдбара в продукте), описание до 3 (решение 2026-11-15).",
+   "Show media — картинка справа снизу со свечением, фоном за текстом (абсолютный слой `media`), выходит за край и обрезается карточкой; колонку текста сужает резервом `media reserve` (виден только при Show media); без картинки текст — на всю ширину колонки (06.12, E-085 / E-096); только как дополнение к тексту.",
+   "Show badge — Badge S Accent («Новое») рядом с заголовком: новое предложение или раздел.",
+   "Закрывается пользователем и не возвращается в сессии.",
+   "Реферальное и партнёрское предложение без картинки — Suggest; ряд из нескольких промо-карточек не делаем (решение 2026-11-16)."
+  ],
+  "never": "больше одной промо-карточки на экран; два действия; картинка, несущая смысл без текста; возврат закрытой карточки в той же сессии.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст: заголовок — до 2 строк (S — до 3, 19.11), описание — до 3, дальше «…» (`maxLines`, 03.12); полный текст — на странице промо.",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок до 2 строк (S — до 3), описание до 3, дальше «…» (03.12).",
+    "Center (19.11): заголовок на всю ширину колонки, ряд «бейдж + заголовок» — столбиком (было: Wrap и max-width 230 — с бейджем заголовок сжимался до ширины бейджа).",
+    "Действие — Button S: в S — Link (ссылка), в M / L — Primary (Accent) или Secondary (Neutral), как legacy мобильный баннер (baseButton Secondary accent Small; Figma выровнена 07.12, E-151 — было Link во всех размерах); Show close — крестик Icon button Link S, по умолчанию On (промо закрывается пользователем); заголовок до 2 строк (S — до 3, 19.11, как промо сайдбара в продукте), описание до 3 (решение 2026-11-15)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `surface/padding/md`, M / L `surface/padding/lg` (по платформе: Web 16 / 24, Mobile 12 / 16; 07.12, E-169 — было «space/16 · 24 · 24 / 32»); высота — по содержимому: без картинки HUG без min-height (решение 2.0, 07.12, E-022; legacy DS Web `Sidebar banner` — фиксированный 216 × 120 всегда с картинкой, E-169); с Show media — по картинке через `media reserve`: S 120 (= legacy 120) · M 178 · L 204 (было до 07.12: min-height 120 / 178 / 204 у всех — без картинки пустой низ).",
+   "`body` — ряд `column` + `close`; `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12); при Show media = On справа от колонки — `media reserve` (S 26 · M 25 · L 125 + зазор `space/8`; виден только с Show media), в карточке по умолчанию текст прежний S 124 · M 230 · L 340 (было 19.11: `text` фиксированной ширины всегда — без картинки справа пусто, E-096).",
+   "`text` — `title row` (`title` + `badge`, зазор `space/8`; заголовок — до 2 строк по ширине `text` (S — до 3), дальше «…»; бейдж — следующим рядом) и `description` (`text/secondary`), зазор S `space/4`, M / L `space/8`; S — `type/label/sm` (12); M / L — заголовок `type/heading/md` (20, Medium), описание `type/body/md` (14).",
+   "`action` — вложенный Button S (`control/height/sm`).",
+   "`media` — абсолютный слой под содержимым: `glow` (эллипс: Accent — `action/primary/default`, Neutral — `surface/level-3`; размытие слоя 80 / 160) и `image` (плейсхолдер `surface/level-2`, в макете — заливка картинкой) — S 104 · M 172 · L 272.",
+   "Служебных слоёв нет."
+  ],
+  "nested": {
+   "Badge": 12,
+   "Button": 12,
+   "Icon button": 12
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивно только действие (Button) или вся карточка как одна цель",
+  "items": [
+   "Своих состояний нет. Hover / Pressed / Focus — у вложенного Button; если нажимается вся карточка — у обёртки в коде."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 12,
+   "full": 12,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Neutral",
+     "Accent"
+    ],
+    "default": "Neutral",
+    "figmaDefault": "Neutral"
+   },
+   {
+    "name": "Align",
+    "values": [
+     "Start",
+     "Center"
+    ],
+    "default": "Start",
+    "figmaDefault": "Start"
+   }
+  ],
+  "variants": 12,
+  "full": 12,
+  "props": [
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Нет оборудования?",
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "default": "Получи каталог ASIC по выгодным ценам",
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show description",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show action",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show media",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show close",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show badge",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Title, Description — текст; Show description (вкл.), Show action (вкл.), Show media (выкл.), Show close (вкл., 2026-11-15), Show badge (выкл., 2026-11-17)."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Title — короткий вопрос или выгода («Нет оборудования?»); Description — одна фраза («Получи каталог ASIC по выгодным ценам»); действие — глагол.",
+  "Длинный текст: заголовок — до 2 строк (S — до 3, 19.11), описание — до 3, дальше «…» (`maxLines`, 03.12); полный текст — на странице промо.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок до 2 строк (S — до 3), описание до 3, дальше «…» (03.12).",
+  "RTL: картинка переходит в начало, текст выравнивается по концу.",
+  "Текст 200 %: те же пределы — заголовок 2 (S — 3), описание 3, дальше «…»; высота кнопки не меняется."
+ ],
+ "events": [
+  "`click` по действию или по всей карточке — переход к предложению."
+ ],
+ "behavior": {
+  "items": [
+   "Статична; движение — только у вложенного Button.",
+   "Закрытая карточка в текущей сессии не показывается снова."
+  ],
+  "motion": [
+   "Статична; движение — только у вложенного Button."
+  ]
+ },
+ "a11y": [
+  "`role=region` с `aria-label`.",
+  "Вся карточка или кнопка — одна цель нажатия.",
+  "Картинка — с пустым `alt`: смысла без текста не несёт."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-1",
+    "gap:space/8",
+    "p:surface/padding/lg",
+    "p:surface/padding/md",
+    "r:radius/container",
+    "r:radius/surface",
+    "s:border/accent",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "glow": [
+    "f:action/primary/default",
+    "f:surface/level-3"
+   ],
+   "image": [
+    "f:surface/level-2"
+   ],
+   "body": [
+    "gap:space/8"
+   ],
+   "column": [
+    "gap:space/16",
+    "gap:space/24",
+    "gap:space/8"
+   ],
+   "text": [
+    "gap:space/4",
+    "gap:space/8"
+   ],
+   "title row": [
+    "gap2:space/4",
+    "gap:space/8"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/heading/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/heading/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "badge": [
+    "f:accent/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs"
+   ],
+   "description": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "action": [
+    "f:action/primary/default",
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/6",
+    "r:radius/sm",
+    "r:radius/xs"
+   ],
+   "close": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "action/primary/default",
+   "action/secondary/default",
+   "border/accent",
+   "border/subtle",
+   "border/width/default",
+   "control/height/sm",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/container",
+   "radius/control-xs",
+   "radius/sm",
+   "radius/surface",
+   "radius/xs",
+   "size/badge-height/sm",
+   "size/badge/max",
+   "size/button/min",
+   "space/16",
+   "space/24",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/level-1",
+   "surface/level-2",
+   "surface/level-3",
+   "surface/padding/lg",
+   "surface/padding/md",
+   "text/primary",
+   "text/secondary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/heading/md/line-height",
+   "type/heading/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 12,
+  "raw": [
+   "(root):w=222",
+   "(root):w=335",
+   "(root):w=545"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Badge",
+    "count": 12
+   },
+   {
+    "name": "Button",
+    "count": 12
+   },
+   {
+    "name": "Icon button",
+    "count": 12
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Promo carousel",
+   "Sidebar"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Promo card — борда · шаблон v3",
+   "id": "3242:20168",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1508,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Промо-карточка:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:",
+   "Токены:",
+   "Действие —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "PromoCard",
+  "vue": "DsPromoCard",
+  "flutter": "DsPromoCard",
+  "service": false,
+  "props": [
+   "`size`: s | m | l",
+   "`tone`: neutral | accent",
+   "`align`: start | center",
+   "`title`: string или слот",
+   "`description`: string или слот",
+   "`showDescription`: boolean = true",
+   "`showAction`: boolean = true",
+   "`showMedia`: boolean = false",
+   "`showClose`: boolean = true",
+   "`showBadge`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "1662:1174"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "PromoCard",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "tone",
+    "align",
+    "title",
+    "description",
+    "showDescription",
+    "showAction",
+    "actionLabel",
+    "onAction",
+    "showMedia",
+    "media",
+    "showClose",
+    "onClose",
+    "closeLabel",
+    "showBadge",
+    "badgeLabel",
+    "children",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsPromoCard",
+   "file": "packages/vue/src/DsPromoCard.vue",
+   "props": [
+    "size",
+    "tone",
+    "align",
+    "title",
+    "description",
+    "showDescription",
+    "showAction",
+    "actionLabel",
+    "showMedia",
+    "media",
+    "showClose",
+    "closeLabel",
+    "showBadge",
+    "badgeLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/PromoCard",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; раскладка body и обводка после правки 13.11 стендом не перепроверены; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; раскладка body и обводка после правки 13.11 стендом не перепроверены; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web Sidebar banner → Promo card Size=S; Web App «Баннеры»: 280–374 / 375+ → Size=M, 545 → Size=L (17.11); Tone, Show description, Show action, Show media — новые."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "baseCard / banner | base Banner --2.0",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12)"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-05",
+    "title": "Размер по умолчанию M: Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state",
+    "axes": [
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

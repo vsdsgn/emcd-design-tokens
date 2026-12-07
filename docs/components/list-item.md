@@ -1,7 +1,7 @@
 # List item — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
-Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
+Собрано `scripts/contract-build.mjs` из `docs/contracts/list-item.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
 
 ## 1. Identity
 - Набор: `List item`. Status: beta. Level: molecule.

@@ -1,0 +1,492 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "chart-metric",
+ "name": "Chart metric",
+ "version": "8c58ca2a284d",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Chart metric",
+  "figmaName": "Chart metric",
+  "figmaId": "101:1011",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Chart metric",
+  "pageId": "1012:19",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Показатель над графиком: подпись и крупное значение, при необходимости иконка слева от значения.",
+  "when": "ключевое значение над графиком (текущий хешрейт, прибыль).",
+  "whenNot": "список показателей — Key-value row; карточка с динамикой — Stat card.",
+  "choice": [
+   "State (19.11): Default | Skeleton — подпись остаётся, значение — плашка той же высоты; в загрузке Tone=Default",
+   "Подпись и единица — `text/tertiary` (18.11, Стефан: вторичное тише, как в продукте); значение — `text/primary`",
+   "Tone отражает смысл значения, а не оценку: Default — значение в норме; Danger — вне нормы, критично («Отключен»); Warning — вне нормы, требует внимания (реджекты выше нормы); Success — подтверждённо хорошее значение.",
+   "Icon: Off — по умолчанию; On — иконка слева от значения (Icon · swap — иконка из `icon/*`), цвет — как у значения по Tone (`text/primary`, `text/danger`, `text/warning`, `text/success`; 2026-11-16).",
+   "Value — число до 228 по ширине, длиннее — формат K / M / T; единицы отделяются тонким пробелом.",
+   "Unit (16.11): единица отдельным текстом `text/secondary` того же кегля, по базовой линии (TH/s, %); Show unit = Off — единица уже в значении или не нужна. Ряд показателей в карточке — Chart metric через Divider Vertical (сводка «Воркеры»)."
+  ],
+  "never": "длинное число без формата K / M / T; цвет как единственный носитель тона.",
+  "limits": {
+   "figma": [
+    "maxw=240 size/chart-metric/max"
+   ],
+   "text": [
+    "Label — короткое название показателя: одна строка, max-width 228, усечение многоточием; полный текст — в `title` / тултипе.",
+    "Value — число с единицей, max-width 228; длиннее — продукт сокращает до K / M / T до передачи (многоточие в макете — только защита). Число — в формате локали.",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — подпись одна строка ≤ 228, «…»; значение не усекается.",
+    "Текст 200 %: те же пределы — подпись одна строка ≤ 228, «…» (полный текст — `title` / тултип); значение и единица — одна строка, не усекаются; наложений нет.",
+    "Value — число до 228 по ширине, длиннее — формат K / M / T; единицы отделяются тонким пробелом."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек (`space/4`), max-width `size/chart-metric/max`: `label` (`text/secondary`, `type/body/sm`) и `value row`.",
+   "`value row` (`space/4`): `icon` (`icon/size/md`, свойства Icon и Icon · swap) + `value` (`font/family/display`, `type/heading/lg` — 24 на Web, 16.11 по продукту; было `type/heading/md`, `font-weight/bold`; цвет по Tone: `text/primary` / `text/danger` / `text/warning` / `text/success`)."
+  ],
+  "nested": {
+   "(icons)": 5,
+   "Skeleton": 1
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "State: Default | Skeleton — значение заменяется плашкой той же высоты, подпись остаётся; Tone — не состояние, а смысл значения."
+  ],
+  "axis": [
+   "Default",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 5,
+   "full": 8,
+   "allowed": [
+    "Tone=Danger, State=Default",
+    "Tone=Default, State=Default",
+    "Tone=Default, State=Skeleton",
+    "Tone=Success, State=Default",
+    "Tone=Warning, State=Default"
+   ],
+   "forbidden": [
+    "Tone=Danger, State=Skeleton",
+    "Tone=Warning, State=Skeleton",
+    "Tone=Success, State=Skeleton"
+   ],
+   "forbiddenPairs": [
+    {
+     "Tone": "Danger",
+     "State": "Skeleton"
+    },
+    {
+     "Tone": "Warning",
+     "State": "Skeleton"
+    },
+    {
+     "Tone": "Success",
+     "State": "Skeleton"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Tone",
+    "values": [
+     "Default",
+     "Danger",
+     "Warning",
+     "Success"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 5,
+  "full": 8,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Текущий хешрейт",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "89.94",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon · swap",
+    "type": "instance-swap",
+    "default": "icon/lightning",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Unit",
+    "type": "text",
+    "default": "TH/s",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show unit",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon · swap",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Label — короткое название показателя: одна строка, max-width 228, усечение многоточием; полный текст — в `title` / тултипе.",
+  "Value — число с единицей, max-width 228; длиннее — продукт сокращает до K / M / T до передачи (многоточие в макете — только защита). Число — в формате локали.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — подпись одна строка ≤ 228, «…»; значение не усекается.",
+  "RTL: число и единица не зеркалятся, блок выравнивается по началу строки, иконка — со стороны начала.",
+  "Текст 200 %: те же пределы — подпись одна строка ≤ 228, «…» (полный текст — `title` / тултип); значение и единица — одна строка, не усекаются; наложений нет."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Подпись и значение — один блок: `role=\"group\"`, `aria-label` «Текущий хешрейт: 89,94 TH/s».",
+  "Цвет не единственный носитель тона — рядом иконка или знак."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/4",
+    "maxw:size/chart-metric/max"
+   ],
+   "label": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "value row": [
+    "gap:space/4"
+   ],
+   "icon": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "value": [
+    "f:text/danger",
+    "f:text/primary",
+    "f:text/success",
+    "f:text/warning",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "unit": [
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "skeleton · value": [
+    "f:skeleton/base",
+    "r:radius/container"
+   ]
+  },
+  "all": [
+   "font-weight/bold",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/md",
+   "radius/container",
+   "size/chart-metric/max",
+   "skeleton/base",
+   "space/4",
+   "text/danger",
+   "text/primary",
+   "text/success",
+   "text/tertiary",
+   "text/warning",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size"
+  ],
+  "minmax": [
+   "maxw=240 size/chart-metric/max"
+  ],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 5
+   },
+   {
+    "name": "Skeleton",
+    "count": 1
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Chart metric — борда · шаблон v3",
+   "id": "2350:13433",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1114,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Показатель:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Подпись и единица —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "ChartMetric",
+  "vue": "DsChartMetric",
+  "flutter": "DsChartMetric",
+  "service": false,
+  "props": [
+   "`tone`: default | danger | warning | success",
+   "`label`: string или слот",
+   "`value`: string или слот",
+   "`icon`: boolean = false",
+   "`unit`: string или слот",
+   "`showUnit`: boolean = false",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Skeleton"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "101:1011"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "ChartMetric",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "tone",
+    "label",
+    "value",
+    "unit",
+    "showUnit",
+    "icon",
+    "skeleton",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsChartMetric",
+   "file": "packages/vue/src/DsChartMetric.vue",
+   "props": [
+    "tone",
+    "label",
+    "value",
+    "unit",
+    "showUnit",
+    "icon",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/ChartMetric",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (label 228, value 228)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (label 228, value 228)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Песочница графиков: «Текущий хешрейт / Хешрейт за 1 день / Реджекты» (mining, WL), «Средняя температура / Плата N» (monitoring) → Label + Value; значение вне нормы → Tone Danger | Warning."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

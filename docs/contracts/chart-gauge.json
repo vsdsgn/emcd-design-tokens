@@ -1,0 +1,505 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "chart-gauge",
+ "name": "Chart gauge",
+ "version": "5711d89e8582",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Chart gauge",
+  "figmaName": "Chart gauge",
+  "figmaId": "2617:113",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "organism",
+  "page": "Chart gauge",
+  "pageId": "2617:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Chart gauge» (раздел ОРГАНИЗМЫ), draft с 28.11; Type Value — 01.12 (как legacy bar widget circle). Вложены Legend item (Marker Bar Size M) и Badge."
+  ]
+ },
+ "intent": {
+  "purpose": "Полукольцо: распределение одного множества по 2–5 статусам с итогом в центре (Segments) или одно значение на шкале с порогами (Value).",
+  "when": "распределение устройств, воркеров, пулов по статусам с общим итогом (Monitoring «Устройства», «pool status»); одно значение риска (LTV) на шкале.",
+  "whenNot": "динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — строки List item или Chart plot Type=Stacked bars; доли статусов строкой — Status bar.",
+  "choice": [
+   "Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям.",
+   "State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», значения легенды 0.",
+   "Легенда — Legend item со значением, 2 колонки (Show legend); клик по сегменту или пункту легенды — фильтр списка ниже.",
+   "Сборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom не нужен). Ширина 306 по умолчанию; дуга растягивается."
+  ],
+  "never": "цвета не из статусов; больше 5 сегментов; сегмент тоньше 8 % дуги; число без подписи (Caption).",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст (03.12): Value, min / max и пороги — одна строка, не усекаются (от 100 000 — K, от 1 000 000 — M, без дробной части; проценты — целые); Caption — одна строка ≤ `size/legend-item/max` (160), «…»; подпись легенды — Legend item, до 160, «…».",
+    "Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Segments: `gauge` — сегменты (векторы с обводкой 16, `status/danger|warning|success|neutral/solid`) и `center` (`value` Heading/XL `text/primary`, `caption` Body/MD `text/secondary`, зазор 4) → `legend` (зазор 24 между колонками, 8 между строками; отступ от дуги 16).",
+   "Value: `track` и `value` — дуги толщиной 14.5 (`control/track`, `status/success/solid`), `value` Display/MD `text/success`, `status` Badge S, `min` / `max` / `t1` / `t2` — Body/SM `text/tertiary`."
+  ],
+  "nested": {
+   "Legend item": 8,
+   "Badge": 1
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет у самого набора: данные, не контрол; пункты легенды — Legend item со своими состояниями",
+  "items": [
+   "State: Default · Empty (данных нет). Загрузка — Skeleton карточки (Chart card)."
+  ],
+  "axis": [
+   "Default",
+   "Empty"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Segments",
+     "Value"
+    ],
+    "default": "Segments",
+    "figmaDefault": "Segments"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Empty"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "20 561",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Caption",
+    "type": "text",
+    "default": "Всего устройств",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show legend",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Value — итог числом с разделителем тысяч («20 561»); Caption — что считаем («Всего устройств»).",
+  "Длинный текст (03.12): Value, min / max и пороги — одна строка, не усекаются (от 100 000 — K, от 1 000 000 — M, без дробной части; проценты — целые); Caption — одна строка ≤ `size/legend-item/max` (160), «…»; подпись легенды — Legend item, до 160, «…».",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Дуга не зеркалится: шкала — слева направо от плохого к хорошему."
+ ],
+ "events": [
+  "Клик по пункту легенды (или сегменту) — фильтр списка ниже (`onSegment`)."
+ ],
+ "behavior": {
+  "items": [
+   "Смена данных — без анимации дуги (пока); «Уменьшить движение» не требуется."
+  ],
+  "motion": [
+   "Смена данных — без анимации дуги (пока); «Уменьшить движение» не требуется."
+  ]
+ },
+ "a11y": [
+  "Segments — `role=group` с именем (Caption); легенда — список, значения словами. Value — `role=img` с именем «подпись, значение, статус».",
+  "Цвет не единственный носитель: у каждого сегмента — подпись и число в легенде."
+ ],
+ "tokens": {
+  "layers": {
+   "segment · Сбой": [
+    "s:status/danger/solid"
+   ],
+   "segment · Риск": [
+    "s:status/warning/solid"
+   ],
+   "segment · Норма": [
+    "s:status/success/solid"
+   ],
+   "segment · Выкл": [
+    "s:status/neutral/solid"
+   ],
+   "value": [
+    "f:status/success/solid",
+    "f:text/primary",
+    "f:text/success",
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontSize:type/heading/xl/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/display/md/line-height",
+    "lineHeight:type/heading/xl/line-height"
+   ],
+   "caption": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "Legend item": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "track": [
+    "f:control/track",
+    "s:control/track"
+   ],
+   "status": [
+    "f:status/success/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs"
+   ],
+   "min": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "max": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "t1": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "t2": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ]
+  },
+  "all": [
+   "control/track",
+   "font-weight/bold",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "radius/control-xs",
+   "size/badge-height/sm",
+   "size/badge/max",
+   "size/legend-item/max",
+   "space/4",
+   "space/6",
+   "space/8",
+   "status/danger/solid",
+   "status/neutral/solid",
+   "status/success/solid",
+   "status/success/subtle",
+   "status/warning/solid",
+   "text/primary",
+   "text/secondary",
+   "text/success",
+   "text/tertiary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/display/md/line-height",
+   "type/display/md/size",
+   "type/heading/xl/line-height",
+   "type/heading/xl/size"
+  ],
+  "minmax": [],
+  "rawCount": 27,
+  "raw": [
+   "(root):gap=16",
+   "(root):w=306",
+   "segment · Сбой:sw=16",
+   "segment · Риск:sw=16",
+   "segment · Норма:sw=16",
+   "segment · Выкл:sw=16",
+   "center:gap=4",
+   "legend:gap=24",
+   "column:gap=8",
+   "track:sw=16",
+   "track:w=290",
+   "track:h=145",
+   "(root):h=217",
+   "track:h=290"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Legend item",
+    "count": 8
+   },
+   {
+    "name": "Badge",
+    "count": 1
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Chart gauge — борда · шаблон v3",
+   "id": "2821:16178",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1499,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "State:",
+   "Сборка:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Type (01."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "ChartGauge",
+  "vue": "DsChartGauge",
+  "flutter": "DsChartGauge",
+  "service": false,
+  "props": [
+   "`type`: segments | value",
+   "`value`: string или слот",
+   "`caption`: string или слот",
+   "`showLegend`: boolean = true",
+   "`empty`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Empty"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`empty`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2617:113"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "ChartGauge",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "state",
+    "segments",
+    "value",
+    "caption",
+    "showLegend",
+    "tone",
+    "percent",
+    "badge",
+    "scale",
+    "emptyCaption",
+    "label",
+    "onSegment",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsChartGauge",
+   "file": "packages/vue/src/DsChartGauge.vue",
+   "props": [
+    "type",
+    "state",
+    "segments",
+    "value",
+    "caption",
+    "showLegend",
+    "tone",
+    "percent",
+    "badge",
+    "scale",
+    "emptyCaption",
+    "interactive",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/ChartGauge",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не прогонялся (draft)",
+  "variablesCheck": "не прогонялся (draft)",
+  "auditParity": "не прогонялся (draft)",
+  "notChecked": "набор draft: плагины и стенд не прогонялись; код (02.12) — SSR React / Vue и превью Light / Dark",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "not-run",
+    "evidence": "не прогонялся (draft)"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "not-run",
+    "evidence": "не прогонялся (draft)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "not-run",
+    "evidence": "не прогонялся (draft)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "набор draft: плагины и стенд не прогонялись; код (02.12) — SSR React / Vue и превью Light / Dark"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Monitoring «Устройства», «pool status» (полукольцо статусов) → Type=Segments; legacy bar widget type=circle (LTV-риск) → Type=Value."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Перевести в beta: стенд, плагины; Value — пороги как свойства (сейчас текстовые слои)."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

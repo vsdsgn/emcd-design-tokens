@@ -4,10 +4,12 @@
 //   значения токенов   ← build/json/emcd.{dark,light}.ios.json (подписи токенов и прозу README сохраняет)
 //   компоненты репо    ← claude-ds/components/<Comp>/{README.md,preview.html,style.css}
 //   статусы            ← claude-ds/status.json (карточка, README компонента, блок в README)
+//   контракт           ← docs/contracts/<id>.json: блок <!-- claude-ds:contract --> в README компонента (E2, 07.12; cdsContractBlock)
 // Пишет только изменившиеся файлы в --out (по умолчанию claude-ds/out/project) и печатает список.
 // Публикация — «обнови Claude DS» (docs/claude-ds.md).
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadContracts, cdsContractBlock, cdsFolder } from './contract-json.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
@@ -97,6 +99,8 @@ const bundleJs = exists(path.join(ROOT, 'claude-ds/bundle/bundle.js')) ? read(pa
 const CODE = new Set(((bundleJs.match(/@ds-bundle: (\{.*?\}) \*\//) || [])[1] ? JSON.parse(bundleJs.match(/@ds-bundle: (\{.*?\}) \*\//)[1]).components.map((x) => x.name) : []));
 if (bundleJs) { files.set('components/bundle.js', bundleJs); files.set('components/index.d.ts', read(path.join(ROOT, 'claude-ds/bundle/index.d.ts'))); }
 const pick = (c, f) => (exists(path.join(repoComp, c, f)) ? read(path.join(repoComp, c, f)) : exists(path.join(baseComp, c, f)) ? read(path.join(baseComp, c, f)) : null);
+const CONTRACT_MARK = /<!-- claude-ds:contract -->[\s\S]*?<!-- \/claude-ds:contract -->/;
+const CONTRACT_BY_FOLDER = new Map([...new Set(loadContracts().values())].filter((k) => k.kind === 'full' || k.kind === 'draft').map((k) => [cdsFolder(k.name), k]));
 for (const c of [...names].sort()) {
   const st = status[c] || (warn.push(`нет статуса у ${c} в claude-ds/status.json — draft`), 'draft');
   const S = STATUS[st];
@@ -121,6 +125,8 @@ for (const c of [...names].sort()) {
       const codeLine = `**Код:** React — \`${c}\` из \`window.EMCD\` (props — карточка API); Vue 3 — \`<Ds${c}>\` (\`packages/vue\`). Классы и токены те же.`;
       md = /^\*\*Код:\*\* .*$/m.test(md) ? md.replace(/^\*\*Код:\*\* .*$/m, codeLine) : md.replace(/^(\*\*Статус: .*)$/m, `$1\n\n${codeLine}`);
     }
+    const k = CONTRACT_BY_FOLDER.get(c);
+    if (k) { const block = cdsContractBlock(k, md.replace(CONTRACT_MARK, '')); md = CONTRACT_MARK.test(md) ? md.replace(CONTRACT_MARK, block) : `${md.trimEnd()}\n\n${block}\n`; }
     files.set(`components/${c}/README.md`, md);
   }
 }

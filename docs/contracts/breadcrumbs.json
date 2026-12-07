@@ -1,0 +1,344 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "breadcrumbs",
+ "name": "Breadcrumbs",
+ "version": "47b702ec4d9e",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Breadcrumbs",
+  "figmaName": "Breadcrumbs",
+  "figmaId": "168:10672",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Breadcrumbs",
+  "pageId": "366:5621",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Путь к текущей странице в глубокой иерархии (Web): «Главная / Воркеры / rig-01».",
+  "when": "3 и более уровня вложенности; стоит над заголовком страницы.",
+  "whenNot": "плоская навигация; App и Compact — там «назад» в Top bar.",
+  "choice": [
+   "Items: 2 / 3 / 4 — по числу уровней пути; Collapsed — первый пункт, «…» и два последних.",
+   "Длинный путь: больше 4 уровней или не помещается в ширину — Collapsed; «…» — кнопка, открывает Menu со скрытыми уровнями.",
+   "Последний пункт — текущая страница (Breadcrumb item State=Current), не ссылка; остальные — ссылки.",
+   "Разделитель — один на всю систему («/»).",
+   "Разделитель `separator` — «/» текстом, в экземплярах не переписывать; в коде — псевдоэлемент CSS (`li + li::before`), скрыт от читалки."
+  ],
+  "never": "крошки в App и Compact; ссылка на текущей странице; свой разделитель; больше 4 видимых пунктов; перенос на вторую строку.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный пункт: подпись — одна строка ≤ 200 с многоточием (Breadcrumb item), полное название — в тултипе. Ряд целиком не сжимается: не помещается — Collapsed.",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — пункт одна строка ≤ 200, «…».",
+    "Текст 200 %: те же пределы — пункт одна строка ≤ 200, «…» (полное название — тултип); не помещается ряд — Collapsed; наложений нет."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — горизонтальный ряд (`space/8`): экземпляры `Breadcrumb item` (`space/2`, `radius/control-xs`) и `separator` между ними.",
+   "`separator` — «/», `icon/tertiary`, `type/body/md`.",
+   "Последний `Breadcrumb item` — State=Current: `text/primary`, плотнее остальных.",
+   "Collapsed: первый пункт · «…» · два последних, между ними `separator`."
+  ],
+  "nested": {
+   "Breadcrumb item": 13
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "у набора нет; состояния — у вложенного `Breadcrumb item`",
+  "items": [
+   "Оси State нет. Пункт-ссылка — состояния `Breadcrumb item`; текущая страница неинтерактивна.",
+   "«…» — кнопка: фокусируется с клавиатуры, открывает Menu.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Items",
+    "values": [
+     "2",
+     "3",
+     "4",
+     "Collapsed"
+    ],
+    "default": "2",
+    "figmaDefault": "2"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Длинный пункт: подпись — одна строка ≤ 200 с многоточием (Breadcrumb item), полное название — в тултипе. Ряд целиком не сжимается: не помещается — Collapsed.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — пункт одна строка ≤ 200, «…».",
+  "RTL: порядок пунктов зеркалится (текущая страница — слева); названия не зеркалятся. На стенде направление не переключается.",
+  "Текст 200 %: те же пределы — пункт одна строка ≤ 200, «…» (полное название — тултип); не помещается ряд — Collapsed; наложений нет."
+ ],
+ "events": [
+  "`click` по пункту-ссылке — переход на уровень; по «…» — открыть Menu со скрытыми уровнями, выбор пункта — переход. У текущей страницы событий нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен; переход — навигация, без анимации самого компонента.",
+   "Collapsed: Menu со скрытыми уровнями открывается от «…»."
+  ],
+  "motion": [
+   "Статичен; переход — навигация, без анимации самого компонента."
+  ]
+ },
+ "a11y": [
+  "`nav` с `aria-label` «Хлебные крошки», внутри список `ol`; текущая страница — `aria-current=page`.",
+  "Разделители скрыты от читалки.",
+  "Клавиатура: Tab — по ссылкам, Enter — переход; текущая страница в порядок фокуса не входит.",
+  "«…» — кнопка с доступным именем и `aria-expanded`; Enter / Пробел — открыть Menu, ↑/↓ — выбор, Enter — переход, Esc — закрыть."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/8"
+   ],
+   "Breadcrumb item": [
+    "p:space/2",
+    "r:radius/control-xs"
+   ],
+   "separator": [
+    "f:icon/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ]
+  },
+  "all": [
+   "font-weight/regular",
+   "font/family/text",
+   "icon/tertiary",
+   "radius/control-xs",
+   "space/2",
+   "space/8",
+   "type/body/md/line-height",
+   "type/body/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Breadcrumb item",
+    "count": 13
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Page header"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Только Web (Desktop), над заголовком страницы; в App и Compact вместо крошек — «назад» в Top bar.",
+   "Hover — только с указателем."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Breadcrumbs — борда · шаблон v3",
+   "id": "2818:49627",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 982,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Последний пункт —",
+   "Длинный путь:",
+   "A11y:",
+   "Правила:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Breadcrumbs",
+  "vue": "DsBreadcrumbs",
+  "flutter": "DsBreadcrumbs",
+  "service": false,
+  "props": [
+   "`items`: 2 | 3 | 4 | collapsed"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "168:10672"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Breadcrumbs",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "items",
+    "collapsed",
+    "label",
+    "moreLabel",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsBreadcrumbs",
+   "file": "packages/vue/src/DsBreadcrumbs.vue",
+   "props": [
+    "items",
+    "collapsed",
+    "label",
+    "moreLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Breadcrumbs",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; Items=Collapsed добавлен после стенда и им не проверен; код — HTML/CSS",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; Items=Collapsed добавлен после стенда и им не проверен; код — HTML/CSS"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Legacy нет (DS Web / App — «—», legacy-map: «нет в legacy»); нужен скрин прода.",
+   "Items=Collapsed — новое значение (первый пункт, «…», два последних); прежние экземпляры не меняются."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

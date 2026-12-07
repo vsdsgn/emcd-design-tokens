@@ -1,0 +1,464 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "code-cell",
+ "name": "Code cell",
+ "version": "4630ff7f8ecc",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Code cell",
+  "figmaName": "Code cell",
+  "figmaId": "111:1272",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Code cell",
+  "pageId": "1012:6",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Только внутри Code input. Отдельно в макете не используется."
+  ]
+ },
+ "intent": {
+  "purpose": "Ячейка кода: одна цифра кода подтверждения.",
+  "when": "только внутри Code input — одна цифра кода.",
+  "whenNot": "отдельно в макете; ввод суммы или текста — Input.",
+  "choice": [
+   "Size: M 48 × 56 — 6 цифр и Compact (по умолчанию); L 64 × 68 — 4 цифры на Web. В ряду все ячейки одного размера.",
+   "State: Empty — цифра не введена; Focus — ячейка, куда пойдёт ввод (только одна в ряду); Filled — цифра введена; Error / Success — результат проверки, ставятся всем ячейкам сразу; Disabled — ввод недоступен.",
+   "Digit — ровно одна цифра."
+  ],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": [
+    "Digit — одна цифра 0–9, одна строка (`maxLines` 1, усечение «…» — 03.12); ячейка M / L вмещает любую цифру. Длину ограничивает код.",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: подложка `control/surface/default`, рамка `control/border/default` (`border/width/default`), `radius/control`; высота `size/code-cell/lg` | `size/code-cell/md`.",
+   "`digit` — цифра (`font/family/display`, `font-weight/bold`; L — `type/heading/xl` (24.11, было `type/display/md` — 48 на Large; Display — только промо и герой-заголовки), M — `type/heading/lg`); `caret` — каретка `border/focus` (только Focus).",
+   "Служебные: `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer` (свойства Focus ring, Show hit area, Safe margin)."
+  ],
+  "nested": {
+   "_Hit area": 24,
+   "_Safe margin": 12
+  },
+  "serviceLayers": {
+   "ring": 12,
+   "hitWeb": 12,
+   "hitApp": 12,
+   "safe": 12
+  }
+ },
+ "states": {
+  "group": "Поле: состояние — цветом рамки (`control/border/*`), слоя `state/layer` нет; Disabled — токены `*/disabled`",
+  "items": [
+   "Empty — цифра скрыта, ячейка пустая; Filled — цифра `text/primary`.",
+   "Focus — цифра скрыта, рамка `control/border/focus` (`border/width/focus`) + каретка.",
+   "Error — рамка `control/border/error`; Success — рамка `status/success/solid`; цифра `text/primary`.",
+   "Disabled — `control/surface/disabled`, `control/border/disabled`, цифра `text/disabled`.",
+   "Hover / Pressed нет.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Empty",
+   "Focus",
+   "Filled",
+   "Error",
+   "Success",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 12,
+   "full": 12,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Empty",
+     "Focus",
+     "Filled",
+     "Error",
+     "Success",
+     "Disabled"
+    ],
+    "default": "Empty",
+    "figmaDefault": "Empty"
+   }
+  ],
+  "variants": 12,
+  "full": 12,
+  "props": [
+   {
+    "name": "Digit",
+    "type": "text",
+    "default": "4",
+    "boundIn": 12,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 12,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 12,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 12,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Digit — одна цифра 0–9, одна строка (`maxLines` 1, усечение «…» — 03.12); ячейка M / L вмещает любую цифру. Длину ограничивает код.",
+  "Цифры не переводятся и не зеркалятся.",
+  "Текст 200 %: ячейка не меняет размер (фиксирован осью Size); цифра — одна строка, те же пределы."
+ ],
+ "events": [
+  "Собственных нет: ввод и проверку обрабатывает Code input."
+ ],
+ "behavior": {
+  "items": [
+   "Error и Success выставляются всему ряду одновременно; Focus — только у одной ячейки.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Ячейка — `input` с `inputmode=numeric` и именем «Цифра N из M».",
+  "Ошибка — `aria-invalid`; текст ошибки — у Code input."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:control/surface/default",
+    "f:control/surface/disabled",
+    "h:size/code-cell/lg",
+    "h:size/code-cell/md",
+    "r:radius/control",
+    "s:control/border/default",
+    "s:control/border/disabled",
+    "s:control/border/error",
+    "s:control/border/focus",
+    "s:status/success/solid",
+    "sw:border/width/default",
+    "sw:border/width/focus",
+    "w:size/code-cell/lg-width",
+    "w:size/code-cell/md-width"
+   ],
+   "digit": [
+    "f:text/disabled",
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/lg/size",
+    "fontSize:type/heading/xl/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/lg/line-height",
+    "lineHeight:type/heading/xl/line-height"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "caret": [
+    "f:border/accent",
+    "w:size/caret/width"
+   ]
+  },
+  "all": [
+   "border/accent",
+   "border/focus-ring",
+   "border/width/default",
+   "border/width/focus",
+   "border/width/focus-ring",
+   "control/border/default",
+   "control/border/disabled",
+   "control/border/error",
+   "control/border/focus",
+   "control/safe-margin",
+   "control/surface/default",
+   "control/surface/disabled",
+   "font-weight/bold",
+   "font/family/display",
+   "radius/control",
+   "radius/focus-ring",
+   "size/caret/width",
+   "size/code-cell/lg",
+   "size/code-cell/lg-width",
+   "size/code-cell/md",
+   "size/code-cell/md-width",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/disabled",
+   "text/primary",
+   "text/tertiary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/heading/xl/line-height",
+   "type/heading/xl/size"
+  ],
+  "minmax": [],
+  "rawCount": 26,
+  "raw": [
+   "hit area · web:w=64",
+   "hit area · web:h=68",
+   "caret:r=1",
+   "hit area · web:w=48",
+   "hit area · web:h=56"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Hit area",
+    "count": 24
+   },
+   {
+    "name": "_Safe margin",
+    "count": 12
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Code input"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Code cell — борда · шаблон v3",
+   "id": "2915:33676",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 838,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Ячейка кода (одна цифра).",
+   "Только внутри Code input.",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "CodeCell",
+  "vue": "DsCodeCell",
+  "flutter": "DsCodeCell",
+  "service": false,
+  "props": [
+   "`size`: m | l",
+   "`digit`: string или слот",
+   "`empty`: boolean",
+   "`error`: boolean",
+   "`success`: boolean",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Empty",
+    "Focus",
+    "Filled",
+    "Error",
+    "Success",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus"
+   ],
+   "inner": [
+    "Filled"
+   ],
+   "props": [
+    "`empty`",
+    "`error`",
+    "`success`",
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "111:1272"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; зона `hit area · app` не проверена (ячейки Web); кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; зона `hit area · app` не проверена (ячейки Web); кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web: ячейка кода 69 × 70 из «Подтверждение операции» → Code cell Size=L (64 × 68); 6 цифр и Compact → Size=M (48 × 56); состояния → State Empty | Focus | Filled | Error | Success | Disabled."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json"
+ ]
+}

@@ -1,0 +1,660 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "floating-button",
+ "name": "Floating button",
+ "version": "a42c4b710f03",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Floating button",
+  "figmaName": "Floating button",
+  "figmaId": "179:1295",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Floating button",
+  "pageId": "366:6658",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Плавающая кнопка главного действия экрана на Compact (App, мобильный веб): «Добавить воркер», «Пополнить».",
+  "when": "одно частое действие на экране-списке.",
+  "whenNot": "на Web — Button в шапке страницы; больше одного действия; форма — кнопка внизу формы.",
+  "choice": [
+   "Size (19.11): M 40 — вспомогательное поверх списка или дашборда («Выгрузить», «Калькулятор»), как в App (по умолчанию); L 56 — главное действие экрана-списка; только Layout=Extended. Type: Primary — главное; Secondary (`action/secondary/default`, текст `text/primary`) — нейтральное («Выгрузить»). Одна плавающая кнопка на экран",
+   "Layout: Icon — `control/height/xl` (56), только с однозначной иконкой и доступной подписью; Extended — иконка + подпись до 20 знаков, при прокрутке вниз сворачивается в Icon.",
+   "Одна на экран. Позиция: справа снизу (в RTL — слева), над Tab bar и безопасной зоной, отступ `space-md`.",
+   "Не перекрывает последний элемент списка: у контента отступ снизу.",
+   "Loading: True — действие выполняется (как у Icon button); только при State=Default (матрица 10 из 16).",
+   "Label и Icon (17.11) — свойства: подпись Extended и иконка из Icons («Выгрузить», «Калькулятор»)."
+  ],
+  "never": "на Web; две плавающие кнопки на экране; Icon с неоднозначной иконкой; подпись длиннее 20 знаков.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Подпись Extended — действие глаголом, до 20 знаков («Добавить воркер», «Пополнить»), одна строка; длиннее — многоточие по max-width 200 (2026-11-16).",
+    "Текст 200 % и языки: те же пределы — подпись Extended одна строка, max-width 200, дальше «…»; высота 56 и иконка не меняются; полный текст — `aria-label` / Tooltip (Web).",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`.",
+    "Layout: Icon — `control/height/xl` (56), только с однозначной иконкой и доступной подписью; Extended — иконка + подпись до 20 знаков, при прокрутке вниз сворачивается в Icon."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: скругление как у Button по высоте — `radius/control` (22.11, Стефан: не капсула, было `radius/chip`), заливка `action/primary/default`, тень Elevation/3 (`shadow/ambient` + `shadow/key`); Icon — квадрат `control/height/xl`, Extended — отступы `space/20`, зазор `space/8`.",
+   "`icon/plus` (`icon/size/md`) + `label` (`type/label/md`, `text/on-accent`) — подпись только у Extended.",
+   "Loading=True: Progress circle Mode=Indeterminate вместо иконки (дорожка `text/on-accent`, дуга `icon/on-accent`); у Extended подпись остаётся.",
+   "Служебные: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`."
+  ],
+  "nested": {
+   "(icons)": 25,
+   "Progress circle": 5
+  },
+  "serviceLayers": {
+   "ring": 25,
+   "hitWeb": 25,
+   "hitApp": 25,
+   "safe": 25
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer-inverse` × `state/hover` / `state/pressed`; Disabled — `action/disabled` и `text/disabled`",
+  "items": [
+   "Default — акцентная заливка с тенью.",
+   "Hover — слой `state/hover` поверх заливки (только с указателем).",
+   "Pressed — слой `state/pressed`, заметнее Hover.",
+   "Disabled — серая подложка `action/disabled`, иконка и подпись `text/disabled`, тени нет.",
+   "Loading=True — спиннер вместо иконки, кнопка не нажимается; только при State=Default.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Свойство Focus ring; кольцо повторяет скругление."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 25,
+   "full": 64,
+   "allowed": [
+    "Layout=Extended, Loading=False, State=Default, Size=L, Type=Primary",
+    "Layout=Extended, Loading=False, State=Default, Size=L, Type=Secondary",
+    "Layout=Extended, Loading=False, State=Default, Size=M, Type=Primary",
+    "Layout=Extended, Loading=False, State=Default, Size=M, Type=Secondary",
+    "Layout=Extended, Loading=False, State=Disabled, Size=L, Type=Primary",
+    "Layout=Extended, Loading=False, State=Disabled, Size=L, Type=Secondary",
+    "Layout=Extended, Loading=False, State=Disabled, Size=M, Type=Primary",
+    "Layout=Extended, Loading=False, State=Disabled, Size=M, Type=Secondary",
+    "Layout=Extended, Loading=False, State=Hover, Size=L, Type=Primary",
+    "Layout=Extended, Loading=False, State=Hover, Size=L, Type=Secondary",
+    "Layout=Extended, Loading=False, State=Hover, Size=M, Type=Primary",
+    "Layout=Extended, Loading=False, State=Hover, Size=M, Type=Secondary",
+    "Layout=Extended, Loading=False, State=Pressed, Size=L, Type=Primary",
+    "Layout=Extended, Loading=False, State=Pressed, Size=L, Type=Secondary",
+    "Layout=Extended, Loading=False, State=Pressed, Size=M, Type=Primary",
+    "Layout=Extended, Loading=False, State=Pressed, Size=M, Type=Secondary",
+    "Layout=Extended, Loading=True, State=Default, Size=L, Type=Primary",
+    "Layout=Extended, Loading=True, State=Default, Size=L, Type=Secondary",
+    "Layout=Extended, Loading=True, State=Default, Size=M, Type=Primary",
+    "Layout=Extended, Loading=True, State=Default, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=False, State=Default, Size=L, Type=Primary",
+    "Layout=Icon, Loading=False, State=Disabled, Size=L, Type=Primary",
+    "Layout=Icon, Loading=False, State=Hover, Size=L, Type=Primary",
+    "Layout=Icon, Loading=False, State=Pressed, Size=L, Type=Primary",
+    "Layout=Icon, Loading=True, State=Default, Size=L, Type=Primary"
+   ],
+   "forbidden": [
+    "Layout=Icon, Loading=False, State=Default, Size=M, Type=Primary",
+    "Layout=Icon, Loading=False, State=Default, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=False, State=Default, Size=L, Type=Secondary",
+    "Layout=Icon, Loading=False, State=Hover, Size=M, Type=Primary",
+    "Layout=Icon, Loading=False, State=Hover, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=False, State=Hover, Size=L, Type=Secondary",
+    "Layout=Icon, Loading=False, State=Pressed, Size=M, Type=Primary",
+    "Layout=Icon, Loading=False, State=Pressed, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=False, State=Pressed, Size=L, Type=Secondary",
+    "Layout=Icon, Loading=False, State=Disabled, Size=M, Type=Primary",
+    "Layout=Icon, Loading=False, State=Disabled, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=False, State=Disabled, Size=L, Type=Secondary",
+    "Layout=Icon, Loading=True, State=Default, Size=M, Type=Primary",
+    "Layout=Icon, Loading=True, State=Default, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=True, State=Default, Size=L, Type=Secondary",
+    "Layout=Icon, Loading=True, State=Hover, Size=M, Type=Primary",
+    "Layout=Icon, Loading=True, State=Hover, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=True, State=Hover, Size=L, Type=Primary",
+    "Layout=Icon, Loading=True, State=Hover, Size=L, Type=Secondary",
+    "Layout=Icon, Loading=True, State=Pressed, Size=M, Type=Primary",
+    "Layout=Icon, Loading=True, State=Pressed, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=True, State=Pressed, Size=L, Type=Primary",
+    "Layout=Icon, Loading=True, State=Pressed, Size=L, Type=Secondary",
+    "Layout=Icon, Loading=True, State=Disabled, Size=M, Type=Primary",
+    "Layout=Icon, Loading=True, State=Disabled, Size=M, Type=Secondary",
+    "Layout=Icon, Loading=True, State=Disabled, Size=L, Type=Primary",
+    "Layout=Icon, Loading=True, State=Disabled, Size=L, Type=Secondary",
+    "Layout=Extended, Loading=True, State=Hover, Size=M, Type=Primary",
+    "Layout=Extended, Loading=True, State=Hover, Size=M, Type=Secondary",
+    "Layout=Extended, Loading=True, State=Hover, Size=L, Type=Primary",
+    "Layout=Extended, Loading=True, State=Hover, Size=L, Type=Secondary",
+    "Layout=Extended, Loading=True, State=Pressed, Size=M, Type=Primary",
+    "Layout=Extended, Loading=True, State=Pressed, Size=M, Type=Secondary",
+    "Layout=Extended, Loading=True, State=Pressed, Size=L, Type=Primary",
+    "Layout=Extended, Loading=True, State=Pressed, Size=L, Type=Secondary",
+    "Layout=Extended, Loading=True, State=Disabled, Size=M, Type=Primary",
+    "Layout=Extended, Loading=True, State=Disabled, Size=M, Type=Secondary",
+    "Layout=Extended, Loading=True, State=Disabled, Size=L, Type=Primary",
+    "Layout=Extended, Loading=True, State=Disabled, Size=L, Type=Secondary"
+   ],
+   "forbiddenPairs": [
+    {
+     "Layout": "Icon",
+     "Size": "M"
+    },
+    {
+     "Layout": "Icon",
+     "Type": "Secondary"
+    },
+    {
+     "Loading": "True",
+     "State": "Hover"
+    },
+    {
+     "Loading": "True",
+     "State": "Pressed"
+    },
+    {
+     "Loading": "True",
+     "State": "Disabled"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Layout",
+    "values": [
+     "Icon",
+     "Extended"
+    ],
+    "default": "Extended",
+    "figmaDefault": "Extended"
+   },
+   {
+    "name": "Loading",
+    "values": [
+     "False",
+     "True"
+    ],
+    "default": "False",
+    "figmaDefault": "False"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Type",
+    "values": [
+     "Primary",
+     "Secondary"
+    ],
+    "default": "Primary",
+    "figmaDefault": "Primary"
+   }
+  ],
+  "variants": 25,
+  "full": 64,
+  "props": [
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 25,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 25,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 25,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Добавить воркер",
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon",
+    "type": "instance-swap",
+    "default": "icon/plus",
+    "boundIn": 25,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Show hit area, Safe margin, Focus ring — служебные, по умолчанию Off."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Icon",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Подпись Extended — действие глаголом, до 20 знаков («Добавить воркер», «Пополнить»), одна строка; длиннее — многоточие по max-width 200 (2026-11-16).",
+  "Icon — подпись только в доступном имени.",
+  "RTL: кнопка — слева снизу, иконка и подпись меняются местами; «плюс» не зеркалится.",
+  "Текст 200 % и языки: те же пределы — подпись Extended одна строка, max-width 200, дальше «…»; высота 56 и иконка не меняются; полный текст — `aria-label` / Tooltip (Web)."
+ ],
+ "events": [
+  "`click`; при Loading и Disabled не испускается."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Прокрутка списка вниз — Extended сворачивается в Icon.",
+   "Loading — спиннер крутится непрерывно; повторное нажатие блокируется.",
+   "Хаптик `haptic/press` на касании.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`<button>` с `aria-label` (у Icon — обязательно; у Extended имя — подпись); Enter и Пробел.",
+  "Не перекрывает последний элемент списка: отступ снизу у контента.",
+  "Disabled — `aria-disabled`; Loading — `aria-busy`."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:action/disabled",
+    "f:action/primary/default",
+    "f:action/secondary/default",
+    "gap:space/6",
+    "gap:space/8",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "p:space/16",
+    "p:space/20",
+    "r:radius/control",
+    "w:control/height/lg"
+   ],
+   "icon/plus": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "state layer": [
+    "f:state/layer-inverse",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/control"
+   ],
+   "spinner": [
+    "h:icon/size/lg",
+    "w:icon/size/lg"
+   ],
+   "label": [
+    "f:text/disabled",
+    "f:text/on-accent",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ]
+  },
+  "all": [
+   "action/disabled",
+   "action/primary/default",
+   "action/secondary/default",
+   "border/focus-ring",
+   "border/width/focus-ring",
+   "control/height/lg",
+   "control/height/md",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/lg",
+   "icon/size/md",
+   "radius/control",
+   "radius/focus-ring",
+   "shadow/ambient",
+   "shadow/key",
+   "space/16",
+   "space/20",
+   "space/6",
+   "space/8",
+   "state/hover",
+   "state/layer-inverse",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/disabled",
+   "text/on-accent",
+   "text/primary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 50,
+  "raw": [
+   "hit area · web:w=48",
+   "hit area · web:h=48",
+   "hit area · web:w=183",
+   "hit area · web:w=187",
+   "hit area · web:w=173",
+   "hit area · web:h=40",
+   "hit area · web:w=177"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 25
+   },
+   {
+    "name": "Progress circle",
+    "count": 5
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Только Compact: App (iOS, Android) и мобильный веб; на Web не используется — там Button в шапке страницы.",
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Floating button — борда · шаблон v3",
+   "id": "2915:42637",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1672,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Icon —",
+   "Позиция:",
+   "A11y:",
+   "Тень:",
+   "Правила:",
+   "Матрица:",
+   "Legacy:",
+   "Свойства (17."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "FloatingButton",
+  "vue": "DsFloatingButton",
+  "flutter": "DsFloatingButton",
+  "service": false,
+  "props": [
+   "`layout`: icon | extended",
+   "`loading`: boolean",
+   "`size`: m | l",
+   "`type`: primary | secondary",
+   "`label`: string или слот",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "`layout`: icon | extended (по умолчанию — extended, как в Figma; 03.12, было icon); `size` (l | m) и `type` (primary | secondary) действуют только при `layout=\"extended\"` — Icon всегда L 56 Primary.",
+   "`label` обязателен: подпись Extended или `aria-label` Icon; `icon` — имя иконки DS (по умолчанию `plus`) или узел; позиция справа снизу — у продукта."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "179:1295"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "FloatingButton",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "layout",
+    "size",
+    "type",
+    "label",
+    "icon",
+    "loading",
+    "htmlType"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsFloatingButton",
+   "file": "packages/vue/src/DsFloatingButton.vue",
+   "props": [
+    "layout",
+    "size",
+    "type",
+    "label",
+    "icon",
+    "loading",
+    "disabled",
+    "htmlType"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/FloatingButton",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; длинный текст и языки — только Icon, подпись Extended не проверена; RTL стенд не проверяет; код — HTML/CSS",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; длинный текст и языки — только Icon, подпись Extended не проверена; RTL стенд не проверяет; код — HTML/CSS"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS App `button float` (main | inside) → Floating button; DS Web — нет. Соответствие main / inside → Layout Icon | Extended не снято: размер 56, Extended и тень сверить с DS App.",
+   "State Hover | Pressed | Disabled и Loading — новые."
+  ],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "button float",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-04",
+    "title": "Floating button: layout по умолчанию extended, size m",
+    "axes": [
+     "Layout",
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

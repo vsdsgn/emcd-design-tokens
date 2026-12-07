@@ -1,0 +1,608 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "marker",
+ "name": "Marker",
+ "version": "aa72e216e69f",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Marker",
+  "figmaName": "Marker",
+  "figmaId": "84:595",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Marker",
+  "pageId": "1012:16",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Вложен в Legend item (exposed)."
+  ]
+ },
+ "intent": {
+  "purpose": "Метка — цветная точка или отрезок линии: серия графика (легенда, тултип) или статус (точка у Status, Chip, Tab). 22.11: Legend swatch и _Dot слиты в Marker.",
+  "when": "серия графика в легенде и тултипе (Size L 12); точка статуса внутри Status, Chip, Tab (Size S 6 / M 8).",
+  "whenNot": "статус с подписью — Status (в нём Marker); число — Badge Content=Number.",
+  "choice": [
+   "Shape: Dot — точки графика и статусы; Bar — квадрат: серии столбцов и областей (Bars, Stacked bars, Area) в легенде и тултипе; статусы Bar — M 2×8 (Status bar) и L 2×12 (07.12: легенда полосы занятости Fleet summary Capacity — «Остаток» Neutral L рядом с серией L, как legacy Мониторинг); Line — линии графика (только Size L).",
+   "Color: Series 1–8 — серии графика (Series 1 = `border/accent`, 2–8 = `data/*`); Success · Warning · Danger · Info · Neutral — статусы (`status/*/solid`).",
+   "Size: S 6 / M 8 (по умолчанию) — точка статуса; L 12 — легенда и тултип графика.",
+   "Series: 1–8 = `data/1`…`data/8`; не больше 8 серий.",
+   "Серии различаются не только цветом: у линий Series 5–8 — пунктир (5 — 4/2, 6 — 2/2, 7 — 6/2/2/2, 8 — 1/2), Series 1–4 — сплошные."
+  ],
+  "never": "девятая серия; цвет вне `data/*`; маркер без названия серии рядом.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Series: 1–8 = `data/1`…`data/8`; не больше 8 серий."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень `size/legend-swatch` (12 × 12); `marker` — точка или отрезок, цвет `data/1`…`data/8`, `radius/chip`; у Line — линия толщиной `chart/stroke`, Series 5–8 пунктиром."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Состояний нет."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": false,
+   "variants": 49,
+   "full": 117,
+   "allowed": [
+    "Shape=Bar, Color=Danger, Size=L",
+    "Shape=Bar, Color=Danger, Size=M",
+    "Shape=Bar, Color=Danger, Size=S",
+    "Shape=Bar, Color=Info, Size=L",
+    "Shape=Bar, Color=Info, Size=M",
+    "Shape=Bar, Color=Info, Size=S",
+    "Shape=Bar, Color=Neutral, Size=L",
+    "Shape=Bar, Color=Neutral, Size=M",
+    "Shape=Bar, Color=Neutral, Size=S",
+    "Shape=Bar, Color=Series 1, Size=L",
+    "Shape=Bar, Color=Series 2, Size=L",
+    "Shape=Bar, Color=Series 3, Size=L",
+    "Shape=Bar, Color=Series 4, Size=L",
+    "Shape=Bar, Color=Series 5, Size=L",
+    "Shape=Bar, Color=Series 6, Size=L",
+    "Shape=Bar, Color=Series 7, Size=L",
+    "Shape=Bar, Color=Series 8, Size=L",
+    "Shape=Bar, Color=Success, Size=L",
+    "Shape=Bar, Color=Success, Size=M",
+    "Shape=Bar, Color=Success, Size=S",
+    "Shape=Bar, Color=Warning, Size=L",
+    "Shape=Bar, Color=Warning, Size=M",
+    "Shape=Bar, Color=Warning, Size=S",
+    "Shape=Dot, Color=Danger, Size=M",
+    "Shape=Dot, Color=Danger, Size=S",
+    "Shape=Dot, Color=Info, Size=M",
+    "Shape=Dot, Color=Info, Size=S",
+    "Shape=Dot, Color=Neutral, Size=M",
+    "Shape=Dot, Color=Neutral, Size=S",
+    "Shape=Dot, Color=Series 1, Size=L",
+    "Shape=Dot, Color=Series 2, Size=L",
+    "Shape=Dot, Color=Series 3, Size=L",
+    "Shape=Dot, Color=Series 4, Size=L",
+    "Shape=Dot, Color=Series 5, Size=L",
+    "Shape=Dot, Color=Series 6, Size=L",
+    "Shape=Dot, Color=Series 7, Size=L",
+    "Shape=Dot, Color=Series 8, Size=L",
+    "Shape=Dot, Color=Success, Size=M",
+    "Shape=Dot, Color=Success, Size=S",
+    "Shape=Dot, Color=Warning, Size=M",
+    "Shape=Dot, Color=Warning, Size=S",
+    "Shape=Line, Color=Series 1, Size=L",
+    "Shape=Line, Color=Series 2, Size=L",
+    "Shape=Line, Color=Series 3, Size=L",
+    "Shape=Line, Color=Series 4, Size=L",
+    "Shape=Line, Color=Series 5, Size=L",
+    "Shape=Line, Color=Series 6, Size=L",
+    "Shape=Line, Color=Series 7, Size=L",
+    "Shape=Line, Color=Series 8, Size=L"
+   ],
+   "forbidden": [
+    "Shape=Dot, Color=Series 1, Size=S",
+    "Shape=Dot, Color=Series 1, Size=M",
+    "Shape=Dot, Color=Series 2, Size=S",
+    "Shape=Dot, Color=Series 2, Size=M",
+    "Shape=Dot, Color=Series 3, Size=S",
+    "Shape=Dot, Color=Series 3, Size=M",
+    "Shape=Dot, Color=Series 4, Size=S",
+    "Shape=Dot, Color=Series 4, Size=M",
+    "Shape=Dot, Color=Series 5, Size=S",
+    "Shape=Dot, Color=Series 5, Size=M",
+    "Shape=Dot, Color=Series 6, Size=S",
+    "Shape=Dot, Color=Series 6, Size=M",
+    "Shape=Dot, Color=Series 7, Size=S",
+    "Shape=Dot, Color=Series 7, Size=M",
+    "Shape=Dot, Color=Series 8, Size=S",
+    "Shape=Dot, Color=Series 8, Size=M",
+    "Shape=Dot, Color=Success, Size=L",
+    "Shape=Dot, Color=Warning, Size=L",
+    "Shape=Dot, Color=Danger, Size=L",
+    "Shape=Dot, Color=Info, Size=L",
+    "Shape=Dot, Color=Neutral, Size=L",
+    "Shape=Line, Color=Series 1, Size=S",
+    "Shape=Line, Color=Series 1, Size=M",
+    "Shape=Line, Color=Series 2, Size=S",
+    "Shape=Line, Color=Series 2, Size=M",
+    "Shape=Line, Color=Series 3, Size=S",
+    "Shape=Line, Color=Series 3, Size=M",
+    "Shape=Line, Color=Series 4, Size=S",
+    "Shape=Line, Color=Series 4, Size=M",
+    "Shape=Line, Color=Series 5, Size=S",
+    "Shape=Line, Color=Series 5, Size=M",
+    "Shape=Line, Color=Series 6, Size=S",
+    "Shape=Line, Color=Series 6, Size=M",
+    "Shape=Line, Color=Series 7, Size=S",
+    "Shape=Line, Color=Series 7, Size=M",
+    "Shape=Line, Color=Series 8, Size=S",
+    "Shape=Line, Color=Series 8, Size=M",
+    "Shape=Line, Color=Success, Size=S",
+    "Shape=Line, Color=Success, Size=M",
+    "Shape=Line, Color=Success, Size=L",
+    "Shape=Line, Color=Warning, Size=S",
+    "Shape=Line, Color=Warning, Size=M",
+    "Shape=Line, Color=Warning, Size=L",
+    "Shape=Line, Color=Danger, Size=S",
+    "Shape=Line, Color=Danger, Size=M",
+    "Shape=Line, Color=Danger, Size=L",
+    "Shape=Line, Color=Info, Size=S",
+    "Shape=Line, Color=Info, Size=M",
+    "Shape=Line, Color=Info, Size=L",
+    "Shape=Line, Color=Neutral, Size=S",
+    "Shape=Line, Color=Neutral, Size=M",
+    "Shape=Line, Color=Neutral, Size=L",
+    "Shape=Bar, Color=Series 1, Size=S",
+    "Shape=Bar, Color=Series 1, Size=M",
+    "Shape=Bar, Color=Series 2, Size=S",
+    "Shape=Bar, Color=Series 2, Size=M",
+    "Shape=Bar, Color=Series 3, Size=S",
+    "Shape=Bar, Color=Series 3, Size=M",
+    "Shape=Bar, Color=Series 4, Size=S",
+    "Shape=Bar, Color=Series 4, Size=M",
+    "Shape=Bar, Color=Series 5, Size=S",
+    "Shape=Bar, Color=Series 5, Size=M",
+    "Shape=Bar, Color=Series 6, Size=S",
+    "Shape=Bar, Color=Series 6, Size=M",
+    "Shape=Bar, Color=Series 7, Size=S",
+    "Shape=Bar, Color=Series 7, Size=M",
+    "Shape=Bar, Color=Series 8, Size=S",
+    "Shape=Bar, Color=Series 8, Size=M"
+   ],
+   "forbiddenPairs": [
+    {
+     "Shape": "Line",
+     "Color": "Success"
+    },
+    {
+     "Shape": "Line",
+     "Color": "Warning"
+    },
+    {
+     "Shape": "Line",
+     "Color": "Danger"
+    },
+    {
+     "Shape": "Line",
+     "Color": "Info"
+    },
+    {
+     "Shape": "Line",
+     "Color": "Neutral"
+    },
+    {
+     "Shape": "Line",
+     "Size": "S"
+    },
+    {
+     "Shape": "Line",
+     "Size": "M"
+    },
+    {
+     "Color": "Series 1",
+     "Size": "S"
+    },
+    {
+     "Color": "Series 1",
+     "Size": "M"
+    },
+    {
+     "Color": "Series 2",
+     "Size": "S"
+    },
+    {
+     "Color": "Series 2",
+     "Size": "M"
+    },
+    {
+     "Color": "Series 3",
+     "Size": "S"
+    },
+    {
+     "Color": "Series 3",
+     "Size": "M"
+    },
+    {
+     "Color": "Series 4",
+     "Size": "S"
+    },
+    {
+     "Color": "Series 4",
+     "Size": "M"
+    },
+    {
+     "Color": "Series 5",
+     "Size": "S"
+    },
+    {
+     "Color": "Series 5",
+     "Size": "M"
+    },
+    {
+     "Color": "Series 6",
+     "Size": "S"
+    },
+    {
+     "Color": "Series 6",
+     "Size": "M"
+    },
+    {
+     "Color": "Series 7",
+     "Size": "S"
+    },
+    {
+     "Color": "Series 7",
+     "Size": "M"
+    },
+    {
+     "Color": "Series 8",
+     "Size": "S"
+    },
+    {
+     "Color": "Series 8",
+     "Size": "M"
+    }
+   ],
+   "forbiddenOther": [
+    "Shape=Dot, Color=Success, Size=L",
+    "Shape=Dot, Color=Warning, Size=L",
+    "Shape=Dot, Color=Danger, Size=L",
+    "Shape=Dot, Color=Info, Size=L",
+    "Shape=Dot, Color=Neutral, Size=L"
+   ],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Shape",
+    "values": [
+     "Dot",
+     "Line",
+     "Bar"
+    ],
+    "default": "Dot",
+    "figmaDefault": "Dot"
+   },
+   {
+    "name": "Color",
+    "values": [
+     "Series 1",
+     "Series 2",
+     "Series 3",
+     "Series 4",
+     "Series 5",
+     "Series 6",
+     "Series 7",
+     "Series 8",
+     "Success",
+     "Warning",
+     "Danger",
+     "Info",
+     "Neutral"
+    ],
+    "default": "Success",
+    "figmaDefault": "Success"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   }
+  ],
+  "variants": 49,
+  "full": 117,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Текста нет; название серии — в Legend item.",
+  "Текст 200 %: маркер не растёт.",
+  "RTL: маркер — со стороны начала строки, порядок задаёт Legend item."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Декоративен (`aria-hidden`): название серии всегда рядом в тексте.",
+  "Контраст маркера с фоном — не ниже 3:1.",
+  "Серии различаются не только цветом: у линий разный штрих начиная с 5-й серии (WCAG 1.4.1)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "h:size/dot/md",
+    "h:size/dot/sm",
+    "h:size/legend-swatch",
+    "w:size/dot/md",
+    "w:size/dot/sm",
+    "w:size/legend-swatch"
+   ],
+   "dot": [
+    "f:status/danger/solid",
+    "f:status/info/solid",
+    "f:status/neutral/solid",
+    "f:status/success/solid",
+    "f:status/warning/solid",
+    "h:size/dot/md",
+    "h:size/dot/sm",
+    "w:size/dot/md",
+    "w:size/dot/sm"
+   ],
+   "marker": [
+    "f:border/accent",
+    "f:data/2",
+    "f:data/3",
+    "f:data/4",
+    "f:data/5",
+    "f:data/6",
+    "f:data/7",
+    "f:data/8",
+    "f:status/danger/solid",
+    "f:status/info/solid",
+    "f:status/neutral/solid",
+    "f:status/success/solid",
+    "f:status/warning/solid",
+    "r:radius/chip",
+    "s:data/5",
+    "s:data/6",
+    "s:data/7",
+    "s:data/8"
+   ]
+  },
+  "all": [
+   "border/accent",
+   "data/2",
+   "data/3",
+   "data/4",
+   "data/5",
+   "data/6",
+   "data/7",
+   "data/8",
+   "radius/chip",
+   "size/dot/md",
+   "size/dot/sm",
+   "size/legend-swatch",
+   "status/danger/solid",
+   "status/info/solid",
+   "status/neutral/solid",
+   "status/success/solid",
+   "status/warning/solid"
+  ],
+  "minmax": [],
+  "rawCount": 14,
+  "raw": [
+   "marker:sw=2",
+   "marker:r=9999"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": [
+   "Chart tooltip",
+   "Chip",
+   "Fleet summary",
+   "Legend item",
+   "Status",
+   "Status bar",
+   "Tab"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Цвета `data/*` зависят только от темы; от бренда и режима Platform не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Marker — борда · шаблон v3",
+   "id": "2915:2524",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1041,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Метка —",
+   "Серия 1 —",
+   "Когда использовать:",
+   "Когда нет:",
+   "Shape=Bar (01."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "Marker",
+  "vue": "DsMarker",
+  "flutter": "DsMarker",
+  "service": false,
+  "props": [
+   "`shape`: dot | line | bar",
+   "`color`: series-1 | series-2 | series-3 | series-4 | series-5 | series-6 | series-7 | series-8 | success | warning | danger | info | neutral",
+   "`size`: s | m | l"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "В коде — `LegendSwatch`, умолчание = Figma (03.12): `marker` dot (по умолчанию) | bar | line; `tone` success (по умолчанию, когда нет `series`) | warning | danger | info | neutral; `series` 1–8; `size` s 6 · m 8 (по умолчанию) · l 12. Legend item и Chart tooltip задают `marker=\"bar\"`, `series`, `size=\"l\"` явно."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "84:595"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), 200 %; текстовых и булевых свойств нет — длинный текст и языки неприменимы; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), 200 %; текстовых и булевых свойств нет — длинный текст и языки неприменимы; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `legend marker` → Legend swatch: Marker Dot | Line, Series 1–8."
+  ],
+  "legacy": [],
+  "nextMajor": [
+   {
+    "id": "NM-02",
+    "title": "LegendSwatch: умолчание = Figma Marker (Dot · Success · M)",
+    "axes": [
+     "Shape",
+     "Size",
+     "Color"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": "Marker (22.11): Legend swatch → Shape × Color=Series N × Size=L; _Dot → Shape=Dot × Color=тон × Size S/M"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "docs/migration/next-major.json"
+ ]
+}

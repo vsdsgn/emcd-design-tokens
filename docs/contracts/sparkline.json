@@ -1,0 +1,379 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "sparkline",
+ "name": "Sparkline",
+ "version": "89b75bfddf9d",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Sparkline",
+  "figmaName": "Sparkline",
+  "figmaId": "2480:3080",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "molecule",
+  "page": "Sparkline",
+  "pageId": "2480:2976",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Мини-график тренда без осей и сетки — в строке таблицы, плитке, List item. Типы — все виды Chart plot (Line, Area, Bars, Line + Bars, Multi-line, Dual area, Stacked bars), цвета серий те же. 80 × 24, растягивается.",
+  "when": "тренд рядом с числом (хешрейт по монете, доход за 7 дней), когда шкала и точные значения не нужны.",
+  "whenNot": "нужен анализ, период, подсказка по точке — Chart card / Chart plot.",
+  "choice": [
+   "Type — по данным, как у Chart plot рядом: Line — тренд одной величины; Area — объём; Bars — дискретные периоды; Line + Bars — две величины (вторая — `data/4`); Multi-line — сравнение серий; Dual area — две серии-объёма; Stacked bars — состав по периодам.",
+   "End point: On — у Line и Area, когда рядом текстом показано последнее значение (как в WL B2B «Last 7 days»)."
+  ],
+  "never": "оси, сетку и подписи внутри спарклайна; подсказку по точке и выбор периода — это Chart plot / Chart card",
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень 80 × 24 по умолчанию, без осей, сетки и подписей; растягивается (слои Scale).",
+   "Серии: `line`, `area`, `bar`, `line N`, `segment N` — цвета серий Chart plot (серия 1 — `border/accent`, далее `data/2…8`), толщина линии — `chart/stroke`.",
+   "End point: `point` 8 + `halo` 16 (24 %) на последнем значении."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 7,
+   "full": 7,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Bars",
+     "Line",
+     "Area",
+     "Line + Bars",
+     "Multi-line",
+     "Dual area",
+     "Stacked bars"
+    ],
+    "default": "Line",
+    "figmaDefault": "Line"
+   }
+  ],
+  "variants": 7,
+  "full": 7,
+  "props": [
+   {
+    "name": "End point",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": "только линейные типы (Line, Area): у столбиков и составных типов точки конца нет"
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Текста внутри нет: значение и подпись — рядом, текстом родителя.",
+  "RTL: ось времени не зеркалится (как у Chart plot)."
+ ],
+ "events": [],
+ "behavior": {
+  "items": [
+   "Неинтерактивный: без Hover, фокуса и подсказки; данные меняются без анимации."
+  ],
+  "motion": [
+   "Неинтерактивный: без Hover, фокуса и подсказки; данные меняются без анимации."
+  ]
+ },
+ "a11y": [
+  "рядом с числом — aria-hidden; если несёт смысл — role=img + aria-label («Хешрейт за 7 дней: рост на 12 %»)."
+ ],
+ "tokens": {
+  "layers": {
+   "line": [
+    "s:border/accent",
+    "sw:chart/stroke"
+   ],
+   "halo": [
+    "f:border/accent"
+   ],
+   "point": [
+    "f:border/accent",
+    "s:surface/current",
+    "sw:border/width/focus"
+   ],
+   "bar": [
+    "f:border/accent",
+    "f:data/4",
+    "r:radius/2xs"
+   ],
+   "area": [
+    "f:border/accent",
+    "f:data/4"
+   ],
+   "line 1": [
+    "s:border/accent",
+    "sw:chart/stroke"
+   ],
+   "line 2": [
+    "s:data/2",
+    "s:data/4",
+    "sw:chart/stroke"
+   ],
+   "line 3": [
+    "s:data/3",
+    "sw:chart/stroke"
+   ],
+   "line 4": [
+    "s:data/4",
+    "sw:chart/stroke"
+   ],
+   "segment 1": [
+    "f:border/accent",
+    "r:radius/2xs"
+   ],
+   "segment 2": [
+    "f:data/2",
+    "r:radius/2xs"
+   ],
+   "segment 3": [
+    "f:data/3",
+    "r:radius/2xs"
+   ],
+   "segment 4": [
+    "f:data/4",
+    "r:radius/2xs"
+   ]
+  },
+  "all": [
+   "border/accent",
+   "border/width/focus",
+   "chart/stroke",
+   "data/2",
+   "data/3",
+   "data/4",
+   "radius/2xs",
+   "surface/current"
+  ],
+  "minmax": [],
+  "rawCount": 19,
+  "raw": [
+   "(root):w=80",
+   "(root):h=24",
+   "halo:o=0.24",
+   "area:o=0.45"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Sparkline — борда · шаблон v3",
+   "id": "2843:3107",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1030,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Sparkline:",
+   "Размер:",
+   "Когда использовать:",
+   "Когда нет:",
+   "A11y:",
+   "Поиск:",
+   "End point (28."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Sparkline",
+  "vue": "DsSparkline",
+  "flutter": "DsSparkline",
+  "service": false,
+  "props": [
+   "`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars",
+   "`endPoint`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2480:3080"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Sparkline",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "data",
+    "series",
+    "width",
+    "height",
+    "label",
+    "className",
+    "style"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSparkline",
+   "file": "packages/vue/src/DsSparkline.vue",
+   "props": [
+    "type",
+    "data",
+    "series",
+    "width",
+    "height",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/Sparkline",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "DESC",
+    "text": "нет: Правила:"
+   },
+   {
+    "code": "RAW",
+    "text": "`halo:o=0.24`, `area:o=0.45`"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "2 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "—"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

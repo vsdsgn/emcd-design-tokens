@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — GOAL-6 E2: единый машиночитаемый контракт
+- `docs/contracts/<id>.json` — 123 файла (full 92, draft 24, platform 6, template 1), схема `docs/contracts/schema.json`, реестр `index.json`. Собирает `npm run contracts` (`scripts/contract-json.mjs` → JSON → md). Правка — только в источниках (см. `docs/component-contract.md`, раздел contract.json).
+- Из JSON читают: `docs/components/*.md` (байт в байт, кроме строки «Собрано …»), `agent-tree` (§7.5), `when-check` (Figma + README Claude DS), `agent-docs` (intent), `claude-ds.mjs` (блок `<!-- claude-ds:contract -->` в README компонента: «Когда» при отсутствии своих строк, запрещённые сочетания осей, реализации).
+- Сочетания осей 29 разреженных матриц — снимок Figma read-only `docs/contracts/sources/figma-variants.json` (E-372); при новом разреженном наборе или смене матрицы `contracts:check` падает → переснять (read-only `use_figma`, см. файл).
+- parity STATUS — в обе стороны; AvatarGroup добавлен в `claude-ds/status.json` (E-371, L-103). Claude DS: при следующей синхронизации (E9) уйдут блок контракта в 82 README и статус AvatarGroup.
+- DSP Vue и Flutter — `unknown` во всех контрактах: манифеста кода нет (E10).
+
 ## 07.12 — GOAL-6 E1: актуализация после Publish (пакет в Figma начат 16:15 UTC)
 - Опубликованное: Foundations = `figma/export-*.json` (1000 переменных, хеши 8 коллекций равны); Components видит последние Foundations (473 опубликованных переменных), Icons (34 образца) и Illustrations (13) — 0 расхождений; 122 публичных набора `CURRENT`. Рабочие файлы миграции — версии библиотек приняты (выборка наборов и переменных совпала).
 - Залипшие значения (E-347): `scripts/figma/rebind-stale.plugin.js` (L-102) — «Migration — все продукты» ≈2100, «Web App — Migration test» ≈570 привязок пересчитаны; масштабированные экземпляры не трогаем (E-349).

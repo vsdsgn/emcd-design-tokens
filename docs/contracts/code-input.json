@@ -1,0 +1,423 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "code-input",
+ "name": "Code input",
+ "version": "4098717e9c24",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Code input",
+  "figmaName": "Code input",
+  "figmaId": "111:1379",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Code input",
+  "pageId": "353:2852",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Ввод одноразового кода: ряд из 4 или 6 ячеек Code cell и строка сообщения под ним. Подтверждение — автоматически, когда введена последняя цифра.",
+  "when": "одноразовый код: 2FA при выводе и входе, код из пуш-уведомления, SMS, почты.",
+  "whenNot": "пароль — Password field; произвольное число — Input.",
+  "choice": [
+   "Length: 4 или 6 — по источнику кода (сколько цифр присылает сервис).",
+   "State: Default — ввод; Error — код неверный; Success — код принят; Disabled — ввод заблокирован (лимит попыток).",
+   "Ячейки одного размера: Code cell M везде; L — только Web при Length=4. Размер ячейки к Platform не привязан — выбирается в экземпляре по этому правилу (решение 2026-11-16).",
+   "Message — одно сообщение за раз: таймер повторной отправки, ошибка или блокировка. Show message = Off — когда сообщение показывает родитель.",
+   "Ширина не больше `size/code-input/max`. Отправка — автоматически после последней цифры; кнопка «Подтвердить» остаётся для доступности и вставки."
+  ],
+  "never": "другая длина кода; разные размеры ячеек в ряду; два сообщения одновременно.",
+  "limits": {
+   "figma": [
+    "maxw=400 size/code-input/max"
+   ],
+   "text": [
+    "Message — короткая строка: таймер, ошибка или блокировка. Ширина ≤ 356, текст по центру; до 2 строк (`maxLines` 2), дальше «…» (03.12); ряд ячеек не меняется.",
+    "Цифры не переводятся и не зеркалятся: в RTL порядок ячеек остаётся слева направо. Языки (de, ar, hi, th, ja, kk): те же пределы — сообщение до 2 строк по центру, «…».",
+    "Текст 200 %: ячейки не меняют размер; цифры — одна строка; сообщение — до 2 строк, дальше «…», наложений нет.",
+    "Ширина не больше `size/code-input/max`. Отправка — автоматически после последней цифры; кнопка «Подтвердить» остаётся для доступности и вставки."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек (`space/12`), max-width `size/code-input/max`: `cells` + `message`.",
+   "`cells` — ряд Code cell (4 или 6), зазор `space/16` / `space/8`; ячейки `size/code-cell/lg` / `size/code-cell/md`.",
+   "`message` — строка под рядом, по центру (`type/label/sm`, `font-weight/medium`); свойства Message и Show message.",
+   "Служебных слоёв у набора нет: кольцо фокуса, зона нажатия и безопасное поле — у Code cell."
+  ],
+  "nested": {
+   "Code cell": 40
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Поле ввода: состояние — цветом рамки ячеек (`control/border/*`) и сообщения; Hover и Pressed нет; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — введённые ячейки Filled, текущая Focus (рамка `control/border/focus`, `border/width/focus`, каретка), остальные Empty; сообщение `text/secondary`.",
+   "Error — все ячейки с рамкой `control/border/error`, сообщение `text/danger`.",
+   "Success — все ячейки с рамкой `status/success/solid`, сообщение `text/success`.",
+   "Disabled — ячейки `control/surface/disabled` / `control/border/disabled`, сообщение `text/disabled`."
+  ],
+  "axis": [
+   "Default",
+   "Error",
+   "Success",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 8,
+   "full": 8,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Length",
+    "values": [
+     "4",
+     "6"
+    ],
+    "default": "4",
+    "figmaDefault": "4"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Error",
+     "Success",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 8,
+  "full": 8,
+  "props": [
+   {
+    "name": "Message",
+    "type": "text",
+    "default": "Отправить код повторно через 0:45",
+    "boundIn": 8,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show message",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 8,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Message (текст, по умолчанию «Отправить код повторно через 0:45») — одно на все состояния: в Error и Success текст заменяет продукт. Show message — по умолчанию On."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Message — короткая строка: таймер, ошибка или блокировка. Ширина ≤ 356, текст по центру; до 2 строк (`maxLines` 2), дальше «…» (03.12); ряд ячеек не меняется.",
+  "Цифры не переводятся и не зеркалятся: в RTL порядок ячеек остаётся слева направо. Языки (de, ar, hi, th, ja, kk): те же пределы — сообщение до 2 строк по центру, «…».",
+  "Текст 200 %: ячейки не меняют размер; цифры — одна строка; сообщение — до 2 строк, дальше «…», наложений нет."
+ ],
+ "events": [
+  "Ввод цифры — фокус к следующей ячейке; последняя цифра — код отправляется (`complete`).",
+  "Вставка (Cmd / Ctrl + V, SMS-подсказка) — заполняет все ячейки.",
+  "Ошибка — очистка и фокус на первую ячейку."
+ ],
+ "behavior": {
+  "items": [
+   "Цифра появляется с подъёмом 4 px и проявлением (`motion/duration/feedback`); одна рамка фокуса перетекает между ячейками (spring morph).",
+   "Ошибка — однократная встряска ряда ±6 px за 300 мс + текст ошибки. «Уменьшить движение»: без встряски и перетекания.",
+   "Хаптик: `haptic/error` / `haptic/success`."
+  ],
+  "motion": [
+   "Цифра появляется с подъёмом 4 px и проявлением (`motion/duration/feedback`); одна рамка фокуса перетекает между ячейками (spring morph).",
+   "Ошибка — однократная встряска ряда ±6 px за 300 мс + текст ошибки. «Уменьшить движение»: без встряски и перетекания."
+  ]
+ },
+ "a11y": [
+  "`role=\"group\"` с подписью («Код из уведомления»); ячейки — «цифра N из M».",
+  "`inputmode=\"numeric\"`, `autocomplete=\"one-time-code\"` на первой ячейке.",
+  "Сообщение — `aria-describedby`; ошибка — `role=\"alert\"`.",
+  "Клавиатура: цифры; Backspace на пустой ячейке — назад и очистка; ← / → — между ячейками; вставка. Кольцо фокуса и зона нажатия — у Code cell."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12",
+    "maxw:size/code-input/max"
+   ],
+   "cells": [
+    "gap:space/16",
+    "gap:space/8"
+   ],
+   "Code cell": [
+    "f:control/surface/default",
+    "f:control/surface/disabled",
+    "h:size/code-cell/lg",
+    "h:size/code-cell/md",
+    "r:radius/control",
+    "s:control/border/default",
+    "s:control/border/disabled",
+    "s:control/border/error",
+    "s:control/border/focus",
+    "s:status/success/solid",
+    "sw:border/width/default",
+    "sw:border/width/focus",
+    "w:size/code-cell/lg-width",
+    "w:size/code-cell/md-width"
+   ],
+   "message": [
+    "f:text/danger",
+    "f:text/disabled",
+    "f:text/secondary",
+    "f:text/success",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ]
+  },
+  "all": [
+   "border/width/default",
+   "border/width/focus",
+   "control/border/default",
+   "control/border/disabled",
+   "control/border/error",
+   "control/border/focus",
+   "control/surface/default",
+   "control/surface/disabled",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/control",
+   "size/code-cell/lg",
+   "size/code-cell/lg-width",
+   "size/code-cell/md",
+   "size/code-cell/md-width",
+   "size/code-input/max",
+   "space/12",
+   "space/16",
+   "space/8",
+   "status/success/solid",
+   "text/danger",
+   "text/disabled",
+   "text/secondary",
+   "text/success",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "maxw=400 size/code-input/max"
+  ],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Code cell",
+    "count": 40
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Authorization widget"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Code input — борда · шаблон v3",
+   "id": "2818:20608",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1834,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Ввод одноразового кода:",
+   "Основа —",
+   "Поведение (для кода):",
+   "Движение:",
+   "A11y:",
+   "Хаптик:",
+   "Поиск:",
+   "Legacy:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "CodeInput",
+  "vue": "DsCodeInput",
+  "flutter": "DsCodeInput",
+  "service": false,
+  "props": [
+   "`length`: 4 | 6",
+   "`message`: string или слот",
+   "`showMessage`: boolean = true",
+   "`error`: boolean",
+   "`success`: boolean",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Error",
+    "Success",
+    "Disabled"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`error`",
+    "`success`",
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "111:1379"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (message 356)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (message 356)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web: «Введи код из пуш уведомления» (Web App → Безопасность → Подтверждение операции; 4 ячейки 69 × 70, цифра 28) → Code input Length=4; новое — Length=6, State Error | Success | Disabled, Message / Show message."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json"
+ ]
+}

@@ -4,6 +4,7 @@
     "ActionBar": "beta",
     "Amount": "deprecated",
     "Avatar": "beta",
+    "AvatarGroup": "beta",
     "Badge": "beta",
     "Breadcrumbs": "beta",
     "BulkActionBar": "draft",

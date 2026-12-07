@@ -1,0 +1,569 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "tooltip-tour",
+ "name": "Tooltip tour",
+ "version": "7aec6564ee1c",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Tooltip tour",
+  "figmaName": "Tooltip tour",
+  "figmaId": "1662:1318",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Tooltip tour",
+  "pageId": "1662:1177",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Вне базы (решение Стефана 2026-11-06): расширение Tooltip вместе с тултипами графиков; набор собран, не развивать."
+  ]
+ },
+ "intent": {
+  "purpose": "Подсказка онбординга с шагами: номер шага, заголовок, пояснение и кнопки «Пропустить» и «Далее», стрелка на элемент. Для обучающих туров по экрану.",
+  "when": "первый вход, новая функция, тур по нескольким элементам.",
+  "whenNot": "короткая подсказка на hover или фокус — Tooltip; постоянное объяснение — Suggest.",
+  "choice": [
+   "Title — до 2 строк, Description — до 3, дальше многоточие (решение 2026-11-15).",
+   "Placement: Top — подсказка над элементом (стрелка снизу); Bottom — под элементом (стрелка сверху). Выбирается по месту на экране.",
+   "Tone: Neutral — по умолчанию (`surface/raised`, обводка `border/default`); Accent — шаг, который надо выделить на нагруженном экране (`surface/accent`, текст `text/on-accent`).",
+   "Один шаг — одна подсказка; ширина до 320 (`size/tooltip/max`).",
+   "Состав как legacy (01.12): по умолчанию — заголовок с крестиком, текст, картинка, точки шагов и «Далее»; «Шаг N из M» (Show step) и «Пропустить» (Show skip) выключены, свойства сохранены.",
+   "Show progress — точки шагов (Page indicator) в туре из 2 и более шагов; на последнем шаге «Далее» меняется на «Готово»."
+  ],
+  "never": "больше одной подсказки тура на экране; Show skip = Off не на последнем шаге; повторный показ пройденного тура; подсказка без затемнения (`surface/overlay`).",
+  "limits": {
+   "figma": [
+    "minw=58 size/tooltip/min",
+    "maxw=320 size/tooltip/max"
+   ],
+   "text": [
+    "Длинный текст: ширина держится 320; заголовок — до 2 строк, описание — до 3, дальше многоточие (исправлено 15.11: описание было растянуто по высоте и резалось по рамке).",
+    "Title — до 2 строк, Description — до 3, дальше многоточие (решение 2026-11-15).",
+    "Один шаг — одна подсказка; ширина до 320 (`size/tooltip/max`)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Состав legacy base tooltip tour (01.12): корень `surface/raised` (Accent — `surface/accent`), обводка `border/default`, `radius/container`, тени `shadow/key` + `shadow/ambient`, поля `surface/padding/md` 12, зазор `space/8`, ширина 320.",
+   "`step` (скрыт по умолчанию, `type/label/md`, `text/tertiary`) → `header`: `title` (Heading/SM, до 2 строк) + `close` (Icon button S, Show close) → `description` (`type/label/md`, `text/secondary`, до 3 строк) → `media` (120, `radius/inner`, заглушка `surface/level-2`; Accent — `text/on-accent` 12 %; Show media).",
+   "`footer` (`space/8`): `progress` (Page indicator, Show progress) — `skip` (Button Link S, скрыт по умолчанию) — распорка — `next` (Button Secondary S; Accent — тоже Secondary: контраст на бренде). В Accent текст — `text/on-accent`, точки и крестик — `icon/on-accent`.",
+   "Стрелка — `_Tooltip arrow`."
+  ],
+  "nested": {
+   "Icon button": 4,
+   "Page indicator": 4,
+   "Button": 8,
+   "_Tooltip arrow": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет у самой подсказки: неинтерактивна; «Пропустить» и «Далее» — вложенные Button со своими состояниями",
+  "items": [
+   "Оси State нет. Шаги тура — смена текста (Step, Title, Description), не варианты."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Placement",
+    "values": [
+     "Top",
+     "Bottom"
+    ],
+    "default": "Top",
+    "figmaDefault": "Top"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Neutral",
+     "Accent"
+    ],
+    "default": "Neutral",
+    "figmaDefault": "Neutral"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Step",
+    "type": "text",
+    "default": "Шаг 1 из 4",
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Подключи Watcher link",
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "default": "Дай доступ на просмотр статистики без права управления. Ссылку можно отозвать в любой момент.",
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show step",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show skip",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show close",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show media",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show progress",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Step — «Шаг N из M», одна строка; Title — что это, коротко; Description — зачем. Кнопка последнего шага — «Готово».",
+  "Длинный текст: ширина держится 320; заголовок — до 2 строк, описание — до 3, дальше многоточие (исправлено 15.11: описание было растянуто по высоте и резалось по рамке).",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок 2 строки, описание 3, дальше «…».",
+  "Текст 200 %: те же пределы — заголовок 2 строки, описание 3, дальше «…»; ширина 320.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет."
+ ],
+ "events": [
+  "«Далее» — следующий шаг; на последнем «Готово» — тур завершён.",
+  "«Пропустить» или Esc — тур закрыт."
+ ],
+ "behavior": {
+  "items": [
+   "Затемняет экран (`surface/overlay`) и подсвечивает элемент; стрелка указывает на него.",
+   "Тур показывается один раз."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`role=\"dialog\"` с `aria-label`; фокус — на заголовке шага и заперт внутри подсказки.",
+  "Клавиатура: Esc — пропустить тур; ← / → — предыдущий / следующий шаг; Tab — по кнопкам.",
+  "Шаг озвучивается («Шаг 1 из 4»).",
+  "Зоны нажатия и кольцо фокуса — у вложенных Button."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:surface/accent",
+    "f:surface/raised",
+    "gap:space/8",
+    "maxw:size/tooltip/max",
+    "minw:size/tooltip/min",
+    "p:surface/padding/md",
+    "r:radius/container",
+    "s:border/default",
+    "sw:border/width/default"
+   ],
+   "step": [
+    "f:text/on-accent",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "title": [
+    "f:text/on-accent",
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/sm/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/sm/line-height"
+   ],
+   "close": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ],
+   "description": [
+    "f:text/on-accent",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "media": [
+    "f:surface/level-2",
+    "f:text/on-accent",
+    "r:radius/inner"
+   ],
+   "footer": [
+    "gap:space/8"
+   ],
+   "progress": [
+    "gap:space/6"
+   ],
+   "skip": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "next": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/6",
+    "r:radius/sm"
+   ]
+  },
+  "all": [
+   "action/secondary/default",
+   "border/default",
+   "border/width/default",
+   "control/height/sm",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "radius/container",
+   "radius/inner",
+   "radius/sm",
+   "radius/xs",
+   "shadow/ambient",
+   "shadow/key",
+   "size/button/min",
+   "size/tooltip/max",
+   "size/tooltip/min",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/accent",
+   "surface/level-2",
+   "surface/padding/md",
+   "surface/raised",
+   "text/on-accent",
+   "text/primary",
+   "text/secondary",
+   "text/tertiary",
+   "type/heading/sm/line-height",
+   "type/heading/sm/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=58 size/tooltip/min",
+   "maxw=320 size/tooltip/max"
+  ],
+  "rawCount": 8,
+  "raw": [
+   "(root):w=320",
+   "header:gap=8"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Icon button",
+    "count": 4
+   },
+   {
+    "name": "Page indicator",
+    "count": 4
+   },
+   {
+    "name": "Button",
+    "count": 8
+   },
+   {
+    "name": "_Tooltip arrow",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Tooltip tour — борда · шаблон v3",
+   "id": "2203:31450",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1452,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:",
+   "Токены:",
+   "Title —",
+   "Слой (z-index):"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "TooltipTour",
+  "vue": "DsTooltipTour",
+  "flutter": "DsTooltipTour",
+  "service": false,
+  "props": [
+   "`placement`: top | bottom",
+   "`tone`: neutral | accent",
+   "`step`: string или слот",
+   "`title`: string или слот",
+   "`description`: string или слот",
+   "`showStep`: boolean = false",
+   "`showSkip`: boolean = false",
+   "`showClose`: boolean = true",
+   "`showMedia`: boolean = true",
+   "`showProgress`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Код (02.12): `TooltipTour` — `title`, `description`, `step` / `total` (точки Page indicator и «Шаг N из M»), `showStep` / `showSkip` (по умолчанию false), `showClose` + `onClose`, `showMedia` + `media` (узел картинки), `showProgress`, `onNext` (на последнем шаге — `doneLabel` «Готово»), `onSkip`; `placement` top | bottom, `tone` neutral | accent; Esc — `onSkip` ?? `onClose`. В Accent «Далее» — `action/secondary/default` + `text/primary`, как в Figma."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "1662:1318"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "TooltipTour",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "placement",
+    "tone",
+    "title",
+    "description",
+    "step",
+    "total",
+    "stepLabel",
+    "showStep",
+    "showSkip",
+    "skipLabel",
+    "onSkip",
+    "showClose",
+    "onClose",
+    "closeLabel",
+    "showMedia",
+    "media",
+    "showProgress",
+    "nextLabel",
+    "doneLabel",
+    "onNext",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTooltipTour",
+   "file": "packages/vue/src/DsTooltipTour.vue",
+   "props": [
+    "placement",
+    "tone",
+    "title",
+    "description",
+    "step",
+    "total",
+    "stepLabel",
+    "showStep",
+    "showSkip",
+    "skipLabel",
+    "showClose",
+    "closeLabel",
+    "showMedia",
+    "showProgress",
+    "nextLabel",
+    "doneLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/TooltipTour",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; Show skip = Off после правки footer стендом не перепроверен; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; Show skip = Off после правки footer стендом не перепроверен; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web Tooltip tour (color, neutral) → Tone Accent | Neutral; Placement Top | Bottom; степпер `.🔸 slider counter` → текст Step."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base tooltip | Tooltip tour",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12)"
+   },
+   {
+    "source": "DS App",
+    "set": "Onboarding tooltip | tooltip | tooltip tour",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

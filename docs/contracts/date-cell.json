@@ -1,0 +1,473 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "date-cell",
+ "name": "Date cell",
+ "version": "e08355b123f5",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Date cell",
+  "figmaName": "Date cell",
+  "figmaId": "169:1370",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Date cell",
+  "pageId": "1012:7",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Атом сетки Calendar; вне Calendar не используется."
+  ]
+ },
+ "intent": {
+  "purpose": "Ячейка одного дня в сетке Calendar: число и одно смысловое состояние (сегодня, выбран, край или середина диапазона, соседний месяц, недоступен).",
+  "when": "только внутри Calendar — один день сетки.",
+  "whenNot": "отдельно в макете; дата в тексте или таблице — обычный текст.",
+  "choice": [
+   "State — одно значение на день, смыслы не смешиваются: Today — сегодня; Selected — выбранный день; Range start / Range end — края диапазона; Range middle — дни внутри диапазона; Outside — день соседнего месяца; Disabled — день недоступен для выбора.",
+   "Default, Hover, Pressed — обычный день и его отклик на указатель и нажатие.",
+   "Ячейка квадратная (`control/height/md`); Day — только число дня, по центру, табличные цифры."
+  ],
+  "never": "два смысла в одной ячейке.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — квадрат `control/height/md` × `control/height/md`, `radius/control-sm`; заливка `action/primary/default` (Selected, Range start / end) или `accent/subtle` (Range middle); обводка `border/accent`, `border/width/default` (Today).",
+   "`day` — число (`font/family/text`, `type/body/md` / `type/label/md`): `text/primary`, `text/accent`, `text/on-accent`, `text/tertiary` (Outside), `text/disabled` (Disabled).",
+   "Служебные: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer` (свойства Focus ring, Show hit area, Safe margin)."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 10,
+   "hitWeb": 10,
+   "hitApp": 10,
+   "safe": 10
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — число `text/primary` без подложки; Hover / Pressed — слой `state/layer` × `state/hover` / `state/pressed`.",
+   "Today — обводка `border/accent`, число `text/accent`; Selected — заливка `action/primary/default`, число `text/on-accent`.",
+   "Range start / Range end — как Selected, углы со стороны диапазона прямые (Range start — справа, Range end — слева); Range middle — заливка `accent/subtle`.",
+   "Outside — число `text/tertiary`, без подложки; Disabled — число `text/disabled`, зачёркнуто, не нажимается, без Hover.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Today",
+   "Selected",
+   "Range start",
+   "Range middle",
+   "Range end",
+   "Outside",
+   "Disabled",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 10,
+   "full": 10,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Today",
+     "Selected",
+     "Range start",
+     "Range middle",
+     "Range end",
+     "Outside",
+     "Disabled",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 10,
+  "full": 10,
+  "props": [
+   {
+    "name": "Day",
+    "type": "text",
+    "default": "14",
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 10,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 10,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 10,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Day — число 1–31, одна строка (`maxLines` 1, 03.12); «31» вмещается в ячейку. Не переводится и не зеркалится; в Day передаётся только число.",
+  "RTL: порядок дней в сетке и стороны Range start / Range end зеркалит Calendar.",
+  "Текст 200 %: ячейка не меняет размер; число — одна строка, те же пределы (проверено на стенде: «31» вмещается)."
+ ],
+ "events": [
+  "`click` → выбор дня (обрабатывает Calendar); у Disabled событий нет."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`role=\"gridcell\"` с кнопкой внутри; выбранный день — `aria-selected`, сегодня — `aria-current=\"date\"`, недоступный — `aria-disabled`.",
+  "Доступное имя — полная дата («14 октября 2026»).",
+  "Кнопка: Tab — фокус, Enter / Пробел — выбрать."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:accent/subtle",
+    "f:action/primary/default",
+    "h:control/height/md",
+    "r:radius/control-sm",
+    "s:border/accent",
+    "sw:border/width/default",
+    "w:control/height/md"
+   ],
+   "day": [
+    "f:text/accent",
+    "f:text/disabled",
+    "f:text/on-accent",
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/label/md/line-height",
+    "textRangeFills:text/tertiary"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring-inner",
+    "r:radius/focus-ring-sm",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/control-sm"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "action/primary/default",
+   "border/accent",
+   "border/focus-ring",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/height/md",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/text",
+   "radius/control-sm",
+   "radius/focus-ring-inner",
+   "radius/focus-ring-sm",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/accent",
+   "text/disabled",
+   "text/on-accent",
+   "text/primary",
+   "text/tertiary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 20,
+  "raw": [
+   "hit area · web:w=40",
+   "hit area · web:h=40"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": [
+   "Calendar"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Date cell — борда · шаблон v3",
+   "id": "2108:71485",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 859,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Ячейка дня в Calendar.",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "DateCell",
+  "vue": "DsDateCell",
+  "flutter": "DsDateCell",
+  "service": false,
+  "props": [
+   "`day`: string или слот",
+   "`today`: boolean",
+   "`selected`: boolean",
+   "`outside`: boolean",
+   "`disabled`: boolean",
+   "`range`: start | middle | end"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Today",
+    "Selected",
+    "Range start",
+    "Range middle",
+    "Range end",
+    "Outside",
+    "Disabled",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`today`",
+    "`selected`",
+    "`outside`",
+    "`disabled`",
+    "`range`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "169:1370"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "DateCell",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "day",
+    "state",
+    "disabled",
+    "label"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsDateCell",
+   "file": "packages/vue/src/DsDateCell.vue",
+   "props": [
+    "day",
+    "state",
+    "disabled",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/DateCell",
+   "readme": false
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кольцо фокуса и Safe margin видны частично (ряд стенда обрезает выступ); кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кольцо фокуса и Safe margin видны частично (ряд стенда обрезает выступ); кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `PeriodGridItem` (DataPicker / PeriodGrid) → Date cell; DS App — нет. Ось State (10 значений) и свойство Day — по набору 2.0; размер ячейки сверить с `PeriodGrid`."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

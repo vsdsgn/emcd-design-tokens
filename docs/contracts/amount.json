@@ -1,0 +1,691 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "amount",
+ "name": "Amount",
+ "version": "52de11a1ce52",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Amount",
+  "figmaName": "Amount · deprecated",
+  "figmaId": "167:78",
+  "figmaType": "component-set",
+  "status": "deprecated",
+  "level": "atom",
+  "page": "Amount",
+  "pageId": "364:4398",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Денежная сумма: число, тикер и необязательный фиатный эквивалент. Единый способ показать сумму в продукте.",
+  "when": "баланс, сумма операции, доход, цена — в карточках, строках списков и таблиц, шапках экранов.",
+  "whenNot": "поле ввода суммы — Input amount; изменение в процентах — Badge или Chart metric; число без валюты — обычный текст.",
+  "choice": [
+   "Tone (19.11): Default | Success | Danger — цвет суммы без знака (только Sign=None): итог дохода в Калькуляторе — Success. Знак и цвет вместе — Sign=Positive / Negative",
+   "State (19.11): Default | Skeleton — плашка вместо суммы той же высоты (строка значения + фиат, если включён); в загрузке Sign=None",
+   "Size: S — строки списков и таблиц на Compact (12); M — карточки и таблицы Web (14, как значения соседних ячеек — 19.11); L — заголовок блока; XL — главный баланс экрана (один на экран); 24.11 — `type/display/sm` 32 на всех ширинах (было `type/display/lg` — 56 на 1440 при 28 в production).",
+   "Sign: None — остаток и цена; Positive — поступление (`text/success`, знак «+»); Negative — списание (`text/primary`, знак «−» U+2212).",
+   "Show fiat — эквивалент второй строкой; выключается в плотных таблицах, где фиат — отдельная колонка.",
+   "Align (17.11): Start — по умолчанию; End — сумма у конца строки (List item, Key-value row, ячейка таблицы Align=End)."
+  ],
+  "never": "красный цвет для списаний; усечение или перенос суммы; дефис вместо минуса; тикер без неразрывного пробела.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст: сумма не усекается и не переносится; не помещается — родитель уменьшает Size на шаг или убирает Fiat."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек: строка `value` + `ticker`, под ней `fiat` (`text/secondary`).",
+   "S / M — `font/family/text` `font-weight/medium` у значения и тикера, фиат — regular (22.11, по production: суммы Medium во всех экранах Web и App), с табличными цифрами (17.11: моно — только в осях графиков; было `font/family/mono`); L — `type/heading/lg` (Web 24, Compact 20; 19.11: было `type/heading/xl` — на Web давал 32, в продукте сводка 24), Bold, `font/family/text`, тикер того же кегля Medium (18.11: итоги «Всего начислено», «Сумма всех выплат», сводка дашборда; 17.11 было 20 Medium); XL — `font/family/display`, Bold."
+  ],
+  "nested": {
+   "Skeleton": 16
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Своих состояний нет. Загрузка — Skeleton на месте суммы у родителя; скрытый баланс — маска «•••» у родителя."
+  ],
+  "axis": [
+   "Default",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 48,
+   "full": 144,
+   "allowed": [
+    "Size=L, Sign=Negative, Align=End, State=Default, Tone=Default",
+    "Size=L, Sign=Negative, Align=Start, State=Default, Tone=Default",
+    "Size=L, Sign=None, Align=End, State=Default, Tone=Danger",
+    "Size=L, Sign=None, Align=End, State=Default, Tone=Default",
+    "Size=L, Sign=None, Align=End, State=Default, Tone=Success",
+    "Size=L, Sign=None, Align=End, State=Skeleton, Tone=Default",
+    "Size=L, Sign=None, Align=Start, State=Default, Tone=Danger",
+    "Size=L, Sign=None, Align=Start, State=Default, Tone=Default",
+    "Size=L, Sign=None, Align=Start, State=Default, Tone=Success",
+    "Size=L, Sign=None, Align=Start, State=Skeleton, Tone=Default",
+    "Size=L, Sign=Positive, Align=End, State=Default, Tone=Default",
+    "Size=L, Sign=Positive, Align=Start, State=Default, Tone=Default",
+    "Size=M, Sign=Negative, Align=End, State=Default, Tone=Default",
+    "Size=M, Sign=Negative, Align=Start, State=Default, Tone=Default",
+    "Size=M, Sign=None, Align=End, State=Default, Tone=Danger",
+    "Size=M, Sign=None, Align=End, State=Default, Tone=Default",
+    "Size=M, Sign=None, Align=End, State=Default, Tone=Success",
+    "Size=M, Sign=None, Align=End, State=Skeleton, Tone=Default",
+    "Size=M, Sign=None, Align=Start, State=Default, Tone=Danger",
+    "Size=M, Sign=None, Align=Start, State=Default, Tone=Default",
+    "Size=M, Sign=None, Align=Start, State=Default, Tone=Success",
+    "Size=M, Sign=None, Align=Start, State=Skeleton, Tone=Default",
+    "Size=M, Sign=Positive, Align=End, State=Default, Tone=Default",
+    "Size=M, Sign=Positive, Align=Start, State=Default, Tone=Default",
+    "Size=S, Sign=Negative, Align=End, State=Default, Tone=Default",
+    "Size=S, Sign=Negative, Align=Start, State=Default, Tone=Default",
+    "Size=S, Sign=None, Align=End, State=Default, Tone=Danger",
+    "Size=S, Sign=None, Align=End, State=Default, Tone=Default",
+    "Size=S, Sign=None, Align=End, State=Default, Tone=Success",
+    "Size=S, Sign=None, Align=End, State=Skeleton, Tone=Default",
+    "Size=S, Sign=None, Align=Start, State=Default, Tone=Danger",
+    "Size=S, Sign=None, Align=Start, State=Default, Tone=Default",
+    "Size=S, Sign=None, Align=Start, State=Default, Tone=Success",
+    "Size=S, Sign=None, Align=Start, State=Skeleton, Tone=Default",
+    "Size=S, Sign=Positive, Align=End, State=Default, Tone=Default",
+    "Size=S, Sign=Positive, Align=Start, State=Default, Tone=Default",
+    "Size=XL, Sign=Negative, Align=End, State=Default, Tone=Default",
+    "Size=XL, Sign=Negative, Align=Start, State=Default, Tone=Default",
+    "Size=XL, Sign=None, Align=End, State=Default, Tone=Danger",
+    "Size=XL, Sign=None, Align=End, State=Default, Tone=Default",
+    "Size=XL, Sign=None, Align=End, State=Default, Tone=Success",
+    "Size=XL, Sign=None, Align=End, State=Skeleton, Tone=Default",
+    "Size=XL, Sign=None, Align=Start, State=Default, Tone=Danger",
+    "Size=XL, Sign=None, Align=Start, State=Default, Tone=Default",
+    "Size=XL, Sign=None, Align=Start, State=Default, Tone=Success",
+    "Size=XL, Sign=None, Align=Start, State=Skeleton, Tone=Default",
+    "Size=XL, Sign=Positive, Align=End, State=Default, Tone=Default",
+    "Size=XL, Sign=Positive, Align=Start, State=Default, Tone=Default"
+   ],
+   "forbidden": [
+    "Size=S, Sign=None, Align=Start, State=Skeleton, Tone=Success",
+    "Size=S, Sign=None, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=S, Sign=None, Align=End, State=Skeleton, Tone=Success",
+    "Size=S, Sign=None, Align=End, State=Skeleton, Tone=Danger",
+    "Size=S, Sign=Positive, Align=Start, State=Default, Tone=Success",
+    "Size=S, Sign=Positive, Align=Start, State=Default, Tone=Danger",
+    "Size=S, Sign=Positive, Align=Start, State=Skeleton, Tone=Default",
+    "Size=S, Sign=Positive, Align=Start, State=Skeleton, Tone=Success",
+    "Size=S, Sign=Positive, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=S, Sign=Positive, Align=End, State=Default, Tone=Success",
+    "Size=S, Sign=Positive, Align=End, State=Default, Tone=Danger",
+    "Size=S, Sign=Positive, Align=End, State=Skeleton, Tone=Default",
+    "Size=S, Sign=Positive, Align=End, State=Skeleton, Tone=Success",
+    "Size=S, Sign=Positive, Align=End, State=Skeleton, Tone=Danger",
+    "Size=S, Sign=Negative, Align=Start, State=Default, Tone=Success",
+    "Size=S, Sign=Negative, Align=Start, State=Default, Tone=Danger",
+    "Size=S, Sign=Negative, Align=Start, State=Skeleton, Tone=Default",
+    "Size=S, Sign=Negative, Align=Start, State=Skeleton, Tone=Success",
+    "Size=S, Sign=Negative, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=S, Sign=Negative, Align=End, State=Default, Tone=Success",
+    "Size=S, Sign=Negative, Align=End, State=Default, Tone=Danger",
+    "Size=S, Sign=Negative, Align=End, State=Skeleton, Tone=Default",
+    "Size=S, Sign=Negative, Align=End, State=Skeleton, Tone=Success",
+    "Size=S, Sign=Negative, Align=End, State=Skeleton, Tone=Danger",
+    "Size=M, Sign=None, Align=Start, State=Skeleton, Tone=Success",
+    "Size=M, Sign=None, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=M, Sign=None, Align=End, State=Skeleton, Tone=Success",
+    "Size=M, Sign=None, Align=End, State=Skeleton, Tone=Danger",
+    "Size=M, Sign=Positive, Align=Start, State=Default, Tone=Success",
+    "Size=M, Sign=Positive, Align=Start, State=Default, Tone=Danger",
+    "Size=M, Sign=Positive, Align=Start, State=Skeleton, Tone=Default",
+    "Size=M, Sign=Positive, Align=Start, State=Skeleton, Tone=Success",
+    "Size=M, Sign=Positive, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=M, Sign=Positive, Align=End, State=Default, Tone=Success",
+    "Size=M, Sign=Positive, Align=End, State=Default, Tone=Danger",
+    "Size=M, Sign=Positive, Align=End, State=Skeleton, Tone=Default",
+    "Size=M, Sign=Positive, Align=End, State=Skeleton, Tone=Success",
+    "Size=M, Sign=Positive, Align=End, State=Skeleton, Tone=Danger",
+    "Size=M, Sign=Negative, Align=Start, State=Default, Tone=Success",
+    "Size=M, Sign=Negative, Align=Start, State=Default, Tone=Danger",
+    "Size=M, Sign=Negative, Align=Start, State=Skeleton, Tone=Default",
+    "Size=M, Sign=Negative, Align=Start, State=Skeleton, Tone=Success",
+    "Size=M, Sign=Negative, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=M, Sign=Negative, Align=End, State=Default, Tone=Success",
+    "Size=M, Sign=Negative, Align=End, State=Default, Tone=Danger",
+    "Size=M, Sign=Negative, Align=End, State=Skeleton, Tone=Default",
+    "Size=M, Sign=Negative, Align=End, State=Skeleton, Tone=Success",
+    "Size=M, Sign=Negative, Align=End, State=Skeleton, Tone=Danger",
+    "Size=L, Sign=None, Align=Start, State=Skeleton, Tone=Success",
+    "Size=L, Sign=None, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=L, Sign=None, Align=End, State=Skeleton, Tone=Success",
+    "Size=L, Sign=None, Align=End, State=Skeleton, Tone=Danger",
+    "Size=L, Sign=Positive, Align=Start, State=Default, Tone=Success",
+    "Size=L, Sign=Positive, Align=Start, State=Default, Tone=Danger",
+    "Size=L, Sign=Positive, Align=Start, State=Skeleton, Tone=Default",
+    "Size=L, Sign=Positive, Align=Start, State=Skeleton, Tone=Success",
+    "Size=L, Sign=Positive, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=L, Sign=Positive, Align=End, State=Default, Tone=Success",
+    "Size=L, Sign=Positive, Align=End, State=Default, Tone=Danger",
+    "Size=L, Sign=Positive, Align=End, State=Skeleton, Tone=Default",
+    "Size=L, Sign=Positive, Align=End, State=Skeleton, Tone=Success",
+    "Size=L, Sign=Positive, Align=End, State=Skeleton, Tone=Danger",
+    "Size=L, Sign=Negative, Align=Start, State=Default, Tone=Success",
+    "Size=L, Sign=Negative, Align=Start, State=Default, Tone=Danger",
+    "Size=L, Sign=Negative, Align=Start, State=Skeleton, Tone=Default",
+    "Size=L, Sign=Negative, Align=Start, State=Skeleton, Tone=Success",
+    "Size=L, Sign=Negative, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=L, Sign=Negative, Align=End, State=Default, Tone=Success",
+    "Size=L, Sign=Negative, Align=End, State=Default, Tone=Danger",
+    "Size=L, Sign=Negative, Align=End, State=Skeleton, Tone=Default",
+    "Size=L, Sign=Negative, Align=End, State=Skeleton, Tone=Success",
+    "Size=L, Sign=Negative, Align=End, State=Skeleton, Tone=Danger",
+    "Size=XL, Sign=None, Align=Start, State=Skeleton, Tone=Success",
+    "Size=XL, Sign=None, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=XL, Sign=None, Align=End, State=Skeleton, Tone=Success",
+    "Size=XL, Sign=None, Align=End, State=Skeleton, Tone=Danger",
+    "Size=XL, Sign=Positive, Align=Start, State=Default, Tone=Success",
+    "Size=XL, Sign=Positive, Align=Start, State=Default, Tone=Danger",
+    "Size=XL, Sign=Positive, Align=Start, State=Skeleton, Tone=Default",
+    "Size=XL, Sign=Positive, Align=Start, State=Skeleton, Tone=Success",
+    "Size=XL, Sign=Positive, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=XL, Sign=Positive, Align=End, State=Default, Tone=Success",
+    "Size=XL, Sign=Positive, Align=End, State=Default, Tone=Danger",
+    "Size=XL, Sign=Positive, Align=End, State=Skeleton, Tone=Default",
+    "Size=XL, Sign=Positive, Align=End, State=Skeleton, Tone=Success",
+    "Size=XL, Sign=Positive, Align=End, State=Skeleton, Tone=Danger",
+    "Size=XL, Sign=Negative, Align=Start, State=Default, Tone=Success",
+    "Size=XL, Sign=Negative, Align=Start, State=Default, Tone=Danger",
+    "Size=XL, Sign=Negative, Align=Start, State=Skeleton, Tone=Default",
+    "Size=XL, Sign=Negative, Align=Start, State=Skeleton, Tone=Success",
+    "Size=XL, Sign=Negative, Align=Start, State=Skeleton, Tone=Danger",
+    "Size=XL, Sign=Negative, Align=End, State=Default, Tone=Success",
+    "Size=XL, Sign=Negative, Align=End, State=Default, Tone=Danger",
+    "Size=XL, Sign=Negative, Align=End, State=Skeleton, Tone=Default",
+    "Size=XL, Sign=Negative, Align=End, State=Skeleton, Tone=Success",
+    "Size=XL, Sign=Negative, Align=End, State=Skeleton, Tone=Danger"
+   ],
+   "forbiddenPairs": [
+    {
+     "Sign": "Positive",
+     "State": "Skeleton"
+    },
+    {
+     "Sign": "Negative",
+     "State": "Skeleton"
+    },
+    {
+     "Sign": "Positive",
+     "Tone": "Success"
+    },
+    {
+     "Sign": "Positive",
+     "Tone": "Danger"
+    },
+    {
+     "Sign": "Negative",
+     "Tone": "Success"
+    },
+    {
+     "Sign": "Negative",
+     "Tone": "Danger"
+    },
+    {
+     "State": "Skeleton",
+     "Tone": "Success"
+    },
+    {
+     "State": "Skeleton",
+     "Tone": "Danger"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "default": "S",
+    "figmaDefault": "S"
+   },
+   {
+    "name": "Sign",
+    "values": [
+     "None",
+     "Positive",
+     "Negative"
+    ],
+    "default": "None",
+    "figmaDefault": "None"
+   },
+   {
+    "name": "Align",
+    "values": [
+     "Start",
+     "End"
+    ],
+    "default": "Start",
+    "figmaDefault": "Start"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Default",
+     "Success",
+     "Danger"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 48,
+  "full": 144,
+  "props": [
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "0.12345678",
+    "boundIn": 48,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Ticker",
+    "type": "text",
+    "default": "BTC",
+    "boundIn": 48,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Fiat",
+    "type": "text",
+    "default": "≈ $2 731.40",
+    "boundIn": 48,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show fiat",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 48,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Value — число в формате локали (разделители разрядов и дробной части), точность — по монете; Ticker — код монеты или валюты; Fiat — «≈ сумма валюта».",
+  "Длинный текст: сумма не усекается и не переносится; не помещается — родитель уменьшает Size на шаг или убирает Fiat.",
+  "RTL: число и тикер не зеркалятся (изолируются `bdi`), блок выравнивается по началу строки. Проверено на стенде: de, ar, hi, th, ja, kk.",
+  "Текст 200 %: те же правила — сумма одна строка, не усекается; не помещается — родитель уменьшает Size на шаг или убирает Fiat (как в длинном тексте)."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен. Обновление значения — без анимации счётчика; подсветку изменения делает родитель."
+  ],
+  "motion": [
+   "Статичен. Обновление значения — без анимации счётчика; подсветку изменения делает родитель."
+  ]
+ },
+ "a11y": [
+  "Читается одной фразой: знак словом («плюс», «минус»), число, полное имя валюты.",
+  "Знак дублирует цвет: Positive отличается от None не только цветом."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/2"
+   ],
+   "row": [
+    "gap:space/4",
+    "gap:space/6",
+    "gap:space/8"
+   ],
+   "value": [
+    "f:text/danger",
+    "f:text/primary",
+    "f:text/success",
+    "fontFamily:font/family/display",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/body/sm/size",
+    "fontSize:type/display/sm/size",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "fontWeight:font-weight/medium",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/body/sm/line-height",
+    "lineHeight:type/display/sm/line-height",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "ticker": [
+    "f:text/danger",
+    "f:text/secondary",
+    "f:text/success",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/lg/size",
+    "fontSize:type/body/md/size",
+    "fontSize:type/body/sm/size",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/medium",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/lg/line-height",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/body/sm/line-height",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "fiat": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "sign": [
+    "f:text/primary",
+    "f:text/success",
+    "fontFamily:font/family/display",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/body/sm/size",
+    "fontSize:type/display/sm/size",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/body/sm/line-height",
+    "lineHeight:type/display/sm/line-height",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "skeleton · value": [
+    "f:skeleton/base",
+    "r:radius/container",
+    "r:radius/inner"
+   ],
+   "skeleton · fiat": [
+    "f:skeleton/base",
+    "r:radius/container",
+    "r:radius/inner"
+   ]
+  },
+  "all": [
+   "font-weight/bold",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "radius/container",
+   "radius/inner",
+   "skeleton/base",
+   "space/2",
+   "space/4",
+   "space/6",
+   "space/8",
+   "text/danger",
+   "text/primary",
+   "text/secondary",
+   "text/success",
+   "type/body/lg/line-height",
+   "type/body/lg/size",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/display/sm/line-height",
+   "type/display/sm/size",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size"
+  ],
+  "minmax": [],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Skeleton",
+    "count": 16
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Amount — борда · шаблон v3",
+   "id": "2350:34537",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 416,
+  "descriptionHeads": [
+   "Status:",
+   "DEPRECATED 26.",
+   "Когда использовать:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": false,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Amount",
+  "vue": "DsAmount",
+  "flutter": "DsAmount",
+  "service": false,
+  "props": [
+   "`size`: s | m | l | xl",
+   "`sign`: none | positive | negative",
+   "`align`: start | end",
+   "`tone`: default | success | danger",
+   "`value`: string или слот",
+   "`ticker`: string или слот",
+   "`fiat`: string или слот",
+   "`showFiat`: boolean = true",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Skeleton"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "deprecated",
+   "id": "167:78"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Amount",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "sign",
+    "tone",
+    "value",
+    "ticker",
+    "fiat",
+    "showFiat",
+    "align",
+    "skeleton"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsAmount",
+   "file": "packages/vue/src/DsAmount.vue",
+   "props": [
+    "size",
+    "sign",
+    "tone",
+    "value",
+    "ticker",
+    "fiat",
+    "showFiat",
+    "align",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "deprecated",
+   "folder": "claude-ds/components/Amount",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячейки — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, Show fiat = Off; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячейки — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, Show fiat = Off; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "not-captured",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web / App: суммы набирались текстом в каждом экране → Amount (Size, Sign, Show fiat)."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": "26.11 (решение Стефана): суммы — текстовые стили + правила `docs/patterns.md` §0.4; внутри List item, _List row, Transaction, Status screen заменён на тексты.",
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

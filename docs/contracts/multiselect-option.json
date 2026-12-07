@@ -1,0 +1,337 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "multiselect-option",
+ "name": "Multiselect option",
+ "version": "2325b6e1b026",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Multiselect option",
+  "figmaName": "Multiselect option",
+  "figmaId": "170:1565",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Multiselect option",
+  "pageId": "355:3674",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Multiselect». Надстройка над `_List row` (вложенный раскрытый экземпляр): ось State — на корне; Label, Description, слот Leading, Selected, Focus ring и зоны — во вложенном экземпляре."
+  ]
+ },
+ "intent": {
+  "purpose": "Строка списка выбора (Select, Multiselect, Menu): слева необязательный слот под монету, аватар или иконку, затем подпись с необязательным описанием, справа галочка выбранного. Это строка, а не чекбокс: нажимается вся строка.",
+  "when": "пункты списка с множественным выбором (сети, монеты, воркеры).",
+  "whenNot": "независимые переключатели в форме — Checkbox.",
+  "choice": [
+   "State: Default / Hover — отклик строки; Disabled — пункт недоступен для выбора; Pressed — отклик на нажатие.",
+   "Selected (свойство `_List row`) — пункт выбран: галочка справа; это не значение State, поэтому выбранную строку можно навести и нажать.",
+   "Leading — только когда у пункта есть монета, аватар или иконка; слот не обязателен.",
+   "Description — только когда подписи недостаточно."
+  ],
+  "never": "галочка у невыбранного; нажатие только по галочке.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст: подпись — одна строка, описание — до 2 строк, дальше «…» (база `_List row`, 03.12); полный текст — `title` / Tooltip.",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вложенный `_List row`: отступы `space/12` / `space/8`, зазор `space/12`, `radius/inner`, min-height `size/row/min`.",
+   "Внутри `_List row`: слот Leading → Label + Description → галочка выбранного; служебные слои (`focus ring`, зоны, `safe area · outer`) — тоже в базе."
+  ],
+  "nested": {
+   "_List row": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — без подложки; Hover / Pressed — слой `state/layer` × `state/hover` / `state/pressed`; Disabled — погашенный текст, без Hover.",
+   "Selected=On сочетается с любым значением State.",
+   "Кольцо фокуса: 2 px + зазор 2 px (`border/focus-ring`), свойство Focus ring базы. Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Disabled",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Disabled",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [],
+  "notes": [
+   "Своих свойств у набора нет: Label, Description, Leading, Selected, Focus ring, Show hit area, Safe margin — свойства вложенного `_List row`."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Длинный текст: подпись — одна строка, описание — до 2 строк, дальше «…» (база `_List row`, 03.12); полный текст — `title` / Tooltip.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Галочка — у конца строки.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — подпись 1 строка, описание 2, дальше «…».",
+  "Текст 200 %: те же пределы — подпись 1 строка, описание 2, дальше «…»; полный текст — `title` / Tooltip."
+ ],
+ "events": [
+  "`click` по всей строке → переключение выбора; у Disabled событий нет."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`role=\"option\"`, `aria-selected`; Пробел выбирает; выбранное озвучивается."
+ ],
+ "tokens": {
+  "layers": {
+   "_List row": [
+    "gap:space/12",
+    "minh:size/row/min",
+    "p:space/12",
+    "p:space/8",
+    "r:radius/inner"
+   ]
+  },
+  "all": [
+   "radius/inner",
+   "size/row/min",
+   "space/12",
+   "space/8"
+  ],
+  "minmax": [],
+  "rawCount": 4,
+  "raw": [
+   "(root):w=280"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_List row",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Dropdown panel"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Multiselect option — борда · шаблон v3",
+   "id": "2164:4946",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1122,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Кольцо фокуса:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "MultiselectOption",
+  "vue": "DsMultiselectOption",
+  "flutter": "DsMultiselectOption",
+  "service": false,
+  "props": [
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Disabled",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "170:1565"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; свойства вложенного `_List row` (Selected, Leading, Description, Focus ring, Show hit area, Safe margin) не просмотрены — у набора своих свойств нет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; свойства вложенного `_List row` (Selected, Leading, Description, Focus ring, Show hit area, Safe margin) не просмотрены — у набора своих свойств нет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `Selectable list item` → Multiselect option; DS App — нет. State=Selected заменён булевым Selected базы `_List row`."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "multiselect_input | Selectable list item",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

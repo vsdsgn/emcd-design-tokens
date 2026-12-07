@@ -1,0 +1,660 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "chip",
+ "name": "Chip",
+ "version": "d892f3f0a13d",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Chip",
+  "figmaName": "Chip",
+  "figmaId": "47:364",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Chip",
+  "pageId": "355:34251",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Фильтр или выбор варианта из набора, который видно целиком (сроки «90 / 180 / 360 дней», монеты, статусы в фильтре).",
+  "when": "несколько вариантов в ряд или с переносом, выбор одного или нескольких; выбранные фильтры с крестиком; фильтр по статусу списка на Compact (patterns §3.5).",
+  "whenNot": "режим или вид из 2–4 — Segmented (период графика — Chip, patterns §0 п. 4); разделы — Tabs; неинтерактивная метка — Badge.",
+  "choice": [
+   "Size: S 32 — Web: фильтры над таблицами и списками и период графика в шапке Chart card (patterns §0 п.4); M 40 — Compact: период графика равными долями на всю ширину и выбор варианта в форме (07.12, E-220).",
+   "Selected=On — инверсная белая плашка `action/inverse/default`, подпись `text/inverse`, счётчик `text/inverse-secondary` (19.11: `text/tertiary` на белой плашке не виден; 18.11, по Web App и мобильному вебу: «1 день», «Все 20»; 17.11 было `control/segment`).",
+   "Meta — вторичное значение («8 %»); Remove — только у выбранных фильтров в строке активных фильтров; иконка или монета — слева, одна.",
+   "Status dot (18.11): точка статуса `Marker` (Shape=Dot, Size=S) перед подписью — фильтр по статусу; тон — у открытого экземпляра `status dot`",
+   "Фильтр списка по статусу («Онлайн 128 · Офлайн 4») — ряд Chip S с Meta-счётчиком над списком; не Tabs (решение 2026-11-16, `docs/patterns.md`).",
+   "Selected (18.11, решение Стефана «верни»): инверсная плашка `action/inverse/default` + `text/inverse`, как в продукте; выбранный Chip отличается от выбранного Segment (там `control/segment`)."
+  ],
+  "never": "вертикальная раскладка (убрана 2026-10-18); две иконки слева.",
+  "limits": {
+   "figma": [
+    "maxw=240 size/chip/max"
+   ],
+   "text": [
+    "Длинный текст: одна строка, усечение многоточием по max-width 240 (подпись 192); полный текст — в `title` / тултипе. Meta — короткое число («8 %», «12 345»), одна строка; не длиннее 6 знаков, иначе сокращение K / M (03.12).",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: подложка + обводка `control/border/default` (Disabled — `control/border/disabled`), радиус `radius/control*`; Skeleton — плашка `skeleton/base`.",
+   "`icon` · `label` · `meta` · `trailing icon` / `remove`.",
+   "Служебные: `state layer` (на выбранном — тоже `state/layer`), `focus ring`, зоны, `safe area · outer`."
+  ],
+  "nested": {
+   "(icons)": 60,
+   "Marker": 16
+  },
+  "serviceLayers": {
+   "ring": 20,
+   "hitWeb": 20,
+   "hitApp": 20,
+   "safe": 20
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`; Skeleton — загрузка",
+  "items": [
+   "Default, Hover, Pressed, Disabled, Skeleton × Selected Off | On.",
+   "Disabled — обводка `control/border/disabled`, подпись и meta `text/disabled`; Skeleton — плашка `skeleton/base` вместо содержимого.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 20,
+   "full": 20,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Selected",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 20,
+  "full": 20,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "360 дней",
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Meta",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Meta text",
+    "type": "text",
+    "default": "8%",
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon · swap",
+    "type": "instance-swap",
+    "default": "icon/plus",
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Remove",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Trailing icon",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Trailing icon · swap",
+    "type": "instance-swap",
+    "default": "icon/plus",
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Status dot",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon · swap",
+   "type": "instance-swap"
+  },
+  {
+   "name": "Trailing icon · swap",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Длинный текст: одна строка, усечение многоточием по max-width 240 (подпись 192); полный текст — в `title` / тултипе. Meta — короткое число («8 %», «12 345»), одна строка; не длиннее 6 знаков, иначе сокращение K / M (03.12).",
+  "Чипы не помещаются в ряд — следующим рядом (раскладка; подпись чипа — одна строка «…»); на Compact допускается горизонтальный скролл.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет."
+ ],
+ "events": [
+  "`change` / `update:selected`; `remove` — у чипа с Remove."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`.",
+   "Хаптик: `haptic/selection` при выборе на касании."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "Одиночный выбор — `role=\"radio\"` в `radiogroup`; множественный — `role=\"checkbox\"` или `aria-pressed`.",
+  "Remove — отдельная кнопка, `aria-label` «Убрать фильтр …»; Пробел / Enter — выбрать."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:action/inverse/default",
+    "f:control/segment",
+    "f:skeleton/base",
+    "gap:space/4",
+    "gap:space/6",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "maxw:size/chip/max",
+    "p:space/12",
+    "p:space/8",
+    "r:radius/control",
+    "r:radius/control-sm",
+    "s:control/border/default",
+    "s:control/border/disabled",
+    "sw:border/width/default"
+   ],
+   "icon": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "status dot": [
+    "h:size/dot/sm",
+    "w:size/dot/sm"
+   ],
+   "label": [
+    "f:text/disabled",
+    "f:text/inverse",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "meta": [
+    "f:text/disabled",
+    "f:text/inverse",
+    "f:text/inverse-secondary",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "icon trailing": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "remove": [
+    "h:icon/size/md",
+    "h:icon/size/sm",
+    "w:icon/size/md",
+    "w:icon/size/sm"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring",
+    "r:radius/focus-ring-inner",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/control",
+    "r:radius/sm"
+   ]
+  },
+  "all": [
+   "action/inverse/default",
+   "border/focus-ring",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/border/default",
+   "control/border/disabled",
+   "control/height/md",
+   "control/height/sm",
+   "control/safe-margin",
+   "control/segment",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/md",
+   "icon/size/sm",
+   "radius/control",
+   "radius/control-sm",
+   "radius/focus-ring",
+   "radius/focus-ring-inner",
+   "radius/sm",
+   "size/chip/max",
+   "size/dot/sm",
+   "skeleton/base",
+   "space/12",
+   "space/4",
+   "space/6",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/disabled",
+   "text/inverse",
+   "text/inverse-secondary",
+   "text/primary",
+   "text/secondary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "maxw=240 size/chip/max"
+  ],
+  "rawCount": 48,
+  "raw": [
+   "hit area · web:w=80",
+   "hit area · web:h=32",
+   "hit area · web:w=78",
+   "hit area · web:w=97",
+   "hit area · web:h=40",
+   "hit area · web:w=95",
+   "label:o=0",
+   "hit area · web:o=0"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 60
+   },
+   {
+    "name": "Marker",
+    "count": 16
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Chart card",
+   "Multiselect"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Chip — борда · шаблон v3",
+   "id": "2896:18332",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 1675,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Чип:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:",
+   "Размеры (01.",
+   "Selected (18.",
+   "Status dot (18."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Chip",
+  "vue": "DsChip",
+  "flutter": "DsChip",
+  "service": false,
+  "props": [
+   "`size`: s | m",
+   "`selected`: boolean",
+   "`label`: string или слот",
+   "`meta`: boolean = false",
+   "`metaText`: string или слот",
+   "`icon`: boolean = false",
+   "`remove`: boolean = false",
+   "`trailingIcon`: boolean = false",
+   "`statusDot`: boolean = false",
+   "`disabled`: boolean",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled",
+    "Skeleton"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`",
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "47:364"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Chip",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "selected",
+    "label",
+    "metaText",
+    "icon",
+    "statusDot",
+    "statusTone",
+    "trailingIcon",
+    "onRemove",
+    "removeLabel",
+    "disabled",
+    "skeleton",
+    "onClick"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsChip",
+   "file": "packages/vue/src/DsChip.vue",
+   "props": [
+    "size",
+    "selected",
+    "label",
+    "metaText",
+    "statusDot",
+    "statusTone",
+    "removable",
+    "removeLabel",
+    "disabled",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Chip",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "`maxWidth 192 @label` числом (корень — `size/chip/max`)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "`maxWidth 192 @label` числом (корень — `size/chip/max`)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката)"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `baseChip / base --1.5`: size sm | md → Size S | M (36 → 32, 44 → 40); active → Selected; state + disable → State.",
+   "subtext → Meta; focus → Focus ring; `baseChip / vertical` — не переносим.",
+   "Строка csv «Layout=Vertical» устарела: раскладка убрана 2026-10-18."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "baseCheckbox / baseRadio / baseToggle / baseChip",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-05",
+    "title": "Размер по умолчанию M: Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state",
+    "axes": [
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "side-panel",
+ "name": "Side panel",
+ "version": "925ef96722b1",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Side panel",
+  "figmaName": "Side panel",
+  "figmaId": "58:457",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "organism",
+  "page": "Side panel",
+  "pageId": "364:3871",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Side panel: детали объекта и редактирование без ухода со страницы на Large+ (Web) — справа, на всю высоту.",
+  "when": "быстрый просмотр одного объекта из списка или таблицы на Web (Large+).",
+  "whenNot": "форма, выгрузка, правка настройки — Modal MD (patterns §6.3); короткое подтверждение — Modal SM; Compact — Sheet или экран Inner (patterns §6.3); сценарий из нескольких шагов — отдельная страница.",
+  "choice": [
+   "M 400 — просмотр; L 480 — форма",
+   "Footer липкий снизу: Secondary + Primary; Body скроллится"
+  ],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": [
+    "заглушка Body — до 6 строк; содержимое слота — по правилам вложенных компонентов"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "Icon button": 2,
+   "Button": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 2,
+   "full": 2,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   }
+  ],
+  "variants": 2,
+  "full": 2,
+  "props": [
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Воркер rig-01",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show close",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show footer",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Header actions",
+    "type": "slot",
+    "default": null,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Body",
+    "type": "slot",
+    "default": null,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Footer",
+    "type": "slot",
+    "default": null,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show header actions",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Header actions",
+   "type": "slot"
+  },
+  {
+   "name": "Body",
+   "type": "slot"
+  },
+  {
+   "name": "Footer",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Заголовок — одна строка, «…» (03.12)",
+  "заглушка Body — до 6 строк; содержимое слота — по правилам вложенных компонентов",
+  "ширина M — `size/side-panel` (400), L — 480 (числом, токена нет)"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "effects:material/thick/blur",
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:material/thick/fill",
+    "gap:space/16",
+    "p:surface/padding/lg",
+    "s:border/subtle",
+    "w:size/side-panel"
+   ],
+   "header": [
+    "gap:space/12"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/md/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/md/line-height"
+   ],
+   "Header actions": [
+    "gap:space/4"
+   ],
+   "close": [
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ],
+   "Body": [
+    "gap:space/12"
+   ],
+   "Хешрейт, история, настройки воркера. Контент — в слот Body.": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "Footer": [
+    "gap:space/8"
+   ],
+   "Button": [
+    "f:action/primary/default",
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/md",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "action/secondary/default",
+   "border/subtle",
+   "control/height/md",
+   "font-weight/bold",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "material/thick/blur",
+   "material/thick/fill",
+   "radius/control",
+   "shadow/ambient",
+   "shadow/key",
+   "size/button/min",
+   "size/side-panel",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/padding/lg",
+   "text/primary",
+   "text/secondary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/heading/md/line-height",
+   "type/heading/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 3,
+  "raw": [
+   "(root):h=720",
+   "(root):w=480"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Icon button",
+    "count": 2
+   },
+   {
+    "name": "Button",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Side panel — борда · шаблон v3",
+   "id": "2832:12803",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "06 · На поверхностях",
+    "11 · Код и токены",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1351,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Side panel:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:",
+   "Motion:",
+   "Expressive (привязано):",
+   "Тень:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "SidePanel",
+  "vue": "DsSidePanel",
+  "flutter": "DsSidePanel",
+  "service": false,
+  "props": [
+   "`size`: m | l",
+   "`title`: string или слот",
+   "`showClose`: boolean = true",
+   "`showFooter`: boolean = true",
+   "`headerActions`: string или слот",
+   "`body`: string или слот",
+   "`footer`: string или слот",
+   "`showHeaderActions`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "58:457"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "pass",
+    "evidence": "0 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Legacy нет; опоры в проде нет: детали устройства (Firmware) и настройка отчёта (Web App) — большая модалка, не боковая панель → детали — Modal (`docs/migration/prod-refs-2026-11-14.md`)."
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json"
+ ]
+}

@@ -1,0 +1,411 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "menu-item",
+ "name": "Menu item",
+ "version": "b60e6f099f8d",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Menu item",
+  "figmaName": "Menu item",
+  "figmaId": "407:1987",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Menu item",
+  "pageId": "1012:21",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Menu item», молекула. Надстройка над `_List row` (вложенный раскрытый экземпляр): оси Size, Tone, State — на корне; Label, Description, слоты Leading / Trailing, Selected, Show selection, Focus ring и зоны — во вложенном экземпляре."
+  ]
+ },
+ "intent": {
+  "purpose": "Пункт меню: слева необязательный слот (иконка, монета, аватар, эмодзи), затем подпись с необязательным описанием, справа необязательный слот (Badge, Counter, значение, шеврон подменю, кнопка). Нажимается вся строка, одно действие на пункт.",
+  "when": "пункт Menu, Dropdown panel или списка выбора.",
+  "whenNot": "строка списка на странице — List item; навигация — Nav item.",
+  "choice": [
+   "Size: M (44) — меню действий и выпадающие списки; L (56) — выбор монеты, кошелька, сети (с описанием и крупной иконкой). В одном меню — один размер.",
+   "Tone: Default — обычное действие; Danger — разрушающее действие, последним пунктом после разделителя.",
+   "State: Default / Hover / Pressed — отклик строки; Disabled — пункт недоступен.",
+   "Show selection (свойство `_List row`) — множественный выбор: глиф Checkbox слева.",
+   "Selected (свойство `_List row`) — галочка у выбранного в одиночном выборе; только у одного пункта.",
+   "Leading — иконка 20 / 24, монета 32 (только L), аватар или эмодзи. Trailing — Badge (в т. ч. Content=Number), значение, шеврон подменю или кнопка."
+  ],
+  "never": "больше одного действия в пункте; описание длиннее 2 строк (дальше «…», полный текст — `title` / Tooltip); Danger не последним или без разделителя; Selected у нескольких пунктов одиночного выбора; разные размеры в одном меню.",
+  "limits": {
+   "figma": [
+    "minw=160 size/menu/min",
+    "maxw=320 size/menu/max"
+   ],
+   "text": [
+    "Длинный текст: подпись — одна строка, описание — до 2 строк, дальше многоточие (03.12, `_List row`); ширина — от `size/menu/min` до `size/menu/max`; `hint` — одна строка ≤ 240 (слот Trailing `_List row`, 2026-11-16)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вложенный `_List row`: отступы `space/10` / `space/12` (M) и `space/16` (L), зазор `space/12`, `radius/sm`; высота M 44 / L 56.",
+   "Внутри `_List row`: слот Leading → Label + Description → слот Trailing; глиф выбора, галочка Selected и служебные слои (Focus ring, зоны) — тоже в базе."
+  ],
+  "nested": {
+   "_List row": 16
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — без подложки; Hover / Pressed — слой `state/layer` во всю строку (Pressed плотнее Hover); Disabled — погашенные иконка и подпись, без подложки.",
+   "Tone=Danger: иконка и подпись — цветом ошибки во всех состояниях, кроме Disabled (там как у Default).",
+   "Selected и Show selection (свойства базы) сочетаются с любым значением State.",
+   "Кольцо фокуса — вокруг плашки, свойство Focus ring базы. Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 16,
+   "full": 16,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Default",
+     "Danger"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 16,
+  "full": 16,
+  "props": [],
+  "notes": [
+   "Своих свойств у набора нет: Label, Description, Leading, Trailing, Selected, Show selection, Focus ring, зоны — свойства вложенного `_List row`."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Длинный текст: подпись — одна строка, описание — до 2 строк, дальше многоточие (03.12, `_List row`); ширина — от `size/menu/min` до `size/menu/max`; `hint` — одна строка ≤ 240 (слот Trailing `_List row`, 2026-11-16).",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись 1 строка, описание 2, дальше «…».",
+  "Текст 200 %: те же пределы — подпись одна строка, описание 2, дальше «…» (полный текст — `title` / Tooltip); иконка Leading не меняет размер и центрируется по блоку подписи — иконки с текстом не масштабируются (решение 15.11)."
+ ],
+ "events": [
+  "`click` / `select` по всей строке → действие пункта или выбор; у Disabled событий нет."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Шеврон в Trailing — пункт открывает подменю.",
+   "Нажимается вся строка; вложенные контролы в Trailing — отдельные цели."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`role=\"menuitem\"` в меню, `role=\"option\"` в списке выбора; стрелки перемещают фокус, Enter / Пробел активирует; Disabled — `aria-disabled`.",
+  "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+ ],
+ "tokens": {
+  "layers": {
+   "_List row": [
+    "gap:space/12",
+    "p:space/10",
+    "p:space/12",
+    "p:space/16",
+    "r:radius/sm"
+   ],
+   "(root)": [
+    "maxw:size/menu/max",
+    "minw:size/menu/min"
+   ]
+  },
+  "all": [
+   "radius/sm",
+   "size/menu/max",
+   "size/menu/min",
+   "space/10",
+   "space/12",
+   "space/16"
+  ],
+  "minmax": [
+   "minw=160 size/menu/min",
+   "maxw=320 size/menu/max"
+  ],
+  "rawCount": 16,
+  "raw": [
+   "(root):w=290"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_List row",
+    "count": 16
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Date range panel",
+   "Menu"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Menu item — борда · шаблон v3",
+   "id": "2191:3015",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1581,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Пункт меню.",
+   "• Leading —",
+   "• Trailing —",
+   "• M —",
+   "• Show selection —",
+   "• Tone = Danger —",
+   "A11y:",
+   "Кольцо фокуса:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "MenuItem",
+  "vue": "DsMenuItem",
+  "flutter": "DsMenuItem",
+  "service": false,
+  "props": [
+   "`size`: m | l",
+   "`tone`: default | danger",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "407:1987"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "MenuItem",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "tone",
+    "label",
+    "description",
+    "leading",
+    "trailing",
+    "selected",
+    "defaultSelected",
+    "showSelection",
+    "disabled",
+    "onClick"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsMenuItem",
+   "file": "packages/vue/src/DsMenuItem.vue",
+   "props": [
+    "size",
+    "tone",
+    "label",
+    "description",
+    "showSelection",
+    "disabled",
+    "role"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/MenuItem",
+   "readme": false
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; своих булевых свойств нет — Description, Trailing, Selected, Show selection, Focus ring, зоны (свойства `_List row`) не просмотрены; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; своих булевых свойств нет — Description, Trailing, Selected, Show selection, Focus ring, зоны (свойства `_List row`) не просмотрены; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web Dropdown item (44, отступы 10 / 12, слот слева, подпись 16 + описание 12, слот справа) → Size=M, слоты Leading / Trailing, Description; новое в 2.0: Size=L 56, Tone=Danger, состояния слоем `state/layer`, Show selection, Selected, Focus ring, зоны."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "Dropdown | Dropdown item | Search",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

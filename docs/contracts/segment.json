@@ -1,0 +1,634 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "segment",
+ "name": "Segment",
+ "version": "6f86d2eeb949",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Segment",
+  "figmaName": "Segment",
+  "figmaId": "46:336",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Segment",
+  "pageId": "1012:9",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Элемент Segmented. Отдельно не используется.",
+  "when": "только внутри Segmented (режим или период из 2–4).",
+  "whenNot": "фильтры — Chip; разделы экрана — Tab.",
+  "choice": [
+   "Tone: Neutral — по умолчанию; Accent — режим с промо или главным действием (редко): выбранный — тинт `accent/subtle`, подпись `accent/on-subtle`. Тонов Success / Danger нет (сняты 2026-11-15): направление сделки — подписью, не цветом.",
+   "Size — из Segmented: S, M, L (XL снят 2026-11-17).",
+   "Show label=false — сегмент только с иконкой."
+  ],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст: одна строка, усечение многоточием по max-width 200 (подпись); полный текст — в `title` / тултипе. Сегменты в Segmented — равной ширины: подпись FILL по центру, усекается по ширине сегмента (03.12).",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: `icon` · `label`; подложка выбранного.",
+   "Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`."
+  ],
+  "nested": {
+   "(icons)": 21
+  },
+  "serviceLayers": {
+   "ring": 21,
+   "hitWeb": 21,
+   "hitApp": 21,
+   "safe": 21
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Default, Hover, Pressed, Disabled × Selected Off | On; Disabled — подложка `action/disabled`, подпись `text/disabled`.",
+   "Матрица 21 из 48: тон Accent — только там, где он виден (выбранный сегмент); полный перечень — в строке «Матрица:» описания набора.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Disabled",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 21,
+   "full": 48,
+   "allowed": [
+    "Size=L, Selected=Off, Tone=Neutral, State=Default",
+    "Size=L, Selected=Off, Tone=Neutral, State=Disabled",
+    "Size=L, Selected=Off, Tone=Neutral, State=Hover",
+    "Size=L, Selected=Off, Tone=Neutral, State=Pressed",
+    "Size=L, Selected=On, Tone=Accent, State=Default",
+    "Size=L, Selected=On, Tone=Neutral, State=Default",
+    "Size=L, Selected=On, Tone=Neutral, State=Disabled",
+    "Size=M, Selected=Off, Tone=Neutral, State=Default",
+    "Size=M, Selected=Off, Tone=Neutral, State=Disabled",
+    "Size=M, Selected=Off, Tone=Neutral, State=Hover",
+    "Size=M, Selected=Off, Tone=Neutral, State=Pressed",
+    "Size=M, Selected=On, Tone=Accent, State=Default",
+    "Size=M, Selected=On, Tone=Neutral, State=Default",
+    "Size=M, Selected=On, Tone=Neutral, State=Disabled",
+    "Size=S, Selected=Off, Tone=Neutral, State=Default",
+    "Size=S, Selected=Off, Tone=Neutral, State=Disabled",
+    "Size=S, Selected=Off, Tone=Neutral, State=Hover",
+    "Size=S, Selected=Off, Tone=Neutral, State=Pressed",
+    "Size=S, Selected=On, Tone=Accent, State=Default",
+    "Size=S, Selected=On, Tone=Neutral, State=Default",
+    "Size=S, Selected=On, Tone=Neutral, State=Disabled"
+   ],
+   "forbidden": [
+    "Size=S, Selected=Off, Tone=Accent, State=Default",
+    "Size=S, Selected=Off, Tone=Accent, State=Hover",
+    "Size=S, Selected=Off, Tone=Accent, State=Disabled",
+    "Size=S, Selected=Off, Tone=Accent, State=Pressed",
+    "Size=S, Selected=On, Tone=Neutral, State=Hover",
+    "Size=S, Selected=On, Tone=Neutral, State=Pressed",
+    "Size=S, Selected=On, Tone=Accent, State=Hover",
+    "Size=S, Selected=On, Tone=Accent, State=Disabled",
+    "Size=S, Selected=On, Tone=Accent, State=Pressed",
+    "Size=M, Selected=Off, Tone=Accent, State=Default",
+    "Size=M, Selected=Off, Tone=Accent, State=Hover",
+    "Size=M, Selected=Off, Tone=Accent, State=Disabled",
+    "Size=M, Selected=Off, Tone=Accent, State=Pressed",
+    "Size=M, Selected=On, Tone=Neutral, State=Hover",
+    "Size=M, Selected=On, Tone=Neutral, State=Pressed",
+    "Size=M, Selected=On, Tone=Accent, State=Hover",
+    "Size=M, Selected=On, Tone=Accent, State=Disabled",
+    "Size=M, Selected=On, Tone=Accent, State=Pressed",
+    "Size=L, Selected=Off, Tone=Accent, State=Default",
+    "Size=L, Selected=Off, Tone=Accent, State=Hover",
+    "Size=L, Selected=Off, Tone=Accent, State=Disabled",
+    "Size=L, Selected=Off, Tone=Accent, State=Pressed",
+    "Size=L, Selected=On, Tone=Neutral, State=Hover",
+    "Size=L, Selected=On, Tone=Neutral, State=Pressed",
+    "Size=L, Selected=On, Tone=Accent, State=Hover",
+    "Size=L, Selected=On, Tone=Accent, State=Disabled",
+    "Size=L, Selected=On, Tone=Accent, State=Pressed"
+   ],
+   "forbiddenPairs": [
+    {
+     "Selected": "Off",
+     "Tone": "Accent"
+    },
+    {
+     "Selected": "On",
+     "State": "Hover"
+    },
+    {
+     "Selected": "On",
+     "State": "Pressed"
+    },
+    {
+     "Tone": "Accent",
+     "State": "Hover"
+    },
+    {
+     "Tone": "Accent",
+     "State": "Disabled"
+    },
+    {
+     "Tone": "Accent",
+     "State": "Pressed"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Selected",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Neutral",
+     "Accent"
+    ],
+    "default": "Neutral",
+    "figmaDefault": "Neutral"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Disabled",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 21,
+  "full": 48,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Купить",
+    "boundIn": 21,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show label",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 21,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 21,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon · swap",
+    "type": "instance-swap",
+    "default": "icon/plus",
+    "boundIn": 21,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 21,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 21,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 21,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon · swap",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Длинный текст: одна строка, усечение многоточием по max-width 200 (подпись); полный текст — в `title` / тултипе. Сегменты в Segmented — равной ширины: подпись FILL по центру, усекается по ширине сегмента (03.12).",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет."
+ ],
+ "events": [
+  "Собственных нет: `change` испускает Segmented."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Смена выбранного — подложка переезжает (правила — у Segmented); хаптик `haptic/selection`.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`role=\"radio\"` внутри `role=\"radiogroup\"` (Segmented); Стрелки меняют выбор.",
+  "Сегмент только с иконкой — `aria-label`."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:accent/subtle",
+    "f:action/disabled",
+    "f:control/segment",
+    "gap:space/6",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "h:control/height/xs",
+    "p:control/padding-x/lg",
+    "p:control/padding-x/sm",
+    "p:space/12",
+    "r:radius/control-sm",
+    "r:radius/sm",
+    "r:radius/xs"
+   ],
+   "icon": [
+    "h:icon/size/md",
+    "h:icon/size/sm",
+    "w:icon/size/md",
+    "w:icon/size/sm"
+   ],
+   "label": [
+    "f:accent/on-subtle",
+    "f:text/disabled",
+    "f:text/primary",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring-inner",
+    "r:radius/focus-ring-sm",
+    "r:radius/focus-ring-xs",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/sm",
+    "r:radius/xs"
+   ]
+  },
+  "all": [
+   "accent/on-subtle",
+   "accent/subtle",
+   "action/disabled",
+   "border/focus-ring",
+   "border/width/focus-ring",
+   "control/height/lg",
+   "control/height/md",
+   "control/height/xs",
+   "control/padding-x/lg",
+   "control/padding-x/sm",
+   "control/safe-margin",
+   "control/segment",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/md",
+   "icon/size/sm",
+   "radius/control-sm",
+   "radius/focus-ring-inner",
+   "radius/focus-ring-sm",
+   "radius/focus-ring-xs",
+   "radius/sm",
+   "radius/xs",
+   "space/12",
+   "space/6",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/disabled",
+   "text/primary",
+   "text/secondary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 42,
+  "raw": [
+   "hit area · web:w=60",
+   "hit area · web:h=24",
+   "hit area · web:w=71",
+   "hit area · web:h=40",
+   "hit area · web:w=85",
+   "hit area · web:h=48"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 21
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Segmented"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Segment — борда · шаблон v3",
+   "id": "2896:21888",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 1203,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Сегмент —",
+   "Tone:",
+   "Только внутри Segmented.",
+   "Поиск:",
+   "Legacy:",
+   "Размеры (01.",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Длинный текст:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Segment",
+  "vue": "DsSegment",
+  "flutter": "DsSegment",
+  "service": false,
+  "props": [
+   "`size`: s | m | l",
+   "`selected`: boolean",
+   "`tone`: neutral | accent",
+   "`label`: string или слот",
+   "`showLabel`: boolean = true",
+   "`icon`: boolean = false",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Disabled",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "46:336"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Segment",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "selected",
+    "value",
+    "tone",
+    "label",
+    "showLabel",
+    "icon",
+    "disabled"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSegment",
+   "file": "packages/vue/src/DsSegment.vue",
+   "props": [
+    "size",
+    "selected",
+    "value",
+    "tone",
+    "label",
+    "showLabel",
+    "disabled"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Segment",
+   "readme": false
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "`maxWidth 200 @label` числом",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "`maxWidth 200 @label` числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката)"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `base segmented picker item / text | icon only`: status | color neutral | brand → Tone Neutral | Accent (danger | success — MAJOR: тонов нет с 2026-11-15, → Neutral); size sm | lg → Size M | L; active → Selected; icon only → Show label=false."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base segmented picker",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

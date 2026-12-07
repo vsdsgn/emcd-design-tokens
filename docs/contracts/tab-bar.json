@@ -1,0 +1,416 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "tab-bar",
+ "name": "Tab bar",
+ "version": "d14098ad6783",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Tab bar",
+  "figmaName": "Tab bar",
+  "figmaId": "2681:1078",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Tab bar",
+  "pageId": "366:4724",
+  "platforms": [
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Tab bar item», набор `Tab bar` (2681:1078, 30.11) — перенос 1:1 legacy DS App «--2.0-- tabbar»: ось Selected = Home · Mining · Earn · Assets. Старый набор «Tab bar · deprecated» (66:371) — в 🗄 Archive."
+  ]
+ },
+ "intent": {
+  "purpose": "Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets; центральная кнопка со знаком EMCD — необязательная (Show action).",
+  "when": "корневые экраны App (EMCD).",
+  "whenNot": "мобильный веб — Top bar + бургер (Sidebar Layout=Fullscreen), Tab bar нет (patterns §1.2); вложенные экраны — Top bar Inner без Tab bar; Web — Sidebar; WL со своими разделами — пока старый Tab bar (TabBarDeprecated).",
+  "choice": [
+   "Selected — выбранный раздел: иконка Active (Expressive), подпись `text/primary`; остальные — иконка Default, подпись `text/tertiary`. Ровно один выбран.",
+   "Show action (05.12, решение D4, E-114) — центральная кнопка-действие: Off по умолчанию — четыре раздела делят ширину поровну; On — только pool App (EMCD майнинг-пул; каркасы `Layout / Compact` Kind=App · Root и App · Root · Tabs). WL и другие App — Off.",
+   "Центральная кнопка — знак EMCD (54 × 40, `radius/control-sm`, `surface/level-1`, обводка 0.5 — градиент `border/accent` → `surface/level-1` → `border/accent`), открывает быстрые действия; не выбирается.",
+   "Иконки — `icon/nav` (Default / Active); пока legacy ic-emcd-icon → после Publish Icons — набор Icons."
+  ],
+  "never": "больше четырёх разделов; второй выбранный раздел; Tab bar на вложенных экранах и на Web; центральная кнопка (Show action) вне pool App.",
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень 375 × 90: `items` (ряд 56, слоты Fill — делят ширину поровну: 5 по 75 с Show action, 4 по ≈ 94 без) + `Home indicator` 34. Фон `surface/level-0`, сверху линия 1 px `surface/level-2` (тень y −1, как legacy).",
+   "Пункт: `content` (иконка 24 + подпись overline 10/12 Medium, зазор `space/4`, отступ сверху 8). Центр — `center button` со знаком `logo/Brand logo` (Mark) 24 `icon/primary`."
+  ],
+  "nested": {
+   "(icons)": 16,
+   "logo/Brand logo": 4,
+   "Home indicator": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Пункт: Pressed — слой `state/layer` 10 %; Hover нет (касание); Disabled не используется",
+  "items": [
+   "Ось Selected — выбранный раздел (данные навигации). Тюнинг (состояния нажатия, фокус, светлая тема Active) — следующим шагом в Figma; в коде Pressed — слой 10 %, фокус — кольцо `border/focus-ring`."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Selected",
+    "values": [
+     "Home",
+     "Mining",
+     "Earn",
+     "Assets"
+    ],
+    "default": "Home",
+    "figmaDefault": "Home"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Show action",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Show action — Off по умолчанию (05.12, D4); видимость слота `item · center` привязана во всех 4 вариантах."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Подписи разделов — как legacy (Home, Mining, Earn, Assets); локализация — `labels`.",
+  "Длинная подпись — одна строка, «…» в ширине пункта `size/tab-bar-item/width` (подпись FILL, по центру; 03.12)."
+ ],
+ "events": [
+  "Нажатие на раздел — переход (`onChange` / ссылка `hrefs`); центральная кнопка — шит быстрых действий (`onAction`)."
+ ],
+ "behavior": {
+  "items": [
+   "Закреплён у низа экрана, контент скроллится под ним; Toast — над таббаром.",
+   "Safe area — нижнее поле `env(safe-area-inset-bottom)` (Home indicator — у ОС)."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`nav` с именем «Основная навигация»; выбранный раздел — `aria-current=\"page\"`; центральная кнопка — `aria-label` «Быстрые действия».",
+  "Зона нажатия пункта — весь слот (75 или ≈ 94) × 56 (≥ 44)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "effects:surface/level-2",
+    "f:surface/level-0"
+   ],
+   "content": [
+    "gap:space/4"
+   ],
+   "Home": [
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/overline/size",
+    "lineHeight:type/overline/line-height"
+   ],
+   "Mining": [
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/overline/size",
+    "lineHeight:type/overline/line-height"
+   ],
+   "center button": [
+    "f:surface/level-1",
+    "r:radius/control-sm",
+    "s:border/accent",
+    "s:surface/level-1"
+   ],
+   "Earn": [
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/overline/size",
+    "lineHeight:type/overline/line-height"
+   ],
+   "Assets": [
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/overline/size",
+    "lineHeight:type/overline/line-height"
+   ]
+  },
+  "all": [
+   "border/accent",
+   "font/family/text",
+   "radius/control-sm",
+   "space/4",
+   "surface/level-0",
+   "surface/level-1",
+   "surface/level-2",
+   "text/primary",
+   "text/tertiary",
+   "type/overline/line-height",
+   "type/overline/size"
+  ],
+  "minmax": [],
+  "rawCount": 12,
+  "raw": [
+   "(root):w=375",
+   "(root):h=90",
+   "center button:sw=0.5"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 16
+   },
+   {
+    "name": "logo/Brand logo",
+    "count": 4
+   },
+   {
+    "name": "Home indicator",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Tab bar — борда · шаблон v3",
+   "id": "3191:1626",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1367,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Show action (05.",
+   "Selected —",
+   "Когда использовать:",
+   "Когда нет:",
+   "Иконки:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "TabBar",
+  "vue": "DsTabBar",
+  "flutter": "DsTabBar",
+  "service": false,
+  "props": [
+   "`selected`: home | mining | earn | assets",
+   "`showAction`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Код (02.12): `TabBar` — новый набор: `selected` / `defaultSelected` / `onChange` (home | mining | earn | assets; Vue `v-model`), `onAction` — центральная кнопка (`actionLabel` — доступное имя), `labels` и `hrefs` по разделам, `safeArea` (env(safe-area-inset-bottom)), `homeIndicator` — полоса iOS только для макетов. Иконки — `nav-dashboard`, `nav-mining`, `nav-earn`, `nav-wallet` (icons/nav из Figma `icon/nav` Default); Active — пока та же форма цвета `icon/accent`.",
+   "Старый набор (66:371, «Tab bar · deprecated») в коде — `TabBarDeprecated` / `DsTabBarDeprecated` (`items` 3–5 Tab bar item + Action): помечен @deprecated, оставлен для WL-экранов со своими пунктами; новые экраны — `TabBar`.",
+   "`showAction` (05.12, E-114, решение D4): центральная кнопка EMCD — только pool App. Сейчас по умолчанию `true` (как было), в разработке без prop — предупреждение; в следующем major — `false` (NM-19, `docs/migration/next-major.md`)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "2681:1078"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "TabBar",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "selected",
+    "defaultSelected",
+    "onChange",
+    "showAction",
+    "onAction",
+    "actionLabel",
+    "labels",
+    "hrefs",
+    "safeArea",
+    "homeIndicator",
+    "label",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTabBar",
+   "file": "packages/vue/src/DsTabBar.vue",
+   "props": [
+    "showAction",
+    "labels",
+    "hrefs",
+    "actionLabel",
+    "safeArea",
+    "homeIndicator",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/TabBar",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не прогонялся (набор 30.11)",
+  "variablesCheck": "не прогонялся",
+  "auditParity": "не прогонялся",
+  "notChecked": "стенд и плагины для нового набора не прогонялись; код (02.12) — SSR React / Vue и превью Light / Dark",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "not-run",
+    "evidence": "не прогонялся (набор 30.11)"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "not-run",
+    "evidence": "не прогонялся"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "not-run",
+    "evidence": "не прогонялся"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "стенд и плагины для нового набора не прогонялись; код (02.12) — SSR React / Vue и превью Light / Dark"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "MAJOR 30.11: старый Tab bar (66:371, слот Items с Tab bar item + Action) → новый набор `Tab bar` (Selected × 4) 1:1 legacy App; экземпляры в макетах App переназначить.",
+   "Код: `TabBar` с `items` → `TabBarDeprecated` (02.12); новые экраны — `TabBar selected=\"…\"`.",
+   "Figma 05.12 (E-114): свойство Show action, Off по умолчанию; экземпляры pool App (каркасы `Layout / Compact` App) — On, вид не изменился. Код: `showAction` у `TabBar` / `DsTabBar` — пока по умолчанию true (прежний вид, L-081); false по D4 — в next-major NM-19."
+  ],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "tabbar | --2.0-- tabbar",
+    "status": "частично",
+    "origin": "1:1 реплика legacy (30.11)"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-19",
+    "title": "Tab bar: showAction по умолчанию false (D4 — центральная кнопка EMCD только pool App; E-114, 05.12); сейчас true",
+    "axes": [
+     "Show action"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Active-иконки Expressive (градиент) в коде; состояния и фокус — после тюнинга в Figma."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

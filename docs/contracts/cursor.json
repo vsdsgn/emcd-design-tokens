@@ -1,0 +1,265 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "cursor",
+ "name": "Cursor",
+ "version": "7cbbdca58692",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Cursor",
+  "figmaName": "Cursor",
+  "figmaId": "2728:61",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "atom",
+  "page": "Cursor",
+  "pageId": "2728:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Курсоры Web — 1:1 из legacy DS Web «Cursor» (01.12), только для макетов.",
+  "when": "макеты Web — показать, где указатель / ожидание / перетаскивание (кликабельные области, hover-состояния в прототипах).",
+  "whenNot": "в App и Mobile web (там касание); в коде — системные CSS-курсоры (cursor: pointer / default / grab), компонент только для макетов.",
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 3,
+   "full": 3,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Pointer",
+     "Arrow",
+     "Grabbed"
+    ],
+    "default": "Pointer",
+    "figmaDefault": "Pointer"
+   }
+  ],
+  "variants": 3,
+  "full": 3,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {},
+  "all": [],
+  "minmax": [],
+  "rawCount": 20,
+  "raw": [
+   "(root):w=24",
+   "(root):h=24",
+   "Shape:f=#ffffff",
+   "Shape:s=#000000",
+   "Shape:sw=0.75",
+   "Shape:f=#000000",
+   "arrow border:f=#ffffff",
+   "arrow:f=#000000"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Cursor — борда · шаблон v3",
+   "id": "2821:17551",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "11 · Код и токены",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 507,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Курсоры Web —",
+   "Когда использовать:",
+   "Когда нет:",
+   "Цвета —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "Cursor",
+  "vue": "DsCursor",
+  "flutter": "DsCursor",
+  "service": false,
+  "props": [
+   "`type`: pointer | arrow | grabbed"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2728:61"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/Cursor",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "DESC",
+    "text": "нет: Правила:, A11y:"
+   },
+   {
+    "code": "RAW",
+    "text": "`Shape:f=#ffffff`, `Shape:s=#000000`, `Shape:sw=0.75`, `Shape:f=#000000` и ещё 2"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "2 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "Cursor",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Cursor, draft"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "DS Web «Cursor» (01.12)"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

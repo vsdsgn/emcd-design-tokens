@@ -1,0 +1,403 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "toggle",
+ "name": "Toggle",
+ "version": "2f9c2b4cca89",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Toggle",
+  "figmaName": "Toggle",
+  "figmaId": "323:227",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Toggle",
+  "pageId": "323:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Переключатель: мгновенно включает настройку, без «Сохранить». Основа — legacy `baseToggle` (дорожка 48×28 / 40×24, ползунок 20 / 16).",
+  "when": "настройка применяется сразу (уведомления, автовывод, 2FA-подтверждения).",
+  "whenNot": "нужна кнопка «Сохранить» или отложенное применение — Checkbox; выбор одного из вариантов — Radio / Segmented.",
+  "choice": [
+   "Status: Off | On.",
+   "Size: S — дорожка 40×24, подпись 14/20 (плотные списки, таблицы); M — 48×28, подпись 16/24 (настройки, формы; по умолчанию).",
+   "Control position: End (по умолчанию) | Start; в одной группе — одинаково.",
+   "Ошибки (Tone=Danger) нет: неудача → откат положения + Toast.",
+   "Без видимой подписи (26.11, аудит 9 продуктов: ~740 из ~750 контролов в таблицах и строках): Show label = Off у вложенного `_Selection control`, в коде `showLabel={false}` — подпись уходит в aria-label. Контрол в строке — слот List item / Table cell."
+  ],
+  "never": "Toggle в форме с «Сохранить»; Toggle для выбора одного из вариантов; Disabled без объяснения причины; дублировать состояние текстом «Вкл / Выкл».",
+  "limits": {
+   "figma": [
+    "maxw=480 size/field/max"
+   ],
+   "text": [
+    "Длинный текст (03.12): ширина — по содержимому до 480 (`size/field/max`): корень и вложенный `_Selection control` HUG, длинная подпись занимает до 480 и дальше «…» (предел подписи = 480 − контрол − зазор `space/12` у обоих размеров: Box 448, Toggle S 428, M 420; Start и End дают одну ширину, волна 8, 03.12), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2) той же ширины, дальше «…». В колонке фиксированной ширины (Selection group Vertical) экземпляр FILL, слои `_Selection control` → `text` → `label row` → `description` FILL — подпись усекается по колонке, описание — 2 строки «…» (финальная волна 03.12: в Selection group Vertical так во всех 48 вложенных; отдельный Checkbox / Radio / Toggle в колонке уже 480 — те же переопределения, сам он по содержимому не сжимается: HUG-корень Figma растёт до 480). В коде — само (`max-width: min(480px, 100%)`, `min-width: 0`). Текст 200 % и языки — те же пределы строк.",
+    "Кликается вся строка. Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Строка: `label` + `description` + `track` (дорожка с ползунком). Всё — внутри экземпляра базы `_Selection control`; контрол — экземпляр глифа.",
+   "Служебные: `state layer` и `focus ring` на дорожке, зоны — на всю строку, `safe area · outer`."
+  ],
+  "nested": {
+   "_Selection control": 32
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Контрол выбора: слой `state/layer` на глифе, выбранное — `control/checked`; Pressed — масштаб 0.96",
+  "items": [
+   "Default, Hover, Pressed, Disabled × Status Off | On.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо вокруг дорожки, зазор 2."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 32,
+   "full": 32,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Status",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Control position",
+    "values": [
+     "End",
+     "Start"
+    ],
+    "default": "End",
+    "figmaDefault": "End"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 32,
+  "full": 32,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Label — что включается («Автовывод»), а не действие («Включить автовывод»).",
+  "Длинный текст (03.12): ширина — по содержимому до 480 (`size/field/max`): корень и вложенный `_Selection control` HUG, длинная подпись занимает до 480 и дальше «…» (предел подписи = 480 − контрол − зазор `space/12` у обоих размеров: Box 448, Toggle S 428, M 420; Start и End дают одну ширину, волна 8, 03.12), полный текст — в Tooltip (Web); Description — до 2 строк (`maxLines` 2) той же ширины, дальше «…». В колонке фиксированной ширины (Selection group Vertical) экземпляр FILL, слои `_Selection control` → `text` → `label row` → `description` FILL — подпись усекается по колонке, описание — 2 строки «…» (финальная волна 03.12: в Selection group Vertical так во всех 48 вложенных; отдельный Checkbox / Radio / Toggle в колонке уже 480 — те же переопределения, сам он по содержимому не сжимается: HUG-корень Figma растёт до 480). В коде — само (`max-width: min(480px, 100%)`, `min-width: 0`). Текст 200 % и языки — те же пределы строк.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Ползунок в On — у конца строки."
+ ],
+ "events": [
+  "`change` (boolean); при неудаче сервер-действия — откат значения."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Переключение: ползунок едет 200 мс (`motion/duration/enter`, `motion/easing/standard`), цвет дорожки — так же; «Уменьшить движение» — мгновенно.",
+   "Хаптик: `haptic/selection` на касании.",
+   "Кликается вся строка. Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Переключение: ползунок едет 200 мс (`motion/duration/enter`, `motion/easing/standard`), цвет дорожки — так же; «Уменьшить движение» — мгновенно."
+  ]
+ },
+ "a11y": [
+  "`role=\"switch\"`, `aria-checked`; Пробел и Enter переключают.",
+  "Состояние не только цветом: положение ручки."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "maxw:size/field/max"
+   ],
+   "_Selection control": [
+    "gap:space/12",
+    "maxw:size/field/max"
+   ]
+  },
+  "all": [
+   "size/field/max",
+   "space/12"
+  ],
+  "minmax": [
+   "maxw=480 size/field/max"
+  ],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Selection control",
+    "count": 32
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Selection group"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Toggle — борда · шаблон v3",
+   "id": "2929:2777",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 2544,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Переключатель:",
+   "Подробно:",
+   "• M —",
+   "• Hover / Pressed —",
+   "• Переключение —",
+   "• Кликается вся строка.",
+   "• В прототипе Figma:",
+   "• Label —",
+   "Правила:",
+   "Сборка:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": [
+   "Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.",
+   "Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG — ширина по содержимому до 480 (03.12)."
+  ]
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Toggle",
+  "vue": "DsToggle",
+  "flutter": "DsToggle",
+  "service": false,
+  "props": [
+   "`status`: boolean",
+   "`size`: s | m",
+   "`controlPosition`: end | start",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "323:227"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Toggle",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "status",
+    "controlPosition"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsToggle",
+   "file": "packages/vue/src/DsToggle.vue",
+   "props": [
+    "size",
+    "controlPosition",
+    "label",
+    "badge",
+    "description",
+    "disabled",
+    "showLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Toggle",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "`maxWidth 436 @label` числом в базе — ждёт токена `size/*`",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "`maxWidth 436 @label` числом в базе — ждёт токена `size/*`"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката)"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `baseToggle with text`: active → Status Off | On; disable → State=Disabled; size sm | md → Size S | M; danger не переносим (ошибка → откат + Toast)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "baseCheckbox / baseRadio / baseToggle / baseChip",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "toggle | checkbox | radio | Radiogroup",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

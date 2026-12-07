@@ -1,0 +1,517 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "avatar-group",
+ "name": "Avatar group",
+ "version": "a2918ba967ad",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Avatar group",
+  "figmaName": "Avatar group",
+  "figmaId": "108:1379",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Avatar group",
+  "pageId": "1012:5",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Несколько аватаров одним блоком внахлёст; лишние сворачиваются в круг «+N».",
+  "when": "несколько участников одним блоком: рефералы, члены команды, получатели.",
+  "whenNot": "один человек или монета — Avatar.",
+  "choice": [
+   "Type (22.11, Coin stack слит): Person — люди, «+N» — вариант More; Coin — монеты, Count 2–4; «+N» у обоих типов — вариант More (решение Стефана 03.12: булево Show more и текст More text сняты, ось масштабируется лучше).",
+   "Size: XS 20 · S 24 · M 32 · L 40 — по шкале Avatar; в группе один размер.",
+   "More: Off — до 5 аватаров, все участники видны; On — участников больше: остальные сворачиваются в круг «+N».",
+   "Порядок — от первого к последнему по направлению письма; «+N» — последний."
+  ],
+  "never": "больше 5 аватаров в ряд; разные размеры в одной группе.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Своих текстовых свойств нет: инициалы — у вложенных Avatar (1–2 символа, ширина ≤ круга − 2 × `space/4`, дальше «…» внутри круга), число — в `count` в виде «+N», одна строка, не усекается; больше 99 — «99+» (03.12).",
+    "More: Off — до 5 аватаров, все участники видны; On — участников больше: остальные сворачиваются в круг «+N»."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — горизонтальный ряд экземпляров Avatar (`size/media/*`) с отрицательным зазором: нахлёст 20 % размера — `size/overlap/xs` / `sm` / `md` (−4 / −6 / −8 у XS / S / M; привязано 2026-11-16).",
+   "Каждый аватар и `more` — кольцо `surface/current` (`border/width/focus`, OUTSIDE): на любой поверхности L0–L3 совпадает с фоном и отделяет круг от соседа. Корни аватаров скруглены `radius/full`.",
+   "`more` — круг «+N»: непрозрачная подложка `surface/next` + тон `status/neutral/subtle`, `radius/chip`; `count` — `text/primary`, `type/label/sm`, `font-weight/medium`."
+  ],
+  "nested": {
+   "Avatar": 72,
+   "symbol/coin/bitcoin-btc": 18,
+   "symbol/coin/ethereum-eth": 18,
+   "symbol/coin/litecoin-ltc": 12,
+   "symbol/coin/tether-usdt": 6
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Своих состояний нет: неинтерактивный элемент; если группа нажимается — состояния, фокус и зона нажатия у обёртки."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": false,
+   "variants": 42,
+   "full": 48,
+   "allowed": [
+    "Type=Coin, Size=M, Count=2, More=Off",
+    "Type=Coin, Size=M, Count=2, More=On",
+    "Type=Coin, Size=M, Count=3, More=Off",
+    "Type=Coin, Size=M, Count=3, More=On",
+    "Type=Coin, Size=M, Count=4, More=Off",
+    "Type=Coin, Size=M, Count=4, More=On",
+    "Type=Coin, Size=S, Count=2, More=Off",
+    "Type=Coin, Size=S, Count=2, More=On",
+    "Type=Coin, Size=S, Count=3, More=Off",
+    "Type=Coin, Size=S, Count=3, More=On",
+    "Type=Coin, Size=S, Count=4, More=Off",
+    "Type=Coin, Size=S, Count=4, More=On",
+    "Type=Coin, Size=XS, Count=2, More=Off",
+    "Type=Coin, Size=XS, Count=2, More=On",
+    "Type=Coin, Size=XS, Count=3, More=Off",
+    "Type=Coin, Size=XS, Count=3, More=On",
+    "Type=Coin, Size=XS, Count=4, More=Off",
+    "Type=Coin, Size=XS, Count=4, More=On",
+    "Type=Person, Size=L, Count=2, More=Off",
+    "Type=Person, Size=L, Count=2, More=On",
+    "Type=Person, Size=L, Count=3, More=Off",
+    "Type=Person, Size=L, Count=3, More=On",
+    "Type=Person, Size=L, Count=4, More=Off",
+    "Type=Person, Size=L, Count=4, More=On",
+    "Type=Person, Size=M, Count=2, More=Off",
+    "Type=Person, Size=M, Count=2, More=On",
+    "Type=Person, Size=M, Count=3, More=Off",
+    "Type=Person, Size=M, Count=3, More=On",
+    "Type=Person, Size=M, Count=4, More=Off",
+    "Type=Person, Size=M, Count=4, More=On",
+    "Type=Person, Size=S, Count=2, More=Off",
+    "Type=Person, Size=S, Count=2, More=On",
+    "Type=Person, Size=S, Count=3, More=Off",
+    "Type=Person, Size=S, Count=3, More=On",
+    "Type=Person, Size=S, Count=4, More=Off",
+    "Type=Person, Size=S, Count=4, More=On",
+    "Type=Person, Size=XS, Count=2, More=Off",
+    "Type=Person, Size=XS, Count=2, More=On",
+    "Type=Person, Size=XS, Count=3, More=Off",
+    "Type=Person, Size=XS, Count=3, More=On",
+    "Type=Person, Size=XS, Count=4, More=Off",
+    "Type=Person, Size=XS, Count=4, More=On"
+   ],
+   "forbidden": [
+    "Type=Coin, Size=L, Count=4, More=Off",
+    "Type=Coin, Size=L, Count=4, More=On",
+    "Type=Coin, Size=L, Count=2, More=Off",
+    "Type=Coin, Size=L, Count=2, More=On",
+    "Type=Coin, Size=L, Count=3, More=Off",
+    "Type=Coin, Size=L, Count=3, More=On"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Coin",
+     "Size": "L"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Person",
+     "Coin"
+    ],
+    "default": "Person",
+    "figmaDefault": "Person"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Count",
+    "values": [
+     "4",
+     "2",
+     "3"
+    ],
+    "default": "2",
+    "figmaDefault": "2"
+   },
+   {
+    "name": "More",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   }
+  ],
+  "variants": 42,
+  "full": 48,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Своих текстовых свойств нет: инициалы — у вложенных Avatar (1–2 символа, ширина ≤ круга − 2 × `space/4`, дальше «…» внутри круга), число — в `count` в виде «+N», одна строка, не усекается; больше 99 — «99+» (03.12).",
+  "Языки (стенд): de, ar, hi, th, ja, kk — инициалы вложенных Avatar — 1–2 символа, «…» внутри круга, как у Avatar.",
+  "Текст 200 %: круги и текст в них не масштабируются с системным размером (как иконки; в коде кегль в px); инициалы ограничены внутренним полем круга (размер − 2 × `space/4`), лишнее — «…» внутри круга (03.12).",
+  "RTL: порядок аватаров зеркалится (в коде — по `dir`), «+N» — у конца строки; цифры не зеркалятся."
+ ],
+ "events": [
+  "Нет. Группа-кнопка — `click` у обёртки (открывает список участников)."
+ ],
+ "behavior": {
+  "items": [
+   "Статична."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Группа — список с именем («Участники, 8»); аватары — с alt-именами.",
+  "«+N» озвучивается как «и ещё N».",
+  "Если открывает список — кнопка: фокус и зона нажатия — у обёртки."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:size/overlap/lg",
+    "gap:size/overlap/md",
+    "gap:size/overlap/sm",
+    "gap:size/overlap/xs"
+   ],
+   "Avatar": [
+    "h:size/media/lg",
+    "h:size/media/md",
+    "h:size/media/sm",
+    "h:size/media/xs",
+    "r:radius/full",
+    "s:surface/current",
+    "sw:border/width/focus",
+    "w:size/media/lg",
+    "w:size/media/md",
+    "w:size/media/sm",
+    "w:size/media/xs"
+   ],
+   "more": [
+    "f:status/neutral/subtle",
+    "f:surface/next",
+    "r:radius/chip",
+    "r:radius/full",
+    "s:surface/current",
+    "sw:border/width/focus"
+   ],
+   "count": [
+    "f:text/primary",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "coin 1": [
+    "s:surface/current"
+   ],
+   "coin 2": [
+    "s:surface/current"
+   ],
+   "coin 3": [
+    "s:surface/current"
+   ],
+   "coin 4": [
+    "s:surface/current"
+   ]
+  },
+  "all": [
+   "border/width/focus",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/chip",
+   "radius/full",
+   "size/media/lg",
+   "size/media/md",
+   "size/media/sm",
+   "size/media/xs",
+   "size/overlap/lg",
+   "size/overlap/md",
+   "size/overlap/sm",
+   "size/overlap/xs",
+   "status/neutral/subtle",
+   "surface/current",
+   "surface/next",
+   "text/primary",
+   "text/secondary",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 9,
+  "raw": [
+   "more:sw=2"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Avatar",
+    "count": 72
+   },
+   {
+    "name": "symbol/coin/bitcoin-btc",
+    "count": 18
+   },
+   {
+    "name": "symbol/coin/ethereum-eth",
+    "count": 18
+   },
+   {
+    "name": "symbol/coin/litecoin-ltc",
+    "count": 12
+   },
+   {
+    "name": "symbol/coin/tether-usdt",
+    "count": 6
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "От режима Platform не зависит: на стенде iOS / Android совпадают с Web."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Avatar group — борда · шаблон v3",
+   "id": "2929:5794",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 894,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Type:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "AvatarGroup",
+  "vue": "DsAvatarGroup",
+  "flutter": "DsAvatarGroup",
+  "service": false,
+  "props": [
+   "`type`: person | coin",
+   "`size`: xs | s | m | l",
+   "`count`: 4 | 2 | 3",
+   "`more`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "108:1379"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "AvatarGroup",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "people",
+    "size",
+    "count",
+    "showMore",
+    "more",
+    "label",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsAvatarGroup",
+   "file": "packages/vue/src/DsAvatarGroup.vue",
+   "props": [
+    "people",
+    "size",
+    "count",
+    "showMore",
+    "more",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/AvatarGroup",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: отрицательный зазор −4 / −6 / −8 (нахлёст аватаров)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 % (длинный текст и языки — только на варианте XS · More Off); своих текстовых и булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: отрицательный зазор −4 / −6 / −8 (нахлёст аватаров)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 % (длинный текст и языки — только на варианте XS · More Off); своих текстовых и булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web base avatar / group line (size, more, RTL) → Avatar group: size → Size, more → More; RTL — в коде, направление по `dir`."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base avatar / single | group line | with small avatar",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS Web",
+    "set": "base coinstack / *",
+    "status": "кандидат",
+    "origin": "слит в DS 2.0"
+   },
+   {
+    "source": "DS App",
+    "set": "avatar group line",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-05",
+    "title": "Размер по умолчанию M: Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state",
+    "axes": [
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": "основа: Type Person · Coin (бывший Coin stack), Size XS 20 · S 24 · M 32 · L 40 (22.11)"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

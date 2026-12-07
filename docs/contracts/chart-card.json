@@ -1,0 +1,536 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "chart-card",
+ "name": "Chart card",
+ "version": "6e905fd844d5",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Chart card",
+  "figmaName": "Chart card",
+  "figmaId": "99:802",
+  "figmaType": "component",
+  "status": "beta",
+  "level": "organism",
+  "page": "Chart card",
+  "pageId": "367:45869",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Organism, один вариант без осей; слоты Top, Content, Bottom. Вложены Chip (3, период), Chart plot и Legend item (3)."
+  ]
+ },
+ "intent": {
+  "purpose": "Виджет графика: показатель + график + легенда. Сверху подпись, значение и итог, справа период — ряд Chip S, в центре Chart plot с подписями оси, снизу легенда и итог за период.",
+  "when": "график с заголовком, периодом и метрикой.",
+  "whenNot": "одно число без графика — Stat card; таблица данных — таблица из Table row (patterns §3.5); несколько графиков в одной карточке.",
+  "choice": [
+   "Одна карточка — один график; форма графика — свойство Type вложенного Chart plot (оси Type у карточки нет, решение 2026-11-15).",
+   "Порядок (19.11, по продукту Web App и App): метрики и период сверху (Top), легенда — над графиком в конце Top (единицы в подписях: «Хешрейт, TH/s»), график по центру (Content); Bottom — итог за период, если нужен.",
+   "Show bottom: On — по умолчанию, легенда и итог за период; Off — серия одна и итог не нужен.",
+   "Период в Top по умолчанию — ряд Chip S «1 день · 7 дней · 30 дней» справа от показателя (patterns §0 п.4; 07.12, E-314, было Tabs S разделов); Tabs S — только когда переключается сам показатель (разделы данных); подписи оси — текстовым стилем в слоте Content.",
+   "Ширина — по колонке, минимум 280.",
+   "Skeleton и Empty — состояния вложенного Chart plot, у карточки своих нет."
+  ],
+  "never": "два графика в одной карточке; легенда сверху или сбоку от графика; своё состояние загрузки у карточки вместо Chart plot Skeleton.",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Длинный текст (03.12): подпись `label` и `caption` — одна строка, «…» (FILL по ширине карточки); значение `value` — одна строка, не усекается и без «…» (HUG; в коде `white-space: nowrap`, не уже своего текста), место гарантирует min ширины карточки `size/card/min` 280; итог `sum` — одна строка, не усекается и без «…»: числа в значении и итоге продукт сокращает до передачи (знаки после запятой — по монете, длиннее 8 знаков — K / M); подписи оси — одна строка ≤ `size/chart-axis-label/max`. Числа «…» не получают никогда (BUILD-RULES «Всё умещается»)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — `surface/next` (на уровень выше подложки, 15.11), обводка `border/subtle` × `border/width/default`, `radius/container`, отступ `surface/padding/lg` (Web 24 / мобильный 16; 23.11, было 28), зазор `surface/gap`; ширина 580 числом, min-width `size/card/min` (280).",
+   "Слот Top (зазор `space/16`): `stat` (`space/4`) — `label` (`type/label/md`, `text/primary`), `value` (`font/family/display`, `type/heading/xl` — 24 Compact · 32 Large; 24.11, было `type/display/md` — 48 на Large при 24–30 в production; bold, `text/primary`), `caption` (`type/body/md`, `text/secondary`) — в ряду `stat + period` (зазор `space/24`) слева, справа `period` — Chip S × 3 (зазор `space/8`; 07.12, E-314).",
+   "Слот Content (зазор `space/8`): Chart plot + подписи оси (max-width `size/chart-axis-label/max`, `type/body/sm`, `text/tertiary`).",
+   "Слот Bottom (зазор `space/16`): `legend` — Legend item × 3 (зазор `space/6`, max-width `size/legend-item/max`) + `sum` (`type/body/md`, `text/secondary`; одна строка по содержимому, без усечения).",
+   "Служебных слоёв нет."
+  ],
+  "nested": {
+   "Chip": 3,
+   "Chart plot": 1,
+   "Legend item": 3
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны вложенные Tabs и Chart plot",
+  "items": [
+   "Своих состояний нет: Hover / Skeleton / Empty / Disabled — у вложенного Chart plot, выбор вкладки — у Tabs."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 1,
+   "full": 1,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [],
+  "variants": 1,
+  "full": 1,
+  "props": [
+   {
+    "name": "Show bottom",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Top",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Content",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Bottom",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Show bottom — по умолчанию On, скрывает слот Bottom.",
+   "Top, Content, Bottom — слоты; тексты правятся в экземпляре внутри слотов."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Top",
+   "type": "slot"
+  },
+  {
+   "name": "Content",
+   "type": "slot"
+  },
+  {
+   "name": "Bottom",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Подпись — что и за какой период; значение — число с единицей; итог — сумма за период.",
+  "Длинный текст (03.12): подпись `label` и `caption` — одна строка, «…» (FILL по ширине карточки); значение `value` — одна строка, не усекается и без «…» (HUG; в коде `white-space: nowrap`, не уже своего текста), место гарантирует min ширины карточки `size/card/min` 280; итог `sum` — одна строка, не усекается и без «…»: числа в значении и итоге продукт сокращает до передачи (знаки после запятой — по монете, длиннее 8 знаков — K / M); подписи оси — одна строка ≤ `size/chart-axis-label/max`. Числа «…» не получают никогда (BUILD-RULES «Всё умещается»).",
+  "Tabs в Top (03.12): пункты вложенных Tabs — FILL, делят ширину карточки поровну; подпись пункта — одна строка, «…» по ширине пункта; табы не выходят за карточку при любой ширине от `size/card/min`. Больше 4 вкладок — Segmented compact или Select.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается.",
+  "Языки (de, ar, hi, th, ja, kk): подписи — одна строка, «…»; значение и итог не усекаются (числа и тикеры не переводятся).",
+  "Текст 200 %: те же пределы строк — подписи Top одна строка «…», значение целиком; Tabs умещаются в карточку: пункты делят ширину (FILL), подписи «…»; подписи оси усекаются «00:…»; Bottom — элементы легенды рядами (подпись элемента одна строка «…»), итог целиком (сокращение K / M до передачи)."
+ ],
+ "events": [
+  "Нет у карточки. Tabs — `change` вкладки (смена данных графика); события графика — у Chart plot."
+ ],
+ "behavior": {
+  "items": [
+   "Смена вкладки — меняется график и значение, без анимации счётчика.",
+   "Загрузка и пустые данные — состояния Chart plot (Skeleton / Empty), каркас карточки остаётся."
+  ],
+  "motion": [
+   "Смена вкладки — меняется график и значение, без анимации счётчика."
+  ]
+ },
+ "a11y": [
+  "Карточка — группа с именем по подписи.",
+  "Текстовая альтернатива графика — краткая сводка (тренд, мин / макс) + доступ к таблице данных.",
+  "Цвет не единственный носитель: подписи на графике, разные штрихи линий; легенда — текстом.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Tabs и Chart plot."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/next",
+    "gap:surface/gap",
+    "minw:size/card/min",
+    "p:surface/padding/lg",
+    "r:radius/container",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "Top": [
+    "gap:space/16"
+   ],
+   "stat + period": [
+    "gap:space/24"
+   ],
+   "stat": [
+    "gap:space/4"
+   ],
+   "label": [
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontSize:type/label/lg/size",
+    "fontWeight:font-weight/medium",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height",
+    "lineHeight:type/label/lg/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/display/md/line-height"
+   ],
+   "caption": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "period": [
+    "gap:space/8"
+   ],
+   "Chip": [
+    "f:action/inverse/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "maxw:size/chip/max",
+    "p:space/8",
+    "r:radius/control-sm",
+    "s:control/border/default",
+    "sw:border/width/default"
+   ],
+   "Content": [
+    "gap:space/8"
+   ],
+   "Chart plot": [
+    "gap:space/4"
+   ],
+   "axis label": [
+    "maxw:size/chart-axis-label/max"
+   ],
+   "Bottom": [
+    "gap:space/16"
+   ],
+   "legend": [
+    "gap:space/16"
+   ],
+   "Legend item": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "sum": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ]
+  },
+  "all": [
+   "action/inverse/default",
+   "border/subtle",
+   "border/width/default",
+   "control/border/default",
+   "control/height/sm",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "radius/container",
+   "radius/control-sm",
+   "size/card/min",
+   "size/chart-axis-label/max",
+   "size/chip/max",
+   "size/legend-item/max",
+   "space/16",
+   "space/24",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/gap",
+   "surface/next",
+   "surface/padding/lg",
+   "text/primary",
+   "text/secondary",
+   "text/tertiary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/display/md/line-height",
+   "type/display/md/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 1,
+  "raw": [
+   "(root):w=580"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Chip",
+    "count": 3
+   },
+   {
+    "name": "Chart plot",
+    "count": 1
+   },
+   {
+    "name": "Legend item",
+    "count": 3
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Интерактивны вложенные Tabs и Chart plot — по их правилам (Hover только с указателем)."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Chart card — борда · шаблон v3",
+   "id": "2914:18636",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1907,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Виджет графика:",
+   "Состояния графика —",
+   "Когда использовать:",
+   "Когда нет:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:",
+   "Правила:",
+   "Типографика (01."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "ChartCard",
+  "vue": "DsChartCard",
+  "flutter": "DsChartCard",
+  "service": false,
+  "props": [
+   "`showBottom`: boolean = true",
+   "`top`: string или слот",
+   "`content`: string или слот",
+   "`bottom`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Шапка 01.12: `title` (Label/LG), `value` (Display/MD), `caption` (Body/MD, text/secondary), `tabs` — Tabs S (`tab` / `defaultTab` / `onTabChange`, Vue `v-model:tab`); `metrics` + `periods` — для нескольких показателей (пример «Хешрейт + реджекты»)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "99:802"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "ChartCard",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "label",
+    "title",
+    "value",
+    "caption",
+    "tabs",
+    "tab",
+    "defaultTab",
+    "onTabChange",
+    "tabsLabel",
+    "metrics",
+    "periods",
+    "period",
+    "defaultPeriod",
+    "onPeriodChange",
+    "periodSize",
+    "periodLabel",
+    "trailing",
+    "legend",
+    "sum",
+    "showBottom",
+    "top",
+    "bottom",
+    "children",
+    "content",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsChartCard",
+   "file": "packages/vue/src/DsChartCard.vue",
+   "props": [
+    "label",
+    "title",
+    "value",
+    "caption",
+    "tabs",
+    "tabsLabel",
+    "metrics",
+    "periods",
+    "period",
+    "periodSize",
+    "periodLabel",
+    "legend",
+    "sum",
+    "showBottom"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/ChartCard",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "ширина корня 580 числом",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; тексты в слотах — содержимое по умолчанию; Top на длинном тексте не проверен (карточка шире ячейки); RTL на стенде не зеркалится; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня 580 числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; тексты в слотах — содержимое по умолчанию; Top на длинном тексте не проверен (карточка шире ячейки); RTL на стенде не зеркалится; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web bar widget (type=horizont / vertical / circle) и widget Graph (.chart, .graphics, .legends, .dividers) → Chart card (слоты Top / Content / Bottom, Show bottom); форма графика → Type вложенного Chart plot."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "widget Graph (bar widget | graphics | stat card | legends | tooltip)",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Chart tooltip / Chart gauge Value; Chart card, Stat card — собран заново · вид сверен 01.12; bar widget type=horizont → Stacked bar widget (1:1 из legacy, 01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

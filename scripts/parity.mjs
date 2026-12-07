@@ -81,6 +81,14 @@ for (const [name, st] of Object.entries(status)) {
   const want = s.status === 'template' ? 'draft' : s.status;
   if (want !== st) errors.push(`STATUS ${name}: status.json «${st}», Figma «${s.status || 'нет'}»${s.status === 'template' ? ' (шаблон → draft)' : ''}`);
 }
+// 07.12 (E2): обратная сторона — папка компонента Claude DS есть, набор в Figma есть, а статуса в status.json нет:
+// claude-ds.mjs ставит такой карточке draft (AvatarGroup — beta в Figma). См. docs/LESSONS.md#l-103
+const MERGED_TO = new Set(Object.entries(MERGED).filter(([k]) => status[k]).map(([, v]) => v));
+for (const dir of fs.existsSync('claude-ds/components') ? fs.readdirSync('claude-ds/components') : []) {
+  const s = byPascal.get(dir);
+  if (!s || status[dir] || s.status === 'service' || s.name.startsWith('_') || !fs.existsSync(`claude-ds/components/${dir}/README.md`)) continue;
+  errors.push(`STATUS ${dir}: в Claude DS есть README, набор «${s.name}» в Figma — ${s.status}, а в claude-ds/status.json статуса нет (карточка уйдёт как draft)${MERGED_TO.has(dir) ? ' — слитый набор тоже нужен отдельной строкой' : ''}`);
+}
 
 // CONTRACT
 const kebab = (s) => s.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();

@@ -29,6 +29,7 @@
 
 - [docs/components.md](docs/components.md): одна задача — один способ, свойства и слоты, доступность, уровни поверхностей, модель состояний, обводки
 - [docs/component-contract.md](docs/component-contract.md): схема контракта (15 разделов)
+- [docs/contracts/index.json](docs/contracts/index.json): реестр машиночитаемых контрактов (один JSON на набор, схема docs/contracts/schema.json)
 - [docs/ds-manifest.json](docs/ds-manifest.json): манифест Figma Components — наборы, оси, свойства, токены, статусы
 - [docs/migration/components.csv](docs/migration/components.csv): legacy DS Web / App → DS 2.0
 - [docs/CHANGELOG-components.md](docs/CHANGELOG-components.md): история изменений компонентов
@@ -148,7 +149,7 @@
 ## Проверки
 
 - `npm run parity`: манифест Figma ↔ токены, статусы, манифест кода
-- `npm run contracts -- --check`: контракты ↔ манифест
+- `npm run contracts:check`: контракты JSON ↔ источники, схема, md ↔ JSON, умолчания, API, дерево агентов, «Когда» ↔ Figma и Claude DS
 - `npm run agent-docs -- --check`: этот файл, design.md и docs/api.md ↔ манифест
 - `npm run exceptions`: значения без токена ↔ docs/exceptions.md
 - `npm run a11y`: контраст семантических пар

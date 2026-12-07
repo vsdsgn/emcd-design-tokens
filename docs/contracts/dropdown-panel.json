@@ -1,0 +1,437 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "dropdown-panel",
+ "name": "Dropdown panel",
+ "version": "578cabaa51d6",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Dropdown panel",
+  "figmaName": "Dropdown panel",
+  "figmaId": "1661:300",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Dropdown panel",
+  "pageId": "1661:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Dropdown panel», организм. Собран из вложенных _Overlay surface (Kind=Popover), Tabs, Button («Сбросить всё»), Input (поиск) и Multiselect option; служебных слоёв у корня нет."
+  ]
+ },
+ "intent": {
+  "purpose": "Панель выпадающего списка выбора: вкладки-категории, «Сбросить всё», поиск и список пунктов Multiselect option; при пустом результате поиска — «Ничего не нашли» с подсказкой.",
+  "when": "выбор из длинного списка: больше 15 вариантов, категории или поиск (монеты, воркеры, аккаунты).",
+  "whenNot": "меню действий — Menu; 5–15 вариантов без поиска — Select; 2–4 — Radio / Segmented.",
+  "choice": [
+   "Content: List — есть результаты, список Multiselect option; Empty — поиск ничего не нашёл: заголовок «Ничего не нашли» и подсказка.",
+   "Show tabs — список делится на категории; Off — категорий нет.",
+   "Show reset — только когда есть выбранные пункты; нет выбранных — Off.",
+   "Show search — поиск всегда над списком; Off — только для списка без поиска (редко: тогда чаще Select с Menu).",
+   "Список ограничен по высоте `size/dropdown-panel/max-height` (320) и прокручивается; шапка и поиск остаются на месте.",
+   "На мобильном панель открывается в Sheet."
+  ],
+  "never": "поиск под списком; «Сбросить всё» без выбранных пунктов; пустой список без Content=Empty; Dropdown panel для короткого меню действий.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Вкладки: длинная подпись усекается многоточием. Пункты — по правилу Multiselect option (подпись 1 строка, описание до 2, «…»). Empty (03.12): заголовок — одна строка, подсказка — до 2 строк (`maxLines` 2), дальше «…».",
+    "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: пункты подпись 1 строка, описание 2, дальше «…». Ширина панели (480; на стенде 2026-11-15 — 460) больше ячейки стенда 360 — правый край (усечение пунктов, «Сбросить всё») при длинном тексте не проверен."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек, отступ `space/12`, зазор `space/12`, `radius/control`, ширина 480 числом (было 460: вкладки по умолчанию не помещались рядом со «Сбросить всё»).",
+   "Поверхность — слой `overlay surface`, экземпляр _Overlay surface (Kind=Popover): `material/thick/fill` + `material/thick/blur`, обводка `border/subtle` × `border/width/default`, тени `shadow/key` + `shadow/ambient`, `radius/control`.",
+   "`header` (зазор `space/8`): `tabs` — Tabs (зазор `space/20`, линия `border/subtle`) → `reset` — Button «Сбросить всё» (`space/4`, зазор `space/2`, `radius/xs`, min-width `size/button/min`).",
+   "`search` — Input (min-width `size/field/min`) → `list` — Multiselect option (max-height `size/dropdown-panel/max-height`).",
+   "`empty` (Content=Empty; отступ `space/24`, зазор `space/4`): `empty title` — `type/label/lg`, `text/primary`; `empty hint` — `type/label/md`, `text/secondary`."
+  ],
+  "nested": {
+   "_Overlay surface": 2,
+   "Tabs": 2,
+   "Button": 2,
+   "Input": 2,
+   "Multiselect option": 5
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны вложенные Tabs, Button, Input, Multiselect option",
+  "items": [
+   "Оси State нет: Hover / Pressed / Focus / Disabled — у вложенных Tabs, Button, Input, Multiselect option.",
+   "Content=List — список с галочками у выбранных; Content=Empty — вместо списка заголовок и подсказка по центру, шапка и поиск на месте."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 2,
+   "full": 2,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Content",
+    "values": [
+     "List",
+     "Empty"
+    ],
+    "default": "List",
+    "figmaDefault": "List"
+   }
+  ],
+  "variants": 2,
+  "full": 2,
+  "props": [
+   {
+    "name": "Show tabs",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show reset",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show search",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Show tabs, Show reset, Show search — по умолчанию On. Подписи вкладок, кнопки, поиска и пунктов — свойства вложенных Tabs, Button, Input, Multiselect option."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Вкладки: длинная подпись усекается многоточием. Пункты — по правилу Multiselect option (подпись 1 строка, описание до 2, «…»). Empty (03.12): заголовок — одна строка, подсказка — до 2 строк (`maxLines` 2), дальше «…».",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: пункты подпись 1 строка, описание 2, дальше «…». Ширина панели (480; на стенде 2026-11-15 — 460) больше ячейки стенда 360 — правый край (усечение пунктов, «Сбросить всё») при длинном тексте не проверен.",
+  "Текст 200 %: те же пределы — пункты подпись 1 строка, описание 2; Empty заголовок 1, подсказка 2, дальше «…»; вкладки занимают остаток шапки и клипуются внутри панели (в коде — горизонтальный скролл), «Сбросить всё» всегда видна (исправлено 2026-11-15)."
+ ],
+ "events": [
+  "`click` по вкладке — смена категории списка.",
+  "`input` в поиске — фильтр списка; пусто — Content=Empty.",
+  "`change` — пункт отмечен или снят (Multiselect option).",
+  "`click` «Сбросить всё» — снимает весь выбор.",
+  "Esc — закрывает панель, фокус возвращается на поле."
+ ],
+ "behavior": {
+  "items": [
+   "Список прокручивается внутри max-height 320; шапка и поиск не прокручиваются.",
+   "Панель не закрывается при выборе пункта. На мобильном — в Sheet.",
+   "Движение появления — по правилам Menu / _Overlay surface."
+  ],
+  "motion": [
+   "Движение появления — по правилам Menu / _Overlay surface."
+  ]
+ },
+ "a11y": [
+  "`role=\"dialog\"` или `role=\"listbox\"` с `aria-multiselectable`; поиск — `role=\"searchbox\"` с `aria-controls` на список.",
+  "Результат поиска озвучивается («Найдено 5»); Esc закрывает, фокус возвращается на поле.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Tabs, Button, Input, Multiselect option."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12",
+    "p:surface/padding/sm",
+    "r:radius/control",
+    "w:size/dropdown-panel/width"
+   ],
+   "overlay surface": [
+    "effects:material/thick/blur",
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:material/thick/fill",
+    "r:radius/control",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "header": [
+    "gap:space/8"
+   ],
+   "tabs": [
+    "gap:space/20",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "reset": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "search": [
+    "minw:size/field/min"
+   ],
+   "list": [
+    "maxh:size/dropdown-panel/max-height"
+   ],
+   "empty": [
+    "gap:space/4",
+    "p:space/24"
+   ],
+   "empty title": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height"
+   ],
+   "empty hint": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "font-weight/medium",
+   "font/family/text",
+   "material/thick/blur",
+   "material/thick/fill",
+   "radius/control",
+   "radius/xs",
+   "shadow/ambient",
+   "shadow/key",
+   "size/button/min",
+   "size/dropdown-panel/max-height",
+   "size/dropdown-panel/width",
+   "size/field/min",
+   "space/12",
+   "space/20",
+   "space/24",
+   "space/4",
+   "space/8",
+   "surface/padding/sm",
+   "text/primary",
+   "text/secondary",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Overlay surface",
+    "count": 2
+   },
+   {
+    "name": "Tabs",
+    "count": 2
+   },
+   {
+    "name": "Button",
+    "count": 2
+   },
+   {
+    "name": "Input",
+    "count": 2
+   },
+   {
+    "name": "Multiselect option",
+    "count": 5
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Dropdown panel — борда · шаблон v3",
+   "id": "2193:78426",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1082,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:",
+   "Токены:",
+   "Поверхность —",
+   "Слой (z-index):"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "DropdownPanel",
+  "vue": "DsDropdownPanel",
+  "flutter": "DsDropdownPanel",
+  "service": false,
+  "props": [
+   "`content`: list | empty",
+   "`showTabs`: boolean = true",
+   "`showReset`: boolean = true",
+   "`showSearch`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "1661:300"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "ширина корня 480 — числом",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; ширина 460 больше текстовой ячейки 360 — правый край не проверен; RTL на стенде не зеркалится; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня 480 — числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; ширина 460 больше текстовой ячейки 360 — правый край не проверен; RTL на стенде не зеркалится; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web Dropdown wrapper: Default → Content=List; Scroll → список с max-height `size/dropdown-panel/max-height`; With divider → линия Tabs (`border/subtle`); Not found → Content=Empty."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "Dropdown | Dropdown item | Search",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

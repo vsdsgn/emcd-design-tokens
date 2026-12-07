@@ -1,7 +1,7 @@
 # Multiselect option — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
-Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
+Собрано `scripts/contract-build.mjs` из `docs/contracts/multiselect-option.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
 
 ## 1. Identity
 - Набор: `Multiselect option`. Status: beta. Level: atom.

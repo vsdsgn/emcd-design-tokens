@@ -1,0 +1,539 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "stat-strip",
+ "name": "Stat strip",
+ "version": "45917705d470",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Stat strip",
+  "figmaName": "Stat strip",
+  "figmaId": "3032:545",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "widget",
+  "page": "Stat strip",
+  "pageId": "2771:9036",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12).",
+  "when": "сводка дохода / начислений / к выплате над графиком или таблицей; хешрейт и реджекты в App; мощность и устройства в Мониторинге.",
+  "whenNot": "отдельные плитки-метрики — Stat card в ряд; одно число с действием — Stat card / Account widget; статусы со счётчиками — Table summary bar / Status bar; больше 5 чисел — вторая строка или таблица.",
+  "choice": [
+   "Layout — по вьюпорту: Row — Web (Expanded и шире); Stack — Compact, мобильный веб; Hero — Compact, App, когда одно число главное (текущий хешрейт)",
+   "Show header Off по умолчанию; On — Title + ровно один элемент в Header trailing: селектор (Button Tertiary + chevron-down, бывший Select compact), Button или Segmented",
+   "Show divider — итог отделён линией; Show stat 3 / 4 — 2–4 ячейки (в Hero ячейки — stat 3 и stat 4; в Stack по умолчанию 3 ячейки — stat 2, stat 3, stat 4, stat 1 скрыт вариантом)",
+   "Show info (03.12, Off по умолчанию) — ⓘ в строке подписи stat 3 (Stack 127811:87013 — «Прогноз на сегодня» ⓘ: включать; в Row и Hero источников ⓘ нет)",
+   "Show captions — Row и Stack; в Hero подписей под значениями нет (App), слой скрыт вариантом"
+  ],
+  "never": "два и больше элементов в шапке; действия в ячейках; Layout не по вьюпорту; итог не последним",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Value — сумма: продукт сокращает до передачи (до 4 знаков после запятой, затем K / M); «…» у значения — последняя защита, не норма"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "header (title · Header trailing — слот)",
+   "hero (label · value; только Hero)",
+   "hero divider (Divider Horizontal; только Hero)",
+   "stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption; у stat 3 — label row: label · info ⓘ)"
+  ],
+  "nested": {
+   "Button": 3,
+   "Divider": 6,
+   "(icons)": 3
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 3,
+   "full": 3,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Layout",
+    "values": [
+     "Row",
+     "Stack",
+     "Hero"
+    ],
+    "default": "Row",
+    "figmaDefault": "Row"
+   }
+  ],
+  "variants": 3,
+  "full": 3,
+  "props": [
+   {
+    "name": "Show captions",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": "Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack"
+   },
+   {
+    "name": "Show divider",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show stat 4",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show stat 3",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Header trailing",
+    "type": "slot",
+    "default": null,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show header",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Доход",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show info",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Header trailing",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Label, Value, Caption — одна строка, «…» (03.12); label row с ⓘ — FILL, подпись FILL «…», ⓘ у края ячейки (Figma: HUG-строка не сжимается в узкой ячейке; в коде ⓘ сразу после подписи)",
+  "Value — сумма: продукт сокращает до передачи (до 4 знаков после запятой, затем K / M); «…» у значения — последняя защита, не норма",
+  "min ширины — `size/card/min` 280"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [
+   "статичен; выбор в шапке (монета, период) меняет значения ячеек"
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "section role=group с именем (aria-label или Title); каждая ячейка — подпись + значение, читаются парой; Divider декоративный; элемент шапки — свой a11y (Button / Segmented)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-1",
+    "gap:surface/gap",
+    "minw:size/card/min",
+    "p:surface/padding/lg",
+    "r:radius/container",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "header": [
+    "gap:space/16"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/md/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/md/line-height"
+   ],
+   "Button": [
+    "f:action/tertiary/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/6",
+    "r:radius/sm",
+    "s:control/border/default",
+    "sw:border/width/default"
+   ],
+   "hero": [
+    "gap:space/4"
+   ],
+   "label": [
+    "f:text/secondary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontSize:type/heading/lg/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/bold",
+    "gap:space/2",
+    "gap:space/4",
+    "lineHeight:type/display/md/line-height",
+    "lineHeight:type/heading/lg/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "stats": [
+    "gap:space/20"
+   ],
+   "stat 1": [
+    "gap:space/12",
+    "gap:space/4",
+    "gap:space/8"
+   ],
+   "caption": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "stat 2": [
+    "gap:space/12",
+    "gap:space/4",
+    "gap:space/8"
+   ],
+   "stat 3": [
+    "gap:space/12",
+    "gap:space/4",
+    "gap:space/8"
+   ],
+   "label row": [
+    "gap:space/4"
+   ],
+   "info": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "stat 4": [
+    "gap:space/12",
+    "gap:space/4",
+    "gap:space/8"
+   ]
+  },
+  "all": [
+   "action/tertiary/default",
+   "border/subtle",
+   "border/width/default",
+   "control/border/default",
+   "control/height/sm",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/sm",
+   "radius/container",
+   "radius/sm",
+   "size/button/min",
+   "size/card/min",
+   "space/12",
+   "space/16",
+   "space/2",
+   "space/20",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/gap",
+   "surface/level-1",
+   "surface/padding/lg",
+   "text/primary",
+   "text/secondary",
+   "text/tertiary",
+   "type/display/md/line-height",
+   "type/display/md/size",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/heading/md/line-height",
+   "type/heading/md/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 3,
+  "raw": [
+   "(root):w=1096",
+   "(root):w=343"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Button",
+    "count": 3
+   },
+   {
+    "name": "Divider",
+    "count": 6
+   },
+   {
+    "name": "icons",
+    "count": 3
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Stat strip — борда · шаблон v3",
+   "id": "3048:898",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 2661,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Источник:",
+   "Stack по умолчанию (03.",
+   "Show info (03.",
+   "Hero —",
+   "Layout (решение 03.",
+   "Отличия от источников —",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "StatStrip",
+  "vue": "DsStatStrip",
+  "flutter": "DsStatStrip",
+  "service": false,
+  "props": [
+   "`layout`: row | stack | hero",
+   "`showCaptions`: boolean = true",
+   "`showDivider`: boolean = true",
+   "`showStat4`: boolean = true",
+   "`showStat3`: boolean = true",
+   "`headerTrailing`: string или слот",
+   "`showHeader`: boolean = false",
+   "`title`: string или слот",
+   "`showInfo`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "3032:545"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "StatStrip",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "stats",
+    "showCaptions",
+    "showDivider",
+    "layout",
+    "showHeader",
+    "title",
+    "headerTrailing",
+    "label",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsStatStrip",
+   "file": "packages/vue/src/DsStatStrip.vue",
+   "props": [
+    "stats",
+    "showCaptions",
+    "showDivider",
+    "layout",
+    "showHeader",
+    "title",
+    "headerTrailing",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/StatStrip",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "DESC",
+    "text": "нет: Правила:, A11y:"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "1 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Row — WL B2C «Статистика» (02.12); Stack — основной майнинг mobile web 127811:87013; Hero — основной майнинг App 112802:82270"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

@@ -1,0 +1,412 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "card",
+ "name": "Card",
+ "version": "5c6c4b6e1a77",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Card",
+  "figmaName": "Card",
+  "figmaId": "664:73999",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Card",
+  "pageId": "664:73890",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Атом-шаблон: внутри один слот `Content` (SLOT, 16.11). Заголовки, отступы между блоками и состав задают виджеты и организмы, которые кладут в Card содержимое."
+  ]
+ },
+ "intent": {
+  "purpose": "Контейнер-подложка: уровень поверхности, радиус, внутренний отступ и обводка. Своего содержимого нет.",
+  "when": "сгруппировать связанное содержимое на подложке — виджет, блок формы, элемент сетки.",
+  "whenNot": "разделить два абзаца — отступ или Divider; всплывающее содержимое — Modal, Sheet, Dropdown panel.",
+  "choice": [
+   "Ambient light (19.11): On — фоновое пятно `light/ambient` справа сверху (в Base прозрачное, видно в Style=Expressive); одна герой-карточка на экран (Coinhold в Калькуляторе); как у Stat card",
+   "Level — по вложенности, не для украшения: 1 — на странице, 2 — внутри карточки, 3 — внутри вложенного блока; 0 — белая карточка на подложке L1, только с Border = On.",
+   "Radius: Surface — крупные блоки страницы; Container — карточки в сетке; Inner — вложенные плашки. Числа 24 / 16 / 8 — для EMCD, у брендов свои (`radius/*`).",
+   "Padding — одна симметричная шкала `surface/padding/*` (23.11, patterns §2.2): S `surface/padding/sm` 12 / 8 · M `surface/padding/md` 16 / 12 · L `surface/padding/lg` 24 / 16 (Web / мобильный); один на группу карточек. Карточка на фоне страницы — L; внутри карточки / листа и плитка — M; плашка — S; карточка-список (только List item / Transaction) — S.",
+   "Border: On — где подложка сливается с фоном: L0 в светлой теме, соседние уровни, Level 0, Dark; Off — в остальных случаях."
+  ],
+  "never": "тень; Level ради украшения, а не по вложенности; разные Padding в одной группе карточек; Level 0 на L0 без обводки.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Текста у карточки нет — пределы строк и усечение задаёт содержимое слота. Языки на стенде (de, ar, hi, th, ja, kk) раскладку не меняют."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: заливка `surface/level-0…3` (по Level), радиус `radius/surface` | `radius/container` | `radius/inner`, отступ по ступени шкалы (23.11): S — `surface/padding/sm`, M — `surface/padding/md`, L — `surface/padding/lg` (Web 12 / 16 / 24, мобильный 8 / 12 / 16, симметрично); обводка `border/subtle` (`border/width/default`) при Border = On — вне раскладки: размер и положение `Content` не меняются.",
+   "Слот `Content` (SLOT): вертикальный стек, Fill по ширине, высота по содержимому; пустой — заглушка Figma. Содержимое — любые компоненты DS."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Состояний нет. Кликабельная карточка — одна ссылка или кнопка на всю площадь; фокус и зона нажатия — у обёртки."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 72,
+   "full": 72,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Level",
+    "values": [
+     "1",
+     "2",
+     "3",
+     "0"
+    ],
+    "default": "1",
+    "figmaDefault": "1"
+   },
+   {
+    "name": "Radius",
+    "values": [
+     "Container",
+     "Surface",
+     "Inner"
+    ],
+    "default": "Container",
+    "figmaDefault": "Container"
+   },
+   {
+    "name": "Padding",
+    "values": [
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "S",
+    "figmaDefault": "S"
+   },
+   {
+    "name": "Border",
+    "values": [
+     "On",
+     "Off"
+    ],
+    "default": "On",
+    "figmaDefault": "On"
+   }
+  ],
+  "variants": 72,
+  "full": 72,
+  "props": [
+   {
+    "name": "Content",
+    "type": "slot",
+    "default": null,
+    "boundIn": 72,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Ambient light",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 72,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Content",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Текста у карточки нет — пределы строк и усечение задаёт содержимое слота. Языки на стенде (de, ar, hi, th, ja, kk) раскладку не меняют.",
+  "RTL: зеркалится содержимое слота; у самой карточки отступы и радиусы симметричны.",
+  "Текст 200 %: пределы строк — у содержимого слота (те же, «…»); высота карточки — по содержимому; на стенде (слот-заглушка) замечаний нет."
+ ],
+ "events": [
+  "Нет у карточки. Кликабельная — `click` у обёртки-ссылки или кнопки на всю площадь; вложенные действия — свои цели."
+ ],
+ "behavior": {
+  "items": [
+   "Статична."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Сам контейнер роли не имеет; заголовок внутри — настоящий заголовок нужного уровня.",
+  "Кликабельная карточка — одна ссылка или кнопка на всю площадь, вложенные действия — отдельные цели."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-0",
+    "f:surface/level-1",
+    "f:surface/level-2",
+    "f:surface/level-3",
+    "p:surface/padding/lg",
+    "p:surface/padding/md",
+    "p:surface/padding/sm",
+    "r:radius/container",
+    "r:radius/inner",
+    "r:radius/surface",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "ambient light": [
+    "effects:light/ambient/blur",
+    "f:light/ambient/color",
+    "r:radius/container",
+    "r:radius/inner",
+    "r:radius/surface"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "light/ambient/blur",
+   "light/ambient/color",
+   "radius/container",
+   "radius/inner",
+   "radius/surface",
+   "surface/level-0",
+   "surface/level-1",
+   "surface/level-2",
+   "surface/level-3",
+   "surface/padding/lg",
+   "surface/padding/md",
+   "surface/padding/sm"
+  ],
+  "minmax": [],
+  "rawCount": 72,
+  "raw": [
+   "(root):w=320"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "От режима Platform не зависит: на стенде iOS / Android совпадают с Web."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Card — борда · шаблон v3",
+   "id": "2818:58731",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1747,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Card —",
+   "Атом-шаблон:",
+   "Level —",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Legacy:",
+   "A11y:",
+   "Ambient light (19."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Card",
+  "vue": "DsCard",
+  "flutter": "DsCard",
+  "service": false,
+  "props": [
+   "`level`: 1 | 2 | 3 | 0",
+   "`radius`: container | surface | inner",
+   "`padding`: s | m | l",
+   "`border`: boolean",
+   "`content`: string или слот",
+   "`ambientLight`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "664:73999"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Card",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "level",
+    "radius",
+    "padding",
+    "border",
+    "ambientLight",
+    "href",
+    "onClick",
+    "as",
+    "children"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsCard",
+   "file": "packages/vue/src/DsCard.vue",
+   "props": [
+    "level",
+    "radius",
+    "padding",
+    "border",
+    "ambientLight",
+    "href",
+    "interactive",
+    "as"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Card",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 % (текста нет — без изменений); булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 % (текста нет — без изменений); булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `Card`, `Surface` → Card (Level, Radius, Padding, Border); DS App — нет. Радиусы и отступы сверить с DS Web."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "surface",
+    "status": "слит",
+    "origin": "слит в DS 2.0"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

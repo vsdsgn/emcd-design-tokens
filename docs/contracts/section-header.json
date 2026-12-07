@@ -1,0 +1,422 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "section-header",
+ "name": "Section header",
+ "version": "536068b9aa54",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Section header",
+  "figmaName": "Section header",
+  "figmaId": "2342:1351",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Section header",
+  "pageId": "2342:1340",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Section header»; новый набор 19.11 (Калькулятор и Настройки App). Вложенных наборов нет: контрол кладётся в слот Trailing. Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно."
+  ]
+ },
+ "intent": {
+  "purpose": "Заголовок раздела страницы (L) или секции внутри карточки / формы (S, M): Title, необязательная Caption, слот Trailing справа.",
+  "when": "разделы страницы на фоне над карточкой — Size L («Площадки», «Устройства» с «К площадкам»; Мониторинг 21.11); секции карточки («Переводить на Coinhold», «Типы уведомлений»), подсекции («Сколько переводить?», «Прогноз доходности»).",
+  "whenNot": "заголовок страницы — Page header (L — на шаг ниже: heading/lg при heading/xl у страницы); шапка виджета — Card / Chart card; подпись поля — Label поля.",
+  "choice": [
+   "Size: S — `type/label/md` (14) Medium: подсекция; M — `type/label/lg` (16) Medium: секция карточки (по умолчанию); L — `type/heading/lg`, шрифт заголовков (`font/family/display`), Bold: раздел страницы на фоне (21.11).",
+   "От L до содержимого раздела — `layout/gutter` (patterns 2.2, уровень 8); Trailing у L — Button Link «К разделу».",
+   "Show caption: On — пояснение под заголовком (`type/body/sm`, `text/secondary`); по умолчанию Off.",
+   "Show trailing: On — один контрол секции в слоте Trailing: Toggle, Button Link, Badge, Button Tertiary + chevron-down (выбор; Select compact · deprecated, 07.12); по умолчанию Off.",
+   "Своих отступов сверху / снизу нет — ставит родитель (зазор карточки)."
+  ],
+  "never": "Section header как заголовок страницы или шапка виджета; L внутри карточки; свои отступы сверху / снизу; заголовок секции простым текстом там, где есть набор.",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — ряд, зазор `space/16` между текстом и Trailing, Trailing по центру по высоте; ширина образца 360 числом.",
+   "`text` — вертикальный стек: зазор `space/2` (S) / `space/4` (M); занимает остаток ширины.",
+   "`title` — `text/primary`: L `font/family/display` Bold `type/heading/lg`; S / M `font/family/text` Medium `type/label/md` / `type/label/lg`.",
+   "`caption` — `font/family/text`, `type/body/sm`, `text/secondary` (Show caption).",
+   "Слот `Trailing` — зазор `space/12`, не сжимается (Show trailing)."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивно содержимое Trailing",
+  "items": [
+   "Оси State нет: состояния — у контрола в Trailing."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 3,
+   "full": 3,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   }
+  ],
+  "variants": 3,
+  "full": 3,
+  "props": [
+   {
+    "name": "Trailing",
+    "type": "slot",
+    "default": null,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Прогноз доходности",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Caption",
+    "type": "text",
+    "default": "Расчёт по текущему курсу",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show caption",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show trailing",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Title, Caption — текст; Show caption, Show trailing — по умолчанию Off; Trailing — слот."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Trailing",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Title и Caption — одна строка, «…» (03.12; в коде `text-overflow: ellipsis`), полный текст — в тултипе; Trailing не сжимается. Min ширины — `size/card/min`.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет."
+ ],
+ "events": [
+  "Своих нет: события — у контрола в Trailing (Toggle, Button)."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Title — настоящий заголовок `h2`–`h4` (`level`, по умолчанию `h3`): секции видны в навигации читалки по заголовкам.",
+  "Контрол в Trailing подписан своим текстом (Toggle — с именем секции)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/16",
+    "minw:size/card/min"
+   ],
+   "text": [
+    "gap:space/2",
+    "gap:space/4"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontFamily:font/family/text",
+    "fontSize:type/heading/lg/size",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/bold",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/heading/lg/line-height",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "caption": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "Trailing": [
+    "gap:space/12"
+   ]
+  },
+  "all": [
+   "font-weight/bold",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "size/card/min",
+   "space/12",
+   "space/16",
+   "space/2",
+   "space/4",
+   "text/primary",
+   "text/secondary",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 3,
+  "raw": [
+   "(root):w=360"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Section header — борда · шаблон v3",
+   "id": "2915:32975",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1403,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Size:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Поиск:",
+   "Beta (20."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "SectionHeader",
+  "vue": "DsSectionHeader",
+  "flutter": "DsSectionHeader",
+  "service": false,
+  "props": [
+   "`size`: s | m | l",
+   "`trailing`: string или слот",
+   "`title`: string или слот",
+   "`caption`: string или слот",
+   "`showCaption`: boolean = false",
+   "`showTrailing`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "`level` — уровень заголовка 2–4 (по умолчанию `h3`); `trailing` или `children` — слот; `showCaption` / `showTrailing` по умолчанию — есть ли содержимое."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "2342:1351"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "SectionHeader",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "level",
+    "title",
+    "caption",
+    "showCaption",
+    "trailing",
+    "showTrailing",
+    "children",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSectionHeader",
+   "file": "packages/vue/src/DsSectionHeader.vue",
+   "props": [
+    "size",
+    "level",
+    "title",
+    "caption",
+    "showCaption",
+    "trailing",
+    "showTrailing"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/SectionHeader",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "variablesCheck": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "auditParity": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "notChecked": "стенд (Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS), манифеста кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "стенд (Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS), манифеста кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Legacy нет: новое 19.11 (Калькулятор, Настройки App). Заголовки секций текстом на `type/label/*` в экранах «Настройки · Уведомления», «Настройки · Вывод», «Watcher-link» — заменить на Section header после Publish (`docs/patterns.md`)."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Figma: Status в описании набора → beta; добавить раздел «Когда использовать:» (draft-audit DESC).",
+  "Плагины audit / variables-check / audit-parity и стенд."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

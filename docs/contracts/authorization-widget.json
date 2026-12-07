@@ -1,0 +1,1094 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "authorization-widget",
+ "name": "Authorization widget",
+ "version": "bf54c0ded04b",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Authorization widget",
+  "figmaName": "Authorization widget",
+  "figmaId": "2764:2339",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "widget",
+  "page": "Authorization widget",
+  "pageId": "2764:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Вход, регистрация, активация, сброс пароля и код 2FA / SMS во всех продуктах EMCD (кроме прошивки). Оси Container (Card 480 · Panel 585 · Screen 375 · Bare 400) × Step (Welcome · Sign in · Registration · Activation · Reset request · New password · Code) × Switch (Tabs · Link · None) × State (Default · Error); только пары из продуктов (03.12).",
+  "when": "вход и регистрация в Web App (Panel), App (Screen), WL / Geometria / Мониторинг (Card), 2FA и SMS поверх экрана — Bare в Modal / Sheet.",
+  "whenNot": "карусель split, шапка, итоговые экраны («Отправили письмо», «Пароль изменен») — Status screen; промокод, Passkey, капча, онбординг, KYC, мастер 2FA, PIN / Face ID — экраны продукта.",
+  "choice": [
+   "Container — по продукту и платформе (Web App — Panel; WL, Geometria Web, Мониторинг — Card; App и mobile — Screen; окно поверх — Bare); Switch — как в продукте: Tabs (WL, Geometria Web), Link (Web App, App, Мониторинг), None (WL B2B, шаги без перехода); ошибка поля — State=Error поля + текст под ним, общая ошибка входа — текст над кнопкой, Toast — только сеть и сервер"
+  ],
+  "never": "Госуслуги, Passkey, PIN — отдельными вариантами (это значение слота или экран продукта) ;; Toast для ошибки поля",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min",
+    "minh=812 RAW"
+   ],
+   "text": [
+    "Title — до 2 строк, «…»; Description — до 3 строк (`maxLines` 3), дальше «…»",
+    "общая ошибка — до 2 строк",
+    "сноска legal — до 4 строк, support — до 2 строк",
+    "«Еще нет аккаунта?» — одна строка, maxWidth `size/field/min` 160"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "nav (back · close)",
+   "header (tabs · title · description · switch)",
+   "form (org id · identifier · nickname · password · password confirm · code · links: forgot / promo code / paste)",
+   "error",
+   "spacer (Screen)",
+   "actions (submit · resend)",
+   "providers row (слот Providers)",
+   "forgot after row (Card · Sign in · Tabs — «Забыли пароль?» после кнопок)",
+   "footer (legal · support)"
+  ],
+  "nested": {
+   "Icon button": 72,
+   "Segmented": 36,
+   "Button": 326,
+   "Input": 108,
+   "Password field": 72,
+   "Code input": 36,
+   "Divider": 28
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": [
+   "Default",
+   "Error"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 36,
+   "full": 168,
+   "allowed": [
+    "Container=Bare, Step=Code, Switch=None, State=Default",
+    "Container=Bare, Step=Code, Switch=None, State=Error",
+    "Container=Card, Step=Activation, Switch=None, State=Default",
+    "Container=Card, Step=Activation, Switch=None, State=Error",
+    "Container=Card, Step=Code, Switch=None, State=Default",
+    "Container=Card, Step=Code, Switch=None, State=Error",
+    "Container=Card, Step=New password, Switch=None, State=Default",
+    "Container=Card, Step=New password, Switch=None, State=Error",
+    "Container=Card, Step=Registration, Switch=Tabs, State=Default",
+    "Container=Card, Step=Registration, Switch=Tabs, State=Error",
+    "Container=Card, Step=Reset request, Switch=None, State=Default",
+    "Container=Card, Step=Reset request, Switch=None, State=Error",
+    "Container=Card, Step=Sign in, Switch=None, State=Default",
+    "Container=Card, Step=Sign in, Switch=None, State=Error",
+    "Container=Card, Step=Sign in, Switch=Tabs, State=Default",
+    "Container=Card, Step=Sign in, Switch=Tabs, State=Error",
+    "Container=Panel, Step=New password, Switch=None, State=Default",
+    "Container=Panel, Step=New password, Switch=None, State=Error",
+    "Container=Panel, Step=Registration, Switch=Link, State=Default",
+    "Container=Panel, Step=Registration, Switch=Link, State=Error",
+    "Container=Panel, Step=Reset request, Switch=None, State=Default",
+    "Container=Panel, Step=Reset request, Switch=None, State=Error",
+    "Container=Panel, Step=Sign in, Switch=Link, State=Default",
+    "Container=Panel, Step=Sign in, Switch=Link, State=Error",
+    "Container=Panel, Step=Welcome, Switch=None, State=Default",
+    "Container=Screen, Step=Code, Switch=None, State=Default",
+    "Container=Screen, Step=Code, Switch=None, State=Error",
+    "Container=Screen, Step=New password, Switch=None, State=Default",
+    "Container=Screen, Step=New password, Switch=None, State=Error",
+    "Container=Screen, Step=Registration, Switch=Link, State=Default",
+    "Container=Screen, Step=Registration, Switch=Link, State=Error",
+    "Container=Screen, Step=Reset request, Switch=None, State=Default",
+    "Container=Screen, Step=Reset request, Switch=None, State=Error",
+    "Container=Screen, Step=Sign in, Switch=Link, State=Default",
+    "Container=Screen, Step=Sign in, Switch=Link, State=Error",
+    "Container=Screen, Step=Welcome, Switch=None, State=Default"
+   ],
+   "forbidden": [
+    "Container=Card, Step=Sign in, Switch=Link, State=Default",
+    "Container=Card, Step=Sign in, Switch=Link, State=Error",
+    "Container=Card, Step=Registration, Switch=None, State=Default",
+    "Container=Card, Step=Registration, Switch=None, State=Error",
+    "Container=Card, Step=Registration, Switch=Link, State=Default",
+    "Container=Card, Step=Registration, Switch=Link, State=Error",
+    "Container=Card, Step=Activation, Switch=Tabs, State=Default",
+    "Container=Card, Step=Activation, Switch=Tabs, State=Error",
+    "Container=Card, Step=Activation, Switch=Link, State=Default",
+    "Container=Card, Step=Activation, Switch=Link, State=Error",
+    "Container=Card, Step=Reset request, Switch=Tabs, State=Default",
+    "Container=Card, Step=Reset request, Switch=Tabs, State=Error",
+    "Container=Card, Step=Reset request, Switch=Link, State=Default",
+    "Container=Card, Step=Reset request, Switch=Link, State=Error",
+    "Container=Card, Step=New password, Switch=Tabs, State=Default",
+    "Container=Card, Step=New password, Switch=Tabs, State=Error",
+    "Container=Card, Step=New password, Switch=Link, State=Default",
+    "Container=Card, Step=New password, Switch=Link, State=Error",
+    "Container=Card, Step=Code, Switch=Tabs, State=Default",
+    "Container=Card, Step=Code, Switch=Tabs, State=Error",
+    "Container=Card, Step=Code, Switch=Link, State=Default",
+    "Container=Card, Step=Code, Switch=Link, State=Error",
+    "Container=Card, Step=Welcome, Switch=Tabs, State=Default",
+    "Container=Card, Step=Welcome, Switch=Tabs, State=Error",
+    "Container=Card, Step=Welcome, Switch=None, State=Default",
+    "Container=Card, Step=Welcome, Switch=None, State=Error",
+    "Container=Card, Step=Welcome, Switch=Link, State=Default",
+    "Container=Card, Step=Welcome, Switch=Link, State=Error",
+    "Container=Panel, Step=Sign in, Switch=Tabs, State=Default",
+    "Container=Panel, Step=Sign in, Switch=Tabs, State=Error",
+    "Container=Panel, Step=Sign in, Switch=None, State=Default",
+    "Container=Panel, Step=Sign in, Switch=None, State=Error",
+    "Container=Panel, Step=Registration, Switch=Tabs, State=Default",
+    "Container=Panel, Step=Registration, Switch=Tabs, State=Error",
+    "Container=Panel, Step=Registration, Switch=None, State=Default",
+    "Container=Panel, Step=Registration, Switch=None, State=Error",
+    "Container=Panel, Step=Activation, Switch=Tabs, State=Default",
+    "Container=Panel, Step=Activation, Switch=Tabs, State=Error",
+    "Container=Panel, Step=Activation, Switch=None, State=Default",
+    "Container=Panel, Step=Activation, Switch=None, State=Error",
+    "Container=Panel, Step=Activation, Switch=Link, State=Default",
+    "Container=Panel, Step=Activation, Switch=Link, State=Error",
+    "Container=Panel, Step=Reset request, Switch=Tabs, State=Default",
+    "Container=Panel, Step=Reset request, Switch=Tabs, State=Error",
+    "Container=Panel, Step=Reset request, Switch=Link, State=Default",
+    "Container=Panel, Step=Reset request, Switch=Link, State=Error",
+    "Container=Panel, Step=New password, Switch=Tabs, State=Default",
+    "Container=Panel, Step=New password, Switch=Tabs, State=Error",
+    "Container=Panel, Step=New password, Switch=Link, State=Default",
+    "Container=Panel, Step=New password, Switch=Link, State=Error",
+    "Container=Panel, Step=Code, Switch=Tabs, State=Default",
+    "Container=Panel, Step=Code, Switch=Tabs, State=Error",
+    "Container=Panel, Step=Code, Switch=None, State=Default",
+    "Container=Panel, Step=Code, Switch=None, State=Error",
+    "Container=Panel, Step=Code, Switch=Link, State=Default",
+    "Container=Panel, Step=Code, Switch=Link, State=Error",
+    "Container=Panel, Step=Welcome, Switch=Tabs, State=Default",
+    "Container=Panel, Step=Welcome, Switch=Tabs, State=Error",
+    "Container=Panel, Step=Welcome, Switch=None, State=Error",
+    "Container=Panel, Step=Welcome, Switch=Link, State=Default",
+    "Container=Panel, Step=Welcome, Switch=Link, State=Error",
+    "Container=Screen, Step=Sign in, Switch=Tabs, State=Default",
+    "Container=Screen, Step=Sign in, Switch=Tabs, State=Error",
+    "Container=Screen, Step=Sign in, Switch=None, State=Default",
+    "Container=Screen, Step=Sign in, Switch=None, State=Error",
+    "Container=Screen, Step=Registration, Switch=Tabs, State=Default",
+    "Container=Screen, Step=Registration, Switch=Tabs, State=Error",
+    "Container=Screen, Step=Registration, Switch=None, State=Default",
+    "Container=Screen, Step=Registration, Switch=None, State=Error",
+    "Container=Screen, Step=Activation, Switch=Tabs, State=Default",
+    "Container=Screen, Step=Activation, Switch=Tabs, State=Error",
+    "Container=Screen, Step=Activation, Switch=None, State=Default",
+    "Container=Screen, Step=Activation, Switch=None, State=Error",
+    "Container=Screen, Step=Activation, Switch=Link, State=Default",
+    "Container=Screen, Step=Activation, Switch=Link, State=Error",
+    "Container=Screen, Step=Reset request, Switch=Tabs, State=Default",
+    "Container=Screen, Step=Reset request, Switch=Tabs, State=Error",
+    "Container=Screen, Step=Reset request, Switch=Link, State=Default",
+    "Container=Screen, Step=Reset request, Switch=Link, State=Error",
+    "Container=Screen, Step=New password, Switch=Tabs, State=Default",
+    "Container=Screen, Step=New password, Switch=Tabs, State=Error",
+    "Container=Screen, Step=New password, Switch=Link, State=Default",
+    "Container=Screen, Step=New password, Switch=Link, State=Error",
+    "Container=Screen, Step=Code, Switch=Tabs, State=Default",
+    "Container=Screen, Step=Code, Switch=Tabs, State=Error",
+    "Container=Screen, Step=Code, Switch=Link, State=Default",
+    "Container=Screen, Step=Code, Switch=Link, State=Error",
+    "Container=Screen, Step=Welcome, Switch=Tabs, State=Default",
+    "Container=Screen, Step=Welcome, Switch=Tabs, State=Error",
+    "Container=Screen, Step=Welcome, Switch=None, State=Error",
+    "Container=Screen, Step=Welcome, Switch=Link, State=Default",
+    "Container=Screen, Step=Welcome, Switch=Link, State=Error",
+    "Container=Bare, Step=Sign in, Switch=Tabs, State=Default",
+    "Container=Bare, Step=Sign in, Switch=Tabs, State=Error",
+    "Container=Bare, Step=Sign in, Switch=None, State=Default",
+    "Container=Bare, Step=Sign in, Switch=None, State=Error",
+    "Container=Bare, Step=Sign in, Switch=Link, State=Default",
+    "Container=Bare, Step=Sign in, Switch=Link, State=Error",
+    "Container=Bare, Step=Registration, Switch=Tabs, State=Default",
+    "Container=Bare, Step=Registration, Switch=Tabs, State=Error",
+    "Container=Bare, Step=Registration, Switch=None, State=Default",
+    "Container=Bare, Step=Registration, Switch=None, State=Error",
+    "Container=Bare, Step=Registration, Switch=Link, State=Default",
+    "Container=Bare, Step=Registration, Switch=Link, State=Error",
+    "Container=Bare, Step=Activation, Switch=Tabs, State=Default",
+    "Container=Bare, Step=Activation, Switch=Tabs, State=Error",
+    "Container=Bare, Step=Activation, Switch=None, State=Default",
+    "Container=Bare, Step=Activation, Switch=None, State=Error",
+    "Container=Bare, Step=Activation, Switch=Link, State=Default",
+    "Container=Bare, Step=Activation, Switch=Link, State=Error",
+    "Container=Bare, Step=Reset request, Switch=Tabs, State=Default",
+    "Container=Bare, Step=Reset request, Switch=Tabs, State=Error",
+    "Container=Bare, Step=Reset request, Switch=None, State=Default",
+    "Container=Bare, Step=Reset request, Switch=None, State=Error",
+    "Container=Bare, Step=Reset request, Switch=Link, State=Default",
+    "Container=Bare, Step=Reset request, Switch=Link, State=Error",
+    "Container=Bare, Step=New password, Switch=Tabs, State=Default",
+    "Container=Bare, Step=New password, Switch=Tabs, State=Error",
+    "Container=Bare, Step=New password, Switch=None, State=Default",
+    "Container=Bare, Step=New password, Switch=None, State=Error",
+    "Container=Bare, Step=New password, Switch=Link, State=Default",
+    "Container=Bare, Step=New password, Switch=Link, State=Error",
+    "Container=Bare, Step=Code, Switch=Tabs, State=Default",
+    "Container=Bare, Step=Code, Switch=Tabs, State=Error",
+    "Container=Bare, Step=Code, Switch=Link, State=Default",
+    "Container=Bare, Step=Code, Switch=Link, State=Error",
+    "Container=Bare, Step=Welcome, Switch=Tabs, State=Default",
+    "Container=Bare, Step=Welcome, Switch=Tabs, State=Error",
+    "Container=Bare, Step=Welcome, Switch=None, State=Default",
+    "Container=Bare, Step=Welcome, Switch=None, State=Error",
+    "Container=Bare, Step=Welcome, Switch=Link, State=Default",
+    "Container=Bare, Step=Welcome, Switch=Link, State=Error"
+   ],
+   "forbiddenPairs": [
+    {
+     "Container": "Card",
+     "Step": "Welcome"
+    },
+    {
+     "Container": "Panel",
+     "Step": "Activation"
+    },
+    {
+     "Container": "Panel",
+     "Step": "Code"
+    },
+    {
+     "Container": "Screen",
+     "Step": "Activation"
+    },
+    {
+     "Container": "Bare",
+     "Step": "Sign in"
+    },
+    {
+     "Container": "Bare",
+     "Step": "Registration"
+    },
+    {
+     "Container": "Bare",
+     "Step": "Activation"
+    },
+    {
+     "Container": "Bare",
+     "Step": "Reset request"
+    },
+    {
+     "Container": "Bare",
+     "Step": "New password"
+    },
+    {
+     "Container": "Bare",
+     "Step": "Welcome"
+    },
+    {
+     "Container": "Card",
+     "Switch": "Link"
+    },
+    {
+     "Container": "Panel",
+     "Switch": "Tabs"
+    },
+    {
+     "Container": "Screen",
+     "Switch": "Tabs"
+    },
+    {
+     "Container": "Bare",
+     "Switch": "Tabs"
+    },
+    {
+     "Container": "Bare",
+     "Switch": "Link"
+    },
+    {
+     "Step": "Registration",
+     "Switch": "None"
+    },
+    {
+     "Step": "Activation",
+     "Switch": "Tabs"
+    },
+    {
+     "Step": "Activation",
+     "Switch": "Link"
+    },
+    {
+     "Step": "Reset request",
+     "Switch": "Tabs"
+    },
+    {
+     "Step": "Reset request",
+     "Switch": "Link"
+    },
+    {
+     "Step": "New password",
+     "Switch": "Tabs"
+    },
+    {
+     "Step": "New password",
+     "Switch": "Link"
+    },
+    {
+     "Step": "Code",
+     "Switch": "Tabs"
+    },
+    {
+     "Step": "Code",
+     "Switch": "Link"
+    },
+    {
+     "Step": "Welcome",
+     "Switch": "Tabs"
+    },
+    {
+     "Step": "Welcome",
+     "Switch": "Link"
+    },
+    {
+     "Step": "Welcome",
+     "State": "Error"
+    }
+   ],
+   "forbiddenOther": [
+    "Container=Panel, Step=Sign in, Switch=None, State=Default",
+    "Container=Panel, Step=Sign in, Switch=None, State=Error",
+    "Container=Screen, Step=Sign in, Switch=None, State=Default",
+    "Container=Screen, Step=Sign in, Switch=None, State=Error"
+   ],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Container",
+    "values": [
+     "Card",
+     "Panel",
+     "Screen",
+     "Bare"
+    ],
+    "default": "Card",
+    "figmaDefault": "Card"
+   },
+   {
+    "name": "Step",
+    "values": [
+     "Sign in",
+     "Registration",
+     "Activation",
+     "Reset request",
+     "New password",
+     "Code",
+     "Welcome"
+    ],
+    "default": "Sign in",
+    "figmaDefault": "Sign in"
+   },
+   {
+    "name": "Switch",
+    "values": [
+     "Tabs",
+     "None",
+     "Link"
+    ],
+    "default": "Tabs",
+    "figmaDefault": "Tabs"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Error"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 36,
+  "full": 168,
+  "props": [
+   {
+    "name": "Show providers",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show resend",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show forgot",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show promo code",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show legal note",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show support link",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show org ID",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show paste",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Providers",
+    "type": "slot",
+    "default": null,
+    "boundIn": 36,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Providers",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Title — до 2 строк, «…»; Description — до 3 строк (`maxLines` 3), дальше «…»",
+  "общая ошибка — до 2 строк",
+  "сноска legal — до 4 строк, support — до 2 строк",
+  "«Еще нет аккаунта?» — одна строка, maxWidth `size/field/min` 160",
+  "поля, кнопки, Segmented, Code input — по своим контрактам",
+  "min ширины — `size/card/min` 280 (Card)"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [
+   "Panel и Screen — переход по Link меняет Step; Tabs — Segmented переключает Sign in ↔ Registration; «Забыли пароль?» → Reset request; «назад» → Sign in; Code — paste и повторный запрос по таймеру"
+  ],
+  "motion": [
+   "Panel и Screen — переход по Link меняет Step; Tabs — Segmented переключает Sign in ↔ Registration; «Забыли пароль?» → Reset request; «назад» → Sign in; Code — paste и повторный запрос по таймеру"
+  ]
+ },
+ "a11y": [
+  "заголовок шага — заголовок формы (в коде h2); ошибка поля связана с полем (aria-describedby), общая ошибка — role=alert; Tabs — tablist; кнопки провайдеров — подпись текстом, логотип декоративный."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-0",
+    "f:surface/level-1",
+    "gap:space/32",
+    "minw:size/card/min",
+    "p:space/16",
+    "p:space/32",
+    "p:space/48",
+    "p:space/64",
+    "r:radius/sm",
+    "s:border/subtle",
+    "sw:border/width/default",
+    "w:size/modal/sm"
+   ],
+   "back": [
+    "f:action/tertiary/default",
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "s:control/border/default",
+    "sw:border/width/default",
+    "w:control/height/md"
+   ],
+   "close": [
+    "f:action/tertiary/default",
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "s:control/border/default",
+    "sw:border/width/default",
+    "w:control/height/md"
+   ],
+   "header": [
+    "gap:space/8"
+   ],
+   "tabs": [
+    "f:control/segment-track",
+    "gap:space/2",
+    "p:space/4",
+    "r:radius/lg"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/display/md/line-height"
+   ],
+   "description": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/lg/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/lg/line-height"
+   ],
+   "switch": [
+    "gap:space/4"
+   ],
+   "switch text": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "switch link": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "form": [
+    "gap:space/24"
+   ],
+   "org id": [
+    "minw:size/field/min"
+   ],
+   "identifier": [
+    "minw:size/field/min"
+   ],
+   "nickname": [
+    "minw:size/field/min"
+   ],
+   "password": [
+    "gap:space/10",
+    "minw:size/field/min"
+   ],
+   "password confirm": [
+    "gap:space/10",
+    "minw:size/field/min"
+   ],
+   "code": [
+    "gap:space/12",
+    "maxw:size/code-input/max"
+   ],
+   "links": [
+    "gap:space/16"
+   ],
+   "forgot": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "promo code": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "paste": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "error": [
+    "f:text/danger",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "actions": [
+    "gap:space/12"
+   ],
+   "submit": [
+    "f:action/primary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "resend": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "Providers": [
+    "gap:space/12"
+   ],
+   "or": [
+    "gap:space/12"
+   ],
+   "provider": [
+    "f:action/secondary/default",
+    "f:action/tertiary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control",
+    "s:control/border/default",
+    "sw:border/width/default"
+   ],
+   "footer": [
+    "gap:space/8"
+   ],
+   "legal": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height",
+    "textRangeFills:action/primary/default",
+    "textRangeFills:text/tertiary"
+   ],
+   "support": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "action/secondary/default",
+   "action/tertiary/default",
+   "border/subtle",
+   "border/width/default",
+   "control/border/default",
+   "control/height/lg",
+   "control/height/md",
+   "control/segment-track",
+   "font-weight/bold",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "radius/control",
+   "radius/lg",
+   "radius/sm",
+   "radius/xs",
+   "size/button/min",
+   "size/card/min",
+   "size/code-input/max",
+   "size/field/min",
+   "size/modal/sm",
+   "space/10",
+   "space/12",
+   "space/16",
+   "space/2",
+   "space/24",
+   "space/32",
+   "space/4",
+   "space/48",
+   "space/6",
+   "space/64",
+   "space/8",
+   "surface/level-0",
+   "surface/level-1",
+   "text/danger",
+   "text/primary",
+   "text/tertiary",
+   "type/body/lg/line-height",
+   "type/body/lg/size",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/display/md/line-height",
+   "type/display/md/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min",
+   "minh=812 RAW"
+  ],
+  "rawCount": 34,
+  "raw": [
+   "(root):w=480",
+   "(root):w=585",
+   "(root):w=375"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Icon button",
+    "count": 72
+   },
+   {
+    "name": "Segmented",
+    "count": 36
+   },
+   {
+    "name": "Button",
+    "count": 326
+   },
+   {
+    "name": "Input",
+    "count": 108
+   },
+   {
+    "name": "Password field",
+    "count": 72
+   },
+   {
+    "name": "Code input",
+    "count": 36
+   },
+   {
+    "name": "Divider",
+    "count": 28
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Authorization widget — борда · шаблон v3",
+   "id": "3027:28018",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 3509,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Источник (03.",
+   "Container:",
+   "Step:",
+   "State:",
+   "Свойства:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Состав (03.",
+   "Правила:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "AuthorizationWidget",
+  "vue": "DsAuthorizationWidget",
+  "flutter": "DsAuthorizationWidget",
+  "service": false,
+  "props": [
+   "`container`: card | panel | screen | bare",
+   "`step`: sign-in | registration | activation | reset-request | new-password | code | welcome",
+   "`switch`: tabs | none | link",
+   "`showProviders`: boolean = true",
+   "`showResend`: boolean = false",
+   "`showForgot`: boolean = true",
+   "`showPromoCode`: boolean = true",
+   "`showLegalNote`: boolean = true",
+   "`showSupportLink`: boolean = true",
+   "`showOrgID`: boolean = true",
+   "`showPaste`: boolean = true",
+   "`providers`: string или слот",
+   "`error`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Error"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`error`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2764:2339"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "AuthorizationWidget",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "defaultType",
+    "onTypeChange",
+    "showExternalLogin",
+    "showResend",
+    "onSubmit",
+    "submitLabel",
+    "signInLabel",
+    "registrationLabel",
+    "tabsLabel",
+    "phonePlaceholder",
+    "passwordPlaceholder",
+    "confirmPlaceholder",
+    "emailPlaceholder",
+    "phoneProps",
+    "passwordProps",
+    "confirmProps",
+    "emailProps",
+    "requirements",
+    "dividerLabel",
+    "externalLabel",
+    "onExternalLogin",
+    "forgotLabel",
+    "onForgot",
+    "title",
+    "description",
+    "backLabel",
+    "onBack",
+    "resendLabel",
+    "onResend",
+    "container",
+    "step",
+    "defaultStep",
+    "onStepChange",
+    "switch",
+    "state",
+    "error",
+    "providers",
+    "providersDivider",
+    "showProviders",
+    "showForgot",
+    "showPromoCode",
+    "promoLabel",
+    "onPromoCode",
+    "showLegalNote",
+    "legalNote",
+    "showSupportLink",
+    "supportNote",
+    "showOrgId",
+    "orgIdProps",
+    "nicknameProps",
+    "identifier",
+    "showPaste",
+    "pasteLabel",
+    "onPaste",
+    "codeLength",
+    "codeProps",
+    "closeLabel",
+    "onClose",
+    "switchText",
+    "switchLinkLabel",
+    "onSwitch",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsAuthorizationWidget",
+   "file": "packages/vue/src/DsAuthorizationWidget.vue",
+   "props": [
+    "container",
+    "defaultStep",
+    "switch",
+    "state",
+    "error",
+    "defaultType",
+    "showProviders",
+    "showExternalLogin",
+    "providers",
+    "providersDivider",
+    "showForgot",
+    "showPromoCode",
+    "promoLabel",
+    "showLegalNote",
+    "legalNote",
+    "showSupportLink",
+    "supportNote",
+    "showOrgId",
+    "identifier",
+    "showPaste",
+    "pasteLabel",
+    "codeLength",
+    "closeLabel",
+    "switchText",
+    "switchLinkLabel",
+    "showResend",
+    "submitLabel",
+    "signInLabel",
+    "registrationLabel",
+    "tabsLabel",
+    "phonePlaceholder",
+    "passwordPlaceholder",
+    "confirmPlaceholder",
+    "emailPlaceholder",
+    "requirements",
+    "dividerLabel",
+    "externalLabel",
+    "forgotLabel",
+    "title",
+    "description",
+    "backLabel",
+    "resendLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/AuthorizationWidget",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "MATRIX",
+    "text": "36 из 168"
+   },
+   {
+    "code": "MINMAX",
+    "text": "minh=812"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "2 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Geometria «AuthorizationWidget» (Type=Sign in · Registration · Reset password → Container=Card, Step=Sign in · Registration · Reset request); Web App, App, WL B2C / B2B, Мониторинг, Mining US — экраны входа"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

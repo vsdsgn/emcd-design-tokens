@@ -1,0 +1,418 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "table-cell",
+ "name": "Table cell",
+ "version": "6d15eb7c8a10",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Table cell",
+  "figmaName": "Table cell",
+  "figmaId": "92:592",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Table cell",
+  "pageId": "367:42849",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Ячейка строки таблицы; вне Table row не используется.",
+   "С 2026-11-15 — одна ячейка со слотом Content вместо 14 наборов `Table cell / *` (решение 16.10, п. 3 «Перепроверки 14.11»). Бывший `Table cell / Text` (ид. сохранён)."
+  ]
+ },
+ "intent": {
+  "purpose": "Ячейка таблицы: выравнивание, отступы, состояние и слот Content. Содержимое — текст (основная + вторая строка) или атом DS.",
+  "when": "любая ячейка в Table row.",
+  "whenNot": "вне Table row; такие же данные в списке на Compact — List item; заголовок колонки — Table header cell.",
+  "choice": [
+   "Одна колонка — одно выравнивание и один тип содержимого.",
+   "Align: Start — текст, даты, монеты, имена; End — числа и суммы (Amount). Стороны логические: в RTL меняются местами.",
+   "Content (слот): по умолчанию — две строки текста (основная `text/primary` + вторая `text/secondary`, вторая необязательна). Иначе — атом DS: Coin с тикером, Avatar с именем, Amount (сумма со знаком), Badge, Status, Toggle S, Progress, Icon button Tertiary S (до трёх), Button. Своих вёрсток в слоте нет.",
+   "Действия строки (Icon button, «⋯» → Menu) — только последней колонкой, Align=End.",
+   "State: Default — данные есть; Skeleton — данные строки загружаются (одна полоса); Disabled — строка недоступна (атомы в слоте — тоже Disabled).",
+   "Высота — по строке (Table row): 48 или 64; ширина — по колонке.",
+   "Текст в строках — `type/label/md` (14, 19.11, по экрану Figma «История» Web; было `type/label/lg` 16): кегль как у Amount M и подписи Table header cell."
+  ],
+  "never": "перенос текста на несколько строк; разное выравнивание или разные типы содержимого в одной колонке; действия не в последней колонке; произвольная вёрстка в слоте вместо атома DS.",
+  "limits": {
+   "figma": [
+    "minw=80 size/table-cell/min"
+   ],
+   "text": [
+    "Длинный текст: строки слота — Fill, одна строка, усечение многоточием по ширине ячейки (End — выравнивание вправо); полный текст — в `title` / тултипе. Сумма (Amount) не усекается: ширина колонки — по самой длинной сумме."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — высота `size/row/lg` (64, с 16.11; было `size/table/row-lg` 80), отступы `space/12`, зазор `space/8`, min-width `size/table-cell/min` (80).",
+   "Слот `Content`: по умолчанию `primary` — `text/primary`, `type/label/md` (14, 19.11; было `type/label/lg`), `font-weight/medium`; `secondary` — `text/secondary`, тот же кегль; обе строки — Fill, одна строка.",
+   "`skeleton` — полоса `skeleton/base`, `radius/chip` (State=Skeleton)."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; Skeleton — загрузка",
+  "items": [
+   "Default — содержимое слота по его правилам.",
+   "Skeleton — одна полоса вместо содержимого, со стороны Align.",
+   "Disabled — текст `text/disabled`; атомы в слоте — State=Disabled.",
+   "Hover — у строки (Table row), не у ячейки; интерактивные атомы в слоте (Toggle, Icon button) — свои состояния."
+  ],
+  "axis": [
+   "Default",
+   "Skeleton",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 6,
+   "full": 6,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Align",
+    "values": [
+     "Start",
+     "End"
+    ],
+    "default": "Start",
+    "figmaDefault": "Start"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Skeleton",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 6,
+  "full": 6,
+  "props": [
+   {
+    "name": "Content",
+    "type": "slot",
+    "default": null,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Content",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Длинный текст: строки слота — Fill, одна строка, усечение многоточием по ширине ячейки (End — выравнивание вправо); полный текст — в `title` / тултипе. Сумма (Amount) не усекается: ширина колонки — по самой длинной сумме.",
+  "Языки (стенд, текст): de, ar, hi, th, ja, kk — те же пределы: одна строка, «…» по ширине ячейки; строки не наезжают.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Ячейка зеркалится вместе с таблицей.",
+  "Текст 200 %: строки усекаются по ширине ячейки, на соседние ячейки не наезжают."
+ ],
+ "events": [
+  "Своих нет. Нажатие и Hover — у Table row; события интерактивных атомов в слоте — их собственные."
+ ],
+ "behavior": {
+  "items": [
+   "Статична. Skeleton — блик 1.2 с (набор Skeleton); «Уменьшить движение» — пульсация прозрачности."
+  ],
+  "motion": [
+   "Статична. Skeleton — блик 1.2 с (набор Skeleton); «Уменьшить движение» — пульсация прозрачности."
+  ]
+ },
+ "a11y": [
+  "`td`; обрезанный текст доступен полностью (`title` или тултип по фокусу).",
+  "Атом в слоте — со своей доступностью (Icon button — `aria-label`, Toggle — `role=\"switch\"`); Tab — по интерактивным ячейкам строки."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/8",
+    "h:size/row/lg",
+    "minw:size/table-cell/min",
+    "p:space/12"
+   ],
+   "primary": [
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "secondary": [
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "skeleton": [
+    "f:skeleton/base",
+    "r:radius/chip"
+   ]
+  },
+  "all": [
+   "font-weight/medium",
+   "font/family/text",
+   "radius/chip",
+   "size/row/lg",
+   "size/table-cell/min",
+   "skeleton/base",
+   "space/12",
+   "space/8",
+   "text/disabled",
+   "text/primary",
+   "text/secondary",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=80 size/table-cell/min"
+  ],
+  "rawCount": 6,
+  "raw": [
+   "(root):w=184"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": [
+   "Table row"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Table cell — борда · шаблон v3",
+   "id": "2818:52022",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1275,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Ячейка таблицы —",
+   "Align:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Длинный текст:",
+   "A11y:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "TableCell",
+  "vue": "DsTableCell",
+  "flutter": "DsTableCell",
+  "service": false,
+  "props": [
+   "`align`: start | end",
+   "`content`: string или слот",
+   "`skeleton`: boolean",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Skeleton",
+    "Disabled"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`skeleton`",
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "92:592"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "TableCell",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "align",
+    "primary",
+    "secondary",
+    "children",
+    "skeleton",
+    "disabled",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTableCell",
+   "file": "packages/vue/src/DsTableCell.vue",
+   "props": [
+    "align",
+    "primary",
+    "secondary",
+    "skeleton",
+    "disabled"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/TableCell",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13, до слияния в одну ячейку)",
+  "notChecked": "после слияния 2026-11-15 плагины и стенд не перепрогонялись; полный крест 72 ячеек (на стенде 2026-11-13 просмотрены 24), содержимое слота каждым атомом, RTL; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13, до слияния в одну ячейку)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "после слияния 2026-11-15 плагины и стенд не перепрогонялись; полный крест 72 ячеек (на стенде 2026-11-13 просмотрены 24), содержимое слота каждым атомом, RTL; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "MAJOR: 14 наборов `Table cell / *` → `Table cell` со слотом Content (2026-11-15); свойства Primary, Secondary, Show secondary удалены — текст и вторая строка в слоте.",
+   "DS Web `table / label text`, `table / line label text`, `table / date time` → текст в слоте (дата и время — основная + вторая строка).",
+   "DS Web `table / coin md | sm label text` → Coin с тикером; `table / avatar label text` → Avatar с именем; `table / image label text` → текст + медиа по согласованию (атома картинки в ячейке нет).",
+   "DS Web `table / transaction` → Amount (знак и тон по правилам Amount), Align=End.",
+   "DS Web `table / progress line` → Progress; `table / badge` → Badge; `table / toggle` → Toggle S; `table cell / status` → Status; `table / icon` → иконка в слоте.",
+   "DS Web `table / small buttons`, `table / more button`, `table / star` → Icon button Tertiary S (до трёх, «⋯» открывает Menu), последней колонкой."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "table",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

@@ -1,0 +1,398 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "step",
+ "name": "Step",
+ "version": "f040e69407ac",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Step",
+  "figmaName": "Step",
+  "figmaId": "108:1450",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Step",
+  "pageId": "367:349",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Лежит на странице Stepper. Отдельно от Stepper не используется."
+  ]
+ },
+ "intent": {
+  "purpose": "Один шаг в Stepper: символ (Step symbol) + подпись и необязательное описание.",
+  "when": "один шаг в ряду шагов (Step · Step trail · Step; компонента Stepper нет): символ + подпись (+ описание).",
+  "whenNot": "прогресс без названий — Step progress; вертикальные шаги — Stepper vertical; отдельно от ряда шагов не ставится.",
+  "choice": [
+   "State: Default — шаг впереди; Current — текущий, ровно один в Stepper; Success — пройден.",
+   "Вложенный Step symbol: тип символа — один на весь Stepper.",
+   "Show description — пояснение под подписью; по умолчанию выключено.",
+   "Подпись — 1–3 слова; ширина шага — не больше `size/step/max`."
+  ],
+  "never": "два Current в одном Stepper; разные типы символа в одном ряду; длинная подпись; шаг вне Stepper.",
+  "limits": {
+   "figma": [
+    "maxw=160 size/step/max"
+   ],
+   "text": [
+    "Длинный текст: подпись — одна строка, описание — до двух строк, max-width 120, дальше многоточие (03.12).",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — подпись одна строка, описание до 2 строк, max-width 120, дальше «…».",
+    "Текст 200 %: те же пределы — подпись одна строка, описание до 2, дальше «…» (полный текст — Tooltip / детали шага); круг символа не меняет размер.",
+    "Подпись — 1–3 слова; ширина шага — не больше `size/step/max`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — горизонтальный ряд, зазор `space/8`, max-width `size/step/max` (160): `symbol` (Step symbol, вложен) → стек `label` + `description`.",
+   "`symbol` — круг `size/media/sm`, `radius/chip`: Default — `status/neutral/subtle` + обводка `border/default` (`border/width/default`); Current — `control/checked`; Success — `status/success/solid`.",
+   "`label` — Label/MD Medium: `text/secondary` в Default, `text/primary` в Current и Success.",
+   "`description` — Body/SM Regular, `text/tertiary`."
+  ],
+  "nested": {
+   "Step symbol": 3
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Default — серый круг с обводкой, подпись `text/secondary`: шаг впереди.",
+   "Current — круг `control/checked`, подпись `text/primary`: текущий шаг.",
+   "Success — круг `status/success/solid` с галочкой, подпись `text/primary`: шаг пройден."
+  ],
+  "axis": [
+   "Default",
+   "Current",
+   "Success"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 3,
+   "full": 3,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Current",
+     "Success"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 3,
+  "full": 3,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Адрес",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "default": "Куда вывести",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show description",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Label — 1–3 слова; Description — короткое пояснение.",
+  "Длинный текст: подпись — одна строка, описание — до двух строк, max-width 120, дальше многоточие (03.12).",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — подпись одна строка, описание до 2 строк, max-width 120, дальше «…».",
+  "RTL: символ — со стороны начала строки, порядок шагов зеркалит Stepper; цифры — нет.",
+  "Текст 200 %: те же пределы — подпись одна строка, описание до 2, дальше «…» (полный текст — Tooltip / детали шага); круг символа не меняет размер."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен. State задаёт Stepper."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Элемент списка шагов (`ol` / `li`); текущий — `aria-current=step`.",
+  "Пройденный и будущий озвучиваются словом («пройден», «впереди»), не только цветом."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/8",
+    "maxw:size/step/max"
+   ],
+   "symbol": [
+    "f:control/checked",
+    "f:status/neutral/subtle",
+    "f:status/success/solid",
+    "h:size/media/sm",
+    "r:radius/chip",
+    "s:border/default",
+    "sw:border/width/default",
+    "w:size/media/sm"
+   ],
+   "label": [
+    "f:text/primary",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "description": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ]
+  },
+  "all": [
+   "border/default",
+   "border/width/default",
+   "control/checked",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/text",
+   "radius/chip",
+   "size/media/sm",
+   "size/step/max",
+   "space/8",
+   "status/neutral/subtle",
+   "status/success/solid",
+   "text/primary",
+   "text/secondary",
+   "text/tertiary",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "maxw=160 size/step/max"
+  ],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Step symbol",
+    "count": 3
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Step — борда · шаблон v3",
+   "id": "2189:7241",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 809,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Шаг:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Длинный текст:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "Step",
+  "vue": "DsStep",
+  "flutter": "DsStep",
+  "service": false,
+  "props": [
+   "`label`: string или слот",
+   "`description`: string или слот",
+   "`showDescription`: boolean = false",
+   "`current`: boolean",
+   "`success`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Current",
+    "Success"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`current`",
+    "`success`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "108:1450"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (label 120)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; Show description = On — только Light; правка длинного текста 13.11 стендом не перепроверена; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (label 120)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; Show description = On — только Light; правка длинного текста 13.11 стендом не перепроверена; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `Step Text - Horizontal` (Leading Text, Type, State) → Step: State Default | Current | Success, Label, Description + Show description; Type — у вложенного Step symbol.",
+   "DS Web `Stepper H / V` (Step Symbol + Step Trail + Step Text) → набора Stepper в 2.0 нет, Step trail в Step не вложен; DS App — нет."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "Step Symbol | Step Trail | Step Text H/V | Stepper H/V",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · Stepper vertical / Step text vertical — 1:1 из legacy (01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

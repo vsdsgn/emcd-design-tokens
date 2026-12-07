@@ -1,0 +1,714 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "chart-plot",
+ "name": "Chart plot",
+ "version": "fac7ebf7e6de",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Chart plot",
+  "figmaName": "Chart plot",
+  "figmaId": "97:921",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Chart plot",
+  "pageId": "2093:1266",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Молекула (docs/levels.md, 02.12); область графика внутри Chart card. Матрица 28 из 40: Empty и Disabled — у базовых типов Bars, Line, Area и Empty у Range bars; Skeleton — у базовых, Line + Bars и Range bars. Вложены Chart crosshair и Chart tooltip (в Hover)."
+  ]
+ },
+ "intent": {
+  "purpose": "Область графика: серии данных, сетка и состояния. В коде — библиотека графиков с теми же токенами (`data/1…8`, `border/subtle` для сетки, `text/tertiary` для подписей).",
+  "when": "график внутри Chart card.",
+  "whenNot": "таблица данных — таблица из Table row (patterns §3.5); один показатель — Stat card.",
+  "choice": [
+   "Skeleton у Line + Bars (19.11) — как у Line: силуэт без сетки (решение 15.11)",
+   "Type: Bars — выплаты, начисления; Line — хешрейт; Area — хешрейт WL, мощность Monitoring; Line + Bars — хешрейт + реджекты на второй оси Y; Multi-line — несколько однородных рядов (температура плат); Dual area — две величины (хешрейт пула + курс монеты); Stacked bars — доли целого по статусам (пользователи WL Users).",
+   "State: Default — данные есть; Hover — выбрана точка (Chart crosshair + Chart tooltip); Skeleton — загрузка; Empty — данных за период нет; Disabled — график недоступен.",
+   "Составные типы (Multi-line, Dual area, Stacked bars) — только Default и Hover; Line + Bars — ещё Skeleton; Range bars — Default, Hover, Skeleton, Empty. Остальные состояния берутся у базового типа.",
+   "Ось X — по времени, не больше 6 меток; у столбцов нулевая база; цвета серий — `data/*`."
+  ],
+  "never": "ось X не по времени или больше 6 меток; столбцы без нулевой базы; серии только цветом, без штриха и маркера; свои цвета серий вместо `data/*`.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Текст 200 %: те же пределы — «Нет данных за период» одна строка, «…» (03.12); тултип — по содержимому до `size/tooltip/max`, дата и серия — одна строка с многоточием (Chart tooltip, исправлено 15.11).",
+    "Ось X — по времени, не больше 6 меток; у столбцов нулевая база; цвета серий — `data/*`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — зазор `space/4`; 473 × 140 числом.",
+   "`grid` — `border/subtle` × `border/width/default`, пунктир.",
+   "`bar` — `border/accent` (Line + Bars — `data/4`), `radius/2xs`; в Hover невыбранные столбцы с прозрачностью 0.35.",
+   "`line` и `line 1` — штрих `border/accent` (серия 1 — бренд, 17.11), `line 2…4` — `data/2…4` × `chart/stroke`; `area` — `border/accent` / `data/4`, прозрачность 0.45; `segment 1…4` — `data/1…4`, `radius/2xs`.",
+   "Skeleton — `skeleton/base`; Disabled — `action/disabled`; Empty — «Нет данных за период» (`type/body/md`, `text/tertiary`) на сетке.",
+   "Hover — Chart crosshair (точка `border/accent`, кольцо `surface/current` × `border/width/focus`, ореол 0.24) + Chart tooltip."
+  ],
+  "nested": {
+   "Chart crosshair": 7,
+   "Chart tooltip": 8
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "График: Hover — Chart crosshair + Chart tooltip; Skeleton — загрузка; Empty — нет данных; Disabled — `action/disabled`",
+  "items": [
+   "Default — серии цветами `data/*`, сетка.",
+   "Hover — перекрестие в выбранной точке и тултип со значениями серий; у Bars — подсветка столбца, Chart crosshair Target=Bar и тултип (исправлено 2026-11-15).",
+   "Skeleton — заглушка `skeleton/base`: у Bars столбцы ровной «пилой» (не данные), у Line / Area — силуэт без сетки (исправлено 2026-11-15; токены разные — `skeleton/base` и `action/disabled`, в Light значения совпадают; визуально не разводим, различие — формой и сеткой, в коде — блик (решение Стефана 15.11)).",
+   "Empty — сетка и «Нет данных за период» по центру.",
+   "Disabled — серии `action/disabled`. Отличие от Skeleton — реальная форма данных и сетка."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Skeleton",
+   "Empty",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 28,
+   "full": 40,
+   "allowed": [
+    "Type=Area, State=Default",
+    "Type=Area, State=Disabled",
+    "Type=Area, State=Empty",
+    "Type=Area, State=Hover",
+    "Type=Area, State=Skeleton",
+    "Type=Bars, State=Default",
+    "Type=Bars, State=Disabled",
+    "Type=Bars, State=Empty",
+    "Type=Bars, State=Hover",
+    "Type=Bars, State=Skeleton",
+    "Type=Dual area, State=Default",
+    "Type=Dual area, State=Hover",
+    "Type=Line + Bars, State=Default",
+    "Type=Line + Bars, State=Hover",
+    "Type=Line + Bars, State=Skeleton",
+    "Type=Line, State=Default",
+    "Type=Line, State=Disabled",
+    "Type=Line, State=Empty",
+    "Type=Line, State=Hover",
+    "Type=Line, State=Skeleton",
+    "Type=Multi-line, State=Default",
+    "Type=Multi-line, State=Hover",
+    "Type=Range bars, State=Default",
+    "Type=Range bars, State=Empty",
+    "Type=Range bars, State=Hover",
+    "Type=Range bars, State=Skeleton",
+    "Type=Stacked bars, State=Default",
+    "Type=Stacked bars, State=Hover"
+   ],
+   "forbidden": [
+    "Type=Line + Bars, State=Empty",
+    "Type=Line + Bars, State=Disabled",
+    "Type=Multi-line, State=Skeleton",
+    "Type=Multi-line, State=Empty",
+    "Type=Multi-line, State=Disabled",
+    "Type=Dual area, State=Skeleton",
+    "Type=Dual area, State=Empty",
+    "Type=Dual area, State=Disabled",
+    "Type=Stacked bars, State=Skeleton",
+    "Type=Stacked bars, State=Empty",
+    "Type=Stacked bars, State=Disabled",
+    "Type=Range bars, State=Disabled"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Line + Bars",
+     "State": "Empty"
+    },
+    {
+     "Type": "Line + Bars",
+     "State": "Disabled"
+    },
+    {
+     "Type": "Multi-line",
+     "State": "Skeleton"
+    },
+    {
+     "Type": "Multi-line",
+     "State": "Empty"
+    },
+    {
+     "Type": "Multi-line",
+     "State": "Disabled"
+    },
+    {
+     "Type": "Dual area",
+     "State": "Skeleton"
+    },
+    {
+     "Type": "Dual area",
+     "State": "Empty"
+    },
+    {
+     "Type": "Dual area",
+     "State": "Disabled"
+    },
+    {
+     "Type": "Stacked bars",
+     "State": "Skeleton"
+    },
+    {
+     "Type": "Stacked bars",
+     "State": "Empty"
+    },
+    {
+     "Type": "Stacked bars",
+     "State": "Disabled"
+    },
+    {
+     "Type": "Range bars",
+     "State": "Disabled"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Bars",
+     "Line",
+     "Area",
+     "Line + Bars",
+     "Multi-line",
+     "Dual area",
+     "Stacked bars",
+     "Range bars"
+    ],
+    "default": "Bars",
+    "figmaDefault": "Bars"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Skeleton",
+     "Empty",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 28,
+  "full": 40,
+  "props": [],
+  "notes": [
+   "Свойств нет; тексты — во вложенном Chart tooltip и в Empty."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Подписи осей — вне плота (в Chart card); на плоте текст только в тултипе (Hover) и в Empty.",
+  "Длинный текст и языки: у варианта по умолчанию (Bars · Default) текста нет — на стенде проверять нечего; правила тултипа — у Chart tooltip.",
+  "RTL: ось времени не зеркалится. На стенде направление не переключается.",
+  "Текст 200 %: те же пределы — «Нет данных за период» одна строка, «…» (03.12); тултип — по содержимому до `size/tooltip/max`, дата и серия — одна строка с многоточием (Chart tooltip, исправлено 15.11)."
+ ],
+ "events": [
+  "`pointermove` / тап по точке → Hover (перекрестие + тултип); уход указателя → Default.",
+  "Стрелки — перемещение по точкам, Enter — зафиксировать точку, Esc — скрыть перекрестие и тултип."
+ ],
+ "behavior": {
+  "items": [
+   "Hover следует за указателем по точкам данных; тултип у края прижимается к границе графика.",
+   "Skeleton → Default — по приходу данных; «Уменьшить движение» — без плавного движения перекрестия."
+  ],
+  "motion": [
+   "Skeleton → Default — по приходу данных; «Уменьшить движение» — без плавного движения перекрестия."
+  ]
+ },
+ "a11y": [
+  "`role=img` с `aria-label` — что показывает и за какой период; рядом доступна таблица данных. С Hover (в коде `interactive`) — `role=group` «график» в порядке Tab, точка озвучивается одной `aria-live=polite` областью графика (тултип внутри — `aria-hidden`).",
+  "Фокус на графике; Стрелки — по точкам, Enter — фиксирует точку; значение точки озвучивается через Chart tooltip.",
+  "Контраст серий с фоном не ниже 3:1; различимость не только цветом — штрих и маркер.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/4"
+   ],
+   "grid": [
+    "h:border/width/default",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "bar": [
+    "f:action/disabled",
+    "f:border/accent",
+    "f:data/4",
+    "f:skeleton/base",
+    "o:chart/opacity/inactive",
+    "r:radius/2xs"
+   ],
+   "line": [
+    "s:action/disabled",
+    "s:border/accent",
+    "s:skeleton/base",
+    "sw:chart/stroke"
+   ],
+   "area": [
+    "f:action/disabled",
+    "f:border/accent",
+    "f:data/4",
+    "f:skeleton/base",
+    "o:chart/opacity/area"
+   ],
+   "line 1": [
+    "s:border/accent",
+    "sw:chart/stroke"
+   ],
+   "line 2": [
+    "s:data/2",
+    "s:data/4",
+    "sw:chart/stroke"
+   ],
+   "line 3": [
+    "s:data/3",
+    "sw:chart/stroke"
+   ],
+   "line 4": [
+    "s:data/4",
+    "sw:chart/stroke"
+   ],
+   "segment 1": [
+    "f:border/accent",
+    "r:radius/2xs"
+   ],
+   "segment 2": [
+    "f:data/2",
+    "r:radius/2xs"
+   ],
+   "segment 3": [
+    "f:data/3",
+    "r:radius/2xs"
+   ],
+   "segment 4": [
+    "f:data/4",
+    "r:radius/2xs"
+   ],
+   "Chart tooltip": [
+    "effects:material/thick/blur",
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:material/thick/fill",
+    "gap:space/12",
+    "maxw:size/tooltip/max",
+    "minw:size/chart-tooltip/min",
+    "p:space/12",
+    "p:space/sm",
+    "r:radius/sm",
+    "s:border/default",
+    "sw:border/width/default"
+   ],
+   "halo": [
+    "f:border/accent",
+    "h:chart/halo",
+    "o:chart/opacity/halo",
+    "w:chart/halo"
+   ],
+   "point": [
+    "f:border/accent",
+    "h:size/dot/md",
+    "s:surface/current",
+    "sw:border/width/focus",
+    "w:size/dot/md"
+   ],
+   "Нет данных за период": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "day 1": [
+    "gap:space/4",
+    "o:chart/opacity/inactive",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "series 1": [
+    "w:size/track/md"
+   ],
+   "range": [
+    "f:border/accent",
+    "f:data/2",
+    "f:data/3",
+    "f:skeleton/base",
+    "r:radius/chip",
+    "w:size/track/md"
+   ],
+   "series 2": [
+    "w:size/track/md"
+   ],
+   "series 3": [
+    "w:size/track/md"
+   ],
+   "day 2": [
+    "gap:space/4",
+    "o:chart/opacity/inactive",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "day 3": [
+    "gap:space/4",
+    "o:chart/opacity/inactive",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "day 4": [
+    "gap:space/4",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "day 5": [
+    "gap:space/4",
+    "o:chart/opacity/inactive",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "day 6": [
+    "gap:space/4",
+    "o:chart/opacity/inactive",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "day 7": [
+    "gap:space/4",
+    "o:chart/opacity/inactive"
+   ]
+  },
+  "all": [
+   "action/disabled",
+   "border/accent",
+   "border/default",
+   "border/subtle",
+   "border/width/default",
+   "border/width/focus",
+   "chart/halo",
+   "chart/opacity/area",
+   "chart/opacity/halo",
+   "chart/opacity/inactive",
+   "chart/stroke",
+   "data/2",
+   "data/3",
+   "data/4",
+   "font-weight/regular",
+   "font/family/text",
+   "material/thick/blur",
+   "material/thick/fill",
+   "radius/2xs",
+   "radius/chip",
+   "radius/sm",
+   "shadow/ambient",
+   "shadow/key",
+   "size/chart-tooltip/min",
+   "size/dot/md",
+   "size/tooltip/max",
+   "size/track/md",
+   "skeleton/base",
+   "space/12",
+   "space/4",
+   "space/sm",
+   "surface/current",
+   "text/tertiary",
+   "type/body/md/line-height",
+   "type/body/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 119,
+  "raw": [
+   "(root):w=473",
+   "(root):h=140",
+   "series 1:p=30",
+   "series 2:p=10",
+   "series 3:p=14",
+   "series 1:p=22",
+   "series 2:p=58",
+   "series 3:p=50",
+   "series 1:p=44",
+   "series 2:p=14",
+   "series 3:p=36",
+   "series 1:p=40",
+   "series 2:p=30",
+   "series 3:p=10",
+   "series 2:p=26",
+   "series 1:p=36",
+   "series 3:p=34",
+   "series 1:p=10",
+   "series 3:p=42"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Chart crosshair",
+    "count": 7
+   },
+   {
+    "name": "Chart tooltip",
+    "count": 8
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Chart card"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — с указателем (Web); на касании — тап по точке, точка остаётся до тапа вне графика."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Chart plot — борда · шаблон v3",
+   "id": "2819:2129",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 2063,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Область графика (в коде —",
+   "Type —",
+   "State:",
+   "Legacy:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Матрица:",
+   "Range bars (30."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "ChartPlot",
+  "vue": "DsChartPlot",
+  "flutter": "DsChartPlot",
+  "service": false,
+  "props": [
+   "`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars",
+   "`skeleton`: boolean",
+   "`empty`: boolean",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Skeleton",
+    "Empty",
+    "Disabled"
+   ],
+   "platform": [
+    "Hover"
+   ],
+   "inner": [],
+   "props": [
+    "`skeleton`",
+    "`empty`",
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "97:921"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "ChartPlot",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "series",
+    "labels",
+    "xTicks",
+    "yLeft",
+    "yRight",
+    "format",
+    "height",
+    "state",
+    "emptyText",
+    "label",
+    "interactive",
+    "index",
+    "defaultIndex",
+    "onIndexChange",
+    "dates",
+    "times",
+    "valueFormat",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsChartPlot",
+   "file": "packages/vue/src/DsChartPlot.vue",
+   "props": [
+    "type",
+    "series",
+    "labels",
+    "xTicks",
+    "yLeft",
+    "yRight",
+    "format",
+    "height",
+    "state",
+    "emptyText",
+    "label",
+    "interactive",
+    "dates",
+    "times",
+    "valueFormat"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/ChartPlot",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "размер корня 473 × 140 и прозрачности `area` 0.45 / `bar` 0.35 / `halo` 0.24 — числом",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web): полностью — EMCD Web L0–L3 в Light и Dark, длинный текст, 6 языков, 200 %; Geometria / WL — выборочно, iOS / Android — попиксельной сверкой с Web; у варианта по умолчанию текста нет; булевых свойств нет; RTL на стенде не зеркалится; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "размер корня 473 × 140 и прозрачности `area` 0.45 / `bar` 0.35 / `halo` 0.24 — числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web): полностью — EMCD Web L0–L3 в Light и Dark, длинный текст, 6 языков, 200 %; Geometria / WL — выборочно, iOS / Android — попиксельной сверкой с Web; у варианта по умолчанию текста нет; булевых свойств нет; RTL на стенде не зеркалится; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web .graphics (state loading / default / hover / disabled / empty) и .charts (widget Graph, «Песочница графиков») → Chart plot (Type × State; loading → Skeleton)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "widget Graph (bar widget | graphics | stat card | legends | tooltip)",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Chart tooltip / Chart gauge Value; Chart card, Stat card — собран заново · вид сверен 01.12; bar widget type=horizont → Stacked bar widget (1:1 из legacy, 01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

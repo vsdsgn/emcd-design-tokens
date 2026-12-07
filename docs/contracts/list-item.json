@@ -1,0 +1,445 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "list-item",
+ "name": "List item",
+ "version": "d318c4a8483a",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "List item",
+  "figmaName": "List item",
+  "figmaId": "82:891",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "List item",
+  "pageId": "367:6",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Надстройка над `_List row` (замена на месте 13.11): в каждом варианте раскрытый экземпляр базы (слой `_List row`, Type=List); оси Size, Content, State — на корне, свойства — на базе. Оси Style нет с 2026-11-15: карточный список — List item внутри Card."
+  ]
+ },
+ "intent": {
+  "purpose": "Строка списка данных: монета, кошелёк, воркер, транзакция, настройка. Слот Leading слева, тексты по Content, слот Trailing справа.",
+  "when": "строки списков на Compact, перечни монет, воркеров, операций.",
+  "whenNot": "сравнение по многим колонкам на Web — таблица из Table row; пункт меню — Menu item; множественный выбор — Multiselect option; операция в истории — Transaction; уведомление — Notification.",
+  "choice": [
+   "Inset (19.11): список внутри Card — строки без боковых полей (в Figma — поля `_List row` 0, в коде `inset={false}`), высота по содержимому (M с одной строкой — 48); край текста совпадает с краем заголовка карточки. Отдельный список на экране — с полями.",
+   "Show description (19.11): во всех Content, кроме Description only, описание показывается свойством Show description базы (в List item по умолчанию On); Off — строка из одного названия (факты монеты: «Дневной доход» → значение справа).",
+   "Size: S — есть в Figma, правило применения не записано (вопрос в OPEN-QUESTIONS); M — Compact (14 / 12; по умолчанию); L — Web (текст 16 / 14). В одном списке — один Size.",
+   "Content: Text first — название, под ним описание; Description first — описание над названием; Big value — описание над крупным значением с единицей (Subvalue); Description only — одна строка.",
+   "State: Hover / Pressed — только если строка открывает детали; Disabled — строка недоступна.",
+   "Сумма — в Trailing справа, только `Amount` M Align=End (22.11: в Figma по умолчанию был текст — заменён на Amount, как в коде и на экранах); длинный адрес — сокращение в середине.",
+   "Карточный список — List item внутри Card (Style=Card удалён 2026-11-15)."
+  ],
+  "never": "сумма слева; Hover / Pressed у строки, которая ничего не открывает.",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Label — одна строка, Description — до 2 строк, дальше многоточие (`_List row`, 03.12). Сумма в Trailing (value, ticker, fiat) — одна строка, не усекается: до 8 знаков после запятой, длиннее — продукт сокращает до передачи (K / M). Min ширины — `size/card/min`.",
+    "Trailing — до 240 по ширине, текст — одна строка с многоточием (слот `_List row`, 2026-11-16).",
+    "Big value при 200 % — многоточие в пределах 240 (тот же предел Trailing, 2026-11-16).",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — название одна строка, описание до 2, дальше «…».",
+    "Текст 200 %: те же пределы — название одна строка, описание до 2, дальше «…» (полный текст — экран деталей); сумма не усекается; монета 36 не меняет размер."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень (ширина 375 числом) — раскрытый `_List row` (Type=List): отступы L 16 / 16, M 12 / 16 (`space/16`, `space/12`, `control/padding-x/lg`), зазор `space/12`. Высота: L 76 (Big value 84), M 60 (Big value 68) — `list-row.md`.",
+   "Внутри `_List row`: слот Leading → Label + Description (у Big value — значение + Subvalue) → слот Trailing; Divider; служебные слои (`state layer`, кольцо фокуса, зоны, безопасное поле).",
+   "Тексты по умолчанию: BTC / Bitcoin."
+  ],
+  "nested": {
+   "_List row": 48
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — без подложки; Hover / Pressed — слой `state/layer` во всю ширину строки, разделитель остаётся; Pressed плотнее Hover.",
+   "Disabled — тексты `text/disabled`, иконка Leading `icon/disabled` (база `_List row`).",
+   "Focus ring — свойство базы `_List row`. Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 48,
+   "full": 48,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Content",
+    "values": [
+     "Text first",
+     "Description first",
+     "Big value",
+     "Description only"
+    ],
+    "default": "Text first",
+    "figmaDefault": "Text first"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 48,
+  "full": 48,
+  "props": [],
+  "notes": [
+   "Своих свойств у набора нет: Label, Description, Subvalue, слоты Leading и Trailing, Divider, Focus ring, Show hit area, Safe margin — на раскрытом экземпляре базы `_List row` (слой `_List row`). Таблица — `list-row.md`, раздел 5."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Label — одна строка, Description — до 2 строк, дальше многоточие (`_List row`, 03.12). Сумма в Trailing (value, ticker, fiat) — одна строка, не усекается: до 8 знаков после запятой, длиннее — продукт сокращает до передачи (K / M). Min ширины — `size/card/min`.",
+  "Trailing — до 240 по ширине, текст — одна строка с многоточием (слот `_List row`, 2026-11-16).",
+  "Big value при 200 % — многоточие в пределах 240 (тот же предел Trailing, 2026-11-16).",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — название одна строка, описание до 2, дальше «…».",
+  "Текст 200 %: те же пределы — название одна строка, описание до 2, дальше «…» (полный текст — экран деталей); сумма не усекается; монета 36 не меняет размер.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Стенд RTL не проверяет."
+ ],
+ "events": [
+  "`click` по строке, если она открывает детали; у Disabled событий нет. Контролы в Trailing (кнопка, Toggle) — свои события."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Pressed: слой → `state/pressed`.",
+   "Зоны нажатия web / app (проверка — Show hit area) и безопасное поле (Safe margin) — служебные слои базы `_List row`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "Интерактивная строка — одна цель нажатия с полным именем; вложенные контролы — отдельные цели. Disabled — `aria-disabled`.",
+  "Суммы — Numeric; длинный адрес сокращается в середине, полный — в доступном имени."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "minw:size/card/min"
+   ],
+   "_List row": [
+    "gap:space/12",
+    "p:control/padding-x/lg",
+    "p:space/12",
+    "p:space/16",
+    "p:space/8"
+   ]
+  },
+  "all": [
+   "control/padding-x/lg",
+   "size/card/min",
+   "space/12",
+   "space/16",
+   "space/8"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 48,
+  "raw": [
+   "(root):w=375"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_List row",
+    "count": 48
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.",
+   "Size: M — Compact (App, Mobile web), L — Web."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "List item — борда · шаблон v3",
+   "id": "2915:40885",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1922,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Code:",
+   "Строка списка:",
+   "Size:",
+   "Суммы —",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Поиск:",
+   "Legacy:",
+   "Кольцо фокуса:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "ListItem",
+  "vue": "DsListItem",
+  "flutter": "DsListItem",
+  "service": false,
+  "props": [
+   "`size`: s | m | l",
+   "`content`: text-first | description-first | big-value | description-only",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "`inset` (boolean = true; в Figma — поля `_List row`): `false` — без боковых полей и мин. высоты, список внутри Card (19.11)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "82:891"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "ListItem",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "content",
+    "label",
+    "description",
+    "showDescription",
+    "value",
+    "subvalue",
+    "leading",
+    "trailing",
+    "divider",
+    "inset",
+    "disabled",
+    "href",
+    "onClick",
+    "children"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsListItem",
+   "file": "packages/vue/src/DsListItem.vue",
+   "props": [
+    "size",
+    "content",
+    "label",
+    "description",
+    "showDescription",
+    "value",
+    "subvalue",
+    "divider",
+    "inset",
+    "disabled",
+    "href",
+    "interactive"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/ListItem",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 по набору после замены на месте 13.11; после снятия Style=Card (15.11) не перезапускался",
+  "variablesCheck": "ширина корня 375 числом",
+  "auditParity": "0 по набору после замены 13.11; после 15.11 не перезапускался",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 % (на 64 вариантах, до снятия Style=Card); перепроверка Dark 15.11 пройдена (после принятия в Components `surface/raised` Dark → `neutral/700`): различим на L0–L2; на L3 приподнятая поверхность равна L3 и держится обводкой / тенью — правило, не дефект; Dark-дефект стенда касался плашки Card (`surface/raised`) — снят вместе со Style=Card; свойства базы (Divider, Focus ring, зоны) на стенде не переключались; RTL стенд не проверяет; код — HTML/CSS",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 по набору после замены на месте 13.11; после снятия Style=Card (15.11) не перезапускался"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня 375 числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 по набору после замены 13.11; после 15.11 не перезапускался"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 % (на 64 вариантах, до снятия Style=Card); перепроверка Dark 15.11 пройдена (после принятия в Components `surface/raised` Dark → `neutral/700`): различим на L0–L2; на L3 приподнятая поверхность равна L3 и держится обводкой / тенью — правило, не дефект; Dark-дефект стенда касался плашки Card (`surface/raised`) — снят вместе со Style=Card; свойства базы (Divider, Focus ring, зоны) на стенде не переключались; RTL стенд не проверяет; код — HTML/CSS"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web List (Desktop), Left, Content, Right → List item: Desktop → Size M / L; Left (Coin, Icon) → слот Leading; Content Type → Content; Right (Badge, Next, Button, Value, Toggle, Icon) → слот Trailing; Card=True → List item внутри Card.",
+   "MAJOR 13.11: замена на месте, `Title` → `Label`, свойства перенесены на вложенный `_List row`.",
+   "MAJOR 2026-11-15: ось Style удалена (64 → 32 варианта); экземпляры Style=Card → Card + List item."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "List (Left | Content | Right)",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "List",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-05",
+    "title": "Размер по умолчанию M: Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state",
+    "axes": [
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Сверить: Description only — цвет `text/secondary` или `text/primary`; высота Description only L (стенд 76, `list-row.md` 68)."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

@@ -1,0 +1,582 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "empty-state",
+ "name": "Empty state",
+ "version": "9c5400ed98c2",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Empty state",
+  "figmaName": "Empty state",
+  "figmaId": "55:426",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Empty state",
+  "pageId": "366:3230",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Empty state», организм. Слоты Illustration (иллюстрация из Expressive) и Actions (Button / Link); служебных слоёв у корня нет. Матрица 5 из 6: Size=S только Vertical."
+  ]
+ },
+ "intent": {
+  "purpose": "Пустое состояние раздела, списка, таблицы или поиска: объясняет, почему пусто, и что сделать.",
+  "when": "данных ещё нет (первый вход), всё удалено, фильтр / поиск ничего не нашёл.",
+  "whenNot": "ошибка загрузки — Suggest Danger с «Повторить» (patterns §6.1); загрузка — Skeleton.",
+  "choice": [
+   "Size: S — строка списка / поиска без иллюстрации (Link S «Сбросить фильтры»); M — внутри карточки / таблицы (иллюстрация 96, одна Secondary S; по умолчанию); L — страница / раздел целиком (иллюстрация, до двух кнопок: Primary M + Secondary M).",
+   "Layout: Vertical — по умолчанию; Horizontal — только M и L (у S нет) и только в широкой области (от 560: страница, таблица на всю ширину), где вертикальная заглушка оставляет пустые поля по бокам; в карточке, колонке и на Compact — Vertical (решение 2026-11-16).",
+   "Dashed background: On — пустая зона внутри страницы (пунктирная рамка); иначе Off.",
+   "Заголовок — что случилось; текст — что сделать, одно предложение.",
+   "Иллюстрация — только из Expressive в слот Illustration; кнопки — только в слот Actions."
+  ],
+  "never": "Empty state вместо ошибки загрузки или Skeleton; больше двух кнопок; в M — больше одной; иллюстрация в S; текст длиннее одного предложения.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Длинный текст (03.12): заголовок — до 2 строк, текст — до 3 строк (`maxLines`), дальше «…»; блок текста не шире `size/text/measure`; в Vertical — по центру, в Horizontal — влево. Текст — одно предложение.",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок до 2 строк, текст до 3, дальше «…»."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — стек (Vertical / Horizontal), отступы `space/16` / `space/32` / `control/padding-x/lg`, зазоры `space/8` / `space/16` / `space/32`; ширина числом (L 560 / 720, M 320 / 520, S 280).",
+   "`dashed background` — пунктир `border/default` × `border/width/default`, `radius/container` (Dashed background = On).",
+   "Слот Illustration — иллюстрация (на стенде — `status/pending`).",
+   "`column` (зазор `space/12` / `space/16`): `title` — `text/primary`, L `type/heading/lg`, M `type/heading/sm` (`font/family/display`, bold), S `type/label/md` (`font/family/text`, medium); `text` — `text/secondary`, `type/body/lg` / `md` / `sm` по размеру.",
+   "Слот Actions — Button (Primary / Secondary, `control/height/md` / `sm`) или Link; зазор `space/8` … `space/16`."
+  ],
+  "nested": {
+   "Button": 7
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны вложенные Button / Link",
+  "items": [
+   "Оси State нет: Hover / Pressed / Focus / Disabled — у вложенных Button и Link.",
+   "Size=L — крупная иллюстрация и две кнопки M; M — иллюстрация 96 и одна кнопка S; S — без иллюстрации, ссылка."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": false,
+   "variants": 5,
+   "full": 6,
+   "allowed": [
+    "Size=L, Layout=Horizontal",
+    "Size=L, Layout=Vertical",
+    "Size=M, Layout=Horizontal",
+    "Size=M, Layout=Vertical",
+    "Size=S, Layout=Vertical"
+   ],
+   "forbidden": [
+    "Size=S, Layout=Horizontal"
+   ],
+   "forbiddenPairs": [
+    {
+     "Size": "S",
+     "Layout": "Horizontal"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Layout",
+    "values": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "default": "Vertical",
+    "figmaDefault": "Vertical"
+   }
+  ],
+  "variants": 5,
+  "full": 6,
+  "props": [
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Воркеров пока нет",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Text",
+    "type": "text",
+    "default": "Подключите первое устройство — статистика появится здесь через 10 минут.",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show text",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show illustration",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show actions",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Illustration",
+    "type": "slot",
+    "default": null,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Actions",
+    "type": "slot",
+    "default": null,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Dashed background",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Title, Text — текст; Show text, Show illustration (нет у S), Show actions — по умолчанию On; Dashed background — Off.",
+   "Illustration, Actions — слоты; текст стенда в содержимое слотов не попадает."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Illustration",
+   "type": "slot"
+  },
+  {
+   "name": "Actions",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Длинный текст (03.12): заголовок — до 2 строк, текст — до 3 строк (`maxLines`), дальше «…»; блок текста не шире `size/text/measure`; в Vertical — по центру, в Horizontal — влево. Текст — одно предложение.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок до 2 строк, текст до 3, дальше «…».",
+  "Текст 200 %: пределы строк те же (заголовок 2, текст 3, «…»), полный текст — на странице; кнопки в слоте — по правилу Button."
+ ],
+ "events": [
+  "Своих нет: `click` — у кнопок / ссылки в слоте Actions."
+ ],
+ "behavior": {
+  "items": [
+   "Статичен; появление вместо контента — без анимации."
+  ],
+  "motion": [
+   "Статичен; появление вместо контента — без анимации."
+  ]
+ },
+ "a11y": [
+  "Заголовок — заголовок уровня раздела.",
+  "Иллюстрация декоративная — `aria-hidden`.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Button / Link."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/16",
+    "gap:space/32",
+    "gap:space/8",
+    "p:control/padding-x/lg",
+    "p:space/16",
+    "p:space/32"
+   ],
+   "dashed background": [
+    "r:radius/container",
+    "s:border/default",
+    "sw:border/width/default"
+   ],
+   "media (заменить)": [
+    "f:surface/disabled",
+    "r:radius/container"
+   ],
+   "text": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/lg/size",
+    "fontSize:type/body/md/size",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "gap:space/4",
+    "gap:space/8",
+    "lineHeight:type/body/lg/line-height",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/body/sm/line-height",
+    "maxw:size/text/measure"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontFamily:font/family/text",
+    "fontSize:type/heading/lg/size",
+    "fontSize:type/heading/sm/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/bold",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/heading/lg/line-height",
+    "lineHeight:type/heading/sm/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "Actions": [
+    "gap:space/12",
+    "gap:space/16",
+    "gap:space/8",
+    "p:space/8"
+   ],
+   "Button": [
+    "f:action/primary/default",
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/12",
+    "p:space/6",
+    "r:radius/control",
+    "r:radius/sm"
+   ],
+   "link": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "column": [
+    "gap:space/12",
+    "gap:space/16"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "action/secondary/default",
+   "border/default",
+   "border/width/default",
+   "control/height/md",
+   "control/height/sm",
+   "control/padding-x/lg",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "radius/container",
+   "radius/control",
+   "radius/sm",
+   "radius/xs",
+   "size/button/min",
+   "size/text/measure",
+   "space/12",
+   "space/16",
+   "space/32",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/disabled",
+   "text/primary",
+   "text/secondary",
+   "type/body/lg/line-height",
+   "type/body/lg/size",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/heading/sm/line-height",
+   "type/heading/sm/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 5,
+  "raw": [
+   "(root):w=320",
+   "(root):w=280",
+   "(root):w=720",
+   "(root):w=520",
+   "(root):w=560"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Button",
+    "count": 7
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Empty state — борда · шаблон v3",
+   "id": "2915:37547",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1595,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Empty state:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Поиск:",
+   "Legacy:",
+   "Матрица:",
+   "Иллюстрация (30."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "EmptyState",
+  "vue": "DsEmptyState",
+  "flutter": "DsEmptyState",
+  "service": false,
+  "props": [
+   "`size`: s | m | l",
+   "`layout`: horizontal | vertical",
+   "`title`: string или слот",
+   "`text`: string или слот",
+   "`showText`: boolean = true",
+   "`showIllustration`: boolean = true",
+   "`showActions`: boolean = true",
+   "`illustration`: string или слот",
+   "`actions`: string или слот",
+   "`dashedBackground`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Код (02.12): `EmptyState` — `size` s | m | l, `layout` vertical | horizontal (M, L), `title`, `text` + `showText`, `illustration` — слот «media (заменить)» (без него — заглушка `surface/disabled` того же размера; `showIllustration=false` — без слота), `actions` + `showActions`, `dashed` (Dashed background), `titleLevel`."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "55:426"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "EmptyState",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "layout",
+    "title",
+    "text",
+    "showText",
+    "illustration",
+    "showIllustration",
+    "actions",
+    "showActions",
+    "dashed",
+    "titleLevel",
+    "children",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsEmptyState",
+   "file": "packages/vue/src/DsEmptyState.vue",
+   "props": [
+    "size",
+    "layout",
+    "title",
+    "text",
+    "showText",
+    "showIllustration",
+    "showActions",
+    "dashed",
+    "titleLevel"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/EmptyState",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "ширина корня числом (560 / 320 / 280 / 720 / 520)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; L шире ячеек стенда — текст и языки проверены по видимой части; RTL на стенде не зеркалится; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня числом (560 / 320 / 280 / 720 / 520)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; L шире ячеек стенда — текст и языки проверены по видимой части; RTL на стенде не зеркалится; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web empty state (actions, picture slot, position, dashed background) → Empty state: Size S / M / L, Layout Vertical / Horizontal (legacy position), Dashed background, слоты Illustration и Actions."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "empty state | picture slot | actions",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "empty state",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-05",
+    "title": "Размер по умолчанию M: Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state",
+    "axes": [
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

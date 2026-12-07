@@ -1,0 +1,289 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "browser-bar",
+ "name": "Browser bar",
+ "version": "0f5c88ce94e1",
+ "revised": "2026-12-07",
+ "kind": "platform",
+ "identity": {
+  "name": "Browser bar",
+  "figmaName": "Browser bar",
+  "figmaId": "2645:461",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "platform",
+  "page": "Платформа",
+  "pageId": "2590:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": null,
+  "when": null,
+  "whenNot": null,
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "(icons)": 11
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 3,
+   "full": 3,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Platform",
+    "values": [
+     "Safari iOS",
+     "Chrome Android",
+     "Desktop"
+    ],
+    "default": "Safari iOS",
+    "figmaDefault": "Safari iOS"
+   }
+  ],
+  "variants": 3,
+  "full": 3,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {
+   "3": [
+    "f:text/primary"
+   ],
+   "(root)": [
+    "f:surface/level-0",
+    "f:surface/level-1",
+    "gap:space/12",
+    "p:space/12",
+    "p:space/16",
+    "p:space/8"
+   ],
+   "address": [
+    "f:surface/level-1",
+    "f:surface/raised",
+    "gap:space/8",
+    "p:space/12",
+    "p:space/16",
+    "p:space/8",
+    "r:radius/chip",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "icon/arrow-left": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "url": [
+    "gap:space/4"
+   ],
+   "icon/lock": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "emcd.io": [
+    "f:text/primary"
+   ],
+   "icon/more-vertical": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "tabs": [
+    "gap:space/8",
+    "p:space/12",
+    "p:space/4",
+    "r:radius/inner",
+    "s:icon/primary"
+   ],
+   "window controls": [
+    "gap:space/8"
+   ],
+   "control": [
+    "f:border/subtle"
+   ],
+   "tab · active": [
+    "f:surface/level-0",
+    "gap:space/8",
+    "p:space/12",
+    "p:space/8"
+   ],
+   "favicon": [
+    "f:icon/primary"
+   ],
+   "EMCD — Майнинг": [
+    "f:text/primary"
+   ],
+   "icon/plus": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "toolbar": [
+    "f:surface/level-0",
+    "gap:space/12",
+    "p:space/12",
+    "p:space/8"
+   ],
+   "icon/refresh": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "emcd.io/mining": [
+    "f:text/primary"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "icon/primary",
+   "icon/size/md",
+   "icon/size/sm",
+   "radius/chip",
+   "radius/inner",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/8",
+   "surface/level-0",
+   "surface/level-1",
+   "surface/raised",
+   "text/primary"
+  ],
+  "minmax": [],
+  "rawCount": 18,
+  "raw": [
+   "(root):w=375",
+   "emcd.io:font=raw",
+   "tabs:sw=2",
+   "3:font=raw",
+   "(root):w=1440",
+   "window controls:p=8",
+   "window controls:p=10",
+   "control:w=12",
+   "control:h=12",
+   "tab · active:r=10",
+   "EMCD — Майнинг:font=raw",
+   "emcd.io/mining:font=raw"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 11
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": null,
+  "descriptionLength": 502,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": null,
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "2645:461"
+  },
+  "react": {
+   "status": "not-applicable"
+  },
+  "vue": {
+   "status": "not-applicable"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": []
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "docs/when-figma.json"
+ ]
+}

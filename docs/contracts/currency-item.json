@@ -1,0 +1,563 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "currency-item",
+ "name": "Currency item",
+ "version": "45872226db18",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Currency item",
+  "figmaName": "Currency item",
+  "figmaId": "2964:358",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "widget",
+  "page": "Currency item",
+  "pageId": "2745:61258",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Строка одной монеты в основном майнинге: монета, тикер и название, справа курс с изменением за 24 ч (Trailing=Rate) или «сумма тикер» и ≈ фиат в одну строку (Trailing=Balance); Layout Row — строка списка, Inline — плашка ленты тикеров App (монета 16, курс, изменение текстом, период «24Ч»), Account — строка App «Все счета» (сумма + ≈ фиат слева, курс + изменение справа, шеврон) (03.12).",
+  "when": "список курсов монет на дашборде и в «Начисления и выплаты» (Rate, Row); монеты по группам PPS+ / PPLNS и строки счёта (Balance); полоса и лента тикеров (Inline).",
+  "whenNot": "таблица активов — Table row; история — Transaction; метрика без монеты — Stat card / Chart metric; выбор монеты — Select.",
+  "choice": [
+   "Trailing — что справа: Rate (курс + изменение, тон по знаку: + Success, − Danger, 0 Neutral) или Balance (сумма + ≈ фиат); Layout — Row в списке на всю ширину контейнера (Rate — изменение Badge Subtle S; Balance — «сумма тикер» и ≈ фиат в одну строку), Inline — плашка ленты тикеров (изменение текстом, период Badge S «24Ч»), Account — строка счёта App (сумма + ≈ фиат, курс + изменение текстом, шеврон)"
+  ],
+  "never": "плашку изменения на Balance; Badge изменения в Inline и Account; курс в Table row через Currency item",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Ticker и Name — одна строка, «…»: Row и Account — FILL до границы курса, Inline — тикер ≤ 96",
+    "Coin amount, Value, Caption, Change — числа, не усекаются (min 40): до 2 знаков после запятой у фиата, больше 6 цифр — K / M"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "lead (coin · text: line — amount сумма · title тикер; name row — name название; fiat ≈ фиат)",
+   "trailing (value · caption ≈ фиат · change Badge · delta изменение текстом · period Badge)",
+   "chevron (Account)"
+  ],
+  "nested": {
+   "Avatar": 5,
+   "Badge": 10,
+   "(icons)": 5
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": false,
+   "variants": 5,
+   "full": 6,
+   "allowed": [
+    "Trailing=Balance, Layout=Inline",
+    "Trailing=Balance, Layout=Row",
+    "Trailing=Rate, Layout=Account",
+    "Trailing=Rate, Layout=Inline",
+    "Trailing=Rate, Layout=Row"
+   ],
+   "forbidden": [
+    "Trailing=Balance, Layout=Account"
+   ],
+   "forbiddenPairs": [
+    {
+     "Trailing": "Balance",
+     "Layout": "Account"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Trailing",
+    "values": [
+     "Rate",
+     "Balance"
+    ],
+    "default": "Rate",
+    "figmaDefault": "Rate"
+   },
+   {
+    "name": "Layout",
+    "values": [
+     "Row",
+     "Inline",
+     "Account"
+    ],
+    "default": "Row",
+    "figmaDefault": "Row"
+   }
+  ],
+  "variants": 5,
+  "full": 6,
+  "props": [
+   {
+    "name": "Name",
+    "type": "text",
+    "default": "Bitcoin",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "20 961.10",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Ticker",
+    "type": "text",
+    "default": "BTC",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show name",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Caption",
+    "type": "text",
+    "default": "≈ $ 1 254.30",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Coin amount",
+    "type": "text",
+    "default": "0.185412",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Change",
+    "type": "text",
+    "default": "+ 7.10 %",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Ticker и Name — одна строка, «…»: Row и Account — FILL до границы курса, Inline — тикер ≤ 96",
+  "Coin amount, Value, Caption, Change — числа, не усекаются (min 40): до 2 знаков после запятой у фиата, больше 6 цифр — K / M",
+  "Badge — по своему контракту",
+  "min ширины Row и Account — `size/card/min` 280",
+  "монета Row / Account — Avatar M 32 (Web 28 — ближайшая ступень), Inline — 2XS 16"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [
+   "не интерактивна; нажатие и шеврон — у строки списка (List item) или Table row"
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "строка — элемент списка (listitem у родителя); изменение читается со знаком словами, не только цветом; монета декоративная."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-1",
+    "gap:space/12",
+    "gap:space/20",
+    "minw:size/card/min",
+    "p:space/12",
+    "p:space/4",
+    "p:space/8",
+    "r:radius/control-sm"
+   ],
+   "lead": [
+    "gap:space/12",
+    "gap:space/4"
+   ],
+   "text": [
+    "gap:space/4"
+   ],
+   "line": [
+    "gap:space/4"
+   ],
+   "amount": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "title": [
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "name": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "fiat": [
+    "f:text/secondary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "trailing": [
+    "gap:space/4"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "caption": [
+    "f:text/secondary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "change": [
+    "f:status/success/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs"
+   ],
+   "delta": [
+    "f:text/primary",
+    "f:text/success",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "period": [
+    "f:status/neutral/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "chevron": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ]
+  },
+  "all": [
+   "border/subtle",
+   "border/width/default",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/text",
+   "icon/size/md",
+   "radius/control-sm",
+   "radius/control-xs",
+   "size/badge-height/sm",
+   "size/badge/max",
+   "size/card/min",
+   "space/12",
+   "space/20",
+   "space/4",
+   "space/8",
+   "status/neutral/subtle",
+   "status/success/subtle",
+   "surface/level-1",
+   "text/primary",
+   "text/secondary",
+   "text/success",
+   "text/tertiary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 3,
+  "raw": [
+   "(root):w=343"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Avatar",
+    "count": 5
+   },
+   {
+    "name": "Badge",
+    "count": 10
+   },
+   {
+    "name": "icons",
+    "count": 5
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Currency item — борда · шаблон v3",
+   "id": "3026:624",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1701,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Источник:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "CurrencyItem",
+  "vue": "DsCurrencyItem",
+  "flutter": "DsCurrencyItem",
+  "service": false,
+  "props": [
+   "`trailing`: rate | balance",
+   "`layout`: row | inline | account",
+   "`name`: string или слот",
+   "`value`: string или слот",
+   "`ticker`: string или слот",
+   "`showName`: boolean = true",
+   "`caption`: string или слот",
+   "`coinAmount`: string или слот",
+   "`change`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2964:358"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "CurrencyItem",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "coin",
+    "name",
+    "value",
+    "showName",
+    "changeTone",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsCurrencyItem",
+   "file": "packages/vue/src/DsCurrencyItem.vue",
+   "props": [
+    "coin",
+    "ticker",
+    "changeTone",
+    "trailing",
+    "layout",
+    "showName",
+    "coinAmount",
+    "period"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/CurrencyItem",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "MATRIX",
+    "text": "5 из 6"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "1 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [
+   {
+    "id": "NM-10",
+    "title": "Currency item: layout по умолчанию row (Figma 03.12); без layout — прежний вид Geometria",
+    "axes": [
+     "Layout"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Geometria «Currency Item» (монета, название, крупный курс — прежний вид без `layout` в коде, NM-10); Web App «Дашборд» mobile (блок курсов), «Начисления и выплаты» (список курсов, группы монет), App «Все счета» и лента тикеров"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/next-major.json"
+ ]
+}

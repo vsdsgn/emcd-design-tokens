@@ -1,0 +1,437 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "search",
+ "name": "Search",
+ "version": "b2562067db56",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Search",
+  "figmaName": "Search · deprecated",
+  "figmaId": "2233:913",
+  "figmaType": "component-set",
+  "status": "deprecated",
+  "level": "molecule",
+  "page": "Search",
+  "pageId": "2233:839",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Search». Вложены иконка лупы и Icon button Link S (крестик «Очистить»). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно."
+  ]
+ },
+ "intent": {
+  "purpose": "Поле поиска: лупа, текст, крестик «Очистить» (когда введено). Поиск воркеров, монет, операций.",
+  "when": "поиск по списку на экране: воркеры, монеты, операции; строка фильтров списка или таблицы.",
+  "whenNot": "поле формы — Input; поиск внутри выпадающего списка — поле Menu (Input M); глобальный поиск с выпадающими результатами — в системе нет (парковка, `docs/patterns.md`).",
+  "choice": [
+   "Size: S 32 (`control/height/sm`) — рядом с контролами S; M 40 (`control/height/md`) — рядом с полями и Select M. Размер = размер соседних контролов.",
+   "State: Default — пусто, подсказка `text/tertiary`; Hover — указатель над полем; Focus — идёт ввод, обводка `border/focus`; Filled — текст введён, появляется крестик; Disabled — поиск недоступен, текст `text/disabled`.",
+   "Крестик «Очистить» — Icon button Link S, только в Filled; Esc очищает поле.",
+   "Подписи над полем нет: подсказка говорит, что ищем («Поиск воркеров»), она же — доступное имя."
+  ],
+  "never": "Search как поле формы; крестик в пустом поле; свои варианты под содержимое.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Подсказка — что ищем, одна строка («Поиск воркеров»); введённый текст — одна строка, усечение многоточием."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — ряд, зазор `space/8`, высота `control/height/md` (M) / `control/height/sm` (S), отступы `space/12` в начале и `space/4` в конце; подложка `surface/level-2`, обводка `border/subtle` (Focus — `border/focus`), `border/width/default`, `radius/control`; ширина образца 320 числом.",
+   "`icon` — лупа `icon/size/md` (20); в коде цвет `icon/tertiary`.",
+   "`text` — `font/family/text`, `font-weight/medium`: M `type/body/md`, S `type/body/sm`; подсказка `text/tertiary`, введённый текст `text/primary`, Disabled `text/disabled`.",
+   "`clear` — Icon button Link S: `control/height/sm`, `radius/sm`, зазор `space/6`; только в Filled."
+  ],
+  "nested": {
+   "(icons)": 10,
+   "Icon button": 2
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Поле (как Input): Hover — слой состояния 6 %; Pressed нет; Focus — обводка `border/focus`, с клавиатуры — кольцо; Disabled — `text/disabled`",
+  "items": [
+   "Default — подсказка `text/tertiary`, обводка `border/subtle`.",
+   "Hover — слой состояния 6 % поверх подложки (в коде `state/layer` × `state/hover`).",
+   "Focus — обводка `border/focus`, каретка.",
+   "Filled — текст `text/primary`, крестик «Очистить».",
+   "Disabled — лупа и текст `text/disabled`, крестика нет, Hover нет.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). В Figma слоя кольца у набора нет (раздел 14); в коде — `outline` `border/focus-ring` при `:focus-visible`."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Focus",
+   "Filled",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 10,
+   "full": 10,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M"
+    ],
+    "default": "S",
+    "figmaDefault": "S"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Focus",
+     "Filled",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 10,
+  "full": 10,
+  "props": [
+   {
+    "name": "Text",
+    "type": "text",
+    "default": "Поиск",
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Text — подсказка, по умолчанию «Поиск»; в коде `text` = `placeholder`."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Подсказка — что ищем, одна строка («Поиск воркеров»); введённый текст — одна строка, усечение многоточием.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Лупа в начале, крестик в конце (logical properties)."
+ ],
+ "events": [
+  "`update:modelValue` (React `onChange(value, event)`) — ввод; без `value` — неуправляемое (React), Vue — `v-model`.",
+  "`clear` (React `onClear`) — крестик или Esc."
+ ],
+ "behavior": {
+  "items": [
+   "Esc при введённом тексте очищает поле; крестик появляется, когда есть текст и поле не Disabled.",
+   "Смена обводки и слоя Hover — `motion/duration/feedback`, `motion/easing/standard`; «Уменьшить движение» — без перехода."
+  ],
+  "motion": [
+   "Смена обводки и слоя Hover — `motion/duration/feedback`, `motion/easing/standard`; «Уменьшить движение» — без перехода."
+  ]
+ },
+ "a11y": [
+  "`role=\"search\"` на корне, поле `type=\"search\"` с `aria-label` (по умолчанию — подсказка).",
+  "Крестик — Icon button с именем «Очистить».",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-2",
+    "gap:space/8",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "p:space/12",
+    "p:space/4",
+    "r:radius/control",
+    "r:radius/sm",
+    "s:border/focus",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "icon": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "text": [
+    "f:text/disabled",
+    "f:text/primary",
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "clear": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ]
+  },
+  "all": [
+   "border/focus",
+   "border/subtle",
+   "border/width/default",
+   "control/height/md",
+   "control/height/sm",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/md",
+   "radius/control",
+   "radius/sm",
+   "space/12",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/level-2",
+   "text/disabled",
+   "text/primary",
+   "text/tertiary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 10,
+  "raw": [
+   "(root):w=320"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 10
+   },
+   {
+    "name": "Icon button",
+    "count": 2
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Search — борда · шаблон v3",
+   "id": "2375:19675",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 154,
+  "descriptionHeads": [
+   "DEPRECATED 26."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": false,
+   "board": false
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Search",
+  "vue": "DsSearch",
+  "flutter": "DsSearch",
+  "service": false,
+  "props": [
+   "`size`: s | m",
+   "`text`: string или слот",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Focus",
+    "Filled",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover"
+   ],
+   "inner": [
+    "Filled"
+   ],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "`text` / `placeholder` — подсказка (по умолчанию «Поиск»); `label` — доступное имя (по умолчанию — подсказка); `clearLabel` — по умолчанию «Очистить»; `disabled`."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "deprecated",
+   "id": "2233:913"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Search",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "text",
+    "value",
+    "defaultValue",
+    "onChange",
+    "onClear",
+    "clearLabel",
+    "label"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSearch",
+   "file": "packages/vue/src/DsSearch.vue",
+   "props": [
+    "size",
+    "text",
+    "placeholder",
+    "label",
+    "clearLabel",
+    "disabled"
+   ]
+  },
+  "claudeDs": {
+   "status": "deprecated",
+   "folder": "claude-ds/components/Search",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "variablesCheck": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "auditParity": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
+  "notChecked": "стенд (Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, 200 %, RTL); в Figma нет кольца фокуса, зон нажатия и безопасного поля (`npm run draft-audit`: SERVICE); код есть (React / Vue / CSS), манифеста кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "not-run",
+    "evidence": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "стенд (Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, 200 %, RTL); в Figma нет кольца фокуса, зон нажатия и безопасного поля (`npm run draft-audit`: SERVICE); код есть (React / Vue / CSS), манифеста кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "not-captured",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `Search` в Dropdown — поле поиска внутри Menu (Input M), не этот набор (`docs/migration/components.csv`).",
+   "Продукт: поиск воркеров в меню экрана майнинга (на Compact — рядом с переключателем вида, `docs/patterns.md`)."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Figma: служебные слои — кольцо фокуса, зоны нажатия (Web 24 / касание 44), безопасное поле (draft-audit SERVICE).",
+  "Figma: Status в описании набора → beta.",
+  "Вариант по умолчанию Size в Figma не сверен (в коде `m`).",
+  "Крестик у Size S: в Figma `control/height/sm`, в коде `control/height/xs` — сверить.",
+  "Hover в Figma: токенов слоя состояния в манифесте набора нет — сверить с кодом (6 %).",
+  "Плагины audit / variables-check / audit-parity и стенд."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

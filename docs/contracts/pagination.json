@@ -1,0 +1,373 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "pagination",
+ "name": "Pagination",
+ "version": "e16049bdacb9",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Pagination",
+  "figmaName": "Pagination",
+  "figmaId": "148:10702",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Pagination",
+  "pageId": "367:629",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Пагинация таблиц и списков: номера страниц или диапазон со стрелками.",
+  "when": "отчёты на Web, где важно знать позицию и переходить к странице (patterns §6.4).",
+  "whenNot": "таблицы и списки (воркеры, выплаты, устройства, пользователи) — «Показать ещё»: Button Secondary M по центру под таблицей (patterns §6.4); Compact — «Показать ещё» / бесконечная прокрутка; меньше двух страниц — не показываем.",
+  "choice": [
+   "Type: Pages — Web: первая, последняя, текущая ± 1 и «…»; Compact — «21–40 из 340» и стрелки (Compact viewport, узкие колонки).",
+   "Size: S | M — как у контролов таблицы; в одной пагинации один размер.",
+   "Место: справа под таблицей (в RTL — слева).",
+   "Стрелки на первой / последней странице — Disabled.",
+   "Только при явной навигации по страницам: в проде номеров страниц нет нигде (`docs/migration/prod-refs-2026-11-14.md`)."
+  ],
+  "never": "пагинация при одной странице; все номера подряд без «…»; два выбранных номера.",
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — ряд, зазор `space/4`, высота по содержимому: `previous` → номера (вложенные Pagination item) и `ellipsis` «…» (`type/label/md`, `text/secondary`) → `next`.",
+   "Compact: `previous` → `range` (`type/label/md`, `font-weight/medium`, `text/secondary`, отступ `space/8`, ширина по содержимому) → `next`; высота `control/height/sm` | `control/height/md`.",
+   "`previous` / `next` — стрелки как Icon button Link: `control/height/sm` | `control/height/md`, радиус `radius/sm` | `radius/control`.",
+   "Pagination item — ширина по содержимому, min = высоте (`control/height/*`), отступы `space/8`."
+  ],
+  "nested": {
+   "Icon button": 8,
+   "Pagination item": 12
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "наследует вложенные: номера — Pagination item (плашка), стрелки — Icon button Link",
+  "items": [
+   "Своей оси State нет. Текущая страница — Pagination item Selected=On (`accent/subtle`); стрелка на первой / последней странице — Disabled."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Pages",
+     "Compact"
+    ],
+    "default": "Pages",
+    "figmaDefault": "Pages"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [],
+  "notes": [
+   "Свойств у набора нет: номера, текущая страница и текст диапазона задаются во вложенных экземплярах и слое `range`."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Номера — числа; ширина пункта — по числу («1024» — 47). Диапазон — «21–40 из 340», формат и слово «из» — по локали.",
+  "Длинный текст и языки: своего текста, кроме `range`, нет; номера и диапазон — одна строка, не усекаются (03.12); ширина ряда — по числам, больше 4 цифр — сокращение ряда через «…».",
+  "RTL: порядок зеркалится, стрелки отражаются, цифры — нет.",
+  "Текст 200 %: те же правила — номера и диапазон одна строка, не усекаются; высота плашки не меняется."
+ ],
+ "events": [
+  "`change` (номер страницы) — по нажатию на номер или стрелку."
+ ],
+ "behavior": {
+  "items": [
+   "Hover / Pressed — у Pagination item и стрелок.",
+   "Хаптик: `haptic/selection` при смене страницы (App)."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`nav` с `aria-label` «Пагинация»; текущая — `aria-current=\"page\"`; стрелки — «Предыдущая страница» / «Следующая страница».",
+  "Клавиатура: Tab по элементам, Enter / Space.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/4"
+   ],
+   "previous": [
+    "gap:space/6",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "r:radius/control",
+    "r:radius/sm",
+    "w:control/height/md",
+    "w:control/height/sm"
+   ],
+   "Pagination item": [
+    "f:accent/subtle",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "minw:control/height/md",
+    "minw:control/height/sm",
+    "p:space/8",
+    "r:radius/control",
+    "r:radius/sm"
+   ],
+   "ellipsis": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "lineHeight:type/label/md/line-height",
+    "w:size/media/md",
+    "w:size/media/sm"
+   ],
+   "next": [
+    "gap:space/6",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "r:radius/control",
+    "r:radius/sm",
+    "w:control/height/md",
+    "w:control/height/sm"
+   ],
+   "range": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height",
+    "p:space/8"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "control/height/md",
+   "control/height/sm",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/control",
+   "radius/sm",
+   "size/media/md",
+   "size/media/sm",
+   "space/4",
+   "space/6",
+   "space/8",
+   "text/secondary",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Icon button",
+    "count": 8
+   },
+   {
+    "name": "Pagination item",
+    "count": 12
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Pagination — борда · шаблон v3",
+   "id": "2896:32197",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1036,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Pages —",
+   "Prev/next —",
+   "A11y:",
+   "Хаптик:",
+   "Правила:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "Pagination",
+  "vue": "DsPagination",
+  "flutter": "DsPagination",
+  "service": false,
+  "props": [
+   "`type`: pages | compact",
+   "`size`: s | m"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "148:10702"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Pagination",
+   "readme": false
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; длинный текст и языки — подменой подписей вложенных Pagination item; правки высоты Compact и ширины Pagination item 13.11 стендом не перепроверены; код — HTML/CSS",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; длинный текст и языки — подменой подписей вложенных Pagination item; правки высоты Compact и ширины Pagination item 13.11 стендом не перепроверены; код — HTML/CSS"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Legacy нет: в legacy и продуктах не найдена, нарисована в стиле 2.0 → Type Pages | Compact, Size S | M; Pagination item — Selected Off | On × State Default | Hover | Pressed | Disabled. Опоры в проде нет: таблицы листаются «Показать ещё» (`docs/migration/prod-refs-2026-11-14.md`)."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Стрелки Disabled на первой / последней странице в вариантах не показаны.",
+  "Нет свойств для текущей страницы и числа страниц — на решение."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "claude-ds/status.json"
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/vsdsgn/emcd-design-tokens/docs/contracts/schema.json",
+ "title": "EMCD DS 2.0 — контракт компонента",
+ "description": "Один файл на набор Figma (docs/contracts/<id>.json). Собирает scripts/contract-build.mjs из источников (scripts/contract-json.mjs); из него — docs/components/<id>.md, дерево агентов, сверка «Когда» (Figma, README Claude DS), docs/api.md. Разделы — docs/component-contract.md (15 разделов). Неизвестное — null или status \"unknown\", не пропуск. Валидатор — scripts/contract-schema.mjs (npm run contracts:check).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["$schema", "schemaVersion", "id", "name", "version", "revised", "kind", "identity", "intent", "anatomy", "states", "properties", "slots", "content", "events", "behavior", "a11y", "tokens", "dependencies", "platforms", "figma", "code", "implementations", "acceptance", "tests", "migration", "todo", "sources"],
+ "properties": {
+  "$schema": { "const": "./schema.json" },
+  "schemaVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+  "id": { "description": "Стабильный id = имя набора в kebab-case без « · deprecated» и «_»; совпадает с docs/components/<id>.md.", "type": "string", "pattern": "^[\\p{Ll}\\p{N}]+(-[\\p{Ll}\\p{N}]+)*$" },
+  "name": { "description": "Имя компонента (без « · deprecated»).", "type": "string", "minLength": 1 },
+  "version": { "description": "Хеш содержимого (sha256, 12 знаков) без version / revised: меняется тогда и только тогда, когда меняется контракт.", "type": "string", "pattern": "^[0-9a-f]{12}$" },
+  "revised": { "description": "Дата снимка манифеста Figma.", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+  "kind": { "description": "full — beta / stable / service с рукописной частью; draft — заготовка; deprecated / template / platform — только паспорт (md не пишется).", "enum": ["full", "draft", "deprecated", "template", "platform"] },
+  "identity": {
+   "type": "object", "additionalProperties": false,
+   "required": ["name", "figmaName", "figmaId", "figmaType", "status", "level", "page", "pageId", "platforms", "platformsText", "notes"],
+   "properties": {
+    "name": { "type": "string" }, "figmaName": { "type": "string" }, "figmaId": { "$ref": "#/$defs/nodeId" },
+    "figmaType": { "enum": ["component-set", "component"] },
+    "status": { "description": "Статус дизайна (Status: в описании набора Figma).", "enum": ["draft", "beta", "stable", "deprecated", "service", "template"] },
+    "level": { "enum": ["atom", "molecule", "organism", "widget", "platform", "unknown"] },
+    "page": { "type": "string" }, "pageId": { "$ref": "#/$defs/nodeId" },
+    "platforms": { "type": "array", "minItems": 1, "items": { "enum": ["Web", "Mobile web", "iOS", "Android"] } },
+    "platformsText": { "description": "Платформы свободным текстом, когда их не выразить списком (Tooltip arrow — «по родителю»).", "type": ["string", "null"] },
+    "notes": { "$ref": "#/$defs/lines" }
+   }
+  },
+  "intent": {
+   "description": "Назначение и правила: когда / когда нет, выбор варианта, запреты, ограничения и вписывание.",
+   "type": "object", "additionalProperties": false,
+   "required": ["purpose", "when", "whenNot", "choice", "never", "limits"],
+   "properties": {
+    "purpose": { "type": ["string", "null"] },
+    "when": { "description": "= строка «Когда использовать:» описания Figma, блок 01 борды и README Claude DS (when-check).", "type": ["string", "null"] },
+    "whenNot": { "type": ["string", "null"] },
+    "choice": { "description": "Правило выбора варианта (ось → когда).", "$ref": "#/$defs/lines" },
+    "never": { "type": ["string", "null"] },
+    "limits": {
+     "type": "object", "additionalProperties": false, "required": ["figma", "text"],
+     "properties": {
+      "figma": { "description": "min / max корня из Figma (minw=…, maxw=…).", "$ref": "#/$defs/lines" },
+      "text": { "description": "Строки правил о пределах, усечении и вписывании (выборка из content / behavior / choice).", "$ref": "#/$defs/lines" }
+     }
+    }
+   }
+  },
+  "anatomy": {
+   "type": "object", "additionalProperties": false, "required": ["parts", "nested", "serviceLayers"],
+   "properties": {
+    "parts": { "$ref": "#/$defs/lines" },
+    "nested": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "serviceLayers": { "type": "object", "additionalProperties": false, "required": ["ring", "hitWeb", "hitApp", "safe"],
+     "properties": { "ring": { "type": "integer" }, "hitWeb": { "type": "integer" }, "hitApp": { "type": "integer" }, "safe": { "type": "integer" } } }
+   }
+  },
+  "states": {
+   "type": "object", "additionalProperties": false, "required": ["group", "items", "axis", "combinations"],
+   "properties": {
+    "group": { "description": "Группа модели состояний docs/components.md.", "type": ["string", "null"] },
+    "items": { "$ref": "#/$defs/lines" },
+    "axis": { "description": "Значения оси State в порядке Figma.", "type": ["array", "null"], "items": { "type": "string" } },
+    "combinations": { "$ref": "#/$defs/combinations" }
+   }
+  },
+  "properties": {
+   "description": "API дизайна: оси вариантов и свойства компонента Figma с умолчаниями.",
+   "type": "object", "additionalProperties": false, "required": ["axes", "variants", "full", "props", "notes"],
+   "properties": {
+    "axes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "values", "default", "figmaDefault"],
+     "properties": { "name": { "type": "string" }, "values": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+      "default": { "description": "Умолчание контракта (contract-data defaults) или Figma.", "type": ["string", "null"] },
+      "figmaDefault": { "description": "defaultVariant набора (первый вариант в Figma).", "type": ["string", "null"] } } } },
+    "variants": { "type": "integer", "minimum": 1 }, "full": { "type": "integer", "minimum": 1 },
+    "props": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "type", "default", "boundIn", "service", "partialReason"],
+     "properties": { "name": { "type": "string" }, "type": { "enum": ["boolean", "text", "instance-swap", "slot", "variant"] },
+      "default": { "type": ["string", "boolean", "null"] }, "boundIn": { "type": "integer", "minimum": 0 }, "service": { "type": "boolean" },
+      "partialReason": { "type": ["string", "null"] } } } },
+    "notes": { "$ref": "#/$defs/lines" }
+   }
+  },
+  "slots": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "type"], "properties": { "name": { "type": "string" }, "type": { "enum": ["slot", "instance-swap"] } } } },
+  "content": { "description": "Содержимое и слоты: правила текста, длинный текст, локали.", "$ref": "#/$defs/lines" },
+  "events": { "$ref": "#/$defs/lines" },
+  "behavior": { "type": "object", "additionalProperties": false, "required": ["items", "motion"],
+   "properties": { "items": { "$ref": "#/$defs/lines" }, "motion": { "description": "Строки behavior про движение (motion/*, reduced motion).", "$ref": "#/$defs/lines" } } },
+  "a11y": { "$ref": "#/$defs/lines" },
+  "tokens": {
+   "type": "object", "additionalProperties": false, "required": ["layers", "all", "minmax", "rawCount", "raw"],
+   "properties": {
+    "layers": { "description": "Слой → [\"свойство:токен\"]; свойство: f заливка, s обводка, sw толщина, r радиус, p отступы, gap, h, w, minw, o, visible, effects, fontFamily / fontSize / fontWeight / lineHeight.", "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9]+:.+" } } },
+    "all": { "type": "array", "items": { "type": "string" } },
+    "minmax": { "$ref": "#/$defs/lines" },
+    "rawCount": { "type": "integer", "minimum": 0 },
+    "raw": { "$ref": "#/$defs/lines" }
+   }
+  },
+  "dependencies": {
+   "type": "object", "additionalProperties": false, "required": ["nested", "base", "usedBy"],
+   "properties": {
+    "nested": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "count"], "properties": { "name": { "type": "string" }, "count": { "type": "integer" } } } },
+    "base": { "type": ["object", "null"], "additionalProperties": false, "required": ["name", "date", "doc", "props"],
+     "properties": { "name": { "type": "string" }, "date": { "type": "string" }, "doc": { "type": "string" }, "props": { "type": ["string", "null"] } } },
+    "usedBy": { "description": "Наборы, которые вкладывают этот (обратная зависимость по манифесту).", "type": "array", "items": { "type": "string" } }
+   }
+  },
+  "platforms": { "description": "Адаптация и платформенные различия.", "type": "object", "additionalProperties": false, "required": ["notes"], "properties": { "notes": { "$ref": "#/$defs/lines" } } },
+  "figma": {
+   "type": "object", "additionalProperties": false, "required": ["board", "descriptionLength", "descriptionHeads", "whenSync", "notes"],
+   "properties": {
+    "board": { "type": ["object", "null"], "additionalProperties": false, "required": ["name", "id", "sections"], "properties": { "name": { "type": "string" }, "id": { "$ref": "#/$defs/nodeId" }, "sections": { "type": "array", "items": { "type": "string" } } } },
+    "descriptionLength": { "type": "integer" }, "descriptionHeads": { "type": "array", "items": { "type": "string" } },
+    "whenSync": { "description": "Есть ли набор и его борда в снимке docs/when-figma.json (совпадение текста судит when-check).", "type": "object", "additionalProperties": false, "required": ["snapshot", "description", "board"],
+     "properties": { "snapshot": { "type": ["string", "null"] }, "description": { "type": "boolean" }, "board": { "type": "boolean" } } },
+    "notes": { "$ref": "#/$defs/lines" }
+   }
+  },
+  "code": {
+   "description": "Ожидаемый API кода (раздел 13). null — у платформы / шаблона / deprecated без контракта.",
+   "type": ["object", "null"], "additionalProperties": false, "required": ["inRepo", "react", "vue", "flutter", "service", "props", "propsSource", "states", "notes"],
+   "properties": {
+    "inRepo": { "type": "boolean" }, "react": { "type": "string" }, "vue": { "type": "string" }, "flutter": { "type": "string" }, "service": { "type": "boolean" },
+    "props": { "$ref": "#/$defs/lines" }, "propsSource": { "enum": ["code", "figma-naming-rules"] },
+    "states": { "type": ["object", "null"], "additionalProperties": false, "required": ["values", "platform", "inner", "props", "note"],
+     "properties": { "values": { "type": "array", "items": { "type": "string" } }, "platform": { "type": "array", "items": { "type": "string" } }, "inner": { "type": "array", "items": { "type": "string" } }, "props": { "type": "array", "items": { "type": "string" } }, "note": { "type": ["string", "null"] } } },
+    "notes": { "$ref": "#/$defs/lines" }
+   }
+  },
+  "implementations": {
+   "description": "Статус дизайна и каждой реализации. unknown — данных нет (не «есть»).",
+   "type": "object", "additionalProperties": false, "required": ["figma", "react", "vue", "claudeDs", "dspVue", "flutter"],
+   "properties": {
+    "figma": { "type": "object", "additionalProperties": false, "required": ["status", "id"], "properties": { "status": { "type": "string" }, "id": { "$ref": "#/$defs/nodeId" } } },
+    "react": { "$ref": "#/$defs/impl" }, "vue": { "$ref": "#/$defs/impl" }, "claudeDs": { "$ref": "#/$defs/impl" }, "dspVue": { "$ref": "#/$defs/impl" }, "flutter": { "$ref": "#/$defs/impl" }
+   }
+  },
+  "acceptance": {
+   "description": "Тесты и критерии «Готово» (docs/component-contract.md §14).",
+   "type": "object", "additionalProperties": false, "required": ["date", "audit", "variablesCheck", "auditParity", "notChecked", "findings", "done"],
+   "properties": {
+    "date": { "type": "string" }, "audit": { "type": ["string", "null"] }, "variablesCheck": { "type": ["string", "null"] }, "auditParity": { "type": ["string", "null"] }, "notChecked": { "type": ["string", "null"] },
+    "findings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["code", "text"], "properties": { "code": { "type": "string" }, "text": { "type": "string" } } } },
+    "done": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "status", "evidence"],
+     "properties": { "id": { "type": "string" }, "status": { "enum": ["pass", "issues", "partial", "not-run", "unknown", "known", "available", "no-code", "checked-by-when-check", "not-captured", "no-contract-text"] }, "evidence": { "type": ["string", "null"] } } } }
+   }
+  },
+  "tests": { "type": "object", "additionalProperties": false, "required": ["commands"], "properties": { "commands": { "type": "array", "items": { "type": "string" } } } },
+  "migration": {
+   "type": "object", "additionalProperties": false, "required": ["notes", "legacy", "nextMajor", "deprecated", "merged"],
+   "properties": {
+    "notes": { "$ref": "#/$defs/lines" },
+    "legacy": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["source", "set", "status", "origin"], "properties": { "source": { "type": "string" }, "set": { "type": "string" }, "status": { "type": "string" }, "origin": { "type": ["string", "null"] } } } },
+    "legacyText": { "type": ["string", "null"] },
+    "nextMajor": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "title", "axes"], "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "axes": { "type": "array", "items": { "type": "string" } } } } },
+    "deprecated": { "type": ["string", "null"] }, "merged": { "type": ["string", "null"] }
+   }
+  },
+  "todo": { "$ref": "#/$defs/lines" },
+  "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+ },
+ "$defs": {
+  "nodeId": { "type": "string", "pattern": "^\\d+:\\d+$" },
+  "lines": { "type": "array", "items": { "type": "string" } },
+  "impl": {
+   "type": "object", "required": ["status"],
+   "properties": {
+    "status": { "enum": ["implemented", "absent", "unknown", "not-applicable", "draft", "beta", "stable", "deprecated"] },
+    "name": { "type": "string" }, "file": { "type": "string" }, "folder": { "type": "string" }, "readme": { "type": "boolean" }, "source": { "type": "string" }, "note": { "type": "string" },
+    "props": { "type": ["array", "null"], "items": { "type": "string" } }
+   },
+   "additionalProperties": false
+  },
+  "combinations": {
+   "description": "Допустимые сочетания осей. Полная матрица — allowed \"all\". Разреженная — явный список allowed и forbidden (снимок Figma), forbiddenPairs — пары значений двух осей, которые вместе не встречаются; forbiddenOther — запрещённое, не объяснённое парами. null — данных нет (ошибка contracts:check).",
+   "type": "object", "additionalProperties": false, "required": ["complete", "variants", "full", "allowed", "forbidden", "forbiddenPairs", "source"],
+   "properties": {
+    "complete": { "type": "boolean" }, "variants": { "type": "integer" }, "full": { "type": "integer" },
+    "allowed": { "oneOf": [{ "const": "all" }, { "type": "array", "items": { "type": "string" } }, { "type": "null" }] },
+    "forbidden": { "type": ["array", "null"], "items": { "type": "string" } },
+    "forbiddenPairs": { "type": ["array", "null"], "items": { "type": "object", "additionalProperties": { "type": "string" } } },
+    "forbiddenOther": { "type": "array", "items": { "type": "string" } },
+    "source": { "type": "string" }
+   }
+  }
+ }
+}

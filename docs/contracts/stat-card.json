@@ -1,0 +1,728 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "stat-card",
+ "name": "Stat card",
+ "version": "b99304ce967b",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Stat card",
+  "figmaName": "Stat card",
+  "figmaId": "60:57",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Stat card",
+  "pageId": "367:1131",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Один показатель с подписью: хешрейт, баланс, начислено за 24 ч, активные воркеры. Основа дашборда.",
+  "when": "одно ключевое число с подписью и динамикой (хешрейт, доход).",
+  "whenNot": "несколько чисел для сравнения — таблица из Table row (Web) или строки List item (Compact).",
+  "choice": [
+   "Загрузка (19.11): тон до данных неизвестен — Tone=Neutral, State=Skeleton",
+   "Align (19.11): Start — по умолчанию (дашборд-сводки, ряд метрик); Center — плитки-счётчики статусов воркеров (Web и мобильный дашборд, как в продукте): подпись, число и дельта по центру; у Center боковые поля `space/4` — три плитки в ряд на 375, подпись одна строка «…».",
+   "Link (18.11): Icon button XS со стрелкой в правом нижнем углу — плитка ведёт в список (статусы воркеров); Danger — Secondary Danger, остальные — Tertiary",
+   "State: Default — данные есть; Skeleton — данные грузятся дольше 1 с.",
+   "Label — что и за какой период; Value — крупное число (M — Display/MD, S — Heading/LG; 07.12, E-172 — было «Heading/XL»); Unit — отдельным текстом рядом с числом.",
+   "Delta: On — есть сравнение с прошлым периодом: Badge S (Success — рост, Danger — падение, Neutral — без изменений) + Delta caption («к вчера»); Off — сравнения нет.",
+   "Info: по умолчанию Off (ⓘ — исключение, правило 04.12, docs/BUILD-RULES.md); On — только когда метрику без определения не понять (расчёт, комиссия, схема начислений): тултип с определением. В коде info пока true — NM-16 (docs/migration/next-major.md).",
+   "Show footer: On — в слот Footer ставится спарклайн / мини-график или ссылка; по умолчанию Off.",
+   "Ambient light: On — только у одной герой-карточки на экран (Expressive); в Base пятно прозрачное.",
+   "В ряду карточки одной высоты.",
+   "Tone (17.11): Neutral — по умолчанию; Danger / Warning / Success — плитки статусной сводки (Отключённые / Нестабильные / Активные): подложка `status/*/subtle`, значение `text/*`. Не для украшения.",
+   "Size (04.12): M — по умолчанию (подпись `type/label/lg` 16, значение Display/MD 28, min `size/field/min` 160); S — плитки в ряд из 3 на Compact (подпись Label/SM 12, значение Heading/LG 20, единица Body/SM, min `size/field/multi-min` 96). На Web — M."
+  ],
+  "never": "несколько чисел в одной карточке; анимация счётчика; больше одной карточки с Ambient light на экран.",
+  "limits": {
+   "figma": [
+    "minw=160 size/field/min",
+    "minw=96 size/field/multi-min"
+   ],
+   "text": [
+    "Длинный текст: Label — одна строка, многоточие (03.12); min ширины — `size/field/min` (160; 04.12, было `size/card/min` 280: плитки статусов в колонке Web 160); Value — одна строка ≤ 240, Unit — ≤ 64, обе с многоточием, единица стоит рядом с числом; Delta caption — одна строка ≤ 160 с многоточием.",
+    "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: Label одна строка «…», Value ≤ 240.",
+    "Текст 200 %: те же пределы — Label одна строка «…», Value ≤ 240 и Unit ≤ 64 одна строка, Delta caption ≤ 160, «…»; полный текст — Tooltip (иконка Info); иконка Info размер не меняет."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: Tone=Neutral — `surface/next` (на уровень выше подложки, 15.11), обводка `border/subtle` (`border/width/default`); Danger / Warning / Success — `status/*/subtle` без обводки, значение `text/*`; `radius/container`, отступ `card/padding`, зазор `space/8` (min-width `size/field/min` 160 — 04.12; плитки статусов дашборда 160 в колонке Web).",
+   "`label row` (зазор `space/4`): `label` (M `type/label/lg`, S `type/label/sm`; `text/secondary`) + иконка Info.",
+   "`value row` (зазор `space/6`): `value` (M `type/display/md`, S `type/heading/lg`; `font-weight/bold`, `font/family/display`, `text/primary`; по содержимому, max-width 240 — вмещает сумму с 8 знаками и тикером) + `unit` (M `type/body/md`, S `type/body/sm`; `text/secondary`; max-width 64) — единица сразу за числом.",
+   "`delta row` (зазор `space/6`, max-width 248): Badge S + `delta caption` (`type/body/sm`, `text/tertiary`; max-width 160).",
+   "Слот `Footer`; `ambient light` — `light/ambient/color` + `light/ambient/blur`.",
+   "Skeleton — три вложенных Skeleton (`skeleton/base`, `radius/inner`) в строках высотой строки текста."
+  ],
+  "nested": {
+   "(icons)": 16,
+   "Badge": 16,
+   "Icon button": 16,
+   "Skeleton": 12
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; Skeleton — загрузка",
+  "items": [
+   "Default — подпись, число, единица, дельта.",
+   "Skeleton — три полосы на месте подписи, числа и дельты; высота как у Default того же Size и Align (M 120 / Center 140, S 104 / Center 124; E-150), без прыжка при загрузке."
+  ],
+  "axis": [
+   "Default",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 20,
+   "full": 32,
+   "allowed": [
+    "State=Default, Tone=Danger, Align=Center, Size=M",
+    "State=Default, Tone=Danger, Align=Center, Size=S",
+    "State=Default, Tone=Danger, Align=Start, Size=M",
+    "State=Default, Tone=Danger, Align=Start, Size=S",
+    "State=Default, Tone=Neutral, Align=Center, Size=M",
+    "State=Default, Tone=Neutral, Align=Center, Size=S",
+    "State=Default, Tone=Neutral, Align=Start, Size=M",
+    "State=Default, Tone=Neutral, Align=Start, Size=S",
+    "State=Default, Tone=Success, Align=Center, Size=M",
+    "State=Default, Tone=Success, Align=Center, Size=S",
+    "State=Default, Tone=Success, Align=Start, Size=M",
+    "State=Default, Tone=Success, Align=Start, Size=S",
+    "State=Default, Tone=Warning, Align=Center, Size=M",
+    "State=Default, Tone=Warning, Align=Center, Size=S",
+    "State=Default, Tone=Warning, Align=Start, Size=M",
+    "State=Default, Tone=Warning, Align=Start, Size=S",
+    "State=Skeleton, Tone=Neutral, Align=Center, Size=M",
+    "State=Skeleton, Tone=Neutral, Align=Center, Size=S",
+    "State=Skeleton, Tone=Neutral, Align=Start, Size=M",
+    "State=Skeleton, Tone=Neutral, Align=Start, Size=S"
+   ],
+   "forbidden": [
+    "State=Skeleton, Tone=Danger, Align=Start, Size=S",
+    "State=Skeleton, Tone=Danger, Align=Start, Size=M",
+    "State=Skeleton, Tone=Danger, Align=Center, Size=S",
+    "State=Skeleton, Tone=Danger, Align=Center, Size=M",
+    "State=Skeleton, Tone=Warning, Align=Start, Size=S",
+    "State=Skeleton, Tone=Warning, Align=Start, Size=M",
+    "State=Skeleton, Tone=Warning, Align=Center, Size=S",
+    "State=Skeleton, Tone=Warning, Align=Center, Size=M",
+    "State=Skeleton, Tone=Success, Align=Start, Size=S",
+    "State=Skeleton, Tone=Success, Align=Start, Size=M",
+    "State=Skeleton, Tone=Success, Align=Center, Size=S",
+    "State=Skeleton, Tone=Success, Align=Center, Size=M"
+   ],
+   "forbiddenPairs": [
+    {
+     "State": "Skeleton",
+     "Tone": "Danger"
+    },
+    {
+     "State": "Skeleton",
+     "Tone": "Warning"
+    },
+    {
+     "State": "Skeleton",
+     "Tone": "Success"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Neutral",
+     "Danger",
+     "Warning",
+     "Success"
+    ],
+    "default": "Neutral",
+    "figmaDefault": "Neutral"
+   },
+   {
+    "name": "Align",
+    "values": [
+     "Start",
+     "Center"
+    ],
+    "default": "Start",
+    "figmaDefault": "Start"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   }
+  ],
+  "variants": 20,
+  "full": 32,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Хешрейт · 24 ч",
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "124.5",
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Unit",
+    "type": "text",
+    "default": "TH/s",
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Info",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Delta",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Delta caption",
+    "type": "text",
+    "default": "к вчера",
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show footer",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Footer",
+    "type": "slot",
+    "default": null,
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Ambient light",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 20,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Link",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 16,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Label, Value, Unit, Info, Delta, Delta caption, Show footer, Footer привязаны только к Default; Ambient light — к обоим вариантам."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Footer",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Длинный текст: Label — одна строка, многоточие (03.12); min ширины — `size/field/min` (160; 04.12, было `size/card/min` 280: плитки статусов в колонке Web 160); Value — одна строка ≤ 240, Unit — ≤ 64, обе с многоточием, единица стоит рядом с числом; Delta caption — одна строка ≤ 160 с многоточием.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: Label одна строка «…», Value ≤ 240.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Числа, знак дельты и единицы не зеркалятся.",
+  "Текст 200 %: те же пределы — Label одна строка «…», Value ≤ 240 и Unit ≤ 64 одна строка, Delta caption ≤ 160, «…»; полный текст — Tooltip (иконка Info); иконка Info размер не меняет."
+ ],
+ "events": [
+  "Нет у карточки. Info — открывает тултип с определением метрики; ссылка в Footer — свой `click`."
+ ],
+ "behavior": {
+  "items": [
+   "Смена числа — без анимации счётчика (точность важнее).",
+   "Skeleton → Default — fade 200 мс; Skeleton показывается, если данные грузятся дольше 1 с."
+  ],
+  "motion": [
+   "Смена числа — без анимации счётчика (точность важнее)."
+  ]
+ },
+ "a11y": [
+  "Карточка — группа с именем Label.",
+  "Дельта читается словами: «рост на 2,4 % к вчера»."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:status/danger/subtle",
+    "f:status/success/subtle",
+    "f:status/warning/subtle",
+    "f:surface/next",
+    "gap:space/8",
+    "minw:size/field/min",
+    "minw:size/field/multi-min",
+    "p:space/32",
+    "p:space/4",
+    "p:surface/padding/md",
+    "r:radius/container",
+    "s:border/subtle",
+    "s:status/danger/subtle",
+    "s:status/success/subtle",
+    "s:status/warning/subtle",
+    "sw:border/width/default"
+   ],
+   "ambient light": [
+    "effects:light/ambient/blur",
+    "f:light/ambient/color"
+   ],
+   "label row": [
+    "gap:space/4"
+   ],
+   "label": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "info": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "value row": [
+    "gap:space/6"
+   ],
+   "value": [
+    "f:text/danger",
+    "f:text/primary",
+    "f:text/success",
+    "f:text/warning",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/display/md/line-height",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "unit": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "delta row": [
+    "gap:space/6"
+   ],
+   "Badge": [
+    "f:status/success/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/xs",
+    "r:radius/control-xs"
+   ],
+   "delta caption": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "link": [
+    "f:action/secondary/default",
+    "gap:space/6",
+    "h:control/height/xs",
+    "r:radius/control-xs",
+    "w:control/height/xs"
+   ],
+   "Skeleton": [
+    "f:skeleton/base",
+    "r:radius/inner"
+   ]
+  },
+  "all": [
+   "action/secondary/default",
+   "border/subtle",
+   "border/width/default",
+   "control/height/xs",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/sm",
+   "light/ambient/blur",
+   "light/ambient/color",
+   "radius/container",
+   "radius/control-xs",
+   "radius/inner",
+   "size/badge-height/sm",
+   "size/badge/max",
+   "size/field/min",
+   "size/field/multi-min",
+   "skeleton/base",
+   "space/32",
+   "space/4",
+   "space/6",
+   "space/8",
+   "space/xs",
+   "status/danger/subtle",
+   "status/success/subtle",
+   "status/warning/subtle",
+   "surface/next",
+   "surface/padding/md",
+   "text/danger",
+   "text/primary",
+   "text/secondary",
+   "text/success",
+   "text/tertiary",
+   "text/warning",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/display/md/line-height",
+   "type/display/md/size",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=160 size/field/min",
+   "minw=96 size/field/multi-min"
+  ],
+  "rawCount": 20,
+  "raw": [
+   "(root):w=280",
+   "(root):w=160"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 16
+   },
+   {
+    "name": "Badge",
+    "count": 16
+   },
+   {
+    "name": "Icon button",
+    "count": 16
+   },
+   {
+    "name": "Skeleton",
+    "count": 12
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Status summary"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Stat card — борда · шаблон v3",
+   "id": "3241:1554",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 2593,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Stat card:",
+   "Правила:",
+   "Длинный текст:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Expressive:",
+   "Поиск:",
+   "Legacy:",
+   "Motion:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "StatCard",
+  "vue": "DsStatCard",
+  "flutter": "DsStatCard",
+  "service": false,
+  "props": [
+   "`tone`: neutral | danger | warning | success",
+   "`align`: start | center",
+   "`size`: s | m",
+   "`label`: string или слот",
+   "`value`: string или слот",
+   "`unit`: string или слот",
+   "`info`: boolean = false",
+   "`delta`: boolean = true",
+   "`deltaCaption`: string или слот",
+   "`showFooter`: boolean = false",
+   "`footer`: string или слот",
+   "`ambientLight`: boolean = false",
+   "`link`: boolean = false",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Skeleton"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "60:57"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "StatCard",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "tone",
+    "align",
+    "size",
+    "label",
+    "value",
+    "unit",
+    "info",
+    "infoText",
+    "delta",
+    "deltaValue",
+    "deltaTone",
+    "deltaCaption",
+    "showFooter",
+    "footer",
+    "link",
+    "linkLabel",
+    "onLink",
+    "ambientLight",
+    "skeleton"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsStatCard",
+   "file": "packages/vue/src/DsStatCard.vue",
+   "props": [
+    "tone",
+    "align",
+    "size",
+    "label",
+    "value",
+    "unit",
+    "info",
+    "infoText",
+    "delta",
+    "deltaValue",
+    "deltaTone",
+    "deltaCaption",
+    "showFooter",
+    "link",
+    "linkLabel",
+    "ambientLight",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/StatCard",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (value 240, unit 64, delta caption 160) и maxWidth 248 у delta row",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; Ambient light в Base не виден — проверять в Expressive; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (value 240, unit 64, delta caption 160) и maxWidth 248 у delta row"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; Ambient light в Base не виден — проверять в Expressive; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `stat card` (widget Graph) → Stat card (Label, Value, Unit, Delta, Footer); DS App — нет. Опора — карточки дашборда Mining (Web App / App). Нужен скрин прода."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "widget Graph (bar widget | graphics | stat card | legends | tooltip)",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Chart tooltip / Chart gauge Value; Chart card, Stat card — собран заново · вид сверен 01.12; bar widget type=horizont → Stacked bar widget (1:1 из legacy, 01.12)"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-16",
+    "title": "ⓘ по умолчанию Off (правило 04.12): StatCard info, AccountWidget / ProfileBlock showInfo — false (Figma Info / Show info = Off); Input amount и Slider — в коде ⓘ только при переданном info, без изменений",
+    "axes": [
+     "Info"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

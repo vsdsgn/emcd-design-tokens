@@ -1,0 +1,626 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "toast",
+ "name": "Toast",
+ "version": "902f99e4418c",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Toast",
+  "figmaName": "Toast",
+  "figmaId": "1576:2",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Toast",
+  "pageId": "364:1389",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Панель на базе `_Overlay surface` (замена на месте 13.11): фон, радиус и тень — нераскрытый экземпляр `_Overlay surface` (слой `overlay surface`, Kind=Toast). Snack — отдельный набор, в парковке: в проде — Toast Card / Informer (`docs/migration/prod-refs-2026-11-14.md`)."
+  ]
+ },
+ "intent": {
+  "purpose": "Краткое всплывающее сообщение поверх страницы — отклик на действие («Настройки сохранены», «Вывод создан»). Исчезает само.",
+  "when": "подтверждение действия, результат фоновой операции.",
+  "whenNot": "сообщение, которое должно остаться на странице, — Suggest; блокирующий вопрос — Modal; событие без участия пользователя в ленте — Notification.",
+  "choice": [
+   "Layout: Card — Web (справа сверху): карточка, иконка статуса, заголовок, необязательные описание и кнопки; Informer — только нативное App (сверху, полоса начинается от верха экрана вместе со статус-баром; в макетах стоит в потоке и сдвигает контент вниз, а не накладывается на него — при двух строках заголовка контент не перекрывается): цветная полоса на всю ширину, заголовок и крестик. Web Desktop и Web Mobile — Card (Mobile: сверху по ширине экрана с полями 16).",
+   "Tone: Success — выполнено; Info — справка о фоновой операции (цвет бренда — Info = Accent, 2026-11-16); Warning — выполнено с оговоркой; Danger — не выполнено; Neutral — без оценки, у Card без иконки (отличие от Info; 2026-11-16). У Card тон несёт иконка, у Informer — заливка полосы (`status/*/solid`, Neutral — `surface/inverse`).",
+   "Show description, Actions, Icon, Timer — только Card (привязаны в 5 вариантах из 10; Icon — в 4: у Neutral иконки нет). Timer — оставшееся время автоскрытия (Circle timer у крестика).",
+   "Safe area — только Informer: полоса под статус-баром (`os/safe-area/top`).",
+   "Snack (22.11; с 2026-11-26 — нейтральная подложка как у Card) — действие «в моменте» (скопировать, удалить, изменить, отменить), у нижнего края над Tab bar / Action bar: плашка 343, одна строка, линейная иконка цвета тона, необязательное действие (Button Link «Отменить»), без крестика и описания. Не для отклика об ошибке или успехе — это Card / Informer. Свойства: Title, Icon, Actions.",
+   "Close — по умолчанию вкл."
+  ],
+  "never": "Informer на Web и Web Mobile; Snack как сообщение об ошибке или успехе; Snack с крестиком или в две строки; больше 3 Toast одновременно; Toast вместо сообщения, которое должно остаться на странице.",
+  "limits": {
+   "figma": [
+    "minw=280 size/toast/min",
+    "maxw=400 size/toast/max"
+   ],
+   "text": [
+    "Title — короткий итог действия («Вывод создан»); Description — что дальше. У Card заголовок — одна строка, описание — до 2 строк (`maxLines` 2), дальше «…» (03.12); длиннее — это текст для страницы.",
+    "Языки (Card): de, ar, hi, th, ja, kk — заголовок одна строка, описание до 2 строк, дальше «…».",
+    "Web — справа сверху, App — сверху под статус-баром; стек до 3, новые сверху, зазор 8."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: зазор `space/12`, отступы `space/12` / `space/16` / `space/20` / `space/48`, радиус `radius/control`, min-ширина `size/toast/min` (280), ширина 400 (Card) / 375 (Informer) числом.",
+   "`overlay surface` — экземпляр `_Overlay surface` (Kind=Toast): Card — `surface/raised`, обводка `border/subtle`, тени `shadow/key` + `shadow/ambient`; Informer — Success / Danger `action/success|danger/default` (белый текст ≥ 4.5, 24.11), Info / Warning `status/*/solid`, Neutral `surface/inverse`.",
+   "Card: иконка `media/status/*` → `content` (`title` — `type/label/lg`, `text/primary`; `description` — `type/label/md`, `text/secondary`) → `actions` (вложенные Button, `control/height/sm`); `timer` (Circle timer, `icon/size/sm`) и `close` (Icon button, `control/height/sm`).",
+   "Snack: корень `surface/raised`, обводка `border/subtle` (`border/width/default`, 26.11) и тень как у Card (`shadow/key` + `shadow/ambient`), отступы `space/12` / `space/16`, `radius/control`; `icon` 20 (Neutral — `icon/secondary`, остальные — `status/*/solid`) → `title` (`type/label/lg`, `text/primary`, одна строка) → `action` (Button Link M; с 27.11 цвет действия — `text/link`).",
+   "Informer: `safe area` (`os/safe-area/top`, статус-бар входит в полосу — над заголовком пусто до верха экрана) → `row`: `title` (`text/on-accent`; Warning — `text/on-warning`; Neutral — `text/inverse`) и `close`."
+  ],
+  "nested": {
+   "_Overlay surface": 10,
+   "media/status": 4,
+   "Button": 15,
+   "Icon button": 15,
+   "Progress circle": 5,
+   "(icons)": 5
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 5
+  }
+ },
+ "states": {
+  "group": "нет у самого Toast: неинтерактивен; крестик и кнопки — вложенные Icon button / Button со своими состояниями",
+  "items": [
+   "Оси State нет. Появление, пауза и автоскрытие — поведение, не варианты.",
+   "Tone у Card меняет иконку (Neutral — без иконки, 2026-11-16); у Informer — заливку полосы и цвет текста и крестика."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 15,
+   "full": 15,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Layout",
+    "values": [
+     "Card",
+     "Informer",
+     "Snack"
+    ],
+    "default": "Card",
+    "figmaDefault": "Card"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Info",
+     "Success",
+     "Warning",
+     "Danger",
+     "Neutral"
+    ],
+    "default": "Info",
+    "figmaDefault": "Danger"
+   }
+  ],
+  "variants": 15,
+  "full": 15,
+  "props": [
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Вывод создан",
+    "boundIn": 15,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show title",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "default": "Средства поступят в течение 30 минут. Статус — в истории выплат.",
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Actions",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Close",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 9,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show description",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Timer",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Safe area",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 5,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Title — короткий итог действия («Вывод создан»); Description — что дальше. У Card заголовок — одна строка, описание — до 2 строк (`maxLines` 2), дальше «…» (03.12); длиннее — это текст для страницы.",
+  "Informer — только заголовок, одна строка, «…»; при 200 % — те же пределы, высота полосы по строке (правка 13.11).",
+  "Языки (Card): de, ar, hi, th, ja, kk — заголовок одна строка, описание до 2 строк, дальше «…».",
+  "RTL: порядок зеркалится; стенд RTL не проверяет."
+ ],
+ "events": [
+  "Крестик (Close) — Toast закрывается.",
+  "Кнопка в `actions` (Actions) — действие по результату.",
+  "Автоскрытие по таймеру."
+ ],
+ "behavior": {
+  "items": [
+   "Web — справа сверху, App — сверху под статус-баром; стек до 3, новые сверху, зазор 8.",
+   "Автоскрытие: 5 с, с кнопкой — 8 с; Danger сам не закрывается (описание набора, 13.11). Пауза при наведении и фокусе.",
+   "Фокус не забирает."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`role=\"status\"` (polite); для ошибок — `role=\"alert\"`.",
+  "Крестик — кнопка с `aria-label` «Закрыть». Фокус не забирает.",
+  "Тон дублируется текстом и иконкой. Зоны нажатия и кольцо фокуса — у вложенных Button / Icon button."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:surface/raised",
+    "gap:space/12",
+    "maxw:size/toast/max",
+    "minw:size/toast/min",
+    "p:space/12",
+    "p:space/16",
+    "p:space/48",
+    "p:surface/padding/md",
+    "r:radius/control",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "overlay surface": [
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:status/danger/solid",
+    "f:status/info/solid",
+    "f:status/success/solid",
+    "f:status/warning/solid",
+    "f:surface/inverse",
+    "f:surface/raised",
+    "r:radius/control",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "content": [
+    "gap:space/10",
+    "p:space/2"
+   ],
+   "title": [
+    "f:text/inverse",
+    "f:text/on-accent",
+    "f:text/on-warning",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height"
+   ],
+   "description": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "actions": [
+    "gap:space/8",
+    "p:space/8"
+   ],
+   "Button": [
+    "f:action/tertiary/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/6",
+    "r:radius/sm",
+    "r:radius/xs",
+    "s:control/border/default",
+    "sw:border/width/default"
+   ],
+   "close": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/control-xs",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ],
+   "timer": [
+    "h:icon/size/sm",
+    "w:icon/size/sm"
+   ],
+   "safe area": [
+    "h:os/safe-area/top"
+   ],
+   "row": [
+    "gap:space/12",
+    "p:space/12",
+    "p:space/16"
+   ],
+   "icon": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "action": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ]
+  },
+  "all": [
+   "action/tertiary/default",
+   "border/subtle",
+   "border/width/default",
+   "control/border/default",
+   "control/height/sm",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/md",
+   "icon/size/sm",
+   "os/safe-area/top",
+   "radius/control",
+   "radius/control-xs",
+   "radius/sm",
+   "radius/xs",
+   "shadow/ambient",
+   "shadow/key",
+   "size/button/min",
+   "size/toast/max",
+   "size/toast/min",
+   "space/10",
+   "space/12",
+   "space/16",
+   "space/2",
+   "space/4",
+   "space/48",
+   "space/6",
+   "space/8",
+   "status/danger/solid",
+   "status/info/solid",
+   "status/success/solid",
+   "status/warning/solid",
+   "surface/inverse",
+   "surface/padding/md",
+   "surface/raised",
+   "text/inverse",
+   "text/on-accent",
+   "text/on-warning",
+   "text/primary",
+   "text/secondary",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=280 size/toast/min",
+   "maxw=400 size/toast/max"
+  ],
+  "rawCount": 15,
+  "raw": [
+   "(root):w=400",
+   "(root):w=375",
+   "(root):w=343"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Overlay surface",
+    "count": 10
+   },
+   {
+    "name": "media/status",
+    "count": 4
+   },
+   {
+    "name": "Button",
+    "count": 15
+   },
+   {
+    "name": "Icon button",
+    "count": 15
+   },
+   {
+    "name": "Progress circle",
+    "count": 5
+   },
+   {
+    "name": "icons",
+    "count": 5
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Card — Web Desktop и Web Mobile; Informer — только нативное App (iOS · Android); Snack — действия в моменте, App и Web Mobile. Высота `safe area` — `os/safe-area/top` (на Web 0).",
+   "Пауза автоскрытия по наведению — только с указателем (Web)."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Toast — борда · шаблон v3",
+   "id": "2895:14734",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 2620,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Layout:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:",
+   "Токены:",
+   "Поверхность —",
+   "Snack (26.",
+   "Informer (26."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Toast",
+  "vue": "DsToast",
+  "flutter": "DsToast",
+  "service": false,
+  "props": [
+   "`layout`: card | informer | snack",
+   "`tone`: info | success | warning | danger | neutral",
+   "`title`: string или слот",
+   "`showTitle`: boolean = true",
+   "`description`: string или слот",
+   "`actions`: boolean = false",
+   "`close`: boolean = true",
+   "`icon`: boolean = true",
+   "`showDescription`: boolean = true",
+   "`timer`: boolean = false",
+   "`safeArea`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "1576:2"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Toast",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "layout",
+    "tone",
+    "title",
+    "showTitle",
+    "description",
+    "showDescription",
+    "actions",
+    "actionLabel",
+    "onAction",
+    "close",
+    "onClose",
+    "closeLabel",
+    "icon",
+    "timer",
+    "duration",
+    "safeArea",
+    "open"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsToast",
+   "file": "packages/vue/src/DsToast.vue",
+   "props": [
+    "layout",
+    "tone",
+    "title",
+    "showTitle",
+    "description",
+    "showDescription",
+    "actions",
+    "actionLabel",
+    "close",
+    "closeLabel",
+    "icon",
+    "timer",
+    "duration",
+    "safeArea",
+    "open"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Toast",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 13.11 (ночь: крестик Informer Neutral `icon/inverse`, полоса Informer по высоте, ряд кнопок Card по центру) не перезапускался",
+  "variablesCheck": "ширина корня 400 / 375 числом",
+  "auditParity": "0 (13.11, прогон по страницам компонентов)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; перепроверка Dark 15.11 пройдена (после принятия в Components `surface/raised` Dark → `neutral/700`): различим на L0–L2; на L3 приподнятая поверхность равна L3 и держится обводкой / тенью — правило, не дефект (Card; Informer — заливка `status/*/solid`); RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 13.11 (ночь: крестик Informer Neutral `icon/inverse`, полоса Informer по высоте, ряд кнопок Card по центру) не перезапускался"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня 400 / 375 числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (13.11, прогон по страницам компонентов)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; перепроверка Dark 15.11 пройдена (после принятия в Components `surface/raised` Dark → `neutral/700`): различим на L0–L2; на L3 приподнятая поверхность равна L3 и держится обводкой / тенью — правило, не дефект (Card; Informer — заливка `status/*/solid`); RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web Toast (`base notification`) → Layout=Card; App `informer` → Layout=Informer. Snack вынесен в отдельный набор 2026-11-09, слит обратно как Layout=Snack 2026-11-22 (экземпляры сохранены: варианты перенесены в набор Toast)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base notification | Circle timer",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   },
+   {
+    "source": "DS App",
+    "set": "informer",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "status-bar",
+ "name": "Status bar",
+ "version": "ab93cadfa8be",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Status bar",
+  "figmaName": "Status bar",
+  "figmaId": "2385:3",
+  "figmaType": "component",
+  "status": "draft",
+  "level": "molecule",
+  "page": "Status bar",
+  "pageId": "2385:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Полоса статусов парка: подпись, дорожка из сегментов по статусам (Danger → Warning → Success → Neutral, ширина — доля, минимум 8; дорожка — слот Track, ширины задаются на экземпляре) и легенда «Status + число». Новый набор 21.11 (Мониторинг «Главная», B2B Analytics «Workers»).",
+  "when": "сводка парка устройств / воркеров по статусам на дашборде; счётчики статусов у таблицы (только легенда).",
+  "whenNot": "одна доля «занято / всего» — Progress; 2–3 статуса крупными числами с переходом — Status summary; динамика — Chart card.",
+  "choice": [
+   "порядок сегментов фиксирован: Danger → Warning → Success → Neutral",
+   "статус с нулём — сегмента в дорожке нет, пункт легенды остаётся со значением «—» (E-158)",
+   "Show danger / warning / success / neutral = Off — только если статуса нет в продукте: сегмент и пункт легенды скрываются вместе"
+  ],
+  "never": null,
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Значения легенды — числа, одна строка, не усекаются, min-width 24; больше 5 цифр — продукт сокращает до K («32.6K») до передачи, в коде DS сокращения нет (E-159)",
+    "Языки (de, ar, hi, th, ja, kk): подписи легенды — до 120, «…»; числа целиком; легенда переносится на следующий ряд"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "Marker": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 1,
+   "full": 1,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [],
+  "variants": 1,
+  "full": 1,
+  "props": [
+   {
+    "name": "Caption",
+    "type": "text",
+    "default": "Статусы активных устройств",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show caption",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show legend",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Danger value",
+    "type": "text",
+    "default": "1 000",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show danger",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Warning value",
+    "type": "text",
+    "default": "3 000",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show warning",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Success value",
+    "type": "text",
+    "default": "16 500",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show success",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Neutral value",
+    "type": "text",
+    "default": "61",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show neutral",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Track",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Danger label",
+    "type": "text",
+    "default": "Сбой",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Warning label",
+    "type": "text",
+    "default": "Риск",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Success label",
+    "type": "text",
+    "default": "Норма",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Neutral label",
+    "type": "text",
+    "default": "Выкл",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Track",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Подпись — одна строка, «…» (03.12)",
+  "Подпись пункта легенды — одна строка, не шире 120, дальше «…»; полное имя — во всплывающей подсказке (title) пункта (07.12, E-146; Figma после E-136; код — под `emcd-fit`, NM-08)",
+  "Значения легенды — числа, одна строка, не усекаются, min-width 24; больше 5 цифр — продукт сокращает до K («32.6K») до передачи, в коде DS сокращения нет (E-159)",
+  "min ширины — `size/card/min` 280",
+  "Языки (de, ar, hi, th, ja, kk): подписи легенды — до 120, «…»; числа целиком; легенда переносится на следующий ряд",
+  "RTL: порядок сегментов и пунктов легенды зеркалится (Danger справа), маркер — перед подписью по направлению текста; цифры не зеркалятся"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [
+  "дорожка — role=img с текстом всех статусов; легенда — текст, не только цвет."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12",
+    "minw:size/card/min"
+   ],
+   "caption": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "Track": [
+    "gap:space/4"
+   ],
+   "segment · Danger": [
+    "f:status/danger/solid",
+    "r:radius/xs"
+   ],
+   "segment · Warning": [
+    "f:status/warning/solid",
+    "r:radius/xs"
+   ],
+   "segment · Success": [
+    "f:status/success/solid",
+    "r:radius/xs"
+   ],
+   "segment · Neutral": [
+    "f:status/neutral/solid",
+    "r:radius/xs"
+   ],
+   "legend": [
+    "gap2:space/4",
+    "gap:space/24"
+   ],
+   "item · Danger": [
+    "gap:space/6"
+   ],
+   "marker": [
+    "h:size/dot/md",
+    "w:size/dot/md"
+   ],
+   "label": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "item · Warning": [
+    "gap:space/6"
+   ],
+   "item · Success": [
+    "gap:space/6"
+   ],
+   "item · Neutral": [
+    "gap:space/6"
+   ]
+  },
+  "all": [
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/text",
+   "radius/xs",
+   "size/card/min",
+   "size/dot/md",
+   "space/12",
+   "space/24",
+   "space/4",
+   "space/6",
+   "status/danger/solid",
+   "status/neutral/solid",
+   "status/success/solid",
+   "status/warning/solid",
+   "text/primary",
+   "text/tertiary",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 1,
+  "raw": [
+   "(root):w=480"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Marker",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Fleet summary"
+  ]
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Status bar — борда · шаблон v3",
+   "id": "3240:382",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1367,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Полоса статусов парка:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "StatusBar",
+  "vue": "DsStatusBar",
+  "flutter": "DsStatusBar",
+  "service": false,
+  "props": [
+   "`caption`: строка или слот",
+   "`showCaption`: boolean = true",
+   "`showLegend`: boolean = true",
+   "`segments`: [{ tone: danger | warning | success | neutral, label, count, value }] — вместо свойств Figma «Danger label», «Danger value», «Show danger» и т. д.: сегмент дорожки — при count > 0, пункт легенды — у каждого статуса, значение `value` или count, при нуле «—» (E-158); статуса нет в продукте — не передавать"
+  ],
+  "propsSource": "code",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2385:3"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "StatusBar",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "caption",
+    "showCaption",
+    "showLegend",
+    "segments"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsStatusBar",
+   "file": "packages/vue/src/DsStatusBar.vue",
+   "props": [
+    "caption",
+    "showCaption",
+    "showLegend",
+    "segments"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/StatusBar",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "pass",
+    "evidence": "0 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Мониторинг «Статусы активных устройств», B2B «Workers» (полоса + легенда)."
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

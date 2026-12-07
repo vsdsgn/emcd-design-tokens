@@ -1,0 +1,320 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "status-screen",
+ "name": "Status screen",
+ "version": "12686db8a199",
+ "revised": "2026-12-07",
+ "kind": "template",
+ "identity": {
+  "name": "Status screen",
+  "figmaName": "Status screen",
+  "figmaId": "173:648",
+  "figmaType": "component-set",
+  "status": "template",
+  "level": "organism",
+  "page": "Шаблоны экранов (не Base)",
+  "pageId": "2115:5026",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": null,
+  "when": "статус всей страницы на Web без окна — доступ закрыт, ссылка устарела, итог мастера-страницы (шаблон экрана в Layout / Web Page=Status, не Base; patterns §3.8, §4.7).",
+  "whenNot": "итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — экран Kind=Flow без Top bar (§3.8).",
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "(icons)": 3,
+   "Button": 6
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 3,
+   "full": 3,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Result",
+    "values": [
+     "Success",
+     "Error",
+     "Pending"
+    ],
+    "default": "Success",
+    "figmaDefault": "Success"
+   }
+  ],
+  "variants": 3,
+  "full": 3,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-1",
+    "gap:space/16",
+    "p:space/24",
+    "p:space/40",
+    "r:radius/surface"
+   ],
+   "icon": [
+    "f:status/danger/solid",
+    "f:status/success/solid",
+    "f:status/warning/solid",
+    "r:radius/2xl"
+   ],
+   "icon/check": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/xl/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/xl/line-height"
+   ],
+   "description": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "amount": [
+    "gap:space/2"
+   ],
+   "row": [
+    "gap:space/6"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "ticker": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "fiat": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "actions": [
+    "gap:space/8",
+    "p:space/16"
+   ],
+   "Button": [
+    "f:action/primary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control",
+    "r:radius/control-xs"
+   ],
+   "icon/alert-circle": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ],
+   "icon/history": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "control/height/lg",
+   "font-weight/bold",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "icon/size/md",
+   "radius/2xl",
+   "radius/control",
+   "radius/control-xs",
+   "radius/surface",
+   "size/button/min",
+   "space/12",
+   "space/16",
+   "space/2",
+   "space/24",
+   "space/4",
+   "space/40",
+   "space/6",
+   "space/8",
+   "status/danger/solid",
+   "status/success/solid",
+   "status/warning/solid",
+   "surface/level-1",
+   "text/primary",
+   "text/secondary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/heading/xl/line-height",
+   "type/heading/xl/size"
+  ],
+  "minmax": [],
+  "rawCount": 3,
+  "raw": [
+   "(root):w=375"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 3
+   },
+   {
+    "name": "Button",
+    "count": 6
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Status screen — борда · шаблон v3",
+   "id": "957:13103",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1142,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Success, Error, Pending —",
+   "Когда использовать:",
+   "Когда нет:",
+   "A11y:",
+   "Правила:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": null,
+ "implementations": {
+  "figma": {
+   "status": "template",
+   "id": "173:648"
+  },
+  "react": {
+   "status": "not-applicable"
+  },
+  "vue": {
+   "status": "not-applicable"
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/StatusScreen",
+   "readme": false
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": []
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/no-contract.mjs",
+  "docs/when-figma.json",
+  "claude-ds/status.json"
+ ]
+}

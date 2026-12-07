@@ -1,17 +1,16 @@
 // Агентный слой: файлы, по которым ИИ-агент (Claude Code, Cursor, Claude Design) собирает экраны из DS 2.0 без чтения всего репо.
-// Вход: docs/ds-manifest.json (наборы, оси, свойства, статусы) + scripts/contract-data.mjs (что это / когда / когда нет)
+// Вход: docs/ds-manifest.json (наборы, оси, свойства, статусы) + docs/contracts/*.json (что это / когда / когда нет; E2 07.12)
 //       + раздел «2. Intent» рукописных контрактов (базы; Input и Textarea с 19.11 — в contract-data).
 // Выход: llms.txt (карта репо), design.md (принципы, роли цвета, модель состояний, выбор компонента), docs/api.md (ожидаемый API beta-наборов).
 // Запуск: node scripts/agent-docs.mjs [--check]   (--check: ничего не пишет, код 1, если файлы на диске отличаются — для CI)
 // Имена props — по тем же правилам, что scripts/parity.mjs: ось → camelCase, State — не prop, служебные и INSTANCE_SWAP не входят.
 import fs from 'node:fs';
-import { DATA } from './contract-data.mjs';
+import { loadContracts } from './contract-json.mjs';
 
 const check = process.argv.includes('--check');
 const manifest = JSON.parse(fs.readFileSync('docs/ds-manifest.json', 'utf8'));
 const date = manifest.generated;
 const all = manifest.pages.flatMap((p) => p.sets.map((s) => ({ ...s, level: p.level, page: p.page })));
-const data = new Map(DATA.map((d) => [d.name, d]));
 
 const kebab = (s) => s.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
 const pascal = (s) => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
@@ -35,9 +34,11 @@ const contract = (name) => `docs/components/${kebab(name)}.md`;
 const cell = (s) => String(s || '—').replace(/\|/g, '/').replace(/\.$/, '');
 
 // Что это / когда / когда нет: из contract-data, иначе из раздела «2. Intent» рукописного контракта.
+// E2 (07.12): сначала docs/contracts/<id>.json (тот же текст, что в contract-data); рукописные контракты баз — из md.
+const CONTRACTS = loadContracts();
 function intent(name) {
-  const d = data.get(name);
-  if (d) return { what: d.what, use: d.use, dont: d.dont };
+  const c = CONTRACTS.get(name);
+  if (c && c.kind === 'full') return { what: c.intent.purpose, use: c.intent.when, dont: c.intent.whenNot };
   const f = contract(name);
   if (!fs.existsSync(f)) return {};
   const sec = (fs.readFileSync(f, 'utf8').match(/^## 2\. Intent\n([\s\S]*?)(?=^## )/m) || [])[1] || '';
@@ -191,7 +192,7 @@ ${pickRows.join('\n')}
 
 - **База + надстройки.** Общая конструкция живёт в базе, компонент — надстройка над ней: \`_Field base\` (поля), \`_Selection control\` (Checkbox / Radio / Toggle), \`_List row\` (строки списков и меню), \`_Overlay surface\` (плавающие поверхности). Базы в макетах напрямую не используются.
 - **Служебные слои** у каждого интерактивного компонента: \`_State layer\`, \`_Focus ring\`, \`_Hit area\`, \`_Safe margin\` — \`docs/components/service-layers.md\`.
-- **Контракт** — 15 разделов по \`docs/component-contract.md\`; контракт = описание в Figma = борда = манифест.
+- **Контракт** — 15 разделов по \`docs/component-contract.md\`; машиночитаемый — \`docs/contracts/<id>.json\` (схема \`docs/contracts/schema.json\`, реестр \`docs/contracts/index.json\`): API, допустимые сочетания осей, токены, зависимости, статусы реализаций. Из него собраны md, дерево агентов и README Claude DS; контракт = описание в Figma = борда = манифест.
 - **Свойства или слоты:** текст и булевы — свойства; произвольное содержимое — слот. Иконка — замена экземпляра, не вариант на иконку.
 - **RTL:** leading ↔ trailing зеркалятся, смысловые стрелки отражаются, цифры и латиница — нет (\`docs/rtl.md\`). Длинные языки (de, kk): +35 % ширины.
 
@@ -240,6 +241,7 @@ const llms = `# EMCD Design System 2.0
 
 - [docs/components.md](docs/components.md): одна задача — один способ, свойства и слоты, доступность, уровни поверхностей, модель состояний, обводки
 - [docs/component-contract.md](docs/component-contract.md): схема контракта (15 разделов)
+- [docs/contracts/index.json](docs/contracts/index.json): реестр машиночитаемых контрактов (один JSON на набор, схема docs/contracts/schema.json)
 - [docs/ds-manifest.json](docs/ds-manifest.json): манифест Figma Components — наборы, оси, свойства, токены, статусы
 - [docs/migration/components.csv](docs/migration/components.csv): legacy DS Web / App → DS 2.0
 - [docs/CHANGELOG-components.md](docs/CHANGELOG-components.md): история изменений компонентов
@@ -260,7 +262,7 @@ ${deprecated.length ? `- deprecated, не брать — замена в опи�
 ## Проверки
 
 - \`npm run parity\`: манифест Figma ↔ токены, статусы, манифест кода
-- \`npm run contracts -- --check\`: контракты ↔ манифест
+- \`npm run contracts:check\`: контракты JSON ↔ источники, схема, md ↔ JSON, умолчания, API, дерево агентов, «Когда» ↔ Figma и Claude DS
 - \`npm run agent-docs -- --check\`: этот файл, design.md и docs/api.md ↔ манифест
 - \`npm run exceptions\`: значения без токена ↔ docs/exceptions.md
 - \`npm run a11y\`: контраст семантических пар

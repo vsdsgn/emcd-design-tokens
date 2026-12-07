@@ -1,0 +1,433 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "tooltip",
+ "name": "Tooltip",
+ "version": "f63fedd6561b",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Tooltip",
+  "figmaName": "Tooltip",
+  "figmaId": "317:33734",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Tooltip",
+  "pageId": "317:33689",
+  "platforms": [
+   "Web"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Панель на базе `_Overlay surface` (замена на месте 13.11): фон, радиус и тень — нераскрытый экземпляр `_Overlay surface` (слой `overlay surface`, Kind=Tooltip); уголок — `_Tooltip arrow`."
+  ]
+ },
+ "intent": {
+  "purpose": "Короткая подсказка к элементу на Web: что делает иконка, что значит термин, почему контрол неактивен, полный текст обрезанного значения. Без действий внутри. Форма — legacy `base tooltip`.",
+  "when": "подпись к иконке без текста (в Icon button встроено); пояснение термина у иконки «i»; полный текст обрезанного значения (адрес, хэш, имя воркера); причина неактивного контрола.",
+  "whenNot": "приложение и касание — Sheet по тапу на «i»; действия, ссылки или текст длиннее 3 строк — Menu / Dropdown panel или текст на экране; значение точки графика — Chart tooltip; онбординг с шагами — Tooltip tour.",
+  "choice": [
+   "Placement: Top — по умолчанию; не помещается сверху — Bottom; у бокового края или в вертикальной навигации (rail, сайдбар) — Start / End. Стороны логические: в RTL Start справа.",
+   "Arrow: Center — по умолчанию, уголок по центру элемента; Start / End — пузырь выровнен по началу / концу элемента (элемент у края, широкий элемент). Уголок не ближе 16 к углу пузыря.",
+   "Tone: Neutral — по умолчанию; Accent — бренд (`surface/accent`, текст `text/on-accent`).",
+   "Placement и Arrow выбирает позиционирование в коде, не автор макета: Top → Bottom → сдвиг от края (Start / End) → сбоку."
+  ],
+  "never": "действия и ссылки внутри; тултип в приложении и на касании.",
+  "limits": {
+   "figma": [
+    "minw=58 size/tooltip/min",
+    "maxw=320 size/tooltip/max",
+    "minh=58 size/tooltip/min"
+   ],
+   "text": [
+    "Длинный текст: до 3 строк по ширине 320 (`maxLines` 3, усечение «…» — с 03.12 ограничивает сам компонент); длиннее — Popover.",
+    "Языки (de, ar, hi, th, ja, kk): тот же предел — до 3 строк по 320, дальше «…».",
+    "Текст 200 %: те же пределы — текст по ширине 320, не больше 3 строк, дальше «…»; полный текст — Popover или страница."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: отступы `space/10` / `space/16`, радиус `radius/control` (22.11, было `radius/container`); min-ширина и min-высота `size/tooltip/min` (58), max-ширина `size/tooltip/max` (320).",
+   "`overlay surface` — экземпляр `_Overlay surface` (Kind=Tooltip): Neutral — `surface/raised`, Accent — `surface/accent`; обводка `border/default` (`border/width/default`, перенесена с корня 13.11); тени `shadow/key` + `shadow/ambient`; радиус `radius/container`.",
+   "`text` — свойство Text, `type/label/lg` (16, 24.11 — как production; было `type/label/md`), `font-weight/medium`; Neutral — `text/secondary` (24.11), Accent — `text/on-accent`.",
+   "`_Tooltip arrow` — уголок 26 × 9, остриё в 8 от элемента. Грань с уголком не короче 58 (2 × 16 + 26) — отсюда min-ширина (Top / Bottom) и min-высота (Start / End)."
+  ],
+  "nested": {
+   "_Overlay surface": 24,
+   "_Tooltip arrow": 24
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; показ и скрытие — по наведению / фокусу на триггере",
+  "items": [
+   "Своих состояний нет: показан / скрыт — поведение триггера; Placement, Arrow и Tone — не состояния."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 24,
+   "full": 24,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Placement",
+    "values": [
+     "Top",
+     "Bottom",
+     "Start",
+     "End"
+    ],
+    "default": "Top",
+    "figmaDefault": "Top"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Neutral",
+     "Accent"
+    ],
+    "default": "Neutral",
+    "figmaDefault": "Neutral"
+   },
+   {
+    "name": "Arrow",
+    "values": [
+     "Center",
+     "Start",
+     "End"
+    ],
+    "default": "Center",
+    "figmaDefault": "Center"
+   }
+  ],
+  "variants": 24,
+  "full": 24,
+  "props": [
+   {
+    "name": "Text",
+    "type": "text",
+    "default": "Комиссия сети списывается отдельно",
+    "boundIn": 24,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Одна мысль, коротко; не дублирует видимую подпись элемента.",
+  "Длинный текст: до 3 строк по ширине 320 (`maxLines` 3, усечение «…» — с 03.12 ограничивает сам компонент); длиннее — Popover.",
+  "Языки (de, ar, hi, th, ja, kk): тот же предел — до 3 строк по 320, дальше «…».",
+  "Текст 200 %: те же пределы — текст по ширине 320, не больше 3 строк, дальше «…»; полный текст — Popover или страница.",
+  "RTL: Start / End и Arrow Start / End зеркалятся (логические стороны); стенд RTL не проверяет.",
+  "Одна строка (высота 58): Arrow Start / End совпадают с Center — уголку некуда сдвигаться; в коде то же (Floating UI прижмёт уголок к центру)."
+ ],
+ "events": [
+  "Показ: наведение (через 500 мс; между соседними элементами за 300 мс — сразу), фокус с клавиатуры — сразу.",
+  "Скрытие: уход курсора или фокуса, Esc."
+ ],
+ "behavior": {
+  "items": [
+   "Появление — `motion/duration/enter` (200 мс), скрытие — `motion/duration/exit` (120 мс).",
+   "Поверх интерфейса; не перекрывает элемент, к которому относится."
+  ],
+  "motion": [
+   "Появление — `motion/duration/enter` (200 мс), скрытие — `motion/duration/exit` (120 мс)."
+  ]
+ },
+ "a11y": [
+  "`role=tooltip`, у триггера `aria-describedby`.",
+  "Появляется по фокусу с клавиатуры, Esc скрывает."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "maxw:size/tooltip/max",
+    "minh:size/tooltip/min",
+    "minw:size/tooltip/min",
+    "p:space/10",
+    "p:space/16",
+    "r:radius/container"
+   ],
+   "overlay surface": [
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:surface/accent",
+    "f:surface/raised",
+    "r:radius/container",
+    "s:border/default",
+    "sw:border/width/default"
+   ],
+   "text": [
+    "f:text/on-accent",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "arrow": [
+    "h:size/tooltip/arrow-height",
+    "w:size/tooltip/arrow-width"
+   ]
+  },
+  "all": [
+   "border/default",
+   "border/width/default",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/container",
+   "shadow/ambient",
+   "shadow/key",
+   "size/tooltip/arrow-height",
+   "size/tooltip/arrow-width",
+   "size/tooltip/max",
+   "size/tooltip/min",
+   "space/10",
+   "space/16",
+   "surface/accent",
+   "surface/raised",
+   "text/on-accent",
+   "text/secondary",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=58 size/tooltip/min",
+   "maxw=320 size/tooltip/max",
+   "minh=58 size/tooltip/min"
+  ],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Overlay surface",
+    "count": 24
+   },
+   {
+    "name": "_Tooltip arrow",
+    "count": 24
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Icon button"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Только Web (указатель и клавиатура); в приложении и на касании — Sheet по тапу на «i».",
+   "Размеры от режима Platform не зависят (на стенде iOS / Android = Web)."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Tooltip — борда · шаблон v3",
+   "id": "2895:10555",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 4538,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "• Пояснение термина:",
+   "• Приложение и касание —",
+   "• Ошибки формы —",
+   "• Пузырь:",
+   "• Neutral —",
+   "• Placement —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Tooltip",
+  "vue": "DsTooltip",
+  "flutter": "DsTooltip",
+  "service": false,
+  "props": [
+   "`placement`: top | bottom | start | end",
+   "`tone`: neutral | accent",
+   "`arrow`: center | start | end",
+   "`text`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Позиционирование — Floating UI: `flip` (fallbackPlacements: bottom, end, start), `shift`, `arrow`; уголок в коде — одна SVG-форма с пузырём."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "317:33734"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Tooltip",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "placement",
+    "tone",
+    "arrow",
+    "text",
+    "children",
+    "open"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTooltip",
+   "file": "packages/vue/src/DsTooltip.vue",
+   "props": [
+    "placement",
+    "tone",
+    "arrow",
+    "text",
+    "open"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Tooltip",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 14.11 (Accent `text/on-accent`, обводка `border/default` на `overlay surface`) не перезапускался",
+  "variablesCheck": "не перезапускался после привязки min / max к `size/tooltip/*` (13.11) и правок 14.11; по манифесту значений без переменной 0",
+  "auditParity": "0 (13.11, прогон по страницам компонентов)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; перепроверка Dark 15.11 пройдена (после принятия в Components `surface/raised` Dark → `neutral/700`): различим на L0–L2; на L3 приподнятая поверхность равна L3 и держится обводкой / тенью — правило, не дефект; булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 14.11 (Accent `text/on-accent`, обводка `border/default` на `overlay surface`) не перезапускался"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "не перезапускался после привязки min / max к `size/tooltip/*` (13.11) и правок 14.11; по манифесту значений без переменной 0"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (13.11, прогон по страницам компонентов)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; перепроверка Dark 15.11 пройдена (после принятия в Components `surface/raised` Dark → `neutral/700`): различим на L0–L2; на L3 приподнятая поверхность равна L3 и держится обводкой / тенью — правило, не дефект; булевых свойств нет; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `base tooltip` → Tooltip (Placement, Tone, Arrow): форма из legacy, токены и тень — DS 2.0. DS App `tooltip` → в App тултипа нет (Sheet по «i»).",
+   "MAJOR 13.11: Placement Left / Right → Start / End."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base tooltip | Tooltip tour",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12)"
+   },
+   {
+    "source": "DS App",
+    "set": "Onboarding tooltip | tooltip | tooltip tour",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

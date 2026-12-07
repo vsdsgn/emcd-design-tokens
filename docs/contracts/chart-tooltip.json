@@ -1,0 +1,499 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "chart-tooltip",
+ "name": "Chart tooltip",
+ "version": "4dbcdd225d12",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Chart tooltip",
+  "figmaName": "Chart tooltip",
+  "figmaId": "101:974",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Chart tooltip",
+  "pageId": "1012:18",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Тултип точки графика: дата и время, под ними строки «маркер серии — название — значение».",
+  "when": "значения серий в выбранной точке графика.",
+  "whenNot": "пояснение элемента интерфейса — Tooltip.",
+  "choice": [
+   "Rows: 1–4 — по числу серий в точке; серий больше четырёх — показываем 4 главные и «+N».",
+   "Show date: On (по умолчанию) — разделитель и дата / время внизу (01.12, как legacy widget Graph tooltip); Off — без них.",
+   "Show fiat (01.12): под строкой серии — единица и сумма в фиате (`text/tertiary`, Body/SM, отступ 20 — под подписью).",
+   "Значение вне нормы — токеном статуса (`text/danger`, `text/warning`) в экземпляре."
+  ],
+  "never": "больше четырёх строк; перекрывать курсор; использовать как подсказку к элементу интерфейса.",
+  "limits": {
+   "figma": [
+    "minw=168 size/chart-tooltip/min",
+    "maxw=320 size/tooltip/max"
+   ],
+   "text": [
+    "Длинный текст: ширина тултипа — по содержимому от `size/chart-tooltip/min` до `size/tooltip/max` (320); дата и название серии — одна строка до 200 с многоточием, минимальный зазор до времени / значения — `space/16` (15.11); значение, время, единица и «+N» — одна строка, не усекаются (`maxLines` 1, 03.12): значение длиннее 8 знаков продукт сокращает до передачи (K / M, до 2 знаков после запятой).",
+    "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: дата и название серии одна строка до 200, «…»; маркер — у строки названия. RTL: строки зеркалятся (маркер и название — со стороны начала, значение — с конца), цифры и время — нет.",
+    "Текст 200 %: те же пределы — ширина до `size/tooltip/max` (320), дата и название серии одна строка до 200, «…»; значение одна строка, не усекается (проверено 15.11)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — карточка: `surface/raised`, обводка `border/default` (`border/width/default`, как у всех тултипов), `radius/sm`, тени `shadow/ambient` + `shadow/key`, отступы `space/10` / `space/12`, зазор `space/6`; ширина min `size/chart-tooltip/min` (168), max `size/tooltip/max` (320).",
+   "`row N group` (зазор 2): `row N` + `fiat` (`unit` и `fiat value`, `text/tertiary`, Body/SM, отступ слева 20); `more` — «+N» (Show more); `divider` (`border/subtle`, 1) и `header` (по краям) — `date wrap` и `time`, `text/tertiary`, Body/MD, внизу; скрываются Show date.",
+   "`row 1`…`row 4` (по краям): `label` (Marker Shape=Bar `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium."
+  ],
+  "nested": {
+   "Marker": 10
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Своих состояний нет: показан, пока выбрана точка графика, иначе скрыт."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Rows",
+    "values": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "default": "1",
+    "figmaDefault": "1"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Show date",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show more",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "More",
+    "type": "text",
+    "default": "+2",
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show fiat",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Дата и время — в формате локали; значения — число с единицей, выравнивание по концу строки.",
+  "Длинный текст: ширина тултипа — по содержимому от `size/chart-tooltip/min` до `size/tooltip/max` (320); дата и название серии — одна строка до 200 с многоточием, минимальный зазор до времени / значения — `space/16` (15.11); значение, время, единица и «+N» — одна строка, не усекаются (`maxLines` 1, 03.12): значение длиннее 8 знаков продукт сокращает до передачи (K / M, до 2 знаков после запятой).",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: дата и название серии одна строка до 200, «…»; маркер — у строки названия. RTL: строки зеркалятся (маркер и название — со стороны начала, значение — с конца), цифры и время — нет.",
+  "Текст 200 %: те же пределы — ширина до `size/tooltip/max` (320), дата и название серии одна строка до 200, «…»; значение одна строка, не усекается (проверено 15.11)."
+ ],
+ "events": [
+  "Нет своих: показ, скрытие и положение выставляет график по выбранной точке. Esc — закрыть."
+ ],
+ "behavior": {
+  "items": [
+   "Появляется у выбранной точки, не перекрывает курсор, у края прижимается к границе графика."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`role=status` с `aria-live=polite`; текст содержит дату, серии и значения.",
+  "Закрывается Esc.",
+  "Серия не только цветом маркера: название серии всегда текстом."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "effects:material/thick/blur",
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:material/thick/fill",
+    "gap:space/12",
+    "maxw:size/tooltip/max",
+    "minw:size/chart-tooltip/min",
+    "p:space/12",
+    "r:radius/sm",
+    "s:border/default",
+    "sw:border/width/default"
+   ],
+   "row 1": [
+    "gap:space/8"
+   ],
+   "label": [
+    "gap:space/8",
+    "p:space/16"
+   ],
+   "swatch": [
+    "h:size/legend-swatch",
+    "w:size/legend-swatch"
+   ],
+   "series": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "unit": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "fiat value": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "more": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "divider": [
+    "f:border/subtle",
+    "h:border/width/default"
+   ],
+   "header": [
+    "gap:space/16"
+   ],
+   "date wrap": [
+    "p:space/16"
+   ],
+   "date": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "time": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "row 2": [
+    "gap:space/8"
+   ],
+   "row 3": [
+    "gap:space/8"
+   ],
+   "row 4": [
+    "gap:space/8"
+   ]
+  },
+  "all": [
+   "border/default",
+   "border/subtle",
+   "border/width/default",
+   "font-weight/medium",
+   "font-weight/regular",
+   "font/family/text",
+   "material/thick/blur",
+   "material/thick/fill",
+   "radius/sm",
+   "shadow/ambient",
+   "shadow/key",
+   "size/chart-tooltip/min",
+   "size/legend-swatch",
+   "size/tooltip/max",
+   "space/12",
+   "space/16",
+   "space/8",
+   "text/primary",
+   "text/secondary",
+   "text/tertiary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=168 size/chart-tooltip/min",
+   "maxw=320 size/tooltip/max"
+  ],
+  "rawCount": 20,
+  "raw": [
+   "row 1 group:gap=2",
+   "fiat:p=20",
+   "row 2 group:gap=2",
+   "row 3 group:gap=2",
+   "row 4 group:gap=2"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Marker",
+    "count": 10
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Chart plot"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Chart tooltip — борда · шаблон v3",
+   "id": "2829:1926",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1107,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Тултип точки графика:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "01."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "ChartTooltip",
+  "vue": "DsChartTooltip",
+  "flutter": "DsChartTooltip",
+  "service": false,
+  "props": [
+   "`rows`: 1 | 2 | 3 | 4",
+   "`showDate`: boolean = true",
+   "`showMore`: boolean = false",
+   "`more`: string или слот",
+   "`showFiat`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).",
+   "`rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "101:974"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "ChartTooltip",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "rows",
+    "date",
+    "time",
+    "showDate",
+    "showFiat",
+    "showMore",
+    "moreLabel",
+    "live",
+    "className",
+    "style"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsChartTooltip",
+   "file": "packages/vue/src/DsChartTooltip.vue",
+   "props": [
+    "rows",
+    "date",
+    "time",
+    "showDate",
+    "showFiat",
+    "showMore",
+    "moreLabel",
+    "live"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/ChartTooltip",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Тултипы в «Песочнице графиков» (monitoring, WL Users, mining) → Rows 1–4, Show date; маркер серии → Legend swatch."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "widget Graph (bar widget | graphics | stat card | legends | tooltip)",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Chart tooltip / Chart gauge Value; Chart card, Stat card — собран заново · вид сверен 01.12; bar widget type=horizont → Stacked bar widget (1:1 из legacy, 01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

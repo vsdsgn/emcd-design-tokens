@@ -1,0 +1,530 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "tab-bar-item",
+ "name": "Tab bar item",
+ "version": "1d35a9bd8158",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Tab bar item",
+  "figmaName": "Tab bar item",
+  "figmaId": "65:105",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Tab bar item",
+  "pageId": "2093:1272",
+  "platforms": [
+   "iOS",
+   "Android",
+   "Mobile web"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Tab bar» (уровень организма); сам пункт — атом, вне Tab bar не используется."
+  ]
+ },
+ "intent": {
+  "purpose": "Пункт нижней навигации: иконка 24 + подпись. App и мобильный веб — одна схема.",
+  "when": "основные разделы продукта в App, 3–5 пунктов — только внутри Tab bar (мобильный веб — Top bar + меню, patterns §1.2).",
+  "whenNot": "подразделы экрана — Tabs; больше 5 разделов — пятый пункт «Ещё» со списком.",
+  "choice": [
+   "Знак Action (19.11): в Icon · swap — Brand logo · Brand=EMCD, Type=Mark (в предпочтительных значениях свойства; по умолчанию у набора — dots-grid, общий для Item и Action). Цвет — `icon/primary`, на плашке `action/secondary/default`. В коде `type: 'action'` без `icon` — `logo-emcd`.",
+   "Action в стиле Expressive (22.11, по production App): слой `plate · base` (`action/secondary/default` + `border/accent`, видимость `decor/nav-base`) и `plate · expressive` (`surface/level-2` + градиентная обводка `border/accent` из углов, видимость `decor/nav-expressive`). В коде — `[data-style=\"expressive\"]`.",
+   "Type (19.11): Item — раздел; Action — центральная мультикнопка App («E» → шит быстрых действий): плашка 56 × 40 `action/secondary/default` с обводкой `border/accent`, иконка или логотип без подписи; одна на Tab bar, по центру, без Selected",
+   "Selected=On — текущий раздел (`icon/accent` + `text/accent`); Off — `text/secondary`.",
+   "Badge dot — в разделе есть то, что требует действия; число не показываем.",
+   "Подпись `type/overline` (10) — 17.11, по продукту App (системная норма iOS)."
+  ],
+  "never": "Disabled (недоступный раздел скрывается); подпись в два слова; число в бейдже.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Подпись — одно слово, одна строка, max-width 72, усечение многоточием (`maxLines` 1); при 200 % текста и в языках — те же пределы, «…».",
+    "Цель нажатия — весь пункт (≥ 44)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень 72×56 (`size/tab-bar-item/width`, `control/height/xl`): `icon` (замена экземпляра) + `label` (Label/SM) + `badge dot`.",
+   "Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`."
+  ],
+  "nested": {
+   "(icons)": 6
+  },
+  "serviceLayers": {
+   "ring": 6,
+   "hitWeb": 6,
+   "hitApp": 6,
+   "safe": 6
+  }
+ },
+ "states": {
+  "group": "Навигация; Hover нет (касание), Pressed — слой `state/layer` × `state/pressed`",
+  "items": [
+   "Default, Pressed × Selected Off | On. Disabled не используется.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Для внешней клавиатуры и мобильного веба."
+  ],
+  "axis": [
+   "Default",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 6,
+   "full": 8,
+   "allowed": [
+    "Selected=Off, State=Default, Type=Action",
+    "Selected=Off, State=Default, Type=Item",
+    "Selected=Off, State=Pressed, Type=Action",
+    "Selected=Off, State=Pressed, Type=Item",
+    "Selected=On, State=Default, Type=Item",
+    "Selected=On, State=Pressed, Type=Item"
+   ],
+   "forbidden": [
+    "Selected=On, State=Default, Type=Action",
+    "Selected=On, State=Pressed, Type=Action"
+   ],
+   "forbiddenPairs": [
+    {
+     "Selected": "On",
+     "Type": "Action"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Selected",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Type",
+    "values": [
+     "Item",
+     "Action"
+    ],
+    "default": "Item",
+    "figmaDefault": "Item"
+   }
+  ],
+  "variants": 6,
+  "full": 8,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Дашборд",
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon · swap",
+    "type": "instance-swap",
+    "default": "icon/dots-grid",
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Badge dot",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 6,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon · swap",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Подпись — одно слово, одна строка, max-width 72, усечение многоточием (`maxLines` 1); при 200 % текста и в языках — те же пределы, «…».",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Порядок пунктов зеркалится."
+ ],
+ "events": [
+  "`click` → смена раздела (испускает Tab bar)."
+ ],
+ "behavior": {
+  "items": [
+   "Pressed: слой 10 %, 120 мс. Хаптик `haptic/selection` при смене раздела.",
+   "Повторное нажатие на текущий раздел — прокрутка к началу (в приложении).",
+   "Цель нажатия — весь пункт (≥ 44)."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`nav`; пункт — ссылка с `aria-current=\"page\"` у текущего.",
+  "Badge dot — в доступном имени («Кошелёк, есть уведомления»)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/2",
+    "h:control/height/xl",
+    "w:size/tab-bar-item/width"
+   ],
+   "icon": [
+    "h:icon/size/nav",
+    "w:icon/size/nav"
+   ],
+   "label": [
+    "f:text/accent",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/overline/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/overline/line-height"
+   ],
+   "badge dot": [
+    "f:status/danger/solid",
+    "h:size/dot/md",
+    "w:size/dot/md"
+   ],
+   "focus ring": [
+    "r:radius/2xs",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/pressed",
+    "r:radius/control"
+   ],
+   "plate": [
+    "r:radius/control"
+   ],
+   "plate · base": [
+    "f:action/secondary/default",
+    "r:radius/control",
+    "s:border/accent",
+    "sw:border/width/default",
+    "visible:decor/nav-base"
+   ],
+   "plate · expressive": [
+    "f:surface/level-2",
+    "r:radius/control",
+    "s:border/accent",
+    "sw:border/width/default",
+    "visible:decor/nav-expressive"
+   ]
+  },
+  "all": [
+   "action/secondary/default",
+   "border/accent",
+   "border/focus-ring",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/height/xl",
+   "control/safe-margin",
+   "decor/nav-base",
+   "decor/nav-expressive",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/nav",
+   "radius/2xs",
+   "radius/control",
+   "size/dot/md",
+   "size/tab-bar-item/width",
+   "space/2",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "surface/level-2",
+   "text/accent",
+   "text/secondary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/overline/line-height",
+   "type/overline/size"
+  ],
+  "minmax": [],
+  "rawCount": 12,
+  "raw": [
+   "hit area · web:w=72",
+   "hit area · web:h=56"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "icons",
+    "count": 6
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Только касание: iOS, Android, Mobile web. На Web (Large) навигация — Sidebar.",
+   "Нижний отступ safe area — у Tab bar, не у пункта."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Tab bar item — борда · шаблон v3",
+   "id": "2357:487",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 1524,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Правила:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Хаптик:",
+   "Поиск:",
+   "Legacy:",
+   "Disabled не используется:",
+   "Type (19."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "TabBarItem",
+  "vue": "DsTabBarItem",
+  "flutter": "DsTabBarItem",
+  "service": false,
+  "props": [
+   "`selected`: boolean",
+   "`type`: item | action",
+   "`label`: string или слот",
+   "`badgeDot`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [],
+   "note": null
+  },
+  "notes": [
+   "`type=\"action\"` — плашка без подписи: `label` уходит в `aria-label` (обязателен), `selected` игнорируется; `badgeDot` добавляет к доступному имени `badgeLabel` («есть уведомления»)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "65:105"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "TabBarItem",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "selected",
+    "label",
+    "icon",
+    "badgeDot",
+    "badgeLabel",
+    "href",
+    "onClick",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsTabBarItem",
+   "file": "packages/vue/src/DsTabBarItem.vue",
+   "props": [
+    "type",
+    "selected",
+    "label",
+    "icon",
+    "badgeDot",
+    "badgeLabel",
+    "href"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/TabBarItem",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "`raw radius 12 @state layer` — радиус слоя состояния числом",
+  "variablesCheck": "`maxWidth 72 @label` числом",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "issues",
+    "evidence": "`raw radius 12 @state layer` — радиус слоя состояния числом"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "`maxWidth 72 @label` числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката)"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS App: нижняя навигация, active → Selected Off | On; Badge dot и Focus ring — новые."
+  ],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "tabbar | --2.0-- tabbar",
+    "status": "частично",
+    "origin": "1:1 реплика legacy (30.11)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

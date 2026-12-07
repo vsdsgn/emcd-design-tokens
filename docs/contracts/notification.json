@@ -1,0 +1,379 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "notification",
+ "name": "Notification",
+ "version": "75c94f67a471",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Notification",
+  "figmaName": "Notification",
+  "figmaId": "179:620",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Notification",
+  "pageId": "366:2939",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "С 2026-11-15 — надстройка над `_List row` (Type=List, Size=M), как Menu item: в каждом варианте раскрытый экземпляр базы (слой `_List row`); свойства набора удалены."
+  ]
+ },
+ "intent": {
+  "purpose": "Запись в центре уведомлений (колокольчик в шапке): иконка, заголовок, текст и время.",
+  "when": "событие произошло без участия пользователя — выплата, вход, новость (запись в центре уведомлений).",
+  "whenNot": "реакция на действие пользователя сейчас — Toast; сообщение в контексте страницы — Suggest.",
+  "choice": [
+   "Status: Unread — не прочитано (фон + точка, не только цвет); Read — прочитано (без фона и точки). Нажатие помечает прочитанным.",
+   "State: Default · Hover · Pressed — отклик нажатия на всю запись.",
+   "Label (заголовок) — одна строка; Description (текст) — до 2 строк; время — по локали, в слоте Trailing.",
+   "Actions (решение Стефана 03.12): None — вся запись одна цель, нажатие открывает связанный экран; Action — кнопка в записи — одно действие по этому событию, остальная запись — переход; Close — крестик «скрыть»; Both — действие + крестик.",
+   "Ширина — `size/toast/min` … `size/toast/max`.",
+   "Иконка в Leading — по типу события: деньги (выплата, вывод, пополнение) — монета операции (Coin); безопасность (вход, смена пароля, 2FA) — иконка замка; системное (новость, обновление) — иконка колокольчика. Один тип — одна иконка во всей ленте (правило 2026-11-16)."
+  ],
+  "never": "больше одной кнопки действия в записи; ссылки в тексте записи; непрочитанное только цветом, без точки; заголовок длиннее 2 строк.",
+  "limits": {
+   "figma": [
+    "minw=280 size/toast/min",
+    "maxw=400 size/toast/max"
+   ],
+   "text": [
+    "Длинный текст: заголовок — одна строка, текст — до 2 строк, дальше многоточие (правила `_List row`, в наборе заданы явно — 03.12). Время — одна строка, не усекается, короткое значение по локали.",
+    "Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок одна строка, текст до 2 строк, дальше «…».",
+    "Текст 200 %: те же пределы — заголовок одна строка, текст до 2, дальше «…»; полный текст — экран уведомления; иконка и точка размер не меняют.",
+    "Label (заголовок) — одна строка; Description (текст) — до 2 строк; время — по локали, в слоте Trailing."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: раскрытый экземпляр `_List row` (Type=List, Size=M), высота 76; max-width `size/toast/max`; у Unread — фон `accent/subtle`.",
+   "Слоты базы: Leading — плашка `surface/next` (15.11) с иконкой `icon/size/md`; Label — заголовок; Description — текст (≤ 2 строк); Trailing — время (`type/body/sm`, `text/secondary`) + точка непрочитанного `surface/accent`.",
+   "Служебные слои (`state layer`, кольцо фокуса, зоны, безопасное поле) и свойства Focus ring, Show hit area, Safe margin — на базе `_List row` (`list-row.md`)."
+  ],
+  "nested": {
+   "_List row": 24
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` / `state/pressed` поверх фона записи; Disabled нет",
+  "items": [
+   "Status: Unread — фон `accent/subtle` + точка справа сверху; Read — без фона и точки. Высота одинаковая.",
+   "State: Default; Hover — слой × `state/hover`; Pressed — слой × `state/pressed`. Status, State и Actions независимы (24 варианта).",
+   "Focus ring — свойство базы `_List row`: кольцо 2 px снаружи корня, радиус `radius/focus-ring`. Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 24,
+   "full": 24,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Status",
+    "values": [
+     "Unread",
+     "Read"
+    ],
+    "default": "Unread",
+    "figmaDefault": "Unread"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Actions",
+    "values": [
+     "Action",
+     "Close",
+     "None",
+     "Both"
+    ],
+    "default": "None",
+    "figmaDefault": "None"
+   }
+  ],
+  "variants": 24,
+  "full": 24,
+  "props": [],
+  "notes": [
+   "Свойства — на раскрытом экземпляре базы `_List row` (слой `_List row`): Label, Description, слоты Leading и Trailing, Focus ring, Show hit area, Safe margin. Таблица — `list-row.md`, раздел 5."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Длинный текст: заголовок — одна строка, текст — до 2 строк, дальше многоточие (правила `_List row`, в наборе заданы явно — 03.12). Время — одна строка, не усекается, короткое значение по локали.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок одна строка, текст до 2 строк, дальше «…».",
+  "RTL: порядок слотов зеркалится (иконка ↔ точка), текст — по правому краю; суммы и адреса не зеркалятся.",
+  "Текст 200 %: те же пределы — заголовок одна строка, текст до 2, дальше «…»; полный текст — экран уведомления; иконка и точка размер не меняют."
+ ],
+ "events": [
+  "`click` по записи — открывает связанный экран и помечает запись прочитанной (Unread → Read)."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Pressed: слой → `state/pressed`.",
+   "Unread → Read — по нажатию или по «Отметить все прочитанными» в шапке центра.",
+   "Зоны нажатия web / app (проверка — Show hit area) и безопасное поле (Safe margin) — служебные слои базы `_List row`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "Список — `role=\"feed\"` или `list`; непрочитанное озвучивается словом («непрочитано»), точка и фон его дублируют.",
+  "Запись — цель «открыть» (кнопка или ссылка); кнопка действия (Actions = Action / Both) и крестик (Close / Both) — отдельные цели рядом, не вложены в ссылку записи (решение 03.12). Tab — по порядку: запись → действие → крестик; Enter (+ Пробел у кнопки) — нажать.",
+  "«Отметить все прочитанными» — кнопка в шапке центра уведомлений."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:accent/subtle",
+    "maxw:size/toast/max",
+    "minw:size/toast/min",
+    "r:radius/control"
+   ],
+   "_List row": [
+    "gap:space/12",
+    "p:control/padding-x/lg",
+    "p:space/12"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "control/padding-x/lg",
+   "radius/control",
+   "size/toast/max",
+   "size/toast/min",
+   "space/12"
+  ],
+  "minmax": [
+   "minw=280 size/toast/min",
+   "maxw=400 size/toast/max"
+  ],
+  "rawCount": 24,
+  "raw": [
+   "(root):w=400"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_List row",
+    "count": 24
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Notification — борда · шаблон v3",
+   "id": "2818:44792",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1632,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Status:",
+   "State:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Actions (30."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "Notification",
+  "vue": "DsNotification",
+  "flutter": "DsNotification",
+  "service": false,
+  "props": [
+   "`status`: unread | read",
+   "`actions`: action | close | none | both"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "179:620"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Notification",
+   "readme": false
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; пересадка на `_List row` 2026-11-15 — плагинами и стендом не перепроверена; код — HTML/CSS",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; пересадка на `_List row` 2026-11-15 — плагинами и стендом не перепроверена; код — HTML/CSS"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS App `Card / Notification` → Notification (лента центра уведомлений); DS Web — нет. Иконку, время и точку непрочитанного сверить с DS App; в инвентаризации — кандидат в List item (решение 16.10).",
+   "MAJOR: ось State (Unread | Read) → Status (Unread | Read) — в макетах переназначить экземпляры; State теперь — Default | Hover | Pressed.",
+   "MAJOR 2026-11-15: надстройка над `_List row`; свойства набора Title, Text, Time, Focus ring, Show hit area, Safe margin удалены → Label, Description, слот Trailing и служебные свойства базы (оверрайды в макетах сбросятся)."
+  ],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "Notification (Card)",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

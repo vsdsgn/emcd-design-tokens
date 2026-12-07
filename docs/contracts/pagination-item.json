@@ -1,0 +1,467 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "pagination-item",
+ "name": "Pagination item",
+ "version": "23f5b095745b",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Pagination item",
+  "figmaName": "Pagination item",
+  "figmaId": "148:1633",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Pagination item",
+  "pageId": "1012:13",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Номер страницы в Pagination. Отдельно не используется.",
+  "when": "только внутри Pagination — номер страницы или «…».",
+  "whenNot": "отдельно в макете; переключение разделов — Tab или Segment.",
+  "choice": [
+   "Size: S 32 — плотные таблицы; M 40 — по умолчанию. В одной пагинации один размер.",
+   "Selected=On — текущая страница, ровно одна на пагинацию; у выбранной есть Hover / Pressed, Disabled нет (14 из 16).",
+   "«…» — пропуск страниц, не нажимается."
+  ],
+  "never": "два выбранных номера; разные размеры в одной пагинации; нажимаемое «…».",
+  "limits": {
+   "figma": [
+    "minw=40 control/height/md",
+    "minw=32 control/height/sm"
+   ],
+   "text": [
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: высота `control/height/sm` | `control/height/md`, ширина по содержимому, min-width = высота (`control/height/*`), отступы `space/8`, радиус `radius/control-sm` | `radius/control`.",
+   "`page` — число (`font/family/text`, `type/label/md`, `font-weight/medium`, цифры табличные).",
+   "Служебные: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer` (свойства Focus ring, Show hit area, Safe margin)."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 14,
+   "hitWeb": 14,
+   "hitApp": 14,
+   "safe": 14
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — без подложки, `text/primary`; Hover / Pressed — слой `state/layer` × `state/hover` / `state/pressed`; Disabled — `text/disabled`, без подложки и без Hover.",
+   "Selected=On — `accent/subtle` + `text/accent`; Hover / Pressed выбранной — тот же слой состояния поверх.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 14,
+   "full": 16,
+   "allowed": [
+    "Size=M, Selected=Off, State=Default",
+    "Size=M, Selected=Off, State=Disabled",
+    "Size=M, Selected=Off, State=Hover",
+    "Size=M, Selected=Off, State=Pressed",
+    "Size=M, Selected=On, State=Default",
+    "Size=M, Selected=On, State=Hover",
+    "Size=M, Selected=On, State=Pressed",
+    "Size=S, Selected=Off, State=Default",
+    "Size=S, Selected=Off, State=Disabled",
+    "Size=S, Selected=Off, State=Hover",
+    "Size=S, Selected=Off, State=Pressed",
+    "Size=S, Selected=On, State=Default",
+    "Size=S, Selected=On, State=Hover",
+    "Size=S, Selected=On, State=Pressed"
+   ],
+   "forbidden": [
+    "Size=S, Selected=On, State=Disabled",
+    "Size=M, Selected=On, State=Disabled"
+   ],
+   "forbiddenPairs": [
+    {
+     "Selected": "On",
+     "State": "Disabled"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "S",
+     "M"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Selected",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 14,
+  "full": 16,
+  "props": [
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 14,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Page",
+    "type": "text",
+    "default": "1",
+    "boundIn": 14,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 14,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 14,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Page — число или «…», одна строка (`maxLines` 1, 03.12); не усекается: ширина — по числу («1024» → 47), минимум — высота контрола. Больше 4 цифр не передавать — Pagination сокращает ряд через «…».",
+  "Цифры не переводятся и не зеркалятся; порядок номеров в RTL зеркалит Pagination. Языки: в Page передаётся только число — правила те же.",
+  "Текст 200 %: те же правила — число одна строка, не усекается; высота плашки 32 / 40 не меняется (проверено на стенде)."
+ ],
+ "events": [
+  "`click` — переход на страницу; смену страницы испускает Pagination. «…» и Disabled событий не дают."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "Кнопка, имя «Страница N»; у выбранной `aria-current=\"page\"`.",
+  "Tab — фокус, Enter / Пробел — переход."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:accent/subtle",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "minw:control/height/md",
+    "minw:control/height/sm",
+    "p:space/8",
+    "r:radius/control",
+    "r:radius/sm"
+   ],
+   "page": [
+    "f:text/accent",
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring",
+    "r:radius/focus-ring-inner",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/control",
+    "r:radius/sm"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "border/focus-ring",
+   "border/width/focus-ring",
+   "control/height/md",
+   "control/height/sm",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/control",
+   "radius/focus-ring",
+   "radius/focus-ring-inner",
+   "radius/sm",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/accent",
+   "text/disabled",
+   "text/primary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=40 control/height/md",
+   "minw=32 control/height/sm"
+  ],
+  "rawCount": 28,
+  "raw": [
+   "hit area · web:w=40",
+   "hit area · web:h=40",
+   "hit area · web:w=32",
+   "hit area · web:h=32"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": [
+   "Pagination"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Pagination item — борда · шаблон v3",
+   "id": "2818:7649",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 825,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "Матрица:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "PaginationItem",
+  "vue": "DsPaginationItem",
+  "flutter": "DsPaginationItem",
+  "service": false,
+  "props": [
+   "`size`: s | m",
+   "`selected`: boolean",
+   "`page`: string или слот",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "148:1633"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "В описании Figma строки Legacy нет."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "«…»: в наборе нет варианта или свойства для ненажимаемого пропуска."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json"
+ ]
+}

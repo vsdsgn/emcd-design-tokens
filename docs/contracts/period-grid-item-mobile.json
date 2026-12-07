@@ -1,0 +1,324 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "period-grid-item-mobile",
+ "name": "Period grid item · Mobile",
+ "version": "e97bfe255c8d",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Period grid item · Mobile",
+  "figmaName": "Period grid item · Mobile",
+  "figmaId": "2731:2859",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "molecule",
+  "page": "Period grid item",
+  "pageId": "2793:60",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Ячейка сетки периода для Compact — 1:1 из legacy DS Web (01.12).",
+  "when": "только внутри Period grid · Mobile — одна ячейка (месяц, квартал, год).",
+  "whenNot": "отдельно в макете; на Web — Period grid item · Desktop.",
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": [
+   "Default",
+   "Hover",
+   "Selected",
+   "Today",
+   "Disabled",
+   "Empty"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 6,
+   "full": 6,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Selected",
+     "Today",
+     "Disabled",
+     "Empty"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 6,
+  "full": 6,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Date — число 1–31, одна строка (`maxLines` 1, 03.12); «31» вмещается в ячейку"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:control/track",
+    "f:text/primary",
+    "s:border/accent"
+   ],
+   "Date": [
+    "f:surface/level-0",
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height"
+   ]
+  },
+  "all": [
+   "border/accent",
+   "control/track",
+   "font-weight/medium",
+   "font/family/text",
+   "surface/level-0",
+   "text/disabled",
+   "text/primary",
+   "type/label/lg/line-height",
+   "type/label/lg/size"
+  ],
+  "minmax": [],
+  "rawCount": 43,
+  "raw": [
+   "(root):p=3",
+   "(root):p=2",
+   "(root):r=10",
+   "(root):w=42",
+   "(root):h=42",
+   "(root):sw=1"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Period grid item · Desktop — борда · шаблон v3",
+   "id": "2886:5775",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "13 · Набор: Period grid item · Mobile",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 331,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "PeriodGridItemMobile",
+  "vue": "DsPeriodGridItemMobile",
+  "flutter": "DsPeriodGridItemMobile",
+  "service": false,
+  "props": [
+   "`selected`: boolean",
+   "`today`: boolean",
+   "`disabled`: boolean",
+   "`empty`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Selected",
+    "Today",
+    "Disabled",
+    "Empty"
+   ],
+   "platform": [
+    "Hover"
+   ],
+   "inner": [],
+   "props": [
+    "`selected`",
+    "`today`",
+    "`disabled`",
+    "`empty`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2731:2859"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "DESC",
+    "text": "нет: Правила:, A11y:"
+   },
+   {
+    "code": "RAW",
+    "text": "`(root):p=3`, `(root):p=2`, `(root):r=10`, `(root):sw=1`"
+   },
+   {
+    "code": "SERVICE",
+    "text": "нет кольца фокуса, зоны нажатия, безопасного поля"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "3 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "DateRange.Field | Panel | PeriodPresets | PeriodGrid | TimePicker.Wheel",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Date range panel Months=2; Period grid · Desktop / Mobile, Period grid item, Time picker wheel"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

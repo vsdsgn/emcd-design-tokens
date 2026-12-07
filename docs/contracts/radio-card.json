@@ -1,0 +1,494 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "radio-card",
+ "name": "Radio card",
+ "version": "49848f1491cf",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Radio card",
+  "figmaName": "Radio card",
+  "figmaId": "1597:106",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Radio card",
+  "pageId": "1597:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Radio card», уровень — молекула. Внутри — вложенный Radio (круг); подпись и детали — свои слои карточки."
+  ]
+ },
+ "intent": {
+  "purpose": "Выбираемая карточка: радио, подпись и необязательные детали, которые раскрываются у выбранной. Нажимается вся карточка.",
+  "when": "выбор одного из нескольких вариантов с пояснением (расписание выгрузки, тариф, способ вывода).",
+  "whenNot": "короткий выбор без пояснений — Selection group (Type=Radio); 2–4 варианта-переключателя — Segmented.",
+  "choice": [
+   "Status: Off — не выбрана; On — выбрана: обводка `border/accent`, детали показаны. В группе выбрана одна.",
+   "State: Default | Hover | Disabled | Pressed — по модели плашки; Disabled — нажатие недоступно.",
+   "Show details — включено у выбранной карточки (Status = On); у невыбранных выключается.",
+   "У карточек одной группы одинаковая ширина."
+  ],
+  "never": "одиночная карточка; несколько выбранных в группе; разная ширина карточек одной группы; Hover / Pressed сменой заливки вместо слоя `state/layer`.",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Label — название варианта; Details — пояснение, строка на параметр («День недели…», «Время отправки…», «Период выгрузки…»), до 3 строк.",
+    "Длинный текст: подпись — одна строка, «…»; детали — до 3 строк (`maxLines` 3, строка на параметр), дальше «…» (03.12); круг радио — у подписи. Min ширины — `size/card/min`.",
+    "Текст 200 %: те же пределы — подпись 1 строка, детали до 3, дальше «…»; наложений нет; круг остаётся 20.",
+    "Нажимается вся карточка. Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: подложка `surface/next` (на уровень выше подложки, 15.11), `radius/surface`, отступы `space/16`, обводка `border/subtle` (Off) | `border/accent` (On) толщиной `border/width/default`; колонка `header` → `details` через `space/8`.",
+   "`header` — Radio (круг, у первой строки подписи) + `label` (`type/label/lg`, Medium, `text/primary`) через `space/12`; `details` — пояснение (`type/label/md`, Medium, `text/secondary`), несколько строк.",
+   "Служебные: `state layer` (`state/layer`, `radius/surface`), `focus ring` вокруг карточки (`radius/focus-ring-surface`), `hit area · web` / `hit area · app` на всю карточку, `safe area · outer`."
+  ],
+  "nested": {
+   "Radio": 8,
+   "_Hit area": 16,
+   "_Safe margin": 8
+  },
+  "serviceLayers": {
+   "ring": 8,
+   "hitWeb": 8,
+   "hitApp": 8,
+   "safe": 8
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`",
+  "items": [
+   "Default — подложка `surface/next`; Off — обводка `border/subtle`, On — `border/accent` и радио с точкой.",
+   "Hover / Pressed — только слой `state/layer` (`state/hover` / `state/pressed`) поверх карточки; обводка и текст не меняются.",
+   "Disabled — подпись и детали `text/disabled`, радио погашено, нажатие недоступно; у On обводка `control/border/disabled`.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо — вокруг всей карточки."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Disabled",
+   "Pressed"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 8,
+   "full": 8,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Status",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Disabled",
+     "Pressed"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 8,
+  "full": 8,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Раз в три месяца",
+    "boundIn": 8,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Details",
+    "type": "text",
+    "default": "День недели: 1-го числа квартала\nВремя отправки: 12:00\nПериод выгрузки: предыдущий квартал",
+    "boundIn": 8,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show details",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 8,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 8,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 8,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Свойства: Label, Details (текст), Show details (по умолчанию вкл.), служебные Focus ring, Show hit area, Safe margin."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Label — название варианта; Details — пояснение, строка на параметр («День недели…», «Время отправки…», «Период выгрузки…»), до 3 строк.",
+  "Длинный текст: подпись — одна строка, «…»; детали — до 3 строк (`maxLines` 3, строка на параметр), дальше «…» (03.12); круг радио — у подписи. Min ширины — `size/card/min`.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы строк, дальше «…»; полный текст — Tooltip / детали.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.",
+  "Текст 200 %: те же пределы — подпись 1 строка, детали до 3, дальше «…»; наложений нет; круг остаётся 20."
+ ],
+ "events": [
+  "`change` (значение группы) — нажатие в любом месте карточки. У Disabled событий нет."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Выбранная карточка показывает детали; у невыбранных детали скрыты.",
+   "Нажимается вся карточка. Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`role=\"radiogroup\"` на группе карточек, у карточки `role=\"radio\"` и `aria-checked`.",
+  "Стрелки меняют выбор, Tab входит в группу один раз.",
+  "Детали связаны с карточкой через `aria-describedby`.",
+  "Выбор виден не только цветом обводки: точка в радио."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/next",
+    "gap:space/8",
+    "minw:size/card/min",
+    "p:surface/padding/md",
+    "r:radius/container",
+    "s:border/accent",
+    "s:border/subtle",
+    "s:control/border/disabled",
+    "sw:border/width/default"
+   ],
+   "header": [
+    "gap:space/12"
+   ],
+   "radio": [
+    "maxw:size/field/max"
+   ],
+   "label": [
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height"
+   ],
+   "details": [
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring-lg",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/container"
+   ]
+  },
+  "all": [
+   "border/accent",
+   "border/focus-ring",
+   "border/subtle",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/border/disabled",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/container",
+   "radius/focus-ring-lg",
+   "size/card/min",
+   "size/field/max",
+   "space/12",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "surface/next",
+   "surface/padding/md",
+   "text/disabled",
+   "text/primary",
+   "text/secondary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 24,
+  "raw": [
+   "(root):w=400",
+   "hit area · web:w=400",
+   "hit area · web:h=50",
+   "hit area · web:h=118"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Radio",
+    "count": 8
+   },
+   {
+    "name": "_Hit area",
+    "count": 16
+   },
+   {
+    "name": "_Safe margin",
+    "count": 8
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Radio card — борда · шаблон v3",
+   "id": "2818:10693",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 942,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Выбираемая карточка:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:",
+   "Токены:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "RadioCard",
+  "vue": "DsRadioCard",
+  "flutter": "DsRadioCard",
+  "service": false,
+  "props": [
+   "`status`: boolean",
+   "`label`: string или слот",
+   "`details`: string или слот",
+   "`showDetails`: boolean = true",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Disabled",
+    "Pressed"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "1597:106"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; положение радио у первой строки после правки 13.11 стендом не перепроверено; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; положение радио у первой строки после правки 13.11 стендом не перепроверено; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Продукт «Выгрузка»: радио-карточки расписания → Radio card (Status, State, Label, Details, Show details)."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json"
+ ]
+}

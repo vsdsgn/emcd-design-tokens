@@ -1,0 +1,427 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "date-range-field",
+ "name": "Date range field",
+ "version": "09f5bca29b82",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Date range field",
+  "figmaName": "Date range field",
+  "figmaId": "1611:115",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Date range field",
+  "pageId": "1611:4",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Поле выбора диапазона дат: подпись на рамке, значение «ДД.ММ.ГГ → ДД.ММ.ГГ», справа иконка календаря. По нажатию открывает панель с календарём (Calendar, Mode=Range) и пресетами периодов.",
+  "when": "выгрузки, фильтры по периоду, отчёты.",
+  "whenNot": "одна дата — Input с календарём; быстрый выбор («7 дней», «30 дней»): у графика — Chip (patterns §0 п. 4), период всей страницы — Segmented (§2.1).",
+  "choice": [
+   "State: Default — пусто, плейсхолдер формата; Focus — поле активно, панель открыта или идёт ввод; Filled — период выбран; Error — период не прошёл проверку (после выбора); Disabled — выбор недоступен; Hover — указатель над полем; Skeleton — форма грузится; Read-only — период задан и не меняется (виден, копируется, панель не открывается); Loading — период проверяется или подгружается (спиннер справа, панель не открывается) (07.12, E-147 / E-171).",
+   "Ограничение периода показывается в подсказке до выбора, ошибка — после; одновременно — одно сообщение.",
+   "Формат даты — по локали (дд.мм.гг в ru); стрелка между датами направленная; ввод с клавиатуры допустим.",
+   "База — Input Size=L (56, как legacy DS Web `DateRange.Field` 56; сверено 07.12, E-138), Label position=On border; длинная подпись — Label position=Above. Ширина не меньше `size/field/min` (160).",
+   "Label position (06.12, E-104; как у Input): On border — по умолчанию (как Input); Above — в форме, где остальные поля Above (§0 п.12, выгрузка §7.15): подпись полей одной формы — одного вида. Вариант — вложенный Input с той же осью."
+  ],
+  "never": "ограничение периода только в тексте ошибки; дефис или другой ненаправленный разделитель между датами.",
+  "limits": {
+   "figma": [
+    "minw=160 size/field/min"
+   ],
+   "text": [
+    "Длинный текст: значение и плейсхолдер — одна строка, многоточие; подпись на рамке — одна строка ≤ 240 с многоточием, длинная подпись — Label position=Above (тоже одна строка); даты — одна строка, не усекаются; подсказка и ошибка — до 2 строк, дальше «…» (03.12).",
+    "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись и значение одна строка «…», подсказка до 2 строк.",
+    "Текст 200 %: значение усекается многоточием, подсказка и ошибка — до 2 строк; подпись On border при увеличенном шрифте переходит в Above, поле растёт по высоте (`min-height`) — подпись не перекрывает значение (правило `_Field base`, 03.12).",
+    "База — Input Size=L (56, как legacy DS Web `DateRange.Field` 56; сверено 07.12, E-138), Label position=On border; длинная подпись — Label position=Above. Ширина не меньше `size/field/min` (160)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — экземпляр Input (Size=L 56, Label position=On border), min-width `size/field/min`: подпись на рамке (`notch text` в `_Field base`, одна строка ≤ 240), значение, подсказка / ошибка под полем.",
+   "Справа — иконка `icon/calendar` в слоте Trailing.",
+   "Своих служебных слоёв нет: кольцо фокуса, зона нажатия и безопасное поле — из Input."
+  ],
+  "nested": {
+   "Input": 18
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Поле ввода: состояние — цветом рамки и сообщения; Hover — обводка `control/border/hover` + слой; Disabled — токены `*/disabled`; Skeleton — загрузка (всё из Input)",
+  "items": [
+   "Default — плейсхолдер «ДД.ММ.ГГ → ДД.ММ.ГГ», под полем подсказка.",
+   "Focus — тёмная рамка и каретка в начале значения.",
+   "Filled — выбранный период основным цветом текста.",
+   "Error — красная рамка, сообщение об ошибке вместо подсказки.",
+   "Disabled — серая заливка; подпись, значение, подсказка (`text/disabled`) и иконка календаря (`icon/disabled`) погашены.",
+   "Hover — обводка `control/border/hover` и слой состояния; Skeleton — плашка вместо поля, подсказка остаётся — высота = Default (E-164) (оба — через вложенный Input).",
+   "Read-only — значение основным цветом, рамка как у Default, панель не открывается; Loading — спиннер в слоте Trailing перед иконкой календаря, панель не открывается (07.12, E-171; через вложенный Input)."
+  ],
+  "axis": [
+   "Default",
+   "Focus",
+   "Filled",
+   "Error",
+   "Disabled",
+   "Hover",
+   "Skeleton",
+   "Read-only",
+   "Loading"
+  ],
+  "combinations": {
+   "complete": true,
+   "variants": 18,
+   "full": 18,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Label position",
+    "values": [
+     "On border",
+     "Above"
+    ],
+    "default": "On border",
+    "figmaDefault": "On border"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Focus",
+     "Filled",
+     "Error",
+     "Disabled",
+     "Hover",
+     "Skeleton",
+     "Read-only",
+     "Loading"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 18,
+  "full": 18,
+  "props": [],
+  "notes": [
+   "Своих свойств у набора нет: подпись, значение и подсказка — свойства слоя `Field` во вложенном Input.",
+   "Код (07.12, E-138, только добавлено): `size` — размер вложенного Input (React — через props, Vue — prop `size`); Figma — L 56; без `size` пока m 48, в следующем major по умолчанию `l` (NM-21)."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Значение — две даты в формате локали и направленная стрелка между ними; подпись — что за период («Период»); подсказка — ограничение («Выгрузить можно за 3 месяца, но в рамках года»).",
+  "Длинный текст: значение и плейсхолдер — одна строка, многоточие; подпись на рамке — одна строка ≤ 240 с многоточием, длинная подпись — Label position=Above (тоже одна строка); даты — одна строка, не усекаются; подсказка и ошибка — до 2 строк, дальше «…» (03.12).",
+  "RTL: стрелка между датами зеркалится, иконка календаря — в начале поля; цифры не зеркалятся.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись и значение одна строка «…», подсказка до 2 строк.",
+  "Текст 200 %: значение усекается многоточием, подсказка и ошибка — до 2 строк; подпись On border при увеличенном шрифте переходит в Above, поле растёт по высоте (`min-height`) — подпись не перекрывает значение (правило `_Field base`, 03.12)."
+ ],
+ "events": [
+  "`click` по полю или иконке — открывает панель (Calendar, Mode=Range, пресеты периодов).",
+  "`change` — выбран период (обе даты) в панели или введён с клавиатуры.",
+  "Esc — закрывает панель, фокус возвращается на поле. У Disabled событий нет."
+ ],
+ "behavior": {
+  "items": [
+   "Проверка периода — после выбора: State=Error и текст ошибки вместо подсказки.",
+   "Рамка и её отклик — из Input; панель — по правилам Calendar."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`role=group` с подписью; две даты — два связанных поля (начало и конец).",
+  "Панель — `role=dialog`; Esc закрывает, фокус возвращается на поле.",
+  "Подсказка и ошибка — `aria-describedby`; ошибка различается не только цветом — текстом.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зона нажатия — у вложенного Input."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "minw:size/field/min"
+   ],
+   "field": [
+    "minw:size/field/min"
+   ]
+  },
+  "all": [
+   "size/field/min"
+  ],
+  "minmax": [
+   "minw=160 size/field/min"
+  ],
+  "rawCount": 18,
+  "raw": [
+   "(root):w=320"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Input",
+    "count": 18
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Date range field — борда · шаблон v3",
+   "id": "3241:6577",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1257,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:",
+   "Токены:",
+   "Read-only —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "DateRangeField",
+  "vue": "DsDateRangeField",
+  "flutter": "DsDateRangeField",
+  "service": false,
+  "props": [
+   "`labelPosition`: on-border | above",
+   "`state`: default | error | disabled | readonly | loading | skeleton (одним prop, как у Input; readonly / loading — 07.12, E-147)",
+   "`size`: s | m | l (без size — m, в следующем major l, NM-21)",
+   "`hint`, `error`: текст",
+   "`panel`: boolean или props Date range panel"
+  ],
+  "propsSource": "code",
+  "states": {
+   "values": [
+    "Default",
+    "Focus",
+    "Filled",
+    "Error",
+    "Disabled",
+    "Hover",
+    "Skeleton",
+    "Read-only",
+    "Loading"
+   ],
+   "platform": [
+    "Focus",
+    "Hover"
+   ],
+   "inner": [
+    "Filled"
+   ],
+   "props": [
+    "`error`",
+    "`disabled`",
+    "`skeleton`",
+    "`readonly`",
+    "`loading`"
+   ],
+   "note": "Error, Disabled, Read-only, Loading, Skeleton — значения prop `state`; в Disabled, Read-only, Loading и Skeleton панель не открывается (07.12, E-147)"
+  },
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "1611:115"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "DateRangeField",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "label",
+    "from",
+    "to",
+    "placeholder",
+    "hint",
+    "error",
+    "state",
+    "labelPosition",
+    "size",
+    "onOpen",
+    "panel",
+    "value",
+    "defaultValue",
+    "onChange",
+    "open",
+    "defaultOpen",
+    "onOpenChange",
+    "formatDate",
+    "locale",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsDateRangeField",
+   "file": "packages/vue/src/DsDateRangeField.vue",
+   "props": [
+    "label",
+    "from",
+    "to",
+    "placeholder",
+    "hint",
+    "error",
+    "state",
+    "labelPosition",
+    "size",
+    "panel",
+    "formatDate",
+    "locale"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/DateRangeField",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; булевых свойств у набора нет; RTL стенд не проверяет; формат даты по локали не проверялся; правки 13.11 (Disabled, подпись на рамке ≤ 240) стендом не перепроверены; parity props с кодом продукта — по манифесту кода, когда он будет (код в репо: React `DateRangeField`, Vue `DsDateRangeField`, E-171)",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; булевых свойств у набора нет; RTL стенд не проверяет; формат даты по локали не проверялся; правки 13.11 (Disabled, подпись на рамке ≤ 240) стендом не перепроверены; parity props с кодом продукта — по манифесту кода, когда он будет (код в репо: React `DateRangeField`, Vue `DsDateRangeField`, E-171)"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `DateRange.Field` → Date range field (State Default | Focus | Filled | Error | Disabled; Hover и Skeleton — новые); база — Input Size=L (56 = legacy 56; до 07.12 в контракте ошибочно M, E-138), Label position=On border, справа иконка `icon/calendar` в слоте Trailing (до 2026-11-15 — `Input addon / Icon`)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "DateRange.Field | Panel | PeriodPresets | PeriodGrid | TimePicker.Wheel",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Date range panel Months=2; Period grid · Desktop / Mobile, Period grid item, Time picker wheel"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

@@ -1,0 +1,489 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "date-range-panel",
+ "name": "Date range panel",
+ "version": "1bc748be6dd3",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Date range panel",
+  "figmaName": "Date range panel",
+  "figmaId": "1663:8388",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Date range panel",
+  "pageId": "1663:6984",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Organism; открывается из Date range field. Собран из Menu item (пресеты), Calendar (Mode=Range) и Button (футер)."
+  ]
+ },
+ "intent": {
+  "purpose": "Панель выбора периода: слева пресеты («Сегодня», «7 дней», «30 дней», «Квартал», «Год», «Свой период»), справа календарь с диапазоном, внизу «Сбросить» и «Применить».",
+  "when": "выбор периода для выгрузки, фильтра, отчёта — из Date range field.",
+  "whenNot": "одна дата — Calendar (Single) в Input; быстрый выбор без календаря: у графика — Chip (patterns §0 п. 4), период всей страницы — Segmented (§2.1).",
+  "choice": [
+   "Presets: On — Web, пресеты слева от календаря; Off — мобильный, панель в Sheet без пресетов, чипы периодов над календарём.",
+   "Show reset: On — по умолчанию, есть выбор для сброса; Off — сбрасывать нечего (обязательный фильтр).",
+   "Пресет подставляет диапазон в календарь; «Свой период» включает ручной выбор.",
+   "Применение: Web — только по «Применить»; мобильный (в Sheet) — сразу при выборе второй даты.",
+   "Недоступные даты — Date cell Disabled, ограничение — в подсказке Date range field."
+  ],
+  "never": "применение периода без «Применить» на Web; пресет, не совпадающий с диапазоном в календаре; пресеты на мобильном (Presets=On в Sheet).",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Кнопки — глагол: «Сбросить», «Применить». «Сбросить» — до 140, одна строка с многоточием; «Применить» всегда у конца строки (2026-11-16).",
+    "Текст 200 %: те же пределы — пресеты одна строка «…», «Сбросить» до 140 «…», заголовок месяца одна строка «…»; высота кнопок не меняется."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — `material/thick` (fill + blur), обводка `border/subtle`, `radius/control`, отступ `space/12`, интервал `space/16`, тень `shadow/ambient` + `shadow/key`.",
+   "Слева — список Menu item (6 пресетов), выбранный — с галочкой.",
+   "`calendar column` (интервал `space/12`): Calendar Mode=Range без своей подложки, тени, отступов и радиуса (внутри панели — одна поверхность, исправлено 2026-11-15); `footer` (интервал `space/8`, прижат к концу) — `reset` (текстовая Button) и `apply` (Button `action/primary/default`, `control/height/sm`).",
+   "Своих служебных слоёв нет: кольцо фокуса и зоны нажатия — у Menu item, Date cell, Button."
+  ],
+  "nested": {
+   "Menu item": 24,
+   "Calendar": 6,
+   "Button": 12
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "Контейнер: своих состояний нет; состояния — у Menu item, Calendar (Date cell) и Button",
+  "items": [
+   "Своих состояний нет. Выбранный пресет — Menu item с галочкой; период — Range start / middle / end в Calendar."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Presets",
+    "values": [
+     "On",
+     "Off"
+    ],
+    "default": "On",
+    "figmaDefault": "On"
+   },
+   {
+    "name": "Months",
+    "values": [
+     "1",
+     "2"
+    ],
+    "default": "1",
+    "figmaDefault": "1"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Show reset",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show today",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Show reset (по умолчанию On) — кнопка «Сбросить» в футере."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Пресеты — короткие периоды («7 дней»): одна строка, «…» по ширине колонки пресетов (03.12; в коде тоже одна строка), полный текст — `title`.",
+  "Кнопки — глагол: «Сбросить», «Применить». «Сбросить» — до 140, одна строка с многоточием; «Применить» всегда у конца строки (2026-11-16).",
+  "RTL: пресеты переходят вправо, календарь зеркалится, кнопки футера меняются местами. На стенде направление не переключается: ar проверен только на обрезку.",
+  "Текст 200 %: те же пределы — пресеты одна строка «…», «Сбросить» до 140 «…», заголовок месяца одна строка «…»; высота кнопок не меняется."
+ ],
+ "events": [
+  "`select` пресета → диапазон в календаре; «Свой период» — ручной выбор.",
+  "`change` — выбран период в календаре.",
+  "«Применить» → `apply`, панель закрывается, период уходит в Date range field; «Сбросить» → `reset`.",
+  "Esc — закрывает без применения, фокус возвращается на поле."
+ ],
+ "behavior": {
+  "items": [
+   "Открывается из Date range field; на мобильном — в Sheet и применяется по второй дате.",
+   "Смена пресета и диапазона — без анимации; тайминги вложенных — их собственные."
+  ],
+  "motion": [
+   "Смена пресета и диапазона — без анимации; тайминги вложенных — их собственные."
+  ]
+ },
+ "a11y": [
+  "`role=dialog` с `aria-label` «Период»; Esc закрывает и возвращает фокус на поле.",
+  "Пресеты — `role=listbox`; календарь — `role=grid`, стрелки двигают дату, Enter выбирает начало и конец.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Menu item, Date cell, Button."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "effects:material/thick/blur",
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:material/thick/fill",
+    "gap:space/16",
+    "p:surface/padding/sm",
+    "r:radius/control",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "presets": [
+    "w:size/date-range/presets"
+   ],
+   "Menu item": [
+    "maxw:size/menu/max",
+    "minw:size/menu/min"
+   ],
+   "calendar column": [
+    "gap:space/12"
+   ],
+   "calendar": [
+    "gap:space/12"
+   ],
+   "footer": [
+    "gap:space/8"
+   ],
+   "today": [
+    "f:action/tertiary/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/6",
+    "r:radius/sm",
+    "s:control/border/default",
+    "sw:border/width/default"
+   ],
+   "reset": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
+   ],
+   "apply": [
+    "f:action/primary/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/6",
+    "r:radius/sm"
+   ],
+   "calendar · next": [
+    "gap:space/12"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "action/tertiary/default",
+   "border/subtle",
+   "border/width/default",
+   "control/border/default",
+   "control/height/sm",
+   "material/thick/blur",
+   "material/thick/fill",
+   "radius/control",
+   "radius/sm",
+   "radius/xs",
+   "shadow/ambient",
+   "shadow/key",
+   "size/button/min",
+   "size/date-range/presets",
+   "size/menu/max",
+   "size/menu/min",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/padding/sm"
+  ],
+  "minmax": [],
+  "rawCount": 2,
+  "raw": [
+   "months:gap=24"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Menu item",
+    "count": 24
+   },
+   {
+    "name": "Calendar",
+    "count": 6
+   },
+   {
+    "name": "Button",
+    "count": 12
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Date range panel — борда · шаблон v3",
+   "id": "2830:11925",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1483,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Панель выбора периода:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:",
+   "Токены:",
+   "Пресеты (27.",
+   "Как legacy DateRange."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "DateRangePanel",
+  "vue": "DsDateRangePanel",
+  "flutter": "DsDateRangePanel",
+  "service": false,
+  "props": [
+   "`presets`: boolean",
+   "`months`: 1 | 2",
+   "`showReset`: boolean = true",
+   "`showToday`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "`months` (01.12): 1 | 2 — ось Figma Months; при 2 Calendar рисует два месяца рядом с общей навигацией (`Calendar months={2}`), дни чужого месяца не показываются; месяц выбранной даты — справа.",
+   "`showToday` (по умолчанию true, Show today) — Button Tertiary S «Сегодня» (`todayLabel`) в начале футера: показывает текущий месяц, выбор не меняет; событие `onToday` / Vue `today`."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "1663:8388"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "DateRangePanel",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "presets",
+    "presetItems",
+    "preset",
+    "defaultPreset",
+    "onPresetChange",
+    "value",
+    "defaultValue",
+    "onChange",
+    "onApply",
+    "applyOnSelect",
+    "onReset",
+    "onClose",
+    "showReset",
+    "months",
+    "showToday",
+    "todayLabel",
+    "onToday",
+    "resetLabel",
+    "applyLabel",
+    "label",
+    "presetsLabel",
+    "today",
+    "min",
+    "max",
+    "isDateDisabled",
+    "locale",
+    "weekStart",
+    "id",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsDateRangePanel",
+   "file": "packages/vue/src/DsDateRangePanel.vue",
+   "props": [
+    "presets",
+    "presetItems",
+    "showReset",
+    "months",
+    "showToday",
+    "todayLabel",
+    "applyOnSelect",
+    "resetLabel",
+    "applyLabel",
+    "label",
+    "presetsLabel",
+    "today",
+    "min",
+    "max",
+    "isDateDisabled",
+    "locale",
+    "weekStart"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/DateRangePanel",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячейки — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства (Show reset); RTL на стенде не зеркалится; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячейки — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства (Show reset); RTL на стенде не зеркалится; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `DateRange.Panel` → Date range panel (Presets On | Off, Show reset); `PeriodPresets.List` → Menu item; `PeriodGrid` → Calendar Mode=Range."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "DateRange.Field | Panel | PeriodPresets | PeriodGrid | TimePicker.Wheel",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Date range panel Months=2; Period grid · Desktop / Mobile, Period grid item, Time picker wheel"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Presets=Off: чипов периодов над календарём (по описанию) нет — слот панели или Sheet, решить."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

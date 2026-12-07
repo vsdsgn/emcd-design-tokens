@@ -1,0 +1,948 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "button",
+ "name": "Button",
+ "version": "37de79d8f958",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Button",
+  "figmaName": "Button",
+  "figmaId": "218:16966",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Button",
+  "pageId": "259:2",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Кнопка действия. Основа — legacy `baseButton` (DS Web + App), доведена до правил 2.0.",
+  "when": "запуск действия: отправить, сохранить, отменить, удалить.",
+  "whenNot": "переход на другую страницу в тексте — ссылка; действие иконкой без подписи — Icon button; выбор варианта — Chip / Segmented.",
+  "choice": [
+   "Badge (22.11): состояние действия после подписи — Badge S «Авто» + `icon/history` (включена автовыгрузка; иконка — расписание, не `refresh`). На Primary — Neutral Solid, на остальных — Accent Subtle. Бейдж не накладывается на край кнопки (в production — белая плашка поверх угла) и не заменяет счётчик.",
+   "Отступ с иконкой (26.11): с той стороны, где включена иконка (`Icon left` / `Icon right`), внешний отступ растёт на `space/4` (L: 12 → 16, S: 6 → 10) — спейсеры `edge L` / `edge R` 0.01 px, видимость привязана к свойству иконки; без иконки отступы прежние.",
+   "Зазор иконка — подпись (18.11): `space/4` у S–L (с полями подписи — 10, как в продукте); XS — `space/2`; поля M — `space/12`",
+   "Матрица (30.11, состав Стефана, как legacy; 03.12 XL снят): 112 вариантов — Primary (только Default), Secondary (Default, Accent, Danger), Tertiary (только Default), Link (Default, Danger) × 4 размера × 4 состояния. Прежние Type Inverted, Tertiary outline, Text сняты.",
+   "Type: Primary — главное действие экрана или блока, одна на группу, на L0–L2; Secondary — второе по важности: серая подложка `action/secondary/*`, тон только текстом (Default `text/primary` · Accent `text/accent` · Danger `text/danger`); Отмена, Назад, Фильтры — тоже Secondary; только на L0–L1; Tertiary — обводка `control/border/default`, текст `text/primary`: третье по важности и на L2–L3 / пёстрой подложке; Link — действие внутри строки или текста: без подложки и отступов, высота = строка.",
+   "Tone: Default — цвет типа; Danger — разрушающее действие, только у Secondary и Link (необратимое действие в подтверждении — Secondary · Danger); Accent — только у Secondary.",
+   "Size: S 32 — таблицы, тулбары, фильтры; M 40 — по умолчанию в Web; L 48 — по умолчанию в App и мобильном вебе, главный CTA внизу экрана App, Modal. XL 56 снят 03.12 (решение Стефана): экземпляры XL → L. Умолчание набора — M.",
+   "Кнопки в группе — одного размера; рядом с полем — размер поля (Input M ↔ Button M). Primary — на L0–L2.",
+   "Type=Link — без внутренних отступов (17.11): текст стоит по краю, как ссылка в продукте («Подробнее», «Создать группу»); зона нажатия — служебный слой; Hover / Pressed — меняется сам текст, без подчёркивания.",
+   "Size=XS 24 (17.11, по продукту: «RU», мелкие действия в шапке сайдбара и плотных панелях) — `control/height/xs`, подпись `type/label/sm`, без min-width; только Web с указателем. Иконки кнопки — цвета подписи во всех вариантах (17.11, исправлено).",
+   "Type=Link, Tone=Default (17.11, Стефан: брендовый): подпись и иконка — `action/primary/default` (#8f42ff в обеих темах); Hover / Pressed — `text/accent-hover` / `-pressed`. Link · Danger — `text/danger` во всех состояниях."
+  ],
+  "never": "две Primary рядом; Tone=Danger для обычных действий; иконку без подписи; подпись в две строки.",
+  "limits": {
+   "figma": [
+    "minw=64 size/button/min"
+   ],
+   "text": [
+    "Подпись — одна строка, глагол действия; при нехватке ширины — усечение «…» (слой `label` HUG до `maxWidth` 288 = `layout/min-viewport` − 2 × `layout/margin`, `maxLines` 1; 06.12, E-083), полный текст — в `title` / тултипе. Ширина кнопки — по подписи или по контейнеру, min 64; в кнопке на всю ширину иконка и подпись — парой по центру, как legacy `baseButton` (06.12, E-083 / E-101 / E-105; было 03.12: иконка у края, подпись по центру).",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`.",
+    "Size=XS 24 (17.11, по продукту: «RU», мелкие действия в шапке сайдбара и плотных панелях) — `control/height/xs`, подпись `type/label/sm`, без min-width; только Web с указателем. Иконки кнопки — цвета подписи во всех вариантах (17.11, исправлено)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: подложка, радиус `radius/control` (12; 16.11 по продукту Web App, было `radius/container` 16), отступы, min-width 64.",
+   "`icon left`, `label`, `icon right`; `Progress circle` Mode=Indeterminate (Loading) — вместо содержимого, ширина не меняется; цвет спиннера — по тону кнопки (дорожка и дуга; у Danger — `text/danger` / `icon/danger`), Disabled — дуга `icon/disabled`.",
+   "Служебные: `state layer`, `focus ring`, зоны `hit area · web` / `· app`, `safe area · outer`.",
+   "Ссылка-действие отдельной строкой («Подробнее», «Активировать промокод») — Type=Link; отдельного компонента Link нет (решение Стефана 26.11; legacy Links → Button Link). Заливку и цвет экземпляра не переопределяем: нужен другой вид — другой Type."
+  ],
+  "nested": {
+   "Progress circle": 112,
+   "(icons)": 224,
+   "Badge": 112
+  },
+  "serviceLayers": {
+   "ring": 112,
+   "hitWeb": 112,
+   "hitApp": 112,
+   "safe": 112
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`; Pressed — ещё масштаб 0.96; у Type=Link меняется цвет текста",
+  "items": [
+   "Default, Hover, Pressed, Disabled — ось State. Loading — свойство (спиннер, кнопка не нажимается).",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).",
+   "Disabled — не реагирует; причину объяснить рядом."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 112,
+   "full": 192,
+   "allowed": [
+    "Type=Link, Tone=Danger, Size=L, State=Default",
+    "Type=Link, Tone=Danger, Size=L, State=Disabled",
+    "Type=Link, Tone=Danger, Size=L, State=Hover",
+    "Type=Link, Tone=Danger, Size=L, State=Pressed",
+    "Type=Link, Tone=Danger, Size=M, State=Default",
+    "Type=Link, Tone=Danger, Size=M, State=Disabled",
+    "Type=Link, Tone=Danger, Size=M, State=Hover",
+    "Type=Link, Tone=Danger, Size=M, State=Pressed",
+    "Type=Link, Tone=Danger, Size=S, State=Default",
+    "Type=Link, Tone=Danger, Size=S, State=Disabled",
+    "Type=Link, Tone=Danger, Size=S, State=Hover",
+    "Type=Link, Tone=Danger, Size=S, State=Pressed",
+    "Type=Link, Tone=Danger, Size=XS, State=Default",
+    "Type=Link, Tone=Danger, Size=XS, State=Disabled",
+    "Type=Link, Tone=Danger, Size=XS, State=Hover",
+    "Type=Link, Tone=Danger, Size=XS, State=Pressed",
+    "Type=Link, Tone=Default, Size=L, State=Default",
+    "Type=Link, Tone=Default, Size=L, State=Disabled",
+    "Type=Link, Tone=Default, Size=L, State=Hover",
+    "Type=Link, Tone=Default, Size=L, State=Pressed",
+    "Type=Link, Tone=Default, Size=M, State=Default",
+    "Type=Link, Tone=Default, Size=M, State=Disabled",
+    "Type=Link, Tone=Default, Size=M, State=Hover",
+    "Type=Link, Tone=Default, Size=M, State=Pressed",
+    "Type=Link, Tone=Default, Size=S, State=Default",
+    "Type=Link, Tone=Default, Size=S, State=Disabled",
+    "Type=Link, Tone=Default, Size=S, State=Hover",
+    "Type=Link, Tone=Default, Size=S, State=Pressed",
+    "Type=Link, Tone=Default, Size=XS, State=Default",
+    "Type=Link, Tone=Default, Size=XS, State=Disabled",
+    "Type=Link, Tone=Default, Size=XS, State=Hover",
+    "Type=Link, Tone=Default, Size=XS, State=Pressed",
+    "Type=Primary, Tone=Default, Size=L, State=Default",
+    "Type=Primary, Tone=Default, Size=L, State=Disabled",
+    "Type=Primary, Tone=Default, Size=L, State=Hover",
+    "Type=Primary, Tone=Default, Size=L, State=Pressed",
+    "Type=Primary, Tone=Default, Size=M, State=Default",
+    "Type=Primary, Tone=Default, Size=M, State=Disabled",
+    "Type=Primary, Tone=Default, Size=M, State=Hover",
+    "Type=Primary, Tone=Default, Size=M, State=Pressed",
+    "Type=Primary, Tone=Default, Size=S, State=Default",
+    "Type=Primary, Tone=Default, Size=S, State=Disabled",
+    "Type=Primary, Tone=Default, Size=S, State=Hover",
+    "Type=Primary, Tone=Default, Size=S, State=Pressed",
+    "Type=Primary, Tone=Default, Size=XS, State=Default",
+    "Type=Primary, Tone=Default, Size=XS, State=Disabled",
+    "Type=Primary, Tone=Default, Size=XS, State=Hover",
+    "Type=Primary, Tone=Default, Size=XS, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=L, State=Default",
+    "Type=Secondary, Tone=Accent, Size=L, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=L, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=L, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=M, State=Default",
+    "Type=Secondary, Tone=Accent, Size=M, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=M, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=M, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=S, State=Default",
+    "Type=Secondary, Tone=Accent, Size=S, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=S, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=S, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=XS, State=Default",
+    "Type=Secondary, Tone=Accent, Size=XS, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=XS, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=XS, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=L, State=Default",
+    "Type=Secondary, Tone=Danger, Size=L, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=L, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=L, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=M, State=Default",
+    "Type=Secondary, Tone=Danger, Size=M, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=M, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=M, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=S, State=Default",
+    "Type=Secondary, Tone=Danger, Size=S, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=S, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=S, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=XS, State=Default",
+    "Type=Secondary, Tone=Danger, Size=XS, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=XS, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=XS, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=L, State=Default",
+    "Type=Secondary, Tone=Default, Size=L, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=L, State=Hover",
+    "Type=Secondary, Tone=Default, Size=L, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=M, State=Default",
+    "Type=Secondary, Tone=Default, Size=M, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=M, State=Hover",
+    "Type=Secondary, Tone=Default, Size=M, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=S, State=Default",
+    "Type=Secondary, Tone=Default, Size=S, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=S, State=Hover",
+    "Type=Secondary, Tone=Default, Size=S, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=XS, State=Default",
+    "Type=Secondary, Tone=Default, Size=XS, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=XS, State=Hover",
+    "Type=Secondary, Tone=Default, Size=XS, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=L, State=Default",
+    "Type=Tertiary, Tone=Default, Size=L, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=L, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=L, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=M, State=Default",
+    "Type=Tertiary, Tone=Default, Size=M, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=M, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=M, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=S, State=Default",
+    "Type=Tertiary, Tone=Default, Size=S, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=S, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=S, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=XS, State=Default",
+    "Type=Tertiary, Tone=Default, Size=XS, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=XS, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=XS, State=Pressed"
+   ],
+   "forbidden": [
+    "Type=Primary, Tone=Danger, Size=XS, State=Default",
+    "Type=Primary, Tone=Danger, Size=XS, State=Hover",
+    "Type=Primary, Tone=Danger, Size=XS, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=XS, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=S, State=Default",
+    "Type=Primary, Tone=Danger, Size=S, State=Hover",
+    "Type=Primary, Tone=Danger, Size=S, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=S, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=M, State=Default",
+    "Type=Primary, Tone=Danger, Size=M, State=Hover",
+    "Type=Primary, Tone=Danger, Size=M, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=M, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=L, State=Default",
+    "Type=Primary, Tone=Danger, Size=L, State=Hover",
+    "Type=Primary, Tone=Danger, Size=L, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=L, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=XS, State=Default",
+    "Type=Primary, Tone=Accent, Size=XS, State=Hover",
+    "Type=Primary, Tone=Accent, Size=XS, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=XS, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=S, State=Default",
+    "Type=Primary, Tone=Accent, Size=S, State=Hover",
+    "Type=Primary, Tone=Accent, Size=S, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=S, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=M, State=Default",
+    "Type=Primary, Tone=Accent, Size=M, State=Hover",
+    "Type=Primary, Tone=Accent, Size=M, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=M, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=L, State=Default",
+    "Type=Primary, Tone=Accent, Size=L, State=Hover",
+    "Type=Primary, Tone=Accent, Size=L, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=L, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=XS, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=XS, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=XS, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=XS, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=S, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=S, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=S, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=S, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=M, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=M, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=M, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=M, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=L, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=L, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=L, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=L, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=XS, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=XS, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=XS, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=XS, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=S, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=S, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=S, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=S, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=M, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=M, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=M, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=M, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=L, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=L, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=L, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=L, State=Disabled",
+    "Type=Link, Tone=Accent, Size=XS, State=Default",
+    "Type=Link, Tone=Accent, Size=XS, State=Hover",
+    "Type=Link, Tone=Accent, Size=XS, State=Pressed",
+    "Type=Link, Tone=Accent, Size=XS, State=Disabled",
+    "Type=Link, Tone=Accent, Size=S, State=Default",
+    "Type=Link, Tone=Accent, Size=S, State=Hover",
+    "Type=Link, Tone=Accent, Size=S, State=Pressed",
+    "Type=Link, Tone=Accent, Size=S, State=Disabled",
+    "Type=Link, Tone=Accent, Size=M, State=Default",
+    "Type=Link, Tone=Accent, Size=M, State=Hover",
+    "Type=Link, Tone=Accent, Size=M, State=Pressed",
+    "Type=Link, Tone=Accent, Size=M, State=Disabled",
+    "Type=Link, Tone=Accent, Size=L, State=Default",
+    "Type=Link, Tone=Accent, Size=L, State=Hover",
+    "Type=Link, Tone=Accent, Size=L, State=Pressed",
+    "Type=Link, Tone=Accent, Size=L, State=Disabled"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Primary",
+     "Tone": "Danger"
+    },
+    {
+     "Type": "Primary",
+     "Tone": "Accent"
+    },
+    {
+     "Type": "Tertiary",
+     "Tone": "Danger"
+    },
+    {
+     "Type": "Tertiary",
+     "Tone": "Accent"
+    },
+    {
+     "Type": "Link",
+     "Tone": "Accent"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Primary",
+     "Secondary",
+     "Tertiary",
+     "Link"
+    ],
+    "default": "Primary",
+    "figmaDefault": "Primary"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Default",
+     "Danger",
+     "Accent"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 112,
+  "full": 192,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Button",
+    "boundIn": 112,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon left",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 112,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon right",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 112,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon left · swap",
+    "type": "instance-swap",
+    "default": "icon/plus",
+    "boundIn": 112,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon right · swap",
+    "type": "instance-swap",
+    "default": "icon/arrow-right",
+    "boundIn": 112,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 112,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Loading",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 112,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 112,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 112,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Badge",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 112,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon left · swap",
+   "type": "instance-swap"
+  },
+  {
+   "name": "Icon right · swap",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Подпись — одна строка, глагол действия; при нехватке ширины — усечение «…» (слой `label` HUG до `maxWidth` 288 = `layout/min-viewport` − 2 × `layout/margin`, `maxLines` 1; 06.12, E-083), полный текст — в `title` / тултипе. Ширина кнопки — по подписи или по контейнеру, min 64; в кнопке на всю ширину иконка и подпись — парой по центру, как legacy `baseButton` (06.12, E-083 / E-101 / E-105; было 03.12: иконка у края, подпись по центру).",
+  "Иконки слева и справа — через Icon left / Icon right + swap. RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.",
+  "Немецкий и казахский: закладывать +35 % ширины; не фиксировать ширину под русский текст."
+ ],
+ "events": [
+  "`click`; при Loading и Disabled не испускается."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Pressed: слой → 10 % и масштаб `motion/scale/press` 0.96 от центра (transform, раскладка не меняется), 120 мс. В макете Pressed — только слой.",
+   "Хаптик: `haptic/press` (light) на касании — iOS, Android, Mobile web; Web — нет.",
+   "Loading — спиннер крутится непрерывно; повторное нажатие блокируется.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Pressed: слой → 10 % и масштаб `motion/scale/press` 0.96 от центра (transform, раскладка не меняется), 120 мс. В макете Pressed — только слой."
+  ]
+ },
+ "a11y": [
+  "Нативный `<button>`, имя из подписи; Enter и Пробел.",
+  "Loading — `aria-busy`; Disabled — `aria-disabled`, фокус сохраняется.",
+  "Контраст: белый текст на заливке ≥ 4.5:1; цветной текст (Link, Secondary) ≥ 4.5:1 на L0; Primary на L3 в тёмной теме < 3:1 — не ставить."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:action/disabled",
+    "f:action/primary/default",
+    "f:action/secondary/default",
+    "f:action/tertiary/default",
+    "gap:space/2",
+    "gap:space/4",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "h:control/height/xs",
+    "minw:size/button/min",
+    "p:space/12",
+    "p:space/4",
+    "p:space/6",
+    "r:radius/control",
+    "r:radius/control-xs",
+    "r:radius/sm",
+    "r:radius/xs",
+    "s:control/border/default",
+    "sw:border/width/default"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/control",
+    "r:radius/control-xs",
+    "r:radius/sm"
+   ],
+   "spinner": [
+    "h:icon/size/control",
+    "h:icon/size/inline",
+    "h:icon/size/sm",
+    "w:icon/size/control",
+    "w:icon/size/inline",
+    "w:icon/size/sm"
+   ],
+   "icon left": [
+    "h:icon/size/control",
+    "h:icon/size/inline",
+    "h:icon/size/sm",
+    "w:icon/size/control",
+    "w:icon/size/inline",
+    "w:icon/size/sm"
+   ],
+   "pad L": [
+    "w:space/2"
+   ],
+   "label": [
+    "f:action/primary/default",
+    "f:text/accent",
+    "f:text/accent-hover",
+    "f:text/accent-pressed",
+    "f:text/danger",
+    "f:text/disabled",
+    "f:text/on-accent",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "pad R": [
+    "w:space/2"
+   ],
+   "badge": [
+    "f:accent/subtle",
+    "f:action/inverse/default",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs"
+   ],
+   "icon right": [
+    "h:icon/size/control",
+    "h:icon/size/inline",
+    "h:icon/size/sm",
+    "w:icon/size/control",
+    "w:icon/size/inline",
+    "w:icon/size/sm"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid",
+    "sw:border/width/default"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring",
+    "r:radius/focus-ring-inner",
+    "r:radius/focus-ring-xs",
+    "r:radius/sm",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "safe area · content": [
+    "f:status/success/solid"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "action/disabled",
+   "action/inverse/default",
+   "action/primary/default",
+   "action/secondary/default",
+   "action/tertiary/default",
+   "border/focus-ring",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/border/default",
+   "control/height/lg",
+   "control/height/md",
+   "control/height/sm",
+   "control/height/xs",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/control",
+   "icon/size/inline",
+   "icon/size/sm",
+   "radius/control",
+   "radius/control-xs",
+   "radius/focus-ring",
+   "radius/focus-ring-inner",
+   "radius/focus-ring-xs",
+   "radius/sm",
+   "radius/xs",
+   "size/badge-height/sm",
+   "size/badge/max",
+   "size/button/min",
+   "space/12",
+   "space/2",
+   "space/4",
+   "space/6",
+   "space/8",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/accent",
+   "text/accent-hover",
+   "text/accent-pressed",
+   "text/danger",
+   "text/disabled",
+   "text/on-accent",
+   "text/primary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size",
+   "type/label/sm/line-height",
+   "type/label/sm/size"
+  ],
+  "minmax": [
+   "minw=64 size/button/min"
+  ],
+  "rawCount": 224,
+  "raw": [
+   "hit area · web:w=81",
+   "hit area · web:h=40",
+   "hit area · web:w=54",
+   "hit area · web:h=24",
+   "hit area · web:w=69",
+   "hit area · web:h=32",
+   "hit area · web:w=87",
+   "hit area · web:h=48",
+   "hit area · web:w=46",
+   "hit area · web:w=64"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Progress circle",
+    "count": 112
+   },
+   {
+    "name": "icons",
+    "count": 224
+   },
+   {
+    "name": "Badge",
+    "count": 112
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Account widget",
+   "Action bar",
+   "Authorization widget",
+   "Bulk action bar",
+   "Date range panel",
+   "Dropdown panel",
+   "Empty state",
+   "Input amount",
+   "Modal",
+   "Page header",
+   "Promo card",
+   "Sheet",
+   "Side panel",
+   "Sidebar",
+   "Stat strip",
+   "Status screen",
+   "Status summary",
+   "Suggest",
+   "Toast",
+   "Tooltip tour",
+   "Top bar"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.",
+   "Размер по умолчанию: Web — M, App и Mobile web — L."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Button — борда · шаблон v3",
+   "id": "3203:2666",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 5056,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Badge (22.",
+   "Кнопка действия.",
+   "Когда использовать:",
+   "Когда нет:",
+   "Матрица (30.",
+   "• Primary —",
+   "• Secondary —",
+   "• Tertiary —",
+   "• Link —",
+   "• Default —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Button",
+  "vue": "DsButton",
+  "flutter": "DsButton",
+  "service": false,
+  "props": [
+   "`type`: primary | secondary | tertiary | link",
+   "`tone`: default | danger | accent",
+   "`size`: xs | s | m | l",
+   "`label`: string или слот",
+   "`iconLeft`: boolean = false",
+   "`iconRight`: boolean = false",
+   "`loading`: boolean = false",
+   "`badge`: boolean = false",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "`iconLeft` / `iconRight` в коде — слоты, а не boolean + swap.",
+   "`type`: primary | secondary | tertiary | link; `tone` вне матрицы (Primary · Danger, Tertiary · Accent) код не применяет — класс тона не ставится."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "218:16966"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Button",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "badge",
+    "badgeIcon",
+    "type",
+    "tone",
+    "size",
+    "label",
+    "iconLeft",
+    "iconRight",
+    "loading",
+    "htmlType",
+    "fullWidth"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsButton",
+   "file": "packages/vue/src/DsButton.vue",
+   "props": [
+    "type",
+    "tone",
+    "size",
+    "label",
+    "badge",
+    "badgeIcon",
+    "loading",
+    "disabled",
+    "htmlType",
+    "fullWidth"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Button",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний (min-width — `size/button/min` во всех вариантах)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний (min-width — `size/button/min` во всех вариантах)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката)"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `baseButton` Type: Primary → Primary; Secondary base → Secondary; Secondary accent → Secondary · Accent; Stroke base → Tertiary; Text accent / Link → Link; Error → Secondary · Danger; white, Stroke accent, Success — не переносим (матрица 30.11).",
+   "Size: Small 36 → S 32; M 40 — новый; Large 56 → L 48 (XL 56 снят 03.12, решение Стефана).",
+   "Has left icon / Has right icon / Has text → Icon left / Icon right / Label; без текста → Icon button.",
+   "Active No | Yes → State; Focus ring и Loading — новые.",
+   "Строка Button в `docs/migration/components.csv` обновлена под эти типы 2026-11-12."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "baseButton | Button back",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · состав как legacy 30.11"
+   },
+   {
+    "source": "DS App",
+    "set": "Button | Links | button small | xsmall",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · состав как legacy 30.11"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

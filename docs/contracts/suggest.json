@@ -1,0 +1,638 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "suggest",
+ "name": "Suggest",
+ "version": "d20ef167ea7f",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Suggest",
+  "figmaName": "Suggest",
+  "figmaId": "1577:3185",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Suggest",
+  "pageId": "366:2736",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Сообщение или предложение внутри страницы: карточка или полоса на всю ширину — иконка слева, заголовок, описание, 0–2 кнопки, крестик. Заменяет Alert и Banner.",
+  "when": "предложение действия («Создай Watcher link»), объявление («Кошелёк теперь отдельный»), ограничение или предупреждение в контексте.",
+  "whenNot": "краткий отклик на действие — Toast; блокирующий вопрос — Modal; промо-карточка с картинкой — Promo card.",
+  "choice": [
+   "Layout: Card — в колонке или карточке, кнопки под текстом; Strip — вверху страницы на всю ширину, кнопки в строку справа.",
+   "Tone: Neutral — по умолчанию (`surface/raised`); Accent — предложение и информационное объявление (`accent/subtle`; тона Info нет — Info = цвет бренда, 2026-11-16); Success, Warning, Danger — системное объявление (`status/*/subtle`).",
+   "Primary action / Secondary action: 0, 1 или 2 кнопки; Secondary action без Primary action не включается. Ряд кнопок скрывается вместе с Primary action (13.11).",
+   "Show title / Show description: хотя бы одно включено. Show leading — левый блок вкл / выкл; Leading — слот: по умолчанию иконка тона, можно логотип продукта или монету (Coin) (слот с 2026-11-16). Close — крестик, если сообщение можно скрыть.",
+   "Кнопка действия — всегда Tertiary S (решение 2026-11-26; заменяет решение 2026-11-16 про Secondary / Primary). Ошибку сервера в форме показываем не Suggest, а плашкой над CTA — `docs/patterns.md` 3.15.",
+   "Strip (04.12, вариант A, ок Стефана; заменяет «в Base все тона нейтральны» 01.12): подложка `status/*/subtle` (Accent — `accent/subtle`), обводка `status/*/border` (Accent — `border/accent`), Neutral — `surface/level-2` + `border/subtle`; иконка тона слева (слот Leading, Show leading); заголовок `text/primary`; кнопка Tertiary S; уже 560 (Compact) — кнопки переносятся под текст (WRAP, текст min `size/field/min`). Код: prop `toned` (сейчас false), умолчание для strip — NM-18 (`docs/migration/next-major.md`)."
+  ],
+  "never": "больше двух кнопок; автоскрытие по таймеру (это Toast).",
+  "limits": {
+   "figma": [
+    "minw=280 size/card/min"
+   ],
+   "text": [
+    "Длинный текст: заголовок — до 2 строк, описание — до 3 (`maxLines`), дальше «…» (03.12); min ширины — `size/card/min`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень: подложка `surface/raised` (Neutral) / `accent/subtle` (Accent) / `status/*/subtle`, обводка `border/subtle` (`border/width/default`), Card — `radius/surface`, Strip — `radius/inner` (17.11, по продукту: плашка, не капсула); отступы `space/16` / `space/12`, справа у Card `space/48` под крестик, у Strip `space/16`; у Strip заголовок `type/label/md` цвета тона (`status/*/on-subtle`, `accent/on-subtle`), центр по вертикали, зазор `space/16`; ширина 480 (Card) / 960 (Strip) числом.",
+   "Иконка `icon/size/md` по тону (`icon/info`, `icon/check-circle`, `icon/alert-triangle`, `icon/alert-circle`) → `content` (`space/12`): `text` (`space/4`; `title` — `type/label/lg`, `text/primary`; `description` — `type/label/md`, `text/secondary`) и `actions` (`space/8`).",
+   "`primary` — вложенная Button `control/height/sm`: Tertiary S во всех вариантах (2026-11-26: Secondary / Primary на тонированной подложке сливались с цветом сообщения, кнопка выглядела полупрозрачной); `secondary` — Button с обводкой (`action/tertiary/default`, `control/border/default`).",
+   "`close` — Icon button `control/height/sm` в правом верхнем углу."
+  ],
+  "nested": {
+   "media/status": 6,
+   "Button": 20,
+   "Icon button": 10,
+   "(icons)": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет у контейнера: неинтерактивный; состояния — у вложенных Button и крестика",
+  "items": [
+   "Своих состояний нет: показан, пока причина не устранена, или скрыт крестиком. Hover / Pressed / Focus / Disabled — у вложенных кнопок и крестика."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 10,
+   "full": 10,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Layout",
+    "values": [
+     "Card",
+     "Strip"
+    ],
+    "default": "Card",
+    "figmaDefault": "Card"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Neutral",
+     "Accent",
+     "Success",
+     "Warning",
+     "Danger"
+    ],
+    "default": "Neutral",
+    "figmaDefault": "Neutral"
+   }
+  ],
+  "variants": 10,
+  "full": 10,
+  "props": [
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Кошелёк EMCD Coinhold Wallet — ранее Основной счёт",
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show title",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "default": "Теперь у него отдельный адрес, и мы установили его автоматически, чтобы сохранить выплаты",
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show description",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show leading",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Primary action",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Secondary action",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Close",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Leading",
+    "type": "slot",
+    "default": null,
+    "boundIn": 10,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Leading",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Title — суть одной фразой; Description — что изменилось и что делать; подпись кнопки — глагол.",
+  "Длинный текст: заголовок — до 2 строк, описание — до 3 (`maxLines`), дальше «…» (03.12); min ширины — `size/card/min`.",
+  "Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок 2 строки, описание 3, дальше «…».",
+  "Текст 200 %: те же пределы — заголовок 2 строки, описание 3, дальше «…»; полный текст — на странице; иконка, крестик и высота кнопок не масштабируются.",
+  "RTL: иконка, текст и кнопки зеркалятся; стенд RTL не проверяет."
+ ],
+ "events": [
+  "Primary action, Secondary action — нажатие кнопки.",
+  "Close — нажатие крестика, Suggest скрывается."
+ ],
+ "behavior": {
+  "items": [
+   "Остаётся на странице, пока причина не устранена; сам не исчезает.",
+   "Движение кнопок — как у Button."
+  ],
+  "motion": [
+   "Движение кнопок — как у Button."
+  ]
+ },
+ "a11y": [
+  "`role=\"region\"` с `aria-label`; для Warning и Danger — `role=\"alert\"`.",
+  "Крестик — кнопка с `aria-label` «Закрыть»; иконка дублируется текстом.",
+  "Кнопки достижимы по Tab в порядке чтения. Кольцо фокуса и зоны нажатия — у вложенных Button и крестика."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:accent/subtle",
+    "f:status/danger/subtle",
+    "f:status/success/subtle",
+    "f:status/warning/subtle",
+    "f:surface/level-2",
+    "gap:space/16",
+    "minw:size/card/min",
+    "p:space/16",
+    "p:space/48",
+    "p:surface/padding/md",
+    "p:surface/padding/sm",
+    "r:radius/control",
+    "r:radius/control-sm",
+    "s:border/accent",
+    "s:border/subtle",
+    "s:status/danger/border",
+    "s:status/success/border",
+    "s:status/warning/border",
+    "sw:border/width/default"
+   ],
+   "light": [
+    "effects:light/ambient/blur",
+    "f:light/status/attention",
+    "f:light/status/brand",
+    "f:light/status/error",
+    "f:light/status/neutral",
+    "f:light/status/success",
+    "visible:decor/light"
+   ],
+   "content": [
+    "gap2:space/12",
+    "gap:space/12"
+   ],
+   "text": [
+    "gap:space/4",
+    "minw:size/field/min"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/lg/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/lg/line-height",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "description": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "actions": [
+    "gap:space/8"
+   ],
+   "primary": [
+    "f:action/secondary/default",
+    "f:action/tertiary/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/6",
+    "r:radius/sm",
+    "s:control/border/default",
+    "sw:border/width/default"
+   ],
+   "secondary": [
+    "f:action/tertiary/default",
+    "gap:space/4",
+    "h:control/height/sm",
+    "minw:size/button/min",
+    "p:space/6",
+    "r:radius/sm",
+    "s:control/border/default",
+    "sw:border/width/default"
+   ],
+   "close": [
+    "gap:space/6",
+    "h:control/height/sm",
+    "r:radius/sm",
+    "w:control/height/sm"
+   ],
+   "colored border": [
+    "r:radius/control",
+    "r:radius/control-sm",
+    "s:border/accent",
+    "s:status/danger/solid",
+    "s:status/success/solid",
+    "s:status/warning/solid",
+    "sw:border/width/default",
+    "visible:decor/tint"
+   ],
+   "icon/info": [
+    "h:icon/size/md",
+    "w:icon/size/md"
+   ]
+  },
+  "all": [
+   "accent/subtle",
+   "action/secondary/default",
+   "action/tertiary/default",
+   "border/accent",
+   "border/subtle",
+   "border/width/default",
+   "control/border/default",
+   "control/height/sm",
+   "decor/light",
+   "decor/tint",
+   "font-weight/medium",
+   "font/family/text",
+   "icon/size/md",
+   "light/ambient/blur",
+   "light/status/attention",
+   "light/status/brand",
+   "light/status/error",
+   "light/status/neutral",
+   "light/status/success",
+   "radius/control",
+   "radius/control-sm",
+   "radius/sm",
+   "size/button/min",
+   "size/card/min",
+   "size/field/min",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/48",
+   "space/6",
+   "space/8",
+   "status/danger/border",
+   "status/danger/solid",
+   "status/danger/subtle",
+   "status/success/border",
+   "status/success/solid",
+   "status/success/subtle",
+   "status/warning/border",
+   "status/warning/solid",
+   "status/warning/subtle",
+   "surface/level-2",
+   "surface/padding/md",
+   "surface/padding/sm",
+   "text/primary",
+   "text/secondary",
+   "type/label/lg/line-height",
+   "type/label/lg/size",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "minw=280 size/card/min"
+  ],
+  "rawCount": 10,
+  "raw": [
+   "(root):w=480",
+   "(root):w=960"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "media/status",
+    "count": 6
+   },
+   {
+    "name": "Button",
+    "count": 20
+   },
+   {
+    "name": "Icon button",
+    "count": 10
+   },
+   {
+    "name": "icons",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Suggest — борда · шаблон v3",
+   "id": "2288:6997",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 2662,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:",
+   "Legacy:",
+   "Токены:",
+   "Card —",
+   "Кнопки (26.",
+   "Перенос 1:",
+   "Strip (04."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Suggest",
+  "vue": "DsSuggest",
+  "flutter": "DsSuggest",
+  "service": false,
+  "props": [
+   "`layout`: card | strip",
+   "`tone`: neutral | accent | success | warning | danger",
+   "`title`: string или слот",
+   "`showTitle`: boolean = true",
+   "`description`: string или слот",
+   "`showDescription`: boolean = true",
+   "`showLeading`: boolean = true",
+   "`primaryAction`: boolean = true",
+   "`secondaryAction`: boolean = false",
+   "`close`: boolean = true",
+   "`leading`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Декор Expressive (01.12): слой `emcd-suggest__decor` — обводка цвета тона (`status/<тон>/solid`, Accent — `border/accent`) и свечение снизу `light/status/<тон>` (warning → attention, danger → error, accent → brand) с размытием `light/ambient/blur`; рисуется только под `[data-style=\"expressive\"]`, в Base — нейтрально. Действие — Button Secondary S у всех тонов (26.11). Цвет заголовка Strip — тона (ждёт решения Стефана)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "1577:3185"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Suggest",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "layout",
+    "tone",
+    "title",
+    "showTitle",
+    "description",
+    "showDescription",
+    "showLeading",
+    "leading",
+    "toned",
+    "actionType",
+    "primaryAction",
+    "primaryLabel",
+    "onPrimary",
+    "secondaryAction",
+    "secondaryLabel",
+    "onSecondary",
+    "close",
+    "onClose",
+    "closeLabel",
+    "children"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSuggest",
+   "file": "packages/vue/src/DsSuggest.vue",
+   "props": [
+    "layout",
+    "tone",
+    "title",
+    "showTitle",
+    "description",
+    "showDescription",
+    "showLeading",
+    "toned",
+    "actionType",
+    "primaryAction",
+    "primaryLabel",
+    "secondaryAction",
+    "secondaryLabel",
+    "close",
+    "closeLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Suggest",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "не перезапускался после правок 13.11 (ряд кнопок скрывается с Primary action) и 14.11 (Accent — Button Primary)",
+  "variablesCheck": "ширина корня 480 (Card) / 960 (Strip) числом",
+  "auditParity": "0 (13.11, прогон по страницам компонентов)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; перепроверка Dark 15.11 пройдена (после принятия в Components `surface/raised` Dark → `neutral/700`): различим на L0–L2; на L3 приподнятая поверхность равна L3 и держится обводкой / тенью — правило, не дефект (Neutral; держит обводка `border/subtle`, тени у Suggest нет); Strip в кресте виден только левой частью (ячейка уже 960); RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "issues",
+    "evidence": "не перезапускался после правок 13.11 (ряд кнопок скрывается с Primary action) и 14.11 (Accent — Button Primary)"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня 480 (Card) / 960 (Strip) числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (13.11, прогон по страницам компонентов)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; перепроверка Dark 15.11 пройдена (после принятия в Components `surface/raised` Dark → `neutral/700`): различим на L0–L2; на L3 приподнятая поверхность равна L3 и держится обводкой / тенью — правило, не дефект (Neutral; держит обводка `border/subtle`, тени у Suggest нет); Strip в кресте виден только левой частью (ячейка уже 960); RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web Banner, Alert → Suggest (Layout Card | Strip, Tone, Leading, Primary action, Secondary action, Close).",
+   "MAJOR 2026-11-16: тон Info удалён (Info = цвет бренда) — экземпляры Info → Accent.",
+   "MAJOR 2026-11-16: булево Leading → Show leading, иконка — в слоте Leading (оверрайды иконки в макетах сбросятся).",
+   "Продукт: suggest, notifications, banner → Suggest."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "baseCard / banner | base Banner --2.0",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12)"
+   },
+   {
+    "source": "DS App",
+    "set": "Alert",
+    "status": "слит",
+    "origin": "1:1 из legacy (01.12)"
+   },
+   {
+    "source": "DS App",
+    "set": "banner-info",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

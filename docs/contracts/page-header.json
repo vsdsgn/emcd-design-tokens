@@ -1,0 +1,549 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "page-header",
+ "name": "Page header",
+ "version": "303e910bde3d",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Page header",
+  "figmaName": "Page header",
+  "figmaId": "67:410",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "organism",
+  "page": "Header",
+  "pageId": "366:5290",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Header», организм. Вложены Breadcrumbs, Button (слот Actions) и Tabs (слот Tabs); служебных слоёв у корня нет."
+  ]
+ },
+ "intent": {
+  "purpose": "Шапка страницы: заголовок раздела / объекта, подзаголовок-сводка, действия страницы, табы разделов.",
+  "when": "заголовок страницы на Web с действиями справа; заголовок под Top bar на корневых экранах App / мобильного веба.",
+  "whenNot": "вложенный экран на Compact — Top bar; описание раздела — текст в контенте, не подзаголовок.",
+  "choice": [
+   "Size: Large — Web (Large+), Heading/XL, действия справа (до двух: Secondary M + Primary M); Compact — под Top bar на корневых экранах App / мобильного веба, Heading/LG, действия — в Top bar; если действие нужно на экране — ряд под заголовком (Show actions); не помещаются — кнопки следующим рядом (раскладка, подписи кнопок — одна строка).",
+   "Breadcrumbs: On — только на вложенных страницах Web (2+ уровня); иначе Off.",
+   "Show tabs: On — табы разделов; в слоте Tabs — Tabs того же размера, что шапка (M / L); табы — последним элементом, контент сразу под ними.",
+   "Show subtitle: подзаголовок — сводка одной строкой, не описание раздела.",
+   "Compact: Show actions по умолчанию On (свойство общее для Size); на корневых экранах App действия — в Top bar, в экземпляре Show actions = Off.",
+   "Content (06.12, E-056, D2): Title — по умолчанию (заголовок, подзаголовок, табы под ним по Show tabs); Tabs only — раздел, где Tabs раздела стоят вместо заголовка (Web App: Дашборд · Воркеры · История…, прод 170438:60069): Tabs + действие справа (Button Link M «Подключить»), линия `border/subtle` под всей шапкой; Large — высота 80 (D2), Tabs Size=Page, низ по линии; Compact — Tabs M + Icon button M. Заголовок, подзаголовок и крошки в Tabs only не выводятся (свойства действуют в Title); Show tabs не действует — вкладки и есть содержимое."
+  ],
+  "never": "breadcrumbs на корневых страницах; больше двух действий; Tabs другого размера, чем шапка, или не последним элементом; описание раздела в подзаголовке.",
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек, отступы `control/padding-x/lg` / `space/4` / `space/8`, зазоры `space/12` / `space/16`; ширина числом (Large 1120, Compact 375).",
+   "`breadcrumbs` — Breadcrumbs, зазор `space/8` (Breadcrumbs = On).",
+   "`title row` (зазор `space/12` / `space/16`): `text` (зазор `space/4`, min-width `size/page-header/text-min`) и слот Actions (Button `control/height/md`, зазор `space/8`).",
+   "`title` — `font/family/display`, bold, `text/primary`: Large `type/heading/xl`, Compact `type/heading/lg`.",
+   "`subtitle` — `type/body/md`, `text/secondary`.",
+   "Слот Tabs — Tabs, линия `border/subtle`, зазоры `space/16` / `space/24`."
+  ],
+  "nested": {
+   "Breadcrumbs": 2,
+   "Button": 3,
+   "Tabs": 4,
+   "Icon button": 2
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны вложенные Breadcrumbs, Button, Tabs",
+  "items": [
+   "Оси State нет: Hover / Pressed / Focus / Disabled — у вложенных Breadcrumbs, Button и Tabs.",
+   "Large — действия справа от заголовка; Compact — заголовок мельче, действия на стенде под текстом."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Size",
+    "values": [
+     "Large",
+     "Compact"
+    ],
+    "default": "Large",
+    "figmaDefault": "Large"
+   },
+   {
+    "name": "Content",
+    "values": [
+     "Title",
+     "Tabs only"
+    ],
+    "default": "Title",
+    "figmaDefault": "Title"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Воркеры",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": "Content=Tabs only (06.12, E-056): заголовка нет — Tabs раздела вместо заголовка (D2, прод 80)"
+   },
+   {
+    "name": "Subtitle",
+    "type": "text",
+    "default": "12 активных из 14 · хешрейт 1.42 PH/s",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": "Content=Tabs only: подзаголовка нет"
+   },
+   {
+    "name": "Show subtitle",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": "Content=Tabs only: подзаголовка нет"
+   },
+   {
+    "name": "Breadcrumbs",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": "Content=Tabs only: крошек нет (верхний уровень раздела)"
+   },
+   {
+    "name": "Show actions",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show tabs",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 2,
+    "service": false,
+    "partialReason": "Content=Tabs only (06.12, E-056): вкладки — само содержимое шапки, слот Tabs показан всегда; свойство действует в Content=Title"
+   },
+   {
+    "name": "Actions",
+    "type": "slot",
+    "default": null,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Tabs",
+    "type": "slot",
+    "default": null,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Title, Subtitle — текст; Show subtitle, Show actions — по умолчанию On; Breadcrumbs, Show tabs — Off.",
+   "Actions, Tabs — слоты; текст стенда в содержимое слотов не попадает."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Actions",
+   "type": "slot"
+  },
+  {
+   "name": "Tabs",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Длинный текст (03.12): заголовок и подзаголовок — одна строка, «…» (FILL; min ширины текста — `size/page-header/text-min`); полное название — в Breadcrumbs / Tooltip.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: заголовок и подзаголовок одна строка, «…» (Large 1120 шире ячейки 360 — видна часть).",
+  "Текст 200 %: те же пределы — заголовок и подзаголовок одна строка, «…» (полное название — Breadcrumbs / Tooltip); у Compact действия — следующим рядом (исправлено 2026-11-15)."
+ ],
+ "events": [
+  "Своих нет: `click` — у кнопок (Actions), крошек и табов."
+ ],
+ "behavior": {
+  "items": [
+   "Статична; смена таба — по правилам Tabs.",
+   "Compact: табы шире корня — горизонтальный скролл (по Tabs)."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Заголовок — `h1`.",
+  "Breadcrumbs — `nav` с `aria-label` «Хлебные крошки», текущий — `aria-current`.",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Breadcrumbs, Button, Tabs."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12",
+    "gap:space/16",
+    "gap:space/24",
+    "p:control/padding-x/lg",
+    "p:space/4",
+    "p:space/8",
+    "s:border/subtle"
+   ],
+   "breadcrumbs": [
+    "gap:space/8"
+   ],
+   "title row": [
+    "gap:space/16"
+   ],
+   "text": [
+    "gap:space/4",
+    "minw:size/page-header/text-min"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/lg/size",
+    "fontSize:type/heading/xl/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/lg/line-height",
+    "lineHeight:type/heading/xl/line-height"
+   ],
+   "subtitle": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "Actions": [
+    "gap2:space/8",
+    "gap:space/8",
+    "p:space/24",
+    "p:space/6"
+   ],
+   "Button": [
+    "f:action/primary/default",
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/md",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control",
+    "r:radius/xs"
+   ],
+   "Tabs": [
+    "gap:space/16",
+    "gap:space/24",
+    "gap:space/32",
+    "s:border/subtle",
+    "sw:border/width/default"
+   ],
+   "Icon button": [
+    "f:action/primary/default",
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "action/secondary/default",
+   "border/subtle",
+   "border/width/default",
+   "control/height/md",
+   "control/padding-x/lg",
+   "font-weight/bold",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "radius/control",
+   "radius/xs",
+   "size/button/min",
+   "size/page-header/text-min",
+   "space/12",
+   "space/16",
+   "space/24",
+   "space/32",
+   "space/4",
+   "space/6",
+   "space/8",
+   "text/primary",
+   "text/secondary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/heading/lg/line-height",
+   "type/heading/lg/size",
+   "type/heading/xl/line-height",
+   "type/heading/xl/size"
+  ],
+  "minmax": [],
+  "rawCount": 5,
+  "raw": [
+   "(root):w=1120",
+   "(root):w=375",
+   "(root):h=80"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Breadcrumbs",
+    "count": 2
+   },
+   {
+    "name": "Button",
+    "count": 3
+   },
+   {
+    "name": "Tabs",
+    "count": 4
+   },
+   {
+    "name": "Icon button",
+    "count": 2
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Large — Web (Large+); Compact — App и мобильный веб, под Top bar на корневых экранах.",
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Page header — борда · шаблон v3",
+   "id": "3202:18120",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1376,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Шапка страницы:",
+   "Size:",
+   "Правила:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Поиск:",
+   "Legacy:",
+   "Compact (01."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "PageHeader",
+  "vue": "DsPageHeader",
+  "flutter": "DsPageHeader",
+  "service": false,
+  "props": [
+   "`size`: large | compact",
+   "`content`: title | tabs-only",
+   "`title`: string или слот",
+   "`subtitle`: string или слот",
+   "`showSubtitle`: boolean = true",
+   "`breadcrumbs`: boolean = false",
+   "`showActions`: boolean = true",
+   "`showTabs`: boolean = false",
+   "`actions`: string или слот",
+   "`tabs`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "`breadcrumbs`, `actions`, `tabs` — слоты; булевы Figma (Breadcrumbs, Show actions, Show tabs) в коде — наличие слота, `showActions` / `showTabs` / `showSubtitle` по умолчанию — есть ли содержимое; крошки оборачиваются в `nav` (`breadcrumbsLabel`, по умолчанию «Хлебные крошки»).",
+   "`level` — уровень заголовка 1–3 (по умолчанию `h1`). Фильтры и сортировка экрана (Select, Segmented) — не Actions: остаются в меню экрана рядом с шапкой."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "67:410"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "PageHeader",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "size",
+    "level",
+    "title",
+    "subtitle",
+    "showSubtitle",
+    "content",
+    "breadcrumbs",
+    "breadcrumbsLabel",
+    "actions",
+    "showActions",
+    "tabs",
+    "showTabs",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsPageHeader",
+   "file": "packages/vue/src/DsPageHeader.vue",
+   "props": [
+    "size",
+    "level",
+    "title",
+    "subtitle",
+    "showSubtitle",
+    "content",
+    "breadcrumbs",
+    "breadcrumbsLabel",
+    "showActions",
+    "showTabs"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/PageHeader",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "ширина корня числом (1120 / 375)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; Large шире ячеек стенда — действия видны только на листах 200 % и свойств, текст и языки — по видимой части; RTL на стенде не зеркалится; код есть (19.11, демо майнинга — Калькулятор и Watcher-link Web), манифеста кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня числом (1120 / 375)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; Large шире ячеек стенда — действия видны только на листах 200 % и свойств, текст и языки — по видимой части; RTL на стенде не зеркалится; код есть (19.11, демо майнинга — Калькулятор и Watcher-link Web), манифеста кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web widget Navigation header → Page header (Size Large / Compact; Breadcrumbs, Show subtitle, Show actions, Show tabs; слоты Actions, Tabs)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "navigation header / desktop | mobile adaptive",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

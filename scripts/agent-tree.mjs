@@ -1,6 +1,6 @@
 // Дерево решений «задача → каркас / конструкция / компонент» для агентов (P5, 07.12) — раздел 7 в docs/agent-brief-ds2.md.
 // Вход: docs/ds-manifest.json (опубликованные наборы; раздел layouts — оси каркасов Layout / Web и Layout / Compact),
-//       docs/components/*.md («Когда использовать» / «Когда нет» из контрактов; без контракта — scripts/no-contract.mjs),
+//       docs/contracts/*.json («Когда использовать» / «Когда нет» — intent.when / intent.whenNot; E2 07.12),
 //       docs/levels.md (в каких разделах patterns живут конструкции), docs/patterns.md (заголовки конструкций).
 // Рукописная часть — группы задач TASKS, строки каркасов LAYOUT_ROWS и правила 7.0 в шаблоне.
 // Выход: блок между <!-- tree:start --> и <!-- tree:end --> в docs/agent-brief-ds2.md.
@@ -14,7 +14,7 @@
 //   deprecated или снятый (Amount, Search, Counter, Select compact, Table, List…). См. docs/LESSONS.md#l-101 (E-324, E-332, E-333).
 // Опубликованный набор = набор манифеста без «_» в начале и без deprecated (draft, beta, stable, platform, template — входят).
 import fs from 'node:fs';
-import { NO_CONTRACT } from './no-contract.mjs';
+import { loadContracts, usageOf } from './contract-json.mjs';
 
 const check = process.argv.includes('--check');
 const BRIEF = 'docs/agent-brief-ds2.md';
@@ -40,18 +40,10 @@ const TASKS = [
 ];
 
 const kebab = (s) => s.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
-const usage = (name) => {
-  const f = `docs/components/${kebab(name)}.md`;
-  if (fs.existsSync(f)) {
-    const t = fs.readFileSync(f, 'utf8');
-    const u = (t.match(/^- Когда использовать: (.*)$/m) || [])[1];
-    const n = (t.match(/^- Когда нет: (.*)$/m) || [])[1];
-    if (u && n && !/^не описано/.test(u)) return [u, n];
-  }
-  if (NO_CONTRACT[name]) return NO_CONTRACT[name];
-  // нет контракта (платформа) — из описания в манифесте не берём: только ссылка на страницу
-  return null;
-};
+// «Когда использовать» / «Когда нет» — из docs/contracts/<id>.json (E2, 07.12: один источник; шаблон экрана — тоже там, из scripts/no-contract.mjs).
+// Нет текста (платформа) — из описания в манифесте не берём: только ссылка на страницу.
+const CONTRACTS = loadContracts();
+const usage = (name) => usageOf(CONTRACTS, name);
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
 // Конструкции: разделы patterns — из строки «Конструкция» docs/levels.md (сейчас §3, §6, §7); служебные разделы §7 (карта, виджеты,
@@ -108,7 +100,7 @@ const nameErrors = (where, raw) => {
   return out;
 };
 for (const c of constructions) c.body.split('\n').slice(1).forEach((line) => { if (!DESCRIPTIVE.test(line)) errors.push(...nameErrors(`patterns §${c.id}`, line.replace(/~~[^~]*~~/g, ''))); });
-for (const s of published) { const u = (() => { const f = `docs/components/${s.name.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase()}.md`; if (!fs.existsSync(f)) return null; const t = fs.readFileSync(f, 'utf8'); return [(t.match(/^- Когда использовать: (.*)$/m) || [])[1] || '', (t.match(/^- Когда нет: (.*)$/m) || [])[1] || '']; })() || NO_CONTRACT[s.name];
+for (const s of published) { const c = CONTRACTS.get(s.name); const u = c ? [c.intent.when || '', c.intent.whenNot || ''] : null;
   if (u) for (const line of u) errors.push(...nameErrors(`контракт «${s.name}» Когда`, line).filter((e) => !/нет набора в манифесте/.test(e))); }
 
 // Каркасы: строка дерева на каждое значение оси Page (Layout / Web) и Kind (Layout / Compact) из манифеста (раздел layouts).
@@ -150,7 +142,7 @@ for (const s of published) if (!placed.has(s.name)) errors.push(`опублик�
 
 const L = [];
 L.push('<!-- tree:start -->');
-L.push(`<!-- Собрано scripts/agent-tree.mjs из docs/ds-manifest.json (${manifest.generated}), docs/components/*.md и docs/patterns.md — править там, не здесь. -->`);
+L.push(`<!-- Собрано scripts/agent-tree.mjs из docs/ds-manifest.json (${manifest.generated}), docs/contracts/*.json и docs/patterns.md — править там, не здесь. -->`);
 L.push('');
 L.push('## 7. Дерево решений «задача → каркас / конструкция / компонент» (P5, 07.12)');
 L.push('');
@@ -193,7 +185,7 @@ for (const c of constructions) L.push(`| ${cell(c.title)} | patterns §${c.id} |
 L.push('');
 L.push('Адаптация Web → Compact (L-087): все блоки Web есть на Compact или их отсутствие записано; тот же порядок; таблица → List item, выбор → Sheet, ряд → столбец, главное действие → Action bar / Floating button; флоу — экран.');
 L.push('');
-L.push('### 7.5 Компонент: задача → набор («Когда использовать» / «Когда нет» — из контрактов `docs/components/*.md`)');
+L.push('### 7.5 Компонент: задача → набор («Когда использовать» / «Когда нет» — из контрактов `docs/contracts/*.json`, текст — `docs/components/*.md`)');
 for (const [task, names] of TASKS) {
   L.push('');
   L.push(`#### ${task}`);
@@ -202,7 +194,7 @@ for (const [task, names] of TASKS) {
   for (const n of names) {
     const s = byName.get(n); if (!s) continue;
     const u = usage(n);
-    if (!u && s.level !== 'platform') errors.push(`«${n}»: нет «Когда использовать / Когда нет» в docs/components/${kebab(n)}.md`);
+    if (!u && s.level !== 'platform') errors.push(`«${n}»: нет «Когда использовать / Когда нет» в docs/contracts/${kebab(n)}.json`);
     const [a, b] = u || ['только макеты: системный элемент платформы (описание набора в Figma).', 'в коде — это система, не компонент DS.'];
     L.push(`| \`${n}\` | ${s.level} · ${s.status || '—'} | ${cell(a)} | ${cell(b)} |`);
   }

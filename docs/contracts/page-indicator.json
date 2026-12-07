@@ -1,0 +1,411 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "page-indicator",
+ "name": "Page indicator",
+ "version": "d16e7458440a",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Page indicator",
+  "figmaName": "Page indicator",
+  "figmaId": "149:1764",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Page indicator",
+  "pageId": "367:894",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Индикатор страниц карусели: ряд точек, текущая — вытянутая.",
+  "when": "карусель из 2–5 слайдов — промо, онбординг, сторис-баннеры.",
+  "whenNot": "больше 5 слайдов — счётчик «3 / 12»; шаги процесса — Step / Step progress.",
+  "choice": [
+   "Count: 2–5 — по числу слайдов.",
+   "Selected: номер текущего слайда, не больше Count (матрица 14 из 20). Выбрана ровно одна точка.",
+   "Место: по центру под каруселью, отступ `space/12`; на изображении — поверх затемнения."
+  ],
+  "never": "больше 5 точек; на пёстром фоне без затемнения; две выбранные точки.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Selected: номер текущего слайда, не больше Count (матрица 14 из 20). Выбрана ровно одна точка."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — ряд вложенных `_Page dot`, зазор `space/6`.",
+   "`_Page dot`: `size/dot/sm` (6), `radius/chip`; обычная — `icon/tertiary`, выбранная — вытянутая (16), `control/checked`."
+  ],
+  "nested": {
+   "_Page dot": 54
+  },
+  "serviceLayers": {
+   "ring": 14,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Состояний нет; позиция — ось Selected."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": false,
+   "variants": 14,
+   "full": 20,
+   "allowed": [
+    "Count=2, Selected=1",
+    "Count=2, Selected=2",
+    "Count=3, Selected=1",
+    "Count=3, Selected=2",
+    "Count=3, Selected=3",
+    "Count=4, Selected=1",
+    "Count=4, Selected=2",
+    "Count=4, Selected=3",
+    "Count=4, Selected=4",
+    "Count=5, Selected=1",
+    "Count=5, Selected=2",
+    "Count=5, Selected=3",
+    "Count=5, Selected=4",
+    "Count=5, Selected=5"
+   ],
+   "forbidden": [
+    "Count=2, Selected=3",
+    "Count=2, Selected=4",
+    "Count=2, Selected=5",
+    "Count=3, Selected=4",
+    "Count=3, Selected=5",
+    "Count=4, Selected=5"
+   ],
+   "forbiddenPairs": [
+    {
+     "Count": "2",
+     "Selected": "3"
+    },
+    {
+     "Count": "2",
+     "Selected": "4"
+    },
+    {
+     "Count": "2",
+     "Selected": "5"
+    },
+    {
+     "Count": "3",
+     "Selected": "4"
+    },
+    {
+     "Count": "3",
+     "Selected": "5"
+    },
+    {
+     "Count": "4",
+     "Selected": "5"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Count",
+    "values": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "default": "2",
+    "figmaDefault": "2"
+   },
+   {
+    "name": "Selected",
+    "values": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "default": "1",
+    "figmaDefault": "1"
+   }
+  ],
+  "variants": 14,
+  "full": 20,
+  "props": [
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 14,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Текста нет: длинный текст, языки и 200 % не влияют.",
+  "RTL: порядок точек зеркалится."
+ ],
+ "events": [
+  "Собственных нет. Точки кликабельны (`click` — переход на слайд), только если есть видимые стрелки или свайп."
+ ],
+ "behavior": {
+  "items": [
+   "Смена выбранной точки — 200 мс; при «Уменьшить движение» — без анимации."
+  ],
+  "motion": [
+   "Смена выбранной точки — 200 мс; при «Уменьшить движение» — без анимации."
+  ]
+ },
+ "a11y": [
+  "Озвучивается позиция: «Слайд 3 из 5».",
+  "Точки кликабельны, только если есть видимые стрелки или свайп, — иначе декоративны."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/6"
+   ],
+   "_Page dot": [
+    "f:icon/primary",
+    "f:icon/tertiary",
+    "h:size/dot/sm",
+    "r:radius/chip",
+    "w:size/dot/sm"
+   ],
+   "focus ring": [
+    "r:radius/sm",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ]
+  },
+  "all": [
+   "border/focus-ring",
+   "border/width/focus-ring",
+   "icon/primary",
+   "icon/tertiary",
+   "radius/chip",
+   "radius/sm",
+   "size/dot/sm",
+   "space/6"
+  ],
+  "minmax": [],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Page dot",
+    "count": 54
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Promo carousel",
+   "Tooltip tour"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Page indicator — борда · шаблон v3",
+   "id": "2818:47945",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 886,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Активная —",
+   "A11y:",
+   "Правила:",
+   "Матрица:",
+   "Фокус:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "PageIndicator",
+  "vue": "DsPageIndicator",
+  "flutter": "DsPageIndicator",
+  "service": false,
+  "props": [
+   "`count`: 2 | 3 | 4 | 5",
+   "`selected`: 1 | 2 | 3 | 4 | 5"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "149:1764"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "PageIndicator",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "count",
+    "selected",
+    "onSelect",
+    "label",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsPageIndicator",
+   "file": "packages/vue/src/DsPageIndicator.vue",
+   "props": [
+    "count",
+    "selected",
+    "interactive",
+    "label"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/PageIndicator",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; текста и булевых свойств у набора нет; цвет выбранной точки (`icon/accent`) после правки 13.11 стендом не перепроверен; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; текста и булевых свойств у набора нет; цвет выбранной точки (`icon/accent`) после правки 13.11 стендом не перепроверен; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `base carousel indicator` → Page indicator: Count 2–5, Selected 1–5."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "base carousel indicator",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

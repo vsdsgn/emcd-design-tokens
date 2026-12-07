@@ -1,0 +1,539 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "sheet",
+ "name": "Sheet",
+ "version": "670d04233f13",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Sheet",
+  "figmaName": "Sheet",
+  "figmaId": "58:270",
+  "figmaType": "component",
+  "status": "beta",
+  "level": "organism",
+  "page": "Sheet",
+  "pageId": "364:3332",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Страница «Sheet», организм, один вариант (осей нет; Type=Menu удалён 2026-11-15). Собран из вложенных _Overlay surface (Kind=Sheet), Icon button (крестик) и Button (кнопки Footer); слоты Header actions, Body, Footer (неиспользуемое свойство Items удалено 2026-11-15: меню действий — Menu item L в Body); служебных слоёв нет."
+  ]
+ },
+ "intent": {
+  "purpose": "Шторка на Compact (App и мобильный веб): панель от края до края — грабер, шапка с заголовком и крестиком, слот Body, кнопки L на всю ширину в слоте Footer. Меню действий — тот же Sheet с Menu item L в слоте Body.",
+  "when": "на Compact (вместо Modal и веб-дропдаунов, решение 04.12): выбор значения, фильтры, сортировка, меню действий, быстрый просмотр объекта, короткое подтверждение (в том числе удаления: вопрос с объектом, одна строка последствий, [Отмена · Действие], patterns §6.2) и 2FA (Code input) поверх экрана флоу.",
+  "whenNot": "флоу (вывод, пополнение, перевод, подключение, мастер, форма из нескольких полей) — отдельный экран: App — Layout / Compact Kind=Flow, мобильный веб — Kind=Mobile web · Inner; Top bar «назад» и главная кнопка внизу (решение 04.12); на Web — Modal / Menu / Side panel.",
+  "choice": [
+   "Show grabber — On, когда шторку можно закрыть свайпом вниз (по умолчанию); Off — на шаге, где свайп запрещён.",
+   "Show close — On по умолчанию; Off — когда закрытие только кнопкой в Footer или свайпом.",
+   "Show footer — On, когда есть действие (кнопки L в слоте Footer); Off — просмотр без действия и меню действий.",
+   "Show header actions — Off по умолчанию; On — дополнительные иконки-действия в шапке (слот Header actions).",
+   "Меню действий (legacy bottom sheet menu) — слот Body: Menu item L с описанием и разделители, Show footer=Off; отдельного типа и слота нет.",
+   "Высота по контенту до 90 % высоты экрана, дальше скролл; снизу — Safe area. Предел — доля экрана, а не токен px (решение 2026-11-16)."
+  ],
+  "never": "флоу и многошаговая форма в шторке; шторка на Web Expanded вместо Modal; шторка поверх шторки.",
+  "limits": {
+   "figma": [
+    "maxw=640 size/sheet/max"
+   ],
+   "text": [
+    "Длинный текст (03.12): заголовок — до 2 строк (`maxLines` 2), дальше «…», крестик по центру шапки; заглушка Body — до 6 строк; ширина ≤ `size/sheet/max`.",
+    "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: заголовок до 2 строк, дальше «…».",
+    "Текст 200 %: те же пределы — заголовок до 2 строк, заглушка Body до 6, дальше «…»; содержимое слота — по правилам вложенных компонентов.",
+    "Высота по контенту до 90 % высоты экрана, дальше скролл; снизу — Safe area. Предел — доля экрана, а не токен px (решение 2026-11-16)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — вертикальный стек, зазор `space/16`, отступы `modal/padding` (Web 24, App 16) и `space/8` сверху, `radius/surface`; ширина 375 числом, max `size/sheet/max` (640).",
+   "Поверхность — слой `overlay surface`, экземпляр _Overlay surface (Kind=Sheet): `material/thick/fill` + `material/thick/blur` (в Base — `surface/raised`), тени `shadow/key` + `shadow/ambient` (Elevation/4); обводки нет.",
+   "`grabber` — `border/default`, `radius/chip`.",
+   "`header` (зазор `space/12`): `title` — `font/family/display`, `type/heading/md`, bold, `text/primary`; слот Header actions (зазор `space/4`); `close` — Icon button `control/height/md`.",
+   "Слот Body (зазор `space/12`): образец — `type/body/md`, `text/secondary`. Меню действий — Menu item L в Body.",
+   "`safe area` — снизу, высота `os/safe-area/bottom` (iOS 34, Android 24, Web 0; добавлен 2026-11-15).",
+   "Слот Footer (зазор `space/8`): Button L (`control/height/lg`) на всю ширину."
+  ],
+  "nested": {
+   "_Overlay surface": 1,
+   "Icon button": 1,
+   "Button": 2
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 1
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент; интерактивны вложенные Button, Icon button и содержимое слотов",
+  "items": [
+   "Состояний нет: Hover / Pressed / Focus / Disabled — у вложенных Button и Icon button."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 1,
+   "full": 1,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [],
+  "variants": 1,
+  "full": 1,
+  "props": [
+   {
+    "name": "Title",
+    "type": "text",
+    "default": "Детали выплаты",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show grabber",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show close",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show footer",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Header actions",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Body",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Footer",
+    "type": "slot",
+    "default": null,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show header actions",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Title — текст заголовка; Show grabber, Show close, Show footer — по умолчанию On; Show header actions — Off.",
+   "Header actions, Body, Footer — слоты."
+  ]
+ },
+ "slots": [
+  {
+   "name": "Header actions",
+   "type": "slot"
+  },
+  {
+   "name": "Body",
+   "type": "slot"
+  },
+  {
+   "name": "Footer",
+   "type": "slot"
+  }
+ ],
+ "content": [
+  "Длинный текст (03.12): заголовок — до 2 строк (`maxLines` 2), дальше «…», крестик по центру шапки; заглушка Body — до 6 строк; ширина ≤ `size/sheet/max`.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.",
+  "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: заголовок до 2 строк, дальше «…».",
+  "Текст 200 %: те же пределы — заголовок до 2 строк, заглушка Body до 6, дальше «…»; содержимое слота — по правилам вложенных компонентов."
+ ],
+ "events": [
+  "Свайп вниз за грабер, тап по затемнению, Назад (Android) или крестик — закрыть.",
+  "`click` по кнопке Footer или пункту меню в Body — действие; шторка закрывается по решению экрана."
+ ],
+ "behavior": {
+  "items": [
+   "Выезд снизу — 320 мс (App) / 200 мс (Web), out-кривая; закрытие свайпом следует за пальцем. «Уменьшить движение»: fade.",
+   "Высота по контенту до ~90 % экрана, дальше скролл Body; Safe area снизу."
+  ],
+  "motion": [
+   "Выезд снизу — 320 мс (App) / 200 мс (Web), out-кривая; закрытие свайпом следует за пальцем. «Уменьшить движение»: fade."
+  ]
+ },
+ "a11y": [
+  "`role=\"dialog\"`, `aria-modal=\"true\"`, имя — заголовок; фокус заперт внутри, после закрытия — на триггер.",
+  "Крестик — Icon button с именем («Закрыть»); закрытие доступно без свайпа (крестик, Назад, тап по фону).",
+  "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Button и Icon button."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/16",
+    "maxw:size/sheet/max",
+    "p:modal/padding",
+    "p:space/8",
+    "p:surface/padding/lg",
+    "r:radius/control"
+   ],
+   "overlay surface": [
+    "effects:material/thick/blur",
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:material/thick/fill",
+    "r:radius/control"
+   ],
+   "grabber": [
+    "f:border/default",
+    "r:radius/chip"
+   ],
+   "header": [
+    "gap:space/12"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/md/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/md/line-height"
+   ],
+   "Header actions": [
+    "gap:space/4"
+   ],
+   "close": [
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ],
+   "Body": [
+    "gap:space/12"
+   ],
+   "Сумма, сеть, адрес и статус транзакции. Контент — в слот Body.": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "Footer": [
+    "gap:space/8"
+   ],
+   "Button": [
+    "f:action/primary/default",
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/lg",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "safe area": [
+    "h:os/safe-area/bottom"
+   ]
+  },
+  "all": [
+   "action/primary/default",
+   "action/secondary/default",
+   "border/default",
+   "control/height/lg",
+   "control/height/md",
+   "font-weight/bold",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "material/thick/blur",
+   "material/thick/fill",
+   "modal/padding",
+   "os/safe-area/bottom",
+   "radius/chip",
+   "radius/control",
+   "shadow/ambient",
+   "shadow/key",
+   "size/button/min",
+   "size/sheet/max",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/padding/lg",
+   "text/primary",
+   "text/secondary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/heading/md/line-height",
+   "type/heading/md/size"
+  ],
+  "minmax": [
+   "maxw=640 size/sheet/max"
+  ],
+  "rawCount": 1,
+  "raw": [
+   "(root):w=375"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Overlay surface",
+    "count": 1
+   },
+   {
+    "name": "Icon button",
+    "count": 1
+   },
+   {
+    "name": "Button",
+    "count": 2
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": [
+   "Compact: App (iOS, Android) и мобильный веб; на Web Expanded — Modal.",
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Sheet — борда · шаблон v3",
+   "id": "2193:72923",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "06 · На поверхностях",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1822,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Правила:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Поиск:",
+   "Legacy:",
+   "Motion:",
+   "Expressive (привязано):",
+   "Тень:",
+   "Поверхность —"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Sheet",
+  "vue": "DsSheet",
+  "flutter": "DsSheet",
+  "service": false,
+  "props": [
+   "`title`: string или слот",
+   "`showGrabber`: boolean = true",
+   "`showClose`: boolean = true",
+   "`showFooter`: boolean = true",
+   "`headerActions`: string или слот",
+   "`body`: string или слот",
+   "`footer`: string или слот",
+   "`showHeaderActions`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Контроллер слоёв как у Modal (05.12, E-110 / E-112): фокус заперт, начальный — `[data-autofocus]` или первый контрол, возврат на триггер, блокировка прокрутки страницы, Escape и тап по затемнению — только у верхнего слоя; `scrim={false}` — только стек Escape.",
+   "`dismissible` (05.12, E-111, добавлено; по умолчанию `true`): `false` — Escape, тап по затемнению и свайп не закрывают (шторка возвращается). Свайп вниз (E-113) — за грабер или шапку (`touch-action: none`), Body прокручивается сам; порог — 25 % высоты (≤ 120) или быстрый рывок.",
+   "CSS (05.12): высота до 90 % (`dvh`), прокручивается только `.emcd-sheet__body` — шапка и Footer на месте (E-121); выезд — `--motion-duration-overlay` (200 Web / 320 App) и `--motion-easing-enter` вместо 240 мс (E-123)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "58:270"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Sheet",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "open",
+    "title",
+    "showGrabber",
+    "showClose",
+    "dismissible",
+    "onClose",
+    "closeLabel",
+    "headerActions",
+    "footer",
+    "fullHeight",
+    "scrim",
+    "children",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSheet",
+   "file": "packages/vue/src/DsSheet.vue",
+   "props": [
+    "open",
+    "title",
+    "showGrabber",
+    "showClose",
+    "dismissible",
+    "closeLabel",
+    "fullHeight",
+    "scrim"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Sheet",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "ширина корня 375 — числом (max — `size/sheet/max`)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; Expressive (`material/thick`), слот Header actions и скролл после ~90 % не проверены; RTL на стенде не зеркалится; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "ширина корня 375 — числом (max — `size/sheet/max`)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-15 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; Expressive (`material/thick`), слот Header actions и скролл после ~90 % не проверены; RTL на стенде не зеркалится; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS App bottom sheet menu (var = more / send / top up / top up coinhold / exchange / coin change) → Sheet, Menu item L с описанием и разделители в слоте Body; разбор по var в описании не дан."
+  ],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "bottom sheet menu | Filter bottom sheet",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · Sheet Type=Menu совпадает; 6 legacy-вариантов — контент продукта"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [
+  "Край шторки без обводки: Light L0 и Dark L3 — только тень (в Dark не видна); вопрос в парковке OPEN-QUESTIONS."
+ ],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

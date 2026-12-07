@@ -1,0 +1,381 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "status-screen-fullscreen-details",
+ "name": "Status screen · Fullscreen · Details",
+ "version": "a51ccbc4ebcf",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Status screen · Fullscreen · Details",
+  "figmaName": "Status screen · Fullscreen · Details",
+  "figmaId": "2730:8687",
+  "figmaType": "component-set",
+  "status": "draft",
+  "level": "organism",
+  "page": "Status screen · Fullscreen",
+  "pageId": "2730:3251",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Полноэкранный экран результата операции со строками деталей на токенах DS (Base, 07.12, E-340): иллюстрация status + Status, заголовок, описание, Key-value row на surface/level-1, Button L; legacy DS App «status screen» — только исходник.",
+  "when": "итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).",
+  "whenNot": "деталей нет — Status screen · Fullscreen; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": [
+    "Заголовок — до 2 строк, текст — до 3 строк, дальше «…» (03.12)",
+    "строки итога: подпись и пояснение — одна строка ≤ 120, «…»; значение — одна строка, не усекается (до 8 знаков после запятой)",
+    "подпись кнопки — одна строка, «…»; примечание под кнопкой — до 2 строк",
+    "«История» — одна строка ≤ 240"
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "OS status bar": 4,
+   "Icon button": 4,
+   "status": 4,
+   "Status": 4,
+   "Key-value row": 16,
+   "Action bar": 4,
+   "Home indicator": 4
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Status",
+    "values": [
+     "success",
+     "danger",
+     "warning",
+     "waiting"
+    ],
+    "default": "success",
+    "figmaDefault": "success"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Заголовок — до 2 строк, текст — до 3 строк, дальше «…» (03.12)",
+  "строки итога: подпись и пояснение — одна строка ≤ 120, «…»; значение — одна строка, не усекается (до 8 знаков после запятой)",
+  "подпись кнопки — одна строка, «…»; примечание под кнопкой — до 2 строк",
+  "«История» — одна строка ≤ 240"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:surface/level-0"
+   ],
+   "top": [
+    "p:layout/margin",
+    "p:space/12"
+   ],
+   "Icon button": [
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ],
+   "hero": [
+    "gap:space/12",
+    "p:layout/margin",
+    "p:space/24"
+   ],
+   "Status": [
+    "gap:space/8"
+   ],
+   "text": [
+    "gap:space/8"
+   ],
+   "title": [
+    "f:text/primary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/display/md/line-height"
+   ],
+   "description": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "details": [
+    "f:surface/level-1",
+    "gap:space/8",
+    "p:surface/padding/md",
+    "r:radius/container"
+   ],
+   "Key-value row": [
+    "gap:space/16",
+    "minw:size/row/content-min",
+    "p:space/8"
+   ],
+   "Action bar": [
+    "f:surface/level-0",
+    "gap:space/8",
+    "p:space/16",
+    "p:space/24"
+   ]
+  },
+  "all": [
+   "control/height/md",
+   "font-weight/bold",
+   "font-weight/regular",
+   "font/family/display",
+   "font/family/text",
+   "layout/margin",
+   "radius/container",
+   "radius/control",
+   "size/row/content-min",
+   "space/12",
+   "space/16",
+   "space/24",
+   "space/6",
+   "space/8",
+   "surface/level-0",
+   "surface/level-1",
+   "surface/padding/md",
+   "text/primary",
+   "text/secondary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/display/md/line-height",
+   "type/display/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 8,
+  "raw": [
+   "(root):w=375",
+   "(root):h=812"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "OS status bar",
+    "count": 4
+   },
+   {
+    "name": "Icon button",
+    "count": 4
+   },
+   {
+    "name": "status",
+    "count": 4
+   },
+   {
+    "name": "Status",
+    "count": 4
+   },
+   {
+    "name": "Key-value row",
+    "count": 16
+   },
+   {
+    "name": "Action bar",
+    "count": 4
+   },
+   {
+    "name": "Home indicator",
+    "count": 4
+   }
+  ],
+  "base": null,
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Status screen · Fullscreen — борда · шаблон v3",
+   "id": "2929:13277",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "13 · Набор: Status screen · Fullscreen · Details",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 834,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Base (07.",
+   "Когда использовать:",
+   "Когда нет:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "StatusScreenFullscreenDetails",
+  "vue": "DsStatusScreenFullscreenDetails",
+  "flutter": "DsStatusScreenFullscreenDetails",
+  "service": false,
+  "props": [
+   "`status`: success | danger | warning | waiting"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2730:8687"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [
+   {
+    "code": "DESC",
+    "text": "нет: Правила:, A11y:"
+   }
+  ],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "issues",
+    "evidence": "1 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [
+   {
+    "source": "DS App",
+    "set": "Success screen | status screen | sum list item",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Status screen · Fullscreen (3) / · Details (4); sum list item = Key-value row"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

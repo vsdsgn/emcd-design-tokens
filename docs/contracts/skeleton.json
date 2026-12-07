@@ -1,0 +1,337 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "skeleton",
+ "name": "Skeleton",
+ "version": "a2738768cc9b",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Skeleton",
+  "figmaName": "Skeleton",
+  "figmaId": "34:14",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Skeleton",
+  "pageId": "366:3171",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Кирпичи скелетона: из них собираются Skeleton-состояния всех компонентов с данными (List item, Table row, Stat card, Chart card, Coin, Avatar).",
+  "when": "загрузка данных дольше 1 с, форма будущего контента известна.",
+  "whenNot": "идёт действие — Loading у кнопки; до 300 мс — ничего не показываем; 300 мс–1 с — Progress circle Mode=Indeterminate; известная длительность — Progress.",
+  "choice": [
+   "Shape — по форме будущего контента: Text — строка текста; Title — заголовок; Circle — аватар, монета, иконка; Rect — картинка, график, блок.",
+   "Загрузка контрола (поле, чип, бейдж, таб) — его собственный State=Skeleton, не кирпич; у кнопки Skeleton нет — она появляется вместе с контентом или показывает Loading (фигуры Button / Input / Chip сняты 2026-11-15).",
+   "Все скелетоны экрана — с одним общим бликом."
+  ],
+  "never": "скелетон не в форме контента; несинхронный блик у соседних скелетонов.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Пороги: до 300 мс — ничего; 300 мс–1 с — Progress circle Mode=Indeterminate; больше 1 с — Skeleton."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Один слой — корень: заливка `skeleton/base`; радиус по фигуре (`radius/inner`, `radius/control`, `radius/container`, `radius/full`).",
+   "Слой `shimmer` в Figma скрыт (в макете кадр без движения); блик живёт в коде."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Состояний нет: сам является состоянием загрузки других компонентов."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 4,
+   "full": 4,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Shape",
+    "values": [
+     "Text",
+     "Title",
+     "Circle",
+     "Rect"
+    ],
+    "default": "Text",
+    "figmaDefault": "Text"
+   }
+  ],
+  "variants": 4,
+  "full": 4,
+  "props": [
+   {
+    "name": "Shimmer",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "Текста нет: длинный текст, языки и 200 % не применимы; размер задаёт будущий контент.",
+  "RTL: фигуры симметричны, зеркалить нечего."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Блик бежит слева направо, 1.2 с, бесконечно; все скелетоны на экране — синхронно (один общий градиент; решение 2026-10-31).",
+   "«Уменьшить движение»: блик не бежит, вместо него мягкая пульсация прозрачности; статичных скелетонов не делаем (docs/components.md).",
+   "Пороги: до 300 мс — ничего; 300 мс–1 с — Progress circle Mode=Indeterminate; больше 1 с — Skeleton."
+  ],
+  "motion": [
+   "«Уменьшить движение»: блик не бежит, вместо него мягкая пульсация прозрачности; статичных скелетонов не делаем (docs/components.md)."
+  ]
+ },
+ "a11y": [
+  "Контейнер — `aria-busy=\"true\"`; для читалки — «Загрузка…» (`role=\"status\"`)."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:skeleton/base",
+    "r:radius/container",
+    "r:radius/full",
+    "r:radius/inner"
+   ]
+  },
+  "all": [
+   "radius/container",
+   "radius/full",
+   "radius/inner",
+   "skeleton/base"
+  ],
+  "minmax": [],
+  "rawCount": 8,
+  "raw": [
+   "(root):w=200",
+   "(root):h=12",
+   "(root):w=160",
+   "(root):h=20",
+   "(root):w=40",
+   "(root):h=40",
+   "(root):w=240",
+   "(root):h=120"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": [
+   "Amount · deprecated",
+   "Chart metric",
+   "Key-value row",
+   "Stat card"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Skeleton — борда · шаблон v3",
+   "id": "2832:3471",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1453,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Кирпичи скелетона:",
+   "Цвет —",
+   "Правила:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Поиск:",
+   "Motion:",
+   "Shimmer:",
+   "Legacy:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "Skeleton",
+  "vue": "DsSkeleton",
+  "flutter": "DsSkeleton",
+  "service": false,
+  "props": [
+   "`shape`: text | title | circle | rect",
+   "`shimmer`: boolean = false"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "34:14"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "Skeleton",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "shape",
+    "width",
+    "height",
+    "className",
+    "style"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsSkeleton",
+   "file": "packages/vue/src/DsSkeleton.vue",
+   "props": [
+    "shape",
+    "width",
+    "height"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/Skeleton",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; текста и булевых свойств нет; блик в Figma скрыт — не проверяется; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; текста и булевых свойств нет; блик в Figma скрыт — не проверяется; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "Legacy в описании не указан: state skeleton у компонентов DS Web → Skeleton-состояние компонента, собранное из кирпичей (Shape).",
+   "MAJOR 2026-11-15: Shape Button / Input / Chip удалены → State=Skeleton у семьи полей, Chip, Badge; кнопке Skeleton не нужен."
+  ],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

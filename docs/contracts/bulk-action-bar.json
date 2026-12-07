@@ -1,0 +1,379 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "bulk-action-bar",
+ "name": "Bulk action bar",
+ "version": "5ce057520c13",
+ "revised": "2026-12-07",
+ "kind": "draft",
+ "identity": {
+  "name": "Bulk action bar",
+  "figmaName": "Bulk action bar",
+  "figmaId": "2398:16",
+  "figmaType": "component",
+  "status": "draft",
+  "level": "organism",
+  "page": "Bulk action bar",
+  "pageId": "2398:15",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Полоса массовых действий над выбранными строками таблицы: «Выбрано N из M», до двух действий (Button Tertiary M), «⋯» — остальные (удаление — там, с подтверждением Modal sm), «Снять выбор» (Icon button Link). Новый набор 22.11 (Мониторинг «Устройства», B2B Users).",
+  "when": "выбрана хотя бы одна строка таблицы (Select all в шапке, Checkbox первой ячейкой); Web — плавающая по центру над низом окна, Compact — над Tab bar.",
+  "whenNot": "одно действие над строкой — в строке («⋯» → Menu); действия страницы — Page header.",
+  "choice": [],
+  "never": null,
+  "limits": {
+   "figma": [],
+   "text": []
+  }
+ },
+ "anatomy": {
+  "parts": [],
+  "nested": {
+   "_Overlay surface": 1,
+   "Button": 2,
+   "Icon button": 2
+  },
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": null,
+  "items": [],
+  "axis": null,
+  "combinations": {
+   "complete": true,
+   "variants": 1,
+   "full": 1,
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
+  }
+ },
+ "properties": {
+  "axes": [],
+  "variants": 1,
+  "full": 1,
+  "props": [
+   {
+    "name": "Count",
+    "type": "text",
+    "default": "Выбрано 2 из 120",
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show action 2",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show more",
+    "type": "boolean",
+    "default": true,
+    "boundIn": 1,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [],
+ "content": [
+  "«Выбрано N из M» — одна строка (`maxLines` 1), числа не усекаются; от 10 000 — «9 999+» (03.12)",
+  "подписи действий — по правилу Button"
+ ],
+ "events": [],
+ "behavior": {
+  "items": [],
+  "motion": []
+ },
+ "a11y": [
+  "role=toolbar «Действия с выбранными»; число — aria-live=polite; Esc снимает выбор."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/12",
+    "p:space/16",
+    "p:space/8",
+    "r:radius/control"
+   ],
+   "overlay surface": [
+    "effects:shadow/ambient",
+    "effects:shadow/key",
+    "f:surface/raised",
+    "r:radius/control"
+   ],
+   "count": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "actions": [
+    "gap:space/8"
+   ],
+   "action 1": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/md",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "action 2": [
+    "f:action/secondary/default",
+    "gap:space/4",
+    "h:control/height/md",
+    "minw:size/button/min",
+    "p:space/12",
+    "r:radius/control"
+   ],
+   "more": [
+    "f:action/secondary/default",
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ],
+   "close": [
+    "gap:space/6",
+    "h:control/height/md",
+    "r:radius/control",
+    "w:control/height/md"
+   ]
+  },
+  "all": [
+   "action/secondary/default",
+   "control/height/md",
+   "font/family/text",
+   "radius/control",
+   "shadow/ambient",
+   "shadow/key",
+   "size/button/min",
+   "space/12",
+   "space/16",
+   "space/4",
+   "space/6",
+   "space/8",
+   "surface/raised",
+   "text/primary",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [],
+  "rawCount": 0,
+  "raw": []
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "_Overlay surface",
+    "count": 1
+   },
+   {
+    "name": "Button",
+    "count": 2
+   },
+   {
+    "name": "Icon button",
+    "count": 2
+   }
+  ],
+  "base": {
+   "name": "_Overlay surface",
+   "date": "2026-11-13",
+   "doc": "docs/components/overlay-surface.md",
+   "props": null
+  },
+  "usedBy": []
+ },
+ "platforms": {
+  "notes": []
+ },
+ "figma": {
+  "board": {
+   "name": "Bulk action bar — борда · шаблон v3",
+   "id": "2821:14681",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "06 · На поверхностях",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 824,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:",
+   "A11y:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "BulkActionBar",
+  "vue": "DsBulkActionBar",
+  "flutter": "DsBulkActionBar",
+  "service": false,
+  "props": [
+   "`count`: string или слот",
+   "`showAction2`: boolean = true",
+   "`showMore`: boolean = true"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": []
+ },
+ "implementations": {
+  "figma": {
+   "status": "draft",
+   "id": "2398:16"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "BulkActionBar",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "count",
+    "total",
+    "label",
+    "actions",
+    "onMore",
+    "moreLabel",
+    "onClear",
+    "clearLabel",
+    "toolbarLabel",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsBulkActionBar",
+   "file": "packages/vue/src/DsBulkActionBar.vue",
+   "props": [
+    "count",
+    "total",
+    "label",
+    "actions",
+    "showMore",
+    "moreLabel",
+    "clearLabel",
+    "toolbarLabel"
+   ]
+  },
+  "claudeDs": {
+   "status": "draft",
+   "folder": "claude-ds/components/BulkActionBar",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": null,
+  "variablesCheck": null,
+  "auditParity": null,
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-plugins",
+    "status": "pass",
+    "evidence": "после замены на базу _Overlay surface (2026-11-13)"
+   },
+   {
+    "id": "manifest-findings",
+    "status": "pass",
+    "evidence": "0 замечаний npm run draft-audit"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "набор draft"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/ds-manifest.json"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code",
+   "npm run draft-audit"
+  ]
+ },
+ "migration": {
+  "notes": [],
+  "legacy": [],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null,
+  "legacyText": "Мониторинг: панель справа снизу «Выбрано N из M» + кнопки столбиком."
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-draft-data.txt",
+  "scripts/draft-findings.mjs",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json"
+ ]
+}

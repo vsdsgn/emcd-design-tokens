@@ -1,0 +1,527 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "legend-item",
+ "name": "Legend item",
+ "version": "c442498019d7",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Legend item",
+  "figmaName": "Legend item",
+  "figmaId": "84:613",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "molecule",
+  "page": "Legend item",
+  "pageId": "1012:20",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Элемент легенды графика: маркер серии (Legend swatch) + подпись и необязательное значение.",
+  "when": "легенда графика; кликабельная — скрыть / показать серию.",
+  "whenNot": "серия только цветом, без подписи; статус — Status; метка — Badge.",
+  "choice": [
+   "State: Default — серия в покое; Hover — наведение на серию; Skeleton — график грузится.",
+   "Selected=On — серия выбрана / закреплена; только State=Default (4 из 6).",
+   "Вложенный Legend swatch: Marker Dot — столбцы и области, Line — линии; Series 1 — `border/accent` (основная серия — бренд, 17.11), 2–8 — `data/2`…`data/8`, порядок как на графике.",
+   "Цвет серии (04.12) — свойство Color вложенного Marker (exposed, в панели Legend item → Marker): Series 1–8 — цвет серии на графике (тот же `data/*`, что у линии / столбцов), Success / Warning / Danger / Info / Neutral — статусные легенды (Chart gauge); по умолчанию Series 1 (как было). Shape и Size не меняют: Bar, L. Код — `series` 1–8 / `tone`.",
+   "Show value — текущее значение серии рядом с подписью; по умолчанию выключено.",
+   "Легенда — над графиком слева, зазор между элементами 16; не помещаются — элементы уходят на следующий ряд (раскладка; подпись элемента — одна строка). Две серии на двух осях (хешрейт и реджекты) — по краям, над своей осью (space-between; как в production Web App и App и в коде).",
+   "Подпись `type/label/md` (14) Medium — 17.11, по продукту (легенда графика дашборда)."
+  ],
+  "never": "элемент без подписи; порядок серий не как на графике; Focus ring у Skeleton.",
+  "limits": {
+   "figma": [
+    "maxw=160 size/legend-item/max"
+   ],
+   "text": [
+    "Длинный текст: одна строка, многоточие; подпись ≤ 96 (= 160 − маркер 12 − 2 × зазор 6 − место значения 40, финальная волна 03.12), значение — число, не усекается, min 24 (длиннее — сокращение K / M: «99,9K»), корень ≤ `size/legend-item/max` (160).",
+    "Языки (стенд): те же пределы — подпись одна строка ≤ 96, «…».",
+    "Текст 200 %: те же пределы — подпись одна строка ≤ 96, корень ≤ 160, дальше «…»; полный текст — `title` / тултип; маркер и полоса Skeleton не меняют размер.",
+    "RTL: зазор между маркером и подписью — логическим свойством (`gap`, `margin-inline`), многоточие — у конца строки; стенд направление не переключает (2026-11-16).",
+    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень — горизонтальный ряд, зазор `space/6`, max-width `size/legend-item/max` (160): Legend swatch (`size/legend-swatch`, вложен, exposed) → `label` → `value`.",
+   "`label` — Body/SM Regular, `text/secondary` (Default) / `text/primary` (Hover); Selected=On — Label/SM Medium, `text/primary`.",
+   "`value` — `font/family/text`, Body/SM, `text/primary`.",
+   "`skeleton` — полоса `skeleton/base`, `radius/chip`, высотой строки текста; корень той же высоты, что Default (16); маркера в Skeleton нет.",
+   "Служебные: `focus ring` (`border/focus-ring`, `border/width/focus-ring`, `radius/2xs`), `hit area · web` / `hit area · app`, `safe area · outer`."
+  ],
+  "nested": {
+   "Marker": 3
+  },
+  "serviceLayers": {
+   "ring": 4,
+   "hitWeb": 4,
+   "hitApp": 4,
+   "safe": 4
+  }
+ },
+ "states": {
+  "group": "Текстовый: Hover / Pressed меняют цвет текста, подложки нет; Skeleton — загрузка",
+  "items": [
+   "Default — подпись `text/secondary`.",
+   "Hover — подпись `text/primary`: наведение на серию.",
+   "Selected=On — подпись `text/primary`, Medium: серия выбрана / закреплена; Hover и Skeleton у выбранной нет.",
+   "Skeleton — полоса вместо маркера и подписи: график грузится.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`)."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Skeleton"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 4,
+   "full": 6,
+   "allowed": [
+    "Selected=Off, State=Default",
+    "Selected=Off, State=Hover",
+    "Selected=Off, State=Skeleton",
+    "Selected=On, State=Default"
+   ],
+   "forbidden": [
+    "Selected=On, State=Hover",
+    "Selected=On, State=Skeleton"
+   ],
+   "forbiddenPairs": [
+    {
+     "Selected": "On",
+     "State": "Hover"
+    },
+    {
+     "Selected": "On",
+     "State": "Skeleton"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Selected",
+    "values": [
+     "Off",
+     "On"
+    ],
+    "default": "Off",
+    "figmaDefault": "Off"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Skeleton"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 4,
+  "full": 6,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Хешрейт",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "124.5 TH/s",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Show value",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 4,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Label, Value, Show value — у всех, кроме Skeleton; Focus ring, Show hit area, Safe margin — у всех четырёх."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Label — название серии, обязательно; Value — значение с единицей («124.5 TH/s»).",
+  "Длинный текст: одна строка, многоточие; подпись ≤ 96 (= 160 − маркер 12 − 2 × зазор 6 − место значения 40, финальная волна 03.12), значение — число, не усекается, min 24 (длиннее — сокращение K / M: «99,9K»), корень ≤ `size/legend-item/max` (160).",
+  "Языки (стенд): те же пределы — подпись одна строка ≤ 96, «…».",
+  "RTL: маркер — со стороны начала строки, значение — в конце; цифры и единицы не зеркалятся.",
+  "Текст 200 %: те же пределы — подпись одна строка ≤ 96, корень ≤ 160, дальше «…»; полный текст — `title` / тултип; маркер и полоса Skeleton не меняют размер.",
+  "RTL: зазор между маркером и подписью — логическим свойством (`gap`, `margin-inline`), многоточие — у конца строки; стенд направление не переключает (2026-11-16)."
+ ],
+ "events": [
+  "`click` — скрыть или показать серию (у кликабельной легенды)."
+ ],
+ "behavior": {
+  "items": [
+   "Hover меняет цвет подписи.",
+   "Skeleton — блик по правилам Skeleton.",
+   "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "Легенда — список; элемент — пункт списка. Кликабельный — кнопка с именем из подписи; Enter и Пробел.",
+  "Цвет не единственный носитель: подпись обязательна."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
+   ],
+   "Marker": [
+    "h:size/legend-swatch",
+    "w:size/legend-swatch"
+   ],
+   "label": [
+    "f:text/primary",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "focus ring": [
+    "r:radius/2xs",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "skeleton": [
+    "f:skeleton/base",
+    "r:radius/chip"
+   ]
+  },
+  "all": [
+   "border/focus-ring",
+   "border/width/focus-ring",
+   "control/safe-margin",
+   "font-weight/medium",
+   "font/family/text",
+   "radius/2xs",
+   "radius/chip",
+   "size/legend-item/max",
+   "size/legend-swatch",
+   "skeleton/base",
+   "space/6",
+   "status/danger/solid",
+   "status/success/solid",
+   "text/primary",
+   "text/secondary",
+   "touch/is-coarse",
+   "touch/is-fine",
+   "type/label/md/line-height",
+   "type/label/md/size"
+  ],
+  "minmax": [
+   "maxw=160 size/legend-item/max"
+  ],
+  "rawCount": 8,
+  "raw": [
+   "hit area · web:w=77",
+   "hit area · web:h=24",
+   "hit area · web:w=64"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Marker",
+    "count": 3
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Chart card",
+   "Chart gauge",
+   "Stacked bar widget · deprecated",
+   "Table summary bar"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Legend item — борда · шаблон v3",
+   "id": "2288:15205",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 1588,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Элемент легенды графика:",
+   "State как у legacy .",
+   "Правила:",
+   "A11y:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Поиск:",
+   "Legacy:",
+   "Матрица:",
+   "01."
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "LegendItem",
+  "vue": "DsLegendItem",
+  "flutter": "DsLegendItem",
+  "service": false,
+  "props": [
+   "`selected`: boolean",
+   "`label`: string или слот",
+   "`value`: string или слот",
+   "`showValue`: boolean = false",
+   "`skeleton`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Skeleton"
+   ],
+   "platform": [
+    "Focus",
+    "Hover"
+   ],
+   "inner": [],
+   "props": [
+    "`skeleton`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "Маркер по умолчанию — `marker=\"bar\"` (01.12, Marker Shape=Bar); `tone` — статусный маркер (легенда Chart gauge)."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "84:613"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "LegendItem",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "label",
+    "value",
+    "showValue",
+    "selected",
+    "marker",
+    "series",
+    "tone",
+    "skeleton",
+    "onClick",
+    "className"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsLegendItem",
+   "file": "packages/vue/src/DsLegendItem.vue",
+   "props": [
+    "label",
+    "value",
+    "showValue",
+    "selected",
+    "marker",
+    "tone",
+    "series",
+    "interactive",
+    "skeleton"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/LegendItem",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "только реестр: maxWidth текстового слоя числом (label 96)",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "только реестр: maxWidth текстового слоя числом (label 96)"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web widget Graph `.legends` (state=default | hover | active | skeleton) → State Default | Hover | Skeleton, active → Selected=On; маркер — вложенный Legend swatch (Marker, Series); значение — Show value + Value."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "widget Graph (bar widget | graphics | stat card | legends | tooltip)",
+    "status": "перенесён",
+    "origin": "1:1 из legacy (01.12) — Chart tooltip / Chart gauge Value; Chart card, Stat card — собран заново · вид сверен 01.12; bar widget type=horizont → Stacked bar widget (1:1 из legacy, 01.12)"
+   }
+  ],
+  "nextMajor": [],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv"
+ ]
+}

@@ -1,0 +1,1029 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "icon-button",
+ "name": "Icon button",
+ "version": "856544e788a4",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Icon button",
+  "figmaName": "Icon button",
+  "figmaId": "301:4958",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Icon button",
+  "pageId": "301:2237",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": []
+ },
+ "intent": {
+  "purpose": "Кнопка-иконка: закрыть, «…», копировать, фильтр, обновить. Та же основа, что у Button.",
+  "when": "частое узнаваемое действие без подписи; тулбары, строки таблиц, шапки.",
+  "whenNot": "действие, которое не читается по иконке, — Button с подписью.",
+  "choice": [
+   "Матрица (30.11, состав как у Button): 140 вариантов — Primary (Default), Secondary (Default, Accent, Danger), Tertiary (Default), Link (Default, Danger); Loading = True только при State = Default. Прежние Ghost, Tertiary outline, Text, Inverted сняты.",
+   "Type: Link — самый частый (бывший Ghost): иконка без подложки, подложка — только слоем состояния; Default — нейтральная `icon/primary` (закрыть, «…», копировать, тулбары), Danger — `icon/danger`; Primary — главное действие иконкой («+»), одна на группу; Secondary — серая подложка `action/secondary/*`, иконка Default `icon/primary` · Accent `icon/accent` · Danger `icon/danger`; Tertiary — обводка `control/border/default`, иконка `icon/primary`.",
+   "Tone=Danger — только Secondary и Link; Accent — только Secondary.",
+   "Size: квадрат XS 24 · S 32 · M 40 · L 48 (XL снят 2026-11-17); иконка XS / S 16 · M 20 (касание 24) · L 24 (касание 28). Рядом с Button — того же размера.",
+   "Size=XS 24 (17.11) — свернуть сайдбар, действия в строке таблицы и плотных панелях; только Web с указателем, зона нажатия — служебный слой."
+  ],
+  "never": "иконку без Label; две Primary рядом; Link на пёстрой подложке (там Tertiary); размер иконки вне шкалы.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Тултип — по правилам Tooltip (min-width 58, до 3 строк по 320, дальше «…»); Label — короткое действие, 1–3 слова.",
+    "Зона: S 32 на касании расширяется до 44. Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Квадрат: `icon` (замена экземпляра) или `Progress circle` Mode=Indeterminate (Loading); цвет спиннера — по тону (дорожка и дуга; у Danger — `text/danger` / `icon/danger`), Disabled — дуга `icon/disabled`.",
+   "`tooltip` с `_Tooltip arrow` — в Hover, только Web: `surface/raised`, обводка `border/default`, текст `text/primary` (у Danger тоже).",
+   "Служебные: `state layer`, `focus ring`, зоны, `safe area · outer`."
+  ],
+  "nested": {
+   "Progress circle": 140,
+   "(icons)": 140,
+   "Tooltip": 28
+  },
+  "serviceLayers": {
+   "ring": 140,
+   "hitWeb": 140,
+   "hitApp": 140,
+   "safe": 140
+  }
+ },
+ "states": {
+  "group": "Плашка: слой `state/layer` × `state/hover` 6 % / `state/pressed` 10 %; Disabled — токены `*/disabled`; Pressed — масштаб 0.96; у Link подложка — только слой состояния",
+  "items": [
+   "Default, Hover, Pressed, Disabled — ось State. Loading — свойство False / True (спиннер вместо иконки, кнопка не нажимается); только при State = Default.",
+   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо 2 px, зазор 2, повторяет скругление."
+  ],
+  "axis": [
+   "Default",
+   "Hover",
+   "Pressed",
+   "Disabled"
+  ],
+  "combinations": {
+   "complete": false,
+   "variants": 140,
+   "full": 384,
+   "allowed": [
+    "Type=Link, Tone=Danger, Size=L, Loading=False, State=Default",
+    "Type=Link, Tone=Danger, Size=L, Loading=False, State=Disabled",
+    "Type=Link, Tone=Danger, Size=L, Loading=False, State=Hover",
+    "Type=Link, Tone=Danger, Size=L, Loading=False, State=Pressed",
+    "Type=Link, Tone=Danger, Size=L, Loading=True, State=Default",
+    "Type=Link, Tone=Danger, Size=M, Loading=False, State=Default",
+    "Type=Link, Tone=Danger, Size=M, Loading=False, State=Disabled",
+    "Type=Link, Tone=Danger, Size=M, Loading=False, State=Hover",
+    "Type=Link, Tone=Danger, Size=M, Loading=False, State=Pressed",
+    "Type=Link, Tone=Danger, Size=M, Loading=True, State=Default",
+    "Type=Link, Tone=Danger, Size=S, Loading=False, State=Default",
+    "Type=Link, Tone=Danger, Size=S, Loading=False, State=Disabled",
+    "Type=Link, Tone=Danger, Size=S, Loading=False, State=Hover",
+    "Type=Link, Tone=Danger, Size=S, Loading=False, State=Pressed",
+    "Type=Link, Tone=Danger, Size=S, Loading=True, State=Default",
+    "Type=Link, Tone=Danger, Size=XS, Loading=False, State=Default",
+    "Type=Link, Tone=Danger, Size=XS, Loading=False, State=Disabled",
+    "Type=Link, Tone=Danger, Size=XS, Loading=False, State=Hover",
+    "Type=Link, Tone=Danger, Size=XS, Loading=False, State=Pressed",
+    "Type=Link, Tone=Danger, Size=XS, Loading=True, State=Default",
+    "Type=Link, Tone=Default, Size=L, Loading=False, State=Default",
+    "Type=Link, Tone=Default, Size=L, Loading=False, State=Disabled",
+    "Type=Link, Tone=Default, Size=L, Loading=False, State=Hover",
+    "Type=Link, Tone=Default, Size=L, Loading=False, State=Pressed",
+    "Type=Link, Tone=Default, Size=L, Loading=True, State=Default",
+    "Type=Link, Tone=Default, Size=M, Loading=False, State=Default",
+    "Type=Link, Tone=Default, Size=M, Loading=False, State=Disabled",
+    "Type=Link, Tone=Default, Size=M, Loading=False, State=Hover",
+    "Type=Link, Tone=Default, Size=M, Loading=False, State=Pressed",
+    "Type=Link, Tone=Default, Size=M, Loading=True, State=Default",
+    "Type=Link, Tone=Default, Size=S, Loading=False, State=Default",
+    "Type=Link, Tone=Default, Size=S, Loading=False, State=Disabled",
+    "Type=Link, Tone=Default, Size=S, Loading=False, State=Hover",
+    "Type=Link, Tone=Default, Size=S, Loading=False, State=Pressed",
+    "Type=Link, Tone=Default, Size=S, Loading=True, State=Default",
+    "Type=Link, Tone=Default, Size=XS, Loading=False, State=Default",
+    "Type=Link, Tone=Default, Size=XS, Loading=False, State=Disabled",
+    "Type=Link, Tone=Default, Size=XS, Loading=False, State=Hover",
+    "Type=Link, Tone=Default, Size=XS, Loading=False, State=Pressed",
+    "Type=Link, Tone=Default, Size=XS, Loading=True, State=Default",
+    "Type=Primary, Tone=Default, Size=L, Loading=False, State=Default",
+    "Type=Primary, Tone=Default, Size=L, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Default, Size=L, Loading=False, State=Hover",
+    "Type=Primary, Tone=Default, Size=L, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Default, Size=L, Loading=True, State=Default",
+    "Type=Primary, Tone=Default, Size=M, Loading=False, State=Default",
+    "Type=Primary, Tone=Default, Size=M, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Default, Size=M, Loading=False, State=Hover",
+    "Type=Primary, Tone=Default, Size=M, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Default, Size=M, Loading=True, State=Default",
+    "Type=Primary, Tone=Default, Size=S, Loading=False, State=Default",
+    "Type=Primary, Tone=Default, Size=S, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Default, Size=S, Loading=False, State=Hover",
+    "Type=Primary, Tone=Default, Size=S, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Default, Size=S, Loading=True, State=Default",
+    "Type=Primary, Tone=Default, Size=XS, Loading=False, State=Default",
+    "Type=Primary, Tone=Default, Size=XS, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Default, Size=XS, Loading=False, State=Hover",
+    "Type=Primary, Tone=Default, Size=XS, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Default, Size=XS, Loading=True, State=Default",
+    "Type=Secondary, Tone=Accent, Size=L, Loading=False, State=Default",
+    "Type=Secondary, Tone=Accent, Size=L, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=L, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=L, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=L, Loading=True, State=Default",
+    "Type=Secondary, Tone=Accent, Size=M, Loading=False, State=Default",
+    "Type=Secondary, Tone=Accent, Size=M, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=M, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=M, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=M, Loading=True, State=Default",
+    "Type=Secondary, Tone=Accent, Size=S, Loading=False, State=Default",
+    "Type=Secondary, Tone=Accent, Size=S, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=S, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=S, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=S, Loading=True, State=Default",
+    "Type=Secondary, Tone=Accent, Size=XS, Loading=False, State=Default",
+    "Type=Secondary, Tone=Accent, Size=XS, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=XS, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=XS, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=XS, Loading=True, State=Default",
+    "Type=Secondary, Tone=Danger, Size=L, Loading=False, State=Default",
+    "Type=Secondary, Tone=Danger, Size=L, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=L, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=L, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=L, Loading=True, State=Default",
+    "Type=Secondary, Tone=Danger, Size=M, Loading=False, State=Default",
+    "Type=Secondary, Tone=Danger, Size=M, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=M, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=M, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=M, Loading=True, State=Default",
+    "Type=Secondary, Tone=Danger, Size=S, Loading=False, State=Default",
+    "Type=Secondary, Tone=Danger, Size=S, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=S, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=S, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=S, Loading=True, State=Default",
+    "Type=Secondary, Tone=Danger, Size=XS, Loading=False, State=Default",
+    "Type=Secondary, Tone=Danger, Size=XS, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=XS, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=XS, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=XS, Loading=True, State=Default",
+    "Type=Secondary, Tone=Default, Size=L, Loading=False, State=Default",
+    "Type=Secondary, Tone=Default, Size=L, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=L, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Default, Size=L, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=L, Loading=True, State=Default",
+    "Type=Secondary, Tone=Default, Size=M, Loading=False, State=Default",
+    "Type=Secondary, Tone=Default, Size=M, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=M, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Default, Size=M, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=M, Loading=True, State=Default",
+    "Type=Secondary, Tone=Default, Size=S, Loading=False, State=Default",
+    "Type=Secondary, Tone=Default, Size=S, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=S, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Default, Size=S, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=S, Loading=True, State=Default",
+    "Type=Secondary, Tone=Default, Size=XS, Loading=False, State=Default",
+    "Type=Secondary, Tone=Default, Size=XS, Loading=False, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=XS, Loading=False, State=Hover",
+    "Type=Secondary, Tone=Default, Size=XS, Loading=False, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=XS, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Default, Size=L, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Default, Size=L, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=L, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=L, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=L, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Default, Size=M, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Default, Size=M, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=M, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=M, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=M, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Default, Size=S, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Default, Size=S, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=S, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=S, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=S, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Default, Size=XS, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Default, Size=XS, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=XS, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=XS, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=XS, Loading=True, State=Default"
+   ],
+   "forbidden": [
+    "Type=Primary, Tone=Default, Size=XS, Loading=True, State=Hover",
+    "Type=Primary, Tone=Default, Size=XS, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Default, Size=XS, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Default, Size=S, Loading=True, State=Hover",
+    "Type=Primary, Tone=Default, Size=S, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Default, Size=S, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Default, Size=M, Loading=True, State=Hover",
+    "Type=Primary, Tone=Default, Size=M, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Default, Size=M, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Default, Size=L, Loading=True, State=Hover",
+    "Type=Primary, Tone=Default, Size=L, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Default, Size=L, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=XS, Loading=False, State=Default",
+    "Type=Primary, Tone=Danger, Size=XS, Loading=False, State=Hover",
+    "Type=Primary, Tone=Danger, Size=XS, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=XS, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=XS, Loading=True, State=Default",
+    "Type=Primary, Tone=Danger, Size=XS, Loading=True, State=Hover",
+    "Type=Primary, Tone=Danger, Size=XS, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=XS, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=S, Loading=False, State=Default",
+    "Type=Primary, Tone=Danger, Size=S, Loading=False, State=Hover",
+    "Type=Primary, Tone=Danger, Size=S, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=S, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=S, Loading=True, State=Default",
+    "Type=Primary, Tone=Danger, Size=S, Loading=True, State=Hover",
+    "Type=Primary, Tone=Danger, Size=S, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=S, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=M, Loading=False, State=Default",
+    "Type=Primary, Tone=Danger, Size=M, Loading=False, State=Hover",
+    "Type=Primary, Tone=Danger, Size=M, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=M, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=M, Loading=True, State=Default",
+    "Type=Primary, Tone=Danger, Size=M, Loading=True, State=Hover",
+    "Type=Primary, Tone=Danger, Size=M, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=M, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=L, Loading=False, State=Default",
+    "Type=Primary, Tone=Danger, Size=L, Loading=False, State=Hover",
+    "Type=Primary, Tone=Danger, Size=L, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=L, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Danger, Size=L, Loading=True, State=Default",
+    "Type=Primary, Tone=Danger, Size=L, Loading=True, State=Hover",
+    "Type=Primary, Tone=Danger, Size=L, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Danger, Size=L, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=XS, Loading=False, State=Default",
+    "Type=Primary, Tone=Accent, Size=XS, Loading=False, State=Hover",
+    "Type=Primary, Tone=Accent, Size=XS, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=XS, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=XS, Loading=True, State=Default",
+    "Type=Primary, Tone=Accent, Size=XS, Loading=True, State=Hover",
+    "Type=Primary, Tone=Accent, Size=XS, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=XS, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=S, Loading=False, State=Default",
+    "Type=Primary, Tone=Accent, Size=S, Loading=False, State=Hover",
+    "Type=Primary, Tone=Accent, Size=S, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=S, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=S, Loading=True, State=Default",
+    "Type=Primary, Tone=Accent, Size=S, Loading=True, State=Hover",
+    "Type=Primary, Tone=Accent, Size=S, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=S, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=M, Loading=False, State=Default",
+    "Type=Primary, Tone=Accent, Size=M, Loading=False, State=Hover",
+    "Type=Primary, Tone=Accent, Size=M, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=M, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=M, Loading=True, State=Default",
+    "Type=Primary, Tone=Accent, Size=M, Loading=True, State=Hover",
+    "Type=Primary, Tone=Accent, Size=M, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=M, Loading=True, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=L, Loading=False, State=Default",
+    "Type=Primary, Tone=Accent, Size=L, Loading=False, State=Hover",
+    "Type=Primary, Tone=Accent, Size=L, Loading=False, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=L, Loading=False, State=Disabled",
+    "Type=Primary, Tone=Accent, Size=L, Loading=True, State=Default",
+    "Type=Primary, Tone=Accent, Size=L, Loading=True, State=Hover",
+    "Type=Primary, Tone=Accent, Size=L, Loading=True, State=Pressed",
+    "Type=Primary, Tone=Accent, Size=L, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=XS, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Default, Size=XS, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=XS, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=S, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Default, Size=S, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=S, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=M, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Default, Size=M, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=M, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Default, Size=L, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Default, Size=L, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Default, Size=L, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=XS, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=XS, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=XS, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=S, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=S, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=S, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=M, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=M, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=M, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Danger, Size=L, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Danger, Size=L, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Danger, Size=L, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=XS, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=XS, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=XS, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=S, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=S, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=S, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=M, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=M, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=M, Loading=True, State=Disabled",
+    "Type=Secondary, Tone=Accent, Size=L, Loading=True, State=Hover",
+    "Type=Secondary, Tone=Accent, Size=L, Loading=True, State=Pressed",
+    "Type=Secondary, Tone=Accent, Size=L, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=XS, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=XS, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=XS, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=S, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=S, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=S, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=M, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=M, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=M, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Default, Size=L, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Default, Size=L, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Default, Size=L, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=XS, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=XS, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=XS, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=XS, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=XS, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=XS, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=XS, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=XS, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=S, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=S, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=S, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=S, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=S, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=S, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=S, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=S, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=M, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=M, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=M, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=M, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=M, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=M, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=M, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=M, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=L, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=L, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=L, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=L, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Danger, Size=L, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Danger, Size=L, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Danger, Size=L, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Danger, Size=L, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=XS, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=XS, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=XS, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=XS, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=XS, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=XS, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=XS, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=XS, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=S, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=S, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=S, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=S, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=S, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=S, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=S, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=S, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=M, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=M, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=M, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=M, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=M, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=M, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=M, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=M, Loading=True, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=L, Loading=False, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=L, Loading=False, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=L, Loading=False, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=L, Loading=False, State=Disabled",
+    "Type=Tertiary, Tone=Accent, Size=L, Loading=True, State=Default",
+    "Type=Tertiary, Tone=Accent, Size=L, Loading=True, State=Hover",
+    "Type=Tertiary, Tone=Accent, Size=L, Loading=True, State=Pressed",
+    "Type=Tertiary, Tone=Accent, Size=L, Loading=True, State=Disabled",
+    "Type=Link, Tone=Default, Size=XS, Loading=True, State=Hover",
+    "Type=Link, Tone=Default, Size=XS, Loading=True, State=Pressed",
+    "Type=Link, Tone=Default, Size=XS, Loading=True, State=Disabled",
+    "Type=Link, Tone=Default, Size=S, Loading=True, State=Hover",
+    "Type=Link, Tone=Default, Size=S, Loading=True, State=Pressed",
+    "Type=Link, Tone=Default, Size=S, Loading=True, State=Disabled",
+    "Type=Link, Tone=Default, Size=M, Loading=True, State=Hover",
+    "Type=Link, Tone=Default, Size=M, Loading=True, State=Pressed",
+    "Type=Link, Tone=Default, Size=M, Loading=True, State=Disabled",
+    "Type=Link, Tone=Default, Size=L, Loading=True, State=Hover",
+    "Type=Link, Tone=Default, Size=L, Loading=True, State=Pressed",
+    "Type=Link, Tone=Default, Size=L, Loading=True, State=Disabled",
+    "Type=Link, Tone=Danger, Size=XS, Loading=True, State=Hover",
+    "Type=Link, Tone=Danger, Size=XS, Loading=True, State=Pressed",
+    "Type=Link, Tone=Danger, Size=XS, Loading=True, State=Disabled",
+    "Type=Link, Tone=Danger, Size=S, Loading=True, State=Hover",
+    "Type=Link, Tone=Danger, Size=S, Loading=True, State=Pressed",
+    "Type=Link, Tone=Danger, Size=S, Loading=True, State=Disabled",
+    "Type=Link, Tone=Danger, Size=M, Loading=True, State=Hover",
+    "Type=Link, Tone=Danger, Size=M, Loading=True, State=Pressed",
+    "Type=Link, Tone=Danger, Size=M, Loading=True, State=Disabled",
+    "Type=Link, Tone=Danger, Size=L, Loading=True, State=Hover",
+    "Type=Link, Tone=Danger, Size=L, Loading=True, State=Pressed",
+    "Type=Link, Tone=Danger, Size=L, Loading=True, State=Disabled",
+    "Type=Link, Tone=Accent, Size=XS, Loading=False, State=Default",
+    "Type=Link, Tone=Accent, Size=XS, Loading=False, State=Hover",
+    "Type=Link, Tone=Accent, Size=XS, Loading=False, State=Pressed",
+    "Type=Link, Tone=Accent, Size=XS, Loading=False, State=Disabled",
+    "Type=Link, Tone=Accent, Size=XS, Loading=True, State=Default",
+    "Type=Link, Tone=Accent, Size=XS, Loading=True, State=Hover",
+    "Type=Link, Tone=Accent, Size=XS, Loading=True, State=Pressed",
+    "Type=Link, Tone=Accent, Size=XS, Loading=True, State=Disabled",
+    "Type=Link, Tone=Accent, Size=S, Loading=False, State=Default",
+    "Type=Link, Tone=Accent, Size=S, Loading=False, State=Hover",
+    "Type=Link, Tone=Accent, Size=S, Loading=False, State=Pressed",
+    "Type=Link, Tone=Accent, Size=S, Loading=False, State=Disabled",
+    "Type=Link, Tone=Accent, Size=S, Loading=True, State=Default",
+    "Type=Link, Tone=Accent, Size=S, Loading=True, State=Hover",
+    "Type=Link, Tone=Accent, Size=S, Loading=True, State=Pressed",
+    "Type=Link, Tone=Accent, Size=S, Loading=True, State=Disabled",
+    "Type=Link, Tone=Accent, Size=M, Loading=False, State=Default",
+    "Type=Link, Tone=Accent, Size=M, Loading=False, State=Hover",
+    "Type=Link, Tone=Accent, Size=M, Loading=False, State=Pressed",
+    "Type=Link, Tone=Accent, Size=M, Loading=False, State=Disabled",
+    "Type=Link, Tone=Accent, Size=M, Loading=True, State=Default",
+    "Type=Link, Tone=Accent, Size=M, Loading=True, State=Hover",
+    "Type=Link, Tone=Accent, Size=M, Loading=True, State=Pressed",
+    "Type=Link, Tone=Accent, Size=M, Loading=True, State=Disabled",
+    "Type=Link, Tone=Accent, Size=L, Loading=False, State=Default",
+    "Type=Link, Tone=Accent, Size=L, Loading=False, State=Hover",
+    "Type=Link, Tone=Accent, Size=L, Loading=False, State=Pressed",
+    "Type=Link, Tone=Accent, Size=L, Loading=False, State=Disabled",
+    "Type=Link, Tone=Accent, Size=L, Loading=True, State=Default",
+    "Type=Link, Tone=Accent, Size=L, Loading=True, State=Hover",
+    "Type=Link, Tone=Accent, Size=L, Loading=True, State=Pressed",
+    "Type=Link, Tone=Accent, Size=L, Loading=True, State=Disabled"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Primary",
+     "Tone": "Danger"
+    },
+    {
+     "Type": "Primary",
+     "Tone": "Accent"
+    },
+    {
+     "Type": "Tertiary",
+     "Tone": "Danger"
+    },
+    {
+     "Type": "Tertiary",
+     "Tone": "Accent"
+    },
+    {
+     "Type": "Link",
+     "Tone": "Accent"
+    },
+    {
+     "Loading": "True",
+     "State": "Hover"
+    },
+    {
+     "Loading": "True",
+     "State": "Pressed"
+    },
+    {
+     "Loading": "True",
+     "State": "Disabled"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Type",
+    "values": [
+     "Primary",
+     "Secondary",
+     "Tertiary",
+     "Link"
+    ],
+    "default": "Primary",
+    "figmaDefault": "Primary"
+   },
+   {
+    "name": "Tone",
+    "values": [
+     "Default",
+     "Danger",
+     "Accent"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Loading",
+    "values": [
+     "False",
+     "True"
+    ],
+    "default": "False",
+    "figmaDefault": "False"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Disabled"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 140,
+  "full": 384,
+  "props": [
+   {
+    "name": "Label",
+    "type": "text",
+    "default": "Скопировать",
+    "boundIn": 140,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Icon",
+    "type": "instance-swap",
+    "default": "icon/plus",
+    "boundIn": 140,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Focus ring",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 140,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Show hit area",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 140,
+    "service": true,
+    "partialReason": null
+   },
+   {
+    "name": "Safe margin",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 140,
+    "service": true,
+    "partialReason": null
+   }
+  ],
+  "notes": []
+ },
+ "slots": [
+  {
+   "name": "Icon",
+   "type": "instance-swap"
+  }
+ ],
+ "content": [
+  "Label обязателен: действие, а не «Иконка» («Скопировать адрес», «Закрыть»). Показывается в тултипе (Web) и читается скринридером.",
+  "Тултип — по правилам Tooltip (min-width 58, до 3 строк по 320, дальше «…»); Label — короткое действие, 1–3 слова.",
+  "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет."
+ ],
+ "events": [
+  "`click`; при Loading и Disabled не испускается."
+ ],
+ "behavior": {
+  "items": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
+   "Pressed — как у Button: слой 10 % + масштаб 0.96, 120 мс; хаптик `haptic/press` на касании.",
+   "Тултип: в Hover с указателем; сверху, у края экрана — переворот или сдвиг; в тулбаре между соседними кнопками — без задержки. В приложении тултипа нет.",
+   "Зона: S 32 на касании расширяется до 44. Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
+  ],
+  "motion": [
+   "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0."
+  ]
+ },
+ "a11y": [
+  "`<button>` с `aria-label` = Label; Loading — `aria-busy`; Disabled — `aria-disabled`.",
+  "Тултип не заменяет имя: связан через `aria-describedby` только если текст отличается от Label."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "f:action/disabled",
+    "f:action/primary/default",
+    "f:action/secondary/default",
+    "f:action/tertiary/default",
+    "gap:space/6",
+    "h:control/height/lg",
+    "h:control/height/md",
+    "h:control/height/sm",
+    "h:control/height/xs",
+    "r:radius/control",
+    "r:radius/control-xs",
+    "r:radius/sm",
+    "s:control/border/default",
+    "sw:border/width/default",
+    "w:control/height/lg",
+    "w:control/height/md",
+    "w:control/height/sm",
+    "w:control/height/xs"
+   ],
+   "state layer": [
+    "f:state/layer",
+    "o:state/hover",
+    "o:state/pressed",
+    "r:radius/control",
+    "r:radius/control-xs",
+    "r:radius/sm"
+   ],
+   "spinner": [
+    "h:icon/size/lg",
+    "h:icon/size/md",
+    "h:icon/size/sm",
+    "w:icon/size/lg",
+    "w:icon/size/md",
+    "w:icon/size/sm"
+   ],
+   "icon": [
+    "h:icon/size/lg",
+    "h:icon/size/md",
+    "h:icon/size/sm",
+    "w:icon/size/lg",
+    "w:icon/size/md",
+    "w:icon/size/sm"
+   ],
+   "hit area · web": [
+    "visible:touch/is-fine"
+   ],
+   "hit area · overlay": [
+    "f:status/danger/solid",
+    "sw:border/width/default"
+   ],
+   "hit area · app": [
+    "visible:touch/is-coarse"
+   ],
+   "focus ring": [
+    "r:radius/focus-ring",
+    "r:radius/focus-ring-inner",
+    "r:radius/sm",
+    "s:border/focus-ring",
+    "sw:border/width/focus-ring"
+   ],
+   "safe area · content": [
+    "f:status/success/solid"
+   ],
+   "safe area · outer": [
+    "s:status/success/solid",
+    "sw:control/safe-margin"
+   ],
+   "tooltip": [
+    "maxw:size/tooltip/max",
+    "minw:size/tooltip/min",
+    "p:space/10",
+    "p:space/16",
+    "r:radius/container"
+   ]
+  },
+  "all": [
+   "action/disabled",
+   "action/primary/default",
+   "action/secondary/default",
+   "action/tertiary/default",
+   "border/focus-ring",
+   "border/width/default",
+   "border/width/focus-ring",
+   "control/border/default",
+   "control/height/lg",
+   "control/height/md",
+   "control/height/sm",
+   "control/height/xs",
+   "control/safe-margin",
+   "icon/size/lg",
+   "icon/size/md",
+   "icon/size/sm",
+   "radius/container",
+   "radius/control",
+   "radius/control-xs",
+   "radius/focus-ring",
+   "radius/focus-ring-inner",
+   "radius/sm",
+   "size/tooltip/max",
+   "size/tooltip/min",
+   "space/10",
+   "space/16",
+   "space/6",
+   "state/hover",
+   "state/layer",
+   "state/pressed",
+   "status/danger/solid",
+   "status/success/solid",
+   "touch/is-coarse",
+   "touch/is-fine"
+  ],
+  "minmax": [],
+  "rawCount": 280,
+  "raw": [
+   "hit area · web:w=24",
+   "hit area · web:h=24",
+   "hit area · web:w=32",
+   "hit area · web:h=32",
+   "hit area · web:w=40",
+   "hit area · web:h=40",
+   "hit area · web:w=48",
+   "hit area · web:h=48"
+  ]
+ },
+ "dependencies": {
+  "nested": [
+   {
+    "name": "Progress circle",
+    "count": 140
+   },
+   {
+    "name": "icons",
+    "count": 140
+   },
+   {
+    "name": "Tooltip",
+    "count": 28
+   }
+  ],
+  "base": null,
+  "usedBy": [
+   "Address",
+   "Authorization widget",
+   "Bulk action bar",
+   "Calendar",
+   "Modal",
+   "Page header",
+   "Pagination",
+   "Profile block",
+   "Promo card",
+   "Search · deprecated",
+   "Sheet",
+   "Side panel",
+   "Sidebar",
+   "Stat card",
+   "Status screen · Fullscreen",
+   "Status screen · Fullscreen · Details",
+   "Suggest",
+   "Toast",
+   "Tooltip tour",
+   "Top bar"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
+   "Hover — только с указателем (Web); на касании Hover нет, Pressed остаётся.",
+   "Иконка крупнее на касании (режим Platform): M 20 → 24, L 24 → 28."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Icon button — борда · шаблон v3",
+   "id": "2915:5927",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Состояния",
+    "05 · Зоны",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL"
+   ]
+  },
+  "descriptionLength": 2818,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Кнопка-иконка:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Матрица (30.",
+   "• Link —",
+   "• Primary —",
+   "• Secondary —",
+   "• Tertiary —",
+   "• Tone = Danger —",
+   "Квадрат:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": true,
+  "react": "IconButton",
+  "vue": "DsIconButton",
+  "flutter": "DsIconButton",
+  "service": false,
+  "props": [
+   "`type`: primary | secondary | tertiary | link",
+   "`tone`: default | danger | accent",
+   "`size`: xs | s | m | l",
+   "`loading`: boolean",
+   "`label`: string или слот",
+   "`disabled`: boolean"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": {
+   "values": [
+    "Default",
+    "Hover",
+    "Pressed",
+    "Disabled"
+   ],
+   "platform": [
+    "Focus",
+    "Hover",
+    "Pressed"
+   ],
+   "inner": [],
+   "props": [
+    "`disabled`"
+   ],
+   "note": null
+  },
+  "notes": [
+   "`label` → `aria-label` и текст тултипа; `icon` — слот.",
+   "`type`: primary | secondary | tertiary | link (по умолчанию — primary, как в Figma; 03.12, было tertiary); `tone` вне матрицы код не применяет."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "301:4958"
+  },
+  "react": {
+   "status": "implemented",
+   "name": "IconButton",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "type",
+    "tone",
+    "size",
+    "label",
+    "icon",
+    "loading",
+    "htmlType"
+   ]
+  },
+  "vue": {
+   "status": "implemented",
+   "name": "DsIconButton",
+   "file": "packages/vue/src/DsIconButton.vue",
+   "props": [
+    "type",
+    "tone",
+    "size",
+    "label",
+    "loading",
+    "disabled"
+   ]
+  },
+  "claudeDs": {
+   "status": "beta",
+   "folder": "claude-ds/components/IconButton",
+   "readme": true
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "`minWidth 58 @tooltip` числом",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": null,
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "issues",
+    "evidence": "`minWidth 58 @tooltip` числом"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "not-run",
+    "evidence": "стенд Light / Dark × бренды × платформы × L0–L3, длинный текст, 6 языков, текст 200 % — снимаются при замене набора (фаза C, после точки отката)"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "available",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity",
+   "npm run test:code"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `baseButton` (Has text=false) и `.button circle` → Icon button; типы — как у Button (матрица 30.11); бывший Ghost — Link (самый частый).",
+   "Строка Icon button в `docs/migration/components.csv` обновлена под типы Figma 2026-11-12."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "baseButton | Button back",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12 · состав как legacy 30.11"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-03",
+    "title": "Icon button: type по умолчанию primary",
+    "axes": [
+     "Type"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": null
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
+  "claude-ds/status.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}

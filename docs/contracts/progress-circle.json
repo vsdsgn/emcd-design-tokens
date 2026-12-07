@@ -1,0 +1,655 @@
+{
+ "$schema": "./schema.json",
+ "schemaVersion": "1.0.0",
+ "id": "progress-circle",
+ "name": "Progress circle",
+ "version": "320262d91616",
+ "revised": "2026-12-07",
+ "kind": "full",
+ "identity": {
+  "name": "Progress circle",
+  "figmaName": "Progress circle",
+  "figmaId": "56:388",
+  "figmaType": "component-set",
+  "status": "beta",
+  "level": "atom",
+  "page": "Progress circle",
+  "pageId": "2093:1268",
+  "platforms": [
+   "Web",
+   "Mobile web",
+   "iOS",
+   "Android"
+  ],
+  "platformsText": null,
+  "notes": [
+   "Лежит на странице Progress."
+  ]
+ },
+ "intent": {
+  "purpose": "Круговой прогресс: известная доля, когда места мало или прогресс — главное на карточке (заполнение пула, выполнение задания).",
+  "when": "известная доля 0–100 % в тесном месте или как главный элемент карточки.",
+  "whenNot": "есть место в ширину — Progress; загрузка данных — Skeleton.",
+  "choice": [
+   "Mode (22.11, Spinner и Circle timer слиты): Indeterminate — длительность неизвестна (бывший Spinner: в Button, Icon button, полях, цвет содержимого); Determinate — известная доля 0–100 %; Timer — оставшееся время автоскрытия Toast (бывший Circle timer), Progress 100…0.",
+   "Size: XS 16 / S 20 / M 24 — Indeterminate и Timer, без подписи; M 24 Determinate — без подписи, в строке; L 48 и XL 72 — с процентом в центре.",
+   "Цвет дуги — акцент; статусные цвета — только вместе с текстом статуса.",
+   "Значение 0–100 %.",
+   "Процент внутри кольца — только L и XL; у XS–M процента нет (значение — рядом, в подписи строки). Кегль процента фиксирован (px), с системным масштабом не растёт: «100%» ≤ внутреннего диаметра (L 28 из 40, XL 33 из 60) (03.12)."
+  ],
+  "never": "анимация «туда-обратно»; значение вне 0–100 %; подпись у S.",
+  "limits": {
+   "figma": [],
+   "text": [
+    "Процент внутри кольца — только L и XL; у XS–M процента нет (значение — рядом, в подписи строки). Кегль процента фиксирован (px), с системным масштабом не растёт: «100%» ≤ внутреннего диаметра (L 28 из 40, XL 33 из 60) (03.12)."
+   ]
+  }
+ },
+ "anatomy": {
+  "parts": [
+   "Корень, `track` и `fill` — `size/progress-circle/sm` / `md` / `lg` по Size.",
+   "`track` — кольцо `control/track`; `fill` — дуга `control/checked`, угол меняется в Arc (Ellipse → Arc, End).",
+   "`value` — процент в центре (`text/primary`, `font/family/text` (табличные цифры; моно снято 17.11); L — `type/body/sm`, XL — `type/body/md`); у XS–M нет."
+  ],
+  "nested": {},
+  "serviceLayers": {
+   "ring": 0,
+   "hitWeb": 0,
+   "hitApp": 0,
+   "safe": 0
+  }
+ },
+ "states": {
+  "group": "нет: неинтерактивный элемент",
+  "items": [
+   "Состояний нет. Доля — угол дуги `fill`."
+  ],
+  "axis": null,
+  "combinations": {
+   "complete": false,
+   "variants": 16,
+   "full": 90,
+   "allowed": [
+    "Mode=Determinate, Size=L, Progress=—",
+    "Mode=Determinate, Size=M, Progress=—",
+    "Mode=Determinate, Size=XL, Progress=—",
+    "Mode=Indeterminate, Size=M, Progress=—",
+    "Mode=Indeterminate, Size=S, Progress=—",
+    "Mode=Indeterminate, Size=XS, Progress=—",
+    "Mode=Timer, Size=M, Progress=0",
+    "Mode=Timer, Size=M, Progress=100",
+    "Mode=Timer, Size=M, Progress=25",
+    "Mode=Timer, Size=M, Progress=50",
+    "Mode=Timer, Size=M, Progress=75",
+    "Mode=Timer, Size=XS, Progress=0",
+    "Mode=Timer, Size=XS, Progress=100",
+    "Mode=Timer, Size=XS, Progress=25",
+    "Mode=Timer, Size=XS, Progress=50",
+    "Mode=Timer, Size=XS, Progress=75"
+   ],
+   "forbidden": [
+    "Mode=Determinate, Size=XS, Progress=—",
+    "Mode=Determinate, Size=XS, Progress=100",
+    "Mode=Determinate, Size=XS, Progress=75",
+    "Mode=Determinate, Size=XS, Progress=50",
+    "Mode=Determinate, Size=XS, Progress=25",
+    "Mode=Determinate, Size=XS, Progress=0",
+    "Mode=Determinate, Size=S, Progress=—",
+    "Mode=Determinate, Size=S, Progress=100",
+    "Mode=Determinate, Size=S, Progress=75",
+    "Mode=Determinate, Size=S, Progress=50",
+    "Mode=Determinate, Size=S, Progress=25",
+    "Mode=Determinate, Size=S, Progress=0",
+    "Mode=Determinate, Size=M, Progress=100",
+    "Mode=Determinate, Size=M, Progress=75",
+    "Mode=Determinate, Size=M, Progress=50",
+    "Mode=Determinate, Size=M, Progress=25",
+    "Mode=Determinate, Size=M, Progress=0",
+    "Mode=Determinate, Size=L, Progress=100",
+    "Mode=Determinate, Size=L, Progress=75",
+    "Mode=Determinate, Size=L, Progress=50",
+    "Mode=Determinate, Size=L, Progress=25",
+    "Mode=Determinate, Size=L, Progress=0",
+    "Mode=Determinate, Size=XL, Progress=100",
+    "Mode=Determinate, Size=XL, Progress=75",
+    "Mode=Determinate, Size=XL, Progress=50",
+    "Mode=Determinate, Size=XL, Progress=25",
+    "Mode=Determinate, Size=XL, Progress=0",
+    "Mode=Indeterminate, Size=XS, Progress=100",
+    "Mode=Indeterminate, Size=XS, Progress=75",
+    "Mode=Indeterminate, Size=XS, Progress=50",
+    "Mode=Indeterminate, Size=XS, Progress=25",
+    "Mode=Indeterminate, Size=XS, Progress=0",
+    "Mode=Indeterminate, Size=S, Progress=100",
+    "Mode=Indeterminate, Size=S, Progress=75",
+    "Mode=Indeterminate, Size=S, Progress=50",
+    "Mode=Indeterminate, Size=S, Progress=25",
+    "Mode=Indeterminate, Size=S, Progress=0",
+    "Mode=Indeterminate, Size=M, Progress=100",
+    "Mode=Indeterminate, Size=M, Progress=75",
+    "Mode=Indeterminate, Size=M, Progress=50",
+    "Mode=Indeterminate, Size=M, Progress=25",
+    "Mode=Indeterminate, Size=M, Progress=0",
+    "Mode=Indeterminate, Size=L, Progress=—",
+    "Mode=Indeterminate, Size=L, Progress=100",
+    "Mode=Indeterminate, Size=L, Progress=75",
+    "Mode=Indeterminate, Size=L, Progress=50",
+    "Mode=Indeterminate, Size=L, Progress=25",
+    "Mode=Indeterminate, Size=L, Progress=0",
+    "Mode=Indeterminate, Size=XL, Progress=—",
+    "Mode=Indeterminate, Size=XL, Progress=100",
+    "Mode=Indeterminate, Size=XL, Progress=75",
+    "Mode=Indeterminate, Size=XL, Progress=50",
+    "Mode=Indeterminate, Size=XL, Progress=25",
+    "Mode=Indeterminate, Size=XL, Progress=0",
+    "Mode=Timer, Size=XS, Progress=—",
+    "Mode=Timer, Size=S, Progress=—",
+    "Mode=Timer, Size=S, Progress=100",
+    "Mode=Timer, Size=S, Progress=75",
+    "Mode=Timer, Size=S, Progress=50",
+    "Mode=Timer, Size=S, Progress=25",
+    "Mode=Timer, Size=S, Progress=0",
+    "Mode=Timer, Size=M, Progress=—",
+    "Mode=Timer, Size=L, Progress=—",
+    "Mode=Timer, Size=L, Progress=100",
+    "Mode=Timer, Size=L, Progress=75",
+    "Mode=Timer, Size=L, Progress=50",
+    "Mode=Timer, Size=L, Progress=25",
+    "Mode=Timer, Size=L, Progress=0",
+    "Mode=Timer, Size=XL, Progress=—",
+    "Mode=Timer, Size=XL, Progress=100",
+    "Mode=Timer, Size=XL, Progress=75",
+    "Mode=Timer, Size=XL, Progress=50",
+    "Mode=Timer, Size=XL, Progress=25",
+    "Mode=Timer, Size=XL, Progress=0"
+   ],
+   "forbiddenPairs": [
+    {
+     "Mode": "Determinate",
+     "Size": "XS"
+    },
+    {
+     "Mode": "Determinate",
+     "Size": "S"
+    },
+    {
+     "Mode": "Indeterminate",
+     "Size": "L"
+    },
+    {
+     "Mode": "Indeterminate",
+     "Size": "XL"
+    },
+    {
+     "Mode": "Timer",
+     "Size": "S"
+    },
+    {
+     "Mode": "Timer",
+     "Size": "L"
+    },
+    {
+     "Mode": "Timer",
+     "Size": "XL"
+    },
+    {
+     "Mode": "Determinate",
+     "Progress": "100"
+    },
+    {
+     "Mode": "Determinate",
+     "Progress": "75"
+    },
+    {
+     "Mode": "Determinate",
+     "Progress": "50"
+    },
+    {
+     "Mode": "Determinate",
+     "Progress": "25"
+    },
+    {
+     "Mode": "Determinate",
+     "Progress": "0"
+    },
+    {
+     "Mode": "Indeterminate",
+     "Progress": "100"
+    },
+    {
+     "Mode": "Indeterminate",
+     "Progress": "75"
+    },
+    {
+     "Mode": "Indeterminate",
+     "Progress": "50"
+    },
+    {
+     "Mode": "Indeterminate",
+     "Progress": "25"
+    },
+    {
+     "Mode": "Indeterminate",
+     "Progress": "0"
+    },
+    {
+     "Mode": "Timer",
+     "Progress": "—"
+    },
+    {
+     "Size": "S",
+     "Progress": "100"
+    },
+    {
+     "Size": "S",
+     "Progress": "75"
+    },
+    {
+     "Size": "S",
+     "Progress": "50"
+    },
+    {
+     "Size": "S",
+     "Progress": "25"
+    },
+    {
+     "Size": "S",
+     "Progress": "0"
+    },
+    {
+     "Size": "L",
+     "Progress": "100"
+    },
+    {
+     "Size": "L",
+     "Progress": "75"
+    },
+    {
+     "Size": "L",
+     "Progress": "50"
+    },
+    {
+     "Size": "L",
+     "Progress": "25"
+    },
+    {
+     "Size": "L",
+     "Progress": "0"
+    },
+    {
+     "Size": "XL",
+     "Progress": "100"
+    },
+    {
+     "Size": "XL",
+     "Progress": "75"
+    },
+    {
+     "Size": "XL",
+     "Progress": "50"
+    },
+    {
+     "Size": "XL",
+     "Progress": "25"
+    },
+    {
+     "Size": "XL",
+     "Progress": "0"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+  }
+ },
+ "properties": {
+  "axes": [
+   {
+    "name": "Mode",
+    "values": [
+     "Determinate",
+     "Indeterminate",
+     "Timer"
+    ],
+    "default": "Determinate",
+    "figmaDefault": "Determinate"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "default": "M",
+    "figmaDefault": "M"
+   },
+   {
+    "name": "Progress",
+    "values": [
+     "—",
+     "100",
+     "75",
+     "50",
+     "25",
+     "0"
+    ],
+    "default": "—",
+    "figmaDefault": "—"
+   }
+  ],
+  "variants": 16,
+  "full": 90,
+  "props": [
+   {
+    "name": "Value",
+    "type": "text",
+    "default": "60%",
+    "boundIn": 2,
+    "service": false,
+    "partialReason": null
+   }
+  ],
+  "notes": [
+   "Value привязано у L и XL; у XS–M текста нет."
+  ]
+ },
+ "slots": [],
+ "content": [
+  "Value — процент («60%»), от языка не зависит, не переводится и не зеркалится в RTL.",
+  "Длинный текст не передаётся: значение — число 0–100 со знаком %, одна строка (`maxLines` 1, 03.12); «100%» вмещается в L.",
+  "Текст 200 %: кольцо и процент не масштабируются (кегль в px, как у Avatar) — процент всегда внутри кольца; у XS–M процента нет."
+ ],
+ "events": [
+  "Нет."
+ ],
+ "behavior": {
+  "items": [
+   "Изменение значения — 300 мс, standard."
+  ],
+  "motion": []
+ },
+ "a11y": [
+  "`role=\"progressbar\"`, `aria-valuenow`.",
+  "S без подписи: значение текстом даёт соседняя строка."
+ ],
+ "tokens": {
+  "layers": {
+   "(root)": [
+    "h:icon/size/control",
+    "h:icon/size/lg",
+    "h:icon/size/sm",
+    "h:size/progress-circle/lg",
+    "h:size/progress-circle/md",
+    "h:size/progress-circle/sm",
+    "w:icon/size/control",
+    "w:icon/size/lg",
+    "w:icon/size/sm",
+    "w:size/progress-circle/lg",
+    "w:size/progress-circle/md",
+    "w:size/progress-circle/sm"
+   ],
+   "track": [
+    "f:control/track",
+    "f:icon/primary",
+    "h:icon/size/control",
+    "h:icon/size/lg",
+    "h:icon/size/sm",
+    "h:size/progress-circle/lg",
+    "h:size/progress-circle/md",
+    "h:size/progress-circle/sm",
+    "s:control/track",
+    "sw:border/width/strong",
+    "w:icon/size/control",
+    "w:icon/size/lg",
+    "w:icon/size/sm",
+    "w:size/progress-circle/lg",
+    "w:size/progress-circle/md",
+    "w:size/progress-circle/sm"
+   ],
+   "fill": [
+    "f:control/checked",
+    "h:size/progress-circle/lg",
+    "h:size/progress-circle/md",
+    "h:size/progress-circle/sm",
+    "w:size/progress-circle/lg",
+    "w:size/progress-circle/md",
+    "w:size/progress-circle/sm"
+   ],
+   "value": [
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "arc": [
+    "f:icon/accent"
+   ],
+   "progress": [
+    "s:control/checked",
+    "sw:border/width/strong"
+   ]
+  },
+  "all": [
+   "border/width/strong",
+   "control/checked",
+   "control/track",
+   "font-weight/regular",
+   "font/family/text",
+   "icon/accent",
+   "icon/primary",
+   "icon/size/control",
+   "icon/size/lg",
+   "icon/size/sm",
+   "size/progress-circle/lg",
+   "size/progress-circle/md",
+   "size/progress-circle/sm",
+   "text/primary",
+   "type/body/md/line-height",
+   "type/body/md/size",
+   "type/body/sm/line-height",
+   "type/body/sm/size"
+  ],
+  "minmax": [],
+  "rawCount": 3,
+  "raw": [
+   "track:o=0.2"
+  ]
+ },
+ "dependencies": {
+  "nested": [],
+  "base": null,
+  "usedBy": [
+   "Button",
+   "Floating button",
+   "Icon button",
+   "Toast"
+  ]
+ },
+ "platforms": {
+  "notes": [
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
+  ]
+ },
+ "figma": {
+  "board": {
+   "name": "Progress circle — борда · шаблон v3",
+   "id": "2929:6650",
+   "sections": [
+    "01 · Когда применять",
+    "02 · Превью и анатомия",
+    "03 · Свойства и варианты",
+    "04 · Варианты облика",
+    "06 · На поверхностях",
+    "07 · Примеры в составе",
+    "08 · Движение",
+    "09 · Правила",
+    "10 · Доступность",
+    "11 · Код и токены",
+    "12 · Локали и RTL",
+    "— · Не собрано в этой версии"
+   ]
+  },
+  "descriptionLength": 1339,
+  "descriptionHeads": [
+   "Status:",
+   "Level:",
+   "Mode:",
+   "Круговой прогресс:",
+   "XS 16 · S 20 · M 24 —",
+   "A11y:",
+   "Поиск:",
+   "Legacy:",
+   "Motion:",
+   "Когда использовать:",
+   "Когда нет:",
+   "Правила:"
+  ],
+  "whenSync": {
+   "snapshot": "2026-12-07",
+   "description": true,
+   "board": true
+  },
+  "notes": []
+ },
+ "code": {
+  "inRepo": false,
+  "react": "ProgressCircle",
+  "vue": "DsProgressCircle",
+  "flutter": "DsProgressCircle",
+  "service": false,
+  "props": [
+   "`mode`: determinate | indeterminate | timer",
+   "`size`: xs | s | m | l | xl",
+   "`progress`:  | 100 | 75 | 50 | 25 | 0",
+   "`value`: string или слот"
+  ],
+  "propsSource": "figma-naming-rules",
+  "states": null,
+  "notes": [
+   "Indeterminate в коде — `Spinner`: `size` xs 16 · s 20 · m 24 — имена = Figma XS · S · M, по умолчанию `m` 24 = Figma M (03.12; было s · m · l = 16 · 20 · 24 — MAJOR: s → xs, m → s, l → m); Determinate и Timer — кода нет."
+  ]
+ },
+ "implementations": {
+  "figma": {
+   "status": "beta",
+   "id": "56:388"
+  },
+  "react": {
+   "status": "absent"
+  },
+  "vue": {
+   "status": "absent"
+  },
+  "claudeDs": {
+   "status": "absent"
+  },
+  "dspVue": {
+   "status": "unknown",
+   "note": "манифеста кода DSP нет (docs/code-manifest.json); прод — только чтение, docs/dsp.md"
+  },
+  "flutter": {
+   "status": "unknown",
+   "note": "данных о Flutter-реализации в репо нет"
+  }
+ },
+ "acceptance": {
+  "date": "2026-12-07",
+  "audit": "0 замечаний",
+  "variablesCheck": "0 замечаний",
+  "auditParity": "0 (2026-11-13)",
+  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; длинный текст и языки — только на S (без текста), булевых свойств нет; кода нет — parity props пропущена",
+  "findings": [],
+  "done": [
+   {
+    "id": "figma-audit",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-variables-check",
+    "status": "pass",
+    "evidence": "0 замечаний"
+   },
+   {
+    "id": "figma-audit-parity",
+    "status": "pass",
+    "evidence": "0 (2026-11-13)"
+   },
+   {
+    "id": "stand",
+    "status": "partial",
+    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; длинный текст и языки — только на S (без текста), булевых свойств нет; кода нет — parity props пропущена"
+   },
+   {
+    "id": "description-when",
+    "status": "checked-by-when-check",
+    "evidence": "docs/when-figma.json 2026-12-07"
+   },
+   {
+    "id": "code-tests",
+    "status": "no-code",
+    "evidence": "npm run test:code"
+   },
+   {
+    "id": "dsp-parity",
+    "status": "unknown",
+    "evidence": "npm run parity --code=docs/code-manifest.json"
+   },
+   {
+    "id": "combinations",
+    "status": "known",
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   }
+  ]
+ },
+ "tests": {
+  "commands": [
+   "npm run contracts:check",
+   "npm run parity"
+  ]
+ },
+ "migration": {
+  "notes": [
+   "DS Web `CIrcle loader` → Progress circle (Size S | M | L, Value); для неизвестной длительности — Mode=Indeterminate (бывший Spinner)."
+  ],
+  "legacy": [
+   {
+    "source": "DS Web",
+    "set": "baseCircleLoader",
+    "status": "слит",
+    "origin": "слит в DS 2.0"
+   },
+   {
+    "source": "DS App",
+    "set": "baseProgressCircle",
+    "status": "перенесён",
+    "origin": "собран заново · вид сверен 01.12"
+   }
+  ],
+  "nextMajor": [
+   {
+    "id": "NM-01",
+    "title": "Spinner: имена размеров = Figma, по умолчанию 24",
+    "axes": [
+     "Size"
+    ]
+   }
+  ],
+  "deprecated": null,
+  "merged": "основа: Mode Determinate · Indeterminate (бывший Spinner) · Timer (бывший Circle timer), Size XS 16 · S 20 · M 24 · L 48 · XL 72 (22.11)"
+ },
+ "todo": [],
+ "sources": [
+  "docs/ds-manifest.json",
+  "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
+  "docs/when-figma.json",
+  "docs/migration/legacy-inventory.csv",
+  "docs/migration/next-major.json"
+ ]
+}
