@@ -13,9 +13,8 @@
 .emcd-chip__remove svg { width: var(--icon-size-sm, 16px); height: var(--icon-size-sm, 16px); }
 .emcd-chip__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .emcd-chip__meta { flex: none; color: var(--meta); }
-/* Selected = On — инверсия; слой состояний тоже инверсный */
-/* Selected = On — инверсная плашка action/inverse/default, подпись text/inverse, счётчик text/inverse-secondary; слой состояний — тот же state/layer */
-.emcd-chip[aria-pressed="true"], .emcd-chip--selected { --bg: var(--action-inverse-default); --fg: var(--text-inverse); --meta: var(--text-inverse-secondary); border-color: transparent; }
+/* Selected = On — инверсная плашка action/inverse/default, подпись text/inverse, счётчик text/inverse-secondary; слой состояний — state/layer-inverse (E-375: тёмный слой на тёмной плашке не виден) */
+.emcd-chip[aria-pressed="true"], .emcd-chip--selected { --bg: var(--action-inverse-default); --fg: var(--text-inverse); --meta: var(--text-inverse-secondary); --layer: var(--state-layer-inverse, var(--text-inverse)); border-color: transparent; }
 .emcd-chip .emcd-dot { flex: none; }
 /* Hover / Pressed — слой 6 % / 10 %, Pressed — масштаб 0.96 */
 .emcd-chip::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; background: var(--layer); opacity: 0; pointer-events: none;

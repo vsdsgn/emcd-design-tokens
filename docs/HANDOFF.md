@@ -53,6 +53,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — GOAL-6 E3-код (код после Figma-правок, L-092)
+- Источник CSS — только `claude-ds/components/<Comp>/style.css` → `npm run code` (L-107). Восстановлен E-205 (Fleet summary / Stat strip — radius/container, surface/padding/lg, surface/gap), откатанный коммитом E3 (E-407).
+- Код = Figma: Checkbox / Radio `control/border/selection` (E-354); Chip Selected — `state/layer-inverse` (E-375); Button Link `text/link` (E-352, было); Legend swatch Dot `radius/full`, Chart tooltip фиат `space/20` (E-382); Step vertical галочки `icon/on-accent` / `icon/primary` (E-408).
+- Без правки кода (уже = Figma): Toast умолчание Info (E-373), Slider Range слой на ползунке (нативный thumb, E-374), List item Disabled Trailing (E-376), Suggest заголовок (E-381), Segmented S 32 · M 48 · L 56 (E-379), Tooltip tour / Text block / Slider S (E-382). Кода нет: Address, Notification (E-377 / E-378 — только Figma). API / умолчания не менялись — next-major не нужен.
+- Ворота: `contracts:check` теперь начинается с `code-build --check`.
+
 ## 07.12 — GOAL-6 E3-правки (единственный писатель Figma)
 - Foundations: `control/border/selection` = border/strong (E-354); «не для текста» у 9 токенов (E-358); codeSyntax iOS / Android у 496 переменных = ключи Flutter JSON (E-361); Brand-копии `radius/focus-ring*` скрыты, `dimension/18` (E-362); scopes [] у 110 не-размеров (E-363). `figma/export-1/2.json`, `npm run all`. **Ждёт Publish Foundations.**
 - Components: Button Link → `text/link` (E-352, код тоже); Chip Selected — `state/layer-inverse` (E-375, код); Slider Range слой на ползунке (E-374); List item Disabled Trailing (E-376); Notification clip (E-377); Address Copied без скачка (E-378); Suggest заголовок (E-381); Toast умолчание Info (E-373); сырые значения → токены в 8 наборах (E-382); Stepper vertical On / Off (E-383). **Ждёт Publish Components.**

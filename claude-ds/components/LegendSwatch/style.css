@@ -2,7 +2,7 @@
    Bar (01.12, как legacy) — вертикальная полоска 2 × 12, radius/chip; маркер по умолчанию в Legend item и Chart tooltip. Tone — статусный цвет status/…/solid, размер 8 (Chart gauge).
    Series 1 — border/accent (основная серия — бренд, 17.11), 2–8 — data/2…8; у линий серий 5–8 — пунктир (5 — 4/2, 6 — 2/2, 7 — 6/2/2/2, 8 — 1/2). Цвет тот же, что у серии на Chart plot. */
 .emcd-legend-swatch { --c: var(--border-accent); display: inline-grid; place-items: center; flex: none; width: var(--size-legend-swatch, 12px); height: var(--size-legend-swatch, 12px); }
-.emcd-legend-swatch__dot { width: 8px; height: 8px; border-radius: var(--radius-chip, 999px); background: var(--c); }
+.emcd-legend-swatch__dot { width: 8px; height: 8px; border-radius: var(--radius-full, 9999px); /* E-382: Figma Marker — radius/full */ background: var(--c); }
 .emcd-legend-swatch svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .emcd-legend-swatch--line { place-items: stretch; }
 .emcd-legend-swatch line { stroke: var(--c); stroke-width: var(--chart-stroke, 2px); stroke-linecap: butt; }

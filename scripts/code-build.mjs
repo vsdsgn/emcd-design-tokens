@@ -69,7 +69,7 @@ window.EMCD = { ${names.join(', ')} };
 const targets = [['packages/styles/components.css', css], ['claude-ds/bundle/bundle.js', bundle], ['claude-ds/bundle/index.d.ts', r('packages/react/index.d.ts')]];
 let changed = 0;
 for (const [p, s] of targets) {
-  if (CHECK) { const cur = fs.existsSync(path.join(ROOT, p)) ? r(p) : ''; if (cur !== s) { console.error(`code-build: ${p} устарел — npm run code`); changed++; } }
+  if (CHECK) { const cur = fs.existsSync(path.join(ROOT, p)) ? r(p) : ''; if (cur !== s) { console.error(`code-build: ${p} устарел — npm run code` + (p.endsWith('components.css') ? ' (правка только в claude-ds/components/<Comp>/style.css: прямая правка components.css стирается следующей сборкой — см. docs/LESSONS.md#l-107)' : '')); changed++; } }
   else if (w(p, s)) { console.log('записан:', p); changed++; }
 }
 console.log(`code-build: компонентов React ${names.length}, CSS из ${dirs.length} наборов; ${CHECK ? 'расходится' : 'обновлено'} ${changed}`);

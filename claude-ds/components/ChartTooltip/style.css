@@ -19,7 +19,7 @@
 .emcd-chart-tooltip__value--warning { color: var(--text-warning); }
 
 .emcd-chart-tooltip__group { display: flex; flex-direction: column; gap: var(--space-2, 2px); min-width: 0; }
-.emcd-chart-tooltip__fiat { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); padding-inline-start: 20px; color: var(--text-tertiary);
+.emcd-chart-tooltip__fiat { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); padding-inline-start: var(--space-20, 20px); /* E-382: Figma space/20 */ color: var(--text-tertiary);
   font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); white-space: nowrap; }
 .emcd-chart-tooltip__unit { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .emcd-chart-tooltip__fiat-value { flex: none; }
