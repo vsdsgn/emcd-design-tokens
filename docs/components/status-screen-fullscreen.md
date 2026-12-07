@@ -9,10 +9,11 @@
 - Figma: Components, страница «Status screen · Fullscreen» (`2730:3251`), набор `2730:4323`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
-- Не описано.
-- Когда использовать: не описано
-- Когда нет: не описано
-- Правило выбора варианта: не описано — заполнить при переводе в beta.
+- Полноэкранный экран результата операции — 1:1 из legacy DS App «Success screen» (01.12), на токенах DS 2.0.
+- Когда использовать: итог операции с деньгами на Compact (App и мобильный веб) — вывод, пополнение, обмен; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).
+- Когда нет: Web — Status screen (§3.8), статус всей страницы — Empty state L; настройки и мелкие действия — Toast.
+- Правило выбора варианта:
+  - Fullscreen — итог с заголовком и описанием; · Details — итог со строками деталей операции
 
 ## 3. Anatomy
 - Слои с токенами: `20 July 2018 18:25 Copy`, `Something went wrong`, `type`, `separator`, `term`, `share`, `amount`, `currency`, `remaining`, `Vector`, `Button`, `Отлично`, `Посмотреть в истории`, `from currency`, `arrow`, `to currency`, `Обменять еще`, `Все детали в истории`, `description`, `Хорошо, я попробую позже`.

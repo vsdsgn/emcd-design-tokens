@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — P5 «Правила» (E-265…E-278)
+- Figma Components: «Когда использовать / Когда нет» — lint-lite noUsage / noWhenNot = 0; 111 бордов v3 с разделом 01 (8 draft-бордов дополнены); «Когда нет» сверены с levels / patterns (Alert / Popover / Stepper / группы, период — Chip у графика и Segmented у страницы, Tab bar только App, Sheet = контракт 04.12). Новая страница «📖 Как собрать экран» (после «📖 Как устроено»): 7 правил + шаги 0–5 на экземплярах библиотеки; layout-audit 0. Правки описаний **ждут Publish**.
+- Репо: `docs/agent-brief-ds2.md` §7 — дерево «задача → каркас / конструкция / компонент» (`npm run agent-tree`, `--check` в `contracts:check` и CI); `npm run legacy` — инвентаризация legacy с проверкой (осталось 6 из 74); контракты черновиков из описаний Figma; агентный слой пересобран.
+- Ждёт Стефана: OPEN-QUESTIONS «07.12 — P5».
+
 ## 07.12 — P4: правки по проверке B, круг 2 (E-232…E-263)
 - Figma: экраны P4 обоих файлов исправлены (Bulk bar виден, поиск с результатами, монеты B2B, оси и легенда, Stat strip целиком, Section header, Badge Number, Card L, Button Tertiary вместо Select compact, Page=Section у WL B2C); карточки отклонений переписаны целиком. Components: Table header cell → size/table/header 44, Sidebar language → Tertiary XS — **ждут Publish**.
 - layout-audit: EDGE по высоте, HIDDEN, DEPRECATED в слотах вложенных наборов (L-099); прогон 0 на «все продукты» и «Web App».

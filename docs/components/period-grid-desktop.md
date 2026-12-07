@@ -9,10 +9,12 @@
 - Figma: Components, страница «Period grid» (`2731:2657`), набор `2731:2730`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
-- Не описано.
-- Когда использовать: не описано
-- Когда нет: не описано
-- Правило выбора варианта: не описано — заполнить при переводе в beta.
+- Сетка периода (месяцы / кварталы / годы) — 1:1 из legacy DS Web (01.12).
+- Когда использовать: выбор месяца / квартала / года и времени в Date range panel.
+- Когда нет: выбор дня — Calendar.
+- Правило выбора варианта:
+  - Desktop — Web; Mobile — Compact
+  - Range: Default — вне диапазона; Left — начало; Center — внутри; Right — конец
 
 ## 3. Anatomy
 - Слои с токенами: `PeriodGridItem.Desktop`, `Date`, `Left button`, `Center button`, `Right button`.

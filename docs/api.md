@@ -1,4 +1,4 @@
-# Ожидаемый API компонентов — beta (2026-12-05)
+# Ожидаемый API компонентов — beta (2026-12-07)
 
 Собрано `scripts/agent-docs.mjs` из `docs/ds-manifest.json` — править не здесь, а в Figma (потом манифест) или в `scripts/contract-data.mjs`.
 Это **ожидаемый** API по правилам имён `scripts/parity.mjs`: кода (DSP, Vue `ui-emcd-web`, Flutter) в доступе нет (`docs/dsp-check-2026-11-12.md`). Когда появится манифест кода — `npm run parity` сверит.
@@ -320,7 +320,9 @@
 
 Поле выбора диапазона дат: подпись на рамке, значение «ДД.ММ.ГГ → ДД.ММ.ГГ», справа иконка календаря. По нажатию открывает панель с календарём (Calendar, Mode=Range) и пресетами периодов.
 
-Props нет.
+| Prop | Тип / значения | По умолчанию | В Figma |
+|---|---|---|---|
+| `labelPosition` | on-border \| above | по правилу контракта | ось Label position |
 
 Состояния в Figma: Default · Focus · Filled · Error · Disabled · Hover · Skeleton · Read-only · Loading — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error`, `readonly`, `loading`, `skeleton` — boolean props.
 
@@ -409,6 +411,7 @@ Props нет.
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `size` | large \| compact | по правилу контракта | ось Size |
+| `content` | title \| tabs-only | по правилу контракта | ось Content |
 | `title` | string | — | свойство Title |
 | `subtitle` | string | — | свойство Subtitle |
 | `showSubtitle` | boolean | true | свойство Show subtitle |
@@ -975,7 +978,7 @@ Props нет.
 |---|---|---|---|
 | `tone` | neutral \| danger \| warning \| success | по правилу контракта | ось Tone |
 | `align` | start \| center | по правилу контракта | ось Align |
-| `size` | m \| s | по правилу контракта | ось Size |
+| `size` | s \| m | по правилу контракта | ось Size |
 | `label` | string | — | свойство Label |
 | `value` | string | — | свойство Value |
 | `unit` | string | — | свойство Unit |

@@ -25,6 +25,10 @@ jobs:
         run: npm run api-diff
       - name: Agent layer (llms.txt, design.md, docs/api.md) matches manifest
         run: npm run agent-docs -- --check
+      - name: Agent decision tree (docs/agent-brief-ds2.md §7) covers every published set (P5)
+        run: npm run agent-tree -- --check
+      - name: Legacy inventory matches manifest (docs/migration/legacy-inventory.csv, CRLF)
+        run: npm run legacy -- --check
       - name: Draft sets audit matches manifest (docs/audit-draft.md)
         run: npm run draft-audit -- --check
       - name: A11y report (WCAG + APCA, report only; --strict is off: coloured text in dark is Lc 44–51 by the half-step decision)
