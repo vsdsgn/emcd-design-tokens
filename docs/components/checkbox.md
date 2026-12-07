@@ -1,4 +1,4 @@
-# Checkbox — контракт (2026-12-06)
+# Checkbox — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -84,7 +84,7 @@
 - Props: `status`: off | on | indeterminate; `tone`: default | danger; `size`: s | m; `controlPosition`: start | end; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 436 @label` числом в базе — ждёт токена `size/*`.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

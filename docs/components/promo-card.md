@@ -1,4 +1,4 @@
-# Promo card — контракт (2026-12-06)
+# Promo card — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -26,7 +26,7 @@
 - Не делаем: больше одной промо-карточки на экран; два действия; картинка, несущая смысл без текста; возврат закрытой карточки в той же сессии.
 
 ## 3. Anatomy
-- Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `space/16`, M `space/24`, L `space/24` / `space/32`; мин. высота S 120 · M 178 · L 204.
+- Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `space/16`, M `space/24`, L `space/24` / `space/32`; высота — по содержимому (07.12, E-022, как legacy banner: HUG без min-height); с Show media — по картинке через `media reserve`: S 120 · M 178 · L 204 (было до 07.12: min-height 120 / 178 / 204 у всех — без картинки пустой низ).
 - `body` — ряд `column` + `close`; `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12); при Show media = On справа от колонки — `media reserve` (S 26 · M 25 · L 125 + зазор `space/8`; виден только с Show media), в карточке по умолчанию текст прежний S 124 · M 230 · L 340 (было 19.11: `text` фиксированной ширины всегда — без картинки справа пусто, E-096).
 - `text` — `title row` (`title` + `badge`, зазор `space/8`; заголовок — до 2 строк по ширине `text` (S — до 3), дальше «…»; бейдж — следующим рядом) и `description` (`text/secondary`), зазор S `space/4`, M / L `space/8`; S — `type/label/sm` (12); M / L — заголовок `type/heading/md` (20, Medium), описание `type/body/md` (14).
 - `action` — вложенный Button S (`control/height/sm`).
@@ -96,7 +96,6 @@
 - `description`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/body/md`, `type/label/sm`.
 - `action`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
-- Min / max корня: minHeight 120 числом, minHeight 178 числом, minHeight 204 числом.
 - Значений без переменной: 12 (напр. `(root):w=222`, `(root):w=335`, `(root):w=545`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
@@ -114,7 +113,7 @@
 - Vue: `<DsPromoCard>`; Flutter: `DsPromoCard`.
 - Props: `size`: s | m | l; `tone`: neutral | accent; `align`: start | center; `title`: string или слот; `description`: string или слот; `showDescription`: boolean = true; `showAction`: boolean = true; `showMedia`: boolean = false; `showClose`: boolean = true; `showBadge`: boolean = false.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

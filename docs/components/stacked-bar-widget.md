@@ -1,4 +1,4 @@
-# Stacked bar widget · deprecated — контракт (2026-12-06)
+# Stacked bar widget · deprecated — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -95,7 +95,7 @@
 - Props: `title`: string или слот; `value`: string или слот; `caption`: string или слот; `showCaption`: boolean = true; `showLegend`: boolean = true; `showSegment4`: boolean = false; `showSegment5`: boolean = false; `showSegment6`: boolean = false.
 - React `StackedBarWidget` / Vue `DsStackedBarWidget` — `@deprecated` (03.12), в разработке одно предупреждение `[EMCD DS next-major] StackedBarWidget: …` (console.warn); API не менялся; удаление — следующий major (NM-14, `docs/migration/next-major.md`).
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — не прогонялся: набор deprecated (03.12).
 - `variables-check.plugin.js` — не прогонялся.
 - `audit-parity.plugin.js` — не прогонялся.

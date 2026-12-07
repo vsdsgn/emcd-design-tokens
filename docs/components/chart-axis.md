@@ -1,4 +1,4 @@
-# Chart axis — контракт (2026-12-06)
+# Chart axis — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -68,7 +68,7 @@
 - Props: `position`: left | right | bottom.
 - Код (02.12): `ChartAxis` — `position` left | right | bottom, `labels` (Y — сверху вниз), `height` (Y, по умолчанию 140); подписи Y — `position: absolute` по долям высоты, центр на линии сетки.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — не прогонялся (draft).
 - `variables-check.plugin.js` — не прогонялся (draft).
 - `audit-parity.plugin.js` — не прогонялся (draft).

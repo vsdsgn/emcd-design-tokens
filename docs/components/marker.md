@@ -1,4 +1,4 @@
-# Marker — контракт (2026-12-06)
+# Marker — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -76,7 +76,7 @@
 - Props: `shape`: dot | line | bar; `color`: series-1 | series-2 | series-3 | series-4 | series-5 | series-6 | series-7 | series-8 | success | warning | danger | info | neutral; `size`: s | m | l.
 - В коде — `LegendSwatch`, умолчание = Figma (03.12): `marker` dot (по умолчанию) | bar | line; `tone` success (по умолчанию, когда нет `series`) | warning | danger | info | neutral; `series` 1–8; `size` s 6 · m 8 (по умолчанию) · l 12. Legend item и Chart tooltip задают `marker="bar"`, `series`, `size="l"` явно.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

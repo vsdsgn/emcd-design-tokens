@@ -1,4 +1,4 @@
-# Date cell — контракт (2026-12-06)
+# Date cell — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -89,7 +89,7 @@
 - Props: `day`: string или слот; `today`: boolean; `selected`: boolean; `outside`: boolean; `disabled`: boolean; `range`: start | middle | end.
 - Состояния (Default, Hover, Today, Selected, Range start, Range middle, Range end, Outside, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; `today`, `selected`, `outside`, `disabled`, `range` — props.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

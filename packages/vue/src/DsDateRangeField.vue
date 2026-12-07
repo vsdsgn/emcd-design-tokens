@@ -1,4 +1,4 @@
-<!-- Date range field — поле периода на базе Input M (подпись на рамке): «ДД.ММ.ГГ → ДД.ММ.ГГ» + иконка календаря. state: default | error | disabled | skeleton.
+<!-- Date range field — поле периода на базе Input (size: m по умолчанию, l 56 — как Figma / legacy DateRange.Field; подпись на рамке): «ДД.ММ.ГГ → ДД.ММ.ГГ» + иконка календаря. state: default | error | disabled | skeleton.
      Две схемы: панель продукта — событие open по нажатию, Enter, Space или ↓ (from / to — готовые строки дат); встроенная — panel (true или props DsDateRangePanel): поповер с DsDateRangePanel,
      v-model — применённый период { from, to } (ISO), v-model:open; формат — formatDate(iso) или локаль (дд.мм.гг). Esc и «Применить» закрывают и возвращают фокус на поле; клик вне — закрывает. Контракт: docs/components/date-range-field.md -->
 <script setup>
@@ -16,6 +16,7 @@ const props = defineProps({
   error: String,
   state: { type: String, default: 'default' },
   labelPosition: { type: String, default: 'on-border' },
+  size: { type: String, default: undefined }, // размер Input: Figma / legacy — l 56; без size — m, как раньше (07.12, E-138; NM-21)
   panel: { type: [Boolean, Object], default: false },
   formatDate: Function,
   locale: { type: String, default: 'ru' },
@@ -62,7 +63,7 @@ onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEven
 </script>
 <template>
   <div ref="root" role="group" :aria-label="label" :class="['emcd-date-range', shown && 'emcd-date-range--open']">
-    <DsInput :model-value="text" :label="label" :label-position="labelPosition" :state="state" :hint="hint" :error="error" :placeholder="placeholder" readonly aria-haspopup="dialog"
+    <DsInput :model-value="text" :label="label" :label-position="labelPosition" :size="size" :state="state" :hint="hint" :error="error" :placeholder="placeholder" readonly aria-haspopup="dialog"
       :aria-expanded="panel ? shown : undefined" :aria-controls="shown ? id : undefined" @click="trigger" @keydown="onKey">
       <template #trailing><DsIcon name="calendar" /></template>
     </DsInput>

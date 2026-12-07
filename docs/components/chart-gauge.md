@@ -1,4 +1,4 @@
-# Chart gauge — контракт (2026-12-06)
+# Chart gauge — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -94,7 +94,7 @@
 - Состояния (Default, Empty): `empty` — props.
 - Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — не прогонялся (draft).
 - `variables-check.plugin.js` — не прогонялся (draft).
 - `audit-parity.plugin.js` — не прогонялся (draft).

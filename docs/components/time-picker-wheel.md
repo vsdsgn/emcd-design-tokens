@@ -1,4 +1,4 @@
-# Time picker wheel — контракт · draft (2026-12-06)
+# Time picker wheel — контракт · draft (2026-12-07)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -60,7 +60,7 @@
 - Vue: `<DsTimePickerWheel>`; Flutter: `DsTimePickerWheel`.
 - Props: нет.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:

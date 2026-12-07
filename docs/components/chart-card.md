@@ -1,4 +1,4 @@
-# Chart card — контракт (2026-12-06)
+# Chart card — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -104,7 +104,7 @@
 - Props: `showBottom`: boolean = true; `top`: string или слот; `content`: string или слот; `bottom`: string или слот.
 - Шапка 01.12: `title` (Label/LG), `value` (Display/MD), `caption` (Body/MD, text/secondary), `tabs` — Tabs S (`tab` / `defaultTab` / `onTabChange`, Vue `v-model:tab`); `metrics` + `periods` — для нескольких показателей (пример «Хешрейт + реджекты»).
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 580 числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,4 +1,4 @@
-# Date range field — контракт (2026-12-06)
+# Date range field — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -15,12 +15,12 @@
   - State: Default — пусто, плейсхолдер формата; Focus — поле активно, панель открыта или идёт ввод; Filled — период выбран; Error — период не прошёл проверку (после выбора); Disabled — выбор недоступен; Hover — указатель над полем; Skeleton — форма грузится.
   - Ограничение периода показывается в подсказке до выбора, ошибка — после; одновременно — одно сообщение.
   - Формат даты — по локали (дд.мм.гг в ru); стрелка между датами направленная; ввод с клавиатуры допустим.
-  - База — Input Size=M, Label position=On border; длинная подпись — Label position=Above. Ширина не меньше `size/field/min` (160).
+  - База — Input Size=L (56, как legacy DS Web `DateRange.Field` 56; сверено 07.12, E-138), Label position=On border; длинная подпись — Label position=Above. Ширина не меньше `size/field/min` (160).
   - Label position (06.12, E-104; как у Input): On border — по умолчанию (как Input); Above — в форме, где остальные поля Above (§0 п.12, выгрузка §7.15): подпись полей одной формы — одного вида. Вариант — вложенный Input с той же осью.
 - Не делаем: ограничение периода только в тексте ошибки; дефис или другой ненаправленный разделитель между датами.
 
 ## 3. Anatomy
-- Корень — экземпляр Input (Size=M, Label position=On border), min-width `size/field/min`: подпись на рамке (`notch text` в `_Field base`, одна строка ≤ 240), значение, подсказка / ошибка под полем.
+- Корень — экземпляр Input (Size=L 56, Label position=On border), min-width `size/field/min`: подпись на рамке (`notch text` в `_Field base`, одна строка ≤ 240), значение, подсказка / ошибка под полем.
 - Справа — иконка `icon/calendar` в слоте Trailing.
 - Своих служебных слоёв нет: кольцо фокуса, зона нажатия и безопасное поле — из Input.
 - Вложено: `Input` ×18.
@@ -46,6 +46,7 @@
 Матрица полная: 18 вариантов.
 
 - Своих свойств у набора нет: подпись, значение и подсказка — свойства слоя `Field` во вложенном Input.
+- Код (07.12, E-138, только добавлено): `size` — размер вложенного Input (React — через props, Vue — prop `size`); Figma — L 56; без `size` пока m 48, в следующем major по умолчанию `l` (NM-21).
 
 ## 6. Content / slots
 - Значение — две даты в формате локали и направленная стрелка между ними; подпись — что за период («Период»); подсказка — ограничение («Выгрузить можно за 3 месяца, но в рамках года»).
@@ -82,7 +83,7 @@
 ## 12. Figma projection
 - Набор `Date range field`, вариантов 18 из 18; оси: Label position, State.
 - Борда: «Date range field — борда · шаблон v3», разделов 12.
-- Описание: 1174 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Read-only —
+- Описание: 1200 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Read-only —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`DateRangeField`), Vue `packages/vue/src/DsDateRangeField.vue`, CSS `claude-ds/components/DateRangeField/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -91,7 +92,7 @@
 - Props: `labelPosition`: on-border | above; `error`: boolean; `disabled`: boolean; `skeleton`: boolean; `readonly`: boolean; `loading`: boolean.
 - Состояния (Default, Focus, Filled, Error, Disabled, Hover, Skeleton, Read-only, Loading): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `skeleton`, `readonly`, `loading` — props.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).
@@ -99,4 +100,4 @@
 - Не проверено: полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; булевых свойств у набора нет; RTL стенд не проверяет; формат даты по локали не проверялся; правки 13.11 (Disabled, подпись на рамке ≤ 240) стендом не перепроверены; кода нет — parity props пропущена.
 
 ## 15. Migration
-- DS Web `DateRange.Field` → Date range field (State Default | Focus | Filled | Error | Disabled; Hover и Skeleton — новые); база — Input Size=M, Label position=On border, справа иконка `icon/calendar` в слоте Trailing (до 2026-11-15 — `Input addon / Icon`).
+- DS Web `DateRange.Field` → Date range field (State Default | Focus | Filled | Error | Disabled; Hover и Skeleton — новые); база — Input Size=L (56 = legacy 56; до 07.12 в контракте ошибочно M, E-138), Label position=On border, справа иконка `icon/calendar` в слоте Trailing (до 2026-11-15 — `Input addon / Icon`).

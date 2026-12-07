@@ -1570,6 +1570,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-promo--m { --pad: var(--surface-padding-lg, 24px); --gap: var(--space-16, 16px); --text-w: 230px; --media: 172px; --min-h: 178px; }
 .emcd-promo--l { --pad: var(--surface-padding-lg, 24px); --gap: var(--space-24, 24px); --text-w: 340px; --media: 272px; --min-h: 204px; }
 .emcd-promo--accent { --glow: var(--action-primary-default); box-shadow: none; }
+/* 07.12 (E-022, NM-20): высота по содержимому, как legacy banner; min-height (S 120 · M 178 · L 204) — только с картинкой. Сейчас — под .emcd-fit, в следующем major безусловно. */
+:where(.emcd-fit) .emcd-promo:not(.emcd-promo--media) { min-height: 0; }
 /* Accent — градиентная обводка 1 px: рамка-маска поверх подложки */
 .emcd-promo--accent::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; padding: var(--border-width-default, 1px); pointer-events: none;
   background: linear-gradient(160deg, var(--border-accent), var(--border-subtle) 60%);
@@ -2323,7 +2325,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 :where(.emcd-fit) .emcd-empty__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* Fleet summary — 🟠 draft (виджет; Figma «Fleet summary», Мониторинг «Главная» — «Устройства» / «Мощность», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md,
-   поля space/20, зазор space/40. Три числа в ряд (зазор space/16): подпись Label/MD text/tertiary, через space/8 — значение Heading/XL + единица text/tertiary (зазор space/4).
+   поля space/20, зазор space/40. Три числа в ряд (зазор space/16): подпись Label/MD text/tertiary, через space/8 — значение Heading/LG (07.12, E-140; как legacy Мониторинг 24) + единица text/tertiary (зазор space/4).
    Statuses — Status bar; Capacity — подпись Label/MD, полоса 16 (control/track, занято data/5, radius/xs), легенда Marker Bar + Label/SM text/tertiary + «i» (зазор space/6, между space/24). */
 .emcd-fleet { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-40, 40px); width: 100%; min-width: 0; padding: var(--space-20, 20px);
   border-radius: var(--radius-md, 12px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
@@ -2331,7 +2333,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-fleet__metric { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-fleet__label, .emcd-fleet__caption { margin: 0; color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
 .emcd-fleet__value { display: inline-flex; align-items: baseline; gap: var(--space-4, 4px); color: var(--text-primary); white-space: nowrap;
-  font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
+  font: 700 var(--type-heading-lg-size, 24px)/var(--type-heading-lg-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
 .emcd-fleet__unit { color: var(--text-tertiary); }
 /* layout=stack (05.12 E-029; 06.12 E-131 — по Figma Layout=Stack, Compact 343): метрики столбиком через 16, в метрике подпись над числом через 8 (как Row), подписи целиком */
 .emcd-fleet--stack .emcd-fleet__metrics { flex-direction: column; gap: var(--space-16, 16px); }

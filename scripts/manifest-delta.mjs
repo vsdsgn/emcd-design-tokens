@@ -5,7 +5,7 @@
 // Необязательно в той же папке: levels.json — {pageId: уровень} для всех страниц (по разделам ━━ АТОМЫ / МОЛЕКУЛЫ / ОРГАНИЗМЫ / ВИДЖЕТЫ ━━
 // в Figma); bases.json — ответ scripts/figma/manifest-bases.plugin.js (без первой строки с длиной) → раздел bases целиком.
 // Описание «DEPRECATED …» первой строкой (Amount, 02.12) → статус deprecated (statusFirstLine = false).
-// Запуск: node scripts/manifest-delta.mjs <папка> [--date=ГГГГ-ММ-ДД]
+// Запуск: node scripts/manifest-delta.mjs <папка> [--date=ГГГГ-ММ-ДД] [--allow-old]
 import fs from 'node:fs';
 import path from 'node:path';
 import { partialOk } from './partial-bound.mjs';
@@ -17,6 +17,10 @@ const LEVEL = { A: 'atom', M: 'molecule', O: 'organism', W: 'widget' };
 const SECTIONS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
 const M = JSON.parse(fs.readFileSync('docs/ds-manifest.json', 'utf8'));
 
+// 07.12 (E-145): в папке остались куски прошлых съёмок — дельта откатила 15 страниц к старым данным. Куски старше 12 ч — ошибка, если не задан --allow-old. См. docs/LESSONS.md#l-015
+const allowOld = process.argv.includes('--allow-old');
+const stale = fs.readdirSync(dir).filter(f => /^[\w-]+\.\d+\.txt$/.test(f) && Date.now() - fs.statSync(path.join(dir, f)).mtimeMs > 12 * 3600e3);
+if (stale.length && !allowOld) { console.error(`manifest-delta: в папке куски старше 12 ч (${stale.join(', ')}) — вынести их или --allow-old`); process.exit(1); }
 const batches = {};
 for (const f of fs.readdirSync(dir).filter(f => /^[\w-]+\.\d+\.txt$/.test(f))) {
   const [batch, chunk] = f.split('.'); const text = fs.readFileSync(path.join(dir, f), 'utf8');

@@ -12,6 +12,8 @@
 .emcd-promo--m { --pad: var(--surface-padding-lg, 24px); --gap: var(--space-16, 16px); --text-w: 230px; --media: 172px; --min-h: 178px; }
 .emcd-promo--l { --pad: var(--surface-padding-lg, 24px); --gap: var(--space-24, 24px); --text-w: 340px; --media: 272px; --min-h: 204px; }
 .emcd-promo--accent { --glow: var(--action-primary-default); box-shadow: none; }
+/* 07.12 (E-022, NM-20): высота по содержимому, как legacy banner; min-height (S 120 · M 178 · L 204) — только с картинкой. Сейчас — под .emcd-fit, в следующем major безусловно. */
+:where(.emcd-fit) .emcd-promo:not(.emcd-promo--media) { min-height: 0; }
 /* Accent — градиентная обводка 1 px: рамка-маска поверх подложки */
 .emcd-promo--accent::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; padding: var(--border-width-default, 1px); pointer-events: none;
   background: linear-gradient(160deg, var(--border-accent), var(--border-subtle) 60%);

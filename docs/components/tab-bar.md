@@ -1,4 +1,4 @@
-# Tab bar — контракт (2026-12-06)
+# Tab bar — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -89,7 +89,7 @@
 - Старый набор (66:371, «Tab bar · deprecated») в коде — `TabBarDeprecated` / `DsTabBarDeprecated` (`items` 3–5 Tab bar item + Action): помечен @deprecated, оставлен для WL-экранов со своими пунктами; новые экраны — `TabBar`.
 - `showAction` (05.12, E-114, решение D4): центральная кнопка EMCD — только pool App. Сейчас по умолчанию `true` (как было), в разработке без prop — предупреждение; в следующем major — `false` (NM-19, `docs/migration/next-major.md`).
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — не прогонялся (набор 30.11).
 - `variables-check.plugin.js` — не прогонялся.
 - `audit-parity.plugin.js` — не прогонялся.

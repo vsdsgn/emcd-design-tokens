@@ -1,4 +1,4 @@
-# Search · deprecated — контракт (2026-12-06)
+# Search · deprecated — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -95,7 +95,7 @@
 - Состояния (Default, Hover, Focus, Filled, Disabled): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `disabled` — props.
 - `text` / `placeholder` — подсказка (по умолчанию «Поиск»); `label` — доступное имя (по умолчанию — подсказка); `clearLabel` — по умолчанию «Очистить»; `disabled`.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

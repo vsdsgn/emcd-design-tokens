@@ -1,4 +1,4 @@
-# Promo carousel — контракт (2026-12-06)
+# Promo carousel — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -14,6 +14,7 @@
 - Когда нет: один баннер — Promo card; данные и рабочие блоки — не в карусели; Web — ряд Promo card.
 - Правило выбора варианта:
   - Слайды — только Promo card M шириной 311; 2–5 слайдов (как Count у Page indicator).
+  - Слайды одной высоты (07.12, E-022): Promo card — Fill по высоте слота; высота ряда — по самой высокой карточке.
   - Одна карусель на экран, ниже рабочих блоков.
   - Page indicator — по центру под дорожкой, отступ `space/12`; Count = число слайдов.
 - Не делаем: больше 5 слайдов; данные, формы или рабочие блоки в слайдах; две карусели на экране; карусель на Web.
@@ -73,7 +74,7 @@
 ## 12. Figma projection
 - Компонент `Promo carousel`; оси: нет.
 - Борда: «Promo carousel — борда · шаблон v3», разделов 11.
-- Описание: 882 знаков, разделы: Status: Level: Правила: Когда нет: A11y: Поиск: Beta (20. Когда использовать:
+- Описание: 1002 знаков, разделы: Status: Level: Правила: Когда нет: A11y: Поиск: Beta (20. Когда использовать: Слайды одной высоты:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PromoCarousel`), Vue `packages/vue/src/DsPromoCarousel.vue`, CSS `claude-ds/components/PromoCarousel/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -82,7 +83,7 @@
 - Props: `slides`: string или слот.
 - `slides` — массив узлов или `children`; `index` / `defaultIndex` / `onIndexChange` — текущий слайд с 0 (Vue — `v-model:index`); `label` — по умолчанию «Промо». При одном слайде Page indicator не рисуется.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

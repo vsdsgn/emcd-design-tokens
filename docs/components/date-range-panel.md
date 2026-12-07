@@ -1,4 +1,4 @@
-# Date range panel — контракт (2026-12-06)
+# Date range panel — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -102,7 +102,7 @@
 - `months` (01.12): 1 | 2 — ось Figma Months; при 2 Calendar рисует два месяца рядом с общей навигацией (`Calendar months={2}`), дни чужого месяца не показываются; месяц выбранной даты — справа.
 - `showToday` (по умолчанию true, Show today) — Button Tertiary S «Сегодня» (`todayLabel`) в начале футера: показывает текущий месяц, выбор не меняет; событие `onToday` / Vue `today`.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

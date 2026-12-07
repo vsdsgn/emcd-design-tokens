@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "source": "Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)",
  "summary": {
   "pages": {
@@ -26,14 +26,14 @@
   },
   "variants": 1989,
   "incompleteMatrix": 29,
-  "propsNotBoundEverywhere": 24,
-  "rawMinMax": 2,
+  "propsNotBoundEverywhere": 23,
+  "rawMinMax": 1,
   "withRawValues": 105,
   "withFocusRing": 25,
   "withHitArea": 21,
   "withSafeMargin": 22,
   "pagesWithoutV3Board": 1,
-  "pagesWithFullBoard": 20,
+  "pagesWithFullBoard": 19,
   "baseSets": 11
  },
  "pages": [
@@ -4034,7 +4034,7 @@
      "id": "1611:115",
      "type": "SET",
      "status": "beta",
-     "descLen": 1174,
+     "descLen": 1200,
      "descHeads": [
       "Status:",
       "Level:",
@@ -9109,11 +9109,7 @@
       "Button": 12,
       "Icon button": 12
      },
-     "minmax": [
-      "minh=120 RAW",
-      "minh=178 RAW",
-      "minh=204 RAW"
-     ],
+     "minmax": [],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -9230,6 +9226,7 @@
     }
    ],
    "boardMissing": [
+    "05",
     "07"
    ],
    "sets": [
@@ -9238,7 +9235,7 @@
      "id": "2310:3",
      "type": "COMPONENT",
      "status": "beta",
-     "descLen": 882,
+     "descLen": 1002,
      "descHeads": [
       "Status:",
       "Level:",
@@ -9247,7 +9244,8 @@
       "A11y:",
       "Поиск:",
       "Beta (20.",
-      "Когда использовать:"
+      "Когда использовать:",
+      "Слайды одной высоты:"
      ],
      "inBoard": false,
      "axes": {},
@@ -11676,25 +11674,27 @@
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
       "04 · Состояния",
-      "05 · Зоны",
       "06 · На поверхностях",
       "07 · Примеры в составе",
       "08 · Движение",
       "09 · Правила",
       "10 · Доступность",
       "11 · Код и токены",
-      "12 · Локали и RTL"
+      "12 · Локали и RTL",
+      "— · Не собрано в этой версии"
      ]
     }
    ],
-   "boardMissing": [],
+   "boardMissing": [
+    "05"
+   ],
    "sets": [
     {
      "name": "Stat card",
      "id": "60:57",
      "type": "SET",
      "status": "beta",
-     "descLen": 1879,
+     "descLen": 2241,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11726,9 +11726,15 @@
        "Center"
       ],
       "Size": [
-       "M",
-       "S"
+       "S",
+       "M"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default",
+      "Tone": "Neutral",
+      "Align": "Start",
+      "Size": "M"
      },
      "variants": 20,
      "full": 32,
@@ -11800,8 +11806,8 @@
       "Skeleton": 12
      },
      "minmax": [
-      "minw=160 size/field/min (M)",
-      "minw=96 size/field/multi-min (S)"
+      "minw=160 size/field/min",
+      "minw=96 size/field/multi-min"
      ],
      "layers": {
       "ring": 0,
@@ -11810,9 +11816,10 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 10,
+     "rawCount": 20,
      "raw": [
-      "(root):w=280"
+      "(root):w=280",
+      "(root):w=160"
      ],
      "tokens": {
       "(root)": [
@@ -11822,6 +11829,7 @@
        "f:surface/next",
        "gap:space/8",
        "minw:size/field/min",
+       "minw:size/field/multi-min",
        "p:space/32",
        "p:space/4",
        "p:surface/padding/md",
@@ -11840,8 +11848,10 @@
        "f:text/secondary",
        "fontFamily:font/family/text",
        "fontSize:type/label/lg/size",
+       "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/lg/line-height"
+       "lineHeight:type/label/lg/line-height",
+       "lineHeight:type/label/sm/line-height"
       ],
       "info": [
        "h:icon/size/sm",
@@ -11857,15 +11867,19 @@
        "f:text/warning",
        "fontFamily:font/family/display",
        "fontSize:type/display/md/size",
+       "fontSize:type/heading/lg/size",
        "fontWeight:font-weight/bold",
-       "lineHeight:type/display/md/line-height"
+       "lineHeight:type/display/md/line-height",
+       "lineHeight:type/heading/lg/line-height"
       ],
       "unit": [
        "f:text/secondary",
        "fontFamily:font/family/text",
        "fontSize:type/body/md/size",
+       "fontSize:type/body/sm/size",
        "fontWeight:font-weight/regular",
-       "lineHeight:type/body/md/line-height"
+       "lineHeight:type/body/md/line-height",
+       "lineHeight:type/body/sm/line-height"
       ],
       "delta row": [
        "gap:space/6"
@@ -11897,13 +11911,7 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default",
-      "Tone": "Neutral",
-      "Align": "Start",
-      "Size": "M"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -19709,11 +19717,12 @@
      "id": "2774:1053",
      "type": "SET",
      "status": "draft",
-     "descLen": 1184,
+     "descLen": 1654,
      "descHeads": [
       "Status:",
       "Level:",
       "Источник:",
+      "Правила:",
       "Когда использовать:",
       "Когда нет:"
      ],
@@ -19786,10 +19795,10 @@
       "value": [
        "f:text/primary",
        "fontFamily:font/family/display",
-       "fontSize:type/heading/xl/size",
+       "fontSize:type/heading/lg/size",
        "fontWeight:font-weight/bold",
        "gap:space/4",
-       "lineHeight:type/heading/xl/line-height"
+       "lineHeight:type/heading/lg/line-height"
       ],
       "status bar": [
        "gap:space/12",
@@ -19798,9 +19807,9 @@
       "unit": [
        "f:text/tertiary",
        "fontFamily:font/family/display",
-       "fontSize:type/heading/xl/size",
+       "fontSize:type/heading/lg/size",
        "fontWeight:font-weight/bold",
-       "lineHeight:type/heading/xl/line-height"
+       "lineHeight:type/heading/lg/line-height"
       ],
       "capacity bar": [
        "gap:space/12"

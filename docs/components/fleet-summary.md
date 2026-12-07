@@ -1,4 +1,4 @@
-# Fleet summary — контракт · draft (2026-12-06)
+# Fleet summary — контракт · draft (2026-12-07)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -14,7 +14,7 @@
 - Когда нет: числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Stat card Tone / Status summary.
 - Правило выбора варианта:
   - Type — по содержанию: Statuses — устройства по статусам, Capacity — мощность, Hashrate — хешрейт и воркеры (3 статуса: Активные / Нестабильные / Отключенные, без «Выкл»)
-  - Layout — по ширине: Row — по умолчанию, Web (три метрики в ряд, ≥ 540); Stack — Compact 343 (метрики столбиком, подпись над числом, подписи целиком; 06.12, E-029)
+  - Layout — по ширине: Row — по умолчанию, Web (три метрики в ряд, ≥ 540: ячейка (W − 72) / 3 = 156 вмещает «24.14 TH/s» Heading/LG — 114 на Medium–Large, 132 на XLarge; 07.12, E-140); Stack — Compact 343 и всё, что уже 540 (метрики столбиком, подпись над числом, подписи целиком; 06.12, E-029)
 - Не делаем: Gauge; второй способ показать хешрейт с воркерами (в основном майнинге — Stat card Tone / строки App)
 
 ## 3. Anatomy
@@ -40,7 +40,7 @@
 
 ## 6. Content / slots
 - Title, Label и Caption — одна строка, «…» (03.12)
-- Value и Unit — число, одна строка, HUG с minWidth, не усекаются: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать
+- Value и Unit — число Heading/LG (07.12, E-140: как legacy Мониторинг 24 на Web; было Heading/XL — 32 на Large не умещалось в ячейку 156), одна строка, HUG с minWidth, не усекаются: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать
 - подписи легенды — до 160 (`size/legend-item/max`), «…»; min ширины — `size/card/min` 280
 
 ## 7. Events
@@ -57,9 +57,9 @@
 - `metrics`: интервал `space/16`.
 - `metric`: интервал `space/8`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`; интервал `space/4`.
+- `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`; интервал `space/4`.
 - `status bar`: интервал `space/12`; мин. ширина `size/card/min`.
-- `unit`: заливка / цвет `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/xl`.
+- `unit`: заливка / цвет `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
 - `capacity bar`: интервал `space/12`.
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `track`: заливка / цвет `control/track`; радиус `radius/xs`.
@@ -79,7 +79,7 @@
 ## 12. Figma projection
 - Набор `Fleet summary`, вариантов 6 из 6; оси: Type, Layout.
 - Борда: «Fleet summary — борда · шаблон v3», разделов 11.
-- Описание: 1184 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
+- Описание: 1654 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -87,10 +87,10 @@
 - Vue: `<DsFleetSummary>`; Flutter: `DsFleetSummary`.
 - Props: `type`: statuses | capacity | hashrate; `layout`: row | stack.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
-  - DESC: нет: Правила:, A11y:
+  - DESC: нет: A11y:
   - RAW: `track:h=16`
 
 ## 15. Migration

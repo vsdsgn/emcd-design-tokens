@@ -1812,7 +1812,7 @@ export const DATA = [
     ],
     never: 'больше одной промо-карточки на экран; два действия; картинка, несущая смысл без текста; возврат закрытой карточки в той же сессии.',
     anatomy: [
-      'Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `space/16`, M `space/24`, L `space/24` / `space/32`; мин. высота S 120 · M 178 · L 204.',
+      'Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `space/16`, M `space/24`, L `space/24` / `space/32`; высота — по содержимому (07.12, E-022, как legacy banner: HUG без min-height); с Show media — по картинке через `media reserve`: S 120 · M 178 · L 204 (было до 07.12: min-height 120 / 178 / 204 у всех — без картинки пустой низ).',
       '`body` — ряд `column` + `close`; `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12); при Show media = On справа от колонки — `media reserve` (S 26 · M 25 · L 125 + зазор `space/8`; виден только с Show media), в карточке по умолчанию текст прежний S 124 · M 230 · L 340 (было 19.11: `text` фиксированной ширины всегда — без картинки справа пусто, E-096).',
       '`text` — `title row` (`title` + `badge`, зазор `space/8`; заголовок — до 2 строк по ширине `text` (S — до 3), дальше «…»; бейдж — следующим рядом) и `description` (`text/secondary`), зазор S `space/4`, M / L `space/8`; S — `type/label/sm` (12); M / L — заголовок `type/heading/md` (20, Medium), описание `type/body/md` (14).',
       '`action` — вложенный Button S (`control/height/sm`).',
@@ -1846,6 +1846,7 @@ export const DATA = [
     dont: 'один баннер — Promo card; данные и рабочие блоки — не в карусели; Web — ряд Promo card.',
     rule: [
       'Слайды — только Promo card M шириной 311; 2–5 слайдов (как Count у Page indicator).',
+      'Слайды одной высоты (07.12, E-022): Promo card — Fill по высоте слота; высота ряда — по самой высокой карточке.',
       'Одна карусель на экран, ниже рабочих блоков.',
       'Page indicator — по центру под дорожкой, отступ `space/12`; Count = число слайдов.',
     ],
@@ -2672,12 +2673,12 @@ export const DATA = [
       'State: Default — пусто, плейсхолдер формата; Focus — поле активно, панель открыта или идёт ввод; Filled — период выбран; Error — период не прошёл проверку (после выбора); Disabled — выбор недоступен; Hover — указатель над полем; Skeleton — форма грузится.',
       'Ограничение периода показывается в подсказке до выбора, ошибка — после; одновременно — одно сообщение.',
       'Формат даты — по локали (дд.мм.гг в ru); стрелка между датами направленная; ввод с клавиатуры допустим.',
-      'База — Input Size=M, Label position=On border; длинная подпись — Label position=Above. Ширина не меньше `size/field/min` (160).',
+      'База — Input Size=L (56, как legacy DS Web `DateRange.Field` 56; сверено 07.12, E-138), Label position=On border; длинная подпись — Label position=Above. Ширина не меньше `size/field/min` (160).',
       'Label position (06.12, E-104; как у Input): On border — по умолчанию (как Input); Above — в форме, где остальные поля Above (§0 п.12, выгрузка §7.15): подпись полей одной формы — одного вида. Вариант — вложенный Input с той же осью.',
     ],
     never: 'ограничение периода только в тексте ошибки; дефис или другой ненаправленный разделитель между датами.',
     anatomy: [
-      'Корень — экземпляр Input (Size=M, Label position=On border), min-width `size/field/min`: подпись на рамке (`notch text` в `_Field base`, одна строка ≤ 240), значение, подсказка / ошибка под полем.',
+      'Корень — экземпляр Input (Size=L 56, Label position=On border), min-width `size/field/min`: подпись на рамке (`notch text` в `_Field base`, одна строка ≤ 240), значение, подсказка / ошибка под полем.',
       'Справа — иконка `icon/calendar` в слоте Trailing.',
       'Своих служебных слоёв нет: кольцо фокуса, зона нажатия и безопасное поле — из Input.',
     ],
@@ -2691,7 +2692,7 @@ export const DATA = [
       'Hover — обводка `control/border/hover` и слой состояния; Skeleton — плашка вместо поля (оба — через вложенный Input).',
     ],
     defaults: { 'Label position': 'On border', State: 'Default' },
-    propsNote: ['Своих свойств у набора нет: подпись, значение и подсказка — свойства слоя `Field` во вложенном Input.'],
+    propsNote: ['Своих свойств у набора нет: подпись, значение и подсказка — свойства слоя `Field` во вложенном Input.', 'Код (07.12, E-138, только добавлено): `size` — размер вложенного Input (React — через props, Vue — prop `size`); Figma — L 56; без `size` пока m 48, в следующем major по умолчанию `l` (NM-21).'],
     content: [
       'Значение — две даты в формате локали и направленная стрелка между ними; подпись — что за период («Период»); подсказка — ограничение («Выгрузить можно за 3 месяца, но в рамках года»).',
       'Длинный текст: значение и плейсхолдер — одна строка, многоточие; подпись на рамке — одна строка ≤ 240 с многоточием, длинная подпись — Label position=Above (тоже одна строка); даты — одна строка, не усекаются; подсказка и ошибка — до 2 строк, дальше «…» (03.12).',
@@ -2713,7 +2714,7 @@ export const DATA = [
     ],
     platforms: PLATFORMS,
     accept: { audit: OK, vc: OK, ap: '0 (2026-11-13)', not: 'полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %; булевых свойств у набора нет; RTL стенд не проверяет; формат даты по локали не проверялся; правки 13.11 (Disabled, подпись на рамке ≤ 240) стендом не перепроверены; кода нет — parity props пропущена' },
-    migration: ['DS Web `DateRange.Field` → Date range field (State Default | Focus | Filled | Error | Disabled; Hover и Skeleton — новые); база — Input Size=M, Label position=On border, справа иконка `icon/calendar` в слоте Trailing (до 2026-11-15 — `Input addon / Icon`).'],
+    migration: ['DS Web `DateRange.Field` → Date range field (State Default | Focus | Filled | Error | Disabled; Hover и Skeleton — новые); база — Input Size=L (56 = legacy 56; до 07.12 в контракте ошибочно M, E-138), Label position=On border, справа иконка `icon/calendar` в слоте Trailing (до 2026-11-15 — `Input addon / Icon`).'],
   },
   {
     name: 'Notification',

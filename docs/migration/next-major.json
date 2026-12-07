@@ -58,6 +58,12 @@
       "api": [] },
     { "id": "NM-19", "title": "Tab bar: showAction по умолчанию false (D4 — центральная кнопка EMCD только pool App; E-114, 05.12); сейчас true",
       "contract": [["Tab bar", "Show action"]],
+      "api": [] },
+    { "id": "NM-20", "title": "Promo card: высота по содержимому без картинки (E-022, 07.12) — min-height 120 / 178 / 204 только с картинкой; сейчас под .emcd-fit",
+      "contract": [],
+      "api": [] },
+    { "id": "NM-21", "title": "Date range field: размер Input по умолчанию l 56 = Figma / legacy DateRange.Field (E-138, 07.12); сейчас без size — m 48",
+      "contract": [],
       "api": [] }
   ]
 }

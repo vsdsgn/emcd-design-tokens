@@ -1,4 +1,4 @@
-# Modal — контракт (2026-12-06)
+# Modal — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -130,7 +130,7 @@
 - Контроллер слоёв (05.12, E-110 / E-112; общий с Sheet, в React и Vue — `packages/vue/src/overlay.js`, копия в `react/src/index.js`): фокус заперт в окне (Tab / Shift+Tab по кругу), начальный — `[data-autofocus]` или первый контрол (не крестик), после закрытия — на триггер; прокрутка страницы заблокирована; Escape и клик по затемнению — только у верхнего слоя. `scrim={false}` (встроено в макет) — только стек Escape.
 - `dismissible` (05.12, E-111, добавлено; по умолчанию `true` — как было): `false` — необратимый шаг, Escape и клик по затемнению не закрывают; крестик — отдельно (`showClose`).
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

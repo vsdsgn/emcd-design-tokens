@@ -908,6 +908,8 @@ export interface DateRangeFieldProps {
   error?: ReactNode;
   state?: 'default' | 'error' | 'disabled' | 'skeleton';
   labelPosition?: 'on-border' | 'above';
+  /** Размер вложенного Input (07.12, E-138; только добавлено): Figma и legacy `DateRange.Field` — l 56; без size — m 48, как раньше (в следующем major по умолчанию l, NM-21). */
+  size?: 's' | 'm' | 'l';
   /** Панель продукта: нажатие, Enter, Space, ↓. Вызывается и со встроенной панелью. */
   onOpen?: (event: unknown) => void;
   /** Встроенный поповер с Date range panel (true или её props). Без него — только onOpen. */

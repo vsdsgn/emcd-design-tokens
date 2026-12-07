@@ -1,4 +1,4 @@
-# Account widget — контракт · draft (2026-12-06)
+# Account widget — контракт · draft (2026-12-07)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs` — править там, не здесь.
@@ -132,7 +132,7 @@
 - Vue: `<DsAccountWidget>`; Flutter: `DsAccountWidget`.
 - Props: `type`: main | trading | mining; `layout`: compact | web; `amount`: string или слот; `decimals`: string или слот; `showInfo`: boolean = false; `showBadge`: boolean = true; `showChanges`: boolean = false; `showSubBalances`: boolean = true; `showPending`: boolean = true.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - RAW: `dot:w=6`, `dot:h=6`

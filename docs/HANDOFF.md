@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — мелкие пункты компонентов (E-022, E-045, E-136…E-138, E-140; новые E-141…E-145)
+- Figma Components (ждёт Publish): Fleet summary — значения Heading/LG (как legacy Мониторинг 24; Heading/XL на Large / XLarge не умещался в ячейку 156), правило Row ≥ 540 в описании; Status bar — `value` легенды число (DISABLED); Promo card — min-height снят (HUG, `media reserve` держит высоту с картинкой), Promo carousel — слайды Fill по высоте; Date range field — описание: Input L 56 = legacy; Stat card Size S, M — подтверждено, манифест обновлён.
+- Account widget Compact 343 с Roobert PRO: подписи 63 / 58 / 62 / 50 ≤ 66.5 — не режутся, правка не нужна.
+- Узлы генератора: lint-lite и board-v3 = файлам (суммы в E-137). Генератор: число-свойства в стенде 12 — длинное число.
+- Код (аддитивно): Fleet summary heading-lg (draft); Promo card — min-height только с картинкой под `emcd-fit` (NM-20); Date range field `size` (Vue prop, React props), умолчание m — NM-21. Манифест — дельта 6 страниц, контракты.
+- Открыто: E-141 — у Web-образцов «Конструкций» нет режима Viewport (рендер в Compact) — отдельной волной.
+
 ## 06.12 — находки адаптации в компонентах (E-029, E-048, E-056, E-083/E-101/E-105, E-085/E-096, E-104, E-109)
 - Начало пакета Figma — 06.12 ≈ 00:00 (откат — Version history).
 - Button: `label` HUG + `maxWidth` 288 — в FILL иконка и подпись по центру (legacy `baseButton`). Promo card: `text` FILL + `media reserve` (только Show media). Date range field: ось Label position (18 вар.). Page header: ось Content Title | Tabs only (Large 80). Fleet summary: ось Layout Row | Stack. Account widget Main: «Обменять» 2-м, Compact — 4 сегмента.

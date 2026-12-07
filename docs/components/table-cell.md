@@ -1,4 +1,4 @@
-# Table cell — контракт (2026-12-06)
+# Table cell — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -91,7 +91,7 @@
 - Props: `align`: start | end; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean.
 - Состояния (Default, Skeleton, Disabled): `skeleton`, `disabled` — props.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13, до слияния в одну ячейку).

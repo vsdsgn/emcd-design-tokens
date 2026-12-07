@@ -1,4 +1,4 @@
-# Avatar group — контракт (2026-12-06)
+# Avatar group — контракт (2026-12-07)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/ds-manifest.json` и `scripts/contract-data.mjs` — править там, не здесь.
@@ -83,7 +83,7 @@
 - Vue: `<DsAvatarGroup>`; Flutter: `DsAvatarGroup`.
 - Props: `type`: person | coin; `size`: xs | s | m | l; `count`: 4 | 2 | 3; `more`: boolean.
 
-## 14. Acceptance (2026-12-06)
+## 14. Acceptance (2026-12-07)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: отрицательный зазор −4 / −6 / −8 (нахлёст аватаров).
 - `audit-parity.plugin.js` — 0 (2026-11-13).
