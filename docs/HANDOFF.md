@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — P4: правки по проверке B, круг 2 (E-232…E-263)
+- Figma: экраны P4 обоих файлов исправлены (Bulk bar виден, поиск с результатами, монеты B2B, оси и легенда, Stat strip целиком, Section header, Badge Number, Card L, Button Tertiary вместо Select compact, Page=Section у WL B2C); карточки отклонений переписаны целиком. Components: Table header cell → size/table/header 44, Sidebar language → Tertiary XS — **ждут Publish**.
+- layout-audit: EDGE по высоте, HIDDEN, DEPRECATED в слотах вложенных наборов (L-099); прогон 0 на «все продукты» и «Web App».
+- Открыто: E-245 (Compact Мониторинга и Mining US — следующий шаг), E-240 (деления Chart axis), E-242 (ⓘ прогноза — решение), E-250, E-255 (Select без S), E-258 (§7.2 App), E-263.
+
 ## 07.12 — P4: правки по проверке B, круг 1 (E-191…E-229)
 - Экраны P4 в трёх файлах исправлены: единицы, оси Chart axis, «Статус пула» Key-value row, строки воркеров на Compact, тексты оригинала, Brand WL / Geometria, deprecated сняты, Page=Table, Chip S, Icon button XS, Divider, Chart card в Geometria, Top bar 375. Отклонения у экранов дополнены «Правки 07.12».
 - Components (ждут Publish): Chart axis растягивается, Suggest без пустого ряда, Table row 64, Top bar с усечением имени, Promo card M резерв 96, Fleet summary / Stat strip на surface-токенах, Status summary Column со «Все воркеры». Код: CSS Fleet / Stat strip, StatusSummary (React / Vue) — ссылка в обоих Layout.

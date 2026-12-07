@@ -6,7 +6,7 @@
 //  TABLE      — ширины колонок шапки ≠ ширины ячеек строк, выравнивание содержимого ячейки ≠ шапке;
 //  WORD-BREAK — слово шире текстового блока (перенос по буквам);
 //  COIN       — символ монеты не совпадает с подписью (KAS с Tether).
-//  в ARGS.screens ещё EDGE / CLIP / NOSTYLE / DEPRECATED / BRAND (07.12, E-211).
+//  в ARGS.screens ещё EDGE (по ширине и высоте) / HIDDEN / CLIP / NOSTYLE / DEPRECATED / BRAND (07.12, E-211, E-232, E-246).
 // Внутренние слои экземпляров не трогает и не судит (кроме содержимого слотов).
 await figma.setCurrentPageAsync(await figma.getNodeByIdAsync(ARGS.page));
 const re = new RegExp(ARGS.filter || 'DS 2\\.0$');
@@ -21,11 +21,14 @@ const BOX = (ARGS.layouts || ARGS.screens) ? ['FRAME', 'INSTANCE', 'SLOT'] : ['F
 const walkAll = (n, f, acc = []) => { if (f(n)) acc.push(n); for (const c of (n.children || [])) walkAll(c, f, acc); return acc; };
 const inInst = (n) => { let p = n.parent; while (p && p.type !== 'PAGE') { if (p.type === 'INSTANCE') return true; p = p.parent; } return false; };
 // 07.12 (E-211): свой слой = не внутренности экземпляра. Раньше своим считался только прямой ребёнок слота — ручные рамки внутри слотов каркаса (оси графиков, «Статус пула») не судились. Теперь подъём вверх перескакивает слот к его экземпляру: всё, что лежит в слоте на любой глубине до следующего экземпляра, — своё. См. docs/LESSONS.md#l-098
-const own = (n) => { let c = n; while (c && c.type !== 'PAGE') { if (c.type === 'SLOT') { let p = c.parent; while (p && p.type !== 'INSTANCE') p = p.parent; c = p ? p.parent : null; continue; } if (c !== n && c.type === 'INSTANCE') return false; c = c.parent; } return true; };
+// 07.12 (E-246): слот вложенного в каркас набора (Sidebar → Header) — тоже своё: подъём после слота дошёл до корня экрана ROOT — свой слой (раньше корень-экземпляр давал false, Select compact в Sidebar не судился).
+let ROOT = null;
+const own = (n) => { let c = n, crossed = false; while (c && c.type !== 'PAGE') { if (c.type === 'SLOT') { let p = c.parent; while (p && p.type !== 'INSTANCE') p = p.parent; c = p ? p.parent : null; crossed = true; continue; } if (crossed && c === ROOT) return true; if (c !== n && c.type === 'INSTANCE') return false; c = c.parent; } return true; };
 const scrolly = (n, top) => { let p = n.parent; while (p && p !== top) { if (/chips|scroll|track|Slides|carousel|tabs/i.test(p.name) || (p.overflowDirection && p.overflowDirection !== 'NONE')) return true; p = p.parent; } return false; };
 const TK = { 'tether-usdt': 'USDT', 'kaspa-kas': 'KAS', 'bitcoin-btc': 'BTC', 'litecoin-ltc': 'LTC', 'dogecoin-doge': 'DOGE', 'ethereum-eth': 'ETH' };
 const out = {};
 for (const f of frames) {
+  ROOT = f;
   const iss = [];
   for (const n of walkAll(f, (x) => x.visible && BOX.includes(x.type))) {
     const p = n.parent;
@@ -57,6 +60,15 @@ for (const f of frames) {
     for (const n of walkAll(f, (x) => x !== f && x.visible && ['INSTANCE', 'TEXT', 'VECTOR', 'FRAME'].includes(x.type))) {
       const b = n.absoluteBoundingBox; if (!b || b.width < 1 || under(n) || scrolly(n, f)) continue;
       if (b.x < fb.x - 1 || b.x + b.width > fb.x + fb.width + 1) { seen.add(n.id); iss.push(`EDGE ${n.name} ${Math.round(b.x - fb.x)}..${Math.round(b.x + b.width - fb.x)} при ширине ${Math.round(fb.width)}`); }
+      // 07.12 (E-232): EDGE и по вертикали — слой ниже / выше кадра экрана.
+      else if (b.y < fb.y - 1 || b.y + b.height > fb.y + fb.height + 1) { seen.add(n.id); iss.push(`EDGE ${n.name} y ${Math.round(b.y - fb.y)}..${Math.round(b.y + b.height - fb.y)} при высоте ${Math.round(fb.height)}`); }
+    }
+    // 07.12 (E-232): HIDDEN — свой слой (в т. ч. ABSOLUTE: Bulk action bar, плавающие панели) целиком или частично вне ближайшей рамки с clip — на экране его не видно. OVER ABSOLUTE не судит. См. docs/LESSONS.md#l-099
+    for (const n of walkAll(f, (x) => x !== f && x.visible && own(x) && ['INSTANCE', 'FRAME'].includes(x.type) && x.layoutPositioning === 'ABSOLUTE')) {
+      if (scrolly(n, f)) continue;
+      let p = n.parent; while (p && p !== f && !p.clipsContent) p = p.parent; if (!p) continue;
+      const b = n.absoluteBoundingBox, pb = p.absoluteBoundingBox; if (!b || !pb) continue;
+      if (b.y < pb.y - 1 || b.y + b.height > pb.y + pb.height + 1 || b.x < pb.x - 1 || b.x + b.width > pb.x + pb.width + 1) iss.push(`HIDDEN ${n.name} (ABSOLUTE) y ${Math.round(b.y - pb.y)}..${Math.round(b.y + b.height - pb.y)} вне ${p.name} ${Math.round(pb.height)}`);
     }
     for (const t of walkAll(f, (x) => x.type === 'TEXT' && x.visible && x.characters.trim().length > 0)) {
       if (scrolly(t, f)) continue;
@@ -65,7 +77,8 @@ for (const f of frames) {
       if (b.y + b.height > pb.y + pb.height + 1 || b.y < pb.y - 1 || b.x + b.width > pb.x + pb.width + 1 || b.x < pb.x - 1) iss.push(`CLIP "${t.characters.slice(0, 20)}" обрезан рамкой ${p.name}`);
     }
     for (const t of walkAll(f, (x) => x.type === 'TEXT' && x.visible && own(x))) if (!t.textStyleId) iss.push(`NOSTYLE "${t.characters.slice(0, 24)}"`);
-    for (const i of walkAll(f, (x) => x.type === 'INSTANCE' && x !== f && x.visible && own(x))) { const m = await i.getMainComponentAsync(); const nm = m ? ((m.parent && m.parent.type === 'COMPONENT_SET') ? m.parent.name : m.name) : ''; if (/deprecated/i.test(nm)) iss.push(`DEPRECATED ${nm}`); }
+    // 07.12 (E-246): DEPRECATED — и старая версия набора без пометки в имени («Select compact» в файле Web App); и внутри слотов каркаса (Sidebar, шапка Stat strip) — свои экземпляры, в т. ч. в слотах вложенных наборов (own с ROOT).
+    for (const i of walkAll(f, (x) => x.type === 'INSTANCE' && x !== f && x.visible && own(x))) { const m = await i.getMainComponentAsync(); const nm = m ? ((m.parent && m.parent.type === 'COMPONENT_SET') ? m.parent.name : m.name) : ''; if (/deprecated/i.test(nm) || /^Select compact$/i.test(nm.trim())) iss.push(`DEPRECATED ${nm} (${i.id})`); }
     const want = /WL/.test(f.name) ? 'WL Default' : /Geometria/.test(f.name) ? 'Geometria' : 'EMCD';
     for (const [cid, mid] of Object.entries(f.resolvedVariableModes || {})) { const col = await figma.variables.getVariableCollectionByIdAsync(cid); if (!col || !/^Brand$/i.test(col.name)) continue; const m = col.modes.find((x) => x.modeId === mid); if (m && m.name !== want) iss.push(`BRAND ${m.name}, нужен ${want}`); }
   }

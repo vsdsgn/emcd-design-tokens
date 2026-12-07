@@ -3543,7 +3543,7 @@ export const DATA = [
       'Size: S — `type/label/md` (14) Medium: подсекция; M — `type/label/lg` (16) Medium: секция карточки (по умолчанию); L — `type/heading/lg`, шрифт заголовков (`font/family/display`), Bold: раздел страницы на фоне (21.11).',
       'От L до содержимого раздела — `layout/gutter` (patterns 2.2, уровень 8); Trailing у L — Button Link «К разделу».',
       'Show caption: On — пояснение под заголовком (`type/body/sm`, `text/secondary`); по умолчанию Off.',
-      'Show trailing: On — один контрол секции в слоте Trailing: Toggle, Button Link, Badge, Select compact; по умолчанию Off.',
+      'Show trailing: On — один контрол секции в слоте Trailing: Toggle, Button Link, Badge, Button Tertiary + chevron-down (выбор; Select compact · deprecated, 07.12); по умолчанию Off.',
       'Своих отступов сверху / снизу нет — ставит родитель (зазор карточки).',
     ],
     never: 'Section header как заголовок страницы или шапка виджета; L внутри карточки; свои отступы сверху / снизу; заголовок секции простым текстом там, где есть набор.',
@@ -3562,7 +3562,7 @@ export const DATA = [
       'Title и Caption — одна строка, «…» (03.12; в коде `text-overflow: ellipsis`), полный текст — в тултипе; Trailing не сжимается. Min ширины — `size/card/min`.',
       RTL,
     ],
-    events: ['Своих нет: события — у контрола в Trailing (Toggle, Button, Select compact).'],
+    events: ['Своих нет: события — у контрола в Trailing (Toggle, Button).'],
     behavior: ['Статичен.'],
     a11y: [
       'Title — настоящий заголовок `h2`–`h4` (`level`, по умолчанию `h3`): секции видны в навигации читалки по заголовкам.',
