@@ -57,6 +57,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Figma (ждёт Publish): Status bar — описание (16, без `&lt;`), подписи легенды → TEXT-свойства `* label`; `_Field base` Skeleton — строка подсказки по Show helper (Skeleton = Default; Input / Textarea / Date range field); Account widget — action group одинаковый во всех 6 вариантах (space/2), описание: 4 сегмента, формула (W − 61) / 4 − 4, порог 329; Marker — Bar L статусов (5 вариантов), Fleet summary «Остаток» Bar L (как legacy); описания Marker / Fleet / Suggest / Input / Textarea.
 - Борды перегенерированы: Status bar 3240:382, Stat card 3241:1554, Date range field 3241:6577, Account widget 3242:7692, Promo card 3242:20168, Input 3243:1992, Textarea 3244:1090. Генератор: Size / раскладка ≤ 3 значений — строками 04 (≤ 48 ячеек); раздел 12 — стенд «Узкая ширина» (`D.narrow`). Узлы board-v3 / patch / lint-lite = файлам.
 - Код: Status bar «—» при нуле (React = Vue, тест), Fleet пункт легенды ≤ 160 «…» под `emcd-fit`, маркер «Остаток» l, JSDoc / типы. Контракты: §13 из кода (Account widget, Status bar, Input, Textarea), «продукт сокращает», NM-08, NM-11. Манифест — дельта 10 страниц.
+- **Claude DS синхронизирован 07.12 (версия 129, `786d508`)** — E-165.
 - Открыто: E-174 (`_Field base` unit), E-177 (срок исключения Tab), E-178 (радиус Marker Bar S / M), E-173 Vue Textarea skeleton, OPEN-QUESTIONS E-153 и E-164 (стиль Skeleton).
 
 ## 07.12 — мелкие пункты компонентов (E-022, E-045, E-136…E-138, E-140; новые E-141…E-145)
