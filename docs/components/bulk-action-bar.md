@@ -62,7 +62,7 @@
 ## 12. Figma projection
 - Компонент `Bulk action bar`; оси: нет.
 - Борда: «Bulk action bar — борда · шаблон v3», разделов 7.
-- Описание: 918 знаков, разделы: Status: Level: Когда использовать: Когда нет: Правила: A11y:
+- Описание: 824 знаков, разделы: Status: Level: Когда использовать: Когда нет: Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`BulkActionBar`), Vue `packages/vue/src/DsBulkActionBar.vue`, CSS `claude-ds/components/BulkActionBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

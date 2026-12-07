@@ -90,7 +90,7 @@
 ## 12. Figma projection
 - Набор `Calendar`, вариантов 2 из 2; оси: Mode.
 - Борда: «Calendar — борда · шаблон v3», разделов 12.
-- Описание: 958 знаков, разделы: Status: Level: Когда использовать: Single — A11y: Тень: Правила:
+- Описание: 1049 знаков, разделы: Status: Level: Когда использовать: Когда нет: Single — A11y: Тень: Правила:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Calendar`), Vue `packages/vue/src/DsCalendar.vue`, CSS `claude-ds/components/Calendar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

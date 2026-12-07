@@ -99,7 +99,7 @@
 ## 12. Figma projection
 - Набор `Floating button`, вариантов 25 из 64; оси: Layout, Loading, State, Size, Type.
 - Борда: «Floating button — борда · шаблон v3», разделов 12.
-- Описание: 1672 знаков, разделы: Status: Level: Когда использовать: Icon — Позиция: A11y: Тень: Правила: Матрица: Legacy: Свойства (17. Size (19.
+- Описание: 1672 знаков, разделы: Status: Level: Когда использовать: Когда нет: Icon — Позиция: A11y: Тень: Правила: Матрица: Legacy: Свойства (17.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`FloatingButton`), Vue `packages/vue/src/DsFloatingButton.vue`, CSS `claude-ds/components/FloatingButton/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

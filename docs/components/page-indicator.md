@@ -68,7 +68,7 @@
 ## 12. Figma projection
 - Набор `Page indicator`, вариантов 14 из 20; оси: Count, Selected.
 - Борда: «Page indicator — борда · шаблон v3», разделов 12.
-- Описание: 834 знаков, разделы: Status: Level: Когда использовать: Активная — A11y: Правила: Матрица: Фокус:
+- Описание: 886 знаков, разделы: Status: Level: Когда использовать: Когда нет: Активная — A11y: Правила: Матрица: Фокус:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PageIndicator`), Vue `packages/vue/src/DsPageIndicator.vue`, CSS `claude-ds/components/PageIndicator/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

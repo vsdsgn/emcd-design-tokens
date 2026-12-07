@@ -74,7 +74,7 @@
 ## 12. Figma projection
 - Компонент `Promo carousel`; оси: нет.
 - Борда: «Promo carousel — борда · шаблон v3», разделов 11.
-- Описание: 1002 знаков, разделы: Status: Level: Правила: Когда нет: A11y: Поиск: Beta (20. Когда использовать: Слайды одной высоты:
+- Описание: 996 знаков, разделы: Status: Level: Правила: Когда использовать: Когда нет: A11y: Поиск: Beta (20. Слайды одной высоты:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PromoCarousel`), Vue `packages/vue/src/DsPromoCarousel.vue`, CSS `claude-ds/components/PromoCarousel/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

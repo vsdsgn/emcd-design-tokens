@@ -74,7 +74,7 @@
 ## 12. Figma projection
 - Набор `Card`, вариантов 72 из 72; оси: Level, Radius, Padding, Border.
 - Борда: «Card — борда · шаблон v3», разделов 11.
-- Описание: 1740 знаков, разделы: Status: Level: Card — Атом-шаблон: Level — Когда использовать: Правила: Legacy: A11y: Ambient light (19.
+- Описание: 1747 знаков, разделы: Status: Level: Card — Атом-шаблон: Level — Когда использовать: Когда нет: Правила: Legacy: A11y: Ambient light (19.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Card`), Vue `packages/vue/src/DsCard.vue`, CSS `claude-ds/components/Card/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

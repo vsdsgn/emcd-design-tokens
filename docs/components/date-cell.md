@@ -80,7 +80,7 @@
 ## 12. Figma projection
 - Набор `Date cell`, вариантов 10 из 10; оси: State.
 - Борда: «Date cell — борда · шаблон v3», разделов 12.
-- Описание: 859 знаков, разделы: Status: Level: Ячейка дня в Calendar. Когда использовать: Правила: A11y:
+- Описание: 859 знаков, разделы: Status: Level: Ячейка дня в Calendar. Когда использовать: Когда нет: Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`DateCell`), Vue `packages/vue/src/DsDateCell.vue`, CSS `claude-ds/components/DateCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

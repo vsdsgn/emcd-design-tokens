@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Segment`, вариантов 21 из 48; оси: Size, Selected, Tone, State.
 - Борда: «Segment — борда · шаблон v3», разделов 12.
-- Описание: 1203 знаков, разделы: Status: Level: Сегмент — Tone: Только внутри Segmented. Поиск: Legacy: Размеры (01. Когда использовать: Правила: Длинный текст: Матрица:
+- Описание: 1203 знаков, разделы: Status: Level: Сегмент — Tone: Только внутри Segmented. Поиск: Legacy: Размеры (01. Когда использовать: Когда нет: Правила: Длинный текст:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Segment`), Vue `packages/vue/src/DsSegment.vue`, CSS `claude-ds/components/Segment/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

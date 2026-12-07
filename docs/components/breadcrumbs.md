@@ -73,7 +73,7 @@
 ## 12. Figma projection
 - Набор `Breadcrumbs`, вариантов 4 из 4; оси: Items.
 - Борда: «Breadcrumbs — борда · шаблон v3», разделов 12.
-- Описание: 944 знаков, разделы: Status: Level: Когда использовать: Последний пункт — Длинный путь: A11y: Правила:
+- Описание: 982 знаков, разделы: Status: Level: Когда использовать: Когда нет: Последний пункт — Длинный путь: A11y: Правила:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Breadcrumbs`), Vue `packages/vue/src/DsBreadcrumbs.vue`, CSS `claude-ds/components/Breadcrumbs/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

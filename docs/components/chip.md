@@ -97,7 +97,7 @@
 ## 12. Figma projection
 - Набор `Chip`, вариантов 20 из 20; оси: Size, Selected, State.
 - Борда: «Chip — борда · шаблон v3», разделов 12.
-- Описание: 1589 знаков, разделы: Status: Level: Чип: Когда использовать: Правила: A11y: Поиск: Legacy: Размеры (01. Selected (18. Status dot (18.
+- Описание: 1622 знаков, разделы: Status: Level: Чип: Когда использовать: Когда нет: Правила: A11y: Поиск: Legacy: Размеры (01. Selected (18. Status dot (18.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Chip`), Vue `packages/vue/src/DsChip.vue`, CSS `claude-ds/components/Chip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

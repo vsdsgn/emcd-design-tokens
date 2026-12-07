@@ -107,7 +107,7 @@
 ## 12. Figma projection
 - Набор `Button`, вариантов 112 из 192; оси: Type, Tone, Size, State.
 - Борда: «Button — борда · шаблон v3», разделов 12.
-- Описание: 5036 знаков, разделы: Status: Level: Badge (22. Кнопка действия. Когда использовать: Матрица (30. • Primary — • Secondary — • Tertiary — • Link — • Default — • Danger —
+- Описание: 5056 знаков, разделы: Status: Level: Badge (22. Кнопка действия. Когда использовать: Когда нет: Матрица (30. • Primary — • Secondary — • Tertiary — • Link — • Default —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Button`), Vue `packages/vue/src/DsButton.vue`, CSS `claude-ds/components/Button/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

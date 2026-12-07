@@ -2,6 +2,8 @@
 // Считает, сколько legacy-наборов ещё не закрыто (статус не «перенесён» / «слит» / «не нужен»), и сверяет «перенесён» с манифестом:
 // каждый набор из ds2_component (через « / ») есть в docs/ds-manifest.json (иконки и логотипы icon/…, logo/… — в файле Icons, не судим).
 // Файл хранится с CRLF — проверка падает, если концы строк смешаны.
+// 07.12 (E-303): закрытая строка («перенесён» / «слит» / «не нужен») с пометкой «проверить» в note — ошибка (статус проставлен до проверки).
+// См. docs/LESSONS.md#l-100
 // Запуск: node scripts/legacy-inventory.mjs [--check]   (--check: код 1 при ошибке сверки; остаток legacy — только отчёт)
 import fs from 'node:fs';
 
@@ -27,6 +29,7 @@ const remaining = [];
 for (const r of rows) {
   const st = r[col.ds2_status], comp = r[col.ds2_component] || '';
   if (!DONE.has(st)) { remaining.push(`${r[col.source]} · ${r[col.legacy_set]} — ${st}`); continue; }
+  if (/провер/i.test(r[col.note] || '') && !/проверено/i.test(r[col.note] || '')) errors.push(`«${r[col.legacy_set]}» — статус «${st}», а в note «${r[col.note]}»: сначала проверить, потом закрывать (статус «проверить»)`);
   if (st !== 'перенесён') continue;
   for (const n of comp.split(' / ').map((x) => x.trim()).filter(Boolean)) {
     if (/^(icon|logo)\//.test(n) || n === 'Icons') continue;

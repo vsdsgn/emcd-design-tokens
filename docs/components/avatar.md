@@ -85,7 +85,7 @@
 ## 12. Figma projection
 - Набор `Avatar`, вариантов 46 из 96; оси: Size, Type, Network, State.
 - Борда: «Avatar — борда · шаблон v3», разделов 12.
-- Описание: 1111 знаков, разделы: Status: Level: Type: Правила: Когда использовать: A11y: Поиск: Legacy:
+- Описание: 1103 знаков, разделы: Status: Level: Type: Правила: Когда использовать: Когда нет: A11y: Поиск: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Avatar`), Vue `packages/vue/src/DsAvatar.vue`, CSS `claude-ds/components/Avatar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

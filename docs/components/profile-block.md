@@ -102,7 +102,7 @@
 ## 12. Figma projection
 - Набор `Profile block`, вариантов 2 из 2; оси: Layout.
 - Борда: «Profile block — борда · шаблон v3», разделов 9.
-- Описание: 1567 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет: A11y:
+- Описание: 1505 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ProfileBlock`), Vue `packages/vue/src/DsProfileBlock.vue`, CSS `claude-ds/components/ProfileBlock/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -92,7 +92,7 @@
 ## 12. Figma projection
 - Набор `Date range panel`, вариантов 4 из 4; оси: Presets, Months.
 - Борда: «Date range panel — борда · шаблон v3», разделов 11.
-- Описание: 1404 знаков, разделы: Status: Level: Панель выбора периода: Когда использовать: Правила: A11y: Legacy: Токены: Пресеты (27. Как legacy DateRange.
+- Описание: 1483 знаков, разделы: Status: Level: Панель выбора периода: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Пресеты (27. Как legacy DateRange.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`DateRangePanel`), Vue `packages/vue/src/DsDateRangePanel.vue`, CSS `claude-ds/components/DateRangePanel/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

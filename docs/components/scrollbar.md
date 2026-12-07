@@ -67,7 +67,7 @@
 ## 12. Figma projection
 - Набор `Scrollbar`, вариантов 6 из 6; оси: Orientation, State.
 - Борда: «Scrollbar — борда · шаблон v3», разделов 11.
-- Описание: 1034 знаков, разделы: Status: Level: Когда использовать: Default — A11y: Правила:
+- Описание: 1034 знаков, разделы: Status: Level: Когда использовать: Когда нет: Default — A11y: Правила:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

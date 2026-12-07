@@ -88,7 +88,7 @@
 ## 12. Figma projection
 - Набор `Icon button`, вариантов 140 из 384; оси: Type, Tone, Size, Loading, State.
 - Борда: «Icon button — борда · шаблон v3», разделов 12.
-- Описание: 2866 знаков, разделы: Status: Level: Кнопка-иконка: Когда использовать: Матрица (30. • Link — • Primary — • Secondary — • Tertiary — • Tone = Danger — Квадрат: A11y:
+- Описание: 2818 знаков, разделы: Status: Level: Кнопка-иконка: Когда использовать: Когда нет: Матрица (30. • Link — • Primary — • Secondary — • Tertiary — • Tone = Danger — Квадрат:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`IconButton`), Vue `packages/vue/src/DsIconButton.vue`, CSS `claude-ds/components/IconButton/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

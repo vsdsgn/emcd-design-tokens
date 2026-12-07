@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Legend item`, вариантов 4 из 6; оси: Selected, State.
 - Борда: «Legend item — борда · шаблон v3», разделов 12.
-- Описание: 1325 знаков, разделы: Status: Level: Элемент легенды графика: State как у legacy . Правила: A11y: Когда использовать: Поиск: Legacy: Матрица: Когда нет: 01.
+- Описание: 1588 знаков, разделы: Status: Level: Элемент легенды графика: State как у legacy . Правила: A11y: Когда использовать: Когда нет: Поиск: Legacy: Матрица: 01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`LegendItem`), Vue `packages/vue/src/DsLegendItem.vue`, CSS `claude-ds/components/LegendItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -66,7 +66,7 @@
 ## 12. Figma projection
 - Набор `Skeleton`, вариантов 4 из 4; оси: Shape.
 - Борда: «Skeleton — борда · шаблон v3», разделов 12.
-- Описание: 1346 знаков, разделы: Status: Level: Кирпичи скелетона: Цвет — Правила: A11y: Когда использовать: Поиск: Motion: Shimmer: Legacy:
+- Описание: 1453 знаков, разделы: Status: Level: Кирпичи скелетона: Цвет — Правила: A11y: Когда использовать: Когда нет: Поиск: Motion: Shimmer: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Skeleton`), Vue `packages/vue/src/DsSkeleton.vue`, CSS `claude-ds/components/Skeleton/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

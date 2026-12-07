@@ -108,7 +108,7 @@
 ## 12. Figma projection
 - Набор `Input amount`, вариантов 7 из 7; оси: State.
 - Борда: «Input amount — борда · шаблон v3», разделов 12.
-- Описание: 1383 знаков, разделы: Status: Level: A11y: Когда использовать: Хаптик: Поиск: Legacy: State: Info focus ring —
+- Описание: 1388 знаков, разделы: Status: Level: A11y: Когда использовать: Когда нет: Хаптик: Поиск: Legacy: State: Info focus ring —
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

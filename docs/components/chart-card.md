@@ -95,7 +95,7 @@
 ## 12. Figma projection
 - Компонент `Chart card`; оси: нет.
 - Борда: «Chart card — борда · шаблон v3», разделов 11.
-- Описание: 1900 знаков, разделы: Status: Level: Виджет графика: Состояния графика — Когда использовать: A11y: Поиск: Legacy: Правила: Когда нет: Типографика (01.
+- Описание: 1876 знаков, разделы: Status: Level: Виджет графика: Состояния графика — Когда использовать: Когда нет: A11y: Поиск: Legacy: Правила: Типографика (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartCard`), Vue `packages/vue/src/DsChartCard.vue`, CSS `claude-ds/components/ChartCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

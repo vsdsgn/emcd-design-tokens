@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Table header cell`, вариантов 20 из 24; оси: Align, Sort, State.
 - Борда: «Table header cell — борда · шаблон v3», разделов 12.
-- Описание: 1943 знаков, разделы: Status: Level: Правила: Длинный текст: A11y: Часть Table. Поиск: Legacy: Когда использовать: Матрица: Иконки: Select all (22.
+- Описание: 1943 знаков, разделы: Status: Level: Правила: Длинный текст: A11y: Часть Table. Поиск: Legacy: Когда использовать: Когда нет: Матрица: Иконки:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableHeaderCell`), Vue `packages/vue/src/DsTableHeaderCell.vue`, CSS `claude-ds/components/TableHeaderCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

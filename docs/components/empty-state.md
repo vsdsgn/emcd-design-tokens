@@ -95,7 +95,7 @@
 ## 12. Figma projection
 - Набор `Empty state`, вариантов 5 из 6; оси: Size, Layout.
 - Борда: «Empty state — борда · шаблон v3», разделов 11.
-- Описание: 1575 знаков, разделы: Status: Level: Empty state: Когда использовать: Правила: A11y: Поиск: Legacy: Матрица: Иллюстрация (30.
+- Описание: 1595 знаков, разделы: Status: Level: Empty state: Когда использовать: Когда нет: Правила: A11y: Поиск: Legacy: Матрица: Иллюстрация (30.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`EmptyState`), Vue `packages/vue/src/DsEmptyState.vue`, CSS `claude-ds/components/EmptyState/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -79,7 +79,7 @@
 ## 12. Figma projection
 - Набор `Fleet summary`, вариантов 6 из 6; оси: Type, Layout.
 - Борда: «Fleet summary — борда · шаблон v3», разделов 11.
-- Описание: 1849 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет:
+- Описание: 1860 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

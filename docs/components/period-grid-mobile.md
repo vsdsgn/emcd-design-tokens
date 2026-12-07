@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Сетка периода (месяцы / кварталы / годы) для Compact — 1:1 из legacy DS Web (01.12).
-- Когда использовать: выбор месяца / квартала / года и времени в Date range panel.
-- Когда нет: выбор дня — Calendar.
+- Когда использовать: сетка месяцев / кварталов / лет в Date range panel на Compact (App и мобильный веб, в Sheet).
+- Когда нет: Web — Period grid · Desktop; выбор дня — Calendar; время — Time picker wheel.
 - Правило выбора варианта: не описано — заполнить при переводе в beta.
 
 ## 3. Anatomy
@@ -54,8 +54,8 @@
 
 ## 12. Figma projection
 - Набор `Period grid · Mobile`, вариантов 4 из 4; оси: Range.
-- Борда: «Period grid · Desktop — борда · шаблон v3», разделов 7.
-- Описание: 415 знаков, разделы: Status: Level: Когда использовать: Range (03.
+- Борда: «Period grid · Desktop — борда · шаблон v3», разделов 8.
+- Описание: 504 знаков, разделы: Status: Level: Когда использовать: Когда нет: Range (03.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

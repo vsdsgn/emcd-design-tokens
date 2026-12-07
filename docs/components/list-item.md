@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `List item`, вариантов 48 из 48; оси: Size, Content, State.
 - Борда: «List item — борда · шаблон v3», разделов 12.
-- Описание: 1779 знаков, разделы: Status: Level: Code: Строка списка: Size: Суммы — A11y: Когда использовать: Поиск: Legacy: Кольцо фокуса: Правила:
+- Описание: 1907 знаков, разделы: Status: Level: Code: Строка списка: Size: Суммы — A11y: Когда использовать: Когда нет: Поиск: Legacy: Кольцо фокуса:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ListItem`), Vue `packages/vue/src/DsListItem.vue`, CSS `claude-ds/components/ListItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

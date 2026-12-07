@@ -60,8 +60,8 @@
 
 ## 12. Figma projection
 - Набор `Step text vertical`, вариантов 24 из 24; оси: Leading Text, Type, State.
-- Борда: «Stepper vertical — борда · шаблон v3», разделов 6.
-- Описание: 165 знаков, разделы: Status: Level:
+- Борда: «Stepper vertical — борда · шаблон v3», разделов 7.
+- Описание: 335 знаков, разделы: Status: Level: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StepTextVertical`), Vue `packages/vue/src/DsStepTextVertical.vue`, CSS `claude-ds/components/StepTextVertical/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -73,7 +73,7 @@
 ## 14. Acceptance (2026-12-07)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
-  - DESC: нет: Когда использовать:, Правила:, A11y:
+  - DESC: нет: Правила:, A11y:
   - AXES: `Leading Text` — булева ось (True | False)
   - RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13` и ещё 1
 

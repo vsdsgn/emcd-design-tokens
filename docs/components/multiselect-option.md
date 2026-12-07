@@ -69,7 +69,7 @@
 ## 12. Figma projection
 - Набор `Multiselect option`, вариантов 4 из 4; оси: State.
 - Борда: «Multiselect option — борда · шаблон v3», разделов 12.
-- Описание: 1122 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Кольцо фокуса:
+- Описание: 1122 знаков, разделы: Status: Level: Когда использовать: Когда нет: Правила: A11y: Кольцо фокуса:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

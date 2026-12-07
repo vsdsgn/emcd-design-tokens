@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Колесо выбора времени — 1:1 из legacy DS Web (01.12).
-- Когда использовать: выбор месяца / квартала / года и времени в Date range panel.
-- Когда нет: выбор дня — Calendar.
+- Когда использовать: выбор времени (часы, минуты) в Date range panel.
+- Когда нет: месяц, квартал, год — Period grid; день — Calendar.
 - Правило выбора варианта: не описано — заполнить при переводе в beta.
 
 ## 3. Anatomy
@@ -51,8 +51,8 @@
 
 ## 12. Figma projection
 - Компонент `Time picker wheel`; оси: нет.
-- Борда: «Period grid · Desktop — борда · шаблон v3», разделов 7.
-- Описание: 262 знаков, разделы: Status: Когда использовать:
+- Борда: «Period grid · Desktop — борда · шаблон v3», разделов 8.
+- Описание: 280 знаков, разделы: Status: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TimePickerWheel`), Vue `packages/vue/src/DsTimePickerWheel.vue`, CSS `claude-ds/components/TimePickerWheel/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

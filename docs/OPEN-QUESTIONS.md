@@ -1,3 +1,10 @@
+## 07.12 — правки проверки C, круг 1 (ждёт Стефана)
+1. **Publish Components**: описания 116 наборов, борды 01, Layout / Compact (Flow и App · Inner — Button L), страница «📖 Как собрать экран» — в библиотеке после Publish; Claude DS — по «обнови Claude DS» (README синхронизированы в репо).
+2. **Chart card — содержимое Top по умолчанию** (E-314): Tabs S разделов в шапке против §0 п.4 (период — Chip). Предложение: умолчание — ряд Chip S «1 день · 7 дней · 30 дней» справа от показателя (как образец §3.3); затем код (L-092).
+3. **Токен `radius/indicator`** (E-294): радиус 1 / 1.5 у индикатора Tab — исключение до 2026-12-21. Предложение: завести `radius/indicator` = половина толщины или оставить исключение бессрочно.
+4. **Legacy «проверить» (E-303)**: pair vertical (coinstack), coins merge, summ / input amount action, notification DS App — сверить с legacy и закрыть или завести кандидатами.
+5. **Пороги выбора (E-299)** — применены: 2–4 Radio / Segmented, 5–15 Select, больше 15 / поиск — Dropdown panel; 2–7 Selection group, 8+ Multiselect; Tabs 2–6. Подтвердить числа 15 и 7.
+
 ## 07.12 — P5 «Правила» (ждёт Стефана)
 1. **Подтверждение на Compact** (E-273): patterns §6.2 — Modal SM для необратимых действий; §6.3 и контракт Sheet (04.12) — на Compact короткое подтверждение, в том числе удаления, — Sheet. Предложение: Compact — Sheet (позднее решение), §6.2 дописать «Web — Modal SM, Compact — Sheet»; поверх уже открытого окна — Modal SM (§6.3a).
 2. **Остаток legacy (6, `npm run legacy`)**: иконки DS App 44 ic_*, ~86 ic-* Icons + symbols, ic_tabbar_stage — выбор на странице «⚑ Кандидаты из старой DS» в Icons; Tab bar 2.0 (кнопка-логотип, Expressive-иконки); amount slider (вариант Slider); блок CHW в Sidebar (баланс, быстрые действия — вне DS по O1, бейджи пунктов — частично A3). Нужны решения: брать / не брать.

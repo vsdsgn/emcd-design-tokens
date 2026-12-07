@@ -11,7 +11,7 @@
 ## 2. Intent
 - Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets; центральная кнопка со знаком EMCD — необязательная (Show action).
 - Когда использовать: корневые экраны App (EMCD).
-- Когда нет: вложенные экраны — Top bar Inner без Tab bar; Web — Sidebar; WL со своими разделами — пока старый Tab bar (TabBarDeprecated).
+- Когда нет: мобильный веб — Top bar + бургер (Sidebar Layout=Fullscreen), Tab bar нет (patterns §1.2); вложенные экраны — Top bar Inner без Tab bar; Web — Sidebar; WL со своими разделами — пока старый Tab bar (TabBarDeprecated).
 - Правило выбора варианта:
   - Selected — выбранный раздел: иконка Active (Expressive), подпись `text/primary`; остальные — иконка Default, подпись `text/tertiary`. Ровно один выбран.
   - Show action (05.12, решение D4, E-114) — центральная кнопка-действие: Off по умолчанию — четыре раздела делят ширину поровну; On — только pool App (EMCD майнинг-пул; каркасы `Layout / Compact` Kind=App · Root и App · Root · Tabs). WL и другие App — Off.
@@ -78,7 +78,7 @@
 ## 12. Figma projection
 - Набор `Tab bar`, вариантов 4 из 4; оси: Selected.
 - Борда: «Tab bar — борда · шаблон v3», разделов 11.
-- Описание: 1208 знаков, разделы: Status: Level: Show action (05. Selected — Когда использовать: Иконки: Legacy:
+- Описание: 1367 знаков, разделы: Status: Level: Show action (05. Selected — Когда использовать: Когда нет: Иконки: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TabBar`), Vue `packages/vue/src/DsTabBar.vue`, CSS `claude-ds/components/TabBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

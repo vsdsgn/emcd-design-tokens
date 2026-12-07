@@ -102,7 +102,7 @@
 ## 12. Figma projection
 - Набор `Top bar`, вариантов 4 из 4; оси: Platform, Level.
 - Борда: «Top bar — борда · шаблон v3», разделов 11.
-- Описание: 2112 знаков, разделы: Status: Level: Под ней — Platform: Правила: Поиск: Level (20. Когда использовать: A11y: Beta (21. Когда нет: Mobile web:
+- Описание: 2229 знаков, разделы: Status: Level: Под ней — Platform: Правила: Поиск: Level (20. Когда использовать: Когда нет: A11y: Beta (21. Mobile web:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TopBar`), Vue `packages/vue/src/DsTopBar.vue`, CSS `claude-ds/components/TopBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

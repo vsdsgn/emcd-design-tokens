@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Сводка воркеров по статусам: три плитки Stat card Align=Center — Отключённые · Нестабильные · Активные; плитка ведёт в «Воркеры» с фильтром.
-- Когда использовать: дашборд майнинга: сколько воркеров в каждом статусе.
-- Когда нет: App — List item × 3 с Badge Content=Number; доли статусов — Progress + Legend item; одна метрика — Stat card.
+- Когда использовать: дашборд основного майнинга на Web: плитки воркеров по статусам с переходом к списку «Все воркеры» (Layout=Column, колонка справа от графика; patterns §3.4, §7.3).
+- Когда нет: Compact (App и мобильный веб) — строки List item со Status и числом (patterns §7.3, §0 п. 7); Layout=Row — не применять, пока не решено (OPEN-QUESTIONS п. 6, E-203); обзор парка с долями статусов — Fleet summary (Status bar внутри); одна метрика — Stat card.
 - Правило выбора варианта:
   - Layout: Column — Web, колонка справа от графика, плитки делят высоту, ниже ссылка «Все воркеры»; Row — три равные плитки в ряд + «Все воркеры». На Compact сводка воркеров — строки Status + число и Button «Все воркеры» (patterns §0 п.7, §7.3, решение 03.12; Row — до решения Стефана, E-203).
   - Порядок фиксирован, проблемы первыми: Danger (Отключённые) → Warning (Нестабильные) → Neutral (Активные).
@@ -85,7 +85,7 @@
 ## 12. Figma projection
 - Набор `Status summary`, вариантов 2 из 2; оси: Layout.
 - Борда: «Status summary — борда · шаблон v3», разделов 11.
-- Описание: 1073 знаков, разделы: Status: Level: Layout: Правила: Когда нет: Поиск: Когда использовать: A11y: Beta (20.
+- Описание: 1277 знаков, разделы: Status: Level: Layout: Правила: Когда использовать: Когда нет: Поиск: A11y: Beta (20.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatusSummary`), Vue `packages/vue/src/DsStatusSummary.vue`, CSS `claude-ds/components/StatusSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

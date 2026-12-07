@@ -3,7 +3,7 @@ DS Web,baseTextComp / text | description | text with description,перенес�
 DS Web,Cursor,перенесён,Cursor,"1:1 из legacy (01.12) — Cursor, draft","07.12: есть в Components (draft), только макеты Web"
 DS Web,baseAccordion --1.5,перенесён,Accordion,собран заново · вид сверен 01.12,
 DS Web,base avatar / single | group line | with small avatar,перенесён,Avatar / Avatar group,собран заново · вид сверен 01.12,
-DS Web,base coinstack / *,слит,Avatar Type=Coin / Avatar group,слит в DS 2.0,pair vertical — проверить
+DS Web,base coinstack / *,проверить,Avatar Type=Coin / Avatar group,слит в DS 2.0,"Avatar Type=Coin / Avatar group покрывают ряд монет; pair vertical (пара монет столбиком) — в Avatar group нет: решить вариант или «не нужен» (07.12, E-303)"
 DS Web,base overlay,слит,токен surface/overlay,слит в DS 2.0,
 DS Web,base badge / * | counter | status,перенесён,Badge / Status,1:1 из legacy (01.12) (Badge 01.12),
 DS Web,base slider,перенесён,Slider,1:1 из legacy (01.12),
@@ -54,8 +54,10 @@ DS App,empty state,перенесён,Empty state,собран заново · �
 DS App,informer,перенесён,Toast Layout=Informer,собран заново · вид сверен 01.12,
 DS App,List,перенесён,_List row / List item,собран заново · вид сверен 01.12,
 DS App,Icons (44 ic_*),частично,Icons,собран заново · вид сверен 01.12 · иконки по правилам DS,см. страницу «⚑ Кандидаты из старой DS» в Icons
-DS App,input / text line | password | single select | coin selector | coins merge,перенесён,Input / Password field / Select,собран заново · вид сверен 01.12,coins merge — проверить
-DS App,input amount | summ | input amount action,перенесён,Input amount,собран заново · вид сверен 01.12,summ / action — проверить
+DS App,input / text line | password | single select | coin selector,перенесён,Input / Password field / Select,собран заново · вид сверен 01.12,07.12 (E-303): coins merge вынесен отдельной строкой
+DS App,input / coins merge,проверить,—,собран заново · вид сверен 01.12,"не сверено с Select / Input (07.12, E-303)"
+DS App,input amount,перенесён,Input amount,собран заново · вид сверен 01.12,07.12 (E-303): summ и input amount action вынесены отдельной строкой
+DS App,input amount · summ | input amount action,проверить,—,собран заново · вид сверен 01.12,"не сверено с Input amount (сумма, «Макс» / действие в поле) (07.12, E-303)"
 DS App,menu,перенесён,Menu,собран заново · вид сверен 01.12,
 DS App,modal,перенесён,Modal,собран заново · вид сверен 01.12,
 DS App,Progress,перенесён,Progress,собран заново · вид сверен 01.12,
@@ -67,7 +69,10 @@ DS App,Onboarding tooltip | tooltip | tooltip tour,перенесён,Tooltip / 
 DS App,txn-card-history,перенесён,Transaction,1:1 из legacy (01.12),
 DS App,tabbar | --2.0-- tabbar,частично,Tab bar / Tab bar item,1:1 реплика legacy (30.11),"кандидат: Tab bar 2.0 — центральная кнопка-логотип,  активная иконка Expressive (залитая,  акцент)"
 DS App,ic_tabbar_stage 1 (Home | Workers | Income | Wallet | P2P),кандидат,—,1:1 реплика legacy (30.11),иконки Expressive для таб-бара (Active yes/no)
-DS App,navigation bar | notification | counter | tabs | logo-app-emcd,перенесён,Top bar,собран заново · вид сверен 01.12,logo-app-emcd — вместе с логотипом
+DS App,navigation bar | logo-app-emcd,перенесён,Top bar,собран заново · вид сверен 01.12,logo-app-emcd — вместе с логотипом; 07.12 (E-303): строка разделена
+DS App,counter,слит,Badge,слит в DS 2.0,"Badge Content=Number (бывший Counter) (07.12, E-303)"
+DS App,tabs,перенесён,Tabs,собран заново · вид сверен 01.12,07.12 (E-303): отдельной строкой
+DS App,notification,проверить,—,собран заново · вид сверен 01.12,"не сверено: Notification (центр уведомлений) или Toast Layout=Informer (07.12, E-303)"
 DS App,baseList / sum,перенесён,_List row Content=Big value,собран заново · вид сверен 01.12,
 DS App,Success screen | status screen | sum list item,перенесён,Status screen · Fullscreen / Status screen · Fullscreen · Details / Key-value row,1:1 из legacy (01.12) — Status screen · Fullscreen (3) / · Details (4); sum list item = Key-value row,"07.12: есть в Components (draft); когда / когда нет — patterns §0 п. 9, §1.7"
 Icons + symbols,~86 ic-* (интерфейс),кандидат,—,не перенесён (кандидаты в Icons),страница «⚑ Кандидаты из старой DS · выбери» в Icons

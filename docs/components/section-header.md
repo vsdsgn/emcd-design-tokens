@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Section header`, вариантов 3 из 3; оси: Size.
 - Борда: «Section header — борда · шаблон v3», разделов 11.
-- Описание: 1304 знаков, разделы: Status: Level: Size: Когда нет: Правила: A11y: Поиск: Когда использовать: Beta (20.
+- Описание: 1403 знаков, разделы: Status: Level: Size: Когда использовать: Когда нет: Правила: A11y: Поиск: Beta (20.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`SectionHeader`), Vue `packages/vue/src/DsSectionHeader.vue`, CSS `claude-ds/components/SectionHeader/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

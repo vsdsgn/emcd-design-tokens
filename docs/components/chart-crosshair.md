@@ -62,7 +62,7 @@
 ## 12. Figma projection
 - Набор `Chart crosshair`, вариантов 2 из 2; оси: Target.
 - Борда: «Chart crosshair — борда · шаблон v3», разделов 12.
-- Описание: 753 знаков, разделы: Status: Level: Перекрестие под курсором: Когда использовать: Правила: A11y: Legacy:
+- Описание: 753 знаков, разделы: Status: Level: Перекрестие под курсором: Когда использовать: Когда нет: Правила: A11y: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartCrosshair`), Vue `packages/vue/src/DsChartCrosshair.vue`, CSS `claude-ds/components/ChartCrosshair/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

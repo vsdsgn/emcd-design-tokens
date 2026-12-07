@@ -11,7 +11,7 @@
 ## 2. Intent
 - Строка операции в истории — только Compact (App, mobile web): начисление и выплата майнинга, операция кошелька. Нажимается целиком — открывает детали в Sheet.
 - Когда использовать: история начислений, выплат и операций кошелька списком в App и mobile web.
-- Когда нет: Web — Table row (Amount в слоте Table cell; раскрытие строки на месте в Web App — расхождение §0 п.8); детали операции — Sheet из Key-value row по нажатию на строку, не раскрытие.
+- Когда нет: Web — Table row (сумма текстом в Table cell, §0.4; раскрытие строки на месте в Web App — расхождение §0 п.8); детали операции — Sheet из Key-value row по нажатию на строку, не раскрытие.
 - Правило выбора варианта:
   - Content (03.12): Accrual — начисление майнинга: тип («PPLNS начисление») / дата · «+сумма тикер» / «≈ $»; Payout — выплата: получатель («Кошелек EMCD», «На Coinhold») / дата · сумма без знака / Link S «В Explorer ↗»; Wallet — операция кошелька: тип / дата · сумма со знаком / Status (оси Type × Status × Layout).
   - Icon (03.12): Show leading вложенного `_List row` — у Accrual и Payout выкл. по умолчанию (монета Avatar Coin L 40, как в App); у Wallet — плашка типа.
@@ -99,7 +99,7 @@
 ## 12. Figma projection
 - Набор `Transaction`, вариантов 78 из 216; оси: Content, Type, Status, State, Layout.
 - Борда: «Transaction — борда · шаблон v3», разделов 12.
-- Описание: 1809 знаков, разделы: Status: Level: Content (03. Icon: Когда использовать: Когда нет: State: A11y: Правила: Layout (01.
+- Описание: 1848 знаков, разделы: Status: Level: Content (03. Icon: Когда использовать: Когда нет: State: A11y: Правила: Layout (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Transaction`), Vue `packages/vue/src/DsTransaction.vue`, CSS `claude-ds/components/Transaction/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

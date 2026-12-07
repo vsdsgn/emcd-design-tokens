@@ -6,7 +6,7 @@
 
 **Когда какой:** M — label/lg 16 Medium: секция карточки («Переводить на Coinhold», «Типы уведомлений»); S — label/md 14 Medium: подсекция («Сколько переводить?», «Прогноз доходности»). Caption — одна строка body/sm `text-secondary`. Trailing — один контрол секции: Toggle, Button Text, Badge, Select compact.
 
-**Когда нет:** заголовок страницы — Page header; шапка виджета — Card / Chart card; подпись поля — Label поля.
+**Когда нет:** Заголовок страницы — Page header (L — на шаг ниже: heading/lg при heading/xl у страницы); шапка виджета — Card / Chart card; подпись поля — Label поля.
 
 **Правила:** между текстом и Trailing — `space-16`, Trailing по центру по высоте; внутри Trailing — `space-12`. Своих отступов сверху / снизу нет — ставит родитель (зазор карточки).
 

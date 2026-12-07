@@ -108,7 +108,7 @@
 ## 12. Figma projection
 - Набор `Chart plot`, вариантов 28 из 40; оси: Type, State.
 - Борда: «Chart plot — борда · шаблон v3», разделов 12.
-- Описание: 2025 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Правила: A11y: Матрица: Range bars (30.
+- Описание: 2032 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Когда нет: Правила: A11y: Матрица: Range bars (30.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartPlot`), Vue `packages/vue/src/DsChartPlot.vue`, CSS `claude-ds/components/ChartPlot/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

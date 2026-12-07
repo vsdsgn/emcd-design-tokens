@@ -10,7 +10,7 @@
 ## 2. Intent
 - Линейный прогресс: доля выполненного, когда длительность или объём известны (лимит вывода, заполненность, шаг загрузки файла, срок до выплаты).
 - Когда использовать: известно «сколько из скольких».
-- Когда нет: неизвестная длительность в кнопке или небольшом блоке — Progress circle Mode=Indeterminate (линия во всю ширину блока — Mode=Indeterminate); загрузка контента — Skeleton; шаги мастера — Stepper; мало места или прогресс — главное на карточке — Progress circle.
+- Когда нет: неизвестная длительность в кнопке или небольшом блоке — Progress circle Mode=Indeterminate (линия во всю ширину блока — Mode=Indeterminate); загрузка контента — Skeleton; шаги мастера — ряд Step; мало места или прогресс — главное на карточке — Progress circle.
 - Правило выбора варианта:
   - Size: S (дорожка 4) — внутри строк и карточек; M (дорожка 8) — отдельный блок.
   - Tone: Accent — нейтральный прогресс; Success — цель достигнута; Warning — близко к лимиту (≥ 80 %); Danger — лимит превышен.
@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Progress`, вариантов 10 из 16; оси: Size, Tone, Mode.
 - Борда: «Progress — борда · шаблон v3», разделов 11.
-- Описание: 1054 знаков, разделы: Status: Level: Progress: Когда использовать: Правила: A11y: Поиск: Legacy: Motion:
+- Описание: 1197 знаков, разделы: Status: Level: Progress: Когда использовать: Когда нет: Правила: A11y: Поиск: Legacy: Motion:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Progress`), Vue `packages/vue/src/DsProgress.vue`, CSS `claude-ds/components/Progress/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

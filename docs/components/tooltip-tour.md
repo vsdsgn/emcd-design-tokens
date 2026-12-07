@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Tooltip tour`, вариантов 4 из 4; оси: Placement, Tone.
 - Борда: «Tooltip tour — борда · шаблон v3», разделов 11.
-- Описание: 1452 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Title — Слой (z-index):
+- Описание: 1452 знаков, разделы: Status: Level: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Title — Слой (z-index):
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TooltipTour`), Vue `packages/vue/src/DsTooltipTour.vue`, CSS `claude-ds/components/TooltipTour/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

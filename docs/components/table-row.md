@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Table row`, вариантов 12 из 12; оси: Density, Selected, State.
 - Борда: «Table row — борда · шаблон v3», разделов 12.
-- Описание: 1721 знаков, разделы: Status: Level: Строка таблицы: Density: State: Колонки: A11y: Часть Table. Поиск: Legacy: Когда использовать: Правила:
+- Описание: 1721 знаков, разделы: Status: Level: Строка таблицы: Density: State: Колонки: A11y: Часть Table. Поиск: Legacy: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableRow`), Vue `packages/vue/src/DsTableRow.vue`, CSS `claude-ds/components/TableRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -84,7 +84,7 @@
 ## 12. Figma projection
 - Набор `Chart metric`, вариантов 5 из 8; оси: Tone, State.
 - Борда: «Chart metric — борда · шаблон v3», разделов 11.
-- Описание: 1114 знаков, разделы: Status: Level: Показатель: Когда использовать: Правила: A11y: Подпись и единица —
+- Описание: 1114 знаков, разделы: Status: Level: Показатель: Когда использовать: Когда нет: Правила: A11y: Подпись и единица —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartMetric`), Vue `packages/vue/src/DsChartMetric.vue`, CSS `claude-ds/components/ChartMetric/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

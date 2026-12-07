@@ -93,7 +93,7 @@
 ## 12. Figma projection
 - Набор `Stat strip`, вариантов 3 из 3; оси: Layout.
 - Борда: «Stat strip — борда · шаблон v3», разделов 10.
-- Описание: 2647 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет:
+- Описание: 2661 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatStrip`), Vue `packages/vue/src/DsStatStrip.vue`, CSS `claude-ds/components/StatStrip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

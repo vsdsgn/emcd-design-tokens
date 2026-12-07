@@ -83,7 +83,7 @@
 ## 12. Figma projection
 - Набор `Key-value row`, вариантов 12 из 12; оси: Emphasis, Leader, State.
 - Борда: «Key-value row — борда · шаблон v3», разделов 11.
-- Описание: 1013 знаков, разделы: Status: Level: Строка «название — Default — A11y: Когда использовать: Правила: Длинный текст: Legacy:
+- Описание: 1158 знаков, разделы: Status: Level: Строка «название — Default — A11y: Когда использовать: Когда нет: Правила: Длинный текст: Legacy: Min-width 120 —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`KeyValueRow`), Vue `packages/vue/src/DsKeyValueRow.vue`, CSS `claude-ds/components/KeyValueRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

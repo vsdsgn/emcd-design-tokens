@@ -1,6 +1,6 @@
 # DS 2.0 — передача контекста (handoff)
 
-Документ для нового чата / нового исполнителя. Обновлено: 2026-12-05.
+Документ для нового чата / нового исполнителя. Обновлено: 2026-12-07.
 
 ## Где работать (решение Стефана 2026-10-17)
 
@@ -52,6 +52,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 Репо — источник правды по состоянию; чат может обрываться. После каждого заметного шага: обновить этот файл / OPEN-QUESTIONS, `npm run all`, commit, push.
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
+
+## 07.12 — правки проверки C, круг 1 (E-279…E-304, найдено E-305…E-314)
+- Пакет в Figma начат 2026-12-07 12:44 UTC (точка отката — Version history). Источник «Когда» — контракт; описания (110) и борды 01 (103) переписаны из контрактов, сверка `when-check` в `contracts:check`. Пороги выбора, Sidebar / Nav item / Tab bar на мобильном вебе, Status summary, Period grid, Status screen · Fullscreen — по одному способу.
+- Флоу: App — Kind=Flow (Button L), мобильный веб — Kind=Mobile web · Inner; 2FA — Modal SM (Web) / Sheet (Compact). «📖 Как собрать экран»: Chart card с периодом, Compact в шаге 2, ✓ / ✗ «Всё умещается», Sheet / Suggest / Modal с реальными текстами.
+- Манифест: лёгкая дельта (`manifest-desc`), раздел `layouts`; дерево §7.2 из осей Figma, конструкции §3 §6 §7 из levels.md. Legacy: осталось 10 (4 — «проверить»).
+- Ждёт Стефана: Publish Components, OPEN-QUESTIONS «07.12 — правки проверки C». Открыто: E-312, E-314.
 
 ## 07.12 — P5 «Правила» (E-265…E-278)
 - Figma Components: «Когда использовать / Когда нет» — lint-lite noUsage / noWhenNot = 0; 111 бордов v3 с разделом 01 (8 draft-бордов дополнены); «Когда нет» сверены с levels / patterns (Alert / Popover / Stepper / группы, период — Chip у графика и Segmented у страницы, Tab bar только App, Sheet = контракт 04.12). Новая страница «📖 Как собрать экран» (после «📖 Как устроено»): 7 правил + шаги 0–5 на экземплярах библиотеки; layout-audit 0. Правки описаний **ждут Publish**.

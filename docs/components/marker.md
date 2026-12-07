@@ -67,7 +67,7 @@
 ## 12. Figma projection
 - Набор `Marker`, вариантов 49 из 117; оси: Shape, Color, Size.
 - Борда: «Marker — борда · шаблон v3», разделов 12.
-- Описание: 957 знаков, разделы: Status: Level: Метка — Серия 1 — Когда использовать: Shape=Bar (01.
+- Описание: 1041 знаков, разделы: Status: Level: Метка — Серия 1 — Когда использовать: Когда нет: Shape=Bar (01.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

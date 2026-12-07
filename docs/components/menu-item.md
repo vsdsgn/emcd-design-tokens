@@ -78,7 +78,7 @@
 ## 12. Figma projection
 - Набор `Menu item`, вариантов 16 из 16; оси: Size, Tone, State.
 - Борда: «Menu item — борда · шаблон v3», разделов 12.
-- Описание: 1622 знаков, разделы: Status: Level: Пункт меню. • Leading — • Trailing — • M — • Show selection — • Tone = Danger — A11y: Кольцо фокуса: Когда использовать: Правила:
+- Описание: 1581 знаков, разделы: Status: Level: Пункт меню. • Leading — • Trailing — • M — • Show selection — • Tone = Danger — A11y: Кольцо фокуса: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`MenuItem`), Vue `packages/vue/src/DsMenuItem.vue`, CSS `claude-ds/components/MenuItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -74,7 +74,7 @@
 ## 12. Figma projection
 - Компонент `Table summary bar`; оси: нет.
 - Борда: «Table summary bar — борда · шаблон v3», разделов 10.
-- Описание: 798 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
+- Описание: 828 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableSummaryBar`), Vue `packages/vue/src/DsTableSummaryBar.vue`, CSS `claude-ds/components/TableSummaryBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -61,7 +61,7 @@
 ## 12. Figma projection
 - Набор `Step progress`, вариантов 25 из 35; оси: Count, Step.
 - Борда: «Step progress — борда · шаблон v3», разделов 11.
-- Описание: 558 знаков, разделы: Status: Level: Когда использовать: A11y: Правила: Матрица:
+- Описание: 629 знаков, разделы: Status: Level: Когда использовать: Когда нет: A11y: Правила: Матрица:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

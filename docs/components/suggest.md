@@ -99,7 +99,7 @@
 ## 12. Figma projection
 - Набор `Suggest`, вариантов 10 из 10; оси: Layout, Tone.
 - Борда: «Suggest — борда · шаблон v3», разделов 11.
-- Описание: 2704 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Card — Кнопки (26. Перенос 1: Strip (04.
+- Описание: 2662 знаков, разделы: Status: Level: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Card — Кнопки (26. Перенос 1: Strip (04.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Suggest`), Vue `packages/vue/src/DsSuggest.vue`, CSS `claude-ds/components/Suggest/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

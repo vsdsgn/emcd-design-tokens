@@ -9,8 +9,8 @@
 
 ## 2. Intent
 - Поле выбора одного значения из списка (сеть вывода, кошелёк, монета, валюта). Поле как у Input (размеры, лейбл, helper, ошибка), справа шеврон; по нажатию открывает Menu (на Compact — Sheet).
-- Когда использовать: 5+ вариантов или длинные названия вариантов.
-- Когда нет: 2–4 варианта — Segmented / Radio; ввод с подсказками — Input + Menu (combobox); множественный выбор — Multiselect.
+- Когда использовать: один выбор из 5–15 вариантов без поиска или варианты с длинными названиями.
+- Когда нет: 2–4 варианта — Radio (поле формы) / Segmented (режим в карточке); больше 15 вариантов, категории или поиск — Dropdown panel; ввод с подсказками — Input + Menu (combobox); множественный выбор — Multiselect.
 - Правило выбора варианта:
   - Шеврон (19.11): справа в слоте Trailing — `icon/chevron-down` (в Open — `chevron-up`), `icon/secondary` (Disabled — `icon/disabled`); единица «USDT» из базы поля в Select не ставится; подсказка по умолчанию выключена (в Error — текст ошибки)
   - Size: M | L = размер соседних полей формы (тот же Size, что у Input рядом); XL снят 2026-11-17.
@@ -85,7 +85,7 @@
 ## 12. Figma projection
 - Набор `Select`, вариантов 32 из 32; оси: Size, Label position, State.
 - Борда: «Select — борда · шаблон v3», разделов 12.
-- Описание: 1392 знаков, разделы: Status: Level: Select: Когда использовать: Правила: Состояния: A11y: Поиск: Legacy:
+- Описание: 1518 знаков, разделы: Status: Level: Select: Когда использовать: Когда нет: Правила: Состояния: A11y: Поиск: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Select`), Vue `packages/vue/src/DsSelect.vue`, CSS `claude-ds/components/Select/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

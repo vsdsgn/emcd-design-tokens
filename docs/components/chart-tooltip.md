@@ -91,7 +91,7 @@
 ## 12. Figma projection
 - Набор `Chart tooltip`, вариантов 4 из 4; оси: Rows.
 - Борда: «Chart tooltip — борда · шаблон v3», разделов 12.
-- Описание: 1107 знаков, разделы: Status: Level: Тултип точки графика: Когда использовать: Правила: A11y: 01.
+- Описание: 1107 знаков, разделы: Status: Level: Тултип точки графика: Когда использовать: Когда нет: Правила: A11y: 01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartTooltip`), Vue `packages/vue/src/DsChartTooltip.vue`, CSS `claude-ds/components/ChartTooltip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

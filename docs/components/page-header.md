@@ -100,7 +100,7 @@
 ## 12. Figma projection
 - Набор `Page header`, вариантов 4 из 4; оси: Size, Content.
 - Борда: «Page header — борда · шаблон v3», разделов 11.
-- Описание: 1235 знаков, разделы: Status: Level: Шапка страницы: Size: Правила: A11y: Когда использовать: Поиск: Legacy: Compact (01.
+- Описание: 1376 знаков, разделы: Status: Level: Шапка страницы: Size: Правила: A11y: Когда использовать: Когда нет: Поиск: Legacy: Compact (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PageHeader`), Vue `packages/vue/src/DsPageHeader.vue`, CSS `claude-ds/components/PageHeader/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -79,7 +79,7 @@
 ## 12. Figma projection
 - Набор `Pagination item`, вариантов 14 из 16; оси: Size, Selected, State.
 - Борда: «Pagination item — борда · шаблон v3», разделов 12.
-- Описание: 890 знаков, разделы: Status: Level: A11y: Когда использовать: Правила: Матрица: Legacy:
+- Описание: 825 знаков, разделы: Status: Level: A11y: Когда использовать: Когда нет: Правила: Матрица: Legacy:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

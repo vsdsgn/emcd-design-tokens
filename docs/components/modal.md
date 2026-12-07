@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Модальное окно (диалог): короткое действие или подтверждение, прерывающее поток. Шапка, слот Body, кнопки в слоте Footer slot; под окном — затемнение `surface/overlay`.
-- Когда использовать: удалить, подтвердить вывод, 2FA, выбор из нескольких вариантов.
-- Когда нет: детали объекта или длинная форма — Side panel / Sheet; сообщение без решения — Toast / Alert; на Compact — Sheet.
+- Когда использовать: Web: подтверждение — Size=SM (удалить, 2FA при выводе); форма, выгрузка, правка настройки — MD 560 (patterns §6.3); выбор из нескольких вариантов; короткое сообщение с решением — Header=Illustration.
+- Когда нет: детали объекта с разделами — отдельная страница, быстрый просмотр — Side panel; сообщение без решения — Toast / Suggest; результат операции с деньгами — Status screen; Compact — Sheet (подтверждение, 2FA, выбор) или экран флоу (App — Kind=Flow, мобильный веб — Kind=Mobile web · Inner).
 - Правило выбора варианта:
   - Header: Title — заголовок-действие (по умолчанию); Coin — действие с монетой (монета 32 + название + строка «тикер · сеть», legacy coin / coin select); Illustration — короткое сообщение с решением: онбординг, предложение, результат шага (иллюстрация из библиотеки Illustrations в слоте Illustration, заголовок и описание по центру, Footer=Stacked; legacy «Небольшое обучение», patterns §6.3); Empty — только крестик, когда заголовок есть в Body. Подтверждение (Size SM) — Title, без иллюстрации.
   - Тексты шапки: Title — у Title, Coin, Illustration (у Empty нет); Header description — On / Off строки под заголовком у Coin («тикер · сеть») и Illustration (Description — текст описания, до 3 строк); у Title и Empty описания нет — пояснение в Body.
@@ -118,7 +118,7 @@
 ## 12. Figma projection
 - Набор `Modal`, вариантов 48 из 48; оси: Size, Header, Footer.
 - Борда: «Modal — борда · шаблон v3», разделов 11.
-- Описание: 3677 знаков, разделы: Status: Level: Когда использовать: Header: Footer: Body и Footer — Когда нет: A11y: Поиск: Legacy: Motion: Тень:
+- Описание: 3936 знаков, разделы: Status: Level: Когда использовать: Когда нет: Header: Footer: Body и Footer — A11y: Поиск: Legacy: Motion: Тень:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Modal`), Vue `packages/vue/src/DsModal.vue`, CSS `claude-ds/components/Modal/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

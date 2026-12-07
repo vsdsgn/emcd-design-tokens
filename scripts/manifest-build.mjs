@@ -55,5 +55,7 @@ const summary = {
 const basesFile = path.join(dir, 'bases.json');
 const bases = fs.existsSync(basesFile) ? JSON.parse(fs.readFileSync(basesFile, 'utf8')).map(p => ({ page: p.page.replace(/^\P{L}+/u, ''), pageId: p.id, sets: p.sets })) : [];
 summary.baseSets = bases.reduce((n, p) => n + p.sets.length, 0);
-fs.writeFileSync('docs/ds-manifest.json', JSON.stringify({ generated: date, source: 'Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)', summary, pages: list, bases }, null, 1) + '\n');
+// Каркасы (layouts) снимает scripts/figma/manifest-desc.plugin.js (ARGS.layouts) → scripts/manifest-desc-delta.mjs; полная пересборка их не теряет (E-296, 07.12).
+const prev = fs.existsSync('docs/ds-manifest.json') ? JSON.parse(fs.readFileSync('docs/ds-manifest.json', 'utf8')) : {};
+fs.writeFileSync('docs/ds-manifest.json', JSON.stringify({ generated: date, source: 'Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)', summary, pages: list, bases, layouts: prev.layouts || [] }, null, 1) + '\n');
 console.log(JSON.stringify(summary, null, 1));

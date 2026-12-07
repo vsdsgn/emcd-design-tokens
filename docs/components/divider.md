@@ -73,7 +73,7 @@
 ## 12. Figma projection
 - Набор `Divider`, вариантов 6 из 8; оси: Orientation, Label, Style.
 - Борда: «Divider — борда · шаблон v3», разделов 12.
-- Описание: 1060 знаков, разделы: Status: Level: Разделитель: Когда использовать: Правила: A11y: Матрица:
+- Описание: 1060 знаков, разделы: Status: Level: Разделитель: Когда использовать: Когда нет: Правила: A11y: Матрица:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Divider`), Vue `packages/vue/src/DsDivider.vue`, CSS `claude-ds/components/Divider/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

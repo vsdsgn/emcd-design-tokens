@@ -6,7 +6,7 @@
 
 **Числа:** подпись Label/MD `text-tertiary`, значение и единица Heading/LG (07.12, E-140: 24 на Web, как legacy Мониторинг; Heading/XL на Large давал 32 и «24.14 TH/s» не умещалось в ячейку 156), зазор 8; три в ряд на равной ширине, зазор 16. Карточка `surface-level-1` + `border-subtle`, `radius-md`, поля 20, зазор 40.
 
-**Когда нет:** числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса крупными плитками с переходом — Status summary.
+**Когда нет:** Числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Stat card Tone / Status summary.
 
 **Код:** React `FleetSummary` (`type` = statuses | capacity | hashrate, `title` (03.12, только добавлено), `metrics: [{ label, value, unit }]`, `caption` + `segments` — как у StatusBar, `capacity: { caption, used, total, usedLabel, restLabel, usedInfo, restInfo }`), Vue `DsFleetSummary`.
 

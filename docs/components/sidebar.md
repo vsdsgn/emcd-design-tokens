@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Сайдбар: основная навигация Web на Expanded и шире. Плавающая панель L1 на `bg/base` с отступом 12 (как в продуктах).
-- Когда использовать: основная навигация Web App, Monitoring, WL на Large+; на Medium — свёрнутая рейка.
-- Когда нет: Compact — Tab bar + меню «Ещё» / меню профиля; подразделы экрана — Tabs.
+- Когда использовать: основная навигация Web (Web App, Monitoring, WL): Expanded и шире — Collapsed=Off, Medium — рейка Collapsed=On; мобильный веб — Layout=Fullscreen по бургеру из Top bar (Layout / Compact Kind=Mobile web · Menu, patterns §1.2).
+- Когда нет: App — Tab bar; подразделы экрана — Tabs; Tab bar на мобильном вебе нет (patterns §1.2).
 - Правило выбора варианта:
   - Collapsed: Off (240) — Large+ по умолчанию; On (72) — Medium или по кнопке «свернуть», подписи пунктов — в Tooltip.
   - Все Nav item в сайдбаре — в одном значении Collapsed с корнем; Selected — ровно один пункт.
@@ -127,7 +127,7 @@
 ## 12. Figma projection
 - Набор `Sidebar`, вариантов 4 из 6; оси: Collapsed, Layout.
 - Борда: «Sidebar — борда · шаблон v3», разделов 11.
-- Описание: 2421 знаков, разделы: Status: Level: Сайдбар: Слоты: Правила: A11y: Когда использовать: Expressive: Поиск: Legacy: Expressive (привязано): Шапка и низ (17.
+- Описание: 2699 знаков, разделы: Status: Level: Сайдбар: Слоты: Правила: A11y: Когда использовать: Когда нет: Expressive: Поиск: Legacy: Expressive (привязано):
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Sidebar`), Vue `packages/vue/src/DsSidebar.vue`, CSS `claude-ds/components/Sidebar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

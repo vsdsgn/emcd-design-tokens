@@ -81,7 +81,7 @@
 ## 12. Figma projection
 - Набор `Code cell`, вариантов 12 из 12; оси: Size, State.
 - Борда: «Code cell — борда · шаблон v3», разделов 12.
-- Описание: 838 знаков, разделы: Status: Level: Ячейка кода (одна цифра). Только внутри Code input. Когда использовать: Правила: A11y: Legacy:
+- Описание: 838 знаков, разделы: Status: Level: Ячейка кода (одна цифра). Только внутри Code input. Когда использовать: Когда нет: Правила: A11y: Legacy:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

@@ -88,7 +88,7 @@
 ## 12. Figma projection
 - Набор `Tab bar item`, вариантов 6 из 8; оси: Selected, State, Type.
 - Борда: «Tab bar item — борда · шаблон v3», разделов 12.
-- Описание: 1399 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Хаптик: Поиск: Legacy: Disabled не используется: Type (19.
+- Описание: 1524 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Когда нет: Хаптик: Поиск: Legacy: Disabled не используется: Type (19.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TabBarItem`), Vue `packages/vue/src/DsTabBarItem.vue`, CSS `claude-ds/components/TabBarItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

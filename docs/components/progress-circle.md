@@ -79,7 +79,7 @@
 ## 12. Figma projection
 - Набор `Progress circle`, вариантов 16 из 90; оси: Mode, Size, Progress.
 - Борда: «Progress circle — борда · шаблон v3», разделов 12.
-- Описание: 1382 знаков, разделы: Status: Level: Mode: Круговой прогресс: XS 16 · S 20 · M 24 — A11y: Поиск: Legacy: Motion: Когда использовать: Правила:
+- Описание: 1339 знаков, разделы: Status: Level: Mode: Круговой прогресс: XS 16 · S 20 · M 24 — A11y: Поиск: Legacy: Motion: Когда использовать: Когда нет: Правила:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

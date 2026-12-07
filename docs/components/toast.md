@@ -104,7 +104,7 @@
 ## 12. Figma projection
 - Набор `Toast`, вариантов 15 из 15; оси: Layout, Tone.
 - Борда: «Toast — борда · шаблон v3», разделов 11.
-- Описание: 2561 знаков, разделы: Status: Level: Layout: Когда использовать: Правила: A11y: Legacy: Токены: Поверхность — Snack (26. Informer (26. Snack:
+- Описание: 2620 знаков, разделы: Status: Level: Layout: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Поверхность — Snack (26. Informer (26.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Toast`), Vue `packages/vue/src/DsToast.vue`, CSS `claude-ds/components/Toast/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

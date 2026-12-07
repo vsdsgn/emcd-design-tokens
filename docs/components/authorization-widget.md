@@ -117,7 +117,7 @@
 ## 12. Figma projection
 - Набор `Authorization widget`, вариантов 36 из 168; оси: Container, Step, Switch, State.
 - Борда: «Authorization widget — борда · шаблон v3», разделов 11.
-- Описание: 3517 знаков, разделы: Status: Level: Источник (03. Container: Step: State: Свойства: Когда использовать: Когда нет: Состав (03. Правила: A11y:
+- Описание: 3509 знаков, разделы: Status: Level: Источник (03. Container: Step: State: Свойства: Когда использовать: Когда нет: Состав (03. Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`AuthorizationWidget`), Vue `packages/vue/src/DsAuthorizationWidget.vue`, CSS `claude-ds/components/AuthorizationWidget/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

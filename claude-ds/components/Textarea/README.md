@@ -4,7 +4,7 @@
 
 **Оси (как в Figma «🟡 Textarea»):** Size — M · L (XL снят 17.11); State — Default · Hover · Focus · Error · Disabled · Read-only · Loading · Skeleton. Подпись — только Above. Свойства: Label, Value, Helper, Counter.
 
-**Когда нет:** одна строка — Input.
+**Когда нет:** Одна строка — Input; выбор — Select.
 
 **Правила:** высота от 96 px (3 строки), растёт по содержимому до 8 строк, дальше прокрутка; ручного изменения размера нет. Counter — лимит символов, прижат к концу; Helper переносится (с `emcd-fit` — до 2 строк «…», по умолчанию в следующем major). Ширина 160–480 px.
 

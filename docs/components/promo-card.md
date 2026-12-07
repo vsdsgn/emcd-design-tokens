@@ -105,7 +105,7 @@
 ## 12. Figma projection
 - Набор `Promo card`, вариантов 12 из 12; оси: Size, Tone, Align.
 - Борда: «Promo card — борда · шаблон v3», разделов 12.
-- Описание: 1508 знаков, разделы: Status: Level: Промо-карточка: Когда использовать: Правила: A11y: Legacy: Токены: Действие —
+- Описание: 1508 знаков, разделы: Status: Level: Промо-карточка: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Действие —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PromoCard`), Vue `packages/vue/src/DsPromoCard.vue`, CSS `claude-ds/components/PromoCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

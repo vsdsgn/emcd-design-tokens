@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Группа выбора: подпись группы, варианты (Checkbox, Radio или Toggle), под ними подсказка или ошибка. 22.11: Checkbox group, Radio group и Toggle group слиты.
-- Когда использовать: несколько независимых вариантов одной темы (фильтры, подписки, согласия).
-- Когда нет: больше 7 вариантов — Multiselect; варианты с пояснением — Radio card; 2–4 переключателя вида — Segmented.
+- Когда использовать: 2–7 независимых вариантов одной темы на виду (фильтры, подписки, согласия).
+- Когда нет: 8 и больше вариантов — Multiselect; варианты с пояснением — Radio card; режим или вид — Segmented.
 - Правило выбора варианта:
   - Type: Checkbox — несколько независимых вариантов; Radio — один из нескольких; Toggle — настройки, применяются сразу (только Vertical, без Error).
   - Show label = Off — только при заголовке группы снаружи (секция, карточка), связь `aria-labelledby` (решение 2026-11-15).
@@ -97,7 +97,7 @@
 ## 12. Figma projection
 - Набор `Selection group`, вариантов 28 из 36; оси: Type, Direction, Size, State.
 - Борда: «Selection group — борда · шаблон v3», разделов 11.
-- Описание: 1626 знаков, разделы: Status: Level: Type: Type=Checkbox: • Direction: • Error — • M: Когда использовать: Правила: A11y: Show label = Off —
+- Описание: 1607 знаков, разделы: Status: Level: Type: Type=Checkbox: • Direction: • Error — • M: Когда использовать: Когда нет: Правила: A11y: Show label = Off —
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

@@ -99,7 +99,7 @@
 ## 12. Figma projection
 - Набор `Slider`, вариантов 56 из 128; оси: Type, Steps, Labels, State, Size.
 - Борда: «Slider — борда · шаблон v3», разделов 12.
-- Описание: 1410 знаков, разделы: Status: Level: Слайдер: Движение: A11y: Когда использовать: Хаптик: Поиск: Legacy: 01. Size (01.
+- Описание: 1553 знаков, разделы: Status: Level: Слайдер: Движение: A11y: Когда использовать: Когда нет: Хаптик: Поиск: Legacy: 01. Size (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Slider`), Vue `packages/vue/src/DsSlider.vue`, CSS `claude-ds/components/Slider/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

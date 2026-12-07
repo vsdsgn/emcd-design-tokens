@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Ячейка сетки периода — 1:1 из legacy DS Web (01.12).
-- Когда использовать: выбор месяца / квартала / года и времени в Date range panel.
-- Когда нет: выбор дня — Calendar.
+- Когда использовать: только внутри Period grid · Desktop — одна ячейка (месяц, квартал, год).
+- Когда нет: отдельно в макете; на Compact — Period grid item · Mobile.
 - Правило выбора варианта:
   - Desktop — Web; Mobile — Compact (App и мобильный веб)
 
@@ -53,8 +53,8 @@
 
 ## 12. Figma projection
 - Набор `Period grid item · Desktop`, вариантов 6 из 6; оси: State.
-- Борда: «Period grid item · Desktop — борда · шаблон v3», разделов 8.
-- Описание: 287 знаков, разделы: Status: Level: Когда использовать:
+- Борда: «Period grid item · Desktop — борда · шаблон v3», разделов 9.
+- Описание: 336 знаков, разделы: Status: Level: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

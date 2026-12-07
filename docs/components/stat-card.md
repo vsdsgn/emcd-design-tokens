@@ -110,7 +110,7 @@
 ## 12. Figma projection
 - Набор `Stat card`, вариантов 20 из 32; оси: State, Tone, Align, Size.
 - Борда: «Stat card — борда · шаблон v3», разделов 12.
-- Описание: 2548 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Expressive: Поиск: Legacy: Motion: Expressive (привязано):
+- Описание: 2548 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Когда нет: Expressive: Поиск: Legacy: Motion:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatCard`), Vue `packages/vue/src/DsStatCard.vue`, CSS `claude-ds/components/StatCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

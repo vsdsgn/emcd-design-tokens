@@ -77,7 +77,7 @@
 ## 12. Figma projection
 - Набор `Sparkline`, вариантов 7 из 7; оси: Type.
 - Борда: «Sparkline — борда · шаблон v3», разделов 11.
-- Описание: 1043 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: A11y: Поиск: End point (28.
+- Описание: 1030 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: Когда нет: A11y: Поиск: End point (28.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Sparkline`), Vue `packages/vue/src/DsSparkline.vue`, CSS `claude-ds/components/Sparkline/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -84,7 +84,7 @@
 ## 12. Figma projection
 - Набор `Date range field`, вариантов 18 из 18; оси: Label position, State.
 - Борда: «Date range field — борда · шаблон v3», разделов 12.
-- Описание: 1200 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: Legacy: Токены: Read-only —
+- Описание: 1257 знаков, разделы: Status: Level: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Read-only —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`DateRangeField`), Vue `packages/vue/src/DsDateRangeField.vue`, CSS `claude-ds/components/DateRangeField/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

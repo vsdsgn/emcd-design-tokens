@@ -9,8 +9,8 @@
 
 ## 2. Intent
 - Пункт основной навигации в сайдбаре Web: иконка и подпись; в свёрнутом сайдбаре — только иконка.
-- Когда использовать: пункт основной навигации в сайдбаре (Web, Large+).
-- Когда нет: переключение внутри страницы — Tabs; в App и на Compact — Tab bar item.
+- Когда использовать: пункт основной навигации в Sidebar: Web (Expanded и шире; на Medium — рейка) и меню мобильного веба (Sidebar Layout=Fullscreen).
+- Когда нет: переключение внутри страницы — Tabs; App — Tab bar item (Tab bar только в App, patterns §1.2).
 - Правило выбора варианта:
   - Подпись — `type/label/lg` (16, 18.11, по продукту: иконка не крупнее подписи); иконка 24 (19.11, по экрану Figma: подпись с x 66 = поле 6 + иконка 24 + зазор 12). В коде и в наборе Figma — одна иконка 24 во всех состояниях и при Collapsed=On.
   - Collapsed: Off — развёрнутый сайдбар (иконка + подпись); On — свёрнутый (только иконка, подпись — в Tooltip справа). Все пункты сайдбара — в одном значении.
@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Nav item`, вариантов 12 из 12; оси: Collapsed, Selected, State.
 - Борда: «Nav item — борда · шаблон v3», разделов 12.
-- Описание: 1509 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Expressive: Поиск: Legacy: Expressive (привязано): Badge (16. Подпись 14 (Label/MD, 26.
+- Описание: 1618 знаков, разделы: Status: Level: Правила: A11y: Когда использовать: Когда нет: Expressive: Поиск: Legacy: Expressive (привязано): Badge (16. Подпись 14 (Label/MD, 26.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`NavItem`), Vue `packages/vue/src/DsNavItem.vue`, CSS `claude-ds/components/NavItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -64,8 +64,8 @@
 
 ## 12. Figma projection
 - Набор `Text block`, вариантов 4 из 4; оси: Size, Order.
-- Борда: «Text block — борда · шаблон v3», разделов 6.
-- Описание: 528 знаков, разделы: Status: Level: Когда использовать:
+- Борда: «Text block — борда · шаблон v3», разделов 7.
+- Описание: 528 знаков, разделы: Status: Level: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TextBlock`), Vue `packages/vue/src/DsTextBlock.vue`, CSS `claude-ds/components/TextBlock/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

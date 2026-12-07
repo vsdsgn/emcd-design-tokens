@@ -90,7 +90,7 @@
 ## 12. Figma projection
 - Набор `Currency item`, вариантов 5 из 6; оси: Trailing, Layout.
 - Борда: «Currency item — борда · шаблон v3», разделов 10.
-- Описание: 1900 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет: Правила: A11y:
+- Описание: 1701 знаков, разделы: Status: Level: Источник: Когда использовать: Когда нет: Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`CurrencyItem`), Vue `packages/vue/src/DsCurrencyItem.vue`, CSS `claude-ds/components/CurrencyItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

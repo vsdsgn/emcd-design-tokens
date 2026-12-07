@@ -1,13 +1,18 @@
 // Дерево решений «задача → каркас / конструкция / компонент» для агентов (P5, 07.12) — раздел 7 в docs/agent-brief-ds2.md.
-// Вход: docs/ds-manifest.json (опубликованные наборы), docs/components/*.md («Когда использовать» / «Когда нет» из контрактов),
-//       docs/patterns.md (заголовки конструкций §3 и §7). Рукописная часть — группы задач TASKS ниже и шаги 1–4 в шаблоне.
+// Вход: docs/ds-manifest.json (опубликованные наборы; раздел layouts — оси каркасов Layout / Web и Layout / Compact),
+//       docs/components/*.md («Когда использовать» / «Когда нет» из контрактов; без контракта — scripts/no-contract.mjs),
+//       docs/levels.md (в каких разделах patterns живут конструкции), docs/patterns.md (заголовки конструкций).
+// Рукописная часть — группы задач TASKS, строки каркасов LAYOUT_ROWS и правила 7.0 в шаблоне.
 // Выход: блок между <!-- tree:start --> и <!-- tree:end --> в docs/agent-brief-ds2.md.
 // Запуск: node scripts/agent-tree.mjs [--check]
-//   --check: ничего не пишет; код 1, если опубликованный набор не стоит ни в одной группе TASKS, если в TASKS есть имя,
-//   которого нет среди опубликованных наборов, если конструкция §3 / §7 не попала в дерево, или если блок на диске
-//   отличается от сборки (дерево не синхронизировано с манифестом и контрактами).
+//   --check: ничего не пишет; код 1, если (а) опубликованный набор не стоит ни в одной группе TASKS или в TASKS есть имя не из манифеста;
+//   (б) в манифесте нет раздела layouts, у значения оси Page (Layout / Web) или Kind (Layout / Compact) нет строки в LAYOUT_ROWS,
+//   или в LAYOUT_ROWS есть строка для значения, которого нет в Figma; (в) строка «Конструкция» в docs/levels.md не называет разделы
+//   patterns или названный раздел пуст; (г) у конструкции §3 / §7 нет строки «Образец» (Figma «📐 Конструкции»);
+//   (д) блок на диске отличается от сборки. См. docs/LESSONS.md#l-100 (E-296: проверка обещала то, чего не делала).
 // Опубликованный набор = набор манифеста без «_» в начале и без deprecated (draft, beta, stable, platform, template — входят).
 import fs from 'node:fs';
+import { NO_CONTRACT } from './no-contract.mjs';
 
 const check = process.argv.includes('--check');
 const BRIEF = 'docs/agent-brief-ds2.md';
@@ -31,10 +36,6 @@ const TASKS = [
   ['Открыть окно поверх страницы', ['Modal', 'Sheet', 'Side panel']],
   ['Показать систему в макете (не код)', ['OS status bar', 'Home indicator', 'Browser bar', 'Keyboard', 'iOS Face ID prompt', 'iOS Permission alert', 'Cursor']],
 ];
-// Наборы без контракта: текст здесь (платформа — системные элементы; шаблон экрана — не Base).
-const NO_CONTRACT = {
-  'Status screen': ['итог длинной операции на Web: вывод, пополнение, верификация (шаблон экрана, не Base; patterns §3.8).', 'результат мелкого действия — Toast; пустой раздел — Empty state; Compact — Status screen · Fullscreen.'],
-};
 
 const kebab = (s) => s.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
 const usage = (name) => {
@@ -51,15 +52,51 @@ const usage = (name) => {
 };
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
-// Конструкции — заголовки §3 и §7 patterns.md (служебные разделы §7 — карта, виджеты, расхождения, кандидаты, образцы — не конструкции).
-const patterns = fs.readFileSync('docs/patterns.md', 'utf8');
-const SERVICE7 = /^7\.(1|10|11|12|13)$/;
-const constructions = [...patterns.matchAll(/^### ((?:3|7)\.\d+[a-z]?) (.+)$/gm)]
-  .filter((m) => !SERVICE7.test(m[1]))
-  .map((m) => ({ id: m[1], title: m[2].replace(/\s*\((?:\d\d\.\d\d|04\.12|19\.11|26\.11|02\.12)[^)]*\)\s*$/, '').replace(/`/g, '').trim() }))
-  .sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
-
+// Конструкции: разделы patterns — из строки «Конструкция» docs/levels.md (сейчас §3, §6, §7); служебные разделы §7 (карта, виджеты,
+// расхождения, кандидаты, образцы) — не конструкции. Образец в Figma обязателен для §3 и §7 (§6 — паттерны взаимодействия, образец на страницах экранов).
 const errors = [];
+const patterns = fs.readFileSync('docs/patterns.md', 'utf8');
+const levelsRow = (fs.readFileSync('docs/levels.md', 'utf8').match(/^\| \*\*Конструкция\*\*.*$/m) || [''])[0];
+const SECTIONS = [...((levelsRow.match(/`docs\/patterns\.md` ((?:§\d+(?:, )?)+)/) || [])[1] || '').matchAll(/§(\d+)/g)].map((m) => m[1]);
+if (!SECTIONS.length) errors.push('docs/levels.md: в строке «Конструкция» не названы разделы `docs/patterns.md` §N — откуда брать конструкции');
+const SERVICE7 = /^7\.(1|10|11|12|13)$/;
+const heads = [...patterns.matchAll(/^### ((\d+)\.\d+[a-z]?) (.+)$/gm)];
+const constructions = heads.filter((m) => SECTIONS.includes(m[2]) && !SERVICE7.test(m[1]))
+  .map((m) => ({ id: m[1], sec: m[2], title: m[3].replace(/\s*\((?:\d\d\.\d\d|04\.12|19\.11|26\.11|02\.12|22\.11)[^)]*\)\s*$/, '').replace(/`/g, '').trim(),
+    body: patterns.slice(m.index).split(/\n#{2,3} /)[0] }))
+  .sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+for (const sec of SECTIONS) if (!constructions.some((c) => c.sec === sec)) errors.push(`patterns §${sec}: levels.md называет раздел конструкций, а заголовков «### ${sec}.N» нет`);
+for (const c of constructions) if (c.sec !== '6' && !/\*\*Образец:\*\*/.test(c.body)) errors.push(`patterns §${c.id} «${c.title}»: нет строки «**Образец:**» (Figma «📐 Конструкции»)`);
+
+// Каркасы: строка дерева на каждое значение оси Page (Layout / Web) и Kind (Layout / Compact) из манифеста (раздел layouts).
+const LAYOUT_ROWS = {
+  'Layout / Web|Page=Section': 'Web: дашборд, обзор раздела, список (вкладки раздела — в Page header)',
+  'Layout / Web|Page=Details': 'Web: объект с разделами (Breadcrumbs + Tabs)',
+  'Layout / Web|Page=Table': 'Web: админка — заголовок + таблица (Мониторинг, WL B2B)',
+  'Layout / Web|Page=Auth': 'Web: вход, регистрация',
+  'Layout / Web|Page=Status': 'Web: статус на весь экран (доступ закрыт, ошибка)',
+  'Layout / Compact|Kind=Mobile web': 'Мобильный веб: корневой раздел (Top bar + Tabs раздела, бургер → Mobile web · Menu; Tab bar нет)',
+  'Layout / Compact|Kind=Mobile web · Inner': 'Мобильный веб: вложенный экран, детали и флоу — вывод, пополнение, мастер, форма (Top bar «назад» + Action bar, кнопки M)',
+  'Layout / Compact|Kind=Mobile web · Menu': 'Мобильный веб: меню по бургеру (Sidebar Layout=Fullscreen)',
+  'Layout / Compact|Kind=App · Root · Tabs': 'App: корневой раздел со вкладками (лист L1, Tab bar)',
+  'Layout / Compact|Kind=App · Root': 'App: корневой раздел без вкладок (карточки на L0, Tab bar)',
+  'Layout / Compact|Kind=App · Inner': 'App: вложенный экран, детали (Top bar «назад», главная кнопка L)',
+  'Layout / Compact|Kind=Flow': 'App: флоу — вывод, пополнение, перевод, мастер, форма (Top bar «назад» + Action bar, кнопка L; 2FA — Sheet поверх)',
+  'Layout / Compact|Kind=Auth': 'Compact: вход, регистрация (Authorization widget Screen)',
+  'Layout / Compact|Kind=Status': 'Compact: итог операции с деньгами (Status screen · Fullscreen / · Details)',
+};
+const LAYOUT_AXIS = { 'Layout / Web': 'Page', 'Layout / Compact': 'Kind' };
+const layouts = manifest.layouts || [];
+const layoutRows = [];
+if (!layouts.length) errors.push('манифест: нет раздела layouts (Layout / Web, Layout / Compact) — снять scripts/figma/manifest-desc.plugin.js с ARGS.layouts и влить scripts/manifest-desc-delta.mjs');
+for (const [set, axis] of Object.entries(LAYOUT_AXIS)) {
+  const L = layouts.find((l) => l.name === set);
+  if (!L) { if (layouts.length) errors.push(`манифест layouts: нет набора «${set}»`); continue; }
+  for (const v of (L.axes || {})[axis] || []) { const k = `${set}|${axis}=${v}`; if (!LAYOUT_ROWS[k]) errors.push(`каркас «${set}» ${axis}=${v}: нет строки в LAYOUT_ROWS scripts/agent-tree.mjs`); else layoutRows.push([LAYOUT_ROWS[k], `\`${set}\` ${axis}=${v}`]); }
+}
+for (const k of Object.keys(LAYOUT_ROWS)) { const [set, av] = k.split('|'); const [axis, v] = av.split('='); const L = layouts.find((l) => l.name === set); if (L && !((L.axes || {})[axis] || []).includes(v)) errors.push(`LAYOUT_ROWS: «${k}» — такого значения нет в Figma (манифест layouts)`); }
+const viewports = ((layouts.find((l) => l.name === 'Layout / Web') || {}).axes || {}).Viewport || [];
+
 const placed = new Map();
 for (const [task, names] of TASKS) for (const n of names) {
   if (!byName.has(n)) errors.push(`TASKS: «${n}» (${task}) — нет среди опубликованных наборов манифеста`);
@@ -81,8 +118,8 @@ L.push('1. Одна задача — один способ: два компон�
 L.push('2. Всё умещается: подписи и значения — одна строка с «…» (полный текст — Tooltip / детали); числа не усекаются; кнопки не переносятся (`docs/BUILD-RULES.md` §2).');
 L.push('3. По умолчанию — M; App — поля и главная кнопка L; S — таблицы и тулбары.');
 L.push('4. ⓘ — исключение: Show info = Off; только расчёты, комиссии, PPS+ / PPLNS, прогноз.');
-L.push('5. Флоу = экраны: вывод, пополнение, перевод, мастер, форма из нескольких полей — отдельный экран (Compact `Layout / Compact` Kind=Flow / Inner), не Sheet и не цепочка модалок.');
-L.push('6. Sheet = аналог выпадающего списка на Compact: выбор значения, фильтры, меню, сортировка, быстрый просмотр, короткое подтверждение.');
+L.push('5. Флоу = экраны: вывод, пополнение, перевод, мастер, форма из нескольких полей — отдельный экран: App — `Layout / Compact` Kind=Flow, мобильный веб — Kind=Mobile web · Inner; Web — Modal MD (форма, patterns §6.3) или страница с шагами. Не Sheet и не цепочка модалок.');
+L.push('6. Sheet = аналог выпадающего списка на Compact: выбор значения, фильтры, меню, сортировка, быстрый просмотр, короткое подтверждение, 2FA (Code input) поверх экрана флоу.');
 L.push('7. Окна — не больше 2 слоёв: окно (Modal / Side panel / Sheet) + одно подтверждение (Modal SM) (patterns §6.3a).');
 L.push('');
 L.push('### 7.1 Задача → уровень (`docs/levels.md`)');
@@ -96,26 +133,17 @@ L.push('| скелет страницы | каркас | §7.2 ниже |');
 L.push('| цепочка экранов к одной цели | флоу | экраны по §7.2–7.5 + ветки отмена / ошибка / успех, окна ≤ 2 слоёв |');
 L.push('| нужного нет | — | сначала legacy DS Web / App и продукты (L-055), затем парковка OPEN-QUESTIONS; локальных компонентов на экране не заводим (L-027) |');
 L.push('');
-L.push('### 7.2 Каркас (patterns §1.2, §1.7)');
+L.push('### 7.2 Каркас (patterns §1.2, §1.7; строки — по осям Page / Kind из Figma, манифест layouts)');
 L.push('| Платформа и страница | Каркас |');
 L.push('|---|---|');
-L.push('| Web: дашборд, обзор раздела, список | `Layout / Web` Page=Section (вкладки раздела — в Page header) |');
-L.push('| Web: объект с разделами | `Layout / Web` Page=Details (Breadcrumbs + Tabs) |');
-L.push('| Web: админка — заголовок + таблица (Мониторинг, WL B2B) | `Layout / Web` Page=Table |');
-L.push('| Web: вход, регистрация | `Layout / Web` Page=Auth |');
-L.push('| Web: статус на весь экран (доступ закрыт, ошибка) | `Layout / Web` Page=Status |');
-L.push('| Мобильный веб: корневой раздел | `Layout / Compact` Kind=Mobile web (Top bar + Tabs, бургер → Mobile web · Menu; Tab bar нет) |');
-L.push('| App: корневой раздел | `Layout / Compact` Kind=App · Root · Tabs или App · Root (Tab bar) |');
-L.push('| Compact: вложенный экран, детали | Kind=Inner (Mobile web · Inner / App · Inner) |');
-L.push('| Compact: флоу (вывод, пополнение, мастер, форма) | Kind=Flow |');
-L.push('| Compact: вход / итог операции | Kind=Auth / Kind=Status |');
+for (const [a, b] of layoutRows) L.push(`| ${cell(a)} | ${b} |`);
 L.push('');
-L.push('Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Medium 768 (Sidebar свёрнут). Свой каркас не собираем: экран — экземпляр каркаса, содержимое в слот Content (L-088). Окна — поверх каркаса.');
+L.push(`Viewport Web: ${viewports.join(', ') || '—'} (Large 1440 — основной, Medium 768 — Sidebar свёрнут). Свой каркас не собираем: экран — экземпляр каркаса, содержимое в слот Content (L-088). Окна — поверх каркаса.`);
 L.push('');
 L.push('### 7.3 Разделы страницы (patterns §2.1, §2.2)');
 L.push('Сверху вниз, Web и Compact одинаково: 1) Page header → 2) тулбар (необязательно; глобальный период — Segmented) → 3) сообщение страницы — одно Suggest Strip (необязательно) → 4) главный блок-сводка → 5) рабочие блоки (Chart card, таблица / список, формы) → 6) вторичное (одна Promo card на экран, «Как начать», Accordion). Отступы: шапка → блок и между карточками `layout/gutter`, между разделами `space/section`, поле `layout/margin`.');
 L.push('');
-L.push('### 7.4 Конструкции (patterns §3, §7; где детали и формы — §6.3, состояния — §6.1, подтверждения — §6.2)');
+L.push(`### 7.4 Конструкции (patterns ${SECTIONS.map((x) => '§' + x).join(', ')} — по docs/levels.md)`);
 L.push('| Конструкция | Раздел |');
 L.push('|---|---|');
 for (const c of constructions) L.push(`| ${cell(c.title)} | patterns §${c.id} |`);
@@ -148,8 +176,8 @@ const next = re.test(brief) ? brief.replace(re, block) : brief.replace(/\s*$/, '
 if (errors.length) { console.error('agent-tree: ' + errors.length + ' ошибок\n' + errors.join('\n')); process.exit(1); }
 if (check) {
   if (next !== brief) { console.error(`agent-tree --check: ${BRIEF} не синхронизирован с манифестом / контрактами / patterns — запусти npm run agent-tree`); process.exit(1); }
-  console.log(`agent-tree --check: ок — наборов ${published.length}, групп ${TASKS.length}, конструкций ${constructions.length}`);
+  console.log(`agent-tree --check: ок — наборов ${published.length}, групп ${TASKS.length}, каркасов ${layoutRows.length}, конструкций ${constructions.length} (patterns ${SECTIONS.map((x) => '§' + x).join(', ')})`);
 } else {
   fs.writeFileSync(BRIEF, next);
-  console.log(`agent-tree: записано — наборов ${published.length}, групп ${TASKS.length}, конструкций ${constructions.length}`);
+  console.log(`agent-tree: записано — наборов ${published.length}, групп ${TASKS.length}, каркасов ${layoutRows.length}, конструкций ${constructions.length}`);
 }

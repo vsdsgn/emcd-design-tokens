@@ -65,8 +65,8 @@
 
 ## 12. Figma projection
 - Набор `Stepper vertical`, вариантов 8 из 8; оси: Spacing, Leading Text, Trail Type.
-- Борда: «Stepper vertical — борда · шаблон v3», разделов 6.
-- Описание: 322 знаков, разделы: Status: Level: Когда использовать:
+- Борда: «Stepper vertical — борда · шаблон v3», разделов 7.
+- Описание: 327 знаков, разделы: Status: Level: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StepperVertical`), Vue `packages/vue/src/DsStepperVertical.vue`, CSS `claude-ds/components/StepperVertical/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

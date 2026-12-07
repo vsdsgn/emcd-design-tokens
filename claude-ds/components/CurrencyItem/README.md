@@ -8,6 +8,6 @@
 
 **Без `layout`** — прежний вид Geometria (монета 40, название, число Heading/XL) до следующего major (NM-10, `docs/migration/next-major.md`).
 
-**Когда нет:** таблица активов — Table row; история — Transaction; метрика без монеты — Stat card / Chart metric; выбор монеты — Select.
+**Когда нет:** Таблица активов — Table row; история — Transaction; метрика без монеты — Stat card / Chart metric; выбор монеты — Select.
 
 Классы: `emcd-currency-item`, `--row`, `--inline`, `__lead`, `__text`, `__ticker`, `__name`, `__trailing`, `__value`, `__change`, `__caption`, `--account`, `__line`, `__amount`, `__fiat`, `__delta --{success|danger|neutral}`, `__period`, `__chevron` (прежние: `__title`).

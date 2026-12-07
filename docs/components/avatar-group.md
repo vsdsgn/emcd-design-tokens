@@ -75,7 +75,7 @@
 ## 12. Figma projection
 - Набор `Avatar group`, вариантов 42 из 48; оси: Type, Size, Count, More.
 - Борда: «Avatar group — борда · шаблон v3», разделов 11.
-- Описание: 977 знаков, разделы: Status: Level: Type: Когда использовать: Правила: A11y:
+- Описание: 894 знаков, разделы: Status: Level: Type: Когда использовать: Когда нет: Правила: A11y:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`AvatarGroup`), Vue `packages/vue/src/DsAvatarGroup.vue`, CSS `claude-ds/components/AvatarGroup/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

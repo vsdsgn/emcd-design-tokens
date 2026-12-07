@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Table cell`, вариантов 6 из 6; оси: Align, State.
 - Борда: «Table cell — борда · шаблон v3», разделов 12.
-- Описание: 1236 знаков, разделы: Status: Level: Ячейка таблицы — Align: Когда использовать: Правила: Длинный текст: A11y: Legacy:
+- Описание: 1275 знаков, разделы: Status: Level: Ячейка таблицы — Align: Когда использовать: Когда нет: Правила: Длинный текст: A11y: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableCell`), Vue `packages/vue/src/DsTableCell.vue`, CSS `claude-ds/components/TableCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

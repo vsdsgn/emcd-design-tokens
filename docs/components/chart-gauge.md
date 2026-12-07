@@ -84,7 +84,7 @@
 ## 12. Figma projection
 - Набор `Chart gauge`, вариантов 4 из 4; оси: Type, State.
 - Борда: «Chart gauge — борда · шаблон v3», разделов 11.
-- Описание: 1400 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Правила: Type (01.
+- Описание: 1473 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Когда нет: Правила: Type (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartGauge`), Vue `packages/vue/src/DsChartGauge.vue`, CSS `claude-ds/components/ChartGauge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

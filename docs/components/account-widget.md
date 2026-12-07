@@ -124,7 +124,7 @@
 ## 12. Figma projection
 - Набор `Account widget`, вариантов 6 из 6; оси: Type, Layout.
 - Борда: «Account widget — борда · шаблон v3», разделов 11.
-- Описание: 2908 знаков, разделы: Status: Level: Источник: Type: Layout: Web (03. Свойства: Правила: A11y: Когда использовать: Когда нет:
+- Описание: 2982 знаков, разделы: Status: Level: Источник: Type: Layout: Web (03. Свойства: Правила: A11y: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`AccountWidget`), Vue `packages/vue/src/DsAccountWidget.vue`, CSS `claude-ds/components/AccountWidget/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

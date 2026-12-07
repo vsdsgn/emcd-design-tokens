@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Password field`, вариантов 6 из 6; оси: State.
 - Борда: «Password field — борда · шаблон v3», разделов 11.
-- Описание: 1154 знаков, разделы: Status: Level: Когда нет: A11y: Когда использовать: Поле — Правила:
+- Описание: 1098 знаков, разделы: Status: Level: Когда использовать: Когда нет: A11y: Поле — Правила:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PasswordField`), Vue `packages/vue/src/DsPasswordField.vue`, CSS `claude-ds/components/PasswordField/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

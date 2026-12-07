@@ -26,11 +26,11 @@
 - Шкала: 2 4 6 8 10 12 16 20 24 28 32 40 48 56 64; без нечётных и дробных. Исключения — только из `docs/exceptions.md`.
 - Состояния: Hover / Pressed — один слой `state/layer` (6 % / 10 %), цвета не подменяются. Disabled — подложка 8 %, контент 40 %, вложенные контролы тоже Disabled. Selected — `accent/subtle` + `text/accent`; сплошной только у выбранной даты и отмеченных контролов.
 - Кольцо фокуса: нейтральное, рамка на 2 px больше родителя, обводка OUTSIDE, `border/width/focus-ring`, радиус `radius/focus-ring*` по родителю.
-- Размеры контролов: S32 таблицы/тулбары · M40 Web · L48 App · XL56 главный CTA. Hit area — два слоя web/app, в коде `max(размер, touch/min)`. Safe margin — `control/safe-margin`; OS safe area — `os/safe-area/*`.
+- Размеры контролов: S32 таблицы/тулбары · M40 Web · L48 App и главная кнопка флоу (XL56 снят 03.12, контракт Button: XL → L). Hit area — два слоя web/app, в коде `max(размер, touch/min)`. Safe margin — `control/safe-margin`; OS safe area — `os/safe-area/*`.
 - Текст: кнопки и подобные не обрезаются и не переносятся (растут до max-width, Button 280); многоточие — только поля, селекты, списки. 19 языков, RTL, 200 % текста.
 - Статус никогда не только цветом. Контраст: WCAG 2.2 блокирует, APCA — отчёт.
 - Input: лейбл виден всегда, плейсхолдер — подсказка, без плавающих лейблов.
-- Card — гибкий атом-шаблон без жёстких слотов. Badge и Counter — разные компоненты. Toast = Card | Informer; Snack — отдельный; Suggest — бывшие Alert + Banner.
+- Card — гибкий атом-шаблон без жёстких слотов. Badge — и метка, и число: Content=Text | Number (бывший Counter слит в Badge). Toast — Layout Card | Informer | Snack (Snack слит в Toast). Suggest — бывшие Alert + Banner; наборов Counter, Snack, Alert, Banner нет.
 - Имена: Start / End вместо Left / Right (кроме Tooltip); в коде без префикса `E`.
 - Всё финансовое / Coinhold — не развивать. Performa — только донор.
 
@@ -119,8 +119,8 @@
 2. Всё умещается: подписи и значения — одна строка с «…» (полный текст — Tooltip / детали); числа не усекаются; кнопки не переносятся (`docs/BUILD-RULES.md` §2).
 3. По умолчанию — M; App — поля и главная кнопка L; S — таблицы и тулбары.
 4. ⓘ — исключение: Show info = Off; только расчёты, комиссии, PPS+ / PPLNS, прогноз.
-5. Флоу = экраны: вывод, пополнение, перевод, мастер, форма из нескольких полей — отдельный экран (Compact `Layout / Compact` Kind=Flow / Inner), не Sheet и не цепочка модалок.
-6. Sheet = аналог выпадающего списка на Compact: выбор значения, фильтры, меню, сортировка, быстрый просмотр, короткое подтверждение.
+5. Флоу = экраны: вывод, пополнение, перевод, мастер, форма из нескольких полей — отдельный экран: App — `Layout / Compact` Kind=Flow, мобильный веб — Kind=Mobile web · Inner; Web — Modal MD (форма, patterns §6.3) или страница с шагами. Не Sheet и не цепочка модалок.
+6. Sheet = аналог выпадающего списка на Compact: выбор значения, фильтры, меню, сортировка, быстрый просмотр, короткое подтверждение, 2FA (Code input) поверх экрана флоу.
 7. Окна — не больше 2 слоёв: окно (Modal / Side panel / Sheet) + одно подтверждение (Modal SM) (patterns §6.3a).
 
 ### 7.1 Задача → уровень (`docs/levels.md`)
@@ -134,26 +134,30 @@
 | цепочка экранов к одной цели | флоу | экраны по §7.2–7.5 + ветки отмена / ошибка / успех, окна ≤ 2 слоёв |
 | нужного нет | — | сначала legacy DS Web / App и продукты (L-055), затем парковка OPEN-QUESTIONS; локальных компонентов на экране не заводим (L-027) |
 
-### 7.2 Каркас (patterns §1.2, §1.7)
+### 7.2 Каркас (patterns §1.2, §1.7; строки — по осям Page / Kind из Figma, манифест layouts)
 | Платформа и страница | Каркас |
 |---|---|
-| Web: дашборд, обзор раздела, список | `Layout / Web` Page=Section (вкладки раздела — в Page header) |
-| Web: объект с разделами | `Layout / Web` Page=Details (Breadcrumbs + Tabs) |
+| Web: дашборд, обзор раздела, список (вкладки раздела — в Page header) | `Layout / Web` Page=Section |
+| Web: объект с разделами (Breadcrumbs + Tabs) | `Layout / Web` Page=Details |
 | Web: админка — заголовок + таблица (Мониторинг, WL B2B) | `Layout / Web` Page=Table |
 | Web: вход, регистрация | `Layout / Web` Page=Auth |
 | Web: статус на весь экран (доступ закрыт, ошибка) | `Layout / Web` Page=Status |
-| Мобильный веб: корневой раздел | `Layout / Compact` Kind=Mobile web (Top bar + Tabs, бургер → Mobile web · Menu; Tab bar нет) |
-| App: корневой раздел | `Layout / Compact` Kind=App · Root · Tabs или App · Root (Tab bar) |
-| Compact: вложенный экран, детали | Kind=Inner (Mobile web · Inner / App · Inner) |
-| Compact: флоу (вывод, пополнение, мастер, форма) | Kind=Flow |
-| Compact: вход / итог операции | Kind=Auth / Kind=Status |
+| Мобильный веб: корневой раздел (Top bar + Tabs раздела, бургер → Mobile web · Menu; Tab bar нет) | `Layout / Compact` Kind=Mobile web |
+| Мобильный веб: вложенный экран, детали и флоу — вывод, пополнение, мастер, форма (Top bar «назад» + Action bar, кнопки M) | `Layout / Compact` Kind=Mobile web · Inner |
+| Мобильный веб: меню по бургеру (Sidebar Layout=Fullscreen) | `Layout / Compact` Kind=Mobile web · Menu |
+| App: корневой раздел со вкладками (лист L1, Tab bar) | `Layout / Compact` Kind=App · Root · Tabs |
+| App: корневой раздел без вкладок (карточки на L0, Tab bar) | `Layout / Compact` Kind=App · Root |
+| App: вложенный экран, детали (Top bar «назад», главная кнопка L) | `Layout / Compact` Kind=App · Inner |
+| App: флоу — вывод, пополнение, перевод, мастер, форма (Top bar «назад» + Action bar, кнопка L; 2FA — Sheet поверх) | `Layout / Compact` Kind=Flow |
+| Compact: вход, регистрация (Authorization widget Screen) | `Layout / Compact` Kind=Auth |
+| Compact: итог операции с деньгами (Status screen · Fullscreen / · Details) | `Layout / Compact` Kind=Status |
 
-Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Medium 768 (Sidebar свёрнут). Свой каркас не собираем: экран — экземпляр каркаса, содержимое в слот Content (L-088). Окна — поверх каркаса.
+Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, Medium 768 — Sidebar свёрнут). Свой каркас не собираем: экран — экземпляр каркаса, содержимое в слот Content (L-088). Окна — поверх каркаса.
 
 ### 7.3 Разделы страницы (patterns §2.1, §2.2)
 Сверху вниз, Web и Compact одинаково: 1) Page header → 2) тулбар (необязательно; глобальный период — Segmented) → 3) сообщение страницы — одно Suggest Strip (необязательно) → 4) главный блок-сводка → 5) рабочие блоки (Chart card, таблица / список, формы) → 6) вторичное (одна Promo card на экран, «Как начать», Accordion). Отступы: шапка → блок и между карточками `layout/gutter`, между разделами `space/section`, поле `layout/margin`.
 
-### 7.4 Конструкции (patterns §3, §7; где детали и формы — §6.3, состояния — §6.1, подтверждения — §6.2)
+### 7.4 Конструкции (patterns §3, §6, §7 — по docs/levels.md)
 | Конструкция | Раздел |
 |---|---|
 | Виджет баланса | patterns §3.1 |
@@ -175,6 +179,14 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 | Мастер шагов (KYC / KYB) | patterns §3.13 |
 | Сводка объекта (профиль / устройство) | patterns §3.14 |
 | Вход, регистрация, 2FA | patterns §3.15 |
+| Состояния экрана и блока | patterns §6.1 |
+| Подтверждения | patterns §6.2 |
+| Где показывать детали и формы | patterns §6.3 |
+| Вложенность окон | patterns §6.3a |
+| Таблица: выбор, массовые действия, действия строки, «ещё» | patterns §6.4 |
+| Поиск и фильтры | patterns §6.5 |
+| Формы: валидация и несохранённые изменения | patterns §6.6 |
+| Обратная связь | patterns §6.7 |
 | Полоса сводки (Stat strip) | patterns §7.2 |
 | Статусы воркеров — один способ (Fleet summary) | patterns §7.3 |
 | Калькулятор дохода (WL B2C, Geometria Web / App, Mining US) | patterns §7.4 |
@@ -197,13 +209,13 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 | `Button` | atom · beta | запуск действия: отправить, сохранить, отменить, удалить. | переход на другую страницу в тексте — ссылка; действие иконкой без подписи — Icon button; выбор варианта — Chip / Segmented. |
 | `Icon button` | atom · beta | частое узнаваемое действие без подписи; тулбары, строки таблиц, шапки. | действие, которое не читается по иконке, — Button с подписью. |
 | `Floating button` | molecule · beta | одно частое действие на экране-списке. | на Web — Button в шапке страницы; больше одного действия; форма — кнопка внизу формы. |
-| `Action bar` | organism · beta | «Подключить / Создать группу», «Фильтры / Выгрузить» на мобильном вебе; одна главная кнопка на вложенном экране App (Калькулятор). | экраны с Tab bar; Web — действия в шапке (Page header) или тулбаре; модальный поток — футер Sheet. |
+| `Action bar` | organism · beta | 1–2 главных действия экрана Compact без Tab bar, прибитые к низу: флоу (вывод, пополнение, мастер — App: Layout / Compact Kind=Flow, мобильный веб: Kind=Mobile web · Inner), вложенный экран App (Калькулятор), «Подключить / Создать группу»; кнопки App — L, мобильного веба — M. | фильтры и выгрузка списка — Floating button «Фильтры» → Sheet и Icon button «Выгрузить» (patterns §3.5); экраны с Tab bar; Web — Page header или тулбар; модальный поток — футер Sheet. |
 | `Bulk action bar` | organism · draft | выбрана хотя бы одна строка таблицы (Select all в шапке, Checkbox первой ячейкой); Web — плавающая по центру над низом окна, Compact — над Tab bar. | одно действие над строкой — в строке («⋯» → Menu); действия страницы — Page header. |
 
 #### Ввести значение
 | Набор | Уровень · статус | Когда использовать | Когда нет |
 |---|---|---|---|
-| `Input` | molecule · beta | одна строка текста или числа. | несколько строк — Textarea; выбор из списка — Select; сумма с валютой — Input amount; пароль — Password field. |
+| `Input` | molecule · beta | одна строка текста или числа; поиск по списку — Leading иконка поиска + Clear (вместо Search, patterns §6.5); ссылка для копирования — Read-only. | несколько строк — Textarea; выбор из списка — Select; сумма с валютой — Input amount; пароль — Password field. |
 | `Textarea` | molecule · beta | текст длиннее одной строки (комментарий, обращение). | одна строка — Input; выбор — Select. |
 | `Password field` | molecule · beta | создание или смена пароля — с требованиями; вход — без требований, только поле и «Забыли пароль?». | одноразовый код и PIN — Code input. |
 | `Code input` | molecule · beta | одноразовый код: 2FA при выводе и входе, код из пуш-уведомления, SMS, почты. | пароль — Password field; произвольное число — Input. |
@@ -216,20 +228,20 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 #### Выбрать из вариантов
 | Набор | Уровень · статус | Когда использовать | Когда нет |
 |---|---|---|---|
-| `Select` | molecule · beta | 5+ вариантов или длинные названия вариантов. | 2–4 варианта — Segmented / Radio; ввод с подсказками — Input + Menu (combobox); множественный выбор — Multiselect. |
-| `Segmented` | molecule · beta | режим или фильтр-значение внутри карточки, виджета, формы. | разделы экрана — Tabs; больше 4 вариантов или длинные подписи — Select; множественный выбор — Chip. |
+| `Select` | molecule · beta | один выбор из 5–15 вариантов без поиска или варианты с длинными названиями. | 2–4 варианта — Radio (поле формы) / Segmented (режим в карточке); больше 15 вариантов, категории или поиск — Dropdown panel; ввод с подсказками — Input + Menu (combobox); множественный выбор — Multiselect. |
+| `Segmented` | molecule · beta | режим или вид из 2–4 коротких вариантов в карточке, виджете, тулбаре — применяется сразу; глобальный период страницы (patterns §2.1). | разделы экрана — Tabs; 5 и больше вариантов или длинные подписи — Select; значение поля формы — Radio; период графика — Chip; множественный выбор — Chip. |
 | `Segment` | atom · beta | только внутри Segmented (режим или период из 2–4). | фильтры — Chip; разделы экрана — Tab. |
 | `Chip` | atom · beta | несколько вариантов в ряд или с переносом, выбор одного или нескольких; выбранные фильтры с крестиком. | режим или вид из 2–4 — Segmented (период графика — Chip, patterns §0 п. 4); разделы — Tabs; неинтерактивная метка — Badge. |
-| `Checkbox` | atom · beta | несколько независимых вариантов, согласие, «выбрать все». | мгновенное включение настройки — Toggle; один из нескольких — Radio. |
-| `Radio` | atom · beta | один выбор из 2–5 видимых вариантов; всегда группой, один выбран по умолчанию, если это безопасно. | больше вариантов — Select; переключение вида — Segmented; одиночное «да / нет» — Checkbox или Toggle. |
+| `Checkbox` | atom · beta | несколько независимых вариантов, согласие, «выбрать все». | мгновенное включение настройки — Toggle; один из нескольких — Radio; 8 и больше вариантов — Multiselect. |
+| `Radio` | atom · beta | значение поля формы — один выбор из 2–4 видимых вариантов; всегда группой, один выбран по умолчанию, если это безопасно. | 5 и больше вариантов — Select; режим или вид в карточке, применяется сразу — Segmented; вариант с пояснением — Radio card; одиночное «да / нет» — Checkbox или Toggle. |
 | `Toggle` | atom · beta | настройка применяется сразу (уведомления, автовывод, 2FA-подтверждения). | нужна кнопка «Сохранить» или отложенное применение — Checkbox; выбор одного из вариантов — Radio / Segmented. |
-| `Selection group` | molecule · beta | несколько независимых вариантов одной темы (фильтры, подписки, согласия). | больше 7 вариантов — Multiselect; варианты с пояснением — Radio card; 2–4 переключателя вида — Segmented. |
+| `Selection group` | molecule · beta | 2–7 независимых вариантов одной темы на виду (фильтры, подписки, согласия). | 8 и больше вариантов — Multiselect; варианты с пояснением — Radio card; режим или вид — Segmented. |
 | `Radio card` | molecule · beta | выбор одного из нескольких вариантов с пояснением (расписание выгрузки, тариф, способ вывода). | короткий выбор без пояснений — Selection group (Type=Radio); 2–4 варианта-переключателя — Segmented. |
-| `Multiselect` | molecule · beta | фильтры, выбор нескольких сетей, монет или воркеров. | 2–4 варианта — Selection group (Type=Checkbox); один вариант — Select. |
+| `Multiselect` | molecule · beta | выбор нескольких из 8 и больше вариантов: сети, монеты, воркеры в фильтрах. | 2–7 вариантов — Selection group (Type=Checkbox); один вариант — Select. |
 | `Multiselect option` | atom · beta | пункты списка с множественным выбором (сети, монеты, воркеры). | независимые переключатели в форме — Checkbox. |
 | `Menu` | organism · beta | действия «⋯» у строки / карточки, выбор из списка у Select, переключатель аккаунта. | 2–4 варианта на виду — Segmented / Chip; навигация по разделам — Tabs / навигация; длинный список с категориями и поиском — Dropdown panel. |
 | `Menu item` | molecule · beta | пункт Menu, Dropdown panel или списка выбора. | строка списка на странице — List item; навигация — Nav item. |
-| `Dropdown panel` | organism · beta | выбор из длинного списка с категориями и поиском (монеты, воркеры, аккаунты). | короткое меню действий — Menu; список до 7 пунктов без поиска — Select с Menu. |
+| `Dropdown panel` | organism · beta | выбор из длинного списка: больше 15 вариантов, категории или поиск (монеты, воркеры, аккаунты). | меню действий — Menu; 5–15 вариантов без поиска — Select; 2–4 — Radio / Segmented. |
 
 #### Выбрать дату или период
 | Набор | Уровень · статус | Когда использовать | Когда нет |
@@ -237,26 +249,26 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 | `Calendar` | organism · beta | выбор конкретной даты или произвольного периода — выгрузки, история, статистика. | стандартные периоды рядом: период графика — Chip (patterns §0 п. 4), глобальный период страницы — Segmented (§2.1); дата рождения — три поля или ввод с маской; на App без диапазона — системный пикер. |
 | `Date cell` | atom · beta | только внутри Calendar — один день сетки. | отдельно в макете; дата в тексте или таблице — обычный текст. |
 | `Date range panel` | organism · beta | выбор периода для выгрузки, фильтра, отчёта — из Date range field. | одна дата — Calendar (Single) в Input; быстрый выбор без календаря: у графика — Chip (patterns §0 п. 4), период всей страницы — Segmented (§2.1). |
-| `Period grid · Desktop` | organism · draft | выбор месяца / квартала / года и времени в Date range panel. | выбор дня — Calendar. |
-| `Period grid · Mobile` | organism · draft | выбор месяца / квартала / года и времени в Date range panel. | выбор дня — Calendar. |
-| `Time picker wheel` | organism · draft | выбор месяца / квартала / года и времени в Date range panel. | выбор дня — Calendar. |
-| `Period grid item · Desktop` | molecule · draft | выбор месяца / квартала / года и времени в Date range panel. | выбор дня — Calendar. |
-| `Period grid item · Mobile` | molecule · draft | выбор месяца / квартала / года и времени в Date range panel. | выбор дня — Calendar. |
+| `Period grid · Desktop` | organism · draft | сетка месяцев / кварталов / лет в Date range panel на Web. | Compact — Period grid · Mobile; выбор дня — Calendar; время — Time picker wheel. |
+| `Period grid · Mobile` | organism · draft | сетка месяцев / кварталов / лет в Date range panel на Compact (App и мобильный веб, в Sheet). | Web — Period grid · Desktop; выбор дня — Calendar; время — Time picker wheel. |
+| `Time picker wheel` | organism · draft | выбор времени (часы, минуты) в Date range panel. | месяц, квартал, год — Period grid; день — Calendar. |
+| `Period grid item · Desktop` | molecule · draft | только внутри Period grid · Desktop — одна ячейка (месяц, квартал, год). | отдельно в макете; на Compact — Period grid item · Mobile. |
+| `Period grid item · Mobile` | molecule · draft | только внутри Period grid · Mobile — одна ячейка (месяц, квартал, год). | отдельно в макете; на Web — Period grid item · Desktop. |
 
 #### Перейти между разделами
 | Набор | Уровень · статус | Когда использовать | Когда нет |
 |---|---|---|---|
-| `Sidebar` | organism · beta | основная навигация Web App, Monitoring, WL на Large+; на Medium — свёрнутая рейка. | Compact — Tab bar + меню «Ещё» / меню профиля; подразделы экрана — Tabs. |
-| `Nav item` | molecule · beta | пункт основной навигации в сайдбаре (Web, Large+). | переключение внутри страницы — Tabs; в App и на Compact — Tab bar item. |
+| `Sidebar` | organism · beta | основная навигация Web (Web App, Monitoring, WL): Expanded и шире — Collapsed=Off, Medium — рейка Collapsed=On; мобильный веб — Layout=Fullscreen по бургеру из Top bar (Layout / Compact Kind=Mobile web · Menu, patterns §1.2). | App — Tab bar; подразделы экрана — Tabs; Tab bar на мобильном вебе нет (patterns §1.2). |
+| `Nav item` | molecule · beta | пункт основной навигации в Sidebar: Web (Expanded и шире; на Medium — рейка) и меню мобильного веба (Sidebar Layout=Fullscreen). | переключение внутри страницы — Tabs; App — Tab bar item (Tab bar только в App, patterns §1.2). |
 | `Top bar` | organism · beta | корневые экраны мобильного веба и App (над Tabs M раздела или листом Card L1); вложенные экраны (Калькулятор, детали, вывод) — Level=Inner. | Web — Sidebar + Page header (глобального Top bar на Web нет, `docs/patterns.md` 0); заголовок раздела с действиями и табами — Page header Compact под Top bar; модальный поток — шапка Sheet. |
-| `Tab bar` | organism · beta | корневые экраны App (EMCD). | вложенные экраны — Top bar Inner без Tab bar; Web — Sidebar; WL со своими разделами — пока старый Tab bar (TabBarDeprecated). |
+| `Tab bar` | organism · beta | корневые экраны App (EMCD). | мобильный веб — Top bar + бургер (Sidebar Layout=Fullscreen), Tab bar нет (patterns §1.2); вложенные экраны — Top bar Inner без Tab bar; Web — Sidebar; WL со своими разделами — пока старый Tab bar (TabBarDeprecated). |
 | `Tab bar item` | atom · beta | основные разделы продукта в App, 3–5 пунктов — только внутри Tab bar (мобильный веб — Top bar + меню, patterns §1.2). | подразделы экрана — Tabs; больше 5 разделов — пятый пункт «Ещё» со списком. |
-| `Tabs` | molecule · beta | 2–6 разделов одного контекста. | фильтры — Chip / Segmented; основная навигация — Nav item / Tab bar. |
-| `Tab` | atom · beta | 2–7 разделов одного уровня, контент меняется под табами. | выбор значения или режима в форме — Segmented; фильтр списка — Chip; переход на другой экран — навигация. |
+| `Tabs` | molecule · beta | 2–6 разделов одного контекста. | фильтры — Chip / Segmented; основная навигация — Nav item / Tab bar; больше 6 разделов — пересобрать навигацию. |
+| `Tab` | atom · beta | только внутри Tabs — один из 2–6 разделов одного уровня, контент меняется под табами. | выбор значения или режима — Segmented; фильтр списка — Chip; переход на другой экран — навигация. |
 | `Page header` | organism · beta | заголовок страницы на Web с действиями справа; заголовок под Top bar на корневых экранах App / мобильного веба. | вложенный экран на Compact — Top bar; описание раздела — текст в контенте, не подзаголовок. |
 | `Breadcrumbs` | molecule · beta | 3 и более уровня вложенности; стоит над заголовком страницы. | плоская навигация; App и Compact — там «назад» в Top bar. |
 | `Breadcrumb item` | atom · beta | только внутри Breadcrumbs. | переход между разделами — Nav item или Tabs; действие в тексте — Button Type=Link. |
-| `Pagination` | molecule · beta | длинные таблицы на Web (воркеры, выплаты, устройства), когда важно знать позицию и прыгать по страницам. | длинные списки и таблицы — «Показать ещё» (Button Tertiary L, по центру под таблицей; так в проде — Web App, WL admin); ленты на Compact — «Показать ещё» / бесконечная прокрутка; меньше двух страниц — не показываем. |
+| `Pagination` | molecule · beta | отчёты на Web, где важно знать позицию и переходить к странице (patterns §6.4). | таблицы и списки (воркеры, выплаты, устройства, пользователи) — «Показать ещё»: Button Secondary M по центру под таблицей (patterns §6.4); Compact — «Показать ещё» / бесконечная прокрутка; меньше двух страниц — не показываем. |
 | `Pagination item` | atom · beta | только внутри Pagination — номер страницы или «…». | отдельно в макете; переключение разделов — Tab или Segment. |
 | `Page indicator` | molecule · beta | карусель из 2–5 слайдов — промо, онбординг, сторис-баннеры. | больше 5 слайдов — счётчик «3 / 12»; шаги процесса — Step / Step progress. |
 | `Scrollbar` | atom · beta | Web, где системный скроллбар ломает вид (тёмные панели, списки в оверлеях). | App и мобильный веб — системный оверлей-скроллбар; основная страница — системный. |
@@ -270,8 +282,8 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 | `Table row` | molecule · beta | строка данных в Table на Web. | Compact — List item; пара «название — значение» — Key-value row. |
 | `Table cell` | molecule · beta | любая ячейка в Table row. | вне Table row; такие же данные в списке на Compact — List item; заголовок колонки — Table header cell. |
 | `Table header cell` | molecule · beta | заголовок колонки в Table. | заголовок блока или карточки — текстовый стиль Heading; вне таблицы не используется. |
-| `Transaction` | widget · beta | история начислений, выплат и операций кошелька списком в App и mobile web. | Web — Table row (Amount в слоте Table cell; раскрытие строки на месте в Web App — расхождение §0 п.8); детали операции — Sheet из Key-value row по нажатию на строку, не раскрытие. |
-| `Address` | molecule · beta | реквизиты пополнения, детали операции, строка кошелька — везде, где адрес показывают и дают скопировать. | ввод адреса — Input с проверкой сети. |
+| `Transaction` | widget · beta | история начислений, выплат и операций кошелька списком в App и mobile web. | Web — Table row (сумма текстом в Table cell, §0.4; раскрытие строки на месте в Web App — расхождение §0 п.8); детали операции — Sheet из Key-value row по нажатию на строку, не раскрытие. |
+| `Address` | molecule · beta | адрес кошелька или хеш транзакции с копированием: реквизиты пополнения, детали операции, строка кошелька. | ввод адреса — Input с проверкой сети; ссылка (реферальная, Watcher link) — Input Read-only с копированием; ID, IP и другой короткий текст — Icon button copy рядом (patterns §6.7). |
 | `Card` | atom · beta | сгруппировать связанное содержимое на подложке — виджет, блок формы, элемент сетки. | разделить два абзаца — отступ или Divider; всплывающее содержимое — Modal, Sheet, Dropdown panel. |
 | `Accordion` | molecule · beta | вторичная информация, FAQ, длинные настройки — несколько пунктов списком. | основное содержимое экрана — обычный блок; один пункт — обычный блок. |
 | `Section header` | molecule · beta | разделы страницы на фоне над карточкой — Size L («Площадки», «Устройства» с «К площадкам»; Мониторинг 21.11); секции карточки («Переводить на Coinhold», «Типы уведомлений»), подсекции («Сколько переводить?», «Прогноз доходности»). | заголовок страницы — Page header (L — на шаг ниже: heading/lg при heading/xl у страницы); шапка виджета — Card / Chart card; подпись поля — Label поля. |
@@ -279,7 +291,7 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 | `Divider` | atom · beta | разделить группы без карточек. | между каждой строкой списка — хватает отступов. |
 | `Avatar` | atom · beta | пользователь, субаккаунт, контрагент — в шапке, списках, карточках. | устройство и раздел — Icon; несколько аватаров или монет стопкой — Avatar group. |
 | `Avatar group` | molecule · beta | несколько участников одним блоком: рефералы, члены команды, получатели. | один человек или монета — Avatar. |
-| `Badge` | atom · beta | статус строки или карточки, пометки «Новое», «Beta». | действие — Button / Chip; количество — Badge Content=Number (бывший Counter); длинный текст — Alert; состояние, которое обновляется само, — Status. |
+| `Badge` | atom · beta | статус строки или карточки, пометки «Новое», «Beta». | действие — Button / Chip; количество — Badge Content=Number (бывший Counter); длинный текст — Suggest (в контексте страницы) или Toast (отклик на действие); состояние, которое обновляется само, — Status. |
 | `Status` | atom · beta | состояние, которое обновляется само (online / offline). | метка-свойство или промо — Badge; сообщение — Suggest / Toast. |
 | `Marker` | atom · beta | серия графика в легенде и тултипе (Size L 12); точка статуса внутри Status, Chip, Tab (Size S 6 / M 8). | статус с подписью — Status (в нём Marker); число — Badge Content=Number. |
 | `Legend item` | molecule · beta | легенда графика; кликабельная — скрыть / показать серию. | серия только цветом, без подписи; статус — Status; метка — Badge. |
@@ -303,7 +315,7 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 | `Account widget` | widget · draft | раздел «Активы → Все счета» Web App (Web) и App / mobile web (Compact): сумма счёта, разбивка по подсчетам и быстрые действия со счётом. | одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; разбивка по категориям — Stacked bar widget (deprecated). |
 | `Stat strip` | widget · draft | сводка дохода / начислений / к выплате над графиком или таблицей; хешрейт и реджекты в App; мощность и устройства в Мониторинге. | отдельные плитки-метрики — Stat card в ряд; одно число с действием — Stat card / Account widget; статусы со счётчиками — Table summary bar / Status bar; больше 5 чисел — вторая строка или таблица. |
 | `Fleet summary` | widget · draft | сводка парка на дашборде: Мониторинг «Главная» (Statuses, Capacity), WL B2B «Analytics → Mining» (Hashrate). | числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Stat card Tone / Status summary. |
-| `Status summary` | organism · beta | дашборд майнинга: сколько воркеров в каждом статусе. | App — List item × 3 с Badge Content=Number; доли статусов — Progress + Legend item; одна метрика — Stat card. |
+| `Status summary` | organism · beta | дашборд основного майнинга на Web: плитки воркеров по статусам с переходом к списку «Все воркеры» (Layout=Column, колонка справа от графика; patterns §3.4, §7.3). | Compact (App и мобильный веб) — строки List item со Status и числом (patterns §7.3, §0 п. 7); Layout=Row — не применять, пока не решено (OPEN-QUESTIONS п. 6, E-203); обзор парка с долями статусов — Fleet summary (Status bar внутри); одна метрика — Stat card. |
 | `Table summary bar` | widget · draft | под таблицей или списком объектов со статусами, на всю её ширину — только админки (Мониторинг: устройства, площадки; решение 03.12). | итог в основном майнинге — блок сводки §3.6a (шапка карточки или карточка над списком); доли по статусам в полосе — Status bar; итог одной колонки — строка таблицы. |
 | `Currency item` | widget · draft | список курсов монет на дашборде и в «Начисления и выплаты» (Rate, Row); монеты по группам PPS+ / PPLNS и строки счёта (Balance); полоса и лента тикеров (Inline). | таблица активов — Table row; история — Transaction; метрика без монеты — Stat card / Chart metric; выбор монеты — Select. |
 | `Profile block` | widget · draft | вверху раздела «Профиль» / настроек: кто вошёл, UUID, верификация, безопасность, валюта отображения, последний вход. | аватар с именем в шапке или меню — Avatar + текст / Menu item; строка контрагента — List item; Sheet аккаунта в App (переключение аккаунтов) — экран продукта. |
@@ -312,26 +324,26 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 #### Показать прогресс, загрузку или итог
 | Набор | Уровень · статус | Когда использовать | Когда нет |
 |---|---|---|---|
-| `Progress` | atom · beta | известно «сколько из скольких». | неизвестная длительность в кнопке или небольшом блоке — Progress circle Mode=Indeterminate (линия во всю ширину блока — Mode=Indeterminate); загрузка контента — Skeleton; шаги мастера — Stepper; мало места или прогресс — главное на карточке — Progress circle. |
+| `Progress` | atom · beta | известно «сколько из скольких». | неизвестная длительность в кнопке или небольшом блоке — Progress circle Mode=Indeterminate (линия во всю ширину блока — Mode=Indeterminate); загрузка контента — Skeleton; шаги мастера — ряд Step; мало места или прогресс — главное на карточке — Progress circle. |
 | `Progress circle` | atom · beta | известная доля 0–100 % в тесном месте или как главный элемент карточки. | есть место в ширину — Progress; загрузка данных — Skeleton. |
 | `Skeleton` | atom · beta | загрузка данных дольше 1 с, форма будущего контента известна. | идёт действие — Loading у кнопки; до 300 мс — ничего не показываем; 300 мс–1 с — Progress circle Mode=Indeterminate; известная длительность — Progress. |
-| `Step` | molecule · beta | один шаг внутри Stepper: символ + подпись (+ описание). | прогресс без названий — Step progress; отдельно от Stepper. |
+| `Step` | molecule · beta | один шаг в ряду шагов (Step · Step trail · Step; компонента Stepper нет): символ + подпись (+ описание). | прогресс без названий — Step progress; вертикальные шаги — Stepper vertical; отдельно от ряда шагов не ставится. |
 | `Step symbol` | atom · beta | только внутри Step — символ шага. | отдельно в макете; счётчик — Badge Content=Number; статус — Status. |
-| `Step trail` | atom · beta | только внутри Stepper — линия между двумя Step. | разделить блоки — Divider; отдельно в макете не ставится. |
+| `Step trail` | atom · beta | только в ряду шагов — линия между двумя Step. | разделить блоки — Divider; отдельно в макете не ставится. |
 | `Step progress` | molecule · beta | тултип-тур, онбординг, сторис — над содержимым, на всю ширину контейнера. | шаги с названиями — Step (ряд Step · Step trail); доля выполнения — Progress. |
 | `Stepper vertical` | molecule · draft | многошаговый процесс вертикально (KYC, настройка воркера) на узких экранах и в сайдбаре. | горизонтальные шаги — Step / Step progress. |
 | `Step text vertical` | molecule · draft | только внутри Stepper vertical — номер и подпись одного шага. | отдельно на экране — Text block; горизонтальные шаги — Step / Step progress. |
 | `Empty state` | organism · beta | данных ещё нет (первый вход), всё удалено, фильтр / поиск ничего не нашёл. | ошибка загрузки — Suggest Danger с «Повторить» (patterns §6.1); загрузка — Skeleton. |
 | `Status screen` | organism · template | итог длинной операции на Web: вывод, пополнение, верификация (шаблон экрана, не Base; patterns §3.8). | результат мелкого действия — Toast; пустой раздел — Empty state; Compact — Status screen · Fullscreen. |
-| `Status screen · Fullscreen` | organism · draft | итог операции с деньгами на Compact (App и мобильный веб) — вывод, пополнение, обмен; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7). | Web — Status screen (§3.8), статус всей страницы — Empty state L; настройки и мелкие действия — Toast. |
-| `Status screen · Fullscreen · Details` | organism · draft | итог операции с деньгами на Compact (App и мобильный веб) — вывод, пополнение, обмен; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7). | Web — Status screen (§3.8), статус всей страницы — Empty state L; настройки и мелкие действия — Toast. |
+| `Status screen · Fullscreen` | organism · draft | итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7). | нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — Status screen (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast. |
+| `Status screen · Fullscreen · Details` | organism · draft | итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7). | деталей нет — Status screen · Fullscreen; Web — Status screen (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast. |
 
 #### Сообщить, подсказать, предложить
 | Набор | Уровень · статус | Когда использовать | Когда нет |
 |---|---|---|---|
 | `Toast` | molecule · beta | подтверждение действия, результат фоновой операции. | сообщение, которое должно остаться на странице, — Suggest; блокирующий вопрос — Modal; событие без участия пользователя в ленте — Notification. |
 | `Suggest` | molecule · beta | предложение действия («Создай Watcher link»), объявление («Кошелёк теперь отдельный»), ограничение или предупреждение в контексте. | краткий отклик на действие — Toast; блокирующий вопрос — Modal; промо-карточка с картинкой — Promo card. |
-| `Notification` | molecule · beta | событие произошло без участия пользователя — выплата, вход, новость. | реакция на действие пользователя сейчас — Toast; сообщение в контексте страницы — Alert. |
+| `Notification` | molecule · beta | событие произошло без участия пользователя — выплата, вход, новость (запись в центре уведомлений). | реакция на действие пользователя сейчас — Toast; сообщение в контексте страницы — Suggest. |
 | `Tooltip` | atom · beta | подпись к иконке без текста (в Icon button встроено); пояснение термина у иконки «i»; полный текст обрезанного значения (адрес, хэш, имя воркера); причина неактивного контрола. | приложение и касание — Sheet по тапу на «i»; действия, ссылки или текст длиннее 3 строк — Menu / Dropdown panel или текст на экране; значение точки графика — Chart tooltip; онбординг с шагами — Tooltip tour. |
 | `Tooltip tour` | molecule · beta | первый вход, новая функция, тур по нескольким элементам. | короткая подсказка на hover или фокус — Tooltip; постоянное объяснение — Suggest. |
 | `Promo card` | molecule · beta | предложение продукта или акции в сайдбаре и на экране («Нет оборудования? Получи каталог»). | системное сообщение, объявление или предупреждение — Suggest; отклик на действие — Toast. |
@@ -340,9 +352,9 @@ Viewport Web: Large 1440 — основной; XLarge 1920, Expanded 1024, Mediu
 #### Открыть окно поверх страницы
 | Набор | Уровень · статус | Когда использовать | Когда нет |
 |---|---|---|---|
-| `Modal` | organism · beta | удалить, подтвердить вывод, 2FA, выбор из нескольких вариантов. | детали объекта или длинная форма — Side panel / Sheet; сообщение без решения — Toast / Alert; на Compact — Sheet. |
-| `Sheet` | organism · beta | на Compact (вместо Modal и веб-дропдаунов, решение 04.12): выбор значения, фильтры, сортировка, меню действий, быстрый просмотр объекта, короткое подтверждение (в том числе удаления: вопрос с объектом, одна строка последствий, [Отмена · Действие], patterns §6.2). | флоу (вывод, пополнение, перевод, подключение, мастер, форма из нескольких полей) — отдельный экран Inner с Top bar «назад» и главной кнопкой внизу (решение 04.12); на Web Expanded — Modal / Menu. |
-| `Side panel` | organism · draft | просмотр / правка одного объекта из списка или таблицы на Web (Large+). | короткое подтверждение — Modal; Compact — Sheet или экран Inner (patterns §6.3); сценарий из нескольких шагов — отдельная страница. |
+| `Modal` | organism · beta | Web: подтверждение — Size=SM (удалить, 2FA при выводе); форма, выгрузка, правка настройки — MD 560 (patterns §6.3); выбор из нескольких вариантов; короткое сообщение с решением — Header=Illustration. | детали объекта с разделами — отдельная страница, быстрый просмотр — Side panel; сообщение без решения — Toast / Suggest; результат операции с деньгами — Status screen; Compact — Sheet (подтверждение, 2FA, выбор) или экран флоу (App — Kind=Flow, мобильный веб — Kind=Mobile web · Inner). |
+| `Sheet` | organism · beta | на Compact (вместо Modal и веб-дропдаунов, решение 04.12): выбор значения, фильтры, сортировка, меню действий, быстрый просмотр объекта, короткое подтверждение (в том числе удаления: вопрос с объектом, одна строка последствий, [Отмена · Действие], patterns §6.2) и 2FA (Code input) поверх экрана флоу. | флоу (вывод, пополнение, перевод, подключение, мастер, форма из нескольких полей) — отдельный экран: App — Layout / Compact Kind=Flow, мобильный веб — Kind=Mobile web · Inner; Top bar «назад» и главная кнопка внизу (решение 04.12); на Web — Modal / Menu / Side panel. |
+| `Side panel` | organism · draft | быстрый просмотр одного объекта из списка или таблицы на Web (Large+). | форма, выгрузка, правка настройки — Modal MD (patterns §6.3); короткое подтверждение — Modal SM; Compact — Sheet или экран Inner (patterns §6.3); сценарий из нескольких шагов — отдельная страница. |
 
 #### Показать систему в макете (не код)
 | Набор | Уровень · статус | Когда использовать | Когда нет |

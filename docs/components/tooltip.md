@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `Tooltip`, вариантов 24 из 24; оси: Placement, Tone, Arrow.
 - Борда: «Tooltip — борда · шаблон v3», разделов 12.
-- Описание: 4333 знаков, разделы: Status: Level: Когда использовать: Правила: A11y: • Пояснение термина: • Приложение и касание — • Ошибки формы — • Пузырь: • Neutral — • Placement — • Arrow —
+- Описание: 4538 знаков, разделы: Status: Level: Когда использовать: Когда нет: Правила: A11y: • Пояснение термина: • Приложение и касание — • Ошибки формы — • Пузырь: • Neutral — • Placement —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Tooltip`), Vue `packages/vue/src/DsTooltip.vue`, CSS `claude-ds/components/Tooltip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
