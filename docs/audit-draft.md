@@ -33,8 +33,8 @@
 | Slider | Slider | 56 | DESC: нет: Правила:<br>MATRIX: 56 из 128<br>AXES: `Labels` — булева ось (On \| Off)<br>RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 4<br>SERVICE: нет безопасного поля |
 | Sparkline | Sparkline | 7 | DESC: нет: Правила:<br>RAW: `halo:o=0.24`, `area:o=0.45` |
 | Status bar | Status bar | 1 | — |
-| Step text vertical | Stepper vertical | 24 | DESC: нет: Правила:, A11y:<br>AXES: `Leading Text` — булева ось (True \| False)<br>RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Vector:s=#ffffff`, `Vector:sw=1.13` и ещё 1 |
-| Stepper vertical | Stepper vertical | 8 | DESC: нет: Правила:, A11y:<br>AXES: `Spacing` — булева ось (False \| True)<br>AXES: `Leading Text` — булева ось (False \| True)<br>RAW: `Step Symbol:r=32`, `Step Symbol:sw=1`, `Step Trail:gap=3` |
+| Step text vertical | Stepper vertical | 24 | DESC: нет: Правила:, A11y:<br>AXES: `Leading Text` — булева ось (On \| Off)<br>RAW: `Step Symbol:sw=1`, `Vector:sw=1.13` |
+| Stepper vertical | Stepper vertical | 8 | DESC: нет: Правила:, A11y:<br>AXES: `Spacing` — булева ось (Off \| On)<br>AXES: `Leading Text` — булева ось (Off \| On)<br>RAW: `Step Symbol:sw=1`, `Step Trail:gap=3` |
 | Text block | Text block | 4 | DESC: нет: Правила:, A11y:<br>RAW: `(root):gap=2` |
 
 ## Организмы (13)
