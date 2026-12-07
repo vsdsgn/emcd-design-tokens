@@ -59,6 +59,8 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - Решения координатора применены (OPEN-QUESTIONS): Status screen · Fullscreen / · Details — Base на токенах, Kind=Status каркаса, образец §3.8 Compact (E-340, E-351); §3.13 Web — страница мастера (E-341); Chart card — период Chip S по умолчанию (E-314); индикатор Tab — radius/full (E-294); Compact — Sheet для подтверждения и 2FA, промо — дашборд до 3 (E-330, E-336); legacy «проверить» закрыты (осталось 8). Контракт Segmented ↔ §0 п.4 (E-348).
 - Манифест: дельта страниц Tab, Chart card, Status screen + лёгкая дельта описаний и каркасов; полная пересъёмка всех страниц не делалась (объём ответов ≈ 1 млн токенов в одном сеансе) — см. «Ворота».
 - **Ждёт Publish Components:** Tab, Chart card, Status screen · Fullscreen / · Details, Layout / Compact.
+- Claude DS синхронизирован 07.12 (версия 135, `b75c556`): bundle.css (индикатор Tab); токены, бандл, статусы, README — без изменений.
+- Перепроверено 30 закрытых строк ERRORS-LOG на текущих наборах и экранах — все подтверждены (E-184 закрыт).
 
 ## 07.12 — правки проверки C, круг 2 (E-315…E-339; найдено E-340…E-346)
 - Figma: «📖 Как собрать экран» — правила 5–7, шапка §3/§6/§7, промо «не решено», карточка ✗ «форма в Sheet» (Sheet с полями), «Сохранить»; образцы: §3.8 Web Modal MD, §3.7 App поля L, §3.4 Web — Status summary, §7.5 Compact порядок и Padding L, §3.12 — «Сбросить фильтры» Link S и Input вместо Search; заметки §3.7 / §3.8 / §3.9 / §7.4 / §7.14 / §7.15; описания 18 наборов + борды 01 (17), блоки 01 в разделах 13 (5 наборов), Status screen 01 — вид v3.
