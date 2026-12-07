@@ -53,6 +53,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — P4: доказательство каркасов на реальных экранах (E-179…E-190)
+- Страницы «🧪 Пересборка · P4 · лейауты» в трёх файлах: «🟣 Web App — Migration test» (дашборд Web + мобильный веб), «🟣 App — Migration test» (История · начисления), «🟣 Migration — все продукты» (Мониторинг Площадки, WL B2B Users, WL B2C Web + мобильный веб, Mining US, Geometria App). Каждый экран — экземпляр `Layout / Web` / `Layout / Compact`, содержимое в слоте, оригинал слева (в общем файле — снимок из копии продукта), рамка «Отклонения» справа.
+- Перенос блоков между файлами — сериализация дерева (ключи компонентов + свойства + тексты + слоты) и сборка в целевом файле; в общем файле библиотека старой версии (E-184, L-097).
+- layout-audit: `ARGS.screens` теперь берёт и «Web screen ·», усечённый текст (ENDING) не считается WORD-BREAK; на трёх страницах — 0. Снимки ворот — `node.screenshot()` (L-096).
+- Ждёт Стефана: Publish Components (Page header 80, Promo card S, Fleet summary Heading/LG) и Accept updates в «Migration — все продукты»; решения E-185 (WL Mark), E-186 (Tab bar 5), E-188 (Top bar Geometria). Дальше: E-187, E-189, остальные экраны.
+
 ## 07.12 — проверка A, круг 2: исправления (E-157…E-178)
 - Figma (ждёт Publish): Status bar — описание (16, без `&lt;`), подписи легенды → TEXT-свойства `* label`; `_Field base` Skeleton — строка подсказки по Show helper (Skeleton = Default; Input / Textarea / Date range field); Account widget — action group одинаковый во всех 6 вариантах (space/2), описание: 4 сегмента, формула (W − 61) / 4 − 4, порог 329; Marker — Bar L статусов (5 вариантов), Fleet summary «Остаток» Bar L (как legacy); описания Marker / Fleet / Suggest / Input / Textarea.
 - Борды перегенерированы: Status bar 3240:382, Stat card 3241:1554, Date range field 3241:6577, Account widget 3242:7692, Promo card 3242:20168, Input 3243:1992, Textarea 3244:1090. Генератор: Size / раскладка ≤ 3 значений — строками 04 (≤ 48 ячеек); раздел 12 — стенд «Узкая ширина» (`D.narrow`). Узлы board-v3 / patch / lint-lite = файлам.

@@ -13,7 +13,8 @@ const frames = figma.currentPage.children.filter((n) => n.type === 'FRAME' && re
 // 04.12 (E-062): ARGS.layouts — каркасы «📐 Лейауты»: варианты наборов «Layout /» и кадры «Окно поверх ·»; слоты SLOT обходятся как фреймы, ROOT-OVERFLOW — дети корня выше кадра.
 if (ARGS.layouts) { frames.length = 0; for (const n of figma.currentPage.children) { if (n.type === 'COMPONENT_SET' && /^Layout \//.test(n.name)) frames.push(...n.children); else if (n.type === 'FRAME' && /^Окно поверх/.test(n.name)) frames.push(n); } }
 // 04.12 (E-064): ARGS.screens — образцы «Конструкций» в каркасе: экземпляры «Compact screen · …» (Layout / Compact) и кадры «Окно поверх ·» на странице; содержимое слотов судится как своё. См. docs/LESSONS.md#l-089
-if (ARGS.screens) { frames.length = 0; frames.push(...figma.currentPage.findAll((n) => (n.type === 'INSTANCE' && /^Compact screen/.test(n.name)) || (n.type === 'FRAME' && /^Окно поверх/.test(n.name)))); }
+// 07.12 (P4 экраны): и экземпляры «Web screen · …» (Layout / Web) на страницах пересборки.
+if (ARGS.screens) { frames.length = 0; frames.push(...figma.currentPage.findAll((n) => (n.type === 'INSTANCE' && /^(Compact|Web) screen/.test(n.name)) || (n.type === 'FRAME' && /^Окно поверх/.test(n.name)))); }
 const BOX = (ARGS.layouts || ARGS.screens) ? ['FRAME', 'INSTANCE', 'SLOT'] : ['FRAME', 'INSTANCE'];
 // 22.11: findAll не заходит в содержимое слотов экземпляров (карточки, строки) — свой обход
 const walkAll = (n, f, acc = []) => { if (f(n)) acc.push(n); for (const c of (n.children || [])) walkAll(c, f, acc); return acc; };
@@ -58,7 +59,8 @@ for (const f of frames) {
       if (al && slot && slot.counterAxisAlignItems !== (al === 'End' ? 'MAX' : 'MIN')) iss.push(`TABLE выравнивание колонки ${i + 1}: шапка ${al}, ячейка ${slot.counterAxisAlignItems}`);
     });
   }
-  for (const t of walkAll(f, (x) => x.type === 'TEXT' && x.visible && x.textAutoResize !== 'WIDTH_AND_HEIGHT')) {
+  // 07.12 (P4): усечённый текст (ENDING, одна строка — BUILD-RULES «всё умещается») — не перенос по буквам, не судим.
+  for (const t of walkAll(f, (x) => x.type === 'TEXT' && x.visible && x.textAutoResize !== 'WIDTH_AND_HEIGHT' && x.textTruncation !== 'ENDING')) {
     const fs = typeof t.fontSize === 'number' ? t.fontSize : 14;
     const longest = Math.max(0, ...t.characters.split(/\s+/).map((w) => w.length));
     if (longest * fs * 0.48 > t.width + 2) iss.push(`WORD-BREAK "${t.characters.slice(0, 24)}" w${Math.round(t.width)}`);
