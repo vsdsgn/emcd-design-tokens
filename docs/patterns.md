@@ -230,6 +230,8 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 
 ### 1.7 Каркасы-компоненты (P4, 04.12)
 
+- (07.12) `Layout / Web` Page=Section (все вьюпорты): Page header Content=Tabs only, 80 (D2) — вкладки раздела + действие справа, как в проде; Page=Table и Page=Details — Content=Title.
+
 Components → «📐 Лейауты»: компоненты `Layout / Web` (Page = Section / Details / Table / Auth / Status × Viewport = Large / XLarge / Expanded / Medium) и `Layout / Compact` (Kind = Mobile web / Mobile web · Inner / Mobile web · Menu / App · Root · Tabs / App · Root / App · Inner / Flow / Auth / Status). Содержимое — в слот `Content`. Режимы Viewport и Platform выставлены на каждом варианте; сетка (layoutGrid) привязана к `layout/columns`, `layout/gutter`, `layout/margin`. Окна поверх — кадры «Окно поверх · …» (Modal MD, Side panel, Toast, два Sheet). Каркасы 23.11 оставлены как «23.11 · … (образец с содержимым, до P4)».
 
 Правило: каждый экран и каждый образец конструкции — экземпляр каркаса, свой каркас не собираем (L-088). Флоу на мобильном (вывод, пополнение, перевод, мастер, форма из нескольких полей) — `Kind=Flow` / `Mobile web · Inner`; Sheet — только выбор значения, фильтры, меню, сортировка, короткое подтверждение.
