@@ -10,7 +10,7 @@
 
 ## 2. Intent
 - Строка таблицы: экземпляры Table cell со слотом Content в колонках фиксированной ширины и разделитель снизу (`border/subtle`).
-- Когда использовать: строка данных в Table на Web.
+- Когда использовать: строка данных таблицы на Web (patterns §3.5).
 - Когда нет: Compact — List item; пара «название — значение» — Key-value row.
 - Правило выбора варианта:
   - Density: Compact 48 (`size/table/row-sm`) — одна строка в ячейке, плотные списки; Regular 64 (`size/row/lg`, 16.11 — по продукту Web App «Воркеры», было 80) — две строки и медиа. В одной таблице одна плотность.
@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Table row`, вариантов 12 из 12; оси: Density, Selected, State.
 - Борда: «Table row — борда · шаблон v3», разделов 12.
-- Описание: 1721 знаков, разделы: Status: Level: Строка таблицы: Density: State: Колонки: A11y: Часть Table. Поиск: Legacy: Когда использовать: Когда нет:
+- Описание: 1737 знаков, разделы: Status: Level: Строка таблицы: Density: State: Колонки: A11y: Часть Table. Поиск: Legacy: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableRow`), Vue `packages/vue/src/DsTableRow.vue`, CSS `claude-ds/components/TableRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

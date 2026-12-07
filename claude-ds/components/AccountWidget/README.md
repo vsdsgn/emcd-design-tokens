@@ -12,6 +12,6 @@
 
 **Layout web:** сумма слева, справа Button L — `actions` (первое Primary; иконки plus · refresh · send: Пополнить · Обменять · Вывести) и отдельно «Перевести» (`onTransfer`); у Main под суммой — полоса подсчетов `surface/level-2` с отводом (точка + линия `border/default`), подпись ≤ 160 «…», «На выводе» справа. Ширина Web (03.12) — от `size/modal/md` 560 до всей ширины контента: верх space-between с переносом (на узкой ширине кнопки — под суммой, не уже `size/field/max` 480), подсчета тоже переносятся.
 
-**Когда нет:** Одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; разбивка по категориям — Stacked bar widget (deprecated).
+**Когда нет:** Одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; доли одного итога по категориям — Status bar + Legend item (patterns §7.10).
 
 Классы: `emcd-account --{main|trading|mining} [--web]`, `__lead`, `__buttons`, `__button-group`, `__sub`, `__connector`, `__strip`, `__accounts`, `__sep`, `__top`, `__header`, `__label-row`, `__label`, `__info`, `__amount`, `__value`, `__decimals`, `__panel`, `__list`, `__row`, `__row-label`, `__row-value`, `__lock`, `__actions`, `__action-group`, `__action [--primary]`, `__action-label`, `__changes`, `__change`, `__change-value --{success|danger}`, `__change-decimals`, `__footer`, `__transfer`.

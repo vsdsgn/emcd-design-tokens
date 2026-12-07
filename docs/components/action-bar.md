@@ -11,7 +11,7 @@
 ## 2. Intent
 - Нижняя панель действий Compact: 1–2 Button M на всю ширину, подложка `surface/level-0`, прилипает к низу экрана.
 - Когда использовать: 1–2 главных действия экрана Compact без Tab bar, прибитые к низу: флоу (вывод, пополнение, мастер — App: Layout / Compact Kind=Flow, мобильный веб: Kind=Mobile web · Inner), вложенный экран App (Калькулятор), «Подключить / Создать группу»; кнопки App — L, мобильного веба — M.
-- Когда нет: фильтры и выгрузка списка — Floating button «Фильтры» → Sheet и Icon button «Выгрузить» (patterns §3.5); экраны с Tab bar; Web — Page header или тулбар; модальный поток — футер Sheet.
+- Когда нет: фильтры и выгрузка списка — Floating button «Фильтры» → Sheet и Icon button «Выгрузить» (patterns §3.5); экраны с Tab bar; Web — Page header или тулбар; выбор значения и подтверждение в Sheet — Footer Sheet.
 - Правило выбора варианта:
   - Actions: 1 — одно главное действие, Button Primary M на всю ширину; 2 — два равных действия, Button Tertiary M поровну (зазор `space/8`).
   - Badge: On — бейдж автодействия (Badge S Neutral Subtle «A») над последней кнопкой, справа сверху: действие с автоматическим режимом («Выгрузить» с автовыгрузкой). По умолчанию Off.
@@ -76,7 +76,7 @@
 ## 12. Figma projection
 - Набор `Action bar`, вариантов 2 из 2; оси: Actions.
 - Борда: «Action bar — борда · шаблон v3», разделов 11.
-- Описание: 1650 знаков, разделы: Status: Level: Actions: Badge: Правила: Когда использовать: Когда нет: Поиск: A11y: Beta (20.
+- Описание: 1674 знаков, разделы: Status: Level: Actions: Badge: Правила: Когда использовать: Когда нет: Поиск: A11y: Beta (20.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ActionBar`), Vue `packages/vue/src/DsActionBar.vue`, CSS `claude-ds/components/ActionBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -11,7 +11,7 @@
 ## 2. Intent
 - Область графика: серии данных, сетка и состояния. В коде — библиотека графиков с теми же токенами (`data/1…8`, `border/subtle` для сетки, `text/tertiary` для подписей).
 - Когда использовать: график внутри Chart card.
-- Когда нет: таблица данных — Table; один показатель — Stat card.
+- Когда нет: таблица данных — таблица из Table row (patterns §3.5); один показатель — Stat card.
 - Правило выбора варианта:
   - Skeleton у Line + Bars (19.11) — как у Line: силуэт без сетки (решение 15.11)
   - Type: Bars — выплаты, начисления; Line — хешрейт; Area — хешрейт WL, мощность Monitoring; Line + Bars — хешрейт + реджекты на второй оси Y; Multi-line — несколько однородных рядов (температура плат); Dual area — две величины (хешрейт пула + курс монеты); Stacked bars — доли целого по статусам (пользователи WL Users).
@@ -108,7 +108,7 @@
 ## 12. Figma projection
 - Набор `Chart plot`, вариантов 28 из 40; оси: Type, State.
 - Борда: «Chart plot — борда · шаблон v3», разделов 12.
-- Описание: 2032 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Когда нет: Правила: A11y: Матрица: Range bars (30.
+- Описание: 2063 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Когда нет: Правила: A11y: Матрица: Range bars (30.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartPlot`), Vue `packages/vue/src/DsChartPlot.vue`, CSS `claude-ds/components/ChartPlot/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

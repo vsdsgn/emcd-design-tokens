@@ -11,7 +11,7 @@
 ## 2. Intent
 - Строка списка данных: монета, кошелёк, воркер, транзакция, настройка. Слот Leading слева, тексты по Content, слот Trailing справа.
 - Когда использовать: строки списков на Compact, перечни монет, воркеров, операций.
-- Когда нет: сравнение по многим колонкам на Web — Table; пункт меню — Menu item; множественный выбор — Multiselect option; операция в истории — Transaction; уведомление — Notification.
+- Когда нет: сравнение по многим колонкам на Web — таблица из Table row; пункт меню — Menu item; множественный выбор — Multiselect option; операция в истории — Transaction; уведомление — Notification.
 - Правило выбора варианта:
   - Inset (19.11): список внутри Card — строки без боковых полей (в Figma — поля `_List row` 0, в коде `inset={false}`), высота по содержимому (M с одной строкой — 48); край текста совпадает с краем заголовка карточки. Отдельный список на экране — с полями.
   - Show description (19.11): во всех Content, кроме Description only, описание показывается свойством Show description базы (в List item по умолчанию On); Off — строка из одного названия (факты монеты: «Дневной доход» → значение справа).
@@ -82,7 +82,7 @@
 ## 12. Figma projection
 - Набор `List item`, вариантов 48 из 48; оси: Size, Content, State.
 - Борда: «List item — борда · шаблон v3», разделов 12.
-- Описание: 1907 знаков, разделы: Status: Level: Code: Строка списка: Size: Суммы — A11y: Когда использовать: Когда нет: Поиск: Legacy: Кольцо фокуса:
+- Описание: 1922 знаков, разделы: Status: Level: Code: Строка списка: Size: Суммы — A11y: Когда использовать: Когда нет: Поиск: Legacy: Кольцо фокуса:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ListItem`), Vue `packages/vue/src/DsListItem.vue`, CSS `claude-ds/components/ListItem/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

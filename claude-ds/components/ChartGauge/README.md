@@ -12,7 +12,7 @@
 
 **Сборка:** внутри Chart card (Top — заголовок блока, Content — Chart gauge). Ширина 306 по умолчанию, дуга растягивается.
 
-**Когда нет:** Динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — список или Stacked bars; доли статусов строкой — Status bar.
+**Когда нет:** Динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — строки List item или Chart plot Type=Stacked bars; доли статусов строкой — Status bar.
 
 **Доступность:** Segments — `role=group` с именем (Caption), значения — в легенде словами; Value — `role=img` с именем «подпись, значение, статус».
 

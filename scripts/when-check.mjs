@@ -5,6 +5,7 @@
 // Запуск:
 //   node scripts/when-check.mjs                 — сверка снимка с контрактами (код 1 при расхождении; входит в npm run contracts:check)
 //   node scripts/when-check.mjs --ids [--part=i/N] — id опубликованных наборов для ARGS.ids плагина
+//   node scripts/when-check.mjs --boards [--part=i/N] — { набор: id борды | 'id|13 · Набор: X' } для ARGS.boards плагина
 //   node scripts/when-check.mjs --canon [--part=i/N] — { id: [use, not] } из контрактов: что записать в описание Figma
 //   node scripts/when-check.mjs --merge <файл.json>… [--date=ГГГГ-ММ-ДД] — влить ответы плагина в docs/when-figma.json
 //   node scripts/when-check.mjs --fix-claude-ds — переписать «**Когда:** / **Когда нет:**» в claude-ds/components/*/README.md из контрактов
@@ -87,6 +88,9 @@ for (const s of published) {
 // Борды v3: раздел 01 = контракт (первая буква заглавная). Checkbox и Radio — 01 таблицей «какой контрол» (эталон v3), текст не судим.
 const BOARD_TABLE = new Set(['Checkbox', 'Radio']);
 const boardOf = Object.fromEntries(manifest.pages.flatMap((p) => p.boards.filter((b) => b.v3).map((b) => [b.name.split(' — борда')[0], b.id])));
+// Набор без своей борды — блок 01 в разделе «13 · Набор: X» борды соседа (E-338, 07.12; см. docs/LESSONS.md#l-101): тоже судим.
+for (const p of manifest.pages) for (const b of p.boards.filter((x) => x.v3)) for (const sec of b.sections || []) { const m = sec.match(/^13 · Набор: (.+)$/); if (m && !boardOf[m[1]]) boardOf[m[1]] = `${b.id}|${sec}`; }
+if (args.includes('--boards')) { const o = {}; for (const s of published) if (boardOf[s.name] && contract(s.name) && !BOARD_TABLE.has(s.name)) o[s.name] = boardOf[s.name]; console.log(JSON.stringify(part(Object.entries(o)).reduce((a, [k, v]) => ({ ...a, [k]: v }), {}))); process.exit(0); }
 let boardsChecked = 0;
 for (const s of published) {
   const c = contract(s.name); if (!c || !boardOf[s.name] || BOARD_TABLE.has(s.name)) continue; boardsChecked++;

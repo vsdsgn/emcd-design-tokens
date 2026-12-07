@@ -11,9 +11,13 @@ const h = (s) => { if (s == null) return null; s = s.replace(/\s+/g, ' ').trim()
 const out = {};
 // ARGS.boards = { '<имя набора>': '<id борды v3>' } — ещё и раздел «01 · Когда применять» борды: пункты блоков «Когда использовать» /
 // «Когда не использовать» → out['board:<имя>'] = [use, not, лишних пунктов] (07.12, E-297; борды Checkbox и Radio — таблица, не судим).
+// Набор без своей борды (раздел «13 · Набор: X» на борде соседа) — значение '<id борды>|13 · Набор: X' (E-338). Список: node scripts/when-check.mjs --boards
 const boards = (typeof ARGS !== 'undefined' && ARGS && ARGS.boards) || {};
 for (const [name, bid] of Object.entries(boards)) {
-  const b = await figma.getNodeByIdAsync(bid); const s01 = b && b.children.find((c) => /^01/.test(c.name));
+  // «id|13 · Набор: X» — набор живёт на борде соседа: блок «01 · Когда применять · X» внутри его раздела 13 (E-338, 07.12)
+  const [id0, secName] = bid.split('|'); const b = await figma.getNodeByIdAsync(id0);
+  const sec = b && secName ? b.children.find((c) => c.name === secName) : null;
+  const s01 = b && (secName ? sec && sec.findOne((n) => /^01/.test(n.name)) : b.children.find((c) => /^01/.test(c.name)));
   if (!s01) { out['board:' + name] = [null, null, -1]; continue; }
   const r = []; let extra = 0;
   for (const title of ['Когда использовать', 'Когда не использовать']) {

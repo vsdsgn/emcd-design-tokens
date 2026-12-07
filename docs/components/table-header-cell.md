@@ -10,7 +10,7 @@
 
 ## 2. Intent
 - Заголовок колонки таблицы; у сортируемой колонки — кнопка сортировки со стрелкой.
-- Когда использовать: заголовок колонки в Table.
+- Когда использовать: заголовок колонки таблицы (ряд над строками Table row).
 - Когда нет: заголовок блока или карточки — текстовый стиль Heading; вне таблицы не используется.
 - Правило выбора варианта:
   - Select all (22.11): Checkbox перед подписью — только в первой колонке таблицы с выбором строк; Off / Indeterminate (выбрана часть) / On (все строки страницы); строки выбираются Checkbox первой ячейкой, выбранная — Table row Selected=On; при выборе — Bulk action bar.
@@ -98,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Table header cell`, вариантов 20 из 24; оси: Align, Sort, State.
 - Борда: «Table header cell — борда · шаблон v3», разделов 12.
-- Описание: 1943 знаков, разделы: Status: Level: Правила: Длинный текст: A11y: Часть Table. Поиск: Legacy: Когда использовать: Когда нет: Матрица: Иконки:
+- Описание: 1972 знаков, разделы: Status: Level: Правила: Длинный текст: A11y: Часть Table. Поиск: Legacy: Когда использовать: Когда нет: Матрица: Иконки:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableHeaderCell`), Vue `packages/vue/src/DsTableHeaderCell.vue`, CSS `claude-ds/components/TableHeaderCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

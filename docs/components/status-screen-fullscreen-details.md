@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Полноэкранный экран результата операции со строками деталей — 1:1 из legacy DS App «status screen» (01.12).
-- Когда использовать: итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).
-- Когда нет: деталей нет — Status screen · Fullscreen; Web — Status screen (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.
+- Когда использовать: итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.
+- Когда нет: деталей нет — Status screen · Fullscreen; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.
 - Правило выбора варианта: не описано — заполнить при переводе в beta.
 
 ## 3. Anatomy
@@ -79,7 +79,7 @@
 ## 12. Figma projection
 - Набор `Status screen · Fullscreen · Details`, вариантов 4 из 4; оси: Status.
 - Борда: «Status screen · Fullscreen — борда · шаблон v3», разделов 9.
-- Описание: 704 знаков, разделы: Status: Level: Когда использовать: Когда нет:
+- Описание: 856 знаков, разделы: Status: Level: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

@@ -10,8 +10,8 @@
 
 ## 2. Intent
 - Полноэкранный экран результата операции — 1:1 из legacy DS App «Success screen» (01.12), на токенах DS 2.0.
-- Когда использовать: итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).
-- Когда нет: нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — Status screen (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.
+- Когда использовать: итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.
+- Когда нет: нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.
 - Правило выбора варианта:
   - Fullscreen — итог с заголовком и описанием; · Details — итог со строками деталей операции
 
@@ -75,7 +75,7 @@
 ## 12. Figma projection
 - Набор `Status screen · Fullscreen`, вариантов 3 из 3; оси: Color.
 - Борда: «Status screen · Fullscreen — борда · шаблон v3», разделов 9.
-- Описание: 744 знаков, разделы: Status: Level: Когда использовать: Когда нет:
+- Описание: 896 знаков, разделы: Status: Level: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.

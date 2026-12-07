@@ -10,6 +10,8 @@
 //   или в LAYOUT_ROWS есть строка для значения, которого нет в Figma; (в) строка «Конструкция» в docs/levels.md не называет разделы
 //   patterns или названный раздел пуст; (г) у конструкции §3 / §7 нет строки «Образец» (Figma «📐 Конструкции»);
 //   (д) блок на диске отличается от сборки. См. docs/LESSONS.md#l-100 (E-296: проверка обещала то, чего не делала).
+//   (е) рецепт конструкции (§3 / §6 / §7, кроме строк «Где / Расхождения / Источник / сверки») или «Когда / Когда нет» контракта называет набор не из манифеста,
+//   deprecated или снятый (Amount, Search, Counter, Select compact, Table, List…). См. docs/LESSONS.md#l-101 (E-324, E-332, E-333).
 // Опубликованный набор = набор манифеста без «_» в начале и без deprecated (draft, beta, stable, platform, template — входят).
 import fs from 'node:fs';
 import { NO_CONTRACT } from './no-contract.mjs';
@@ -68,6 +70,47 @@ const constructions = heads.filter((m) => SECTIONS.includes(m[2]) && !SERVICE7.t
 for (const sec of SECTIONS) if (!constructions.some((c) => c.sec === sec)) errors.push(`patterns §${sec}: levels.md называет раздел конструкций, а заголовков «### ${sec}.N» нет`);
 for (const c of constructions) if (c.sec !== '6' && !/\*\*Образец:\*\*/.test(c.body)) errors.push(`patterns §${c.id} «${c.title}»: нет строки «**Образец:**» (Figma «📐 Конструкции»)`);
 
+// (е) Имена наборов в правилах (E-324, E-332, E-333; См. docs/LESSONS.md#l-101): рецепт конструкции и «Когда / Когда нет» контракта
+// не называют набор, которого нет, deprecated или слитый. Строки-описания продуктов («Где», «Расхождения», «Источник», сверки) не судим —
+// там старые имена — факт продукта. В рецептах `имя` в обратных кавычках с заглавной латинской буквы — набор манифеста (любой статус, кроме
+// deprecated) или каркас; всё остальное — ошибка. Плюс список снятых имён (без кавычек тоже), с подсказкой замены.
+const allSets = new Map(sets.map((s) => [s.name, s]));
+const OK_NAMES = new Set(['Layout / Web', 'Layout / Compact', 'Status screen', 'Top bar']);
+const GONE = [
+  [/\bSelect compact\b/, 'Select compact — deprecated: селектор — `Button` Tertiary + chevron-down (§7.2)'],
+  [/\bStatus dot\b/, 'Status dot — набора нет: `Status`'],
+  [/\bToggle group\b/, 'Toggle group — набора нет: `Toggle` / `Selection group`'],
+  [/\bOutline\b/, 'Button Outline — типа нет: Secondary / Tertiary'],
+  [/\bBanner\b/, 'Banner — набора нет: `Suggest` / `Promo card`'],
+  [/(?<!Input )\bAmount\b/, 'Amount — deprecated: сумма текстом (§0.4)'],
+  [/\bCounter\b/, 'Counter — слит в `Badge` Content=Number'],
+  [/(?<![\w/-])Search\b(?! \+)/, 'Search — снят: `Input` с иконкой поиска (§6.5)'],
+  [/\bStacked bar widget\b/, 'Stacked bar widget — deprecated'],
+  [/\bTable\b(?! (row|cell|header cell|summary bar))/, 'Table — набора нет: таблица (`Table row`, §3.5)'],
+  [/\bList\b(?! item)/, 'List — набора нет: список (`List item`)'],
+  [/\bSnack\b|\bAlert\b|\bPopover\b/, 'Snack / Alert / Popover — слиты или сняты (Toast, Suggest, Tooltip)'],
+  [/Compact — XL|\bXL внизу/, 'XL у Button снят (BUILD-RULES §2): App — L, мобильный веб — M'],
+  [/Button Text\b|Type=Text\b/, 'у Button нет Type=Text — Type=Link'],
+];
+const DESCRIPTIVE = /^\s*(?:- )?\*\*(?:Где|Расхожд|Источник|Основной майнинг|Сверка|В продукте|Продукты|Образец|Не путать|Связь|Майнинг-счёт)|^\s*- (?:Расхождения продуктов|Основной майнинг)/i;
+const nameErrors = (where, raw) => {
+  const out = [];
+  // упоминание старого имени как истории («бывший Select compact», «вместо Search») — не правило
+  const text = raw.replace(/(?:бывш\p{L}*|вместо|слит\p{L}*|снят\p{L}*|было)\s+[^;,.)»]*/gu, '');
+  for (const [re, hint] of GONE) if (re.test(text)) out.push(`${where}: ${hint}`);
+  for (const m of text.matchAll(/`([A-Z][A-Za-z][^`]*?)`/g)) {
+    const n = m[1].replace(/ (?:[A-Z]{1,2}|Type=.*|Size=.*|Layout=.*|Tone=.*|Kind=.*|Page=.*)$/, '').trim();
+    const s = allSets.get(n) || allSets.get(m[1]);
+    if (OK_NAMES.has(n) || OK_NAMES.has(m[1])) continue;
+    if (!s) { if (!/[=/]/.test(m[1]) && !/\b(?:ON|OFF|PNG|CSV|XLS|PDF)\b/.test(m[1])) out.push(`${where}: \`${m[1]}\` — нет набора в манифесте`); continue; }
+    if (s.status === 'deprecated' || /deprecated/i.test(s.name)) out.push(`${where}: \`${m[1]}\` — deprecated`);
+  }
+  return out;
+};
+for (const c of constructions) c.body.split('\n').slice(1).forEach((line) => { if (!DESCRIPTIVE.test(line)) errors.push(...nameErrors(`patterns §${c.id}`, line.replace(/~~[^~]*~~/g, ''))); });
+for (const s of published) { const u = (() => { const f = `docs/components/${s.name.replace(/^_/, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase()}.md`; if (!fs.existsSync(f)) return null; const t = fs.readFileSync(f, 'utf8'); return [(t.match(/^- Когда использовать: (.*)$/m) || [])[1] || '', (t.match(/^- Когда нет: (.*)$/m) || [])[1] || '']; })() || NO_CONTRACT[s.name];
+  if (u) for (const line of u) errors.push(...nameErrors(`контракт «${s.name}» Когда`, line).filter((e) => !/нет набора в манифесте/.test(e))); }
+
 // Каркасы: строка дерева на каждое значение оси Page (Layout / Web) и Kind (Layout / Compact) из манифеста (раздел layouts).
 const LAYOUT_ROWS = {
   'Layout / Web|Page=Section': 'Web: дашборд, обзор раздела, список (вкладки раздела — в Page header)',
@@ -83,7 +126,7 @@ const LAYOUT_ROWS = {
   'Layout / Compact|Kind=App · Inner': 'App: вложенный экран, детали (Top bar «назад», главная кнопка L)',
   'Layout / Compact|Kind=Flow': 'App: флоу — вывод, пополнение, перевод, мастер, форма (Top bar «назад» + Action bar, кнопка L; 2FA — Sheet поверх)',
   'Layout / Compact|Kind=Auth': 'Compact: вход, регистрация (Authorization widget Screen)',
-  'Layout / Compact|Kind=Status': 'Compact: итог операции с деньгами (Status screen · Fullscreen / · Details)',
+  'Layout / Compact|Kind=Status': 'Compact: итог операции с деньгами (Status screen · Fullscreen / · Details) — после пересборки набора (draft, E-316); сейчас — Kind=Flow без Top bar по образцу patterns §3.8',
 };
 const LAYOUT_AXIS = { 'Layout / Web': 'Page', 'Layout / Compact': 'Kind' };
 const layouts = manifest.layouts || [];
@@ -118,9 +161,9 @@ L.push('1. Одна задача — один способ: два компон�
 L.push('2. Всё умещается: подписи и значения — одна строка с «…» (полный текст — Tooltip / детали); числа не усекаются; кнопки не переносятся (`docs/BUILD-RULES.md` §2).');
 L.push('3. По умолчанию — M; App — поля и главная кнопка L; S — таблицы и тулбары.');
 L.push('4. ⓘ — исключение: Show info = Off; только расчёты, комиссии, PPS+ / PPLNS, прогноз.');
-L.push('5. Флоу = экраны: вывод, пополнение, перевод, мастер, форма из нескольких полей — отдельный экран: App — `Layout / Compact` Kind=Flow, мобильный веб — Kind=Mobile web · Inner; Web — Modal MD (форма, patterns §6.3) или страница с шагами. Не Sheet и не цепочка модалок.');
-L.push('6. Sheet = аналог выпадающего списка на Compact: выбор значения, фильтры, меню, сортировка, быстрый просмотр, короткое подтверждение, 2FA (Code input) поверх экрана флоу.');
-L.push('7. Окна — не больше 2 слоёв: окно (Modal / Side panel / Sheet) + одно подтверждение (Modal SM) (patterns §6.3a).');
+L.push('5. Флоу = экраны: вывод, пополнение, перевод, подключение, мастер, форма из нескольких полей — на Compact отдельный экран: App — `Layout / Compact` Kind=Flow, мобильный веб — Kind=Mobile web · Inner; не Sheet и не цепочка модалок. Web (порог, patterns §4.4): одна форма или до 2 шагов — Modal MD; мастер от 3 шагов или с документами (KYC, §3.13) — отдельная страница `Layout / Web` Page=Section. Итог — в том же окне (Web) / экран без Top bar (Compact), patterns §3.8.');
+L.push('6. Sheet = аналог выпадающего списка на Compact: выбор значения, фильтры, меню, сортировка, быстрый просмотр, короткое подтверждение, 2FA (Code input) поверх экрана флоу. Форма из нескольких полей — не Sheet (п. 5).');
+L.push('7. Окна — не больше 2 слоёв: окно + одно подтверждение поверх. Web — Modal SM поверх Modal / Side panel; Compact — Sheet поверх экрана флоу (Modal на Compact не ставим); подтверждение поверх открытого Sheet — не решено (OPEN-QUESTIONS «07.12 — P5» п.1) (patterns §6.3a).');
 L.push('');
 L.push('### 7.1 Задача → уровень (`docs/levels.md`)');
 L.push('| Задача | Уровень | Где решение |');
@@ -141,7 +184,7 @@ L.push('');
 L.push(`Viewport Web: ${viewports.join(', ') || '—'} (Large 1440 — основной, Medium 768 — Sidebar свёрнут). Свой каркас не собираем: экран — экземпляр каркаса, содержимое в слот Content (L-088). Окна — поверх каркаса.`);
 L.push('');
 L.push('### 7.3 Разделы страницы (patterns §2.1, §2.2)');
-L.push('Сверху вниз, Web и Compact одинаково: 1) Page header → 2) тулбар (необязательно; глобальный период — Segmented) → 3) сообщение страницы — одно Suggest Strip (необязательно) → 4) главный блок-сводка → 5) рабочие блоки (Chart card, таблица / список, формы) → 6) вторичное (одна Promo card на экран, «Как начать», Accordion). Отступы: шапка → блок и между карточками `layout/gutter`, между разделами `space/section`, поле `layout/margin`.');
+L.push('Сверху вниз, Web и Compact одинаково: 1) Page header → 2) тулбар (необязательно; глобальный период — Segmented) → 3) сообщение страницы — одно Suggest Strip (необязательно) → 4) главный блок-сводка → 5) рабочие блоки (Chart card, таблица / список, формы) → 6) вторичное (промо — Promo card, сколько на экран — не решено, patterns §3.10; «Как начать», Accordion). Отступы: шапка → блок и между карточками `layout/gutter`, между разделами `space/section`, поле `layout/margin`.');
 L.push('');
 L.push(`### 7.4 Конструкции (patterns ${SECTIONS.map((x) => '§' + x).join(', ')} — по docs/levels.md)`);
 L.push('| Конструкция | Раздел |');

@@ -11,7 +11,7 @@
 ## 2. Intent
 - Полукольцо: распределение одного множества по 2–5 статусам с итогом в центре (Segments) или одно значение на шкале с порогами (Value).
 - Когда использовать: распределение устройств, воркеров, пулов по статусам с общим итогом (Monitoring «Устройства», «pool status»); одно значение риска (LTV) на шкале.
-- Когда нет: динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — список или Stacked bars; доли статусов строкой — Status bar.
+- Когда нет: динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — строки List item или Chart plot Type=Stacked bars; доли статусов строкой — Status bar.
 - Правило выбора варианта:
   - Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям.
   - State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», значения легенды 0.
@@ -84,7 +84,7 @@
 ## 12. Figma projection
 - Набор `Chart gauge`, вариантов 4 из 4; оси: Type, State.
 - Борда: «Chart gauge — борда · шаблон v3», разделов 11.
-- Описание: 1473 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Когда нет: Правила: Type (01.
+- Описание: 1499 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Когда нет: Правила: Type (01.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartGauge`), Vue `packages/vue/src/DsChartGauge.vue`, CSS `claude-ds/components/ChartGauge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -11,7 +11,7 @@
 ## 2. Intent
 - Сводка парка устройств или воркеров: три числа в ряд и под ними полоса — Type Statuses (Status bar по статусам), Capacity (занятость мощности), Hashrate (заголовок «Хешрейт», средний / текущий хешрейт, реджекты и Status bar «Воркеры» из трёх статусов — WL B2B, 03.12).
 - Когда использовать: сводка парка на дашборде: Мониторинг «Главная» (Statuses, Capacity), WL B2B «Analytics → Mining» (Hashrate).
-- Когда нет: числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Stat card Tone / Status summary.
+- Когда нет: числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Status summary.
 - Правило выбора варианта:
   - Type — по содержанию: Statuses — устройства по статусам, Capacity — мощность, Hashrate — хешрейт и воркеры (3 статуса: Активные / Нестабильные / Отключенные, без «Выкл»)
   - Layout — по ширине: Row — по умолчанию, Web (три метрики в ряд, ≥ 540: ячейка (W − 2 × 20 − 2 × 1 обводка − 2 × 16) / 3 = (W − 74) / 3 = 155.3 при 540 (07.12, E-155) вмещает «24.14 TH/s» Heading/LG — 114 на Medium–Large, 132 на XLarge; 07.12, E-140); Stack — Compact 343 и всё, что уже 540 (метрики столбиком, подпись над числом, подписи целиком; 06.12, E-029)
@@ -79,7 +79,7 @@
 ## 12. Figma projection
 - Набор `Fleet summary`, вариантов 6 из 6; оси: Type, Layout.
 - Борда: «Fleet summary — борда · шаблон v3», разделов 11.
-- Описание: 1860 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет:
+- Описание: 1843 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -9,12 +9,12 @@
   ],
   "Account widget": [
    "раздел «Активы → Все счета» Web App (Web) и App / mobile web (Compact): сумма счёта, разбивка по подсчетам и быстрые действия со счётом.",
-   "одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; разбивка по категориям — Stacked bar widget (deprecated).",
+   "одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; доли одного итога по категориям — Status bar + Legend item (patterns §7.10).",
    0
   ],
   "Action bar": [
    "1–2 главных действия экрана Compact без Tab bar, прибитые к низу: флоу (вывод, пополнение, мастер — App: Layout / Compact Kind=Flow, мобильный веб: Kind=Mobile web · Inner), вложенный экран App (Калькулятор), «Подключить / Создать группу»; кнопки App — L, мобильного веба — M.",
-   "фильтры и выгрузка списка — Floating button «Фильтры» → Sheet и Icon button «Выгрузить» (patterns §3.5); экраны с Tab bar; Web — Page header или тулбар; модальный поток — футер Sheet.",
+   "фильтры и выгрузка списка — Floating button «Фильтры» → Sheet и Icon button «Выгрузить» (patterns §3.5); экраны с Tab bar; Web — Page header или тулбар; выбор значения и подтверждение в Sheet — Footer Sheet.",
    0
   ],
   "Address": [
@@ -49,12 +49,12 @@
   ],
   "board:Account widget": [
    "Раздел «Активы → Все счета» Web App (Web) и App / mobile web (Compact): сумма счёта, разбивка по подсчетам и быстрые действия со счётом.",
-   "Одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; разбивка по категориям — Stacked bar widget (deprecated).",
+   "Одна метрика без действий — Stat card; баланс в полосе дашборда и майнинг-пул без кошелька — ячейка Stat strip «Майнинг счет» + Link «Вывести»; список операций — Transaction; доли одного итога по категориям — Status bar + Legend item (patterns §7.10).",
    0
   ],
   "board:Action bar": [
    "1–2 главных действия экрана Compact без Tab bar, прибитые к низу: флоу (вывод, пополнение, мастер — App: Layout / Compact Kind=Flow, мобильный веб: Kind=Mobile web · Inner), вложенный экран App (Калькулятор), «Подключить / Создать группу»; кнопки App — L, мобильного веба — M.",
-   "Фильтры и выгрузка списка — Floating button «Фильтры» → Sheet и Icon button «Выгрузить» (patterns §3.5); экраны с Tab bar; Web — Page header или тулбар; модальный поток — футер Sheet.",
+   "Фильтры и выгрузка списка — Floating button «Фильтры» → Sheet и Icon button «Выгрузить» (patterns §3.5); экраны с Tab bar; Web — Page header или тулбар; выбор значения и подтверждение в Sheet — Footer Sheet.",
    0
   ],
   "board:Address": [
@@ -119,7 +119,7 @@
   ],
   "board:Chart card": [
    "График с заголовком, периодом и метрикой.",
-   "Одно число без графика — Stat card; таблица данных — Table; несколько графиков в одной карточке.",
+   "Одно число без графика — Stat card; таблица данных — таблица из Table row (patterns §3.5); несколько графиков в одной карточке.",
    0
   ],
   "board:Chart crosshair": [
@@ -129,7 +129,7 @@
   ],
   "board:Chart gauge": [
    "Распределение устройств, воркеров, пулов по статусам с общим итогом (Monitoring «Устройства», «pool status»); одно значение риска (LTV) на шкале.",
-   "Динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — список или Stacked bars; доли статусов строкой — Status bar.",
+   "Динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — строки List item или Chart plot Type=Stacked bars; доли статусов строкой — Status bar.",
    0
   ],
   "board:Chart metric": [
@@ -139,7 +139,7 @@
   ],
   "board:Chart plot": [
    "График внутри Chart card.",
-   "Таблица данных — Table; один показатель — Stat card.",
+   "Таблица данных — таблица из Table row (patterns §3.5); один показатель — Stat card.",
    0
   ],
   "board:Chart tooltip": [
@@ -148,7 +148,7 @@
    0
   ],
   "board:Chip": [
-   "Несколько вариантов в ряд или с переносом, выбор одного или нескольких; выбранные фильтры с крестиком.",
+   "Несколько вариантов в ряд или с переносом, выбор одного или нескольких; выбранные фильтры с крестиком; фильтр по статусу списка на Compact (patterns §3.5).",
    "Режим или вид из 2–4 — Segmented (период графика — Chip, patterns §0 п. 4); разделы — Tabs; неинтерактивная метка — Badge.",
    0
   ],
@@ -209,7 +209,7 @@
   ],
   "board:Fleet summary": [
    "Сводка парка на дашборде: Мониторинг «Главная» (Statuses, Capacity), WL B2B «Analytics → Mining» (Hashrate).",
-   "Числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Stat card Tone / Status summary.",
+   "Числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Status summary.",
    0
   ],
   "board:Floating button": [
@@ -234,7 +234,7 @@
   ],
   "board:Key-value row": [
    "Пара «название — значение» в сводке: подтверждение вывода, детали операции, параметры тарифа.",
-   "Нажимаемая строка — List item; сравнение по колонкам — Table.",
+   "Нажимаемая строка — List item; сравнение по колонкам — таблица из Table row.",
    0
   ],
   "board:Legend item": [
@@ -244,7 +244,7 @@
   ],
   "board:List item": [
    "Строки списков на Compact, перечни монет, воркеров, операций.",
-   "Сравнение по многим колонкам на Web — Table; пункт меню — Menu item; множественный выбор — Multiselect option; операция в истории — Transaction; уведомление — Notification.",
+   "Сравнение по многим колонкам на Web — таблица из Table row; пункт меню — Menu item; множественный выбор — Multiselect option; операция в истории — Transaction; уведомление — Notification.",
    0
   ],
   "board:Marker": [
@@ -264,7 +264,7 @@
   ],
   "board:Modal": [
    "Web: подтверждение — Size=SM (удалить, 2FA при выводе); форма, выгрузка, правка настройки — MD 560 (patterns §6.3); выбор из нескольких вариантов; короткое сообщение с решением — Header=Illustration.",
-   "Детали объекта с разделами — отдельная страница, быстрый просмотр — Side panel; сообщение без решения — Toast / Suggest; результат операции с деньгами — Status screen; Compact — Sheet (подтверждение, 2FA, выбор) или экран флоу (App — Kind=Flow, мобильный веб — Kind=Mobile web · Inner).",
+   "Детали объекта с разделами — отдельная страница, быстрый просмотр — Side panel; сообщение без решения — Toast / Suggest; итог операции из окна — то же окно с Header=Illustration, размер не меняется (patterns §3.8, §6.3a); Compact — Sheet (подтверждение, 2FA, выбор) или экран флоу (App — Kind=Flow, мобильный веб — Kind=Mobile web · Inner).",
    0
   ],
   "board:Multiselect": [
@@ -317,9 +317,19 @@
    "Compact — Period grid · Mobile; выбор дня — Calendar; время — Time picker wheel.",
    0
   ],
+  "board:Period grid · Mobile": [
+   "Сетка месяцев / кварталов / лет в Date range panel на Compact (App и мобильный веб, в Sheet).",
+   "Web — Period grid · Desktop; выбор дня — Calendar; время — Time picker wheel.",
+   0
+  ],
   "board:Period grid item · Desktop": [
    "Только внутри Period grid · Desktop — одна ячейка (месяц, квартал, год).",
    "Отдельно в макете; на Compact — Period grid item · Mobile.",
+   0
+  ],
+  "board:Period grid item · Mobile": [
+   "Только внутри Period grid · Mobile — одна ячейка (месяц, квартал, год).",
+   "Отдельно в макете; на Web — Period grid item · Desktop.",
    0
   ],
   "board:Profile block": [
@@ -414,7 +424,7 @@
   ],
   "board:Stat card": [
    "Одно ключевое число с подписью и динамикой (хешрейт, доход).",
-   "Несколько чисел для сравнения — Table / List.",
+   "Несколько чисел для сравнения — таблица из Table row (Web) или строки List item (Compact).",
    0
   ],
   "board:Stat strip": [
@@ -433,13 +443,18 @@
    0
   ],
   "board:Status screen": [
-   "Итог длинной операции на Web: вывод, пополнение, верификация (шаблон экрана, не Base; patterns §3.8).",
-   "Результат мелкого действия — Toast; пустой раздел — Empty state; Compact — Status screen · Fullscreen.",
+   "Статус всей страницы на Web без окна — доступ закрыт, ссылка устарела, итог мастера-страницы (шаблон экрана в Layout / Web Page=Status, не Base; patterns §3.8, §4.7).",
+   "Итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — экран Kind=Flow без Top bar (§3.8).",
    0
   ],
   "board:Status screen · Fullscreen": [
-   "Итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).",
-   "Нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — Status screen (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
+   "Итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.",
+   "Нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
+   0
+  ],
+  "board:Status screen · Fullscreen · Details": [
+   "Итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.",
+   "Деталей нет — Status screen · Fullscreen; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
    0
   ],
   "board:Status summary": [
@@ -462,6 +477,11 @@
    "Отдельно в макете; счётчик — Badge Content=Number; статус — Status.",
    0
   ],
+  "board:Step text vertical": [
+   "Только внутри Stepper vertical — номер и подпись одного шага.",
+   "Отдельно на экране — Text block; горизонтальные шаги — Step / Step progress.",
+   0
+  ],
   "board:Step trail": [
    "Только в ряду шагов — линия между двумя Step.",
    "Разделить блоки — Divider; отдельно в макете не ставится.",
@@ -479,7 +499,7 @@
   ],
   "board:Tab": [
    "Только внутри Tabs — один из 2–6 разделов одного уровня, контент меняется под табами.",
-   "Выбор значения или режима — Segmented; фильтр списка — Chip; переход на другой экран — навигация.",
+   "Выбор значения или режима — Segmented; фильтр списка — Chip (кроме статусов в списке воркеров на Web, patterns §7.3); переход на другой экран — навигация.",
    0
   ],
   "board:Tab bar": [
@@ -498,12 +518,12 @@
    0
   ],
   "board:Table header cell": [
-   "Заголовок колонки в Table.",
+   "Заголовок колонки таблицы (ряд над строками Table row).",
    "Заголовок блока или карточки — текстовый стиль Heading; вне таблицы не используется.",
    0
   ],
   "board:Table row": [
-   "Строка данных в Table на Web.",
+   "Строка данных таблицы на Web (patterns §3.5).",
    "Compact — List item; пара «название — значение» — Key-value row.",
    0
   ],
@@ -514,7 +534,7 @@
   ],
   "board:Tabs": [
    "2–6 разделов одного контекста.",
-   "Фильтры — Chip / Segmented; основная навигация — Nav item / Tab bar; больше 6 разделов — пересобрать навигацию.",
+   "Фильтры — Chip / Segmented (исключение — статусы в списке воркеров на Web: Tabs с Badge Content=Number, patterns §7.3); основная навигация — Nav item / Tab bar; больше 6 разделов — пересобрать навигацию.",
    0
   ],
   "board:Text block": [
@@ -525,6 +545,11 @@
   "board:Textarea": [
    "Текст длиннее одной строки (комментарий, обращение).",
    "Одна строка — Input; выбор — Select.",
+   0
+  ],
+  "board:Time picker wheel": [
+   "Выбор времени (часы, минуты) в Date range panel.",
+   "Месяц, квартал, год — Period grid; день — Calendar.",
    0
   ],
   "board:Toast": [
@@ -567,6 +592,11 @@
    "плоская навигация; App и Compact — там «назад» в Top bar.",
    0
   ],
+  "Browser bar": [
+   "#2191717003",
+   "#2534033918",
+   0
+  ],
   "Bulk action bar": [
    "выбрана хотя бы одна строка таблицы (Select all в шапке, Checkbox первой ячейкой); Web — плавающая по центру над низом окна, Compact — над Tab bar.",
    "одно действие над строкой — в строке («⋯» → Menu); действия страницы — Page header.",
@@ -594,7 +624,7 @@
   ],
   "Chart card": [
    "график с заголовком, периодом и метрикой.",
-   "одно число без графика — Stat card; таблица данных — Table; несколько графиков в одной карточке.",
+   "одно число без графика — Stat card; таблица данных — таблица из Table row (patterns §3.5); несколько графиков в одной карточке.",
    0
   ],
   "Chart crosshair": [
@@ -604,7 +634,7 @@
   ],
   "Chart gauge": [
    "распределение устройств, воркеров, пулов по статусам с общим итогом (Monitoring «Устройства», «pool status»); одно значение риска (LTV) на шкале.",
-   "динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — список или Stacked bars; доли статусов строкой — Status bar.",
+   "динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — строки List item или Chart plot Type=Stacked bars; доли статусов строкой — Status bar.",
    0
   ],
   "Chart metric": [
@@ -614,7 +644,7 @@
   ],
   "Chart plot": [
    "график внутри Chart card.",
-   "таблица данных — Table; один показатель — Stat card.",
+   "таблица данных — таблица из Table row (patterns §3.5); один показатель — Stat card.",
    0
   ],
   "Chart tooltip": [
@@ -628,7 +658,7 @@
    0
   ],
   "Chip": [
-   "несколько вариантов в ряд или с переносом, выбор одного или нескольких; выбранные фильтры с крестиком.",
+   "несколько вариантов в ряд или с переносом, выбор одного или нескольких; выбранные фильтры с крестиком; фильтр по статусу списка на Compact (patterns §3.5).",
    "режим или вид из 2–4 — Segmented (период графика — Chip, patterns §0 п. 4); разделы — Tabs; неинтерактивная метка — Badge.",
    0
   ],
@@ -689,12 +719,17 @@
   ],
   "Fleet summary": [
    "сводка парка на дашборде: Мониторинг «Главная» (Statuses, Capacity), WL B2B «Analytics → Mining» (Hashrate).",
-   "числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Stat card Tone / Status summary.",
+   "числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Status summary.",
    0
   ],
   "Floating button": [
    "одно частое действие на экране-списке.",
    "на Web — Button в шапке страницы; больше одного действия; форма — кнопка внизу формы.",
+   0
+  ],
+  "Home indicator": [
+   "#3214306401",
+   "#1956694687",
    0
   ],
   "Icon button": [
@@ -712,9 +747,24 @@
    "обычное число — Input.",
    0
   ],
+  "iOS Face ID prompt": [
+   "#1318780319",
+   "#3190258460",
+   0
+  ],
+  "iOS Permission alert": [
+   "#2762489065",
+   "#3498281059",
+   0
+  ],
   "Key-value row": [
    "пара «название — значение» в сводке: подтверждение вывода, детали операции, параметры тарифа.",
-   "нажимаемая строка — List item; сравнение по колонкам — Table.",
+   "нажимаемая строка — List item; сравнение по колонкам — таблица из Table row.",
+   0
+  ],
+  "Keyboard": [
+   "#2965901304",
+   "#1956694687",
    0
   ],
   "Legend item": [
@@ -724,7 +774,7 @@
   ],
   "List item": [
    "строки списков на Compact, перечни монет, воркеров, операций.",
-   "сравнение по многим колонкам на Web — Table; пункт меню — Menu item; множественный выбор — Multiselect option; операция в истории — Transaction; уведомление — Notification.",
+   "сравнение по многим колонкам на Web — таблица из Table row; пункт меню — Menu item; множественный выбор — Multiselect option; операция в истории — Transaction; уведомление — Notification.",
    0
   ],
   "Marker": [
@@ -744,7 +794,7 @@
   ],
   "Modal": [
    "Web: подтверждение — Size=SM (удалить, 2FA при выводе); форма, выгрузка, правка настройки — MD 560 (patterns §6.3); выбор из нескольких вариантов; короткое сообщение с решением — Header=Illustration.",
-   "детали объекта с разделами — отдельная страница, быстрый просмотр — Side panel; сообщение без решения — Toast / Suggest; результат операции с деньгами — Status screen; Compact — Sheet (подтверждение, 2FA, выбор) или экран флоу (App — Kind=Flow, мобильный веб — Kind=Mobile web · Inner).",
+   "детали объекта с разделами — отдельная страница, быстрый просмотр — Side panel; сообщение без решения — Toast / Suggest; итог операции из окна — то же окно с Header=Illustration, размер не меняется (patterns §3.8, §6.3a); Compact — Sheet (подтверждение, 2FA, выбор) или экран флоу (App — Kind=Flow, мобильный веб — Kind=Mobile web · Inner).",
    0
   ],
   "Multiselect": [
@@ -765,6 +815,11 @@
   "Notification": [
    "событие произошло без участия пользователя — выплата, вход, новость (запись в центре уведомлений).",
    "реакция на действие пользователя сейчас — Toast; сообщение в контексте страницы — Suggest.",
+   0
+  ],
+  "OS status bar": [
+   "#82906232",
+   "#518983607",
    0
   ],
   "Page header": [
@@ -909,7 +964,7 @@
   ],
   "Stat card": [
    "одно ключевое число с подписью и динамикой (хешрейт, доход).",
-   "несколько чисел для сравнения — Table / List.",
+   "несколько чисел для сравнения — таблица из Table row (Web) или строки List item (Compact).",
    0
   ],
   "Stat strip": [
@@ -928,18 +983,18 @@
    0
   ],
   "Status screen": [
-   "итог длинной операции на Web: вывод, пополнение, верификация (шаблон экрана, не Base; patterns §3.8).",
-   "результат мелкого действия — Toast; пустой раздел — Empty state; Compact — Status screen · Fullscreen.",
+   "статус всей страницы на Web без окна — доступ закрыт, ссылка устарела, итог мастера-страницы (шаблон экрана в Layout / Web Page=Status, не Base; patterns §3.8, §4.7).",
+   "итог операции из окна (вывод, сохранение) — то же окно, Modal Header=Illustration (§3.8); результат мелкого действия — Toast; пустой раздел — Empty state; Compact — экран Kind=Flow без Top bar (§3.8).",
    0
   ],
   "Status screen · Fullscreen": [
-   "итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).",
-   "нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — Status screen (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
+   "итог операции с деньгами на Compact (App и мобильный веб) без строк деталей — заявка создана, пополнение ожидается: иконка, заголовок, описание, кнопки; каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.",
+   "нужны сумма, комиссия, адрес, хеш — Status screen · Fullscreen · Details; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
    0
   ],
   "Status screen · Fullscreen · Details": [
-   "итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7).",
-   "деталей нет — Status screen · Fullscreen; Web — Status screen (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
+   "итог операции с деньгами на Compact (App и мобильный веб), где важны детали — вывод, обмен, перевод: сумма и строки (комиссия, адрес, хеш, дата); каркас Layout / Compact Kind=Status (patterns §0 п. 9, §1.7); пока набор draft (тёмный legacy-вид, E-316) — экран Kind=Flow без Top bar по образцу §3.8.",
+   "деталей нет — Status screen · Fullscreen; Web — итог в окне формы (Modal Header=Illustration) или Layout / Web Page=Status (§3.8); статус всей страницы — Empty state L; настройки и мелкие действия — Toast.",
    0
   ],
   "Status summary": [
@@ -984,7 +1039,7 @@
   ],
   "Tab": [
    "только внутри Tabs — один из 2–6 разделов одного уровня, контент меняется под табами.",
-   "выбор значения или режима — Segmented; фильтр списка — Chip; переход на другой экран — навигация.",
+   "выбор значения или режима — Segmented; фильтр списка — Chip (кроме статусов в списке воркеров на Web, patterns §7.3); переход на другой экран — навигация.",
    0
   ],
   "Tab bar": [
@@ -1003,12 +1058,12 @@
    0
   ],
   "Table header cell": [
-   "заголовок колонки в Table.",
+   "заголовок колонки таблицы (ряд над строками Table row).",
    "заголовок блока или карточки — текстовый стиль Heading; вне таблицы не используется.",
    0
   ],
   "Table row": [
-   "строка данных в Table на Web.",
+   "строка данных таблицы на Web (patterns §3.5).",
    "Compact — List item; пара «название — значение» — Key-value row.",
    0
   ],
@@ -1019,7 +1074,7 @@
   ],
   "Tabs": [
    "2–6 разделов одного контекста.",
-   "фильтры — Chip / Segmented; основная навигация — Nav item / Tab bar; больше 6 разделов — пересобрать навигацию.",
+   "фильтры — Chip / Segmented (исключение — статусы в списке воркеров на Web: Tabs с Badge Content=Number, patterns §7.3); основная навигация — Nav item / Tab bar; больше 6 разделов — пересобрать навигацию.",
    0
   ],
   "Text block": [

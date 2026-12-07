@@ -53,6 +53,11 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 07.12 — правки проверки C, круг 2 (E-315…E-339; найдено E-340…E-346)
+- Figma: «📖 Как собрать экран» — правила 5–7, шапка §3/§6/§7, промо «не решено», карточка ✗ «форма в Sheet» (Sheet с полями), «Сохранить»; образцы: §3.8 Web Modal MD, §3.7 App поля L, §3.4 Web — Status summary, §7.5 Compact порядок и Padding L, §3.12 — «Сбросить фильтры» Link S и Input вместо Search; заметки §3.7 / §3.8 / §3.9 / §7.4 / §7.14 / §7.15; описания 18 наборов + борды 01 (17), блоки 01 в разделах 13 (5 наборов), Status screen 01 — вид v3.
+- Репо: patterns (форма на Compact — экран, итог операции, подтверждение одной схемой, сброс фильтров, combobox, порог Modal / страница, снятые имена), контракты → описания → борды → снимок when-read; `agent-tree --check` судит имена наборов в рецептах и «Когда» (L-101); when-check — и разделы 13.
+- Открыто: E-340 (Status screen · Fullscreen — legacy, Kind=Status не годится), E-341 (образец §3.13 Web — Side panel → страница), E-344 (11 замечаний layout-audit на неправленых образцах), E-345, E-330 (ждёт OQ P5 п.1). Ждёт Publish Components.
+
 ## 07.12 — правки проверки C, круг 1 (E-279…E-304, найдено E-305…E-314)
 - Пакет в Figma начат 2026-12-07 12:44 UTC (точка отката — Version history). Источник «Когда» — контракт; описания (110) и борды 01 (103) переписаны из контрактов, сверка `when-check` в `contracts:check`. Пороги выбора, Sidebar / Nav item / Tab bar на мобильном вебе, Status summary, Period grid, Status screen · Fullscreen — по одному способу.
 - Флоу: App — Kind=Flow (Button L), мобильный веб — Kind=Mobile web · Inner; 2FA — Modal SM (Web) / Sheet (Compact). «📖 Как собрать экран»: Chart card с периодом, Compact в шаге 2, ✓ / ✗ «Всё умещается», Sheet / Suggest / Modal с реальными текстами.

@@ -10,7 +10,7 @@
 ## 2. Intent
 - Один показатель с подписью: хешрейт, баланс, начислено за 24 ч, активные воркеры. Основа дашборда.
 - Когда использовать: одно ключевое число с подписью и динамикой (хешрейт, доход).
-- Когда нет: несколько чисел для сравнения — Table / List.
+- Когда нет: несколько чисел для сравнения — таблица из Table row (Web) или строки List item (Compact).
 - Правило выбора варианта:
   - Загрузка (19.11): тон до данных неизвестен — Tone=Neutral, State=Skeleton
   - Align (19.11): Start — по умолчанию (дашборд-сводки, ряд метрик); Center — плитки-счётчики статусов воркеров (Web и мобильный дашборд, как в продукте): подпись, число и дельта по центру; у Center боковые поля `space/4` — три плитки в ряд на 375, подпись одна строка «…».
@@ -110,7 +110,7 @@
 ## 12. Figma projection
 - Набор `Stat card`, вариантов 20 из 32; оси: State, Tone, Align, Size.
 - Борда: «Stat card — борда · шаблон v3», разделов 12.
-- Описание: 2548 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Когда нет: Expressive: Поиск: Legacy: Motion:
+- Описание: 2593 знаков, разделы: Status: Level: Stat card: Правила: Длинный текст: A11y: Когда использовать: Когда нет: Expressive: Поиск: Legacy: Motion:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatCard`), Vue `packages/vue/src/DsStatCard.vue`, CSS `claude-ds/components/StatCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -11,7 +11,7 @@
 ## 2. Intent
 - Строка «название — значение» в сводке: название в начале строки, значение в конце.
 - Когда использовать: пара «название — значение» в сводке: подтверждение вывода, детали операции, параметры тарифа.
-- Когда нет: нажимаемая строка — List item; сравнение по колонкам — Table.
+- Когда нет: нажимаемая строка — List item; сравнение по колонкам — таблица из Table row.
 - Правило выбора варианта:
   - State (19.11): Default | Skeleton — ключ остаётся, значение — плашка той же высоты
   - Emphasis: Default — обычная строка; Total — итог: одна на сводку, последней, с линией сверху; Muted — второстепенные строки.
@@ -83,7 +83,7 @@
 ## 12. Figma projection
 - Набор `Key-value row`, вариантов 12 из 12; оси: Emphasis, Leader, State.
 - Борда: «Key-value row — борда · шаблон v3», разделов 11.
-- Описание: 1158 знаков, разделы: Status: Level: Строка «название — Default — A11y: Когда использовать: Когда нет: Правила: Длинный текст: Legacy: Min-width 120 —
+- Описание: 1173 знаков, разделы: Status: Level: Строка «название — Default — A11y: Когда использовать: Когда нет: Правила: Длинный текст: Legacy: Min-width 120 —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`KeyValueRow`), Vue `packages/vue/src/DsKeyValueRow.vue`, CSS `claude-ds/components/KeyValueRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
