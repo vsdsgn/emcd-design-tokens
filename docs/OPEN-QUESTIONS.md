@@ -1,3 +1,7 @@
+## 07.12 — после проверки A (ждёт Стефана)
+- **Publish Components:** Stat card (Skeleton S = Default S, E-150; обводка тонов в цвет заливки, E-052), Promo card (действие M / L — Secondary / Primary, E-151; Center без картинки и крестика, E-148), Account widget (описание: замер Compact, E-153), Fleet summary (описание: формула ячейки, E-155). После Publish — обход «📐 Конструкций» (L-091).
+- **E-153 · Account widget Compact на узком экране — нужно решение.** Замер: 4 подписи целиком — от ширины виджета 327; телефон 320 (виджет 288) — подпись 52.8 из 63, «Попол…». Варианты: (а) как legacy — 3 действия (Пополнить · Перевести · Вывести), «Обменять» — с экрана счёта; (б) 4 иконки, подписи — только aria-label, когда уже 327; (в) оставить «…» (≤ 2 % трафика на 320). Предлагаю (а) только для ширины < 327.
+
 ## 06.12 — после волны находок адаптации (ждёт Стефана)
 - **Publish Components:** Button (подпись HUG, E-083), Promo card (`media reserve`, E-096), Date range field (Label position, E-104), Page header (Content=Tabs only, E-056), Fleet summary (Layout Stack, E-029), Account widget (4 действия Compact, E-048). После Publish — `Layout / Web` Section: Page header → Content=Tabs only (D2 80).
 - **Код (паритет, аддитивно):** нет props `content` (Page header), `labelPosition` (Date range field), `layout="stack"` (Fleet summary), 4-го действия «Обменять» в Account widget compact — `npm run defaults` показывает как «пропущено»; по L-081 — только новые props со старым умолчанием.

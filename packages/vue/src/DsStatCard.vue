@@ -29,9 +29,10 @@ if (!isPassed('info') && props.infoText) nextMajor('StatCard.info', 'без info
 </script>
 <template>
   <div v-if="skeleton" :class="['emcd-stat', tone !== 'neutral' && `emcd-stat--${tone}`, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', 'emcd-stat--skeleton', ambientLight && 'emcd-stat--ambient']" aria-busy="true">
-    <div class="emcd-stat__label-row"><span class="emcd-stat__bone" style="width:96px;height:12px" /></div>
-    <div class="emcd-stat__value-row"><span class="emcd-stat__bone" style="width:140px;height:28px" /></div>
-    <div v-if="delta" class="emcd-stat__delta-row"><span class="emcd-stat__bone" style="width:112px;height:16px" /></div>
+    <!-- 07.12 E-150: полосы как в Figma (S 72 · 100 · 56, M 100 · 140 · 80) -->
+    <div class="emcd-stat__label-row"><span class="emcd-stat__bone" :style="{ width: (size === 's' ? 72 : 100) + 'px', height: '12px' }" /></div>
+    <div class="emcd-stat__value-row"><span class="emcd-stat__bone" :style="{ width: (size === 's' ? 100 : 140) + 'px', height: (size === 's' ? 16 : 20) + 'px' }" /></div>
+    <div v-if="delta" class="emcd-stat__delta-row"><span class="emcd-stat__bone" :style="{ width: (size === 's' ? 56 : 80) + 'px', height: '12px' }" /></div>
     <div v-if="showFooter && $slots.footer" class="emcd-stat__footer"><slot name="footer" /></div>
   </div>
   <div v-else :class="['emcd-stat', tone !== 'neutral' && `emcd-stat--${tone}`, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', ambientLight && 'emcd-stat--ambient']">

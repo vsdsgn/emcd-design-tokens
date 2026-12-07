@@ -123,7 +123,8 @@ function codeBlock(s, d) {
     for (const [g, vs] of Object.entries(groups)) stProps.push(vs.length > 1 ? `\`${camel(g)}\`: ${vs.map(val).join(' | ')}` : `\`${camel(g + ' ' + vs[0])}\`: boolean`);
     if ((s.props || []).some((p) => p.name === 'Loading') && !st.includes('Loading') && !props.some((x) => x.startsWith('`loading`'))) stProps.push('`loading`: boolean');
   }
-  const allProps = [...props, ...stProps.filter((x) => !props.some((y) => y.split(':')[0] === x.split(':')[0]))];
+  // 07.12 (E-147): d.codeProps — фактический API кода, когда он отличается от правил имён (состояния одним `state`, а не булевыми). См. docs/LESSONS.md#l-092
+  const allProps = d.codeProps || [...props, ...stProps.filter((x) => !props.some((y) => y.split(':')[0] === x.split(':')[0]))];
   out.push(`- Vue: \`<Ds${name}>\`; Flutter: \`Ds${name}\`.`);
   if (s.status === 'service') out.push('- Служебный набор: в публичный API библиотеки не выходит — внутренняя часть родителя.');
   out.push(`- Props: ${allProps.join('; ') || 'нет'}.`);
@@ -134,7 +135,7 @@ function codeBlock(s, d) {
     const plat = [...(ring || stPlat.some((v) => /^Focus/.test(v)) ? ['Focus'] : []), ...stPlat.filter((v) => !/^Focus/.test(v))];
     const parts = plat.length ? [`${plat.join(', ')} — из платформы, не props`] : [];
     if (stInner.length) parts.push(`${stInner.join(', ')} — из значения или внутреннее, не props`);
-    if (stProps.length) parts.push(`${stProps.map((x) => x.split(':')[0]).join(', ')} — props`);
+    if (d.codeStates) parts.push(d.codeStates); else if (stProps.length) parts.push(`${stProps.map((x) => x.split(':')[0]).join(', ')} — props`);
     out.push(`- Состояния (${st.join(', ')}): ${parts.join('; ')}.`);
   }
   for (const x of d.code || []) out.push(`- ${x}`);

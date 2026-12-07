@@ -20,7 +20,7 @@ const summary = computed(() => segs.value.map((x) => `${x.label} ${x.value ?? x.
       <span v-for="(x, i) in segs.filter((s) => Number(s.count) > 0)" :key="i" :class="['emcd-status-bar__segment', `emcd-status-bar__segment--${x.tone}`]" :style="{ flexGrow: total ? Number(x.count) / total : 1 }" />
     </div>
     <ul v-if="showLegend" class="emcd-status-bar__legend" aria-hidden="true">
-      <li v-for="(x, i) in segs" :key="i" class="emcd-status-bar__item"><DsLegendSwatch marker="bar" :tone="x.tone" size="m" /><span class="emcd-status-bar__label">{{ x.label }}</span><span class="emcd-status-bar__value">{{ x.value ?? x.count }}</span></li>
+      <li v-for="(x, i) in segs" :key="i" class="emcd-status-bar__item"><DsLegendSwatch marker="bar" :tone="x.tone" size="m" /><span class="emcd-status-bar__label" :title="typeof x.label === 'string' ? x.label : undefined">{{ x.label }}</span><span class="emcd-status-bar__value">{{ x.value ?? x.count }}</span></li>
     </ul>
   </div>
 </template>

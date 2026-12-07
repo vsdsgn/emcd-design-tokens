@@ -448,7 +448,7 @@ export function StatusBar({ caption, showCaption = true, showLegend = true, segm
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
       segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), style: { flexGrow: total ? Number(x.count) / total : 1 } }))),
     showLegend && h('ul', { className: 'emcd-status-bar__legend', 'aria-hidden': true },
-      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label' }, x.label), h('span', { className: 'emcd-status-bar__value' }, x.value ?? x.count)))));
+      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label', title: typeof x.label === 'string' ? x.label : undefined }, x.label), h('span', { className: 'emcd-status-bar__value' }, x.value ?? x.count)))));
 }
 
 /** Bulk action bar — полоса массовых действий над выбранными строками (draft, 22.11): «Выбрано N из M», до двух действий (Button Tertiary M),
@@ -592,11 +592,12 @@ export function StatCard({ tone = 'neutral', align = 'start', size = 'm', label,
   if (arguments[0] && arguments[0].info === undefined && infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
   const cls = cx('emcd-stat', tone !== 'neutral' && 'emcd-stat--' + tone, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', ambientLight && 'emcd-stat--ambient', skeleton && 'emcd-stat--skeleton', className);
   if (skeleton) {
+    const bones = size === 's' ? [72, 100, 16, 56] : [100, 140, 20, 80]; // 07.12 E-150: полосы как в Figma (S 72 · 100 · 56, M 100 · 140 · 80)
     return h('div', { className: cls, 'aria-busy': true, ...rest },
-      h('div', { className: 'emcd-stat__label-row' }, h('span', { className: 'emcd-stat__bone', style: { width: 96, height: 12 } })),
-      h('div', { className: 'emcd-stat__value-row' }, h('span', { className: 'emcd-stat__bone', style: { width: 140, height: 28 } })),
+      h('div', { className: 'emcd-stat__label-row' }, h('span', { className: 'emcd-stat__bone', style: { width: bones[0], height: 12 } })),
+      h('div', { className: 'emcd-stat__value-row' }, h('span', { className: 'emcd-stat__bone', style: { width: bones[1], height: bones[2] } })),
       // строки — как у Default (та же высота): дельта — только при delta, подвал — при showFooter
-      delta && h('div', { className: 'emcd-stat__delta-row' }, h('span', { className: 'emcd-stat__bone', style: { width: 112, height: 16 } })),
+      delta && h('div', { className: 'emcd-stat__delta-row' }, h('span', { className: 'emcd-stat__bone', style: { width: bones[3], height: 12 } })),
       showFooter && footer != null && h('div', { className: 'emcd-stat__footer' }, footer));
   }
   return h('div', { className: cls, ...rest },
@@ -1322,7 +1323,7 @@ export function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, pre
       h(Button, { type: 'primary', size: 's', label: applyLabel, disabled: !done, onClick: () => { if (onApply) onApply(r); } }))));
 }
 
-/** Date range field — поле периода на базе Input M (подпись на рамке): «ДД.ММ.ГГ → ДД.ММ.ГГ» + иконка календаря. state: default | error | disabled | skeleton; hint — ограничение периода до выбора, error — после.
+/** Date range field — поле периода на базе Input (size: Figma / legacy DateRange.Field — l 56; без size — m, NM-21; подпись на рамке): «ДД.ММ.ГГ → ДД.ММ.ГГ» + иконка календаря. state: default | error | disabled | readonly | loading | skeleton (в disabled, readonly, loading, skeleton панель не открывается — 07.12, E-147); hint — ограничение периода до выбора, error — после.
  *  Две схемы: панель продукта — onOpen(event) по нажатию, Enter, Space или ↓ (from / to — готовые строки дат); встроенная — panel (true или props Date range panel):
  *  поповер с Date range panel, value / defaultValue / onChange({ from, to } ISO) — применённый период, open / defaultOpen / onOpenChange; формат дат — formatDate(iso) или локаль (дд.мм.гг).
  *  Esc и «Применить» закрывают панель и возвращают фокус на поле; клик вне — закрывает без применения. Не помещается в экран — поповер выравнивается по концу поля. */
@@ -1336,7 +1337,7 @@ export function DateRangeField({ label = 'Период', from, to, placeholder =
   const fmt = (s) => (s ? (formatDate ? formatDate(s) : shortDate(s, locale)) : null);
   const f = from ?? (builtIn ? fmt(r.from) : null); const tt = to ?? (builtIn ? fmt(r.to) : null);
   const val = f || tt ? `${f || '…'} → ${tt || '…'}` : '';
-  const off = state === 'disabled' || state === 'skeleton';
+  const off = ['disabled', 'skeleton', 'readonly', 'loading'].includes(state); // 07.12 E-147: Read-only и Loading тоже не открывают панель
   const root = React.useRef(null); const input = React.useRef(null); const pop = React.useRef(null);
   const shown = builtIn && isOpen && !off;
   const close = (refocus = true) => { setOpen(false); if (refocus && input.current) input.current.focus(); };

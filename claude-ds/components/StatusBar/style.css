@@ -12,9 +12,12 @@
 .emcd-status-bar__legend { display: flex; flex-wrap: wrap; gap: var(--space-4, 4px) var(--space-24, 24px); margin: 0; padding: 0; list-style: none; }
 .emcd-status-bar__item { display: inline-flex; align-items: center; gap: var(--space-6, 6px); }
 .emcd-status-bar__label { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); }
-.emcd-status-bar__value { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+/* 07.12 (E-146, как Figma после E-136): число легенды — не уже 24 (minWidth), не усекается */
+.emcd-status-bar__value { min-width: 24px; font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-status-bar__caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where(.emcd-fit) .emcd-status-bar__label, :where(.emcd-fit) .emcd-status-bar__value { white-space: nowrap; }
+/* 07.12 (E-146, Figma 2773:499…508): подпись легенды — не шире 120, «…»; полное имя — title / aria-label пункта */
+:where(.emcd-fit) .emcd-status-bar__label { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }

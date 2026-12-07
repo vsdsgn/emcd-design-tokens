@@ -518,12 +518,15 @@
 .emcd-status-bar__legend { display: flex; flex-wrap: wrap; gap: var(--space-4, 4px) var(--space-24, 24px); margin: 0; padding: 0; list-style: none; }
 .emcd-status-bar__item { display: inline-flex; align-items: center; gap: var(--space-6, 6px); }
 .emcd-status-bar__label { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); }
-.emcd-status-bar__value { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+/* 07.12 (E-146, как Figma после E-136): число легенды — не уже 24 (minWidth), не усекается */
+.emcd-status-bar__value { min-width: 24px; font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-status-bar__caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where(.emcd-fit) .emcd-status-bar__label, :where(.emcd-fit) .emcd-status-bar__value { white-space: nowrap; }
+/* 07.12 (E-146, Figma 2773:499…508): подпись легенды — не шире 120, «…»; полное имя — title / aria-label пункта */
+:where(.emcd-fit) .emcd-status-bar__label { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
 
 /* Bulk action bar — 🟠 draft (Figma «🟠 Bulk action bar», 22.11). Поверхность — как у Toast (surface/raised, обводка border/subtle, тень);
    отступы space/8 · space/16 слева · space/8 справа, зазор space/12, радиус radius/control (как Toast). Web — плавающая по центру над низом окна; Compact — над Tab bar. */
@@ -656,7 +659,7 @@
 :where(.emcd-fit) :is(.emcd-page-header__title, .emcd-page-header__subtitle) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Stat card — 🟡 beta (Figma «🟡 Stat card»: State × Tone × Align). Один показатель: подпись, число, единица, дельта.
-   Tone=Neutral — подложка на уровень выше текущей (surface-next) с обводкой; Danger / Warning / Success — status/*-subtle без обводки, значение text/*.
+   Tone=Neutral — подложка на уровень выше текущей (surface-next) с обводкой; Danger / Warning / Success — status/*-subtle, обводка прозрачная (в Figma — в цвет заливки, E-052: геометрия тонов одна), значение text/*.
    Типографика (01.12, как legacy .stat card): подпись Label/LG 16 Medium, значение Display/MD Bold (28 Compact · 40 Web).
    Align=Center — плитки статусов: всё по центру, поля space/4 по бокам и space/32 снизу. Link — Icon button XS в правом нижнем углу.
    min-width size/field/min 160 (04.12, как Figma; до этого 0): плитки статусов — колонка 160 на Web. */
@@ -694,9 +697,12 @@
   background: var(--light-ambient-color, transparent); filter: blur(var(--light-ambient-blur, 48px)); pointer-events: none; }
 /* Skeleton — три полосы на месте подписи, числа и дельты */
 .emcd-stat__bone { display: block; max-width: 100%; border-radius: var(--radius-inner); background: var(--skeleton-base); }
-.emcd-stat--skeleton .emcd-stat__label-row, .emcd-stat--skeleton .emcd-stat__delta-row { height: var(--type-body-sm-line-height, 16px); }
+/* 07.12 (E-150, как Figma): высоты строк скелетона = строкам Default того же Size — M 24 · 36 · 20, S 16 · 28 · 20; плитка не прыгает при загрузке */
+.emcd-stat--skeleton .emcd-stat__label-row { height: var(--type-label-lg-line-height, 24px); }
 .emcd-stat--skeleton .emcd-stat__delta-row { height: 20px; }
-.emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-heading-xl-line-height, 40px); align-items: center; }
+.emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-display-md-line-height, 36px); align-items: center; }
+.emcd-stat--s.emcd-stat--skeleton .emcd-stat__label-row { height: var(--type-label-sm-line-height, 16px); }
+.emcd-stat--s.emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-heading-lg-line-height, 28px); }
 
 /* Tooltip — 🟡 beta (Figma «🟡 Tooltip»: Placement × Tone × Arrow). Только Web и указатель; без действий внутри.
    Пузырь — overlay surface (surface-raised, обводка border-default, тени); уголок 26 × 9 — одна SVG-форма с пузырём, остриё в 8 от элемента. */

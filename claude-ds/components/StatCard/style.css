@@ -1,5 +1,5 @@
 /* Stat card — 🟡 beta (Figma «🟡 Stat card»: State × Tone × Align). Один показатель: подпись, число, единица, дельта.
-   Tone=Neutral — подложка на уровень выше текущей (surface-next) с обводкой; Danger / Warning / Success — status/*-subtle без обводки, значение text/*.
+   Tone=Neutral — подложка на уровень выше текущей (surface-next) с обводкой; Danger / Warning / Success — status/*-subtle, обводка прозрачная (в Figma — в цвет заливки, E-052: геометрия тонов одна), значение text/*.
    Типографика (01.12, как legacy .stat card): подпись Label/LG 16 Medium, значение Display/MD Bold (28 Compact · 40 Web).
    Align=Center — плитки статусов: всё по центру, поля space/4 по бокам и space/32 снизу. Link — Icon button XS в правом нижнем углу.
    min-width size/field/min 160 (04.12, как Figma; до этого 0): плитки статусов — колонка 160 на Web. */
@@ -37,6 +37,9 @@
   background: var(--light-ambient-color, transparent); filter: blur(var(--light-ambient-blur, 48px)); pointer-events: none; }
 /* Skeleton — три полосы на месте подписи, числа и дельты */
 .emcd-stat__bone { display: block; max-width: 100%; border-radius: var(--radius-inner); background: var(--skeleton-base); }
-.emcd-stat--skeleton .emcd-stat__label-row, .emcd-stat--skeleton .emcd-stat__delta-row { height: var(--type-body-sm-line-height, 16px); }
+/* 07.12 (E-150, как Figma): высоты строк скелетона = строкам Default того же Size — M 24 · 36 · 20, S 16 · 28 · 20; плитка не прыгает при загрузке */
+.emcd-stat--skeleton .emcd-stat__label-row { height: var(--type-label-lg-line-height, 24px); }
 .emcd-stat--skeleton .emcd-stat__delta-row { height: 20px; }
-.emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-heading-xl-line-height, 40px); align-items: center; }
+.emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-display-md-line-height, 36px); align-items: center; }
+.emcd-stat--s.emcd-stat--skeleton .emcd-stat__label-row { height: var(--type-label-sm-line-height, 16px); }
+.emcd-stat--s.emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-heading-lg-line-height, 28px); }

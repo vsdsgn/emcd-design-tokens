@@ -906,7 +906,8 @@ export interface DateRangeFieldProps {
   /** Ограничение периода — до выбора; error — после (вместо hint). */
   hint?: ReactNode;
   error?: ReactNode;
-  state?: 'default' | 'error' | 'disabled' | 'skeleton';
+  /** readonly / loading — 07.12 (E-147, как Figma State Read-only / Loading): панель не открывается, состояние уходит во вложенный Input. */
+  state?: 'default' | 'error' | 'disabled' | 'readonly' | 'loading' | 'skeleton';
   labelPosition?: 'on-border' | 'above';
   /** Размер вложенного Input (07.12, E-138; только добавлено): Figma и legacy `DateRange.Field` — l 56; без size — m 48, как раньше (в следующем major по умолчанию l, NM-21). */
   size?: 's' | 'm' | 'l';
