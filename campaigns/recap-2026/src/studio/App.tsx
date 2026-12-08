@@ -22,7 +22,14 @@ function useHashRoute() {
 }
 
 export function App() {
-  const init = useMemo(loadState, []);
+  // QA deep links (prototype only): ?preset=builtin-film|builtin-digital… · ?archetype=explorer|builder|keeper|optimizer|titan · ?persona=<fixture key>
+  const init = useMemo(() => {
+    const st = loadState(); const q = new URLSearchParams(location.search);
+    const pid = q.get('preset'); const arch = q.get('archetype'); const persona = q.get('persona');
+    const activeId = pid && st.presets.some(p => p.id === pid) ? pid : st.activeId;
+    const presets = arch || persona ? st.presets.map(p => (p.id === activeId ? { ...p, data: { ...p.data, ...(persona ? { personaId: persona } : {}), ...(arch ? { archetype_v1_override: arch as any } : {}) } } : p)) : st.presets;
+    return { presets, activeId };
+  }, []);
   const [presets, setPresets] = useState<StudioPreset[]>(init.presets);
   const [activeId, setActiveId] = useState(init.activeId);
   const [compareId, setCompareId] = useState<string | null>(null);

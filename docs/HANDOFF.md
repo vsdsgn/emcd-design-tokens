@@ -53,6 +53,7 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
 ## 02.12 — Year in Review 2026 (кампания, отдельно от DS)
+- 08.12: тема **digital-v1** (архетипы v1 Explorer / Builder / Keeper / Optimizer / Titan, плеер по манифесту, плейсхолдеры). Дев-хендофф: `campaigns/recap-2026/docs/DIGITAL-V1.md`. Фильм v2: `docs/FILM-V2.md`.
 - Прототип Creative Concept Studio: `campaigns/recap-2026/` (свой package.json; токены и лого только читаются, сборка DS не тронута). README там же: архитектура, контракт данных, правила, зависимости от бэкенда.
 - Просмотр: приватный Artifact «EMCD Recap Studio» (claude.ai). Данные — mock. Брендбук / Continuity & Control / 3D-исходники недоступны → материалы и свет временные.
 

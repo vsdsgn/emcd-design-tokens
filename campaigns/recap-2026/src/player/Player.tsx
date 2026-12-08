@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CreativeEngine, type Quality } from '../creative/engine';
 import { RenderStage } from '../creative/renderStage';
 import { FilmStage } from '../creative/filmStage';
+import { MotionStage } from '../motion/stage';
+import { DIGITAL_SCENES, type SceneKey } from '../motion/types';
+import { ARCHETYPES_V1 } from '../engine/archetypeV1';
 import { CoinWorld } from '../creative/coinWorld';
 import { CONCEPTS, type ConceptParams } from '../creative/concepts';
 import type { Insight, SceneId } from '../engine/personalization';
@@ -48,6 +51,7 @@ export function Player(props: PlayerProps) {
   const stageHost = useRef<HTMLDivElement>(null);
   const stage = useRef<RenderStage | null>(null);
   const film = useRef<FilmStage | null>(null);
+  const motion = useRef<MotionStage | null>(null);
   const world = useRef<CoinWorld | null>(null);
   const [fallback, setFallback] = useState<string | null>(null);
   const scenes = useMemo(() => playableScenes(preset, insight), [preset, insight]);
@@ -163,22 +167,29 @@ export function Player(props: PlayerProps) {
   const fields = shareFields(insight, preset.share);
   const worldMode = look.params.three.backdrop === 'world';
   const filmMode = look.params.three.backdrop === 'film';
-  const renderMode = look.params.three.backdrop === 'render' || worldMode || filmMode;
+  const digitalMode = look.params.three.backdrop === 'digital';
+  const videoMode = filmMode || digitalMode; // pre-rendered video: no per-scene animation to skip
+  const renderMode = look.params.three.backdrop === 'render' || worldMode || videoMode;
   // Render stage (H — Cinematic): animated hero renders + designed cuts, its own WebGL context
   useEffect(() => {
     if (worldMode && !world.current && stageHost.current) { try { if (stage.current) { stage.current.dispose(); stage.current = null; } world.current = new CoinWorld(stageHost.current); world.current.setInsight(insight); world.current.show(id, true); (window as any).__world = world.current; } catch (e) { console.error('[Player] CoinWorld failed', e); world.current = null; } }
     if (!worldMode && world.current) { world.current.dispose(); world.current = null; }
+    if (digitalMode && !motion.current && stageHost.current) { motion.current = new MotionStage(stageHost.current); motion.current.setContext(scenes.map(sceneKey), insight.archetypeV1.primary); motion.current.show(sceneKey(id)); }
+    if (!digitalMode && motion.current) { motion.current.dispose(); motion.current = null; }
     if (filmMode && !film.current && stageHost.current) { film.current = new FilmStage(stageHost.current, renderFor); film.current.show(id, { instant: true }); }
     if (!filmMode && film.current) { film.current.dispose(); film.current = null; }
-    if (renderMode && !worldMode && !filmMode && !stage.current && stageHost.current) { try { stage.current = new RenderStage(stageHost.current, renderFor); stage.current.show(id, { instant: true }); } catch { stage.current = null; } }
-    if ((!renderMode || filmMode) && stage.current) { stage.current.dispose(); stage.current = null; }
+    if (renderMode && !worldMode && !videoMode && !stage.current && stageHost.current) { try { stage.current = new RenderStage(stageHost.current, renderFor); stage.current.show(id, { instant: true }); } catch { stage.current = null; } }
+    if ((!renderMode || videoMode) && stage.current) { stage.current.dispose(); stage.current = null; }
     eng.current?.setActive(!(renderMode && look.params.three.particles <= 0.01));
-  }, [renderMode, worldMode, filmMode, look.params.three.particles]);
-  useEffect(() => () => { film.current?.dispose(); film.current = null; stage.current?.dispose(); stage.current = null; world.current?.dispose(); world.current = null; }, []);
+  }, [renderMode, worldMode, filmMode, digitalMode, look.params.three.particles]);
+  // the archetype is assigned once per recap; folders follow it (QA override included)
+  useEffect(() => { motion.current?.setContext(scenes.map(sceneKey), insight.archetypeV1.primary); }, [insight, scenes]);
+  useEffect(() => () => { motion.current?.dispose(); motion.current = null; film.current?.dispose(); film.current = null; stage.current?.dispose(); stage.current = null; world.current?.dispose(); world.current = null; }, []);
   useEffect(() => { world.current?.setInsight(insight); }, [insight]);
-  useEffect(() => { film.current?.show(id); world.current?.show(id); const t = look.params.motion.transition; stage.current?.show(id, { transition: (['zoom', 'light', 'liquid', 'blinds', 'fade', 'cut'].includes(t) ? t : 'auto') as any }); }, [id]);
+  useEffect(() => { motion.current?.show(sceneKey(id)); film.current?.show(id); world.current?.show(id); const t = look.params.motion.transition; stage.current?.show(id, { transition: (['zoom', 'light', 'liquid', 'blinds', 'fade', 'cut'].includes(t) ? t : 'auto') as any }); }, [id]);
   useEffect(() => { if (world.current) Object.assign(world.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, reduced, paused: isPaused, scrub: props.scrub ?? null });
     if (film.current) { film.current.setReduced(reduced); film.current.setPaused(isPaused); }
+    if (motion.current) { motion.current.setReduced(reduced); motion.current.setPaused(isPaused); }
     if (stage.current) Object.assign(stage.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, glint: look.params.shader.glow, reduced, paused: isPaused, scrub: props.scrub ?? null, moveAmount: look.params.three.rotation }); });
 
   return (
@@ -196,13 +207,13 @@ export function Player(props: PlayerProps) {
         <span className="player__mark" dangerouslySetInnerHTML={{ __html: MARK_SVG }} />
         <span className="player__title">{insight.d.isSimulation ? 'Mining 2026 · simulation' : 'Mining 2026'}</span>
         <button className="emcd-btn emcd-btn--ghost emcd-icon-btn" onClick={() => setPaused(p => !p)} aria-label={isPaused ? 'Play' : 'Pause'} dangerouslySetInnerHTML={{ __html: isPaused ? DS_ICON.play : DS_ICON.pause }} />
-        {!filmMode && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn" onClick={skipAnim} aria-label="Skip animation" dangerouslySetInnerHTML={{ __html: DS_ICON.skipForward }} />}
+        {!videoMode && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn" onClick={skipAnim} aria-label="Skip animation" dangerouslySetInnerHTML={{ __html: DS_ICON.skipForward }} />}
         {props.mode === 'user' && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn" onClick={exit} aria-label="Close and save progress" dangerouslySetInnerHTML={{ __html: DS_ICON.close }} />}
       </div>
       <button className="tap tap--prev" onClick={prev} aria-label="Previous story" disabled={index === 0} />
       <button className="tap tap--next" onClick={next} aria-label="Next story" disabled={index === scenes.length - 1} />
       <SceneView id={id} k={`${id}-${index}-${insight.recap.recap_id}`} insight={insight} concept={look.concept} layout={L} reduced={reduced} skip={skip > 0}
-        override={look.sc ? { headline: look.sc.headline, body: look.sc.body } : undefined}
+        override={digitalMode && id === 'dna' && insight.archetypeV1.primary ? { headline: ARCHETYPES_V1[insight.archetypeV1.primary].name, body: ARCHETYPES_V1[insight.archetypeV1.primary].line } : look.sc ? { headline: look.sc.headline, body: look.sc.body } : undefined}
         calendar3d={cal3d ?? false} onToggle3d={() => setCal3d(v => !(v ?? (eng.current?.sceneTime ?? 0) > 4.2))}
         onShare={() => { setShare(true); track('recap_share_previewed', { story_id: id }); }} onSummary={() => setSummary(true)}
         onReplay={() => setIndex(0)} onDone={exit}
@@ -217,7 +228,7 @@ export function Player(props: PlayerProps) {
           ? <button className="navbtn navbtn--cta emcd-btn emcd-btn--primary emcd-btn--l" onClick={onCta} title={cta.destination}>{cta.label}</button>
           : <button className="navbtn navbtn--next emcd-btn emcd-btn--primary emcd-btn--l" onClick={next} hidden={last}><span>Next</span><span className="navbtn__icon" dangerouslySetInnerHTML={{ __html: DS_ICON.arrowRight }} /></button>}
       </nav>
-      {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} stage={(film.current ?? world.current ?? stage.current) as any} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
+      {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} stage={(motion.current ?? film.current ?? world.current ?? stage.current) as any} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
       {summary && <Summary insight={insight} preset={preset} onClose={() => setSummary(false)} />}
       {toast && <div className="toast" role="status" onAnimationEnd={() => setToast(null)}>{toast}</div>}
     </div>
@@ -238,6 +249,9 @@ function PosterFrame({ insight, fields }: { insight: Insight; fields: ReturnType
   );
 }
 export { ARCHETYPES };
+
+/** Narrative scene → digital storyboard scene (onboarding opens on genesis). */
+export const sceneKey = (id: SceneId): SceneKey => (id === 'onboarding' ? 'genesis' : (DIGITAL_SCENES as readonly string[]).includes(id) ? (id as SceneKey) : 'genesis');
 
 /** The single number a Monument scene casts in metal (brand glyph subset only). */
 export function heroTextFor(id: SceneId, ins: Insight): string {

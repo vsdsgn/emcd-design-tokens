@@ -9,7 +9,7 @@ const TMP = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'demo-'));
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await b.newContext({ viewport: { width: K.w, height: K.h }, deviceScaleFactor: K.dpr, isMobile: !!K.mob, hasTouch: !!K.mob });
   const p = await ctx.newPage();
-  await p.goto(`${BASE}?film=${VAR}#play`);
+  await p.goto(`${BASE}?preset=${process.env.PRESET || 'builtin-film'}&film=${VAR}${process.env.ARCH ? '&archetype=' + process.env.ARCH : ''}#play`);
   if (K.modal) await p.addStyleTag({ content: 'body{background:#0b0b0c}.usermode{inset:auto;left:50%;top:50%;width:1040px;height:680px;transform:translate(-50%,-50%);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}' });
   await p.waitForTimeout(800);
   const cdp = await ctx.newCDPSession(p); const frames = [];

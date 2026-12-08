@@ -412,3 +412,8 @@ table.spec th, table.spec td { text-align: left; vertical-align: top; padding: 6
   .ds .emcd-btn--l { --h: var(--control-height-md, 40px); --fs: 14px; --lh: 20px; }
   .ds .emcd-btn--l svg { width: 20px; height: 20px; }
 }
+
+/* digital-v1 (MotionStage): same square art zone as the film; placeholder media carry a visible badge */
+.motion__badge { position: absolute; z-index: 3; left: var(--m, 16px); top: calc(76px + env(safe-area-inset-top, 0px)); padding: 4px 8px; border-radius: var(--radius-xs, 4px);
+  font: 600 11px/1 var(--brand-font-family-mono, monospace); letter-spacing: .04em; text-transform: uppercase; color: #111; background: #ebff00; }
+.motion__badge[hidden] { display: none; }

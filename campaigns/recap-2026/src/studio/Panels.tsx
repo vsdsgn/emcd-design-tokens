@@ -61,7 +61,7 @@ export function ThreeDPanel(p: PanelProps) {
     <div className="panel">
       <EditingNote p={p} />
       <Group title="3D backdrop (EMCD render style)" note={`Procedural stand-ins in the language of EMCD renders: black anodised metal, knurling, chrome, warm glow. Numerals: ${FONT_IS_BRAND ? 'Roobert PRO glyphs' : 'Helvetiker fallback (brand font not built in)'}.`}>
-        <Select label="Backdrop" value={t.backdrop} options={[['film', 'One Scene: Blender film (loops + camera flights)'], ['world', 'Coin World: one live 3D scene (EMCD coin model)'], ['render', 'Render per scene (stills)'], ['farm', 'Mining hall — rows of ASICs'], ['studio', 'Studio — cyclorama + plinth'], ['vault', 'Vault — black coin stacks'], ['void', 'Void — black floor only'], ['none', 'None (shader field only)']]} onChange={v => s({ backdrop: v })} />
+        <Select label="Backdrop" value={t.backdrop} options={[['digital', 'Digital v1: archetype video theme (manifest)'], ['film', 'One Scene: Blender film (loops + camera flights)'], ['world', 'Coin World: one live 3D scene (EMCD coin model)'], ['render', 'Render per scene (stills)'], ['farm', 'Mining hall — rows of ASICs'], ['studio', 'Studio — cyclorama + plinth'], ['vault', 'Vault — black coin stacks'], ['void', 'Void — black floor only'], ['none', 'None (shader field only)']]} onChange={v => s({ backdrop: v })} />
         <Slider label="Backdrop depth (fog distance)" value={t.backdropDepth} min={0.2} max={2.5} onChange={v => s({ backdropDepth: v })} />
         <Select label="Machine glow" value={t.glow} options={[['amber', 'Amber (ASIC render)'], ['violet', 'Violet 500'], ['lime', 'Lime (super-accent)']]} onChange={v => s({ glow: v })} />
       </Group>
@@ -218,6 +218,7 @@ export function DataPanel(p: PanelProps) {
       )}
       <Group title="Archetype" note="Assigned from data. Override is a DESIGN/TEST tool and is labelled in the UI and poster.">
         <Select label="Design / test override" value={(d.archetype_override ?? '') as any} options={[['', 'None — data-assigned'], ['none', 'Force neutral “My Mining Journey”'], ...Object.keys(ARCHETYPES).map(k => [k, ARCHETYPES[k as keyof typeof ARCHETYPES].name])] as any} onChange={(v: string) => s({ archetype_override: (v || null) as any })} />
+        <Select label="Digital v1 archetype — QA preview only" value={(d.archetype_v1_override ?? '') as any} options={[['', 'None — data-assigned (archetype-v1 model)'], ['explorer', 'Explorer'], ['builder', 'Builder'], ['keeper', 'Keeper'], ['optimizer', 'Optimizer'], ['titan', 'Titan']] as any} onChange={(v: string) => s({ archetype_v1_override: (v || null) as any })} />
         <dl className="kv kv--sm">
           <div><dt>Lifecycle</dt><dd>{ins.lifecycle}</dd></div>
           <div><dt>Tags</dt><dd>{ins.tags.join(', ') || '—'}</dd></div>

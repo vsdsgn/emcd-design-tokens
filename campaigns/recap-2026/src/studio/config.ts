@@ -26,7 +26,7 @@ export function makePreset(base: ConceptId, name?: string, extra: Partial<Studio
 }
 
 export function builtinPresets(): StudioPreset[] {
-  const list = (['film', 'world', 'cinematic', 'flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'] as ConceptId[]).map(c => ({ ...makePreset(c), id: `builtin-${c}`, builtin: true }));
+  const list = (['digital', 'film', 'world', 'cinematic', 'flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'] as ConceptId[]).map(c => ({ ...makePreset(c), id: `builtin-${c}`, builtin: true }));
   const mix = makePreset('flow', 'Mix — B intro · A scale · C DNA', { id: 'builtin-mix', builtin: true });
   mix.scenes = mix.scenes.map(s => ({ ...s, concept: s.id === 'scale' || s.id === 'consistency' ? 'build' : s.id === 'dna' || s.id === 'poster' ? 'dna' : null }));
   return [...list, mix];
@@ -34,7 +34,7 @@ export function builtinPresets(): StudioPreset[] {
 
 const KEY = 'emcd-recap-studio-v1';
 // bump when built-in concept defaults change: saved copies of built-ins are then dropped (custom presets are kept)
-const DEFAULTS_VERSION = 7;
+const DEFAULTS_VERSION = 8; // 8: digital-v1 added as the first built-in
 export function loadState(): { presets: StudioPreset[]; activeId: string } {
   const builtins = builtinPresets();
   try {

@@ -4,6 +4,7 @@ import type { ArchetypeId, BehavioralTag, DataOverrides, Eligibility, Lifecycle,
 import { fmtHash, fmtNum, type Derived } from '../data/derive';
 import { deriveV3, SNAPSHOT, type V3Persona, type V3Status } from '../data/contract';
 import { daysBetween, fmtDate } from '../data/rng';
+import { archetypeInput, classifyV1, MODEL_V1, type ArchetypeV1Result } from './archetypeV1';
 
 export const THRESHOLDS = {
   recentDays: 30,            // "recent" window at cut-off for active/dormant/unknown
@@ -37,6 +38,7 @@ export interface Insight {
   lifecycle: Lifecycle; tags: BehavioralTag[]; scores: Partial<Record<ArchetypeId, number>>;
   stories: SceneId[];
   reasons: Record<string, string>; // why each scene / CTA / archetype was (not) selected — quality panel
+  archetypeV1: ArchetypeV1Result;   // digital-v1: computed ONCE per recap from period facts
   best: { kind: string; title: string; value: string; unit: string; date: string | null; dayIndex: number | null; caption: string } | null;
   achievements: Array<{ id: string; label: string; value: string; unit: string; sensitive: boolean }>;
 }
@@ -97,6 +99,11 @@ export function buildInsight(ov: DataOverrides): Insight {
   if (ov.archetype_override === 'none') archetype = null;
   else if (ov.archetype_override && ov.archetype_override in ARCHETYPES) archetype = { id: ov.archetype_override, evidence: evidenceFor(ov.archetype_override, d, { growthPct, activity, postStart, years, refs }), override: true };
 
+  // Archetypes v1 (digital-v1): one classification per recap; a QA override replaces the id but keeps the evidence for review
+  let archetypeV1 = classifyV1(archetypeInput(p, lifecycle));
+  reasons.archetype_v1 = `${archetypeV1.primary ?? 'none'} · ${archetypeV1.reason.code} · ${archetypeV1.reason.detail}`;
+  if (ov.archetype_v1_override) archetypeV1 = { ...archetypeV1, primary: ov.archetype_v1_override, secondary: null, reason: { code: 'OVERRIDE', detail: `QA override (data says ${archetypeV1.primary ?? 'none'})` }, override: true };
+
   // story: mandatory core + at most N optional chapters with real data
   let stories: SceneId[];
   if (lifecycle === 'never_mined') stories = ['genesis', 'onboarding', 'next'];
@@ -134,10 +141,11 @@ export function buildInsight(ov: DataOverrides): Insight {
     hashrate_by_algorithm: d.algos.map(x => x.series), peak_active_workers: d.workersPeak, subaccounts: null,
     personal_records: best ? [{ kind: best.kind, date: best.date, value: best.value, unit: best.unit, label: best.title }] : [],
     referral_summary: p.referrals ? { activated: p.referrals.first_activated_in_period, rewards_by_coin: [] } : null,
-    archetype, available_stories: stories, available_share_cards: lifecycle === 'never_mined' ? [] : ['stories', 'feed', 'square'],
+    archetype, archetype_v1: { id: archetypeV1.primary, secondary: archetypeV1.secondary, model: MODEL_V1.version, reason_code: archetypeV1.reason.code, override: archetypeV1.override },
+    available_stories: stories, available_share_cards: lifecycle === 'never_mined' ? [] : ['stories', 'feed', 'square'],
     primary_cta: cta, privacy_settings: { show_hashrate: false, show_financials: false, show_name: false, show_dates: false, show_archetype: true, show_referral_link: false },
   };
-  return { recap, d, lifecycle, tags, scores, stories, reasons, best, achievements };
+  return { recap, d, lifecycle, tags, scores, stories, reasons, best, achievements, archetypeV1 };
 }
 
 function evidenceFor(id: ArchetypeId, d: Derived, e: { growthPct: number | null; activity: number; postStart: number; years: number; refs: number }): string[] {

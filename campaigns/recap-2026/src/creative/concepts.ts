@@ -4,7 +4,7 @@ import type { ArchetypeId } from '../data/types';
 import type { FormationId, CalendarLayout, Palette } from './formations';
 import type { SceneId } from '../engine/personalization';
 
-export type ConceptId = 'film' | 'world' | 'cinematic' | 'flow' | 'build' | 'dna' | 'signal' | 'machine' | 'monument' | 'mint';
+export type ConceptId = 'digital' | 'film' | 'world' | 'cinematic' | 'flow' | 'build' | 'dna' | 'signal' | 'machine' | 'monument' | 'mint';
 export type MaterialId = 'anodised' | 'silver' | 'glass' | 'violet-glass' | 'ceramic';
 export type Easing = 'standard' | 'out' | 'inOut' | 'expo' | 'back' | 'linear';
 export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut' | 'auto' | 'zoom' | 'light' | 'liquid' | 'blinds';
@@ -12,7 +12,7 @@ export type TransitionType = 'morph' | 'sweep' | 'burst' | 'fade' | 'cut' | 'aut
 export interface ThreeParams {
   sculptGeometry: 'auto' | ArchetypeId | 'journey';
   sculptForm: 'sculpture' | 'medal';
-  backdrop: 'film' | 'world' | 'render' | 'none' | 'farm' | 'studio' | 'vault' | 'void'; backdropDepth: number; glow: 'amber' | 'violet' | 'lime';
+  backdrop: 'digital' | 'film' | 'world' | 'render' | 'none' | 'farm' | 'studio' | 'vault' | 'void'; backdropDepth: number; glow: 'amber' | 'violet' | 'lime';
   material: MaterialId; color: string; accentColor: string;
   roughness: number; metalness: number; transmission: number; emission: number;
   keyLight: number; rimLight: number; envLight: number; shadows: number;
@@ -73,6 +73,21 @@ const story = (over: Concept['formations'] = {}): Concept['formations'] => ({
 });
 
 export const CONCEPTS: Record<ConceptId, Concept> = {
+  digital: {
+    id: 'digital', letter: 'K', name: 'Digital v1', emotion: 'Your year, your archetype',
+    metaphor: 'Digital storyboard (source of truth): pre-rendered video per archetype; UI, metrics, localisation and logo are a separate code layer',
+    description: 'Theme digital-v1: reveal → loop → transition → loop, five archetype folders (Explorer, Builder, Keeper, Optimizer, Titan) over a shared set. Media are produced in ChatGPT / Higgsfield and dropped in by manifest; until then labelled placeholders play.',
+    ground: { bg: '#000000', ink: '#ffffff', muted: 'rgba(255,255,255,.6)', light: false },
+    palette: { levels: ['#262626', '#4e228e', '#7a38db', '#ac65fb', '#ecdbff'], missing: '#4d4d4d', outside: '#1a1a1a', accent: '#8f42ff', highlight: '#ffffff', dust: '#351664' },
+    formations: story(),
+    defaults: {
+      three: { sculptGeometry: 'auto', sculptForm: 'sculpture', backdrop: 'digital', backdropDepth: 1, glow: 'violet', material: 'silver', color: '#d9d9de', accentColor: '#8f42ff', roughness: 0.2, metalness: 1, transmission: 0, emission: 0, keyLight: 2, rimLight: 2, envLight: 0.8, shadows: 0, cameraAngle: 0, cameraTilt: 0, fov: 36, distance: 1, depth: 1, scale: 1, rotation: 1, particleDensity: 8, particles: 0, modules: 0, sculpture: 0, moduleShape: 'auto', calendarLayout: 'auto' },
+      shader: { preset: 'none', noise: 0, distortion: 0, flow: 0, speed: 0.4, turbulence: 0, glow: 0.5, frequency: 0.25, amplitude: 0.3, colorMap: 'violet', seed: 1, particleShape: 'glow', additive: true, particleSize: 0.75 },
+      motion: { ...baseMotion, transition: 'auto', choreography: 'orbit', easing: 'inOut', stagger: 0.55, duration: 2.4 },
+      layout: { ...baseLayout, weight: 500 },
+    },
+    moodboard: [{ ref: 'Digital storyboard (Stefan, 12.2026)', url: '', principle: 'Source of truth for the visuals; the metal concept and procedural WebGL are not used.' }],
+  },
   film: {
     id: 'film', letter: 'J', name: 'One Scene', emotion: 'Your year as one journey',
     metaphor: 'NEW: the whole recap is one continuous Blender scene; every slide is a place in it and the camera flies between them',
@@ -271,4 +286,4 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
   },
 };
 
-export const CONCEPT_LIST: ConceptId[] = ['film', 'world', 'cinematic', 'flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'];
+export const CONCEPT_LIST: ConceptId[] = ['digital', 'film', 'world', 'cinematic', 'flow', 'build', 'dna', 'machine', 'monument', 'mint', 'signal'];

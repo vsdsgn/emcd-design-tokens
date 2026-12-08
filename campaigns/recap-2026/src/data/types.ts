@@ -43,6 +43,8 @@ export interface MiningRecap {
   personal_records: Array<{ kind: string; date: string | null; value: string; unit: string; label: string }>;
   referral_summary: { activated: number | null; rewards_by_coin: Array<{ coin: string; amount: string }> } | null;
   archetype: { id: ArchetypeId; evidence: string[]; override?: boolean } | null;
+  /** Archetypes v1 (digital-v1): assigned once per recap. `secondary` is a stored trait only (no extra media). */
+  archetype_v1: { id: 'explorer' | 'builder' | 'keeper' | 'optimizer' | 'titan' | null; secondary: string | null; model: string; reason_code: string; override?: boolean } | null;
   available_stories: string[];
   available_share_cards: string[];
   primary_cta: { type: string; label: string; destination: string; metric: string } | null;
@@ -86,5 +88,6 @@ export interface DataOverrides {
   off_rate?: number;
   referrals?: number;
   archetype_override?: ArchetypeId | 'none' | null; // DESIGN/TEST OVERRIDE ONLY
+  archetype_v1_override?: 'explorer' | 'builder' | 'keeper' | 'optimizer' | 'titan' | null; // QA preview of digital-v1 themes ONLY, never production
   algorithm_index?: number;
 }

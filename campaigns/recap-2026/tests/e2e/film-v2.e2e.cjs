@@ -20,7 +20,7 @@ async function open(b, v, extra = {}) {
   const page = await ctx.newPage(); const errors = [];
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); page.on('pageerror', e => errors.push(String(e)));
   const films = []; page.on('request', r => { if (r.url().includes('film-v2/')) films.push(r.url().split('film-v2/')[1]); });
-  await page.goto(`${BASE}?film=${VARIANT}#play`);
+  await page.goto(`${BASE}?preset=builtin-film&film=${VARIANT}#play`);
   if (v.modal) await page.addStyleTag({ content: `.usermode{inset:auto;left:50%;top:50%;width:${v.modal.w}px;height:${v.modal.h}px;transform:translate(-50%,-50%);border-radius:16px;overflow:hidden}` });
   await page.getByRole('button', { name: /Open my 2026|Resume|Watch again/ }).click();
   await page.waitForFunction(() => window.__film && window.__film.state.phase !== 'idle');
