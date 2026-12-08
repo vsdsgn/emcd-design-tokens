@@ -1,0 +1,211 @@
+{
+  "scene_order": [
+    "genesis",
+    "journey",
+    "rewards",
+    "scale",
+    "consistency",
+    "best",
+    "efficiency",
+    "dna",
+    "poster",
+    "next"
+  ],
+  "clips": [
+    {
+      "file": "originals-24fps/genesis_reveal.mp4",
+      "type": "reveal",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 3.042,
+      "audio": false,
+      "bytes": 1995224
+    },
+    {
+      "file": "originals-24fps/genesis.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 4852354
+    },
+    {
+      "file": "originals-24fps/journey.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 2113002
+    },
+    {
+      "file": "originals-24fps/rewards.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 3106792
+    },
+    {
+      "file": "originals-24fps/scale.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 3665169
+    },
+    {
+      "file": "originals-24fps/consistency.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 3587053
+    },
+    {
+      "file": "originals-24fps/best.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 3548788
+    },
+    {
+      "file": "originals-24fps/efficiency.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 4416382
+    },
+    {
+      "file": "originals-24fps/dna.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 6193327
+    },
+    {
+      "file": "originals-24fps/poster.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 6722419
+    },
+    {
+      "file": "originals-24fps/next.mp4",
+      "type": "loop",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 4564915
+    },
+    {
+      "file": "originals-24fps/genesis__journey.mp4",
+      "type": "transition",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 6981301
+    },
+    {
+      "file": "originals-24fps/journey__rewards.mp4",
+      "type": "transition",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 4894686
+    },
+    {
+      "file": "originals-24fps/rewards__scale.mp4",
+      "type": "transition",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 4744116
+    },
+    {
+      "file": "originals-24fps/scale__consistency.mp4",
+      "type": "transition",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 6814898
+    },
+    {
+      "file": "originals-24fps/consistency__best.mp4",
+      "type": "transition",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 5290126
+    },
+    {
+      "file": "originals-24fps/best__efficiency.mp4",
+      "type": "transition",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 7974341
+    },
+    {
+      "file": "originals-24fps/efficiency__dna.mp4",
+      "type": "transition",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 9092304
+    },
+    {
+      "file": "originals-24fps/dna__poster.mp4",
+      "type": "transition",
+      "width": 1440,
+      "height": 1440,
+      "fps": "24/1",
+      "duration": 5.042,
+      "audio": false,
+      "bytes": 7294711
+    }
+  ],
+  "missing": [
+    "poster__next.mp4"
+  ],
+  "source": "Kling 4.0, reduced storyboard reference",
+  "status": "motion candidate"
+}
