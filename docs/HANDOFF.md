@@ -966,3 +966,7 @@ Button заменён: новый компонент «Button» (страниц�
 
 ### Codex · Q6 и Chrome, 08.12.2026
 Chrome авторизован: экспорт Claude DS подтверждает отставание bundle.js/types. Обновление блокирует Organization disabled в связанном чате; live-snapshot не подменять. В изолированной ветке recovery — RTL React/Vue, пагинация и minWidth Table, выборочный CSS, формы/подписи графиков/документация Q6. Детали и проверенные результаты — docs/review/codex-recovery-2026-12-08.md. /srv исходник и main не менялись.
+
+
+### Codex · продолжение Q6: Firefox/WebKit, 08.12.2026
+Q6 поддерживает --browser=firefox/webkit; на Mac WebKit дополнительно --full-keyboard. Исправлены E-640 (нейтральное кольцо Table) и E-641 (Tab уходил из Modal/Sheet, общий React/Vue overlay-core). DOM 140/140, Q2 514/514; WebKit 108/108 + полный Tab 34/34, повтор keyboard Chromium/Firefox 34/34. Фазы и ограничения: docs/review/q6-browser-followup-2026-12-08.json. Claude DS по-прежнему не опубликован, live-snapshot не менять.

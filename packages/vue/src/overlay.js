@@ -6,14 +6,31 @@
 // Escape и клик по затемнению — только у верхнего слоя и только при dismissible ≠ false; свайп вниз Sheet за грабер / шапку.
 // См. docs/LESSONS.md#l-081 (поведение исправлено, API прежний: dismissible по умолчанию true).
 // @overlay-core:begin
-const OVERLAY_FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable=""], [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+const OVERLAY_FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [contenteditable=""], [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
 function overlayState() {
   const g = typeof globalThis !== 'undefined' ? globalThis : {};
   if (!g.__emcdOverlay) g.__emcdOverlay = { stack: [], scroll: null, listening: false };
   return g.__emcdOverlay;
 }
 function overlayFocusables(el) {
-  return [...el.querySelectorAll(OVERLAY_FOCUSABLE)].filter((n) => !n.closest('[inert], [aria-hidden="true"]') && !n.hidden && n.getAttribute('tabindex') !== '-1' && !(n.closest('details:not([open])') && n.tagName !== 'SUMMARY'));
+  // E-641: hidden ancestors, disabled fieldsets and radio groups must follow native Tab semantics.
+  const candidates = [...el.querySelectorAll(OVERLAY_FOCUSABLE)].filter((n) => {
+    if (n.closest('[hidden], [inert], [aria-hidden="true"]') || n.matches(':disabled')) return false;
+    if (n.hasAttribute('tabindex') && Number(n.getAttribute('tabindex')) < 0) return false;
+    const style = getComputedStyle(n);
+    if (style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+    for (let p = n; p; p = p.parentElement) {
+      if (getComputedStyle(p).display === 'none') return false;
+      if (p.tagName === 'DETAILS' && !p.open && !p.querySelector('summary')?.contains(n)) return false;
+      if (p === el) break;
+    }
+    return true;
+  });
+  return candidates.filter((n) => {
+    if (n.tagName !== 'INPUT' || n.type !== 'radio' || !n.name) return true;
+    const group = candidates.filter((r) => r.tagName === 'INPUT' && r.type === 'radio' && r.name === n.name && r.form === n.form);
+    return n === (group.find((r) => r.checked) || group[0]);
+  }).sort((a, b) => (a.tabIndex > 0 ? a.tabIndex : Infinity) - (b.tabIndex > 0 ? b.tabIndex : Infinity));
 }
 function overlayTop() { const s = overlayState().stack; return s[s.length - 1] || null; }
 function overlayOnKey(e) {
@@ -25,13 +42,15 @@ function overlayOnKey(e) {
     if (top.opts().dismissible !== false) top.dismiss(e);
     return;
   }
-  if (e.key !== 'Tab' || !top.trap) return;
+  if (e.key !== 'Tab' || !top.trap || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
   const list = overlayFocusables(top.el);
-  const act = document.activeElement;
-  if (!list.length) { e.preventDefault(); top.el.focus(); return; }
-  const first = list[0]; const last = list[list.length - 1];
-  const inside = top.el.contains(act);
-  if (e.shiftKey && (!inside || act === first || act === top.el)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && (!inside || act === last)) { e.preventDefault(); first.focus(); }
+  // E-641: control every Tab, not only boundaries. macOS WebKit may skip native buttons
+  // and leave the document before the last DOM candidate ever receives focus.
+  e.preventDefault();
+  if (!list.length) { top.el.focus(); return; }
+  const current = list.indexOf(document.activeElement);
+  const next = current < 0 ? (e.shiftKey ? list.length - 1 : 0) : (current + (e.shiftKey ? -1 : 1) + list.length) % list.length;
+  list[next].focus();
 }
 function overlayOnFocusIn(e) {
   const top = overlayTop();

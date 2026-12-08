@@ -1,10 +1,14 @@
 // E-638: selected CSS has identical computed styles to the aggregate on Q6 compositions.
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { serve, ROOT } from './serve.mjs';
-const server=await serve();const browser=await chromium.launch();let failed=0;
+const engine = process.argv.find(a => a.startsWith('--browser='))?.split('=')[1] || 'chromium';
+const engines = { chromium, firefox, webkit };
+if (!engines[engine]) throw new Error(`Unknown browser: ${engine}`);
+console.log('Engine:', engine);
+const server=await serve();const browser=await engines[engine].launch();let failed=0;
 const common=['Sidebar','PageHeader','Button'];
 const pages=[
  ['b2c',[...common,'StatStrip','FleetSummary','ChartCard','ChartPlot','StatCard','Table','Status']],

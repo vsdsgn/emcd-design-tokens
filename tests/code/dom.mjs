@@ -49,6 +49,35 @@ const stack = () => (globalThis.__emcdOverlay ? globalThis.__emcdOverlay.stack.l
 const exitStyle = () => { const st = document.createElement('style'); st.textContent = '.emcd-sheet--exit { animation-name: t; animation-duration: 60ms; }'; document.head.appendChild(st); return () => st.remove(); };
 const label = (el) => (el ? el.getAttribute('aria-label') || el.textContent.trim() || el.className : 'null');
 
+// E-641: Tab must be deterministic even when macOS skips native buttons.
+// jsdom does not implement native Tab: these checks also prove the controller owns each step.
+function tabSequence(fw, name, dlg) {
+  const fixture = document.createElement('div');
+  fixture.innerHTML = `<button data-seq="start">Start</button>
+    <div hidden><button>Hidden ancestor</button></div>
+    <div style="display:none"><button>CSS hidden ancestor</button></div>
+    <button style="visibility:hidden">Invisible</button>
+    <fieldset disabled><input aria-label="Disabled fieldset"></fieldset>
+    <button tabindex="-2">Negative tabindex</button>
+    <input type="radio" name="sequence" value="a" aria-label="A">
+    <input type="radio" name="sequence" value="b" aria-label="B" checked>
+    <button data-seq="end">End</button>`;
+  dlg.appendChild(fixture);
+  const start = fixture.querySelector('[data-seq=start]');
+  const end = fixture.querySelector('[data-seq=end]');
+  const radio = fixture.querySelector('input:checked');
+  start.focus(); key('Tab');
+  check(`${fw} ${name}: Tab skips hidden/disabled/negative tabindex and enters checked radio`, document.activeElement === radio, label(document.activeElement));
+  key('Tab');
+  check(`${fw} ${name}: radio group has one Tab stop`, document.activeElement === end, label(document.activeElement));
+  key('Tab', { shiftKey:true });
+  check(`${fw} ${name}: Shift+Tab returns to checked radio`, document.activeElement === radio, label(document.activeElement));
+  const handled = e => e.preventDefault();
+  start.addEventListener('keydown', handled); start.focus(); key('Tab');
+  check(`${fw} ${name}: child-handled Tab is respected`, document.activeElement === start);
+  fixture.remove();
+}
+
 // ───────────── Один контроллер на оба фреймворка ─────────────
 const block = (src) => { const m = src.match(/\/\/ @overlay-core:begin[\s\S]*?\/\/ @overlay-core:end/); return m ? m[0] : null; };
 const reactSrc = fs.readFileSync(path.join(ROOT, 'packages/react/src/index.js'), 'utf8');
@@ -88,6 +117,7 @@ async function reactSuite(name, Comp, extra) {
   const firstFocusable = document.activeElement;
   key('Tab', { shiftKey: true });
   check(`React ${name}: Shift+Tab с первого — на последний`, document.activeElement === last, `фокус: ${label(document.activeElement)}`);
+  tabSequence('React', name, dlg);
   trigger.focus();
   check(`React ${name}: фокус под окном возвращается в окно`, dlg.contains(document.activeElement), `фокус: ${label(document.activeElement)}`);
   void firstFocusable;
@@ -297,6 +327,7 @@ async function vueSuite(name, Comp, slots, openProp) {
   key('Tab', { shiftKey: true });
   check(`Vue ${name}: Shift+Tab с первого — на последний`, document.activeElement === last, `фокус: ${label(document.activeElement)}`);
   // 08.12 (ит. 2): паритет с React — фокус, ушедший под окно, возвращается
+  tabSequence('Vue', name, dlg);
   trigger.focus();
   check(`Vue ${name}: фокус под окном возвращается в окно`, dlg.contains(document.activeElement), `фокус: ${label(document.activeElement)}`);
   key('Escape');

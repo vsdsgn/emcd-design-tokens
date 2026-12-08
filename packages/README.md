@@ -114,3 +114,12 @@ main { padding-block-end: calc(80px + env(safe-area-inset-bottom)); }
 Modal не создаёт форму автоматически: поместите поля в `<form id="withdraw" onSubmit={submit}>`, а кнопку футера задайте как `<Button htmlType="submit" form="withdraw" … />`. Тогда Enter в поле и на кнопке выполняет один обработчик. В Vue: `<form @submit.prevent="submit">` и те же `html-type` / `form`. Кнопки отмены имеют тип button.
 
 KeyValueRow выдаёт `dt/dd`: строки должны быть непосредственными детьми `<dl class="emcd-kv-list">`. При нарушении React/Vue предупреждают в разработке. ChartPlot прореживает подписи X по фактическим границам после изменения ширины или шрифта; `xTicks` задаёт верхнюю границу, все точки сохраняются в графике и доступном с клавиатуры тултипе.
+
+
+### Q6 в нескольких браузерных движках
+
+`npm run q6 -- --browser=firefox` и `npm run q6 -- --browser=webkit` проверяют axe, клавиатуру, reflow, reduced motion и RTL. Требуются соответствующие движки Playwright и их системные зависимости. Performance/CDP и CSS coverage остаются Chromium-only; запрос их для другого движка выдаёт ошибку. Результаты и снимки других движков находятся в `tests/q6/out/<engine>/`, Chromium — по прежнему пути. `defects.mjs` и `styles.mjs` принимают тот же флаг. Это проверки движков, не подтверждение приёмки всех версий браузеров или скринридеров.
+
+Фокус Modal/Sheet удерживается общим контроллером React/Vue на каждом Tab, в том числе в режиме macOS, пропускающем native-кнопки. Скрытые/отключённые элементы не входят в цикл; radio-группа — одна остановка. Контрол, обрабатывающий Tab сам, должен вызвать preventDefault.
+
+В WebKit macOS стандартный Tab может пропускать native-кнопки и ссылки. Для полного обхода используйте `node tests/q6/run.mjs --browser=webkit --full-keyboard keyboard` (Option+Tab / Option+Shift+Tab); отдельный результат — `out/webkit-full-keyboard/`. Оба режима проверяются: настройку клавиатуры системы стенд не меняет.

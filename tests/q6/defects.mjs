@@ -1,8 +1,12 @@
 // E-634/636/637/639: behavioural and geometry regressions on real Chromium.
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { serve } from './serve.mjs';
+const engine = process.argv.find(a => a.startsWith('--browser='))?.split('=')[1] || 'chromium';
+const engines = { chromium, firefox, webkit };
+if (!engines[engine]) throw new Error(`Unknown browser: ${engine}`);
+console.log('Engine:', engine);
 const server = await serve();
-const browser = await chromium.launch();
+const browser = await engines[engine].launch();
 let failed = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? '✓' : '✗'} ${name} ${detail}`); if (!ok) failed++; };
 try {
@@ -59,6 +63,15 @@ try {
  } else check('pagination controls available',false);
  const scroll=await page.locator('.emcd-table-scroll').evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,tab:e.tabIndex}));
  check('narrow table scrolls and is keyboard reachable',scroll.scroll>scroll.w&&scroll.tab===0,JSON.stringify(scroll));
+ // E-640: the scroll region must use the neutral DS focus token, not the brand accent.
+ await page.keyboard.press('Tab');
+ await page.locator('.emcd-table-scroll').focus();
+ const focus=await page.locator('.emcd-table-scroll').evaluate(e=>{
+  const probe=document.createElement('span');probe.style.color='var(--border-focus-ring)';e.appendChild(probe);
+  const expected=getComputedStyle(probe).color;probe.remove();const c=getComputedStyle(e);
+  return {color:c.outlineColor,expected,style:c.outlineStyle,width:c.outlineWidth};
+ });
+ check('table focus uses neutral DS ring',focus.style==='solid'&&parseFloat(focus.width)>=2&&focus.color===focus.expected,JSON.stringify(focus));
  for(const width of [230,600]) {
   await page.evaluate(width=>{const h=React.createElement;ReactDOM.flushSync(()=>testRoot.render(h('div',{style:{width}},h(DS.ChartPlot,{label:'chart',labels:Array.from({length:24},(_,i)=>`12:${String(i).padStart(2,'0')}`),series:[{data:Array.from({length:24},(_,i)=>i)}],xTicks:6}))));},width);
   await page.waitForTimeout(100);

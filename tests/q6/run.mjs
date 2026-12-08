@@ -2,28 +2,39 @@
 // Q6 (GOAL-7): доступность и производительность на страницах-нагрузках из пакета React (tests/q6/app.js).
 //   npm run q6                      — всё: axe · клавиатура · reflow 320 / 200 % · reduced motion · RTL · производительность · CSS
 //   npm run q6 -- axe keyboard      — только названные части (axe | keyboard | reflow | motion | rtl | perf | css)
+//   npm run q6 -- --browser=firefox   — axe/keyboard/reflow/motion/rtl; WebKit аналогично, perf/css — только Chromium
 //   npm run q6 -- --check           — сравнить с tests/q6/baseline.json: новое правило axe, упавшая проверка, рост бюджета → код 1
 //   npm run q6 -- --update          — записать baseline из текущего прогона
 // Один Chromium на VPS: скрипт npm берёт /tmp/emcd-chromium.lock (flock). Результат — tests/q6/out/result.json + таблица в stdout.
 // Числа производительности — из контейнера без GPU: сравнивать прогоны между собой, не с устройством.
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import { serve, ROOT } from './serve.mjs';
 
-const OUT = join(ROOT, 'tests/q6/out'); mkdirSync(OUT, { recursive: true });
-const BASELINE = join(ROOT, 'tests/q6/baseline.json');
 const args = process.argv.slice(2);
+const engine = args.find(a => a.startsWith('--browser='))?.split('=')[1] || 'chromium';
+const engines = { chromium, firefox, webkit };
+if (!Object.hasOwn(engines, engine)) throw new Error(`Unknown browser: ${engine}`);
+const fullKeyboard = args.includes('--full-keyboard');
+if (fullKeyboard && (engine !== 'webkit' || process.platform !== 'darwin')) throw new Error('--full-keyboard is the macOS WebKit Option+Tab mode');
+const tabKey = fullKeyboard ? 'Alt+Tab' : 'Tab';
+const shiftTabKey = fullKeyboard ? 'Alt+Shift+Tab' : 'Shift+Tab';
+const variant = engine + (fullKeyboard ? '-full-keyboard' : '');
+const OUT = join(ROOT, 'tests/q6/out', engine === 'chromium' ? '' : variant); mkdirSync(OUT, { recursive: true });
+const BASELINE = join(ROOT, 'tests/q6', engine === 'chromium' ? 'baseline.json' : `baseline.${variant}.json`);
 const PARTS = ['axe', 'keyboard', 'reflow', 'motion', 'rtl', 'perf', 'css'];
-const want = args.filter((a) => PARTS.includes(a)); const on = (p) => !want.length || want.includes(p);
+const want = args.filter((a) => PARTS.includes(a));
+if (engine !== 'chromium' && want.some(p => p === 'perf' || p === 'css')) throw new Error('perf/css use Chromium CDP; choose axe keyboard reflow motion rtl for this engine');
+const on = (p) => (engine === 'chromium' || !['perf', 'css'].includes(p)) && (!want.length || want.includes(p));
 const FIT = args.includes('--no-fit') ? '' : '&fit=1'; // emcd-fit — правила следующего major (в т.ч. слой Modal); --no-fit — умолчания текущей версии
 const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
 const server = await serve(); const BASE = `http://127.0.0.1:${server.address().port}/tests/q6/index.html`;
-const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-const result = { date: new Date().toISOString().slice(0, 10), chromium: browser.version(), fit: !!FIT, checks: [] };
+const browser = await engines[engine].launch(engine === 'chromium' && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const result = { date: new Date().toISOString().slice(0, 10), engine, keyboardMode: fullKeyboard ? 'all-controls' : 'platform-default', browserVersion: browser.version(), ...(engine === 'chromium' ? { chromium: browser.version() } : {}), fit: !!FIT, checks: [] };
 const check = (part, name, ok, extra = '') => { result.checks.push({ part, name, ok: !!ok, extra: String(extra) }); console.log(`${ok ? '✓' : '✗'} [${part}] ${name}${extra !== '' ? ' — ' + extra : ''}`); };
 const med = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
 
@@ -74,7 +85,7 @@ if (on('axe')) {
 async function tabWalk(page, max = 60) {
   const stops = [];
   for (let i = 0; i < max; i++) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey);
     const s = await page.evaluate(([w, i]) => { const { desc, snap } = window.__w; const el = document.activeElement; if (!el || el === document.body) return null;
       if (el.hasAttribute('data-q6-i')) return { again: +el.getAttribute('data-q6-i') }; el.setAttribute('data-q6-i', i);
       const box = (el.type === 'checkbox' || el.type === 'radio' ? el.closest('label') || el : el).getBoundingClientRect(); // A scroll region can be taller than the viewport: test its visible intersection, not its offscreen centre.
@@ -133,7 +144,7 @@ if (on('keyboard')) {
     const geo = await page.evaluate(() => { const d = document.querySelector('[role=dialog]').getBoundingClientRect(); const s = getComputedStyle(document.querySelector('.emcd-modal-scrim')); return { top: Math.round(d.top), bottom: Math.round(d.bottom), vh: innerHeight, position: s.position }; });
     check('keyboard', 'withdraw: окно целиком в окне просмотра, затемнение закрывает страницу (position: fixed)', geo.position === 'fixed' && geo.top >= 0 && geo.bottom <= geo.vh, JSON.stringify(geo));
     const stops = await tabWalk(page, 30); report('withdraw · окно', stops, { wrap: true });
-    await page.focus('.emcd-modal input'); let out = 0; for (let i = 0; i < 25; i++) { await page.keyboard.press(i % 5 === 4 ? 'Shift+Tab' : 'Tab'); if (!(await inside(page, '[role=dialog]'))) out++; }
+    await page.focus('.emcd-modal input'); let out = 0; for (let i = 0; i < 25; i++) { await page.keyboard.press(i % 5 === 4 ? shiftTabKey : tabKey); if (!(await inside(page, '[role=dialog]'))) out++; }
     check('keyboard', 'withdraw: Tab / Shift+Tab не выходят из окна (25 нажатий)', out === 0, `вне окна ${out}`);
     await page.focus('#withdraw-next'); await page.keyboard.press('Enter'); await page.waitForTimeout(100);
     const err = await page.evaluate(() => { const i = document.querySelector('#withdraw-addr'); const ids = (i.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean); const live = document.querySelector('.emcd-modal [role=alert], .emcd-modal [aria-live]');
@@ -158,7 +169,7 @@ if (on('keyboard')) {
     await page.focus('#open-sheet'); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
     check('keyboard', 'mobile: Sheet открыт с клавиатуры, фокус внутри', await inside(page, '[role=dialog]'), await active(page));
     report('mobile · Sheet', await tabWalk(page, 20), { wrap: true });
-    await page.focus('.emcd-sheet input'); let out = 0; for (let i = 0; i < 15; i++) { await page.keyboard.press('Tab'); if (!(await inside(page, '[role=dialog]'))) out++; }
+    await page.focus('.emcd-sheet input'); let out = 0; for (let i = 0; i < 15; i++) { await page.keyboard.press(tabKey); if (!(await inside(page, '[role=dialog]'))) out++; }
     check('keyboard', 'mobile: Tab не выходит из Sheet (15 нажатий)', out === 0, `вне окна ${out}`);
     await page.keyboard.press('Escape'); await page.waitForTimeout(500);
     const end = await page.evaluate(() => ({ dialog: !!document.querySelector('[role=dialog]'), focus: document.activeElement.id }));
@@ -311,7 +322,7 @@ if (on('css')) {
   for (const [id, q, sel, vp] of pages) {
     const ctx = await browser.newContext({ viewport: { width: (vp || [1440])[0], height: (vp || [0, 900])[1] } }); const page = await ctx.newPage();
     await page.coverage.startCSSCoverage({ resetOnNavigation: false }); await page.goto(`${BASE}?${q}${FIT}`); await page.waitForSelector('[data-q6=ready]');
-    if (sel) { await page.click(sel); await page.waitForTimeout(300); } await page.keyboard.press('Tab'); await page.mouse.move(400, 300);
+    if (sel) { await page.click(sel); await page.waitForTimeout(300); } await page.keyboard.press(tabKey); await page.mouse.move(400, 300);
     const cov = await page.coverage.stopCSSCoverage(); result.css.used[id] = {};
     for (const c of cov) { const f = files.find((x) => c.url.endsWith(x)); if (!f) continue; total[f] = c.text.length; const u = (union[f] ||= new Uint8Array(c.text.length)); let used = 0; for (const r of c.ranges) { used += r.end - r.start; u.fill(1, r.start, r.end); } result.css.used[id][f] = +((used / c.text.length) * 100).toFixed(1); }
     await ctx.close();
@@ -323,7 +334,7 @@ if (on('css')) {
 await browser.close(); server.close();
 writeFileSync(join(OUT, 'result.json'), JSON.stringify(result, null, 1));
 const failed = result.checks.filter((c) => !c.ok);
-console.log(`\nQ6: проверок ${result.checks.length}, не пройдено ${failed.length} → tests/q6/out/result.json`);
+console.log(`\nQ6: проверок ${result.checks.length}, не пройдено ${failed.length} → ${join(OUT, 'result.json')}`);
 
 // ───────────── baseline ─────────────
 const key = (c) => `[${c.part}] ${c.name.replace(/\(.*?\)/g, '').trim()}`;
