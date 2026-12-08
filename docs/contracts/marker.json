@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "marker",
  "name": "Marker",
- "version": "d6314605090d",
+ "version": "87bb7aeec046",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -289,7 +289,7 @@
     "Shape=Dot, Color=Info, Size=L",
     "Shape=Dot, Color=Neutral, Size=L"
    ],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -569,7 +569,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

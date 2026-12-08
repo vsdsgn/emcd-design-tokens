@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "amount",
  "name": "Amount",
- "version": "434ec6d25293",
+ "version": "bc7046538ba7",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -255,7 +255,7 @@
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -658,7 +658,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

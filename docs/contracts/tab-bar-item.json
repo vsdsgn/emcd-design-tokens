@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "tab-bar-item",
  "name": "Tab bar item",
- "version": "b6e79310e9e1",
+ "version": "4c2cc9bf18a6",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -94,7 +94,7 @@
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -489,7 +489,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

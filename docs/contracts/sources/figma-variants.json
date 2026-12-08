@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "source": "Figma Components, use_figma read-only (variantProperties of sparse component sets)",
  "note": "Only sets whose matrix is sparse (variants < full); value order per set = axes. Full matrices need no list.",
  "sets": {
@@ -356,7 +356,9 @@
    "variants": [
     "Danger · Default",
     "Default · Default",
+    "Default · No data",
     "Default · Skeleton",
+    "Default · Stale",
     "Success · Default",
     "Warning · Default"
    ]
@@ -365,37 +367,47 @@
    "id": "97:921",
    "axes": [
     "Type",
-    "State"
+    "State",
+    "Values"
    ],
    "variants": [
-    "Area · Default",
-    "Area · Disabled",
-    "Area · Empty",
-    "Area · Hover",
-    "Area · Skeleton",
-    "Bars · Default",
-    "Bars · Disabled",
-    "Bars · Empty",
-    "Bars · Hover",
-    "Bars · Skeleton",
-    "Dual area · Default",
-    "Dual area · Hover",
-    "Line + Bars · Default",
-    "Line + Bars · Hover",
-    "Line + Bars · Skeleton",
-    "Line · Default",
-    "Line · Disabled",
-    "Line · Empty",
-    "Line · Hover",
-    "Line · Skeleton",
-    "Multi-line · Default",
-    "Multi-line · Hover",
-    "Range bars · Default",
-    "Range bars · Empty",
-    "Range bars · Hover",
-    "Range bars · Skeleton",
-    "Stacked bars · Default",
-    "Stacked bars · Hover"
+    "Area · Default · Gaps",
+    "Area · Default · Negative",
+    "Area · Default · Positive",
+    "Area · Disabled · Positive",
+    "Area · Empty · Positive",
+    "Area · Error · Positive",
+    "Area · Hover · Positive",
+    "Area · Skeleton · Positive",
+    "Bars · Default · Gaps",
+    "Bars · Default · Negative",
+    "Bars · Default · Positive",
+    "Bars · Disabled · Positive",
+    "Bars · Empty · Positive",
+    "Bars · Error · Positive",
+    "Bars · Hover · Positive",
+    "Bars · Skeleton · Positive",
+    "Dual area · Default · Positive",
+    "Dual area · Hover · Positive",
+    "Line + Bars · Default · Positive",
+    "Line + Bars · Hover · Positive",
+    "Line + Bars · Skeleton · Positive",
+    "Line · Default · Gaps",
+    "Line · Default · Negative",
+    "Line · Default · Positive",
+    "Line · Disabled · Positive",
+    "Line · Empty · Positive",
+    "Line · Error · Positive",
+    "Line · Hover · Positive",
+    "Line · Skeleton · Positive",
+    "Multi-line · Default · Positive",
+    "Multi-line · Hover · Positive",
+    "Range bars · Default · Positive",
+    "Range bars · Empty · Positive",
+    "Range bars · Hover · Positive",
+    "Range bars · Skeleton · Positive",
+    "Stacked bars · Default · Positive",
+    "Stacked bars · Hover · Positive"
    ]
   },
   "Divider": {
@@ -959,10 +971,22 @@
     "Default · Warning · Center · S",
     "Default · Warning · Start · M",
     "Default · Warning · Start · S",
+    "Error · Neutral · Center · M",
+    "Error · Neutral · Center · S",
+    "Error · Neutral · Start · M",
+    "Error · Neutral · Start · S",
+    "No data · Neutral · Center · M",
+    "No data · Neutral · Center · S",
+    "No data · Neutral · Start · M",
+    "No data · Neutral · Start · S",
     "Skeleton · Neutral · Center · M",
     "Skeleton · Neutral · Center · S",
     "Skeleton · Neutral · Start · M",
-    "Skeleton · Neutral · Start · S"
+    "Skeleton · Neutral · Start · S",
+    "Stale · Neutral · Center · M",
+    "Stale · Neutral · Center · S",
+    "Stale · Neutral · Start · M",
+    "Stale · Neutral · Start · S"
    ]
   },
   "Step progress": {
@@ -1240,6 +1264,132 @@
     "Screen · Sign in · Link · Default",
     "Screen · Sign in · Link · Error",
     "Screen · Welcome · None · Default"
+   ]
+  },
+  "Key-value row": {
+   "id": "199:227",
+   "axes": [
+    "Emphasis",
+    "Leader",
+    "State"
+   ],
+   "variants": [
+    "Default · Off · Default",
+    "Default · Off · No data",
+    "Default · Off · Skeleton",
+    "Default · Off · Stale",
+    "Default · On · Default",
+    "Default · On · No data",
+    "Default · On · Skeleton",
+    "Default · On · Stale",
+    "Muted · Off · Default",
+    "Muted · Off · Skeleton",
+    "Muted · On · Default",
+    "Muted · On · Skeleton",
+    "Total · Off · Default",
+    "Total · Off · Skeleton",
+    "Total · On · Default",
+    "Total · On · Skeleton"
+   ]
+  },
+  "Sparkline": {
+   "id": "2480:3080",
+   "axes": [
+    "Type",
+    "Values"
+   ],
+   "variants": [
+    "Area · Positive",
+    "Bars · Gaps",
+    "Bars · Negative",
+    "Bars · Positive",
+    "Dual area · Positive",
+    "Line + Bars · Positive",
+    "Line · Gaps",
+    "Line · Negative",
+    "Line · Positive",
+    "Multi-line · Positive",
+    "Stacked bars · Positive"
+   ]
+  },
+  "Chart tooltip": {
+   "id": "101:974",
+   "axes": [
+    "Rows",
+    "Data"
+   ],
+   "variants": [
+    "1 · No data",
+    "1 · Value",
+    "2 · Value",
+    "3 · Value",
+    "4 · Value"
+   ]
+  },
+  "Fleet summary": {
+   "id": "2774:1053",
+   "axes": [
+    "Type",
+    "Layout",
+    "State"
+   ],
+   "variants": [
+    "Capacity · Row · Default",
+    "Capacity · Row · No data",
+    "Capacity · Row · Overload",
+    "Capacity · Row · Stale",
+    "Capacity · Stack · Default",
+    "Capacity · Stack · Overload",
+    "Hashrate · Row · Default",
+    "Hashrate · Stack · Default",
+    "Statuses · Row · Default",
+    "Statuses · Row · No data",
+    "Statuses · Row · Stale",
+    "Statuses · Stack · Default"
+   ]
+  },
+  "Chart gauge": {
+   "id": "2617:113",
+   "axes": [
+    "Type",
+    "State"
+   ],
+   "variants": [
+    "Segments · Default",
+    "Segments · Empty",
+    "Value · Default",
+    "Value · Empty",
+    "Value · Overload"
+   ]
+  },
+  "Stat strip": {
+   "id": "3032:545",
+   "axes": [
+    "Layout",
+    "State"
+   ],
+   "variants": [
+    "Hero · Default",
+    "Row · Default",
+    "Row · No data",
+    "Row · Stale",
+    "Stack · Default"
+   ]
+  },
+  "Date range panel": {
+   "id": "1663:8388",
+   "axes": [
+    "Presets",
+    "Months",
+    "State"
+   ],
+   "variants": [
+    "Off · 1 · Default",
+    "Off · 2 · Default",
+    "On · 1 · Default",
+    "On · 1 · Invalid",
+    "On · 2 · Default",
+    "On · 2 · Invalid"
    ]
   }
  }

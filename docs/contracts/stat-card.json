@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-card",
  "name": "Stat card",
- "version": "9373e8948770",
+ "version": "976cafdffc0a",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -40,7 +40,8 @@
    "Ambient light: On — только у одной герой-карточки на экран (Expressive); в Base пятно прозрачное.",
    "В ряду карточки одной высоты.",
    "Tone (17.11): Neutral — по умолчанию; Danger / Warning / Success — плитки статусной сводки (Отключённые / Нестабильные / Активные): подложка `status/*/subtle`, значение `text/*`. Не для украшения.",
-   "Size (04.12): M — по умолчанию (подпись `type/label/lg` 16, значение Display/MD 28, min `size/field/min` 160); S — плитки в ряд из 3 на Compact (подпись Label/SM 12, значение Heading/LG 20, единица Body/SM, min `size/field/multi-min` 96). На Web — M."
+   "Size (04.12): M — по умолчанию (подпись `type/label/lg` 16, значение Display/MD 28, min `size/field/min` 160); S — плитки в ряд из 3 на Compact (подпись Label/SM 12, значение Heading/LG 20, единица Body/SM, min `size/field/multi-min` 96). На Web — M.",
+   "Данные (08.12, GOAL-7): ноль — «0» с единицей; State=No data — «—» `text/tertiary`, подпись «Нет данных», дельты нет; State=Stale — значение `text/secondary`, строка с часами и давностью (Updated), дельты нет; State=Error — «Ошибка загрузки» и Button Link «Повторить» на месте значения. Все три — только Tone=Neutral: тон несёт смысл значения, а значения нет или оно не подтверждено."
   ],
   "never": "несколько чисел в одной карточке; анимация счётчика; больше одной карточки с Ambient light на экран.",
   "limits": {
@@ -65,10 +66,11 @@
    "Skeleton — три вложенных Skeleton (`skeleton/base`, `radius/inner`) в строках высотой строки текста."
   ],
   "nested": {
-   "(icons)": 16,
-   "Badge": 16,
-   "Icon button": 16,
-   "Skeleton": 12
+   "(icons)": 36,
+   "Badge": 28,
+   "Icon button": 28,
+   "Skeleton": 12,
+   "Button": 4
   },
   "serviceLayers": {
    "ring": 0,
@@ -85,12 +87,15 @@
   ],
   "axis": [
    "Default",
-   "Skeleton"
+   "Skeleton",
+   "No data",
+   "Stale",
+   "Error"
   ],
   "combinations": {
    "complete": false,
-   "variants": 20,
-   "full": 32,
+   "variants": 32,
+   "full": 80,
    "allowed": [
     "State=Default, Tone=Danger, Align=Center, Size=M",
     "State=Default, Tone=Danger, Align=Center, Size=S",
@@ -108,10 +113,22 @@
     "State=Default, Tone=Warning, Align=Center, Size=S",
     "State=Default, Tone=Warning, Align=Start, Size=M",
     "State=Default, Tone=Warning, Align=Start, Size=S",
+    "State=Error, Tone=Neutral, Align=Center, Size=M",
+    "State=Error, Tone=Neutral, Align=Center, Size=S",
+    "State=Error, Tone=Neutral, Align=Start, Size=M",
+    "State=Error, Tone=Neutral, Align=Start, Size=S",
+    "State=No data, Tone=Neutral, Align=Center, Size=M",
+    "State=No data, Tone=Neutral, Align=Center, Size=S",
+    "State=No data, Tone=Neutral, Align=Start, Size=M",
+    "State=No data, Tone=Neutral, Align=Start, Size=S",
     "State=Skeleton, Tone=Neutral, Align=Center, Size=M",
     "State=Skeleton, Tone=Neutral, Align=Center, Size=S",
     "State=Skeleton, Tone=Neutral, Align=Start, Size=M",
-    "State=Skeleton, Tone=Neutral, Align=Start, Size=S"
+    "State=Skeleton, Tone=Neutral, Align=Start, Size=S",
+    "State=Stale, Tone=Neutral, Align=Center, Size=M",
+    "State=Stale, Tone=Neutral, Align=Center, Size=S",
+    "State=Stale, Tone=Neutral, Align=Start, Size=M",
+    "State=Stale, Tone=Neutral, Align=Start, Size=S"
    ],
    "forbidden": [
     "State=Skeleton, Tone=Danger, Align=Start, Size=S",
@@ -125,7 +142,43 @@
     "State=Skeleton, Tone=Success, Align=Start, Size=S",
     "State=Skeleton, Tone=Success, Align=Start, Size=M",
     "State=Skeleton, Tone=Success, Align=Center, Size=S",
-    "State=Skeleton, Tone=Success, Align=Center, Size=M"
+    "State=Skeleton, Tone=Success, Align=Center, Size=M",
+    "State=No data, Tone=Danger, Align=Start, Size=S",
+    "State=No data, Tone=Danger, Align=Start, Size=M",
+    "State=No data, Tone=Danger, Align=Center, Size=S",
+    "State=No data, Tone=Danger, Align=Center, Size=M",
+    "State=No data, Tone=Warning, Align=Start, Size=S",
+    "State=No data, Tone=Warning, Align=Start, Size=M",
+    "State=No data, Tone=Warning, Align=Center, Size=S",
+    "State=No data, Tone=Warning, Align=Center, Size=M",
+    "State=No data, Tone=Success, Align=Start, Size=S",
+    "State=No data, Tone=Success, Align=Start, Size=M",
+    "State=No data, Tone=Success, Align=Center, Size=S",
+    "State=No data, Tone=Success, Align=Center, Size=M",
+    "State=Stale, Tone=Danger, Align=Start, Size=S",
+    "State=Stale, Tone=Danger, Align=Start, Size=M",
+    "State=Stale, Tone=Danger, Align=Center, Size=S",
+    "State=Stale, Tone=Danger, Align=Center, Size=M",
+    "State=Stale, Tone=Warning, Align=Start, Size=S",
+    "State=Stale, Tone=Warning, Align=Start, Size=M",
+    "State=Stale, Tone=Warning, Align=Center, Size=S",
+    "State=Stale, Tone=Warning, Align=Center, Size=M",
+    "State=Stale, Tone=Success, Align=Start, Size=S",
+    "State=Stale, Tone=Success, Align=Start, Size=M",
+    "State=Stale, Tone=Success, Align=Center, Size=S",
+    "State=Stale, Tone=Success, Align=Center, Size=M",
+    "State=Error, Tone=Danger, Align=Start, Size=S",
+    "State=Error, Tone=Danger, Align=Start, Size=M",
+    "State=Error, Tone=Danger, Align=Center, Size=S",
+    "State=Error, Tone=Danger, Align=Center, Size=M",
+    "State=Error, Tone=Warning, Align=Start, Size=S",
+    "State=Error, Tone=Warning, Align=Start, Size=M",
+    "State=Error, Tone=Warning, Align=Center, Size=S",
+    "State=Error, Tone=Warning, Align=Center, Size=M",
+    "State=Error, Tone=Success, Align=Start, Size=S",
+    "State=Error, Tone=Success, Align=Start, Size=M",
+    "State=Error, Tone=Success, Align=Center, Size=S",
+    "State=Error, Tone=Success, Align=Center, Size=M"
    ],
    "forbiddenPairs": [
     {
@@ -139,10 +192,46 @@
     {
      "State": "Skeleton",
      "Tone": "Success"
+    },
+    {
+     "State": "No data",
+     "Tone": "Danger"
+    },
+    {
+     "State": "No data",
+     "Tone": "Warning"
+    },
+    {
+     "State": "No data",
+     "Tone": "Success"
+    },
+    {
+     "State": "Stale",
+     "Tone": "Danger"
+    },
+    {
+     "State": "Stale",
+     "Tone": "Warning"
+    },
+    {
+     "State": "Stale",
+     "Tone": "Success"
+    },
+    {
+     "State": "Error",
+     "Tone": "Danger"
+    },
+    {
+     "State": "Error",
+     "Tone": "Warning"
+    },
+    {
+     "State": "Error",
+     "Tone": "Success"
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -151,7 +240,10 @@
     "name": "State",
     "values": [
      "Default",
-     "Skeleton"
+     "Skeleton",
+     "No data",
+     "Stale",
+     "Error"
     ],
     "default": "Default",
     "figmaDefault": "Default"
@@ -186,14 +278,14 @@
     "figmaDefault": "M"
    }
   ],
-  "variants": 20,
-  "full": 32,
+  "variants": 32,
+  "full": 80,
   "props": [
    {
     "name": "Label",
     "type": "text",
     "default": "Хешрейт · 24 ч",
-    "boundIn": 16,
+    "boundIn": 28,
     "service": false,
     "partialReason": null
    },
@@ -201,7 +293,7 @@
     "name": "Value",
     "type": "text",
     "default": "124.5",
-    "boundIn": 16,
+    "boundIn": 28,
     "service": false,
     "partialReason": null
    },
@@ -209,7 +301,7 @@
     "name": "Unit",
     "type": "text",
     "default": "TH/s",
-    "boundIn": 16,
+    "boundIn": 28,
     "service": false,
     "partialReason": null
    },
@@ -217,7 +309,7 @@
     "name": "Info",
     "type": "boolean",
     "default": false,
-    "boundIn": 16,
+    "boundIn": 28,
     "service": false,
     "partialReason": null
    },
@@ -233,7 +325,7 @@
     "name": "Delta caption",
     "type": "text",
     "default": "к вчера",
-    "boundIn": 16,
+    "boundIn": 28,
     "service": false,
     "partialReason": null
    },
@@ -241,7 +333,7 @@
     "name": "Show footer",
     "type": "boolean",
     "default": false,
-    "boundIn": 16,
+    "boundIn": 28,
     "service": false,
     "partialReason": null
    },
@@ -249,7 +341,7 @@
     "name": "Footer",
     "type": "slot",
     "default": null,
-    "boundIn": 16,
+    "boundIn": 28,
     "service": false,
     "partialReason": null
    },
@@ -257,7 +349,7 @@
     "name": "Ambient light",
     "type": "boolean",
     "default": false,
-    "boundIn": 20,
+    "boundIn": 32,
     "service": false,
     "partialReason": null
    },
@@ -265,7 +357,15 @@
     "name": "Link",
     "type": "boolean",
     "default": false,
-    "boundIn": 16,
+    "boundIn": 28,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Updated",
+    "type": "text",
+    "default": "5 мин назад",
+    "boundIn": 4,
     "service": false,
     "partialReason": null
    }
@@ -348,6 +448,7 @@
    "value": [
     "f:text/danger",
     "f:text/primary",
+    "f:text/secondary",
     "f:text/success",
     "f:text/warning",
     "fontFamily:font/family/display",
@@ -394,6 +495,37 @@
    "Skeleton": [
     "f:skeleton/base",
     "r:radius/inner"
+   ],
+   "no data": [
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/display/md/size",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/display/md/line-height",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "data note": [
+    "gap:space/4"
+   ],
+   "note": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "error text": [
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
+   ],
+   "retry": [
+    "gap:space/4",
+    "minw:size/button/min",
+    "r:radius/xs"
    ]
   },
   "all": [
@@ -412,8 +544,10 @@
    "radius/container",
    "radius/control-xs",
    "radius/inner",
+   "radius/xs",
    "size/badge-height/sm",
    "size/badge/max",
+   "size/button/min",
    "size/field/min",
    "size/field/multi-min",
    "skeleton/base",
@@ -449,7 +583,7 @@
    "minw=160 size/field/min",
    "minw=96 size/field/multi-min"
   ],
-  "rawCount": 20,
+  "rawCount": 32,
   "raw": [
    "(root):w=280",
    "(root):w=160"
@@ -459,19 +593,23 @@
   "nested": [
    {
     "name": "icons",
-    "count": 16
+    "count": 36
    },
    {
     "name": "Badge",
-    "count": 16
+    "count": 28
    },
    {
     "name": "Icon button",
-    "count": 16
+    "count": 28
    },
    {
     "name": "Skeleton",
     "count": 12
+   },
+   {
+    "name": "Button",
+    "count": 4
    }
   ],
   "base": null,
@@ -503,7 +641,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 2593,
+  "descriptionLength": 2825,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -545,18 +683,28 @@
    "`footer`: string или слот",
    "`ambientLight`: boolean = false",
    "`link`: boolean = false",
-   "`skeleton`: boolean"
+   "`updated`: string или слот",
+   "`skeleton`: boolean",
+   "`stale`: boolean",
+   "`error`: boolean",
+   "`noData`: boolean"
   ],
   "propsSource": "figma-naming-rules",
   "states": {
    "values": [
     "Default",
-    "Skeleton"
+    "Skeleton",
+    "No data",
+    "Stale",
+    "Error"
    ],
    "platform": [],
    "inner": [],
    "props": [
-    "`skeleton`"
+    "`skeleton`",
+    "`stale`",
+    "`error`",
+    "`noData`"
    ],
    "note": null
   },
@@ -677,7 +825,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

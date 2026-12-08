@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "sparkline",
  "name": "Sparkline",
- "version": "57a51e3b1f11",
+ "version": "172c0b0ddf4a",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -25,7 +25,7 @@
   "notes": []
  },
  "intent": {
-  "purpose": "Мини-график тренда без осей и сетки — в строке таблицы, плитке, List item. Типы — все виды Chart plot (Line, Area, Bars, Line + Bars, Multi-line, Dual area, Stacked bars), цвета серий те же. 80 × 24, растягивается.",
+  "purpose": "Мини-график тренда без осей и сетки — в строке таблицы, плитке, List item. Типы — все виды Chart plot (Line, Area, Bars, Line + Bars, Multi-line, Dual area, Stacked bars), цвета серий те же. 80 × 24, растягивается. Values (08.12): Positive; Negative — линия нуля, столбцы от нуля; Gaps — разрыв и полоса border/subtle, пропуск не равен нулю.",
   "when": "тренд рядом с числом (хешрейт по монете, доход за 7 дней), когда шкала и точные значения не нужны.",
   "whenNot": "нужен анализ, период, подсказка по точке — Chart card / Chart plot.",
   "choice": [
@@ -57,13 +57,78 @@
   "items": [],
   "axis": null,
   "combinations": {
-   "complete": true,
-   "variants": 7,
-   "full": 7,
-   "allowed": "all",
-   "forbidden": [],
-   "forbiddenPairs": [],
-   "source": "docs/ds-manifest.json"
+   "complete": false,
+   "variants": 11,
+   "full": 21,
+   "allowed": [
+    "Type=Area, Values=Positive",
+    "Type=Bars, Values=Gaps",
+    "Type=Bars, Values=Negative",
+    "Type=Bars, Values=Positive",
+    "Type=Dual area, Values=Positive",
+    "Type=Line + Bars, Values=Positive",
+    "Type=Line, Values=Gaps",
+    "Type=Line, Values=Negative",
+    "Type=Line, Values=Positive",
+    "Type=Multi-line, Values=Positive",
+    "Type=Stacked bars, Values=Positive"
+   ],
+   "forbidden": [
+    "Type=Area, Values=Negative",
+    "Type=Area, Values=Gaps",
+    "Type=Line + Bars, Values=Negative",
+    "Type=Line + Bars, Values=Gaps",
+    "Type=Multi-line, Values=Negative",
+    "Type=Multi-line, Values=Gaps",
+    "Type=Dual area, Values=Negative",
+    "Type=Dual area, Values=Gaps",
+    "Type=Stacked bars, Values=Negative",
+    "Type=Stacked bars, Values=Gaps"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Area",
+     "Values": "Negative"
+    },
+    {
+     "Type": "Area",
+     "Values": "Gaps"
+    },
+    {
+     "Type": "Line + Bars",
+     "Values": "Negative"
+    },
+    {
+     "Type": "Line + Bars",
+     "Values": "Gaps"
+    },
+    {
+     "Type": "Multi-line",
+     "Values": "Negative"
+    },
+    {
+     "Type": "Multi-line",
+     "Values": "Gaps"
+    },
+    {
+     "Type": "Dual area",
+     "Values": "Negative"
+    },
+    {
+     "Type": "Dual area",
+     "Values": "Gaps"
+    },
+    {
+     "Type": "Stacked bars",
+     "Values": "Negative"
+    },
+    {
+     "Type": "Stacked bars",
+     "Values": "Gaps"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -81,16 +146,26 @@
     ],
     "default": "Line",
     "figmaDefault": "Line"
+   },
+   {
+    "name": "Values",
+    "values": [
+     "Positive",
+     "Negative",
+     "Gaps"
+    ],
+    "default": "Positive",
+    "figmaDefault": "Positive"
    }
   ],
-  "variants": 7,
-  "full": 7,
+  "variants": 11,
+  "full": 21,
   "props": [
    {
     "name": "End point",
     "type": "boolean",
     "default": false,
-    "boundIn": 2,
+    "boundIn": 4,
     "service": false,
     "partialReason": "только линейные типы (Line, Area): у столбиков и составных типов точки конца нет"
    }
@@ -169,10 +244,21 @@
    "segment 4": [
     "f:data/4",
     "r:radius/2xs"
+   ],
+   "zero line": [
+    "f:border/strong"
+   ],
+   "gap": [
+    "f:border/subtle"
+   ],
+   "bar · zero": [
+    "f:border/accent"
    ]
   },
   "all": [
    "border/accent",
+   "border/strong",
+   "border/subtle",
    "border/width/focus",
    "chart/stroke",
    "data/2",
@@ -182,7 +268,7 @@
    "surface/current"
   ],
   "minmax": [],
-  "rawCount": 19,
+  "rawCount": 29,
   "raw": [
    "(root):w=80",
    "(root):h=24",
@@ -216,7 +302,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1030,
+  "descriptionLength": 1157,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -226,7 +312,8 @@
    "Когда нет:",
    "A11y:",
    "Поиск:",
-   "End point (28."
+   "End point (28.",
+   "Values (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -243,6 +330,7 @@
   "service": false,
   "props": [
    "`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars",
+   "`values`: positive | negative | gaps",
    "`endPoint`: boolean = false"
   ],
   "propsSource": "figma-naming-rules",
@@ -308,6 +396,10 @@
     "text": "нет: Правила:"
    },
    {
+    "code": "MATRIX",
+    "text": "11 из 21"
+   },
+   {
     "code": "RAW",
     "text": "`halo:o=0.24`, `area:o=0.45`"
    }
@@ -321,7 +413,7 @@
    {
     "id": "manifest-findings",
     "status": "issues",
-    "evidence": "2 замечаний npm run draft-audit"
+    "evidence": "3 замечаний npm run draft-audit"
    },
    {
     "id": "stand",
@@ -346,7 +438,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/ds-manifest.json"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },
@@ -371,6 +463,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
+  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

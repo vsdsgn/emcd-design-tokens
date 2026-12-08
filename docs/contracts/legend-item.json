@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "legend-item",
  "name": "Legend item",
- "version": "dd8a142d6538",
+ "version": "2344f4d92675",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -108,7 +108,7 @@
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -486,7 +486,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

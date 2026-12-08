@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "icon-button",
  "name": "Icon button",
- "version": "dc27d389a7b8",
+ "version": "46e21b4b9d7a",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -501,7 +501,7 @@
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -978,7 +978,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

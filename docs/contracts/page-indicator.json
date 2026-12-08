@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "page-indicator",
  "name": "Page indicator",
- "version": "ed1521d90d9c",
+ "version": "7bada15d1b31",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -117,7 +117,7 @@
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -370,7 +370,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

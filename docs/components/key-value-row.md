@@ -20,6 +20,7 @@
   - Название и значение — по одной строке, дальше «…» (03.12).
   - Leader: Off — по умолчанию; On — точечная линия между ключом и значением, когда строка широкая и взгляду нужно вести от названия к значению (детали устройства; опора — Firmware «детали устройства»).
   - Между строками — `space/12`.
+  - Данные (08.12, GOAL-7): State=No data — «—» `text/tertiary` вместо значения (ноль — «0» с единицей, это значение); State=Stale — значение `text/secondary` и часы перед ним, давность — один раз в шапке блока, не в каждой строке.
 - Не делаем: две строки Total в одной сводке; Total не последней; перенос значения; нажатие по строке.
 
 ## 3. Anatomy
@@ -27,8 +28,8 @@
 - `key` — `text/secondary`, Body/MD Regular; у Total — Label/MD Medium.
 - `value` — Default: `text/primary`, `font/family/text`; Muted: `text/secondary`; Total: Label/MD Medium, `font/family/text` (как Default: числа в столбце выравниваются; 2026-11-16, пилот «Вывод»); max-width 200.
 - `leader` (Leader=On) — точечная линия между `key` и `value`: обводка `border/strong`, пунктир; заполняет промежуток.
-- Вложено: `Skeleton` ×6.
-- Служебные слои (вариантов из 12): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Skeleton` ×6, иконки ×2.
+- Служебные слои (вариантов из 16): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент.
@@ -41,16 +42,16 @@
 |---|---|---|
 | Emphasis | Default · Total · Muted | Default |
 | Leader | Off · On | Off |
-| State | Default · Skeleton | Default |
+| State | Default · Skeleton · No data · Stale | Default |
 
-Матрица полная: 12 вариантов.
+Матрица: 16 из 24.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Key | текст | «Комиссия сети» | 12 из 12 |
-| Value | текст | «0.00050000 BTC» | 12 из 12 |
+| Key | текст | «Комиссия сети» | 16 из 16 |
+| Value | текст | «0.00050000 BTC» | 16 из 16 |
 
 ## 6. Content / slots
 - Key — название параметра; Value — значение с единицей («0.00050000 BTC»; десятичная точка во всех локалях, решение 17.11).
@@ -75,23 +76,25 @@
 - `value`: заливка / цвет `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font-weight/regular`, `font/family/text`, `type/body/md`, `type/label/md`.
 - `leader`: обводка `border/strong`; толщина обводки `border/width/default`.
 - `skeleton · value`: заливка / цвет `skeleton/base`; радиус `radius/container`.
+- `no data`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- `value group`: интервал `space/4`.
 - Min / max корня: minWidth 120 size/row/content-min.
-- Значений без переменной: 12 (напр. `(root):w=360`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 16 (напр. `(root):w=360`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Key-value row`, вариантов 12 из 12; оси: Emphasis, Leader, State.
+- Набор `Key-value row`, вариантов 16 из 24; оси: Emphasis, Leader, State.
 - Борда: «Key-value row — борда · шаблон v3», разделов 11.
-- Описание: 1173 знаков, разделы: Status: Level: Строка «название — Default — A11y: Когда использовать: Когда нет: Правила: Длинный текст: Legacy: Min-width 120 —
+- Описание: 1330 знаков, разделы: Status: Level: Строка «название — Default — A11y: Когда использовать: Когда нет: Правила: Длинный текст: Legacy: Min-width 120 — Данные (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`KeyValueRow`), Vue `packages/vue/src/DsKeyValueRow.vue`, CSS `claude-ds/components/KeyValueRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsKeyValueRow>`; Flutter: `DsKeyValueRow`.
-- Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот; `skeleton`: boolean.
-- Состояния (Default, Skeleton): `skeleton` — props.
+- Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот; `skeleton`: boolean; `stale`: boolean; `noData`: boolean.
+- Состояния (Default, Skeleton, No data, Stale): `skeleton`, `stale`, `noData` — props.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

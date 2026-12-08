@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "authorization-widget",
  "name": "Authorization widget",
- "version": "e25c8527b6da",
+ "version": "0b8e80e7a54a",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -372,7 +372,7 @@
     "Container=Screen, Step=Sign in, Switch=None, State=Default",
     "Container=Screen, Step=Sign in, Switch=None, State=Error"
    ],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -1060,7 +1060,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

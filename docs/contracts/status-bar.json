@@ -3,14 +3,14 @@
  "schemaVersion": "1.0.0",
  "id": "status-bar",
  "name": "Status bar",
- "version": "78875c144aa5",
+ "version": "6bd2902ef14d",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Status bar",
   "figmaName": "Status bar",
-  "figmaId": "2385:3",
-  "figmaType": "component",
+  "figmaId": "3379:399",
+  "figmaType": "component-set",
   "status": "draft",
   "level": "molecule",
   "page": "Status bar",
@@ -25,7 +25,7 @@
   "notes": []
  },
  "intent": {
-  "purpose": "Полоса статусов парка: подпись, дорожка из сегментов по статусам (Danger → Warning → Success → Neutral, ширина — доля, минимум 8; дорожка — слот Track, ширины задаются на экземпляре) и легенда «Status + число». Новый набор 21.11 (Мониторинг «Главная», B2B Analytics «Workers»).",
+  "purpose": "Полоса статусов парка: подпись, дорожка из сегментов по статусам (Danger → Warning → Success → Neutral, ширина — доля, минимум 8; дорожка — слот Track, ширины задаются на экземпляре) и легенда «Status + число». Новый набор 21.11 (Мониторинг «Главная», B2B Analytics «Workers»). State (08.12): Default; No data — пустая дорожка status/neutral/subtle, легенды нет, «Нет данных» (не нули); Stale — дорожка приглушена, значения text/secondary, часы и давность (Updated).",
   "when": "сводка парка устройств / воркеров по статусам на дашборде; счётчики статусов у таблицы (только легенда).",
   "whenNot": "одна доля «занято / всего» — Progress; 2–3 статуса крупными числами с переходом — Status summary; динамика — Chart card.",
   "choice": [
@@ -47,7 +47,8 @@
  "anatomy": {
   "parts": [],
   "nested": {
-   "Marker": 4
+   "Marker": 12,
+   "(icons)": 1
   },
   "serviceLayers": {
    "ring": 0,
@@ -59,11 +60,15 @@
  "states": {
   "group": null,
   "items": [],
-  "axis": null,
+  "axis": [
+   "Default",
+   "No data",
+   "Stale"
+  ],
   "combinations": {
    "complete": true,
-   "variants": 1,
-   "full": 1,
+   "variants": 3,
+   "full": 3,
    "allowed": "all",
    "forbidden": [],
    "forbiddenPairs": [],
@@ -71,15 +76,26 @@
   }
  },
  "properties": {
-  "axes": [],
-  "variants": 1,
-  "full": 1,
+  "axes": [
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "No data",
+     "Stale"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
+   }
+  ],
+  "variants": 3,
+  "full": 3,
   "props": [
    {
     "name": "Caption",
     "type": "text",
     "default": "Статусы активных устройств",
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -87,7 +103,7 @@
     "name": "Show caption",
     "type": "boolean",
     "default": true,
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -95,7 +111,7 @@
     "name": "Show legend",
     "type": "boolean",
     "default": true,
-    "boundIn": 1,
+    "boundIn": 2,
     "service": false,
     "partialReason": null
    },
@@ -103,7 +119,7 @@
     "name": "Danger value",
     "type": "text",
     "default": "1 000",
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -111,7 +127,7 @@
     "name": "Show danger",
     "type": "boolean",
     "default": true,
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -119,7 +135,7 @@
     "name": "Warning value",
     "type": "text",
     "default": "3 000",
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -127,7 +143,7 @@
     "name": "Show warning",
     "type": "boolean",
     "default": true,
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -135,7 +151,7 @@
     "name": "Success value",
     "type": "text",
     "default": "16 500",
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -143,7 +159,7 @@
     "name": "Show success",
     "type": "boolean",
     "default": true,
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -151,7 +167,7 @@
     "name": "Neutral value",
     "type": "text",
     "default": "61",
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -159,7 +175,7 @@
     "name": "Show neutral",
     "type": "boolean",
     "default": true,
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -167,7 +183,7 @@
     "name": "Track",
     "type": "slot",
     "default": null,
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -175,7 +191,7 @@
     "name": "Danger label",
     "type": "text",
     "default": "Сбой",
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -183,7 +199,7 @@
     "name": "Warning label",
     "type": "text",
     "default": "Риск",
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -191,7 +207,7 @@
     "name": "Success label",
     "type": "text",
     "default": "Норма",
-    "boundIn": 1,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -199,6 +215,14 @@
     "name": "Neutral label",
     "type": "text",
     "default": "Выкл",
+    "boundIn": 3,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Updated",
+    "type": "text",
+    "default": "5 мин назад",
     "boundIn": 1,
     "service": false,
     "partialReason": null
@@ -242,7 +266,8 @@
     "lineHeight:type/label/md/line-height"
    ],
    "Track": [
-    "gap:space/4"
+    "gap:space/4",
+    "o:chart/opacity/inactive"
    ],
    "segment · Danger": [
     "f:status/danger/solid",
@@ -280,6 +305,7 @@
    ],
    "value": [
     "f:text/primary",
+    "f:text/secondary",
     "fontFamily:font/family/text",
     "fontSize:type/body/sm/size",
     "fontWeight:font-weight/regular",
@@ -293,9 +319,34 @@
    ],
    "item · Neutral": [
     "gap:space/6"
+   ],
+   "segment · empty": [
+    "f:status/neutral/subtle",
+    "r:radius/xs"
+   ],
+   "no data": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "caption row": [
+    "gap:space/8"
+   ],
+   "stale": [
+    "gap:space/4"
+   ],
+   "updated": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
    ]
   },
   "all": [
+   "chart/opacity/inactive",
    "font-weight/medium",
    "font-weight/regular",
    "font/family/text",
@@ -306,11 +357,14 @@
    "space/24",
    "space/4",
    "space/6",
+   "space/8",
    "status/danger/solid",
    "status/neutral/solid",
+   "status/neutral/subtle",
    "status/success/solid",
    "status/warning/solid",
    "text/primary",
+   "text/secondary",
    "text/tertiary",
    "type/body/sm/line-height",
    "type/body/sm/size",
@@ -322,7 +376,7 @@
   "minmax": [
    "minw=280 size/card/min"
   ],
-  "rawCount": 1,
+  "rawCount": 3,
   "raw": [
    "(root):w=480"
   ]
@@ -331,7 +385,11 @@
   "nested": [
    {
     "name": "Marker",
-    "count": 4
+    "count": 12
+   },
+   {
+    "name": "icons",
+    "count": 1
    }
   ],
   "base": null,
@@ -358,7 +416,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1367,
+  "descriptionLength": 1563,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -366,7 +424,8 @@
    "Когда использовать:",
    "Когда нет:",
    "Правила:",
-   "A11y:"
+   "A11y:",
+   "State (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -388,13 +447,26 @@
    "`segments`: [{ tone: danger | warning | success | neutral, label, count, value }] — вместо свойств Figma «Danger label», «Danger value», «Show danger» и т. д.: сегмент дорожки — при count > 0, пункт легенды — у каждого статуса, значение `value` или count, при нуле «—» (E-158); статуса нет в продукте — не передавать"
   ],
   "propsSource": "code",
-  "states": null,
+  "states": {
+   "values": [
+    "Default",
+    "No data",
+    "Stale"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`stale`",
+    "`noData`"
+   ],
+   "note": null
+  },
   "notes": []
  },
  "implementations": {
   "figma": {
    "status": "draft",
-   "id": "2385:3"
+   "id": "3379:399"
   },
   "react": {
    "status": "implemented",
@@ -509,6 +581,7 @@
    "metric",
    "semantic-indicator",
    "data-presentation",
+   "state-management",
    "accessibility"
   ],
   "none": null

@@ -29,6 +29,12 @@ for (const n of nodes) {
     // переопределение, а не залипание: привязка у главного та же, поэтому отличаем по имени токена. См. docs/LESSONS.md#l-102
     if ((f === 'width' || f === 'height') && /^icon\/size\//.test(v.name)) { left['ICON-SIZE ' + n.name.slice(0, 22) + '|' + cur + '→' + r] = (left['ICON-SIZE ' + n.name.slice(0, 22) + '|' + cur + '→' + r] || 0) + 1; continue; }
     if ((!src || !(src.boundVariables && src.boundVariables[f])) && n.id.includes(';')) src = await figma.getNodeByIdAsync(n.id.split(';').pop());
+    // 08.12 (E-480): у удалённого (remote) главного узел-источник по id не находится — ищем тот же слой по пути имён
+    // от ближайшего экземпляра в его главном компоненте. См. docs/LESSONS.md#l-102
+    if ((!src || !(src.boundVariables && src.boundVariables[f])) && n.type !== 'INSTANCE') {
+      let inst = n.parent; const path = [n.name]; while (inst && inst.type !== 'INSTANCE' && inst.type !== 'PAGE') { path.unshift(inst.name); inst = inst.parent; }
+      if (inst && inst.type === 'INSTANCE') { let s = await inst.getMainComponentAsync(); for (const nm of path) s = s && s.children ? s.children.find((c) => c.name === nm) : null; if (s) src = s; }
+    }
     let inh = false; const sb = src && src.boundVariables && src.boundVariables[f];
     if (sb && !Array.isArray(sb)) { const sv = await figma.variables.getVariableByIdAsync(sb.id); inh = !!sv && sv.key === v.key; }
     const k = (scaled ? 'SCALED ' : '') + n.name.slice(0, 22) + '|' + f.replace(/(top|bottom)(Left|Right)Radius/, 'radius') + '|' + v.name + '|' + cur + '→' + r;

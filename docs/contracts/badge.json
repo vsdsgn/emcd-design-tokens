@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "badge",
  "name": "Badge",
- "version": "80a3ae9491af",
+ "version": "5b43c897bb26",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -309,7 +309,7 @@
     "Size=S, Tone=Accent, Style=Subtle, State=Default, Content=Number",
     "Size=S, Tone=Danger, Style=Subtle, State=Default, Content=Number"
    ],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -575,6 +575,7 @@
    "Button",
    "Chart gauge",
    "Currency item",
+   "Fleet summary",
    "Nav item",
    "Profile block",
    "Promo card",
@@ -754,7 +755,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

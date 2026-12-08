@@ -16,6 +16,7 @@
   - State: Default — суммы нет, плейсхолдер (`text/tertiary`); Hover — указатель над полем; Focus — идёт ввод; Filled — сумма введена (`text/primary`); Error — сумма не прошла проверку (рамка, красное описание и сообщение снизу); Disabled — ввод недоступен; Skeleton — данные грузятся. Как у семьи полей: Filled — значение State, не ось (7 вариантов).
   - «Макс» подставляет доступную сумму с учётом комиссии.
   - Сумма — Numeric в коде, разделители тысяч пробелом; ввод десятичных — по точности монеты.
+  - Суммы (08.12, GOAL-7): Show fee — строка под полем: Fee слева, Receive («К получению») справа, до подтверждения. Точность — по монете: лишние знаки не вводятся, вставка длиннее — State=Error с Message. Ошибки (Message): недостаточно средств — с учётом комиссии; меньше минимума; больше лимита операции. «Макс» ставит баланс минус комиссию. Введённое значение в Error — `text/primary`.
 
 ## 3. Anatomy
 - Корень: подложка `control/surface/default`, рамка `control/border/*`, `radius/control`, отступы `space/20`, зазор `space/16`; min-width `size/field/min` (160).
@@ -61,6 +62,9 @@
 | Show hit area | булево | выкл | 7 из 7 · служебное |
 | Safe margin | булево | выкл | 7 из 7 · служебное |
 | Info focus ring | булево | выкл | 7 из 7 |
+| Show fee | булево | выкл | 7 из 7 |
+| Fee | текст | «Комиссия сети 1 USDT» | 7 из 7 |
+| Receive | текст | «К получению 1 249.00 USDT» | 7 из 7 |
 
 ## 6. Content / slots
 - Label — что делает сумма («Пополняю»); Value — число с разделителем тысяч пробелом; Description — лимит («От 1000 USDT»); Balance — доступная сумма; Message — причина ошибки («Недостаточно средств на балансе»).
@@ -97,6 +101,9 @@
 - `value`: заливка / цвет `text/disabled`, `text/primary`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
 - `description`: заливка / цвет `text/danger`, `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
 - `currency`: заливка / цвет `action/disabled`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
+- `fee row`: интервал `space/8`.
+- `fee`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `receive`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
 - `message`: заливка / цвет `text/danger`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`, `radius/full`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`; радиус `radius/control`.
 - Min / max корня: minWidth 160 size/field/min.
@@ -109,13 +116,13 @@
 ## 12. Figma projection
 - Набор `Input amount`, вариантов 7 из 7; оси: State.
 - Борда: «Input amount — борда · шаблон v3», разделов 12.
-- Описание: 1388 знаков, разделы: Status: Level: A11y: Когда использовать: Когда нет: Хаптик: Поиск: Legacy: State: Info focus ring —
+- Описание: 1668 знаков, разделы: Status: Level: A11y: Когда использовать: Когда нет: Хаптик: Поиск: Legacy: State: Info focus ring — Комиссия (08.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsInputAmount>`; Flutter: `DsInputAmount`.
-- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = false; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true; `infoFocusRing`: boolean = false; `error`: boolean; `disabled`: boolean; `skeleton`: boolean.
+- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = false; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true; `infoFocusRing`: boolean = false; `showFee`: boolean = false; `fee`: string или слот; `receive`: string или слот; `error`: boolean; `disabled`: boolean; `skeleton`: boolean.
 - Состояния (Default, Focus, Error, Disabled, Hover, Skeleton, Filled): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `skeleton` — props.
 
 ## 14. Acceptance (2026-12-08)

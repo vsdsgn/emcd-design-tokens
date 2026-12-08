@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-metric",
  "name": "Chart metric",
- "version": "0200adeb97a8",
+ "version": "d4e9157fad8a",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -34,7 +34,8 @@
    "Tone отражает смысл значения, а не оценку: Default — значение в норме; Danger — вне нормы, критично («Отключен»); Warning — вне нормы, требует внимания (реджекты выше нормы); Success — подтверждённо хорошее значение.",
    "Icon: Off — по умолчанию; On — иконка слева от значения (Icon · swap — иконка из `icon/*`), цвет — как у значения по Tone (`text/primary`, `text/danger`, `text/warning`, `text/success`; 2026-11-16).",
    "Value — число до 228 по ширине, длиннее — формат K / M / T; единицы отделяются тонким пробелом.",
-   "Unit (16.11): единица отдельным текстом `text/secondary` того же кегля, по базовой линии (TH/s, %); Show unit = Off — единица уже в значении или не нужна. Ряд показателей в карточке — Chart metric через Divider Vertical (сводка «Воркеры»)."
+   "Unit (16.11): единица отдельным текстом `text/secondary` того же кегля, по базовой линии (TH/s, %); Show unit = Off — единица уже в значении или не нужна. Ряд показателей в карточке — Chart metric через Divider Vertical (сводка «Воркеры»).",
+   "Данные (08.12, GOAL-7): четыре разных вида — значение; ноль — «0» с единицей обычным цветом; State=No data — «—» `text/tertiary` (не «0», не пустое место); State=Stale — значение `text/secondary`, часы и давность (Updated: «5 мин назад»). Ошибка загрузки — у контейнера (Stat card / Chart card), не у показателя."
   ],
   "never": "длинное число без формата K / M / T; цвет как единственный носитель тона.",
   "limits": {
@@ -56,7 +57,7 @@
    "`value row` (`space/4`): `icon` (`icon/size/md`, свойства Icon и Icon · swap) + `value` (`font/family/display`, `type/heading/lg` — 24 на Web, 16.11 по продукту; было `type/heading/md`, `font-weight/bold`; цвет по Tone: `text/primary` / `text/danger` / `text/warning` / `text/success`)."
   ],
   "nested": {
-   "(icons)": 5,
+   "(icons)": 8,
    "Skeleton": 1
   },
   "serviceLayers": {
@@ -73,23 +74,33 @@
   ],
   "axis": [
    "Default",
-   "Skeleton"
+   "Skeleton",
+   "No data",
+   "Stale"
   ],
   "combinations": {
    "complete": false,
-   "variants": 5,
-   "full": 8,
+   "variants": 7,
+   "full": 16,
    "allowed": [
     "Tone=Danger, State=Default",
     "Tone=Default, State=Default",
+    "Tone=Default, State=No data",
     "Tone=Default, State=Skeleton",
+    "Tone=Default, State=Stale",
     "Tone=Success, State=Default",
     "Tone=Warning, State=Default"
    ],
    "forbidden": [
     "Tone=Danger, State=Skeleton",
+    "Tone=Danger, State=No data",
+    "Tone=Danger, State=Stale",
     "Tone=Warning, State=Skeleton",
-    "Tone=Success, State=Skeleton"
+    "Tone=Warning, State=No data",
+    "Tone=Warning, State=Stale",
+    "Tone=Success, State=Skeleton",
+    "Tone=Success, State=No data",
+    "Tone=Success, State=Stale"
    ],
    "forbiddenPairs": [
     {
@@ -97,16 +108,40 @@
      "State": "Skeleton"
     },
     {
+     "Tone": "Danger",
+     "State": "No data"
+    },
+    {
+     "Tone": "Danger",
+     "State": "Stale"
+    },
+    {
      "Tone": "Warning",
      "State": "Skeleton"
     },
     {
+     "Tone": "Warning",
+     "State": "No data"
+    },
+    {
+     "Tone": "Warning",
+     "State": "Stale"
+    },
+    {
      "Tone": "Success",
      "State": "Skeleton"
+    },
+    {
+     "Tone": "Success",
+     "State": "No data"
+    },
+    {
+     "Tone": "Success",
+     "State": "Stale"
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -126,20 +161,22 @@
     "name": "State",
     "values": [
      "Default",
-     "Skeleton"
+     "Skeleton",
+     "No data",
+     "Stale"
     ],
     "default": "Default",
     "figmaDefault": "Default"
    }
   ],
-  "variants": 5,
-  "full": 8,
+  "variants": 7,
+  "full": 16,
   "props": [
    {
     "name": "Label",
     "type": "text",
     "default": "Текущий хешрейт",
-    "boundIn": 5,
+    "boundIn": 7,
     "service": false,
     "partialReason": null
    },
@@ -147,7 +184,7 @@
     "name": "Value",
     "type": "text",
     "default": "89.94",
-    "boundIn": 5,
+    "boundIn": 7,
     "service": false,
     "partialReason": null
    },
@@ -155,7 +192,7 @@
     "name": "Icon",
     "type": "boolean",
     "default": false,
-    "boundIn": 5,
+    "boundIn": 7,
     "service": false,
     "partialReason": null
    },
@@ -163,7 +200,7 @@
     "name": "Icon · swap",
     "type": "instance-swap",
     "default": "icon/lightning",
-    "boundIn": 5,
+    "boundIn": 7,
     "service": false,
     "partialReason": null
    },
@@ -171,7 +208,7 @@
     "name": "Unit",
     "type": "text",
     "default": "TH/s",
-    "boundIn": 5,
+    "boundIn": 7,
     "service": false,
     "partialReason": null
    },
@@ -179,7 +216,15 @@
     "name": "Show unit",
     "type": "boolean",
     "default": false,
-    "boundIn": 5,
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Updated",
+    "type": "text",
+    "default": "5 мин назад",
+    "boundIn": 1,
     "service": false,
     "partialReason": null
    }
@@ -235,6 +280,7 @@
    "value": [
     "f:text/danger",
     "f:text/primary",
+    "f:text/secondary",
     "f:text/success",
     "f:text/warning",
     "fontFamily:font/family/display",
@@ -252,6 +298,23 @@
    "skeleton · value": [
     "f:skeleton/base",
     "r:radius/container"
+   ],
+   "no data": [
+    "f:text/tertiary",
+    "fontFamily:font/family/display",
+    "fontSize:type/heading/lg/size",
+    "fontWeight:font-weight/bold",
+    "lineHeight:type/heading/lg/line-height"
+   ],
+   "stale": [
+    "gap:space/4"
+   ],
+   "updated": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/body/sm/line-height"
    ]
   },
   "all": [
@@ -266,6 +329,7 @@
    "space/4",
    "text/danger",
    "text/primary",
+   "text/secondary",
    "text/success",
    "text/tertiary",
    "text/warning",
@@ -284,7 +348,7 @@
   "nested": [
    {
     "name": "icons",
-    "count": 5
+    "count": 8
    },
    {
     "name": "Skeleton",
@@ -317,7 +381,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1114,
+  "descriptionLength": 1255,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -326,7 +390,8 @@
    "Когда нет:",
    "Правила:",
    "A11y:",
-   "Подпись и единица —"
+   "Подпись и единица —",
+   "Данные (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -348,18 +413,25 @@
    "`icon`: boolean = false",
    "`unit`: string или слот",
    "`showUnit`: boolean = false",
-   "`skeleton`: boolean"
+   "`updated`: string или слот",
+   "`skeleton`: boolean",
+   "`stale`: boolean",
+   "`noData`: boolean"
   ],
   "propsSource": "figma-naming-rules",
   "states": {
    "values": [
     "Default",
-    "Skeleton"
+    "Skeleton",
+    "No data",
+    "Stale"
    ],
    "platform": [],
    "inner": [],
    "props": [
-    "`skeleton`"
+    "`skeleton`",
+    "`stale`",
+    "`noData`"
    ],
    "note": null
   },
@@ -459,7 +531,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

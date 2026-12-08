@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "address",
  "name": "Address",
- "version": "b91a808a074d",
+ "version": "9a79369ec5de",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -31,7 +31,8 @@
   "choice": [
    "Format: Short — в строках и таблицах (первые 6 и последние 6 символов, между ними «•••» с тонкими шпациями: «bc1q8c ••• x7k2pa»); Full — адрес TRC20 и везде, где адрес сверяют или вводят вручную: целиком, моноширинным, до 3 строк по символам (адрес — данные, не подпись).",
    "State: Default — обычный вид; Copied — 2 с после нажатия «Копировать».",
-   "Копирование — всегда; QR — только для адресов пополнения (открывает Address QR); в остальных местах Show QR = Off (свойство с 2026-11-16)."
+   "Копирование — всегда; QR — только для адресов пополнения (открывает Address QR); в остальных местах Show QR = Off (свойство с 2026-11-16).",
+   "State (08.12, GOAL-7): Warning — адрес другой сети, чем выбрана (`status/warning/border`, Message называет обе сети) — до отправки; Error — контрольная сумма не сошлась (`status/danger/border`), действие дальше заблокировано. Short — усечение серединой: 6 символов + «•••» + 6, начало и конец видны всегда; полный адрес — по копированию и в Format=Full."
   ],
   "never": "перевод адреса или смена регистра; Short там, где адрес сверяют или вводят вручную; адрес без копирования.",
   "limits": {
@@ -42,7 +43,8 @@
     "Адрес не переводится и не меняет регистр. Short — всегда 6 + «•••» + 6; полный адрес — по копированию и в тултипе. Full — адрес целиком, перенос по символам, до 3 строк (`maxLines` 3): на min-ширине `size/card/min` 280 вмещается адрес до 69 знаков (bech32 — 62); статус «Адрес скопирован» — одна строка, «…» (03.12).",
     "Подпись — монета и сеть («Адрес BTC», «Адрес USDT · TRC20»). Длинный текст: `label` — одна строка, многоточие.",
     "Текст 200 %: те же пределы — подпись и статус одна строка «…», Short — 6 + «•••» + 6, Full — до 3 строк; полный адрес — копированием и в тултипе; кнопки не меняют размер (`control/height/sm`).",
-    "Format: Short — в строках и таблицах (первые 6 и последние 6 символов, между ними «•••» с тонкими шпациями: «bc1q8c ••• x7k2pa»); Full — адрес TRC20 и везде, где адрес сверяют или вводят вручную: целиком, моноширинным, до 3 строк по символам (адрес — данные, не подпись)."
+    "Format: Short — в строках и таблицах (первые 6 и последние 6 символов, между ними «•••» с тонкими шпациями: «bc1q8c ••• x7k2pa»); Full — адрес TRC20 и везде, где адрес сверяют или вводят вручную: целиком, моноширинным, до 3 строк по символам (адрес — данные, не подпись).",
+    "State (08.12, GOAL-7): Warning — адрес другой сети, чем выбрана (`status/warning/border`, Message называет обе сети) — до отправки; Error — контрольная сумма не сошлась (`status/danger/border`), действие дальше заблокировано. Short — усечение серединой: 6 символов + «•••» + 6, начало и конец видны всегда; полный адрес — по копированию и в Format=Full."
    ]
   }
  },
@@ -53,7 +55,8 @@
    "Copied: вместо `copy` — `copied` (галочка), `status` «Адрес скопирован» (`text/success`, `type/body/sm`) встаёт на место `label` — высота как у Default (15.11)."
   ],
   "nested": {
-   "Icon button": 8
+   "Icon button": 16,
+   "(icons)": 4
   },
   "serviceLayers": {
    "ring": 0,
@@ -71,12 +74,14 @@
   ],
   "axis": [
    "Default",
-   "Copied"
+   "Copied",
+   "Warning",
+   "Error"
   ],
   "combinations": {
    "complete": true,
-   "variants": 4,
-   "full": 4,
+   "variants": 8,
+   "full": 8,
    "allowed": "all",
    "forbidden": [],
    "forbiddenPairs": [],
@@ -98,19 +103,29 @@
     "name": "State",
     "values": [
      "Default",
-     "Copied"
+     "Copied",
+     "Warning",
+     "Error"
     ],
     "default": "Default",
     "figmaDefault": "Default"
    }
   ],
-  "variants": 4,
-  "full": 4,
+  "variants": 8,
+  "full": 8,
   "props": [
    {
     "name": "Show QR",
     "type": "boolean",
     "default": true,
+    "boundIn": 8,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Message",
+    "type": "text",
+    "default": "Адрес из другой сети: TRC20, выбрана ERC20",
     "boundIn": 4,
     "service": false,
     "partialReason": null
@@ -159,7 +174,10 @@
     "p:space/12",
     "p:space/4",
     "p:space/6",
-    "r:radius/control"
+    "r:radius/control",
+    "s:status/danger/border",
+    "s:status/warning/border",
+    "sw:border/width/default"
    ],
    "address": [
     "f:text/primary",
@@ -192,9 +210,21 @@
     "h:control/height/sm",
     "r:radius/sm",
     "w:control/height/sm"
+   ],
+   "message row": [
+    "gap:space/4"
+   ],
+   "message": [
+    "f:text/danger",
+    "f:text/warning",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
    ]
   },
   "all": [
+   "border/width/default",
    "control/height/sm",
    "font-weight/regular",
    "font/family/mono",
@@ -205,10 +235,14 @@
    "space/12",
    "space/4",
    "space/6",
+   "status/danger/border",
+   "status/warning/border",
    "surface/next",
+   "text/danger",
    "text/primary",
    "text/secondary",
    "text/success",
+   "text/warning",
    "type/body/md/line-height",
    "type/body/md/size",
    "type/body/sm/line-height",
@@ -217,7 +251,7 @@
   "minmax": [
    "minw=280 size/card/min"
   ],
-  "rawCount": 4,
+  "rawCount": 8,
   "raw": [
    "(root):w=360"
   ]
@@ -226,7 +260,11 @@
   "nested": [
    {
     "name": "Icon button",
-    "count": 8
+    "count": 16
+   },
+   {
+    "name": "icons",
+    "count": 4
    }
   ],
   "base": null,
@@ -257,7 +295,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1420,
+  "descriptionLength": 1633,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -267,7 +305,8 @@
    "Когда нет:",
    "A11y:",
    "Формат адреса:",
-   "Правила:"
+   "Правила:",
+   "State (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -284,19 +323,27 @@
   "service": false,
   "props": [
    "`format`: short | full",
-   "`showQR`: boolean = true"
+   "`showQR`: boolean = true",
+   "`message`: string или слот",
+   "`warning`: boolean",
+   "`error`: boolean"
   ],
   "propsSource": "figma-naming-rules",
   "states": {
    "values": [
     "Default",
-    "Copied"
+    "Copied",
+    "Warning",
+    "Error"
    ],
    "platform": [],
    "inner": [
     "Copied"
    ],
-   "props": [],
+   "props": [
+    "`warning`",
+    "`error`"
+   ],
    "note": null
   },
   "notes": []

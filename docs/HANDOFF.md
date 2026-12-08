@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 08.12 — GOAL-7 Q2, итерация 1: критические состояния в Figma (единственный писатель)
+- **Версии библиотек:** Components опубликован (Top bar — `space/4`, набор CURRENT), но экраны P4 трёх рабочих файлов держат старую версию (E-516, L-115) — Accept updates за Стефаном; E-410 / E-445 / E-471 / E-472 на экранах не закрыты. rebind-stale: поиск источника у remote-главного по пути имён (E-515), 3 поля «Пересборка · Мониторинг» 40 → 48 (E-479).
+- **Components (ждёт Publish):** данные — State No data / Stale (/ Error) у Chart metric, Stat card, Key-value row, Table cell, Status bar (стал набором, ключ варианта Default прежний), Fleet summary, Stat strip; графики — ось Values (Negative, Gaps) у Chart plot и Sparkline, State=Error у Chart plot, Data=No data у Chart tooltip, Chart axis — подписи на линиях сетки при растяжении (E-444); перегрузка — Fleet summary Capacity Overload, Chart gauge Value Overload; суммы и адреса — Input amount Show fee / Fee / Receive, Address Warning / Error + Message; даты — Date range panel State=Invalid + Hint; Status summary Row — перенос плиток (E-446). Попутно E-518, E-519.
+- **Образцы:** «📐 Конструкции» — кадр «§Q2 · Критические состояния» (8 разделов: данные, графики, перегрузка, суммы и адреса, даты, вложенные действия, ошибки и офлайн, финансовая операция) — стенд из экземпляров, не экраны.
+- **Репо:** манифест — дельта 16 страниц; `figma-variants.json` — 10 наборов; правила состояний в `contract-data.mjs` (10) и `contract-draft-data.txt` (4), `npm run contracts`, `rules-build` (State management 57 → 61); `contracts:check` — 0. Ошибки E-515…E-527, уроки L-115, L-116.
+- **Не сделано (E-527):** борды 16 наборов; код React / Vue новых состояний (после Publish, L-092); Table row / List item / Transaction / Notification / Card — только образец и правило; текст правил для patterns §6 — в отчёте координатору.
+
 ## 08.12 — GOAL-7 Q1: разбор аудита GPT (181 запись)
 - База: код `0711da5`, манифест Figma 08.12, Claude DS версия 153. Реестр — `docs/review/audit-2026-12-08-register.md` / `.json` (без внутренних идентификаторов), проверка — `npm run audit-register` (`scripts/audit-register-check.mjs`; в `contracts:check` не включена — параллельная итерация). Полное соответствие с источниками — в `docs/private/` (не в git).
 - Итог: confirmed 25 · risk 108 · design-decision 19 · duplicate 20 · already-fixed 7 · not-reproduced 1 · blocked 1. Новые строки лога E-484…E-500 (17).

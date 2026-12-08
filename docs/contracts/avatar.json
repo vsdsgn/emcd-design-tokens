@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "avatar",
  "name": "Avatar",
- "version": "5bdb4d36a04f",
+ "version": "37a46172d89f",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -216,7 +216,7 @@
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -664,7 +664,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

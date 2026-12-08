@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-gauge",
  "name": "Chart gauge",
- "version": "28683b1cf7b0",
+ "version": "2cf20c005e24",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -52,7 +52,7 @@
   ],
   "nested": {
    "Legend item": 8,
-   "Badge": 1
+   "Badge": 2
   },
   "serviceLayers": {
    "ring": 0,
@@ -68,16 +68,31 @@
   ],
   "axis": [
    "Default",
-   "Empty"
+   "Empty",
+   "Overload"
   ],
   "combinations": {
-   "complete": true,
-   "variants": 4,
-   "full": 4,
-   "allowed": "all",
-   "forbidden": [],
-   "forbiddenPairs": [],
-   "source": "docs/ds-manifest.json"
+   "complete": false,
+   "variants": 5,
+   "full": 6,
+   "allowed": [
+    "Type=Segments, State=Default",
+    "Type=Segments, State=Empty",
+    "Type=Value, State=Default",
+    "Type=Value, State=Empty",
+    "Type=Value, State=Overload"
+   ],
+   "forbidden": [
+    "Type=Segments, State=Overload"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Segments",
+     "State": "Overload"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -95,20 +110,21 @@
     "name": "State",
     "values": [
      "Default",
-     "Empty"
+     "Empty",
+     "Overload"
     ],
     "default": "Default",
     "figmaDefault": "Default"
    }
   ],
-  "variants": 4,
-  "full": 4,
+  "variants": 5,
+  "full": 6,
   "props": [
    {
     "name": "Value",
     "type": "text",
     "default": "20 561",
-    "boundIn": 2,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    },
@@ -167,7 +183,9 @@
     "s:status/neutral/solid"
    ],
    "value": [
+    "f:status/danger/solid",
     "f:status/success/solid",
+    "f:text/danger",
     "f:text/primary",
     "f:text/success",
     "f:text/tertiary",
@@ -194,6 +212,7 @@
     "s:control/track"
    ],
    "status": [
+    "f:status/danger/subtle",
     "f:status/success/subtle",
     "gap:space/4",
     "h:size/badge-height/sm",
@@ -209,6 +228,7 @@
     "lineHeight:type/body/sm/line-height"
    ],
    "max": [
+    "f:text/danger",
     "f:text/tertiary",
     "fontFamily:font/family/text",
     "fontSize:type/body/sm/size",
@@ -244,10 +264,12 @@
    "space/6",
    "space/8",
    "status/danger/solid",
+   "status/danger/subtle",
    "status/neutral/solid",
    "status/success/solid",
    "status/success/subtle",
    "status/warning/solid",
+   "text/danger",
    "text/primary",
    "text/secondary",
    "text/success",
@@ -262,7 +284,7 @@
    "type/heading/xl/size"
   ],
   "minmax": [],
-  "rawCount": 27,
+  "rawCount": 31,
   "raw": [
    "(root):gap=16",
    "(root):w=306",
@@ -288,7 +310,7 @@
    },
    {
     "name": "Badge",
-    "count": 1
+    "count": 2
    }
   ],
   "base": null,
@@ -317,7 +339,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1499,
+  "descriptionLength": 1673,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -326,7 +348,8 @@
    "Когда использовать:",
    "Когда нет:",
    "Правила:",
-   "Type (01."
+   "Type (01.",
+   "State=Overload (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -346,18 +369,21 @@
    "`value`: string или слот",
    "`caption`: string или слот",
    "`showLegend`: boolean = true",
-   "`empty`: boolean"
+   "`empty`: boolean",
+   "`overload`: boolean"
   ],
   "propsSource": "figma-naming-rules",
   "states": {
    "values": [
     "Default",
-    "Empty"
+    "Empty",
+    "Overload"
    ],
    "platform": [],
    "inner": [],
    "props": [
-    "`empty`"
+    "`empty`",
+    "`overload`"
    ],
    "note": null
   },
@@ -471,7 +497,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/ds-manifest.json"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },
@@ -497,6 +523,7 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

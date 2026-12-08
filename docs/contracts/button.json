@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "button",
  "name": "Button",
- "version": "b61549b81dac",
+ "version": "773b127a0639",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -308,7 +308,7 @@
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -690,6 +690,7 @@
    "Action bar",
    "Authorization widget",
    "Bulk action bar",
+   "Chart plot",
    "Date range panel",
    "Dropdown panel",
    "Empty state",
@@ -700,6 +701,7 @@
    "Sheet",
    "Side panel",
    "Sidebar",
+   "Stat card",
    "Stat strip",
    "Status screen",
    "Status summary",
@@ -898,7 +900,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

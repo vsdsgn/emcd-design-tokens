@@ -161,7 +161,7 @@
 | Data presentation | 35 | 14 | `docs/contracts-system/data-presentation.md` |
 | Action placement | 29 | 13 | `docs/contracts-system/action-placement.md` |
 | Adaptivity | 49 | 10 | `docs/contracts-system/adaptivity.md` |
-| State management | 57 | 9 | `docs/contracts-system/state-management.md` |
+| State management | 61 | 9 | `docs/contracts-system/state-management.md` |
 | Financial operations | 10 | 12 | `docs/contracts-system/financial-operations.md` |
 | Accessibility | 116 | 8 | `docs/contracts-system/accessibility.md` |
 | Motion & interaction | 59 | 10 | `docs/contracts-system/motion-interaction.md` |

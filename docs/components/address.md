@@ -16,14 +16,15 @@
   - Format: Short — в строках и таблицах (первые 6 и последние 6 символов, между ними «•••» с тонкими шпациями: «bc1q8c ••• x7k2pa»); Full — адрес TRC20 и везде, где адрес сверяют или вводят вручную: целиком, моноширинным, до 3 строк по символам (адрес — данные, не подпись).
   - State: Default — обычный вид; Copied — 2 с после нажатия «Копировать».
   - Копирование — всегда; QR — только для адресов пополнения (открывает Address QR); в остальных местах Show QR = Off (свойство с 2026-11-16).
+  - State (08.12, GOAL-7): Warning — адрес другой сети, чем выбрана (`status/warning/border`, Message называет обе сети) — до отправки; Error — контрольная сумма не сошлась (`status/danger/border`), действие дальше заблокировано. Short — усечение серединой: 6 символов + «•••» + 6, начало и конец видны всегда; полный адрес — по копированию и в Format=Full.
 - Не делаем: перевод адреса или смена регистра; Short там, где адрес сверяют или вводят вручную; адрес без копирования.
 
 ## 3. Anatomy
 - Корень — вертикальный стек (`space/6`), ширина 360 числом: `label` (`text/secondary`, `type/body/sm`; в Copied — `status`) → `row`.
 - `row` — плашка `surface/next` (на уровень выше подложки, 15.11), `radius/control`, отступы `space/12` / `space/6` / `space/4`, зазор `space/4`: `address` (`text/primary`, `font/family/mono`, `type/body/md`) и кнопки `copy` и `show QR` (`control/height/sm`, `radius/control-sm`).
 - Copied: вместо `copy` — `copied` (галочка), `status` «Адрес скопирован» (`text/success`, `type/body/sm`) встаёт на место `label` — высота как у Default (15.11).
-- Вложено: `Icon button` ×8.
-- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Icon button` ×16, иконки ×4.
+- Служебные слои (вариантов из 8): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): состояния нажатия — у кнопок внутри (по модели Icon button); у набора — только Default / Copied.
@@ -37,15 +38,16 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Format | Short · Full | Short |
-| State | Default · Copied | Default |
+| State | Default · Copied · Warning · Error | Default |
 
-Матрица полная: 4 вариантов.
+Матрица полная: 8 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show QR | булево | вкл | 4 из 4 |
+| Show QR | булево | вкл | 8 из 8 |
+| Message | текст | «Адрес из другой сети: TRC20, выбрана ERC20» | 4 из 8 |
 
 ## 6. Content / slots
 - Адрес не переводится и не меняет регистр. Short — всегда 6 + «•••» + 6; полный адрес — по копированию и в тултипе. Full — адрес целиком, перенос по символам, до 3 строк (`maxLines` 3): на min-ширине `size/card/min` 280 вмещается адрес до 69 знаков (bech32 — 62); статус «Адрес скопирован» — одна строка, «…» (03.12).
@@ -68,30 +70,32 @@
 ## 10. Tokens
 - `корень`: интервал `space/6`; мин. ширина `size/card/min`.
 - `label`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
-- `row`: заливка / цвет `surface/next`; интервал `space/4`; отступы `space/12`, `space/4`, `space/6`; радиус `radius/control`.
+- `row`: заливка / цвет `surface/next`; интервал `space/4`; отступы `space/12`, `space/4`, `space/6`; радиус `radius/control`; обводка `status/danger/border`, `status/warning/border`; толщина обводки `border/width/default`.
 - `address`: заливка / цвет `text/primary`; типографика `font-weight/regular`, `font/family/mono`, `type/body/md`.
 - `copy`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `show QR`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `status`: заливка / цвет `text/success`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `copied`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
+- `message row`: интервал `space/4`.
+- `message`: заливка / цвет `text/danger`, `text/warning`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 4 (напр. `(root):w=360`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 8 (напр. `(root):w=360`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Хаптик success при копировании — только App.
 
 ## 12. Figma projection
-- Набор `Address`, вариантов 4 из 4; оси: Format, State.
+- Набор `Address`, вариантов 8 из 8; оси: Format, State.
 - Борда: «Address — борда · шаблон v3», разделов 12.
-- Описание: 1420 знаков, разделы: Status: Level: Short — Копировать — Когда использовать: Когда нет: A11y: Формат адреса: Правила:
+- Описание: 1633 знаков, разделы: Status: Level: Short — Копировать — Когда использовать: Когда нет: A11y: Формат адреса: Правила: State (08.
 
 ## 13. Code projection
 Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
 
 - Vue: `<DsAddress>`; Flutter: `DsAddress`.
-- Props: `format`: short | full; `showQR`: boolean = true.
-- Состояния (Default, Copied): Copied — из значения или внутреннее, не props.
+- Props: `format`: short | full; `showQR`: boolean = true; `message`: string или слот; `warning`: boolean; `error`: boolean.
+- Состояния (Default, Copied, Warning, Error): Copied — из значения или внутреннее, не props; `warning`, `error` — props.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

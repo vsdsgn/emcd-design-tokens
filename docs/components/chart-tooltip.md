@@ -17,14 +17,15 @@
   - Show date: On (по умолчанию) — разделитель и дата / время внизу (01.12, как legacy widget Graph tooltip); Off — без них.
   - Show fiat (01.12): под строкой серии — единица и сумма в фиате (`text/tertiary`, Body/SM, отступ 20 — под подписью).
   - Значение вне нормы — токеном статуса (`text/danger`, `text/warning`) в экземпляре.
+  - Data=No data (08.12, GOAL-7): тултип над пропуском графика — значение «—» и строка «Нет данных»; маркер серии и дата остаются. Ноль показывается числом «0».
 - Не делаем: больше четырёх строк; перекрывать курсор; использовать как подсказку к элементу интерфейса.
 
 ## 3. Anatomy
 - Корень — карточка: `surface/raised`, обводка `border/default` (`border/width/default`, как у всех тултипов), `radius/sm`, тени `shadow/ambient` + `shadow/key`, отступы `space/10` / `space/12`, зазор `space/6`; ширина min `size/chart-tooltip/min` (168), max `size/tooltip/max` (320).
 - `row N group` (зазор 2): `row N` + `fiat` (`unit` и `fiat value`, `text/tertiary`, Body/SM, отступ слева 20); `more` — «+N» (Show more); `divider` (`border/subtle`, 1) и `header` (по краям) — `date wrap` и `time`, `text/tertiary`, Body/MD, внизу; скрываются Show date.
 - `row 1`…`row 4` (по краям): `label` (Marker Shape=Bar `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium.
-- Вложено: `Marker` ×10.
-- Служебные слои (вариантов из 4): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Marker` ×11.
+- Служебные слои (вариантов из 5): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент.
@@ -36,17 +37,18 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Rows | 1 · 2 · 3 · 4 | 1 |
+| Data | Value · No data | Value |
 
-Матрица полная: 4 вариантов.
+Матрица: 5 из 8.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show date | булево | вкл | 4 из 4 |
-| Show more | булево | выкл | 4 из 4 |
-| More | текст | «+2» | 4 из 4 |
-| Show fiat | булево | вкл | 4 из 4 |
+| Show date | булево | вкл | 5 из 5 |
+| Show more | булево | выкл | 5 из 5 |
+| More | текст | «+2» | 5 из 5 |
+| Show fiat | булево | вкл | 4 из 5 |
 
 ## 6. Content / slots
 - Дата и время — в формате локали; значения — число с единицей, выравнивание по концу строки.
@@ -72,7 +74,7 @@
 - `label`: интервал `space/8`; отступы `space/16`.
 - `swatch`: высота `size/legend-swatch`; ширина `size/legend-swatch`.
 - `series`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `value`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `fiat`: отступы `space/20`.
 - `unit`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `fiat value`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
@@ -88,21 +90,23 @@
 - `row 3`: интервал `space/8`.
 - `row 4 group`: интервал `space/2`.
 - `row 4`: интервал `space/8`.
+- `no data note`: отступы `space/20`.
+- `note`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - Min / max корня: minWidth 168 size/chart-tooltip/min, maxWidth 320 size/tooltip/max.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Chart tooltip`, вариантов 4 из 4; оси: Rows.
+- Набор `Chart tooltip`, вариантов 5 из 8; оси: Rows, Data.
 - Борда: «Chart tooltip — борда · шаблон v3», разделов 12.
-- Описание: 1107 знаков, разделы: Status: Level: Тултип точки графика: Когда использовать: Когда нет: Правила: A11y: 01.
+- Описание: 1213 знаков, разделы: Status: Level: Тултип точки графика: Когда использовать: Когда нет: Правила: A11y: 01. Data (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartTooltip`), Vue `packages/vue/src/DsChartTooltip.vue`, CSS `claude-ds/components/ChartTooltip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartTooltip>`; Flutter: `DsChartTooltip`.
-- Props: `rows`: 1 | 2 | 3 | 4; `showDate`: boolean = true; `showMore`: boolean = false; `more`: string или слот; `showFiat`: boolean = true.
+- Props: `rows`: 1 | 2 | 3 | 4; `data`: value | no-data; `showDate`: boolean = true; `showMore`: boolean = false; `more`: string или слот; `showFiat`: boolean = true.
 - Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).
 - `rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.
 

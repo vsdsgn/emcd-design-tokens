@@ -15,7 +15,7 @@
 | [Data presentation](data-presentation.md) | Представление данных | 35 | 9 | 5 | 10 · 4 · 0 · 0 | 4 | 2 |
 | [Action placement](action-placement.md) | Размещение действий | 29 | 11 | 2 | 10 · 2 · 1 · 0 | 2 | 3 |
 | [Adaptivity](adaptivity.md) | Адаптивность | 49 | 6 | 4 | 8 · 2 · 0 · 0 | 1 | 0 |
-| [State management](state-management.md) | Состояния | 57 | 9 | 0 | 8 · 0 · 1 · 0 | 1 | 0 |
+| [State management](state-management.md) | Состояния | 61 | 9 | 0 | 8 · 0 · 1 · 0 | 1 | 0 |
 | [Financial operations](financial-operations.md) | Финансовые операции | 10 | 9 | 3 | 10 · 1 · 1 · 0 | 5 | 1 |
 | [Accessibility](accessibility.md) | Доступность | 116 | 8 | 0 | 6 · 0 · 2 · 0 | 3 | 3 |
 | [Motion & interaction](motion-interaction.md) | Движение и отклик | 59 | 8 | 2 | 6 · 1 · 3 · 0 | 1 | 0 |

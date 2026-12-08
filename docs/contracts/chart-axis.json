@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-axis",
  "name": "Chart axis",
- "version": "5e151e80e572",
+ "version": "244c912f10d6",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -158,7 +158,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1114,
+  "descriptionLength": 1288,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -166,7 +166,8 @@
    "Текст:",
    "Когда использовать:",
    "Когда нет:",
-   "Правила:"
+   "Правила:",
+   "Left / Right (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",

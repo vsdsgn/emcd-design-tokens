@@ -22,13 +22,15 @@
   - State: Default — данные есть; Skeleton — данные строки загружаются (одна полоса); Disabled — строка недоступна (атомы в слоте — тоже Disabled).
   - Высота — по строке (Table row): 48 или 64; ширина — по колонке.
   - Текст в строках — `type/label/md` (14, 19.11, по экрану Figma «История» Web; было `type/label/lg` 16): кегль как у Amount M и подписи Table header cell.
+  - Данные (08.12, GOAL-7): State=No data — «—» `text/tertiary` (ноль — «0»); State=Stale — значение `text/secondary`, вторая строка — часы и давность. Пустая ячейка без «—» — запрещена: не отличить от загрузки и от нуля.
 - Не делаем: перенос текста на несколько строк; разное выравнивание или разные типы содержимого в одной колонке; действия не в последней колонке; произвольная вёрстка в слоте вместо атома DS.
 
 ## 3. Anatomy
 - Корень — высота `size/row/lg` (64, с 16.11; было `size/table/row-lg` 80), отступы `space/12`, зазор `space/8`, min-width `size/table-cell/min` (80).
 - Слот `Content`: по умолчанию `primary` — `text/primary`, `type/label/md` (14, 19.11; было `type/label/lg`), `font-weight/medium`; `secondary` — `text/secondary`, тот же кегль; обе строки — Fill, одна строка.
 - `skeleton` — полоса `skeleton/base`, `radius/chip` (State=Skeleton).
-- Служебные слои (вариантов из 6): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: иконки ×2.
+- Служебные слои (вариантов из 10): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент; Skeleton — загрузка.
@@ -43,15 +45,15 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Align | Start · End | Start |
-| State | Default · Skeleton · Disabled | Default |
+| State | Default · Skeleton · Disabled · No data · Stale | Default |
 
-Матрица полная: 6 вариантов.
+Матрица полная: 10 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Content | слот | — | 6 из 6 |
+| Content | слот | — | 10 из 10 |
 
 ## 6. Content / slots
 - Длинный текст: строки слота — Fill, одна строка, усечение многоточием по ширине ячейки (End — выравнивание вправо); полный текст — в `title` / тултипе. Сумма (Amount) не усекается: ширина колонки — по самой длинной сумме.
@@ -71,26 +73,27 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/8`; высота `size/row/lg`; мин. ширина `size/table-cell/min`; отступы `space/12`.
-- `primary`: заливка / цвет `text/disabled`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `secondary`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `primary`: заливка / цвет `text/disabled`, `text/primary`, `text/secondary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `secondary`: заливка / цвет `text/disabled`, `text/secondary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`.
+- `stale`: интервал `space/4`.
 - Min / max корня: minWidth 80 size/table-cell/min.
-- Значений без переменной: 6 (напр. `(root):w=184`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 10 (напр. `(root):w=184`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Table cell`, вариантов 6 из 6; оси: Align, State.
+- Набор `Table cell`, вариантов 10 из 10; оси: Align, State.
 - Борда: «Table cell — борда · шаблон v3», разделов 12.
-- Описание: 1275 знаков, разделы: Status: Level: Ячейка таблицы — Align: Когда использовать: Когда нет: Правила: Длинный текст: A11y: Legacy:
+- Описание: 1405 знаков, разделы: Status: Level: Ячейка таблицы — Align: Когда использовать: Когда нет: Правила: Длинный текст: A11y: Legacy: Данные (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TableCell`), Vue `packages/vue/src/DsTableCell.vue`, CSS `claude-ds/components/TableCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTableCell>`; Flutter: `DsTableCell`.
-- Props: `align`: start | end; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean.
-- Состояния (Default, Skeleton, Disabled): `skeleton`, `disabled` — props.
+- Props: `align`: start | end; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean; `stale`: boolean; `noData`: boolean.
+- Состояния (Default, Skeleton, Disabled, No data, Stale): `skeleton`, `disabled`, `stale`, `noData` — props.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

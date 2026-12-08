@@ -19,6 +19,7 @@
   - State: Default — данные есть; Hover — выбрана точка (Chart crosshair + Chart tooltip); Skeleton — загрузка; Empty — данных за период нет; Disabled — график недоступен.
   - Составные типы (Multi-line, Dual area, Stacked bars) — только Default и Hover; Line + Bars — ещё Skeleton; Range bars — Default, Hover, Skeleton, Empty. Остальные состояния берутся у базового типа.
   - Ось X — по времени, не больше 6 меток; у столбцов нулевая база; цвета серий — `data/*`.
+  - Values (08.12, GOAL-7): Positive | Negative — линия нуля `border/strong` сплошная, столбцы и область строятся от нуля, а не от низа; цвет серии от знака не зависит | Gaps — пропуск не равен нулю: линия рвётся с точками на концах, соединять через пропуск и интерполировать нельзя, под пропуском полоса `border/subtle`; ноль — столбец 2 px. State=Error — «Не удалось загрузить» и «Повторить» поверх сетки (сетка остаётся — высота не прыгает).
 - Не делаем: ось X не по времени или больше 6 меток; столбцы без нулевой базы; серии только цветом, без штриха и маркера; свои цвета серий вместо `data/*`.
 
 ## 3. Anatomy
@@ -28,8 +29,8 @@
 - `line` и `line 1` — штрих `border/accent` (серия 1 — бренд, 17.11), `line 2…4` — `data/2…4` × `chart/stroke`; `area` — `border/accent` / `data/4`, прозрачность 0.45; `segment 1…4` — `data/1…4`, `radius/2xs`.
 - Skeleton — `skeleton/base`; Disabled — `action/disabled`; Empty — «Нет данных за период» (`type/body/md`, `text/tertiary`) на сетке.
 - Hover — Chart crosshair (точка `border/accent`, кольцо `surface/current` × `border/width/focus`, ореол 0.24) + Chart tooltip.
-- Вложено: `Chart crosshair` ×7, `Chart tooltip` ×8.
-- Служебные слои (вариантов из 28): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Chart crosshair` ×7, `Chart tooltip` ×8, `Button` ×3.
+- Служебные слои (вариантов из 37): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): График: Hover — Chart crosshair + Chart tooltip; Skeleton — загрузка; Empty — нет данных; Disabled — `action/disabled`.
@@ -45,9 +46,10 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars · Range bars | Bars |
-| State | Default · Hover · Skeleton · Empty · Disabled | Default |
+| State | Default · Hover · Skeleton · Empty · Disabled · Error | Default |
+| Values | Positive · Negative · Gaps | Positive |
 
-Матрица: 28 из 40.
+Матрица: 37 из 144.
 
 - Свойств нет; тексты — во вложенном Chart tooltip и в Empty.
 
@@ -100,23 +102,29 @@
 - `day 5`: интервал `space/4`; прозрачность `chart/opacity/inactive`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `day 6`: интервал `space/4`; прозрачность `chart/opacity/inactive`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `day 7`: интервал `space/4`; прозрачность `chart/opacity/inactive`.
-- Значений без переменной: 119 (напр. `(root):w=473`, `(root):h=140`, `series 1:p=30`, `series 2:p=10`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `zero line`: высота `border/width/default`; обводка `border/strong`; толщина обводки `border/width/default`.
+- `gap`: заливка / цвет `border/subtle`.
+- `bar · zero`: заливка / цвет `border/accent`.
+- `error`: интервал `space/8`.
+- `Не удалось загрузить`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- `retry`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
+- Значений без переменной: 137 (напр. `(root):w=473`, `(root):h=140`, `series 1:p=30`, `series 2:p=10`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 - Hover — с указателем (Web); на касании — тап по точке, точка остаётся до тапа вне графика.
 
 ## 12. Figma projection
-- Набор `Chart plot`, вариантов 28 из 40; оси: Type, State.
+- Набор `Chart plot`, вариантов 37 из 144; оси: Type, State, Values.
 - Борда: «Chart plot — борда · шаблон v3», разделов 12.
-- Описание: 2063 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Когда нет: Правила: A11y: Матрица: Range bars (30.
+- Описание: 2345 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Когда нет: Правила: A11y: Матрица: Range bars (30.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartPlot`), Vue `packages/vue/src/DsChartPlot.vue`, CSS `claude-ds/components/ChartPlot/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartPlot>`; Flutter: `DsChartPlot`.
-- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars; `skeleton`: boolean; `empty`: boolean; `disabled`: boolean.
-- Состояния (Default, Hover, Skeleton, Empty, Disabled): Hover — из платформы, не props; `skeleton`, `empty`, `disabled` — props.
+- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars; `values`: positive | negative | gaps; `skeleton`: boolean; `empty`: boolean; `disabled`: boolean; `error`: boolean.
+- Состояния (Default, Hover, Skeleton, Empty, Disabled, Error): Hover — из платформы, не props; `skeleton`, `empty`, `disabled`, `error` — props.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

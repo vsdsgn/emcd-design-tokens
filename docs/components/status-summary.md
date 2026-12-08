@@ -19,6 +19,7 @@
   - Плитка — Stat card Align=Center, Tone по статусу, Link=On (стрелка — «Воркеры» с фильтром статуса); Delta и Info выключены.
   - Show all link — Row и Column (07.12, E-198: в Mining US и WL B2C ссылка есть у колонки); по умолчанию On.
   - Загрузка — плитки Stat card State=Skeleton, Tone=Neutral (тон до данных неизвестен), та же высота; «Все воркеры» остаётся.
+  - Row (08.12, E-446): плитки переносятся (wrap, min `size/field/min` 160): 343 — две в ряд и третья на всю ширину, от 520 — три в ряд; обрезки рамкой нет.
 - Не делаем: другой порядок плиток; статус только цветом без подписи; Tone для украшения; Status summary в App.
 
 ## 3. Anatomy
@@ -72,7 +73,7 @@
 
 ## 10. Tokens
 - `корень`: интервал `space/12`, `space/8`.
-- `tiles`: интервал `space/8`.
+- `tiles`: gap2 `space/8`; интервал `space/8`.
 - `tile · Отключённые`: заливка / цвет `status/danger/subtle`; интервал `space/8`; мин. ширина `size/field/min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `status/danger/subtle`; толщина обводки `border/width/default`.
 - `tile · Нестабильные`: заливка / цвет `status/warning/subtle`; интервал `space/8`; мин. ширина `size/field/min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `status/warning/subtle`; толщина обводки `border/width/default`.
 - `tile · Активные`: заливка / цвет `surface/next`; интервал `space/8`; мин. ширина `size/field/min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
@@ -86,7 +87,7 @@
 ## 12. Figma projection
 - Набор `Status summary`, вариантов 2 из 2; оси: Layout.
 - Борда: «Status summary — борда · шаблон v3», разделов 11.
-- Описание: 1410 знаков, разделы: Status: Level: Layout: Правила: Когда использовать: Когда нет: Поиск: A11y: Beta (20.
+- Описание: 1541 знаков, разделы: Status: Level: Layout: Правила: Когда использовать: Когда нет: Поиск: A11y: Beta (20. Row (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatusSummary`), Vue `packages/vue/src/DsStatusSummary.vue`, CSS `claude-ds/components/StatusSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

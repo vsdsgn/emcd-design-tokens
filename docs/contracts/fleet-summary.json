@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "fleet-summary",
  "name": "Fleet summary",
- "version": "93840ecd15ec",
+ "version": "e4d104da4218",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -25,7 +25,7 @@
   "notes": []
  },
  "intent": {
-  "purpose": "Сводка парка устройств или воркеров: три числа в ряд и под ними полоса — Type Statuses (Status bar по статусам), Capacity (занятость мощности), Hashrate (заголовок «Хешрейт», средний / текущий хешрейт, реджекты и Status bar «Воркеры» из трёх статусов — WL B2B, 03.12).",
+  "purpose": "Сводка парка устройств или воркеров: три числа в ряд и под ними полоса — Type Statuses (Status bar по статусам), Capacity (занятость мощности), Hashrate (заголовок «Хешрейт», средний / текущий хешрейт, реджекты и Status bar «Воркеры» из трёх статусов — WL B2B, 03.12). State (08.12): Overload (Capacity) — шкала равна факту, хвост сверх лимита status/danger/solid, Badge «Перегрузка N %», «Превышение +N»; No data — «—» вместо чисел и пустая дорожка; Stale — числа text/secondary, часы и давность.",
   "when": "сводка парка на дашборде: Мониторинг «Главная» (Statuses, Capacity), WL B2B «Analytics → Mining» (Hashrate).",
   "whenNot": "числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Status summary.",
   "choice": [
@@ -51,9 +51,10 @@
    "status bar (Status bar) или capacity bar (caption · track — used · legend)"
   ],
   "nested": {
-   "Status bar": 4,
-   "Marker": 4,
-   "(icons)": 4
+   "Status bar": 6,
+   "Marker": 10,
+   "(icons)": 11,
+   "Badge": 2
   },
   "serviceLayers": {
    "ring": 0,
@@ -65,15 +66,72 @@
  "states": {
   "group": null,
   "items": [],
-  "axis": null,
+  "axis": [
+   "Default",
+   "No data",
+   "Stale",
+   "Overload"
+  ],
   "combinations": {
-   "complete": true,
-   "variants": 6,
-   "full": 6,
-   "allowed": "all",
-   "forbidden": [],
-   "forbiddenPairs": [],
-   "source": "docs/ds-manifest.json"
+   "complete": false,
+   "variants": 12,
+   "full": 24,
+   "allowed": [
+    "Type=Capacity, Layout=Row, State=Default",
+    "Type=Capacity, Layout=Row, State=No data",
+    "Type=Capacity, Layout=Row, State=Overload",
+    "Type=Capacity, Layout=Row, State=Stale",
+    "Type=Capacity, Layout=Stack, State=Default",
+    "Type=Capacity, Layout=Stack, State=Overload",
+    "Type=Hashrate, Layout=Row, State=Default",
+    "Type=Hashrate, Layout=Stack, State=Default",
+    "Type=Statuses, Layout=Row, State=Default",
+    "Type=Statuses, Layout=Row, State=No data",
+    "Type=Statuses, Layout=Row, State=Stale",
+    "Type=Statuses, Layout=Stack, State=Default"
+   ],
+   "forbidden": [
+    "Type=Statuses, Layout=Row, State=Overload",
+    "Type=Statuses, Layout=Stack, State=No data",
+    "Type=Statuses, Layout=Stack, State=Stale",
+    "Type=Statuses, Layout=Stack, State=Overload",
+    "Type=Capacity, Layout=Stack, State=No data",
+    "Type=Capacity, Layout=Stack, State=Stale",
+    "Type=Hashrate, Layout=Row, State=No data",
+    "Type=Hashrate, Layout=Row, State=Stale",
+    "Type=Hashrate, Layout=Row, State=Overload",
+    "Type=Hashrate, Layout=Stack, State=No data",
+    "Type=Hashrate, Layout=Stack, State=Stale",
+    "Type=Hashrate, Layout=Stack, State=Overload"
+   ],
+   "forbiddenPairs": [
+    {
+     "Type": "Statuses",
+     "State": "Overload"
+    },
+    {
+     "Type": "Hashrate",
+     "State": "No data"
+    },
+    {
+     "Type": "Hashrate",
+     "State": "Stale"
+    },
+    {
+     "Type": "Hashrate",
+     "State": "Overload"
+    },
+    {
+     "Layout": "Stack",
+     "State": "No data"
+    },
+    {
+     "Layout": "Stack",
+     "State": "Stale"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -96,10 +154,21 @@
     ],
     "default": "Row",
     "figmaDefault": "Row"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "No data",
+     "Stale",
+     "Overload"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
    }
   ],
-  "variants": 6,
-  "full": 6,
+  "variants": 12,
+  "full": 24,
   "props": [],
   "notes": []
  },
@@ -146,7 +215,10 @@
     "lineHeight:type/label/sm/line-height"
    ],
    "value": [
+    "f:text/danger",
     "f:text/primary",
+    "f:text/secondary",
+    "f:text/tertiary",
     "fontFamily:font/family/display",
     "fontSize:type/heading/lg/size",
     "fontWeight:font-weight/bold",
@@ -176,10 +248,12 @@
    ],
    "track": [
     "f:control/track",
+    "gap:space/2",
     "r:radius/xs"
    ],
    "used": [
     "f:data/5",
+    "o:chart/opacity/inactive",
     "r:radius/xs"
    ],
    "legend": [
@@ -207,11 +281,48 @@
     "fontSize:type/label/lg/size",
     "fontWeight:font-weight/medium",
     "lineHeight:type/label/lg/line-height"
+   ],
+   "no data": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "caption row": [
+    "gap:space/8"
+   ],
+   "stale": [
+    "gap:space/4"
+   ],
+   "updated": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
+   ],
+   "overload": [
+    "f:status/danger/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "p:space/8",
+    "r:radius/control-xs"
+   ],
+   "over": [
+    "f:status/danger/solid",
+    "r:radius/xs"
+   ],
+   "item · Превышение": [
+    "gap:space/6",
+    "maxw:size/legend-item/max"
    ]
   },
   "all": [
    "border/subtle",
    "border/width/default",
+   "chart/opacity/inactive",
    "control/track",
    "data/5",
    "font-weight/bold",
@@ -220,20 +331,28 @@
    "font/family/text",
    "icon/size/sm",
    "radius/container",
+   "radius/control-xs",
    "radius/xs",
+   "size/badge-height/sm",
+   "size/badge/max",
    "size/card/min",
    "size/legend-item/max",
    "size/legend-swatch",
    "space/12",
    "space/16",
+   "space/2",
    "space/24",
    "space/4",
    "space/6",
    "space/8",
+   "status/danger/solid",
+   "status/danger/subtle",
    "surface/gap",
    "surface/level-1",
    "surface/padding/lg",
+   "text/danger",
    "text/primary",
+   "text/secondary",
    "text/tertiary",
    "type/heading/lg/line-height",
    "type/heading/lg/size",
@@ -247,7 +366,7 @@
   "minmax": [
    "minw=280 size/card/min"
   ],
-  "rawCount": 8,
+  "rawCount": 18,
   "raw": [
    "(root):w=540",
    "track:h=16",
@@ -258,15 +377,19 @@
   "nested": [
    {
     "name": "Status bar",
-    "count": 4
+    "count": 6
    },
    {
     "name": "Marker",
-    "count": 4
+    "count": 10
    },
    {
     "name": "icons",
-    "count": 4
+    "count": 11
+   },
+   {
+    "name": "Badge",
+    "count": 2
    }
   ],
   "base": null,
@@ -293,14 +416,15 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1843,
+  "descriptionLength": 2116,
   "descriptionHeads": [
    "Status:",
    "Level:",
    "Источник:",
    "Правила:",
    "Когда использовать:",
-   "Когда нет:"
+   "Когда нет:",
+   "State (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -317,10 +441,28 @@
   "service": false,
   "props": [
    "`type`: statuses | capacity | hashrate",
-   "`layout`: row | stack"
+   "`layout`: row | stack",
+   "`stale`: boolean",
+   "`overload`: boolean",
+   "`noData`: boolean"
   ],
   "propsSource": "figma-naming-rules",
-  "states": null,
+  "states": {
+   "values": [
+    "Default",
+    "No data",
+    "Stale",
+    "Overload"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`stale`",
+    "`overload`",
+    "`noData`"
+   ],
+   "note": null
+  },
   "notes": []
  },
  "implementations": {
@@ -385,6 +527,10 @@
     "text": "нет: A11y:"
    },
    {
+    "code": "MATRIX",
+    "text": "12 из 24"
+   },
+   {
     "code": "RAW",
     "text": "`track:h=16`"
    }
@@ -398,7 +544,7 @@
    {
     "id": "manifest-findings",
     "status": "issues",
-    "evidence": "2 замечаний npm run draft-audit"
+    "evidence": "3 замечаний npm run draft-audit"
    },
    {
     "id": "stand",
@@ -423,7 +569,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/ds-manifest.json"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },
@@ -448,6 +594,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
+  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
@@ -460,6 +607,7 @@
    "semantic-indicator",
    "data-presentation",
    "adaptivity",
+   "state-management",
    "accessibility"
   ],
   "none": null

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "input-amount",
  "name": "Input amount",
- "version": "e6e879437817",
+ "version": "879f3170362c",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -31,7 +31,8 @@
   "choice": [
    "State: Default — суммы нет, плейсхолдер (`text/tertiary`); Hover — указатель над полем; Focus — идёт ввод; Filled — сумма введена (`text/primary`); Error — сумма не прошла проверку (рамка, красное описание и сообщение снизу); Disabled — ввод недоступен; Skeleton — данные грузятся. Как у семьи полей: Filled — значение State, не ось (7 вариантов).",
    "«Макс» подставляет доступную сумму с учётом комиссии.",
-   "Сумма — Numeric в коде, разделители тысяч пробелом; ввод десятичных — по точности монеты."
+   "Сумма — Numeric в коде, разделители тысяч пробелом; ввод десятичных — по точности монеты.",
+   "Суммы (08.12, GOAL-7): Show fee — строка под полем: Fee слева, Receive («К получению») справа, до подтверждения. Точность — по монете: лишние знаки не вводятся, вставка длиннее — State=Error с Message. Ошибки (Message): недостаточно средств — с учётом комиссии; меньше минимума; больше лимита операции. «Макс» ставит баланс минус комиссию. Введённое значение в Error — `text/primary`."
   ],
   "never": null,
   "limits": {
@@ -212,6 +213,30 @@
     "boundIn": 7,
     "service": false,
     "partialReason": null
+   },
+   {
+    "name": "Show fee",
+    "type": "boolean",
+    "default": false,
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Fee",
+    "type": "text",
+    "default": "Комиссия сети 1 USDT",
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Receive",
+    "type": "text",
+    "default": "К получению 1 249.00 USDT",
+    "boundIn": 7,
+    "service": false,
+    "partialReason": null
    }
   ],
   "notes": []
@@ -331,6 +356,25 @@
     "minw:size/button/min",
     "p:space/12",
     "r:radius/control"
+   ],
+   "fee row": [
+    "gap:space/8"
+   ],
+   "fee": [
+    "f:text/disabled",
+    "f:text/secondary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
+   ],
+   "receive": [
+    "f:text/disabled",
+    "f:text/primary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/sm/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/sm/line-height"
    ],
    "message": [
     "f:text/danger",
@@ -468,7 +512,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1388,
+  "descriptionLength": 1668,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -479,7 +523,8 @@
    "Поиск:",
    "Legacy:",
    "State:",
-   "Info focus ring —"
+   "Info focus ring —",
+   "Комиссия (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -504,6 +549,9 @@
    "`message`: string или слот",
    "`showCurrency`: boolean = true",
    "`infoFocusRing`: boolean = false",
+   "`showFee`: boolean = false",
+   "`fee`: string или слот",
+   "`receive`: string или слот",
    "`error`: boolean",
    "`disabled`: boolean",
    "`skeleton`: boolean"

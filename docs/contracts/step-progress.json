@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step-progress",
  "name": "Step progress",
- "version": "ac3484fdc432",
+ "version": "489795752d11",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -145,7 +145,7 @@
     }
    ],
    "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -361,7 +361,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-07)"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },

@@ -7,9 +7,9 @@
 - Не регулирует: Состояния данных (ноль, нет данных, устарело) — Data presentation.
 - Контракт не сливает наборы: каждый набор остаётся отдельным компонентом со своим контрактом (`docs/contracts/<id>.json`), общее — только правила ниже.
 
-## 2. Кто реализует (57 наборов, поле `system.contracts` в `docs/contracts/<id>.json`)
-- beta / stable (48): `Accordion`, `Address`, `Avatar`, `Badge`, `Breadcrumb item`, `Button`, `Chart gauge`, `Chart metric`, `Chart plot`, `Checkbox`, `Chip`, `Code cell`, `Code input`, `Date cell`, `Date range field`, `Floating button`, `Icon button`, `Input`, `Input amount`, `Key-value row`, `Legend item`, `List item`, `Menu item`, `Multiselect`, `Multiselect option`, `Nav item`, `Notification`, `Pagination item`, `Password field`, `Radio`, `Radio card`, `Scrollbar`, `Segment`, `Select`, `Selection group`, `Stat card`, `Step`, `_Step segment`, `Step symbol`, `Step trail`, `Tab`, `Tab bar item`, `Table cell`, `Table header cell`, `Table row`, `Textarea`, `Toggle`, `Transaction`.
-- draft (6): `Authorization widget`, `File upload`, `Period grid item · Desktop`, `Period grid item · Mobile`, `Slider`, `Step text vertical`.
+## 2. Кто реализует (61 наборов, поле `system.contracts` в `docs/contracts/<id>.json`)
+- beta / stable (49): `Accordion`, `Address`, `Avatar`, `Badge`, `Breadcrumb item`, `Button`, `Chart gauge`, `Chart metric`, `Chart plot`, `Checkbox`, `Chip`, `Code cell`, `Code input`, `Date cell`, `Date range field`, `Date range panel`, `Floating button`, `Icon button`, `Input`, `Input amount`, `Key-value row`, `Legend item`, `List item`, `Menu item`, `Multiselect`, `Multiselect option`, `Nav item`, `Notification`, `Pagination item`, `Password field`, `Radio`, `Radio card`, `Scrollbar`, `Segment`, `Select`, `Selection group`, `Stat card`, `Step`, `_Step segment`, `Step symbol`, `Step trail`, `Tab`, `Tab bar item`, `Table cell`, `Table header cell`, `Table row`, `Textarea`, `Toggle`, `Transaction`.
+- draft (9): `Authorization widget`, `File upload`, `Fleet summary`, `Period grid item · Desktop`, `Period grid item · Mobile`, `Slider`, `Stat strip`, `Status bar`, `Step text vertical`.
 - deprecated (3): `Amount · deprecated`, `Search · deprecated`, `Select compact · deprecated`.
 
 ## 3. Универсальная часть (9 правил)

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "date-range-panel",
  "name": "Date range panel",
- "version": "0efda4f3ee16",
+ "version": "c3d5f3b5b92e",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -35,7 +35,8 @@
    "Show reset: On — по умолчанию, есть выбор для сброса; Off — сбрасывать нечего (обязательный фильтр).",
    "Пресет подставляет диапазон в календарь; «Свой период» включает ручной выбор.",
    "Применение: Web — только по «Применить»; мобильный (в Sheet) — сразу при выборе второй даты.",
-   "Недоступные даты — Date cell Disabled, ограничение — в подсказке Date range field."
+   "Недоступные даты — Date cell Disabled, ограничение — в подсказке Date range field.",
+   "State=Invalid (08.12, GOAL-7): период вне пределов (будущее, глубже хранения данных, длиннее максимума) — строка Hint `text/danger` с причиной, «Применить» Disabled, пресет за пределом Disabled. Начало позже конца в панели невозможно: второй клик раньше первого меняет их местами; при вводе с клавиатуры — ошибка у Date range field."
   ],
   "never": "применение периода без «Применить» на Web; пресет, не совпадающий с диапазоном в календаре; пресеты на мобильном (Presets=On в Sheet).",
   "limits": {
@@ -54,9 +55,10 @@
    "Своих служебных слоёв нет: кольцо фокуса и зоны нажатия — у Menu item, Date cell, Button."
   ],
   "nested": {
-   "Menu item": 24,
-   "Calendar": 6,
-   "Button": 12
+   "Menu item": 36,
+   "Calendar": 9,
+   "Button": 18,
+   "(icons)": 2
   },
   "serviceLayers": {
    "ring": 0,
@@ -70,15 +72,34 @@
   "items": [
    "Своих состояний нет. Выбранный пресет — Menu item с галочкой; период — Range start / middle / end в Calendar."
   ],
-  "axis": null,
+  "axis": [
+   "Default",
+   "Invalid"
+  ],
   "combinations": {
-   "complete": true,
-   "variants": 4,
-   "full": 4,
-   "allowed": "all",
-   "forbidden": [],
-   "forbiddenPairs": [],
-   "source": "docs/ds-manifest.json"
+   "complete": false,
+   "variants": 6,
+   "full": 8,
+   "allowed": [
+    "Presets=Off, Months=1, State=Default",
+    "Presets=Off, Months=2, State=Default",
+    "Presets=On, Months=1, State=Default",
+    "Presets=On, Months=1, State=Invalid",
+    "Presets=On, Months=2, State=Default",
+    "Presets=On, Months=2, State=Invalid"
+   ],
+   "forbidden": [
+    "Presets=Off, Months=1, State=Invalid",
+    "Presets=Off, Months=2, State=Invalid"
+   ],
+   "forbiddenPairs": [
+    {
+     "Presets": "Off",
+     "State": "Invalid"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -100,16 +121,25 @@
     ],
     "default": "1",
     "figmaDefault": "1"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "Invalid"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
    }
   ],
-  "variants": 4,
-  "full": 4,
+  "variants": 6,
+  "full": 8,
   "props": [
    {
     "name": "Show reset",
     "type": "boolean",
     "default": true,
-    "boundIn": 4,
+    "boundIn": 6,
     "service": false,
     "partialReason": null
    },
@@ -117,7 +147,15 @@
     "name": "Show today",
     "type": "boolean",
     "default": true,
-    "boundIn": 4,
+    "boundIn": 6,
+    "service": false,
+    "partialReason": null
+   },
+   {
+    "name": "Hint",
+    "type": "text",
+    "default": "Конец периода — не позже сегодня",
+    "boundIn": 2,
     "service": false,
     "partialReason": null
    }
@@ -198,6 +236,7 @@
     "r:radius/xs"
    ],
    "apply": [
+    "f:action/disabled",
     "f:action/primary/default",
     "gap:space/4",
     "h:control/height/sm",
@@ -207,15 +246,28 @@
    ],
    "calendar · next": [
     "gap:space/12"
+   ],
+   "hint": [
+    "gap:space/4"
+   ],
+   "hint text": [
+    "f:text/danger",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
    ]
   },
   "all": [
+   "action/disabled",
    "action/primary/default",
    "action/tertiary/default",
    "border/subtle",
    "border/width/default",
    "control/border/default",
    "control/height/sm",
+   "font-weight/medium",
+   "font/family/text",
    "material/thick/blur",
    "material/thick/fill",
    "radius/control",
@@ -232,10 +284,13 @@
    "space/4",
    "space/6",
    "space/8",
-   "surface/padding/sm"
+   "surface/padding/sm",
+   "text/danger",
+   "type/label/md/line-height",
+   "type/label/md/size"
   ],
   "minmax": [],
-  "rawCount": 2,
+  "rawCount": 3,
   "raw": [
    "months:gap=24"
   ]
@@ -244,15 +299,19 @@
   "nested": [
    {
     "name": "Menu item",
-    "count": 24
+    "count": 36
    },
    {
     "name": "Calendar",
-    "count": 6
+    "count": 9
    },
    {
     "name": "Button",
-    "count": 12
+    "count": 18
+   },
+   {
+    "name": "icons",
+    "count": 2
    }
   ],
   "base": null,
@@ -260,8 +319,7 @@
  },
  "platforms": {
   "notes": [
-   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.",
-   "Hover — только с указателем (Web); на касании Hover нет."
+   "Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят."
   ]
  },
  "figma": {
@@ -282,7 +340,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1483,
+  "descriptionLength": 1702,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -294,7 +352,8 @@
    "Legacy:",
    "Токены:",
    "Пресеты (27.",
-   "Как legacy DateRange."
+   "Как legacy DateRange.",
+   "State=Invalid (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -313,10 +372,23 @@
    "`presets`: boolean",
    "`months`: 1 | 2",
    "`showReset`: boolean = true",
-   "`showToday`: boolean = true"
+   "`showToday`: boolean = true",
+   "`hint`: string или слот",
+   "`invalid`: boolean"
   ],
   "propsSource": "figma-naming-rules",
-  "states": null,
+  "states": {
+   "values": [
+    "Default",
+    "Invalid"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`invalid`"
+   ],
+   "note": null
+  },
   "notes": [
    "`months` (01.12): 1 | 2 — ось Figma Months; при 2 Calendar рисует два месяца рядом с общей навигацией (`Calendar months={2}`), дни чужого месяца не показываются; месяц выбранной даты — справа.",
    "`showToday` (по умолчанию true, Show today) — Button Tertiary S «Сегодня» (`todayLabel`) в начале футера: показывает текущий месяц, выбор не меняет; событие `onToday` / Vue `today`."
@@ -447,7 +519,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/ds-manifest.json"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },
@@ -480,6 +552,7 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
@@ -493,6 +566,7 @@
    "floating-layer",
    "action-placement",
    "adaptivity",
+   "state-management",
    "accessibility",
    "motion-interaction"
   ],

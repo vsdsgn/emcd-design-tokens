@@ -24,9 +24,9 @@
    "service": 3,
    "template": 1
   },
-  "variants": 1994,
-  "incompleteMatrix": 29,
-  "propsNotBoundEverywhere": 23,
+  "variants": 2047,
+  "incompleteMatrix": 36,
+  "propsNotBoundEverywhere": 28,
   "rawMinMax": 1,
   "withRawValues": 104,
   "withFocusRing": 25,
@@ -406,7 +406,7 @@
      "id": "171:126",
      "type": "SET",
      "status": "beta",
-     "descLen": 1420,
+     "descLen": 1633,
      "descHeads": [
       "Status:",
       "Level:",
@@ -416,7 +416,8 @@
       "Когда нет:",
       "A11y:",
       "Формат адреса:",
-      "Правила:"
+      "Правила:",
+      "State (08."
      ],
      "inBoard": false,
      "axes": {
@@ -426,25 +427,34 @@
       ],
       "State": [
        "Default",
-       "Copied"
+       "Copied",
+       "Warning",
+       "Error"
       ]
      },
      "defaultVariant": {
       "Format": "Short",
       "State": "Default"
      },
-     "variants": 4,
-     "full": 4,
+     "variants": 8,
+     "full": 8,
      "props": [
       {
        "name": "Show QR",
        "type": "BOOLEAN",
        "def": true,
+       "bound": 8
+      },
+      {
+       "name": "Message",
+       "type": "TEXT",
+       "def": "Адрес из другой сети: TRC20, выбрана ERC20",
        "bound": 4
       }
      ],
      "nested": {
-      "Icon button": 8
+      "Icon button": 16,
+      "(icons)": 4
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -456,7 +466,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 4,
+     "rawCount": 8,
      "raw": [
       "(root):w=360"
      ],
@@ -478,7 +488,10 @@
        "p:space/12",
        "p:space/4",
        "p:space/6",
-       "r:radius/control"
+       "r:radius/control",
+       "s:status/danger/border",
+       "s:status/warning/border",
+       "sw:border/width/default"
       ],
       "address": [
        "f:text/primary",
@@ -511,6 +524,17 @@
        "h:control/height/sm",
        "r:radius/sm",
        "w:control/height/sm"
+      ],
+      "message row": [
+       "gap:space/4"
+      ],
+      "message": [
+       "f:text/danger",
+       "f:text/warning",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
       ]
      },
      "statusFirstLine": true
@@ -2582,7 +2606,7 @@
      "id": "101:1011",
      "type": "SET",
      "status": "beta",
-     "descLen": 1114,
+     "descLen": 1255,
      "descHeads": [
       "Status:",
       "Level:",
@@ -2591,7 +2615,8 @@
       "Когда нет:",
       "Правила:",
       "A11y:",
-      "Подпись и единица —"
+      "Подпись и единица —",
+      "Данные (08."
      ],
      "inBoard": false,
      "axes": {
@@ -2603,55 +2628,63 @@
       ],
       "State": [
        "Default",
-       "Skeleton"
+       "Skeleton",
+       "No data",
+       "Stale"
       ]
      },
      "defaultVariant": {
       "Tone": "Default",
       "State": "Default"
      },
-     "variants": 5,
-     "full": 8,
+     "variants": 7,
+     "full": 16,
      "props": [
       {
        "name": "Label",
        "type": "TEXT",
        "def": "Текущий хешрейт",
-       "bound": 5
+       "bound": 7
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "89.94",
-       "bound": 5
+       "bound": 7
       },
       {
        "name": "Icon",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 5
+       "bound": 7
       },
       {
        "name": "Icon · swap",
        "type": "INSTANCE_SWAP",
        "def": "icon/lightning",
-       "bound": 5
+       "bound": 7
       },
       {
        "name": "Unit",
        "type": "TEXT",
        "def": "TH/s",
-       "bound": 5
+       "bound": 7
       },
       {
        "name": "Show unit",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 5
+       "bound": 7
+      },
+      {
+       "name": "Updated",
+       "type": "TEXT",
+       "def": "5 мин назад",
+       "bound": 1
       }
      ],
      "nested": {
-      "(icons)": 5,
+      "(icons)": 8,
       "Skeleton": 1
      },
      "minmax": [
@@ -2688,6 +2721,7 @@
       "value": [
        "f:text/danger",
        "f:text/primary",
+       "f:text/secondary",
        "f:text/success",
        "f:text/warning",
        "fontFamily:font/family/display",
@@ -2705,6 +2739,23 @@
       "skeleton · value": [
        "f:skeleton/base",
        "r:radius/container"
+      ],
+      "no data": [
+       "f:text/tertiary",
+       "fontFamily:font/family/display",
+       "fontSize:type/heading/lg/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/heading/lg/line-height"
+      ],
+      "stale": [
+       "gap:space/4"
+      ],
+      "updated": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/body/sm/line-height"
       ]
      },
      "statusFirstLine": true
@@ -2746,7 +2797,7 @@
      "id": "97:921",
      "type": "SET",
      "status": "beta",
-     "descLen": 2063,
+     "descLen": 2345,
      "descHeads": [
       "Status:",
       "Level:",
@@ -2778,19 +2829,27 @@
        "Hover",
        "Skeleton",
        "Empty",
-       "Disabled"
+       "Disabled",
+       "Error"
+      ],
+      "Values": [
+       "Positive",
+       "Negative",
+       "Gaps"
       ]
      },
      "defaultVariant": {
       "Type": "Bars",
-      "State": "Default"
+      "State": "Default",
+      "Values": "Positive"
      },
-     "variants": 28,
-     "full": 40,
+     "variants": 37,
+     "full": 144,
      "props": [],
      "nested": {
       "Chart crosshair": 7,
-      "Chart tooltip": 8
+      "Chart tooltip": 8,
+      "Button": 3
      },
      "minmax": [],
      "layers": {
@@ -2800,7 +2859,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 119,
+     "rawCount": 137,
      "raw": [
       "(root):w=473",
       "(root):h=140",
@@ -2973,6 +3032,32 @@
       "day 7": [
        "gap:space/4",
        "o:chart/opacity/inactive"
+      ],
+      "zero line": [
+       "h:border/width/default",
+       "s:border/strong",
+       "sw:border/width/default"
+      ],
+      "gap": [
+       "f:border/subtle"
+      ],
+      "bar · zero": [
+       "f:border/accent"
+      ],
+      "error": [
+       "gap:space/8"
+      ],
+      "Не удалось загрузить": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
+      ],
+      "retry": [
+       "gap:space/4",
+       "minw:size/button/min",
+       "r:radius/xs"
       ]
      },
      "statusFirstLine": true
@@ -3014,7 +3099,7 @@
      "id": "101:974",
      "type": "SET",
      "status": "beta",
-     "descLen": 1107,
+     "descLen": 1213,
      "descHeads": [
       "Status:",
       "Level:",
@@ -3023,7 +3108,8 @@
       "Когда нет:",
       "Правила:",
       "A11y:",
-      "01."
+      "01.",
+      "Data (08."
      ],
      "inBoard": false,
      "axes": {
@@ -3032,31 +3118,36 @@
        "2",
        "3",
        "4"
+      ],
+      "Data": [
+       "Value",
+       "No data"
       ]
      },
      "defaultVariant": {
-      "Rows": "1"
+      "Rows": "1",
+      "Data": "Value"
      },
-     "variants": 4,
-     "full": 4,
+     "variants": 5,
+     "full": 8,
      "props": [
       {
        "name": "Show date",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 4
+       "bound": 5
       },
       {
        "name": "Show more",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 4
+       "bound": 5
       },
       {
        "name": "More",
        "type": "TEXT",
        "def": "+2",
-       "bound": 4
+       "bound": 5
       },
       {
        "name": "Show fiat",
@@ -3066,7 +3157,7 @@
       }
      ],
      "nested": {
-      "Marker": 10
+      "Marker": 11
      },
      "minmax": [
       "minw=168 size/chart-tooltip/min",
@@ -3118,6 +3209,7 @@
       ],
       "value": [
        "f:text/primary",
+       "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
@@ -3188,6 +3280,16 @@
       ],
       "row 4": [
        "gap:space/8"
+      ],
+      "no data note": [
+       "p:space/20"
+      ],
+      "note": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
       ]
      },
      "statusFirstLine": true
@@ -4168,7 +4270,7 @@
      "id": "1663:8388",
      "type": "SET",
      "status": "beta",
-     "descLen": 1483,
+     "descLen": 1702,
      "descHeads": [
       "Status:",
       "Level:",
@@ -4180,7 +4282,8 @@
       "Legacy:",
       "Токены:",
       "Пресеты (27.",
-      "Как legacy DateRange."
+      "Как legacy DateRange.",
+      "State=Invalid (08."
      ],
      "inBoard": false,
      "axes": {
@@ -4191,32 +4294,44 @@
       "Months": [
        "1",
        "2"
+      ],
+      "State": [
+       "Default",
+       "Invalid"
       ]
      },
      "defaultVariant": {
       "Presets": "On",
-      "Months": "1"
+      "Months": "1",
+      "State": "Default"
      },
-     "variants": 4,
-     "full": 4,
+     "variants": 6,
+     "full": 8,
      "props": [
       {
        "name": "Show reset",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 4
+       "bound": 6
       },
       {
        "name": "Show today",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 4
+       "bound": 6
+      },
+      {
+       "name": "Hint",
+       "type": "TEXT",
+       "def": "Конец периода — не позже сегодня",
+       "bound": 2
       }
      ],
      "nested": {
-      "Menu item": 24,
-      "Calendar": 6,
-      "Button": 12
+      "Menu item": 36,
+      "Calendar": 9,
+      "Button": 18,
+      "(icons)": 2
      },
      "minmax": [],
      "layers": {
@@ -4226,7 +4341,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 2,
+     "rawCount": 3,
      "raw": [
       "months:gap=24"
      ],
@@ -4274,6 +4389,7 @@
        "r:radius/xs"
       ],
       "apply": [
+       "f:action/disabled",
        "f:action/primary/default",
        "gap:space/4",
        "h:control/height/sm",
@@ -4283,6 +4399,16 @@
       ],
       "calendar · next": [
        "gap:space/12"
+      ],
+      "hint": [
+       "gap:space/4"
+      ],
+      "hint text": [
+       "f:text/danger",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ]
      },
      "statusFirstLine": true
@@ -5710,7 +5836,7 @@
      "id": "106:1358",
      "type": "SET",
      "status": "beta",
-     "descLen": 1388,
+     "descLen": 1668,
      "descHeads": [
       "Status:",
       "Level:",
@@ -5721,7 +5847,8 @@
       "Поиск:",
       "Legacy:",
       "State:",
-      "Info focus ring —"
+      "Info focus ring —",
+      "Комиссия (08."
      ],
      "inBoard": false,
      "axes": {
@@ -5811,6 +5938,24 @@
        "name": "Info focus ring",
        "type": "BOOLEAN",
        "def": false,
+       "bound": 7
+      },
+      {
+       "name": "Show fee",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 7
+      },
+      {
+       "name": "Fee",
+       "type": "TEXT",
+       "def": "Комиссия сети 1 USDT",
+       "bound": 7
+      },
+      {
+       "name": "Receive",
+       "type": "TEXT",
+       "def": "К получению 1 249.00 USDT",
        "bound": 7
       }
      ],
@@ -5928,6 +6073,25 @@
        "p:space/12",
        "r:radius/control"
       ],
+      "fee row": [
+       "gap:space/8"
+      ],
+      "fee": [
+       "f:text/disabled",
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/sm/line-height"
+      ],
+      "receive": [
+       "f:text/disabled",
+       "f:text/primary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/sm/line-height"
+      ],
       "message": [
        "f:text/danger",
        "fontFamily:font/family/text",
@@ -5993,7 +6157,7 @@
      "id": "199:227",
      "type": "SET",
      "status": "beta",
-     "descLen": 1173,
+     "descLen": 1330,
      "descHeads": [
       "Status:",
       "Level:",
@@ -6005,7 +6169,8 @@
       "Правила:",
       "Длинный текст:",
       "Legacy:",
-      "Min-width 120 —"
+      "Min-width 120 —",
+      "Данные (08."
      ],
      "inBoard": false,
      "axes": {
@@ -6020,7 +6185,9 @@
       ],
       "State": [
        "Default",
-       "Skeleton"
+       "Skeleton",
+       "No data",
+       "Stale"
       ]
      },
      "defaultVariant": {
@@ -6028,24 +6195,25 @@
       "Leader": "Off",
       "State": "Default"
      },
-     "variants": 12,
-     "full": 12,
+     "variants": 16,
+     "full": 24,
      "props": [
       {
        "name": "Key",
        "type": "TEXT",
        "def": "Комиссия сети",
-       "bound": 12
+       "bound": 16
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "0.00050000 BTC",
-       "bound": 12
+       "bound": 16
       }
      ],
      "nested": {
-      "Skeleton": 6
+      "Skeleton": 6,
+      "(icons)": 2
      },
      "minmax": [
       "minw=120 size/row/content-min"
@@ -6057,7 +6225,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 12,
+     "rawCount": 16,
      "raw": [
       "(root):w=360"
      ],
@@ -6098,6 +6266,16 @@
       "skeleton · value": [
        "f:skeleton/base",
        "r:radius/container"
+      ],
+      "no data": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/md/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/md/line-height"
+      ],
+      "value group": [
+       "gap:space/4"
       ]
      },
      "statusFirstLine": true
@@ -11617,7 +11795,7 @@
      "id": "2480:3080",
      "type": "SET",
      "status": "draft",
-     "descLen": 1030,
+     "descLen": 1157,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11627,7 +11805,8 @@
       "Когда нет:",
       "A11y:",
       "Поиск:",
-      "End point (28."
+      "End point (28.",
+      "Values (08."
      ],
      "inBoard": false,
      "axes": {
@@ -11639,19 +11818,25 @@
        "Multi-line",
        "Dual area",
        "Stacked bars"
+      ],
+      "Values": [
+       "Positive",
+       "Negative",
+       "Gaps"
       ]
      },
      "defaultVariant": {
-      "Type": "Line"
+      "Type": "Line",
+      "Values": "Positive"
      },
-     "variants": 7,
-     "full": 7,
+     "variants": 11,
+     "full": 21,
      "props": [
       {
        "name": "End point",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 2
+       "bound": 4
       }
      ],
      "nested": {},
@@ -11663,7 +11848,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 19,
+     "rawCount": 29,
      "raw": [
       "(root):w=80",
       "(root):h=24",
@@ -11724,6 +11909,15 @@
       "segment 4": [
        "f:data/4",
        "r:radius/2xs"
+      ],
+      "zero line": [
+       "f:border/strong"
+      ],
+      "gap": [
+       "f:border/subtle"
+      ],
+      "bar · zero": [
+       "f:border/accent"
       ]
      },
      "statusFirstLine": true
@@ -11765,7 +11959,7 @@
      "id": "60:57",
      "type": "SET",
      "status": "beta",
-     "descLen": 2593,
+     "descLen": 2825,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11784,7 +11978,10 @@
      "axes": {
       "State": [
        "Default",
-       "Skeleton"
+       "Skeleton",
+       "No data",
+       "Stale",
+       "Error"
       ],
       "Tone": [
        "Neutral",
@@ -11807,32 +12004,32 @@
       "Align": "Start",
       "Size": "M"
      },
-     "variants": 20,
-     "full": 32,
+     "variants": 32,
+     "full": 80,
      "props": [
       {
        "name": "Label",
        "type": "TEXT",
        "def": "Хешрейт · 24 ч",
-       "bound": 16
+       "bound": 28
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "124.5",
-       "bound": 16
+       "bound": 28
       },
       {
        "name": "Unit",
        "type": "TEXT",
        "def": "TH/s",
-       "bound": 16
+       "bound": 28
       },
       {
        "name": "Info",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 16
+       "bound": 28
       },
       {
        "name": "Delta",
@@ -11844,37 +12041,44 @@
        "name": "Delta caption",
        "type": "TEXT",
        "def": "к вчера",
-       "bound": 16
+       "bound": 28
       },
       {
        "name": "Show footer",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 16
+       "bound": 28
       },
       {
        "name": "Footer",
        "type": "SLOT",
-       "bound": 16
+       "bound": 28
       },
       {
        "name": "Ambient light",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 20
+       "bound": 32
       },
       {
        "name": "Link",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 16
+       "bound": 28
+      },
+      {
+       "name": "Updated",
+       "type": "TEXT",
+       "def": "5 мин назад",
+       "bound": 4
       }
      ],
      "nested": {
-      "(icons)": 16,
-      "Badge": 16,
-      "Icon button": 16,
-      "Skeleton": 12
+      "(icons)": 36,
+      "Badge": 28,
+      "Icon button": 28,
+      "Skeleton": 12,
+      "Button": 4
      },
      "minmax": [
       "minw=160 size/field/min",
@@ -11887,7 +12091,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 20,
+     "rawCount": 32,
      "raw": [
       "(root):w=280",
       "(root):w=160"
@@ -11937,6 +12141,7 @@
       "value": [
        "f:text/danger",
        "f:text/primary",
+       "f:text/secondary",
        "f:text/success",
        "f:text/warning",
        "fontFamily:font/family/display",
@@ -11983,6 +12188,37 @@
       "Skeleton": [
        "f:skeleton/base",
        "r:radius/inner"
+      ],
+      "no data": [
+       "f:text/tertiary",
+       "fontFamily:font/family/display",
+       "fontSize:type/display/md/size",
+       "fontSize:type/heading/lg/size",
+       "fontWeight:font-weight/bold",
+       "lineHeight:type/display/md/line-height",
+       "lineHeight:type/heading/lg/line-height"
+      ],
+      "data note": [
+       "gap:space/4"
+      ],
+      "note": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
+      ],
+      "error text": [
+       "f:text/secondary",
+       "fontFamily:font/family/text",
+       "fontSize:type/body/sm/size",
+       "fontWeight:font-weight/regular",
+       "lineHeight:type/body/sm/line-height"
+      ],
+      "retry": [
+       "gap:space/4",
+       "minw:size/button/min",
+       "r:radius/xs"
       ]
      },
      "statusFirstLine": true
@@ -12139,10 +12375,10 @@
    "sets": [
     {
      "name": "Status bar",
-     "id": "2385:3",
-     "type": "COMPONENT",
+     "id": "3379:399",
+     "type": "SET",
      "status": "draft",
-     "descLen": 1367,
+     "descLen": 1563,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12150,111 +12386,128 @@
       "Когда использовать:",
       "Когда нет:",
       "Правила:",
-      "A11y:"
+      "A11y:",
+      "State (08."
      ],
      "inBoard": false,
-     "axes": {},
-     "variants": 1,
-     "full": 1,
+     "axes": {
+      "State": [
+       "Default",
+       "No data",
+       "Stale"
+      ]
+     },
+     "defaultVariant": {
+      "State": "Default"
+     },
+     "variants": 3,
+     "full": 3,
      "props": [
       {
        "name": "Caption",
        "type": "TEXT",
        "def": "Статусы активных устройств",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show caption",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show legend",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 2
       },
       {
        "name": "Danger value",
        "type": "TEXT",
        "def": "1 000",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show danger",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Warning value",
        "type": "TEXT",
        "def": "3 000",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show warning",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Success value",
        "type": "TEXT",
        "def": "16 500",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show success",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Neutral value",
        "type": "TEXT",
        "def": "61",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Show neutral",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Track",
        "type": "SLOT",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Danger label",
        "type": "TEXT",
        "def": "Сбой",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Warning label",
        "type": "TEXT",
        "def": "Риск",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Success label",
        "type": "TEXT",
        "def": "Норма",
-       "bound": 1
+       "bound": 3
       },
       {
        "name": "Neutral label",
        "type": "TEXT",
        "def": "Выкл",
+       "bound": 3
+      },
+      {
+       "name": "Updated",
+       "type": "TEXT",
+       "def": "5 мин назад",
        "bound": 1
       }
      ],
      "nested": {
-      "Marker": 4
+      "Marker": 12,
+      "(icons)": 1
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -12266,7 +12519,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 1,
+     "rawCount": 3,
      "raw": [
       "(root):w=480"
      ],
@@ -12283,7 +12536,8 @@
        "lineHeight:type/label/md/line-height"
       ],
       "Track": [
-       "gap:space/4"
+       "gap:space/4",
+       "o:chart/opacity/inactive"
       ],
       "segment · Danger": [
        "f:status/danger/solid",
@@ -12321,6 +12575,7 @@
       ],
       "value": [
        "f:text/primary",
+       "f:text/secondary",
        "fontFamily:font/family/text",
        "fontSize:type/body/sm/size",
        "fontWeight:font-weight/regular",
@@ -12334,6 +12589,30 @@
       ],
       "item · Neutral": [
        "gap:space/6"
+      ],
+      "segment · empty": [
+       "f:status/neutral/subtle",
+       "r:radius/xs"
+      ],
+      "no data": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "caption row": [
+       "gap:space/8"
+      ],
+      "stale": [
+       "gap:space/4"
+      ],
+      "updated": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ]
      },
      "statusFirstLine": true
@@ -12375,7 +12654,7 @@
      "id": "2309:3299",
      "type": "SET",
      "status": "beta",
-     "descLen": 1410,
+     "descLen": 1541,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12385,7 +12664,8 @@
       "Когда нет:",
       "Поиск:",
       "A11y:",
-      "Beta (20."
+      "Beta (20.",
+      "Row (08."
      ],
      "inBoard": false,
      "axes": {
@@ -12430,6 +12710,7 @@
        "gap:space/8"
       ],
       "tiles": [
+       "gap2:space/8",
        "gap:space/8"
       ],
       "tile · Отключённые": [
@@ -13846,7 +14127,7 @@
      "id": "92:592",
      "type": "SET",
      "status": "beta",
-     "descLen": 1275,
+     "descLen": 1405,
      "descHeads": [
       "Status:",
       "Level:",
@@ -13857,7 +14138,8 @@
       "Правила:",
       "Длинный текст:",
       "A11y:",
-      "Legacy:"
+      "Legacy:",
+      "Данные (08."
      ],
      "inBoard": false,
      "axes": {
@@ -13868,23 +14150,27 @@
       "State": [
        "Default",
        "Skeleton",
-       "Disabled"
+       "Disabled",
+       "No data",
+       "Stale"
       ]
      },
      "defaultVariant": {
       "Align": "Start",
       "State": "Default"
      },
-     "variants": 6,
-     "full": 6,
+     "variants": 10,
+     "full": 10,
      "props": [
       {
        "name": "Content",
        "type": "SLOT",
-       "bound": 6
+       "bound": 10
       }
      ],
-     "nested": {},
+     "nested": {
+      "(icons)": 2
+     },
      "minmax": [
       "minw=80 size/table-cell/min"
      ],
@@ -13895,7 +14181,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 6,
+     "rawCount": 10,
      "raw": [
       "(root):w=184"
      ],
@@ -13909,6 +14195,8 @@
       "primary": [
        "f:text/disabled",
        "f:text/primary",
+       "f:text/secondary",
+       "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
@@ -13917,6 +14205,7 @@
       "secondary": [
        "f:text/disabled",
        "f:text/secondary",
+       "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
@@ -13925,6 +14214,9 @@
       "skeleton": [
        "f:skeleton/base",
        "r:radius/chip"
+      ],
+      "stale": [
+       "gap:space/4"
       ]
      },
      "statusFirstLine": true
@@ -16451,7 +16743,7 @@
      "id": "2617:113",
      "type": "SET",
      "status": "draft",
-     "descLen": 1499,
+     "descLen": 1673,
      "descHeads": [
       "Status:",
       "Level:",
@@ -16460,7 +16752,8 @@
       "Когда использовать:",
       "Когда нет:",
       "Правила:",
-      "Type (01."
+      "Type (01.",
+      "State=Overload (08."
      ],
      "inBoard": false,
      "axes": {
@@ -16470,21 +16763,22 @@
       ],
       "State": [
        "Default",
-       "Empty"
+       "Empty",
+       "Overload"
       ]
      },
      "defaultVariant": {
       "Type": "Segments",
       "State": "Default"
      },
-     "variants": 4,
-     "full": 4,
+     "variants": 5,
+     "full": 6,
      "props": [
       {
        "name": "Value",
        "type": "TEXT",
        "def": "20 561",
-       "bound": 2
+       "bound": 3
       },
       {
        "name": "Caption",
@@ -16501,7 +16795,7 @@
      ],
      "nested": {
       "Legend item": 8,
-      "Badge": 1
+      "Badge": 2
      },
      "minmax": [],
      "layers": {
@@ -16511,7 +16805,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 27,
+     "rawCount": 31,
      "raw": [
       "(root):gap=16",
       "(root):w=306",
@@ -16542,7 +16836,9 @@
        "s:status/neutral/solid"
       ],
       "value": [
+       "f:status/danger/solid",
        "f:status/success/solid",
+       "f:text/danger",
        "f:text/primary",
        "f:text/success",
        "f:text/tertiary",
@@ -16569,6 +16865,7 @@
        "s:control/track"
       ],
       "status": [
+       "f:status/danger/subtle",
        "f:status/success/subtle",
        "gap:space/4",
        "h:size/badge-height/sm",
@@ -16584,6 +16881,7 @@
        "lineHeight:type/body/sm/line-height"
       ],
       "max": [
+       "f:text/danger",
        "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/body/sm/size",
@@ -16644,7 +16942,7 @@
      "id": "2616:3122",
      "type": "SET",
      "status": "draft",
-     "descLen": 1114,
+     "descLen": 1288,
      "descHeads": [
       "Status:",
       "Level:",
@@ -16652,7 +16950,8 @@
       "Текст:",
       "Когда использовать:",
       "Когда нет:",
-      "Правила:"
+      "Правила:",
+      "Left / Right (08."
      ],
      "inBoard": false,
      "axes": {
@@ -19437,7 +19736,7 @@
      "id": "3032:545",
      "type": "SET",
      "status": "draft",
-     "descLen": 2661,
+     "descLen": 2830,
      "descHeads": [
       "Status:",
       "Level:",
@@ -19448,7 +19747,8 @@
       "Layout (решение 03.",
       "Отличия от источников —",
       "Когда использовать:",
-      "Когда нет:"
+      "Когда нет:",
+      "State (08."
      ],
      "inBoard": false,
      "axes": {
@@ -19456,66 +19756,72 @@
        "Row",
        "Stack",
        "Hero"
+      ],
+      "State": [
+       "Default",
+       "No data",
+       "Stale"
       ]
      },
      "defaultVariant": {
-      "Layout": "Row"
+      "Layout": "Row",
+      "State": "Default"
      },
-     "variants": 3,
-     "full": 3,
+     "variants": 5,
+     "full": 9,
      "props": [
       {
        "name": "Show captions",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 2
+       "bound": 4
       },
       {
        "name": "Show divider",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 3
+       "bound": 5
       },
       {
        "name": "Show stat 4",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 3
+       "bound": 5
       },
       {
        "name": "Show stat 3",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 3
+       "bound": 5
       },
       {
        "name": "Header trailing",
        "type": "SLOT",
-       "bound": 3
+       "bound": 5
       },
       {
        "name": "Show header",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 3
+       "bound": 5
       },
       {
        "name": "Title",
        "type": "TEXT",
        "def": "Доход",
-       "bound": 3
+       "bound": 5
       },
       {
        "name": "Show info",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 3
+       "bound": 5
       }
      ],
      "nested": {
-      "Button": 3,
-      "Divider": 6,
-      "(icons)": 3
+      "Button": 5,
+      "Divider": 10,
+      "(icons)": 6
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -19527,7 +19833,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 3,
+     "rawCount": 5,
      "raw": [
       "(root):w=1096",
       "(root):w=343"
@@ -19579,6 +19885,8 @@
       ],
       "value": [
        "f:text/primary",
+       "f:text/secondary",
+       "f:text/tertiary",
        "fontFamily:font/family/display",
        "fontSize:type/display/md/size",
        "fontSize:type/heading/lg/size",
@@ -19628,6 +19936,16 @@
        "gap:space/12",
        "gap:space/4",
        "gap:space/8"
+      ],
+      "stale": [
+       "gap:space/4"
+      ],
+      "updated": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
       ]
      },
      "statusFirstLine": true
@@ -19669,14 +19987,15 @@
      "id": "2774:1053",
      "type": "SET",
      "status": "draft",
-     "descLen": 1843,
+     "descLen": 2116,
      "descHeads": [
       "Status:",
       "Level:",
       "Источник:",
       "Правила:",
       "Когда использовать:",
-      "Когда нет:"
+      "Когда нет:",
+      "State (08."
      ],
      "inBoard": false,
      "axes": {
@@ -19688,19 +20007,27 @@
       "Layout": [
        "Row",
        "Stack"
+      ],
+      "State": [
+       "Default",
+       "No data",
+       "Stale",
+       "Overload"
       ]
      },
      "defaultVariant": {
       "Type": "Statuses",
-      "Layout": "Row"
+      "Layout": "Row",
+      "State": "Default"
      },
-     "variants": 6,
-     "full": 6,
+     "variants": 12,
+     "full": 24,
      "props": [],
      "nested": {
-      "Status bar": 4,
-      "Marker": 4,
-      "(icons)": 4
+      "Status bar": 6,
+      "Marker": 10,
+      "(icons)": 11,
+      "Badge": 2
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -19712,7 +20039,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 8,
+     "rawCount": 18,
      "raw": [
       "(root):w=540",
       "track:h=16",
@@ -19744,7 +20071,10 @@
        "lineHeight:type/label/sm/line-height"
       ],
       "value": [
+       "f:text/danger",
        "f:text/primary",
+       "f:text/secondary",
+       "f:text/tertiary",
        "fontFamily:font/family/display",
        "fontSize:type/heading/lg/size",
        "fontWeight:font-weight/bold",
@@ -19774,10 +20104,12 @@
       ],
       "track": [
        "f:control/track",
+       "gap:space/2",
        "r:radius/xs"
       ],
       "used": [
        "f:data/5",
+       "o:chart/opacity/inactive",
        "r:radius/xs"
       ],
       "legend": [
@@ -19805,6 +20137,42 @@
        "fontSize:type/label/lg/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/lg/line-height"
+      ],
+      "no data": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/sm/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/sm/line-height"
+      ],
+      "caption row": [
+       "gap:space/8"
+      ],
+      "stale": [
+       "gap:space/4"
+      ],
+      "updated": [
+       "f:text/tertiary",
+       "fontFamily:font/family/text",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
+       "lineHeight:type/label/md/line-height"
+      ],
+      "overload": [
+       "f:status/danger/subtle",
+       "gap:space/4",
+       "h:size/badge-height/sm",
+       "maxw:size/badge/max",
+       "p:space/8",
+       "r:radius/control-xs"
+      ],
+      "over": [
+       "f:status/danger/solid",
+       "r:radius/xs"
+      ],
+      "item · Превышение": [
+       "gap:space/6",
+       "maxw:size/legend-item/max"
       ]
      },
      "statusFirstLine": true

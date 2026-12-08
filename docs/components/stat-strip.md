@@ -7,10 +7,10 @@
 ## 1. Identity
 - Набор: `Stat strip`. Status: draft. Level: widget.
 - Figma: Components, страница «Stat strip» (`2771:9036`), набор `3032:545`. Платформы: Web, Mobile web, iOS, Android.
-- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
-- Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12).
+- Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12). State (08.12, Row): No data — «—» и «Нет данных» под каждым показателем; Stale — значения text/secondary и строка «Обновлено N мин назад».
 - Когда использовать: сводка дохода / начислений / к выплате над графиком или таблицей; хешрейт и реджекты в App; мощность и устройства в Мониторинге.
 - Когда нет: отдельные плитки-метрики — Stat card в ряд; одно число с действием — Stat card / Account widget; статусы со счётчиками — Table summary bar / Status bar; больше 5 чисел — вторая строка или таблица.
 - Правило выбора варианта:
@@ -26,12 +26,12 @@
 - hero (label · value; только Hero)
 - hero divider (Divider Horizontal; только Hero)
 - stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption; у stat 3 — label row: label · info ⓘ)
-- Слои с токенами: `header`, `title`, `Button`, `hero`, `label`, `value`, `stats`, `stat 1`, `caption`, `stat 2`, `stat 3`, `label row`, `info`, `stat 4`.
-- Вложено: `Button` ×3, `Divider` ×6, иконки ×3.
-- Служебные слои (вариантов из 3): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Слои с токенами: `header`, `title`, `Button`, `hero`, `label`, `value`, `stats`, `stat 1`, `caption`, `stat 2`, `stat 3`, `label row`, `info`, `stat 4`, `stale`, `updated`.
+- Вложено: `Button` ×5, `Divider` ×10, иконки ×6.
+- Служебные слои (вариантов из 5): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
-- Оси State нет.
+- Ось State: Default · No data · Stale. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
 
 ## 5. Properties
 Оси (варианты):
@@ -39,21 +39,22 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Layout | Row · Stack · Hero | Row |
+| State | Default · No data · Stale | Default |
 
-Матрица полная: 3 вариантов.
+Матрица: 5 из 9.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show captions | булево | вкл | 2 из 3 · так задумано: Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack |
-| Show divider | булево | вкл | 3 из 3 |
-| Show stat 4 | булево | вкл | 3 из 3 |
-| Show stat 3 | булево | вкл | 3 из 3 |
-| Header trailing | слот | — | 3 из 3 |
-| Show header | булево | выкл | 3 из 3 |
-| Title | текст | «Доход» | 3 из 3 |
-| Show info | булево | выкл | 3 из 3 |
+| Show captions | булево | вкл | 4 из 5 · так задумано: Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack |
+| Show divider | булево | вкл | 5 из 5 |
+| Show stat 4 | булево | вкл | 5 из 5 |
+| Show stat 3 | булево | вкл | 5 из 5 |
+| Header trailing | слот | — | 5 из 5 |
+| Show header | булево | выкл | 5 из 5 |
+| Title | текст | «Доход» | 5 из 5 |
+| Show info | булево | выкл | 5 из 5 |
 
 ## 6. Content / slots
 - Label, Value, Caption — одна строка, «…» (03.12); label row с ⓘ — FILL, подпись FILL «…», ⓘ у края ячейки (Figma: HUG-строка не сжимается в узкой ячейке; в коде ⓘ сразу после подписи)
@@ -76,7 +77,7 @@
 - `Button`: заливка / цвет `action/tertiary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`; обводка `control/border/default`; толщина обводки `border/width/default`.
 - `hero`: интервал `space/4`.
 - `label`: заливка / цвет `text/secondary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`, `type/label/sm`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`, `type/heading/lg`, `type/label/md`; интервал `space/2`, `space/4`.
+- `value`: заливка / цвет `text/primary`, `text/secondary`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`, `type/heading/lg`, `type/label/md`; интервал `space/2`, `space/4`.
 - `stats`: интервал `space/20`.
 - `stat 1`: интервал `space/12`, `space/4`, `space/8`.
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
@@ -85,27 +86,31 @@
 - `label row`: интервал `space/4`.
 - `info`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `stat 4`: интервал `space/12`, `space/4`, `space/8`.
+- `stale`: интервал `space/4`.
+- `updated`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 3 (напр. `(root):w=1096`, `(root):w=343`).
+- Значений без переменной: 5 (напр. `(root):w=1096`, `(root):w=343`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Stat strip`, вариантов 3 из 3; оси: Layout.
+- Набор `Stat strip`, вариантов 5 из 9; оси: Layout, State.
 - Борда: «Stat strip — борда · шаблон v3», разделов 10.
-- Описание: 2661 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет:
+- Описание: 2830 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет: State (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatStrip`), Vue `packages/vue/src/DsStatStrip.vue`, CSS `claude-ds/components/StatStrip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatStrip>`; Flutter: `DsStatStrip`.
-- Props: `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showStat4`: boolean = true; `showStat3`: boolean = true; `headerTrailing`: string или слот; `showHeader`: boolean = false; `title`: string или слот; `showInfo`: boolean = false.
+- Props: `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showStat4`: boolean = true; `showStat3`: boolean = true; `headerTrailing`: string или слот; `showHeader`: boolean = false; `title`: string или слот; `showInfo`: boolean = false; `stale`: boolean; `noData`: boolean.
+- Состояния (Default, No data, Stale): `stale`, `noData` — props.
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
+  - MATRIX: 5 из 9
 
 ## 15. Migration
 - Legacy: Row — WL B2C «Статистика» (02.12); Stack — основной майнинг mobile web 127811:87013; Hero — основной майнинг App 112802:82270

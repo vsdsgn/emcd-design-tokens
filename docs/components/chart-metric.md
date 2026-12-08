@@ -19,13 +19,14 @@
   - Icon: Off — по умолчанию; On — иконка слева от значения (Icon · swap — иконка из `icon/*`), цвет — как у значения по Tone (`text/primary`, `text/danger`, `text/warning`, `text/success`; 2026-11-16).
   - Value — число до 228 по ширине, длиннее — формат K / M / T; единицы отделяются тонким пробелом.
   - Unit (16.11): единица отдельным текстом `text/secondary` того же кегля, по базовой линии (TH/s, %); Show unit = Off — единица уже в значении или не нужна. Ряд показателей в карточке — Chart metric через Divider Vertical (сводка «Воркеры»).
+  - Данные (08.12, GOAL-7): четыре разных вида — значение; ноль — «0» с единицей обычным цветом; State=No data — «—» `text/tertiary` (не «0», не пустое место); State=Stale — значение `text/secondary`, часы и давность (Updated: «5 мин назад»). Ошибка загрузки — у контейнера (Stat card / Chart card), не у показателя.
 - Не делаем: длинное число без формата K / M / T; цвет как единственный носитель тона.
 
 ## 3. Anatomy
 - Корень — вертикальный стек (`space/4`), max-width `size/chart-metric/max`: `label` (`text/secondary`, `type/body/sm`) и `value row`.
 - `value row` (`space/4`): `icon` (`icon/size/md`, свойства Icon и Icon · swap) + `value` (`font/family/display`, `type/heading/lg` — 24 на Web, 16.11 по продукту; было `type/heading/md`, `font-weight/bold`; цвет по Tone: `text/primary` / `text/danger` / `text/warning` / `text/success`).
-- Вложено: иконки ×5, `Skeleton` ×1.
-- Служебные слои (вариантов из 5): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: иконки ×8, `Skeleton` ×1.
+- Служебные слои (вариантов из 7): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет: неинтерактивный элемент.
@@ -37,20 +38,21 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Tone | Default · Danger · Warning · Success | Default |
-| State | Default · Skeleton | Default |
+| State | Default · Skeleton · No data · Stale | Default |
 
-Матрица: 5 из 8.
+Матрица: 7 из 16.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Текущий хешрейт» | 5 из 5 |
-| Value | текст | «89.94» | 5 из 5 |
-| Icon | булево | выкл | 5 из 5 |
-| Icon · swap | замена экземпляра | `icon/lightning` | 5 из 5 |
-| Unit | текст | «TH/s» | 5 из 5 |
-| Show unit | булево | выкл | 5 из 5 |
+| Label | текст | «Текущий хешрейт» | 7 из 7 |
+| Value | текст | «89.94» | 7 из 7 |
+| Icon | булево | выкл | 7 из 7 |
+| Icon · swap | замена экземпляра | `icon/lightning` | 7 из 7 |
+| Unit | текст | «TH/s» | 7 из 7 |
+| Show unit | булево | выкл | 7 из 7 |
+| Updated | текст | «5 мин назад» | 1 из 7 |
 
 ## 6. Content / slots
 - Label — короткое название показателя: одна строка, max-width 228, усечение многоточием; полный текст — в `title` / тултипе.
@@ -74,25 +76,28 @@
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/body/sm`.
 - `value row`: интервал `space/4`.
 - `icon`: высота `icon/size/md`; ширина `icon/size/md`.
-- `value`: заливка / цвет `text/danger`, `text/primary`, `text/success`, `text/warning`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
+- `value`: заливка / цвет `text/danger`, `text/primary`, `text/secondary`, `text/success`, `text/warning`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
 - `unit`: заливка / цвет `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
 - `skeleton · value`: заливка / цвет `skeleton/base`; радиус `radius/container`.
+- `no data`: заливка / цвет `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
+- `stale`: интервал `space/4`.
+- `updated`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/body/sm`.
 - Min / max корня: maxWidth 240 size/chart-metric/max.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Chart metric`, вариантов 5 из 8; оси: Tone, State.
+- Набор `Chart metric`, вариантов 7 из 16; оси: Tone, State.
 - Борда: «Chart metric — борда · шаблон v3», разделов 11.
-- Описание: 1114 знаков, разделы: Status: Level: Показатель: Когда использовать: Когда нет: Правила: A11y: Подпись и единица —
+- Описание: 1255 знаков, разделы: Status: Level: Показатель: Когда использовать: Когда нет: Правила: A11y: Подпись и единица — Данные (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartMetric`), Vue `packages/vue/src/DsChartMetric.vue`, CSS `claude-ds/components/ChartMetric/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartMetric>`; Flutter: `DsChartMetric`.
-- Props: `tone`: default | danger | warning | success; `label`: string или слот; `value`: string или слот; `icon`: boolean = false; `unit`: string или слот; `showUnit`: boolean = false; `skeleton`: boolean.
-- Состояния (Default, Skeleton): `skeleton` — props.
+- Props: `tone`: default | danger | warning | success; `label`: string или слот; `value`: string или слот; `icon`: boolean = false; `unit`: string или слот; `showUnit`: boolean = false; `updated`: string или слот; `skeleton`: boolean; `stale`: boolean; `noData`: boolean.
+- Состояния (Default, Skeleton, No data, Stale): `skeleton`, `stale`, `noData` — props.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

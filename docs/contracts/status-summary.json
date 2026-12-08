@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-summary",
  "name": "Status summary",
- "version": "1a4db52ce9e9",
+ "version": "06cb3d423fb0",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -35,7 +35,8 @@
    "Порядок фиксирован, проблемы первыми: Danger (Отключённые) → Warning (Нестабильные) → Neutral (Активные).",
    "Плитка — Stat card Align=Center, Tone по статусу, Link=On (стрелка — «Воркеры» с фильтром статуса); Delta и Info выключены.",
    "Show all link — Row и Column (07.12, E-198: в Mining US и WL B2C ссылка есть у колонки); по умолчанию On.",
-   "Загрузка — плитки Stat card State=Skeleton, Tone=Neutral (тон до данных неизвестен), та же высота; «Все воркеры» остаётся."
+   "Загрузка — плитки Stat card State=Skeleton, Tone=Neutral (тон до данных неизвестен), та же высота; «Все воркеры» остаётся.",
+   "Row (08.12, E-446): плитки переносятся (wrap, min `size/field/min` 160): 343 — две в ряд и третья на всю ширину, от 520 — три в ряд; обрезки рамкой нет."
   ],
   "never": "другой порядок плиток; статус только цветом без подписи; Tone для украшения; Status summary в App.",
   "limits": {
@@ -140,6 +141,7 @@
     "gap:space/8"
    ],
    "tiles": [
+    "gap2:space/8",
     "gap:space/8"
    ],
    "tile · Отключённые": [
@@ -242,7 +244,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1410,
+  "descriptionLength": 1541,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -252,7 +254,8 @@
    "Когда нет:",
    "Поиск:",
    "A11y:",
-   "Beta (20."
+   "Beta (20.",
+   "Row (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",

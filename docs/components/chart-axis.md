@@ -60,7 +60,7 @@
 ## 12. Figma projection
 - Набор `Chart axis`, вариантов 3 из 3; оси: Position.
 - Борда: «Chart axis — борда · шаблон v3», разделов 10.
-- Описание: 1114 знаков, разделы: Status: Level: Подписи осей графика (28. Текст: Когда использовать: Когда нет: Правила:
+- Описание: 1288 знаков, разделы: Status: Level: Подписи осей графика (28. Текст: Когда использовать: Когда нет: Правила: Left / Right (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartAxis`), Vue `packages/vue/src/DsChartAxis.vue`, CSS `claude-ds/components/ChartAxis/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

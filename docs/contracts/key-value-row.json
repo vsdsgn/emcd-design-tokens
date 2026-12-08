@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "key-value-row",
  "name": "Key-value row",
- "version": "b1205c2c9eed",
+ "version": "bce92c95df8b",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -36,7 +36,8 @@
    "Название — в начале строки, значение — в конце; числа — моноширинные.",
    "Название и значение — по одной строке, дальше «…» (03.12).",
    "Leader: Off — по умолчанию; On — точечная линия между ключом и значением, когда строка широкая и взгляду нужно вести от названия к значению (детали устройства; опора — Firmware «детали устройства»).",
-   "Между строками — `space/12`."
+   "Между строками — `space/12`.",
+   "Данные (08.12, GOAL-7): State=No data — «—» `text/tertiary` вместо значения (ноль — «0» с единицей, это значение); State=Stale — значение `text/secondary` и часы перед ним, давность — один раз в шапке блока, не в каждой строке."
   ],
   "never": "две строки Total в одной сводке; Total не последней; перенос значения; нажатие по строке.",
   "limits": {
@@ -57,7 +58,8 @@
    "`leader` (Leader=On) — точечная линия между `key` и `value`: обводка `border/strong`, пунктир; заполняет промежуток."
   ],
   "nested": {
-   "Skeleton": 6
+   "Skeleton": 6,
+   "(icons)": 2
   },
   "serviceLayers": {
    "ring": 0,
@@ -73,16 +75,62 @@
   ],
   "axis": [
    "Default",
-   "Skeleton"
+   "Skeleton",
+   "No data",
+   "Stale"
   ],
   "combinations": {
-   "complete": true,
-   "variants": 12,
-   "full": 12,
-   "allowed": "all",
-   "forbidden": [],
-   "forbiddenPairs": [],
-   "source": "docs/ds-manifest.json"
+   "complete": false,
+   "variants": 16,
+   "full": 24,
+   "allowed": [
+    "Emphasis=Default, Leader=Off, State=Default",
+    "Emphasis=Default, Leader=Off, State=No data",
+    "Emphasis=Default, Leader=Off, State=Skeleton",
+    "Emphasis=Default, Leader=Off, State=Stale",
+    "Emphasis=Default, Leader=On, State=Default",
+    "Emphasis=Default, Leader=On, State=No data",
+    "Emphasis=Default, Leader=On, State=Skeleton",
+    "Emphasis=Default, Leader=On, State=Stale",
+    "Emphasis=Muted, Leader=Off, State=Default",
+    "Emphasis=Muted, Leader=Off, State=Skeleton",
+    "Emphasis=Muted, Leader=On, State=Default",
+    "Emphasis=Muted, Leader=On, State=Skeleton",
+    "Emphasis=Total, Leader=Off, State=Default",
+    "Emphasis=Total, Leader=Off, State=Skeleton",
+    "Emphasis=Total, Leader=On, State=Default",
+    "Emphasis=Total, Leader=On, State=Skeleton"
+   ],
+   "forbidden": [
+    "Emphasis=Total, Leader=Off, State=No data",
+    "Emphasis=Total, Leader=Off, State=Stale",
+    "Emphasis=Total, Leader=On, State=No data",
+    "Emphasis=Total, Leader=On, State=Stale",
+    "Emphasis=Muted, Leader=Off, State=No data",
+    "Emphasis=Muted, Leader=Off, State=Stale",
+    "Emphasis=Muted, Leader=On, State=No data",
+    "Emphasis=Muted, Leader=On, State=Stale"
+   ],
+   "forbiddenPairs": [
+    {
+     "Emphasis": "Total",
+     "State": "No data"
+    },
+    {
+     "Emphasis": "Total",
+     "State": "Stale"
+    },
+    {
+     "Emphasis": "Muted",
+     "State": "No data"
+    },
+    {
+     "Emphasis": "Muted",
+     "State": "Stale"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -110,20 +158,22 @@
     "name": "State",
     "values": [
      "Default",
-     "Skeleton"
+     "Skeleton",
+     "No data",
+     "Stale"
     ],
     "default": "Default",
     "figmaDefault": "Default"
    }
   ],
-  "variants": 12,
-  "full": 12,
+  "variants": 16,
+  "full": 24,
   "props": [
    {
     "name": "Key",
     "type": "text",
     "default": "Комиссия сети",
-    "boundIn": 12,
+    "boundIn": 16,
     "service": false,
     "partialReason": null
    },
@@ -131,7 +181,7 @@
     "name": "Value",
     "type": "text",
     "default": "0.00050000 BTC",
-    "boundIn": 12,
+    "boundIn": 16,
     "service": false,
     "partialReason": null
    }
@@ -197,6 +247,16 @@
    "skeleton · value": [
     "f:skeleton/base",
     "r:radius/container"
+   ],
+   "no data": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/md/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/md/line-height"
+   ],
+   "value group": [
+    "gap:space/4"
    ]
   },
   "all": [
@@ -211,9 +271,11 @@
    "skeleton/base",
    "space/12",
    "space/16",
+   "space/4",
    "space/8",
    "text/primary",
    "text/secondary",
+   "text/tertiary",
    "type/body/md/line-height",
    "type/body/md/size",
    "type/label/md/line-height",
@@ -222,7 +284,7 @@
   "minmax": [
    "minw=120 size/row/content-min"
   ],
-  "rawCount": 12,
+  "rawCount": 16,
   "raw": [
    "(root):w=360"
   ]
@@ -232,6 +294,10 @@
    {
     "name": "Skeleton",
     "count": 6
+   },
+   {
+    "name": "icons",
+    "count": 2
    }
   ],
   "base": null,
@@ -262,7 +328,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1173,
+  "descriptionLength": 1330,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -274,7 +340,8 @@
    "Правила:",
    "Длинный текст:",
    "Legacy:",
-   "Min-width 120 —"
+   "Min-width 120 —",
+   "Данные (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -294,18 +361,24 @@
    "`leader`: boolean",
    "`key`: string или слот",
    "`value`: string или слот",
-   "`skeleton`: boolean"
+   "`skeleton`: boolean",
+   "`stale`: boolean",
+   "`noData`: boolean"
   ],
   "propsSource": "figma-naming-rules",
   "states": {
    "values": [
     "Default",
-    "Skeleton"
+    "Skeleton",
+    "No data",
+    "Stale"
    ],
    "platform": [],
    "inner": [],
    "props": [
-    "`skeleton`"
+    "`skeleton`",
+    "`stale`",
+    "`noData`"
    ],
    "note": null
   },
@@ -401,7 +474,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/ds-manifest.json"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },
@@ -433,6 +506,7 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

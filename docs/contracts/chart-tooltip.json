@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-tooltip",
  "name": "Chart tooltip",
- "version": "f71b5b5499a4",
+ "version": "d3327c33b797",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -32,7 +32,8 @@
    "Rows: 1–4 — по числу серий в точке; серий больше четырёх — показываем 4 главные и «+N».",
    "Show date: On (по умолчанию) — разделитель и дата / время внизу (01.12, как legacy widget Graph tooltip); Off — без них.",
    "Show fiat (01.12): под строкой серии — единица и сумма в фиате (`text/tertiary`, Body/SM, отступ 20 — под подписью).",
-   "Значение вне нормы — токеном статуса (`text/danger`, `text/warning`) в экземпляре."
+   "Значение вне нормы — токеном статуса (`text/danger`, `text/warning`) в экземпляре.",
+   "Data=No data (08.12, GOAL-7): тултип над пропуском графика — значение «—» и строка «Нет данных»; маркер серии и дата остаются. Ноль показывается числом «0»."
   ],
   "never": "больше четырёх строк; перекрывать курсор; использовать как подсказку к элементу интерфейса.",
   "limits": {
@@ -54,7 +55,7 @@
    "`row 1`…`row 4` (по краям): `label` (Marker Shape=Bar `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium."
   ],
   "nested": {
-   "Marker": 10
+   "Marker": 11
   },
   "serviceLayers": {
    "ring": 0,
@@ -70,13 +71,37 @@
   ],
   "axis": null,
   "combinations": {
-   "complete": true,
-   "variants": 4,
-   "full": 4,
-   "allowed": "all",
-   "forbidden": [],
-   "forbiddenPairs": [],
-   "source": "docs/ds-manifest.json"
+   "complete": false,
+   "variants": 5,
+   "full": 8,
+   "allowed": [
+    "Rows=1, Data=No data",
+    "Rows=1, Data=Value",
+    "Rows=2, Data=Value",
+    "Rows=3, Data=Value",
+    "Rows=4, Data=Value"
+   ],
+   "forbidden": [
+    "Rows=2, Data=No data",
+    "Rows=3, Data=No data",
+    "Rows=4, Data=No data"
+   ],
+   "forbiddenPairs": [
+    {
+     "Rows": "2",
+     "Data": "No data"
+    },
+    {
+     "Rows": "3",
+     "Data": "No data"
+    },
+    {
+     "Rows": "4",
+     "Data": "No data"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -91,16 +116,25 @@
     ],
     "default": "1",
     "figmaDefault": "1"
+   },
+   {
+    "name": "Data",
+    "values": [
+     "Value",
+     "No data"
+    ],
+    "default": "Value",
+    "figmaDefault": "Value"
    }
   ],
-  "variants": 4,
-  "full": 4,
+  "variants": 5,
+  "full": 8,
   "props": [
    {
     "name": "Show date",
     "type": "boolean",
     "default": true,
-    "boundIn": 4,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -108,7 +142,7 @@
     "name": "Show more",
     "type": "boolean",
     "default": false,
-    "boundIn": 4,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -116,7 +150,7 @@
     "name": "More",
     "type": "text",
     "default": "+2",
-    "boundIn": 4,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -190,6 +224,7 @@
    ],
    "value": [
     "f:text/primary",
+    "f:text/tertiary",
     "fontFamily:font/family/text",
     "fontSize:type/label/md/size",
     "fontWeight:font-weight/medium",
@@ -260,6 +295,16 @@
    ],
    "row 4": [
     "gap:space/8"
+   ],
+   "no data note": [
+    "p:space/20"
+   ],
+   "note": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/body/sm/size",
+    "fontWeight:font-weight/regular",
+    "lineHeight:type/body/sm/line-height"
    ]
   },
   "all": [
@@ -303,7 +348,7 @@
   "nested": [
    {
     "name": "Marker",
-    "count": 10
+    "count": 11
    }
   ],
   "base": null,
@@ -335,7 +380,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1107,
+  "descriptionLength": 1213,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -344,7 +389,8 @@
    "Когда нет:",
    "Правила:",
    "A11y:",
-   "01."
+   "01.",
+   "Data (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -361,6 +407,7 @@
   "service": false,
   "props": [
    "`rows`: 1 | 2 | 3 | 4",
+   "`data`: value | no-data",
    "`showDate`: boolean = true",
    "`showMore`: boolean = false",
    "`more`: string или слот",
@@ -470,7 +517,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/ds-manifest.json"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },
@@ -501,6 +548,7 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
+  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

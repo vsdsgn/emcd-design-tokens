@@ -7,10 +7,10 @@
 ## 1. Identity
 - Набор: `Fleet summary`. Status: draft. Level: widget.
 - Figma: Components, страница «Fleet summary» (`2774:968`), набор `2774:1053`. Платформы: Web, Mobile web, iOS, Android.
-- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
-- Сводка парка устройств или воркеров: три числа в ряд и под ними полоса — Type Statuses (Status bar по статусам), Capacity (занятость мощности), Hashrate (заголовок «Хешрейт», средний / текущий хешрейт, реджекты и Status bar «Воркеры» из трёх статусов — WL B2B, 03.12).
+- Сводка парка устройств или воркеров: три числа в ряд и под ними полоса — Type Statuses (Status bar по статусам), Capacity (занятость мощности), Hashrate (заголовок «Хешрейт», средний / текущий хешрейт, реджекты и Status bar «Воркеры» из трёх статусов — WL B2B, 03.12). State (08.12): Overload (Capacity) — шкала равна факту, хвост сверх лимита status/danger/solid, Badge «Перегрузка N %», «Превышение +N»; No data — «—» вместо чисел и пустая дорожка; Stale — числа text/secondary, часы и давность.
 - Когда использовать: сводка парка на дашборде: Мониторинг «Главная» (Statuses, Capacity), WL B2B «Analytics → Mining» (Hashrate).
 - Когда нет: числа без полосы — Stat strip; итог под таблицей — Table summary bar; 2–3 статуса плитками с переходом к списку (основной майнинг) — Status summary.
 - Правило выбора варианта:
@@ -22,12 +22,12 @@
 - title (только Hashrate)
 - metrics (metric ×3: label · value — value · unit)
 - status bar (Status bar) или capacity bar (caption · track — used · legend)
-- Слои с токенами: `metrics`, `metric`, `label`, `value`, `status bar`, `unit`, `capacity bar`, `caption`, `track`, `used`, `legend`, `item · Используемая`, `marker`, `icon/info-tooltip`, `item · Остаток`, `title`.
-- Вложено: `Status bar` ×4, `Marker` ×4, иконки ×4.
-- Служебные слои (вариантов из 6): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Слои с токенами: `metrics`, `metric`, `label`, `value`, `status bar`, `unit`, `capacity bar`, `caption`, `track`, `used`, `legend`, `item · Используемая`, `marker`, `icon/info-tooltip`, `item · Остаток`, `title`, `no data`, `caption row`, `stale`, `updated`, `overload`, `over`, `item · Превышение`.
+- Вложено: `Status bar` ×6, `Marker` ×10, иконки ×11, `Badge` ×2.
+- Служебные слои (вариантов из 12): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
-- Оси State нет.
+- Ось State: Default · No data · Stale · Overload. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
 
 ## 5. Properties
 Оси (варианты):
@@ -36,8 +36,9 @@
 |---|---|---|
 | Type | Statuses · Capacity · Hashrate | Statuses |
 | Layout | Row · Stack | Row |
+| State | Default · No data · Stale · Overload | Default |
 
-Матрица полная: 6 вариантов.
+Матрица: 12 из 24.
 
 ## 6. Content / slots
 - Title, Label и Caption — одна строка, «…» (03.12)
@@ -58,40 +59,49 @@
 - `metrics`: интервал `space/16`.
 - `metric`: интервал `space/8`.
 - `label`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
-- `value`: заливка / цвет `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`; интервал `space/4`.
+- `value`: заливка / цвет `text/danger`, `text/primary`, `text/secondary`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`; интервал `space/4`.
 - `status bar`: интервал `space/12`; мин. ширина `size/card/min`.
 - `unit`: заливка / цвет `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
 - `capacity bar`: интервал `space/12`.
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
-- `track`: заливка / цвет `control/track`; радиус `radius/xs`.
-- `used`: заливка / цвет `data/5`; радиус `radius/xs`.
+- `track`: заливка / цвет `control/track`; интервал `space/2`; радиус `radius/xs`.
+- `used`: заливка / цвет `data/5`; прозрачность `chart/opacity/inactive`; радиус `radius/xs`.
 - `legend`: интервал `space/24`.
 - `item · Используемая`: интервал `space/6`; maxw `size/legend-item/max`.
 - `marker`: высота `size/legend-swatch`; ширина `size/legend-swatch`.
 - `icon/info-tooltip`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `item · Остаток`: интервал `space/6`; maxw `size/legend-item/max`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`.
+- `no data`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `caption row`: интервал `space/8`.
+- `stale`: интервал `space/4`.
+- `updated`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `overload`: заливка / цвет `status/danger/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
+- `over`: заливка / цвет `status/danger/solid`; радиус `radius/xs`.
+- `item · Превышение`: интервал `space/6`; maxw `size/legend-item/max`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 8 (напр. `(root):w=540`, `track:h=16`, `(root):w=343`).
+- Значений без переменной: 18 (напр. `(root):w=540`, `track:h=16`, `(root):w=343`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Fleet summary`, вариантов 6 из 6; оси: Type, Layout.
+- Набор `Fleet summary`, вариантов 12 из 24; оси: Type, Layout, State.
 - Борда: «Fleet summary — борда · шаблон v3», разделов 11.
-- Описание: 1843 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет:
+- Описание: 2116 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет: State (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsFleetSummary>`; Flutter: `DsFleetSummary`.
-- Props: `type`: statuses | capacity | hashrate; `layout`: row | stack.
+- Props: `type`: statuses | capacity | hashrate; `layout`: row | stack; `stale`: boolean; `overload`: boolean; `noData`: boolean.
+- Состояния (Default, No data, Stale, Overload): `stale`, `overload`, `noData` — props.
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: A11y:
+  - MATRIX: 12 из 24
   - RAW: `track:h=16`
 
 ## 15. Migration

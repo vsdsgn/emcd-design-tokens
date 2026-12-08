@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "table-cell",
  "name": "Table cell",
- "version": "b6fc1c43a984",
+ "version": "d19f07ef0b6b",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -38,7 +38,8 @@
    "Действия строки (Icon button, «⋯» → Menu) — только последней колонкой, Align=End.",
    "State: Default — данные есть; Skeleton — данные строки загружаются (одна полоса); Disabled — строка недоступна (атомы в слоте — тоже Disabled).",
    "Высота — по строке (Table row): 48 или 64; ширина — по колонке.",
-   "Текст в строках — `type/label/md` (14, 19.11, по экрану Figma «История» Web; было `type/label/lg` 16): кегль как у Amount M и подписи Table header cell."
+   "Текст в строках — `type/label/md` (14, 19.11, по экрану Figma «История» Web; было `type/label/lg` 16): кегль как у Amount M и подписи Table header cell.",
+   "Данные (08.12, GOAL-7): State=No data — «—» `text/tertiary` (ноль — «0»); State=Stale — значение `text/secondary`, вторая строка — часы и давность. Пустая ячейка без «—» — запрещена: не отличить от загрузки и от нуля."
   ],
   "never": "перенос текста на несколько строк; разное выравнивание или разные типы содержимого в одной колонке; действия не в последней колонке; произвольная вёрстка в слоте вместо атома DS.",
   "limits": {
@@ -56,7 +57,9 @@
    "Слот `Content`: по умолчанию `primary` — `text/primary`, `type/label/md` (14, 19.11; было `type/label/lg`), `font-weight/medium`; `secondary` — `text/secondary`, тот же кегль; обе строки — Fill, одна строка.",
    "`skeleton` — полоса `skeleton/base`, `radius/chip` (State=Skeleton)."
   ],
-  "nested": {},
+  "nested": {
+   "(icons)": 2
+  },
   "serviceLayers": {
    "ring": 0,
    "hitWeb": 0,
@@ -75,12 +78,14 @@
   "axis": [
    "Default",
    "Skeleton",
-   "Disabled"
+   "Disabled",
+   "No data",
+   "Stale"
   ],
   "combinations": {
    "complete": true,
-   "variants": 6,
-   "full": 6,
+   "variants": 10,
+   "full": 10,
    "allowed": "all",
    "forbidden": [],
    "forbiddenPairs": [],
@@ -103,20 +108,22 @@
     "values": [
      "Default",
      "Skeleton",
-     "Disabled"
+     "Disabled",
+     "No data",
+     "Stale"
     ],
     "default": "Default",
     "figmaDefault": "Default"
    }
   ],
-  "variants": 6,
-  "full": 6,
+  "variants": 10,
+  "full": 10,
   "props": [
    {
     "name": "Content",
     "type": "slot",
     "default": null,
-    "boundIn": 6,
+    "boundIn": 10,
     "service": false,
     "partialReason": null
    }
@@ -161,6 +168,8 @@
    "primary": [
     "f:text/disabled",
     "f:text/primary",
+    "f:text/secondary",
+    "f:text/tertiary",
     "fontFamily:font/family/text",
     "fontSize:type/label/md/size",
     "fontWeight:font-weight/medium",
@@ -169,6 +178,7 @@
    "secondary": [
     "f:text/disabled",
     "f:text/secondary",
+    "f:text/tertiary",
     "fontFamily:font/family/text",
     "fontSize:type/label/md/size",
     "fontWeight:font-weight/medium",
@@ -177,6 +187,9 @@
    "skeleton": [
     "f:skeleton/base",
     "r:radius/chip"
+   ],
+   "stale": [
+    "gap:space/4"
    ]
   },
   "all": [
@@ -187,23 +200,30 @@
    "size/table-cell/min",
    "skeleton/base",
    "space/12",
+   "space/4",
    "space/8",
    "text/disabled",
    "text/primary",
    "text/secondary",
+   "text/tertiary",
    "type/label/md/line-height",
    "type/label/md/size"
   ],
   "minmax": [
    "minw=80 size/table-cell/min"
   ],
-  "rawCount": 6,
+  "rawCount": 10,
   "raw": [
    "(root):w=184"
   ]
  },
  "dependencies": {
-  "nested": [],
+  "nested": [
+   {
+    "name": "icons",
+    "count": 2
+   }
+  ],
   "base": null,
   "usedBy": [
    "Table row"
@@ -233,7 +253,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1275,
+  "descriptionLength": 1405,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -244,7 +264,8 @@
    "Правила:",
    "Длинный текст:",
    "A11y:",
-   "Legacy:"
+   "Legacy:",
+   "Данные (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -263,20 +284,26 @@
    "`align`: start | end",
    "`content`: string или слот",
    "`skeleton`: boolean",
-   "`disabled`: boolean"
+   "`disabled`: boolean",
+   "`stale`: boolean",
+   "`noData`: boolean"
   ],
   "propsSource": "figma-naming-rules",
   "states": {
    "values": [
     "Default",
     "Skeleton",
-    "Disabled"
+    "Disabled",
+    "No data",
+    "Stale"
    ],
    "platform": [],
    "inner": [],
    "props": [
     "`skeleton`",
-    "`disabled`"
+    "`disabled`",
+    "`stale`",
+    "`noData`"
    ],
    "note": null
   },

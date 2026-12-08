@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-strip",
  "name": "Stat strip",
- "version": "3f08e7848b4a",
+ "version": "5ddb2bb5992d",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -25,7 +25,7 @@
   "notes": []
  },
  "intent": {
-  "purpose": "Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12).",
+  "purpose": "Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12). State (08.12, Row): No data — «—» и «Нет данных» под каждым показателем; Stale — значения text/secondary и строка «Обновлено N мин назад».",
   "when": "сводка дохода / начислений / к выплате над графиком или таблицей; хешрейт и реджекты в App; мощность и устройства в Мониторинге.",
   "whenNot": "отдельные плитки-метрики — Stat card в ряд; одно число с действием — Stat card / Account widget; статусы со счётчиками — Table summary bar / Status bar; больше 5 чисел — вторая строка или таблица.",
   "choice": [
@@ -53,9 +53,9 @@
    "stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption; у stat 3 — label row: label · info ⓘ)"
   ],
   "nested": {
-   "Button": 3,
-   "Divider": 6,
-   "(icons)": 3
+   "Button": 5,
+   "Divider": 10,
+   "(icons)": 6
   },
   "serviceLayers": {
    "ring": 0,
@@ -67,15 +67,48 @@
  "states": {
   "group": null,
   "items": [],
-  "axis": null,
+  "axis": [
+   "Default",
+   "No data",
+   "Stale"
+  ],
   "combinations": {
-   "complete": true,
-   "variants": 3,
-   "full": 3,
-   "allowed": "all",
-   "forbidden": [],
-   "forbiddenPairs": [],
-   "source": "docs/ds-manifest.json"
+   "complete": false,
+   "variants": 5,
+   "full": 9,
+   "allowed": [
+    "Layout=Hero, State=Default",
+    "Layout=Row, State=Default",
+    "Layout=Row, State=No data",
+    "Layout=Row, State=Stale",
+    "Layout=Stack, State=Default"
+   ],
+   "forbidden": [
+    "Layout=Stack, State=No data",
+    "Layout=Stack, State=Stale",
+    "Layout=Hero, State=No data",
+    "Layout=Hero, State=Stale"
+   ],
+   "forbiddenPairs": [
+    {
+     "Layout": "Stack",
+     "State": "No data"
+    },
+    {
+     "Layout": "Stack",
+     "State": "Stale"
+    },
+    {
+     "Layout": "Hero",
+     "State": "No data"
+    },
+    {
+     "Layout": "Hero",
+     "State": "Stale"
+    }
+   ],
+   "forbiddenOther": [],
+   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
  "properties": {
@@ -89,16 +122,26 @@
     ],
     "default": "Row",
     "figmaDefault": "Row"
+   },
+   {
+    "name": "State",
+    "values": [
+     "Default",
+     "No data",
+     "Stale"
+    ],
+    "default": "Default",
+    "figmaDefault": "Default"
    }
   ],
-  "variants": 3,
-  "full": 3,
+  "variants": 5,
+  "full": 9,
   "props": [
    {
     "name": "Show captions",
     "type": "boolean",
     "default": true,
-    "boundIn": 2,
+    "boundIn": 4,
     "service": false,
     "partialReason": "Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack"
    },
@@ -106,7 +149,7 @@
     "name": "Show divider",
     "type": "boolean",
     "default": true,
-    "boundIn": 3,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -114,7 +157,7 @@
     "name": "Show stat 4",
     "type": "boolean",
     "default": true,
-    "boundIn": 3,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -122,7 +165,7 @@
     "name": "Show stat 3",
     "type": "boolean",
     "default": true,
-    "boundIn": 3,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -130,7 +173,7 @@
     "name": "Header trailing",
     "type": "slot",
     "default": null,
-    "boundIn": 3,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -138,7 +181,7 @@
     "name": "Show header",
     "type": "boolean",
     "default": false,
-    "boundIn": 3,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -146,7 +189,7 @@
     "name": "Title",
     "type": "text",
     "default": "Доход",
-    "boundIn": 3,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    },
@@ -154,7 +197,7 @@
     "name": "Show info",
     "type": "boolean",
     "default": false,
-    "boundIn": 3,
+    "boundIn": 5,
     "service": false,
     "partialReason": null
    }
@@ -230,6 +273,8 @@
    ],
    "value": [
     "f:text/primary",
+    "f:text/secondary",
+    "f:text/tertiary",
     "fontFamily:font/family/display",
     "fontSize:type/display/md/size",
     "fontSize:type/heading/lg/size",
@@ -279,6 +324,16 @@
     "gap:space/12",
     "gap:space/4",
     "gap:space/8"
+   ],
+   "stale": [
+    "gap:space/4"
+   ],
+   "updated": [
+    "f:text/tertiary",
+    "fontFamily:font/family/text",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
+    "lineHeight:type/label/md/line-height"
    ]
   },
   "all": [
@@ -325,7 +380,7 @@
   "minmax": [
    "minw=280 size/card/min"
   ],
-  "rawCount": 3,
+  "rawCount": 5,
   "raw": [
    "(root):w=1096",
    "(root):w=343"
@@ -335,15 +390,15 @@
   "nested": [
    {
     "name": "Button",
-    "count": 3
+    "count": 5
    },
    {
     "name": "Divider",
-    "count": 6
+    "count": 10
    },
    {
     "name": "icons",
-    "count": 3
+    "count": 6
    }
   ],
   "base": null,
@@ -369,7 +424,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 2661,
+  "descriptionLength": 2830,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -380,7 +435,8 @@
    "Layout (решение 03.",
    "Отличия от источников —",
    "Когда использовать:",
-   "Когда нет:"
+   "Когда нет:",
+   "State (08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -404,10 +460,25 @@
    "`headerTrailing`: string или слот",
    "`showHeader`: boolean = false",
    "`title`: string или слот",
-   "`showInfo`: boolean = false"
+   "`showInfo`: boolean = false",
+   "`stale`: boolean",
+   "`noData`: boolean"
   ],
   "propsSource": "figma-naming-rules",
-  "states": null,
+  "states": {
+   "values": [
+    "Default",
+    "No data",
+    "Stale"
+   ],
+   "platform": [],
+   "inner": [],
+   "props": [
+    "`stale`",
+    "`noData`"
+   ],
+   "note": null
+  },
   "notes": []
  },
  "implementations": {
@@ -470,6 +541,10 @@
    {
     "code": "DESC",
     "text": "нет: Правила:, A11y:"
+   },
+   {
+    "code": "MATRIX",
+    "text": "5 из 9"
    }
   ],
   "done": [
@@ -481,7 +556,7 @@
    {
     "id": "manifest-findings",
     "status": "issues",
-    "evidence": "1 замечаний npm run draft-audit"
+    "evidence": "2 замечаний npm run draft-audit"
    },
    {
     "id": "stand",
@@ -506,7 +581,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/ds-manifest.json"
+    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
    }
   ]
  },
@@ -531,6 +606,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
+  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
@@ -542,6 +618,7 @@
    "metric",
    "data-presentation",
    "adaptivity",
+   "state-management",
    "accessibility"
   ],
   "none": null
