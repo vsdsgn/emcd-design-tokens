@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "fleet-summary",
  "name": "Fleet summary",
- "version": "df668fb33d5e",
+ "version": "a541d67d740f",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -74,7 +74,7 @@
   ],
   "combinations": {
    "complete": false,
-   "variants": 12,
+   "variants": 14,
    "full": 24,
    "allowed": [
     "Type=Capacity, Layout=Row, State=Default",
@@ -88,12 +88,12 @@
     "Type=Statuses, Layout=Row, State=Default",
     "Type=Statuses, Layout=Row, State=No data",
     "Type=Statuses, Layout=Row, State=Stale",
-    "Type=Statuses, Layout=Stack, State=Default"
+    "Type=Statuses, Layout=Stack, State=Default",
+    "Type=Statuses, Layout=Stack, State=No data",
+    "Type=Statuses, Layout=Stack, State=Stale"
    ],
    "forbidden": [
     "Type=Statuses, Layout=Row, State=Overload",
-    "Type=Statuses, Layout=Stack, State=No data",
-    "Type=Statuses, Layout=Stack, State=Stale",
     "Type=Statuses, Layout=Stack, State=Overload",
     "Type=Capacity, Layout=Stack, State=No data",
     "Type=Capacity, Layout=Stack, State=Stale",
@@ -120,17 +120,12 @@
     {
      "Type": "Hashrate",
      "State": "Overload"
-    },
-    {
-     "Layout": "Stack",
-     "State": "No data"
-    },
-    {
-     "Layout": "Stack",
-     "State": "Stale"
     }
    ],
-   "forbiddenOther": [],
+   "forbiddenOther": [
+    "Type=Capacity, Layout=Stack, State=No data",
+    "Type=Capacity, Layout=Stack, State=Stale"
+   ],
    "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
@@ -167,7 +162,7 @@
     "figmaDefault": "Default"
    }
   ],
-  "variants": 12,
+  "variants": 14,
   "full": 24,
   "props": [],
   "notes": []
@@ -444,7 +439,7 @@
    "`layout`: row | stack",
    "`title`, `metrics`: [{ label, value, unit }], `caption`, `segments`",
    "`capacity`: { caption, used, total, unit, usedLabel, restLabel, overLabel, excessLabel, excessValue, usedInfo, restInfo, excessInfo }",
-   "`state`: default | no-data | stale | overload",
+   "`state`: default | no-data | stale (перегрузка — только по данным: `capacity.used` > `capacity.total`; Figma State=Overload — тот же случай)",
    "`updated`: давность для stale; `noDataText`",
    "`label`"
   ],
@@ -536,7 +531,7 @@
    },
    {
     "code": "MATRIX",
-    "text": "12 из 24"
+    "text": "14 из 24"
    },
    {
     "code": "RAW",

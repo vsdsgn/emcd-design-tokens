@@ -4,6 +4,7 @@
 //   E-485 Fleet summary: перегрузка и предел 0; E-486 Date range panel: пресет и «Применить» не обходят min / max / maxDays;
 //   E-487 Toast: 5 с / 8 с, Danger не закрывается, пауза по фокусу; E-489 Status, E-490 Modal, E-491 Progress — доступное имя;
 //   E-492 Tooltip — aria-describedby; E-493 Table row — вложенное действие; E-494 Stat strip — пятый показатель; E-499 ноль «0» ≠ нет данных «—»;
+//   QA кода 08.12: E-546 / E-547 суммы, E-548 Address, E-549…E-551 график, E-552 / E-553 перегрузка, E-554 «Повторить», E-555 даты, E-556 «Макс», E-558 Table cell;
 //   состояния No data / Stale / Error, Chart plot Error + «Повторить», суммы, адреса, диапазон дат; ядра @data-core и @chart-core одинаковы в React и Vue.
 // Запуск: npm run test:code или node q2.mjs [--root <копия репо>] — --root доказывает «тест падает на коде до исправления» (наличие теста ≠ прохождение).
 import fs from 'node:fs';
@@ -392,6 +393,92 @@ both('Input amount и Address', async (side, mount) => {
   await m.unmount();
 });
 
+
+// ───────────── Независимая QA кода 08.12 (E-546…E-558): каждый дефект — тест, который падает на коде до правки (node q2.mjs --root <копия 3629a5c1>) ─────────────
+both('E-549…E-551 Chart plot: одна точка, своя шкала, ноль двух осей', async (side, mount) => {
+  let m = await mount('ChartPlot', { type: 'line', series: [{ name: 'A', data: [5] }], labels: ['a'], label: 'A' });
+  check(`${side} E-549 ряд из одной точки [5]: на поле точка, не пусто и не Empty`, svgY('.emcd-chart-plot__dot').length === 1 && !q('.emcd-chart-plot__empty'), `точек ${svgY('.emcd-chart-plot__dot').length}`);
+  await m.unmount();
+  warns.length = 0;
+  m = await mount('ChartPlot', { type: 'line', series: [{ name: 'A', data: [-20, 150, 50] }], labels: ['a', 'b', 'c'], label: 'A', yLeft: { ticks: [0, 50, 100] } });
+  const line = svgY('.emcd-chart-plot__line')[0]; const ys = line ? pathYs(line.getAttribute('d')) : [];
+  const zero = q('.emcd-chart-plot__zero');
+  check(`${side} E-550 своя шкала [0, 50, 100], данные [−20, 150, 50]: значения не прижаты к краю (50 — не на середине шкалы 0…100), линия нуля есть, ноль между −20 и 50`,
+    ys.length === 3 && ys[1] === 0 && Math.abs(ys[2] - 117.6) < 0.2 && !!zero && num(zero, 'y1') < ys[0] && num(zero, 'y1') > ys[2], `y=${ys.join(' ')} zero=${zero ? zero.getAttribute('y1') : 'нет'}`);
+  check(`${side} E-550 данные вне своей шкалы — предупреждение разработки`, side === 'Vue' ? true : warned('ChartPlot.ticks'), warns.join(' | ').slice(0, 120)); // ключ один на процесс: вторую сторону не считаем
+  await m.unmount();
+  m = await mount('ChartPlot', { type: 'line-bars', series: [{ name: 'Хешрейт', data: [1, 2, 3] }, { name: 'PnL', data: [-5, 5, -2] }], labels: ['a', 'b', 'c'], label: 'A' });
+  const z = q('.emcd-chart-plot__zero'); const bars = svgY('.emcd-chart-plot__bar'); const zy = z ? num(z, 'y1') : NaN;
+  const b0 = bars[0]; const b1 = bars[1];
+  check(`${side} E-551 Line + Bars, минус на правой оси: линия нуля есть; столбец −5 — вниз от нуля, +5 — вверх до нуля`,
+    !!z && bars.length === 3 && Math.abs(num(b0, 'y') - zy) < 0.01 && Math.abs(num(b1, 'y') + num(b1, 'height') - zy) < 0.01, `zero=${zy} b0.y=${b0 && b0.getAttribute('y')} b1=${b1 && b1.getAttribute('y')}+${b1 && b1.getAttribute('height')}`);
+  const l2 = svgY('.emcd-chart-plot__line')[0]; const ly = l2 ? pathYs(l2.getAttribute('d')) : [];
+  check(`${side} E-551 ноль левой оси = ноль правой: линия [1, 2, 3] целиком выше линии нуля`, ly.length === 3 && ly.every((v) => v < zy), `line=${ly.join(' ')} zero=${zy}`);
+  await m.unmount();
+});
+both('E-552 / E-553 перегрузка: Fleet summary и Chart gauge', async (side, mount) => {
+  warns.length = 0;
+  let m = await mount('FleetSummary', { type: 'capacity', metrics: [], capacity: { used: 50, total: 100 }, state: 'overload' });
+  check(`${side} E-552 Fleet summary 50 из 100 + state="overload": перегрузки нет (она по данным), обещания в типах нет`, !q('.emcd-fleet--overload') && !/Перегрузка/.test(q('.emcd-fleet').textContent)
+    && !/FleetSummaryProps \{[^}]*?'overload'/.test(fs.readFileSync(path.join(ROOT, 'packages/react/index.d.ts'), 'utf8')) && !/overload \(capacity: и само/.test(rdVue('DsFleetSummary.vue')));
+  await m.unmount();
+  m = await mount('FleetSummary', { type: 'capacity', metrics: [], capacity: { used: 100.4, total: 100 } });
+  const fleetPct = (q('.emcd-fleet .emcd-badge') || { textContent: '' }).textContent.replace(/\s/g, ' ');
+  await m.unmount();
+  m = await mount('ChartGauge', { type: 'value', percent: 100.4, value: '100.4', caption: 'Нагрузка' });
+  const gaugePct = (q('.emcd-gauge .emcd-badge') || { textContent: '' }).textContent.replace(/\s/g, ' ');
+  check(`${side} E-553 Chart gauge percent 100.4 → «Перегрузка 101 %», как у Fleet summary`, /101 %/.test(gaugePct) && /101 %/.test(fleetPct), `gauge «${gaugePct}» fleet «${fleetPct}»`);
+  await m.unmount();
+  m = await mount('ChartGauge', { type: 'value', state: 'empty', percent: 5, value: '5', caption: 'Нагрузка' });
+  const al = q('.emcd-gauge').getAttribute('aria-label');
+  check(`${side} E-553 Chart gauge Empty: на экране «—», читалке — «нет данных», не прежнее значение`, txt('.emcd-gauge__number')[0] === '—' && !/5/.test(al) && /Нет данных/.test(al), al);
+  await m.unmount();
+});
+both('E-554 «Повторить» — только с действием', async (side, mount) => {
+  const hasRetry = () => qa('button').some((b) => /Повторить/.test(b.textContent));
+  let m = await mount('StatCard', { label: 'Хешрейт', value: '1', state: 'error' });
+  const a = hasRetry(); await m.unmount();
+  m = await mount('ChartPlot', { type: 'line', series: [], labels: [], label: 'A', state: 'error' });
+  const b = hasRetry(); await m.unmount();
+  check(`${side} E-554 State=Error без обработчика retry: кнопки без действия нет (Stat card, Chart plot)`, !a && !b, `StatCard ${a}, ChartPlot ${b}`);
+  let n = 0;
+  m = await mount('StatCard', { label: 'Хешрейт', value: '1', state: 'error', onRetry: () => { n++; } });
+  let btn = qa('button').find((x) => /Повторить/.test(x.textContent)); if (btn) { if (side === 'React') await rClick(btn); else { click(btn); await tick(); } }
+  await m.unmount();
+  m = await mount('ChartPlot', { type: 'line', series: [], labels: [], label: 'A', state: 'error', onRetry: () => { n++; } });
+  btn = qa('button').find((x) => /Повторить/.test(x.textContent)); if (btn) { if (side === 'React') await rClick(btn); else { click(btn); await tick(); } }
+  check(`${side} E-554 с обработчиком: кнопка есть и вызывает его (Stat card, Chart plot)`, n === 2, `вызовов ${n}`);
+  await m.unmount();
+});
+both('E-548 Address: «скопирован» — только после успеха', async (side, mount) => {
+  const nav = window.navigator; const had = Object.getOwnPropertyDescriptor(nav, 'clipboard');
+  const setClip = (v) => Object.defineProperty(nav, 'clipboard', { value: v, configurable: true });
+  const press = async () => { const b = q('.emcd-address__copy'); if (side === 'React') { await rClick(b); await act(async () => { await Promise.resolve(); await Promise.resolve(); }); } else { click(b); await Promise.resolve(); await Promise.resolve(); await tick(); } };
+  const status = () => txt('.emcd-address__status')[0] || '';
+  try {
+    setClip(undefined);
+    let m = await mount('Address', { address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'Адрес BTC' });
+    await press(); const s1 = status(); await m.unmount();
+    setClip({ writeText: () => Promise.reject(new Error('denied')) });
+    m = await mount('Address', { address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'Адрес BTC' });
+    await press(); const s2 = status(); await m.unmount();
+    let wrote = null; setClip({ writeText: (t) => { wrote = t; return Promise.resolve(); } });
+    m = await mount('Address', { address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'Адрес BTC' });
+    await press(); const s3 = status(); await m.unmount();
+    check(`${side} E-548 нет буфера обмена → «Не удалось скопировать», не «Адрес скопирован»`, s1 === 'Не удалось скопировать', `«${s1}»`);
+    check(`${side} E-548 запись в буфер отклонена → «Не удалось скопировать»`, s2 === 'Не удалось скопировать', `«${s2}»`);
+    check(`${side} E-548 запись прошла → «Адрес скопирован», в буфере полный адрес`, s3 === 'Адрес скопирован' && wrote === 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', `«${s3}»`);
+  } finally { if (had) Object.defineProperty(nav, 'clipboard', had); else delete nav.clipboard; }
+});
+both('E-558 Table cell Stale: класс состояния', async (side, mount) => {
+  const tr = (n) => h('table', null, h('tbody', null, h('tr', null, n)));
+  let m;
+  if (side === 'React') m = await rMount(tr(h(R.TableCell, { primary: '14.6 TH/s', state: 'stale', updated: '5 мин назад' })));
+  else { const C = await V('DsTableCell'); m = await vMount(() => inTable(vh('tr', null, [vh(C, { primary: '14.6 TH/s', state: 'stale', updated: '5 мин назад' })]))); }
+  check(`${side} E-558 TableCell stale: класс emcd-td--stale на ячейке (не только текст)`, !!q('td.emcd-td--stale'));
+  await m.unmount();
+});
+
 for (const [side, name, fn] of sides) {
   await block(`${side} · ${name}`, () => fn(side, side === 'React' ? mountR : mountV));
   document.body.innerHTML = '';
@@ -444,6 +531,32 @@ await block('Помощники', async () => {
     const cs = X.capacityState(120, 100);
     check(`${side} capacityState: 120 из 100 → 120 %, over; 20 из 0 → нет данных; 0 из 100 → 0 % (ноль — значение)`, cs.pct === 120 && cs.over && cs.excess === 20 && X.capacityState(20, 0).known === false && X.capacityState(0, 100).known === true && X.capacityState(0, 100).pct === 0 && X.dataNum(0) === 0 && X.dataNum(null) === null && X.dataNum('') === null);
   }
+});
+
+
+// ── E-546, E-547, E-555, E-556: помощники не принимают опечатку за число и не снимают проверку молча
+await block('Помощники · QA 08.12', async () => {
+  const vd = await VJ('data.js');
+  for (const [side, X] of [['React', R], ['Vue', vd]]) {
+    check(`${side} E-546 amountParse: «1.5.5» и «0,5,1» — format, не 155 и не 51; разряды тройками — число`, X.amountParse('1.5.5').code === 'format' && X.amountParse('0,5,1').code === 'format' && X.amountParse('1.2,3.4').code === 'format'
+      && X.amountParse('1,250,000.5').value === '1250000.5' && X.amountParse('1.250.000,5').value === '1250000.5' && X.amountParse('1,250,000').value === '1250000' && X.amountParse('1 250,50', 2).value === '1250.50',
+      JSON.stringify([X.amountParse('1.5.5'), X.amountParse('0,5,1')]));
+    check(`${side} E-546 amountCheck('1.5.5', max 100) — ошибка формата, а не «Максимум»`, X.amountCheck('1.5.5', { decimals: 2, max: 100, ticker: 'USDT' }).code === 'format');
+    warns.length = 0;
+    const f = X.amountCheck('1', { balance: '1', fee: 0.0000001 });
+    check(`${side} E-547 комиссия числом 1e-7 учитывается: 1 + 0.0000001 при балансе 1 — недостаточно средств`, f.ok === false && f.code === 'balance', JSON.stringify(f));
+    check(`${side} E-547 минимум числом 1e-7 действует`, X.amountCheck('0.00000005', { min: 0.0000001 }).code === 'min');
+    const bad = [1e21, 'abc', '-1', -1, NaN].map((b) => X.amountCheck('1', { balance: b }));
+    check(`${side} E-547 баланс 1e21 / 'abc' / '-1' / −1 / NaN: проверка не снимается — ok: false, code 'rules'`, bad.every((r) => r.ok === false && r.code === 'rules'), bad.map((r) => r.code).join(' '));
+    check(`${side} E-547 amountMax: комиссия не разобралась — null, а не «комиссия 0»`, X.amountMax({ balance: '1', fee: 'x' }) === null && X.amountMax({ balance: 'abc' }) === null && X.amountMax({ balance: '1', fee: 0.0000001 }) === '0.9999999');
+    check(`${side} E-556 amountMax feeMode=inside: «Макс» = весь баланс (он проходит проверку); on-top — баланс − комиссия`, X.amountMax({ balance: '1', fee: '0.1', feeMode: 'inside' }) === '1'
+      && X.amountCheck('1', { balance: '1', fee: '0.1', feeMode: 'inside' }).ok === true && X.amountMax({ balance: '1', fee: '0.1' }) === '0.9' && X.amountMax({ balance: '1', fee: '0.1', reserve: '0.2', feeMode: 'inside' }) === '0.8');
+    const d1 = X.dateRangeCheck({ from: '2026-02-31', to: '2026-03-01' }); const d2 = X.dateRangeCheck({ from: 'abc', to: 'zzz' });
+    const d3 = X.dateRangeCheck({ from: new Date(2026, 9, 31), to: new Date(2026, 9, 25) }); const d4 = X.dateRangeCheck({ from: new Date(2026, 9, 25), to: new Date(2026, 9, 31) });
+    check(`${side} E-555 dateRangeCheck: 31 февраля и «abc» — invalid; Date перевёрнутый — inverted; Date верный — 7 дней; min «zzz» — rules`, d1.ok === false && d1.code === 'invalid' && d2.code === 'invalid' && d3.code === 'inverted' && d4.ok === true && d4.days === 7
+      && X.dateRangeCheck({ from: new Date(NaN), to: '2026-03-01' }).code === 'invalid' && X.dateRangeCheck({ from: '2026-03-01', to: '2026-03-02' }, { min: 'zzz' }).code === 'rules', JSON.stringify([d1, d2, d3, d4]));
+  }
+  check('E-547 пределы не разобрались — предупреждение разработки', warned('amountCheck.rules'));
 });
 
 console.warn = origWarn;

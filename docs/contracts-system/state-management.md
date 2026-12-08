@@ -17,7 +17,7 @@
 
 **MUST**
 
-- `R-STM-01` — Один словарь состояний с одной логикой во всех наборах: Default, Hover, Pressed, Focus, Selected, Disabled, Loading, Error, Read-only, Skeleton. _Источник: Правило 5 CLAUDE.md; модель состояний (docs/components.md «Модель состояний»). Проверка: `scripts/figma/audit-parity.plugin.js`._
+- `R-STM-01` — Значения оси State — только из общих словарей, с одним смыслом во всех наборах: интерактивные — Default, Hover, Pressed, Focus, Selected, Disabled, Loading, Error, Read-only, Skeleton; у полей к ним — Filled (R-FLD-07); проверка ввода — Invalid, Warning, Success; данные — Empty, No data, Stale, Overload (контракт data-presentation, R-DAT-01, R-MET-04). Значения вне словарей набор не вводит. _Источник: Правило 5 CLAUDE.md; модель состояний (docs/components.md «Модель состояний»). Проверка: `scripts/figma/audit-parity.plugin.js`._
 - `R-STM-02` — Hover, Pressed, Focus приходят от платформы и не являются props; Error, Disabled, Read-only, Loading, Skeleton — данные. _Источник: E-173, 2026-12-07 (docs/components/input.md §13). Проверка: `npm run contracts:check`._
 - `R-STM-03` — У блока одно состояние за раз, в месте блока; каркас (навигация, панель действий) живой во всех состояниях. _Источник: Паттерн «Состояния экрана и блока» (docs/patterns.md §6.1). Проверка: вручную._
 - `R-STM-04` — Недопустимые сочетания осей перечислены в контракте набора; вариант по умолчанию — среди допустимых. _Источник: E2: единый контракт (states.combinations), 2026-12-07 (docs/contracts/schema.json). Проверка: `npm run contracts:check`._

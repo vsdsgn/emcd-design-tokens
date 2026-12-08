@@ -73,9 +73,12 @@ const MERGED = { Coin: 'Avatar', CoinStack: 'AvatarGroup', Counter: 'Badge', Leg
   PeriodGrid: 'PeriodGridDesktop' }; // 02.12: Period grid в Figma — наборы Desktop / Mobile, в коде один компонент
 // Наборы в 🗄 Archive (в манифест не входят): в status.json допустимы только как deprecated.
 const ARCHIVED = { TabBarDeprecated: 'Tab bar · deprecated' };
+// 08.12 (E-557): компоненты кода без набора в Components — названы здесь с причиной, а не «набора нет»; любое другое имя без набора остаётся ошибкой.
+const CODE_ONLY = { Icon: 'иконки живут в библиотеке Icons / Symbols (отдельный файл), в Components набора нет', Table: 'обёртка разметки table для наборов Table header cell / Table row / Table cell — своего набора нет' };
 for (const [name, st] of Object.entries(status)) {
   if (ARCHIVED[name]) { if (st !== 'deprecated') errors.push(`STATUS ${name}: набор в архиве Figma («${ARCHIVED[name]}») — в status.json только deprecated`); continue; }
   const s = byPascal.get(MERGED[name] || name);
+  if (!s && CODE_ONLY[name]) continue;
   if (!s) { errors.push(`STATUS ${name}: в claude-ds/status.json есть, набора в Figma нет`); continue; }
   if (s.status === 'service') { errors.push(`STATUS ${name}: служебный набор (service) — убрать из claude-ds/status.json`); continue; }
   const want = s.status === 'template' ? 'draft' : s.status;

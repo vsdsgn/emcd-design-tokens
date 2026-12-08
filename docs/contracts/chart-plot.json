@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-plot",
  "name": "Chart plot",
- "version": "e7597142ef9a",
+ "version": "2563eac224e1",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -872,6 +872,7 @@
     "errorText",
     "retryLabel",
     "showRetry",
+    "onRetry",
     "noDataText"
    ]
   },

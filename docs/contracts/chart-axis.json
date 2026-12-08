@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-axis",
  "name": "Chart axis",
- "version": "244c912f10d6",
+ "version": "50631dffdeac",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -43,7 +43,8 @@
  },
  "anatomy": {
   "parts": [
-   "Left / Right: ширина 48, высота 140, подписи `label` Body/SM `text/tertiary`, табличные цифры. Bottom: ряд по краям (space-between)."
+   "Left / Right: ширина 48, высота 140, подписи `label` Body/SM `text/tertiary`, табличные цифры. Bottom: ряд по краям (space-between).",
+   "Крайние подписи Left / Right центрированы на первой и последней линии сетки и выступают за габарит на половину строки (8 px вверх и вниз) — контейнер (Chart card, образец) оставляет это место и не обрезает ось. Ширина оси — по самой длинной подписи: 48 — минимум, шире — растянуть экземпляр («−10 TH/s» — 64) (08.12, E-541)."
   ],
   "nested": {},
   "serviceLayers": {

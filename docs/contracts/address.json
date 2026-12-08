@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "address",
  "name": "Address",
- "version": "37c96d490fb0",
+ "version": "d1454b4597d0",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -146,7 +146,8 @@
  ],
  "behavior": {
   "items": [
-   "Copied держится 2 с и возвращается в Default; в App — хаптик success."
+   "Copied держится 2 с и возвращается в Default; в App — хаптик success.",
+   "Copied показывается только после успешной записи в буфер. Буфера нет или запись отклонена — на месте подписи «Не удалось скопировать» (`text/danger`, 2 с), галочки нет (08.12, E-548)."
   ],
   "motion": []
  },
@@ -367,6 +368,7 @@
     "label",
     "showQR",
     "onCopy",
+    "copyFailedText",
     "onQR",
     "copyLabel",
     "qrLabel",
@@ -391,11 +393,13 @@
     "copyLabel",
     "qrLabel",
     "copiedText",
+    "copyFailedText",
     "message",
     "network",
     "networkLabel",
     "verify",
-    "copyToClipboard"
+    "copyToClipboard",
+    "onCopy"
    ]
   },
   "claudeDs": {

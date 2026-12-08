@@ -1922,8 +1922,8 @@ export interface StatStripProps {
 }
 /** Fleet summary (draft, виджет) — три числа + Status bar (statuses, hashrate) или полоса занятости мощности (capacity). */
 export interface FleetSummaryProps {
-  /** 08.12 (GOAL-7 Q2, E-485): no-data — числа «—»; stale — числа text/secondary + давность; overload (capacity; и само при used > total) — шкала = факт, сверх предела status/danger, Badge «Перегрузка N %», «Превышение» вместо «Остатка». Предел 0 — «Нет данных», не «0 %». */
-  state?: 'default' | 'no-data' | 'stale' | 'overload';
+  /** 08.12 (GOAL-7 Q2, E-485): no-data — числа «—»; stale — числа text/secondary + давность. Перегрузка — только по данным (capacity.used > capacity.total; свойства state="overload" нет, E-552): шкала = факт, сверх предела status/danger, Badge «Перегрузка N %», «Превышение» вместо «Остатка». Предел 0 — «Нет данных», не «0 %». */
+  state?: 'default' | 'no-data' | 'stale';
   /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
   updated?: ReactNode;
   noDataText?: ReactNode;
@@ -1966,8 +1966,10 @@ export interface AddressProps {
   address?: string;
   label?: ReactNode;
   showQR?: boolean;
-  /** Своё копирование; без него — буфер обмена. */
-  onCopy?: (address: string, event: MouseEvent) => void;
+  /** Своё копирование; без него — буфер обмена. «Скопирован» — только после успеха: вернуть false или отклонённый Promise — «Не удалось скопировать» (E-548). */
+  onCopy?: (address: string, event: MouseEvent) => void | boolean | Promise<void | boolean>;
+  /** Текст неудачи копирования (нет буфера обмена, запись отклонена). */
+  copyFailedText?: string;
   onQR?: (event: MouseEvent) => void;
   copyLabel?: string;
   qrLabel?: string;
@@ -1981,6 +1983,7 @@ export interface AddressProps {
   verify?: (address: string, family: string | null) => boolean | undefined;
   className?: string;
 }
+/** Пределы (min, max, balance, fee, feeBalance, reserve) — строка «1250.5» или число ≥ 0. Не разобралось (текст, минус, NaN, ≥ 1e21) — amountCheck отвечает ok: false, code 'rules' (проверка не снимается молча, E-547). */
 export interface AmountRules {
   /** Точность монеты (знаков после запятой), по умолчанию 8. */
   decimals?: number;
@@ -2000,7 +2003,7 @@ export interface AmountRules {
   /** false — числа в текстах без обрезки нулей («1 251.00»). */
   trim?: boolean;
 }
-export interface AmountCheck { ok: boolean; code: null | 'empty' | 'format' | 'precision' | 'zero' | 'min' | 'max' | 'fee' | 'balance' | 'fee-balance'; message: string; value: string | null; total: string | null; receive: string | null }
+export interface AmountCheck { ok: boolean; code: null | 'empty' | 'format' | 'precision' | 'zero' | 'min' | 'max' | 'fee' | 'balance' | 'fee-balance' | 'rules'; message: string; value: string | null; total: string | null; receive: string | null }
 export interface InputAmountProps {
   state?: 'default' | 'focus' | 'hover' | 'filled' | 'error' | 'disabled' | 'skeleton';
   label?: ReactNode;
@@ -2045,12 +2048,14 @@ export declare function amountParse(text: unknown, decimals?: number): { ok: boo
 export declare function amountUnits(value: unknown, decimals?: number): bigint | null;
 export declare function amountFromUnits(units: bigint, decimals?: number, trim?: boolean): string;
 export declare function amountFormat(value: string | number): string;
+/** «Макс»: баланс − комиссия − резерв; feeMode 'inside' — баланс − резерв (E-556); предел не разобрался — null. */
 export declare function amountMax(options: AmountRules & { balance: string | number }): string | null;
 export declare function amountCheck(value: unknown, rules?: AmountRules): AmountCheck;
 export declare function addressShort(address: string, head?: number, tail?: number): string;
 export declare function addressFamily(address: string): 'evm' | 'tron' | 'bitcoin' | 'litecoin' | 'ton' | null;
 export declare function addressCheck(address: string, options?: { network?: string; networkLabel?: string; addressLabel?: string; families?: Record<string, string>; verify?: (address: string, family: string | null) => boolean | undefined }): { state: 'default' | 'warning' | 'error'; code: null | 'empty' | 'format' | 'network' | 'checksum'; message: string; family: string | null; checksum: 'ok' | 'failed' | 'unverified'; blocking: boolean };
-export declare function dateRangeCheck(range: { from?: string | null; to?: string | null } | null | undefined, limits?: { min?: string | null; max?: string | null; maxDays?: number }): { ok: boolean; code: null | 'incomplete' | 'inverted' | 'before-min' | 'after-max' | 'too-long'; days: number | null };
+/** Даты — «ГГГГ-ММ-ДД» или Date. Несуществующая или нечитаемая дата — code 'invalid'; нечитаемые min / max — 'rules' (E-555). */
+export declare function dateRangeCheck(range: { from?: string | Date | null; to?: string | Date | null } | null | undefined, limits?: { min?: string | Date | null; max?: string | Date | null; maxDays?: number }): { ok: boolean; code: null | 'incomplete' | 'invalid' | 'rules' | 'inverted' | 'before-min' | 'after-max' | 'too-long'; days: number | null };
 export declare function dateRangeMessage(code: string | null, options?: { min?: string | null; max?: string | null; maxDays?: number; format?: (iso: string) => string }): string;
 /** Вложенное действие в нажимаемой строке: true — цель внутри интерактивного элемента строки (строку не открывать). */
 export declare function nestedAction(target: EventTarget | null, row: Element | null): boolean;

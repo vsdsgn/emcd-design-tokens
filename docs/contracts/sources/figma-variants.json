@@ -1345,7 +1345,9 @@
     "Statuses · Row · Default",
     "Statuses · Row · No data",
     "Statuses · Row · Stale",
-    "Statuses · Stack · Default"
+    "Statuses · Stack · Default",
+    "Statuses · Stack · No data",
+    "Statuses · Stack · Stale"
    ]
   },
   "Chart gauge": {
@@ -1360,36 +1362,6 @@
     "Value · Default",
     "Value · Empty",
     "Value · Overload"
-   ]
-  },
-  "Stat strip": {
-   "id": "3032:545",
-   "axes": [
-    "Layout",
-    "State"
-   ],
-   "variants": [
-    "Hero · Default",
-    "Row · Default",
-    "Row · No data",
-    "Row · Stale",
-    "Stack · Default"
-   ]
-  },
-  "Date range panel": {
-   "id": "1663:8388",
-   "axes": [
-    "Presets",
-    "Months",
-    "State"
-   ],
-   "variants": [
-    "Off · 1 · Default",
-    "Off · 2 · Default",
-    "On · 1 · Default",
-    "On · 1 · Invalid",
-    "On · 2 · Default",
-    "On · 2 · Invalid"
    ]
   }
  }

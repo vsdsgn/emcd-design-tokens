@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-card",
  "name": "Stat card",
- "version": "3d385ff41cae",
+ "version": "0ea3b315d7ad",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -392,7 +392,8 @@
  "behavior": {
   "items": [
    "Смена числа — без анимации счётчика (точность важнее).",
-   "Skeleton → Default — fade 200 мс; Skeleton показывается, если данные грузятся дольше 1 с."
+   "Skeleton → Default — fade 200 мс; Skeleton показывается, если данные грузятся дольше 1 с.",
+   "Высота не меняется при смене состояния: No data, Stale и Error держат высоту Default того же Size и Align (M 120 / 140, S 104 / 124) — соседний контент не прыгает (08.12, E-544)."
   ],
   "motion": [
    "Смена числа — без анимации счётчика (точность важнее)."
@@ -768,6 +769,7 @@
     "errorText",
     "retryLabel",
     "showRetry",
+    "onRetry",
     "skeleton"
    ]
   },

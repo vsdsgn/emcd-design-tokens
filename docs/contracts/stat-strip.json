@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-strip",
  "name": "Stat strip",
- "version": "2007c8ddda3d",
+ "version": "328fd91ba0b0",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -73,42 +73,13 @@
    "Stale"
   ],
   "combinations": {
-   "complete": false,
-   "variants": 5,
+   "complete": true,
+   "variants": 9,
    "full": 9,
-   "allowed": [
-    "Layout=Hero, State=Default",
-    "Layout=Row, State=Default",
-    "Layout=Row, State=No data",
-    "Layout=Row, State=Stale",
-    "Layout=Stack, State=Default"
-   ],
-   "forbidden": [
-    "Layout=Stack, State=No data",
-    "Layout=Stack, State=Stale",
-    "Layout=Hero, State=No data",
-    "Layout=Hero, State=Stale"
-   ],
-   "forbiddenPairs": [
-    {
-     "Layout": "Stack",
-     "State": "No data"
-    },
-    {
-     "Layout": "Stack",
-     "State": "Stale"
-    },
-    {
-     "Layout": "Hero",
-     "State": "No data"
-    },
-    {
-     "Layout": "Hero",
-     "State": "Stale"
-    }
-   ],
-   "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
   }
  },
  "properties": {
@@ -134,7 +105,7 @@
     "figmaDefault": "Default"
    }
   ],
-  "variants": 5,
+  "variants": 9,
   "full": 9,
   "props": [
    {
@@ -149,7 +120,7 @@
     "name": "Show divider",
     "type": "boolean",
     "default": true,
-    "boundIn": 5,
+    "boundIn": 9,
     "service": false,
     "partialReason": null
    },
@@ -157,7 +128,7 @@
     "name": "Show stat 4",
     "type": "boolean",
     "default": true,
-    "boundIn": 5,
+    "boundIn": 9,
     "service": false,
     "partialReason": null
    },
@@ -165,7 +136,7 @@
     "name": "Show stat 3",
     "type": "boolean",
     "default": true,
-    "boundIn": 5,
+    "boundIn": 9,
     "service": false,
     "partialReason": null
    },
@@ -173,7 +144,7 @@
     "name": "Header trailing",
     "type": "slot",
     "default": null,
-    "boundIn": 5,
+    "boundIn": 9,
     "service": false,
     "partialReason": null
    },
@@ -181,7 +152,7 @@
     "name": "Show header",
     "type": "boolean",
     "default": false,
-    "boundIn": 5,
+    "boundIn": 9,
     "service": false,
     "partialReason": null
    },
@@ -189,7 +160,7 @@
     "name": "Title",
     "type": "text",
     "default": "Доход",
-    "boundIn": 5,
+    "boundIn": 9,
     "service": false,
     "partialReason": null
    },
@@ -197,7 +168,7 @@
     "name": "Show info",
     "type": "boolean",
     "default": false,
-    "boundIn": 5,
+    "boundIn": 9,
     "service": false,
     "partialReason": null
    }
@@ -380,7 +351,7 @@
   "minmax": [
    "minw=280 size/card/min"
   ],
-  "rawCount": 5,
+  "rawCount": 9,
   "raw": [
    "(root):w=1096",
    "(root):w=343"
@@ -544,10 +515,6 @@
    {
     "code": "DESC",
     "text": "нет: Правила:, A11y:"
-   },
-   {
-    "code": "MATRIX",
-    "text": "5 из 9"
    }
   ],
   "done": [
@@ -559,7 +526,7 @@
    {
     "id": "manifest-findings",
     "status": "issues",
-    "evidence": "2 замечаний npm run draft-audit"
+    "evidence": "1 замечаний npm run draft-audit"
    },
    {
     "id": "stand",
@@ -584,7 +551,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+    "evidence": "docs/ds-manifest.json"
    }
   ]
  },
@@ -609,7 +576,6 @@
   "docs/ds-manifest.json",
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
-  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

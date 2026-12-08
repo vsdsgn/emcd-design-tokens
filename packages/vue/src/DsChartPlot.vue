@@ -27,9 +27,9 @@ const props = defineProps({
   errorText: { type: String, default: 'Не удалось загрузить' },
   retryLabel: { type: String, default: 'Повторить' },
   showRetry: { type: Boolean, default: true },
+  onRetry: Function, // слушатель @retry: кнопки без действия нет — «Повторить» видна только с ним (E-554, как onRetry в React)
   noDataText: { type: String, default: 'Нет данных' }, // строка тултипа над пропуском (null / '' / NaN в данных — пропуск, не ноль)
 });
-const emit = defineEmits(['retry']);
 const index = defineModel('index', { type: Number, default: null });
 const m = computed(() => chartModel(props));
 const live = computed(() => props.interactive && !m.value.skeleton && !m.value.empty && !m.value.error && props.state !== 'disabled');
@@ -80,7 +80,7 @@ onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEven
       <DsChartCrosshair v-if="hv && hv.target === 'line'" target="line" :x="hv.x" :points="hv.points" />
       <DsChartTooltip v-if="hv" ref="tip" :live="false" aria-hidden="true" class="emcd-chart-plot__tooltip" :rows="hv.rows" :date="hv.date" :time="hv.time" />
       <span v-if="m.empty" class="emcd-chart-plot__empty">{{ emptyText }}</span>
-      <div v-if="m.error" class="emcd-chart-plot__error" role="status"><span class="emcd-chart-plot__error-text">{{ errorText }}</span><DsButton v-if="showRetry" type="link" size="s" :label="retryLabel" @click="emit('retry', $event)" /></div>
+      <div v-if="m.error" class="emcd-chart-plot__error" role="status"><span class="emcd-chart-plot__error-text">{{ errorText }}</span><DsButton v-if="showRetry && onRetry" type="link" size="s" :label="retryLabel" @click="onRetry($event)" /></div>
     </div>
     <div v-if="m.R" class="emcd-chart-plot__axis emcd-chart-plot__axis--right" aria-hidden="true"><span v-for="t in m.right" :key="t.t" class="emcd-chart-plot__tick" :style="{ top: t.top }">{{ t.text }}</span></div>
     <div class="emcd-chart-plot__x-row" aria-hidden="true"><span v-for="l in m.xl" :key="l.key" class="emcd-chart-plot__x" :style="{ left: l.left }">{{ l.text }}</span></div>

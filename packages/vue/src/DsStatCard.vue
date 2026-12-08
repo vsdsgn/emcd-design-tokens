@@ -30,9 +30,10 @@ const props = defineProps({
   errorText: { type: String, default: 'Ошибка загрузки' },
   retryLabel: { type: String, default: 'Повторить' },
   showRetry: { type: Boolean, default: true },
+  onRetry: Function, // слушатель @retry: кнопки без действия нет — «Повторить» видна только с ним (E-554, как onRetry в React)
   skeleton: Boolean,                                 // загрузка: полосы подписи, числа и дельты (дельта — при delta), высота как у Default; тон — neutral (решает родитель)
 });
-defineEmits(['link', 'retry']);
+defineEmits(['link']);
 const sk = computed(() => props.skeleton || props.state === 'skeleton');
 const st = computed(() => (sk.value ? 'skeleton' : ['no-data', 'stale', 'error'].includes(props.state) ? props.state : 'default'));
 const tn = computed(() => (st.value === 'default' || st.value === 'skeleton' ? props.tone : 'neutral')); // тон — только у подтверждённого значения
@@ -57,7 +58,7 @@ if (!isPassed('info') && props.infoText) nextMajor('StatCard.info', 'без info
     <div v-else class="emcd-stat__value-row"><span class="emcd-stat__value"><template v-if="st === 'no-data'">—</template><slot v-else name="value">{{ value }}</slot></span><span v-if="unit" class="emcd-stat__unit">{{ unit }}</span></div>
     <div v-if="st === 'no-data'" class="emcd-stat__delta-row"><span class="emcd-stat__caption">{{ noDataText }}</span></div>
     <div v-else-if="st === 'stale'" v-show="updated != null" class="emcd-stat__delta-row"><span v-if="updated != null" class="emcd-data-age"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span class="emcd-sr-only">Данные устарели, обновлено </span><span class="emcd-data-age__text">{{ updated }}</span></span></div>
-    <div v-else-if="st === 'error'" v-show="showRetry" class="emcd-stat__delta-row"><DsButton v-if="showRetry" type="link" size="s" :label="retryLabel" @click="$emit('retry', $event)" /></div>
+    <div v-else-if="st === 'error'" v-show="showRetry && onRetry" class="emcd-stat__delta-row"><DsButton v-if="showRetry && onRetry" type="link" size="s" :label="retryLabel" @click="onRetry($event)" /></div>
     <div v-else-if="delta && deltaValue" class="emcd-stat__delta-row">
       <DsBadge size="s" :tone="['success', 'danger'].includes(deltaTone) ? deltaTone : 'neutral'" :label="deltaValue" />
       <span v-if="deltaCaption" class="emcd-stat__caption">{{ deltaCaption }}</span>

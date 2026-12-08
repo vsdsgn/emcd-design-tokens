@@ -6,7 +6,7 @@
 // Запуск: node scripts/rules-build.mjs [--check]
 //   --check: ничего не пишет; код 1, если реестр не проходит проверку или собранное отличается от диска.
 // Проверяет: структура правила; уровень и слой из словаря; контракт существует; проверка — «вручную», существующий npm-скрипт или файл;
-//   документ из source.ref существует; запись E-NNN из исключения есть в docs/ERRORS-LOG.md; срок исключения не истёк;
+//   документ из source.ref существует; запись E-NNN из исключения есть в docs/ERRORS-LOG.md и не закрыта (E-559); срок исключения не истёк;
 //   предложение смягчения (softened.status = proposed) записано в docs/OPEN-QUESTIONS.md по id правила;
 //   у каждого системного контракта есть универсальное правило MUST / MUST NOT и хотя бы один набор.
 // Отсутствие данных ≠ успех: правила без даты решения и новые правила без подтверждённой реализации выводятся числом и списком.
@@ -28,6 +28,8 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const reg = JSON.parse(rd('docs/rules.json'));
 const pkg = JSON.parse(rd('package.json'));
 const errorsLog = rd('docs/ERRORS-LOG.md');
+// Статус записи лога: предпоследний столбец строки «| E-NNN | … | статус | урок |» (разделитель в ячейке экранирован «\\|»)
+const errorStatus = (id) => { const line = errorsLog.split('\n').find((l) => l.startsWith(`| ${id} |`)); if (!line) return null; const cells = line.split(/(?<!\\)\|/).map((c) => c.trim()); return cells[cells.length - 3] || ''; };
 const openQ = rd('docs/OPEN-QUESTIONS.md');
 const today = new Date().toISOString().slice(0, 10); // срок исключения — по календарю, не по дате реестра
 const errs = [];
@@ -67,6 +69,8 @@ for (const r of rules) {
     if (x.expires !== null && !ISO.test(x.expires || '')) errs.push(`${at}: срок исключения ${x.id} — ГГГГ-ММ-ДД или null (постоянное)`);
     if (x.expires && x.expires < today) errs.push(`${at}: срок исключения ${x.id} истёк ${x.expires} — исправить или продлить решением`);
     for (const e of (x.ref || '').match(/E-\d{3}/g) || []) if (!errorsLog.includes(`| ${e} |`)) errs.push(`${at}: исключение ${x.id} ссылается на ${e}, а строки в docs/ERRORS-LOG.md нет`);
+    // 08.12 (E-559, L-120): сверяем не только наличие записи, но и статус — исключение, опирающееся на закрытую запись, называет открытым то, что уже исправлено
+    for (const e of (x.ref || '').match(/E-\d{3}/g) || []) { const st = errorStatus(e); if (st && /^закрыт/.test(st)) errs.push(`${at}: исключение ${x.id} ссылается на ${e}, а запись закрыта («${st.slice(0, 60)}…») — снять исключение или сослаться на открытую запись`); }
   }
   if (r.softened) {
     const z = r.softened;

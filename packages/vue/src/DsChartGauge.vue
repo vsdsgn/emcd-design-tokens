@@ -24,7 +24,7 @@ const props = defineProps({
 });
 const over = computed(() => props.type === 'value' && props.state !== 'empty' && (props.state === 'overload' || Number(props.percent) > 100));
 const tn = computed(() => (over.value ? 'danger' : props.tone));
-const bd = computed(() => (over.value ? props.badge ?? `${props.overloadLabel} ${Math.round(Number(props.percent) || 0)}\u00a0%` : props.badge));
+const bd = computed(() => (over.value ? props.badge ?? `${props.overloadLabel} ${Number(props.percent) > 100 ? Math.max(101, Math.round(Number(props.percent))) : Math.round(Number(props.percent) || 0)}\u00a0%` : props.badge));
 const emit = defineEmits(['segment']);
 const LABEL = { danger: 'Сбой', warning: 'Риск', success: 'Норма', neutral: 'Выкл', info: 'Инфо' };
 const empty = computed(() => props.state === 'empty');
@@ -35,7 +35,7 @@ const vTrack = arcPath(153, 189, 138, 0, 1);
 const vArc = computed(() => arcPath(153, 189, 138, 0, Math.min(p.value, 0.9999)));
 </script>
 <template>
-  <div v-if="type === 'value'" role="img" :aria-label="label ?? [caption, value, bd].filter((x) => x != null).join(', ')" :class="['emcd-gauge', 'emcd-gauge--value', `emcd-gauge--${tn}`, empty && 'emcd-gauge--empty', over && 'emcd-gauge--overload']">
+  <div v-if="type === 'value'" role="img" :aria-label="empty ? [label ?? caption, emptyCaption].filter((x) => x != null).join(', ') : label ?? [caption, value, bd].filter((x) => x != null).join(', ')" :class="['emcd-gauge', 'emcd-gauge--value', `emcd-gauge--${tn}`, empty && 'emcd-gauge--empty', over && 'emcd-gauge--overload']">
     <svg class="emcd-gauge__svg" viewBox="0 0 306 217" aria-hidden="true" focusable="false"><path class="emcd-gauge__track" :d="vTrack" /><path v-if="p > 0" class="emcd-gauge__value-arc" :d="vArc" /></svg>
     <span v-if="scale[1] != null" class="emcd-gauge__tick emcd-gauge__tick--t1">{{ scale[1] }}</span><span v-if="scale[2] != null" class="emcd-gauge__tick emcd-gauge__tick--t2">{{ scale[2] }}</span>
     <span class="emcd-gauge__center"><span class="emcd-gauge__number">{{ empty ? '—' : value }}</span><DsBadge v-if="!empty && bd != null" size="s" :tone="tn" :label="bd" /></span>

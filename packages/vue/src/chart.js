@@ -1,4 +1,5 @@
 // Геометрия Chart plot для DsChartPlot — та же, что в packages/react/src/index.js (ChartPlot): шкала «круглых» делений, столбцы, линии, области, подписи осей, hover (перекрестие + тултип).
+import { devWarn } from './nextMajor.js';
 // @chart-core:begin
 // Геометрия Chart plot — один текст на React и Vue (packages/vue/src/chart.js; tests/code/dom.mjs сверяет блоки). 08.12 (GOAL-7 Q2, E-484):
 // шкала со знаком (линия нуля, столбцы и области — от нуля), пропуск (null / '' / NaN / ±Infinity) — не ноль: линия рвётся с точками на концах, под пропуском полоса,
@@ -7,7 +8,8 @@ const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars':
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
 function chartScale(max, ticks = 4, fixed, min = 0) {
-  if (fixed && fixed.length) { const m = Math.max(...fixed); const lo = Math.min(0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
+  // Своя шкала (ticks): деления — как заданы, но поле охватывает и данные вне шкалы — значение не прижимается к краю, тултип = геометрия (E-550)
+  if (fixed && fixed.length) { const m = Math.max(Number(max) || 0, ...fixed); const lo = Math.min(0, Number(min) || 0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, fixed: true, outside: Number(max) > Math.max(...fixed) || Number(min) < Math.min(0, ...fixed), digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
   const hi = Number(max) > 0 ? Number(max) : 0; const lo = Number(min) < 0 ? Number(min) : 0;
   const raw = (hi - lo > 0 ? hi - lo : 1) / ticks; // нет данных — шкала 0…1
   const p = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -21,6 +23,13 @@ function chartScale(max, ticks = 4, fixed, min = 0) {
   for (const s of [1, 2, 2.5, 5, 10, 20, 25, 50, 100].map((k) => k * p)) { up = Math.ceil(hi / s - 1e-9); down = Math.ceil(-lo / s - 1e-9); if (up + down <= ticks) { step = s; break; } }
   up = Math.ceil(hi / step - 1e-9); down = Math.ceil(-lo / step - 1e-9);
   return { min: +(-down * step).toFixed(6), max: +(up * step).toFixed(6), ticks: Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * step).toFixed(6)), digits: digitsOf(step) };
+}
+// Две оси со знаком: ноль левой и правой — на одной высоте (делений вверх и вниз поровну у обеих шкал), иначе столбцы «растут из середины» без линии нуля (E-551).
+function chartAlignZero(a, b) {
+  if (!b || a.fixed || b.fixed || (a.min >= 0 && b.min >= 0)) return;
+  const parts = (sc) => { const step = sc.ticks.length > 1 ? sc.ticks[1] - sc.ticks[0] : sc.max - sc.min || 1; return { step, up: Math.round(sc.max / step), down: Math.round(-sc.min / step) }; };
+  const pa = parts(a); const pb = parts(b); const up = Math.max(pa.up, pb.up, 1); const down = Math.max(pa.down, pb.down);
+  for (const [sc, p] of [[a, pa], [b, pb]]) { sc.min = +(-down * p.step).toFixed(6); sc.max = +(up * p.step).toFixed(6); sc.ticks = Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * p.step).toFixed(6)); }
 }
 // → { W, H, n, L, R, grid: [y], zero: y | null, gaps: [{ key, x, width }], marks: [{ tag, key, cls, attrs }], xl: [{ key, left, text }], left: [{ t, top, text }], right: [...], skeleton, empty, error, hoverAt(k) }
 function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', dates, times, valueFormat, noDataText = 'Нет данных' }) {
@@ -40,6 +49,9 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   const minOf = (axis) => Math.min(0, ...(stacked ? sums(-1) : ofAxis(axis)));
   const L = chartScale(maxOf('left'), 4, yLeft && yLeft.ticks, minOf('left'));
   const R = dual ? chartScale(maxOf('right'), 4, yRight && yRight.ticks, minOf('right')) : null;
+  chartAlignZero(L, R);
+  if (L.outside || (R && R.outside)) devWarn('ChartPlot.ticks', 'данные выходят за свою шкалу (yLeft.ticks / yRight.ticks): поле расширено до данных, деления остались прежними — задайте шкалу, которая охватывает значения.');
+  if (R && (L.fixed || R.fixed) && (L.min < 0 || R.min < 0) && Math.abs(L.max / (L.max - L.min) - R.max / (R.max - R.min)) > 1e-6) devWarn('ChartPlot.zero', 'ноль левой и правой оси на разной высоте: при своей шкале (ticks) и отрицательных значениях задайте обе шкалы с нулём на одной доле высоты.');
   const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(v.toFixed(sc.digits)));
   const y = (v, sc) => Math.min(H, Math.max(0, ((sc.max - v) / (sc.max - sc.min)) * H));
   const x = (k) => (k + 0.5) * slot;
@@ -85,7 +97,8 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
           if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
           if (ks.length > 1) marks.push({ tag: 'path', key: `l${i}-${ri}`, z: 1, cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''), attrs: { d: 'M' + pts.join(' L') } });
           // точки на концах участка у пропуска; одиночная точка между пропусками — только точка
-          const ends = ks.length === 1 ? (d.length > 1 ? [a] : []) : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);
+          // ряд из одной точки — тоже точка: данные есть, поле не пустое (E-549)
+          const ends = ks.length === 1 ? [a] : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);
           ends.forEach((k) => marks.push({ tag: 'path', key: `p${i}-${k}`, z: 2, cls: cls + ' emcd-chart-plot__dot', attrs: { d: `M${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}h0.01` } }));
         });
       }
@@ -99,7 +112,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   const bare = skeleton || empty || error;
   const ticks = (sc, side) => (bare ? [] : sc.ticks.map((t) => ({ t, top: ((sc.max - t) / (sc.max - sc.min)) * 100 + '%', text: fmt(t, side, sc) })));
   const grid = skeleton && !barKind ? [] : L.ticks.map((t) => y(t, L));
-  const zero = !bare && L.min < 0 ? y(0, L) : null;
+  const zero = !bare && (L.min < 0 || (R && R.min < 0 && !R.fixed && !L.fixed)) ? y(0, L) : null;
   // Hover: точка k → Chart crosshair (линии — точки серий, столбцы — полоса) + строки Chart tooltip + текст для aria-live. Пропуск — строка «—» + «Нет данных», точки перекрестия нет
   const band = barKind;
   const name = (s, i) => s.name ?? `Серия ${i + 1}`;

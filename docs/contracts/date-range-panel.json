@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "date-range-panel",
  "name": "Date range panel",
- "version": "8f246c3a8a10",
+ "version": "4da4ef335caf",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -77,29 +77,13 @@
    "Invalid"
   ],
   "combinations": {
-   "complete": false,
-   "variants": 6,
+   "complete": true,
+   "variants": 8,
    "full": 8,
-   "allowed": [
-    "Presets=Off, Months=1, State=Default",
-    "Presets=Off, Months=2, State=Default",
-    "Presets=On, Months=1, State=Default",
-    "Presets=On, Months=1, State=Invalid",
-    "Presets=On, Months=2, State=Default",
-    "Presets=On, Months=2, State=Invalid"
-   ],
-   "forbidden": [
-    "Presets=Off, Months=1, State=Invalid",
-    "Presets=Off, Months=2, State=Invalid"
-   ],
-   "forbiddenPairs": [
-    {
-     "Presets": "Off",
-     "State": "Invalid"
-    }
-   ],
-   "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
   }
  },
  "properties": {
@@ -132,14 +116,14 @@
     "figmaDefault": "Default"
    }
   ],
-  "variants": 6,
+  "variants": 8,
   "full": 8,
   "props": [
    {
     "name": "Show reset",
     "type": "boolean",
     "default": true,
-    "boundIn": 6,
+    "boundIn": 8,
     "service": false,
     "partialReason": null
    },
@@ -147,7 +131,7 @@
     "name": "Show today",
     "type": "boolean",
     "default": true,
-    "boundIn": 6,
+    "boundIn": 8,
     "service": false,
     "partialReason": null
    },
@@ -180,6 +164,7 @@
  "behavior": {
   "items": [
    "Открывается из Date range field; на мобильном — в Sheet и применяется по второй дате.",
+   "Период данных: дни позже «сегодня» (или `max`) — Disabled, выбрать их нельзя. Invalid — выбранный период нарушает предел продукта (например, `maxDays`): Hint называет предел, «Применить» Disabled, пресеты длиннее предела Disabled, «Свой период» доступен. Отмечен тот пресет, которому равен выбранный период, иначе — «Свой период» (08.12, E-539).",
    "Смена пресета и диапазона — без анимации; тайминги вложенных — их собственные."
   ],
   "motion": [
@@ -526,7 +511,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+    "evidence": "docs/ds-manifest.json"
    }
   ]
  },
@@ -559,7 +544,6 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

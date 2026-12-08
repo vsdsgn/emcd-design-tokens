@@ -44,7 +44,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "37c96d490fb0",
+   "version": "d1454b4597d0",
    "file": "address.json",
    "md": "docs/components/address.md"
   },
@@ -187,7 +187,7 @@
    "kind": "full",
    "status": "draft",
    "level": "molecule",
-   "version": "244c912f10d6",
+   "version": "50631dffdeac",
    "file": "chart-axis.json",
    "md": "docs/components/chart-axis.md"
   },
@@ -242,7 +242,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "e7597142ef9a",
+   "version": "2563eac224e1",
    "file": "chart-plot.json",
    "md": "docs/components/chart-plot.md"
   },
@@ -352,7 +352,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "8f246c3a8a10",
+   "version": "4da4ef335caf",
    "file": "date-range-panel.json",
    "md": "docs/components/date-range-panel.md"
   },
@@ -407,7 +407,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "df668fb33d5e",
+   "version": "a541d67d740f",
    "file": "fleet-summary.json",
    "md": "docs/components/fleet-summary.md"
   },
@@ -462,7 +462,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "79aa1dfd11e9",
+   "version": "582386964cc3",
    "file": "input-amount.json",
    "md": "docs/components/input-amount.md"
   },
@@ -616,7 +616,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "3ee408153e05",
+   "version": "cfea90e5dc22",
    "file": "notification.json",
    "md": "docs/components/notification.md"
   },
@@ -990,7 +990,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "3d385ff41cae",
+   "version": "0ea3b315d7ad",
    "file": "stat-card.json",
    "md": "docs/components/stat-card.md"
   },
@@ -1001,7 +1001,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "2007c8ddda3d",
+   "version": "328fd91ba0b0",
    "file": "stat-strip.json",
    "md": "docs/components/stat-strip.md"
   },

@@ -13,3 +13,5 @@
 **Код:** React `Address`, Vue `DsAddress`; помощники `addressShort`, `addressFamily`, `addressCheck`.
 
 Классы: `emcd-address [emcd-address--full] [emcd-address--{warning|error}]`, `emcd-address__label`, `emcd-address__status`, `emcd-address__row`, `emcd-address__value`, `emcd-address__copy`, `emcd-address__qr`, `emcd-address__message`, `emcd-address__message-icon`, `emcd-address__message-text`.
+
+**Копирование (08.12, E-548):** «Адрес скопирован» и галочка — только после успешной записи в буфер. Буфера обмена нет или запись отклонена — на месте подписи «Не удалось скопировать» (`copyFailedText`, `text/danger`, 2 с). Своё копирование: React `onCopy` вернул `false` или отклонённый Promise — неудача; Vue — то же у слушателя `@copy` при `copyToClipboard=false`. Класс: `emcd-address__status--failed`.

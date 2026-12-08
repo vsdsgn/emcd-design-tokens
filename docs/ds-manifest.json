@@ -4305,20 +4305,20 @@
       "Months": "1",
       "State": "Default"
      },
-     "variants": 6,
+     "variants": 8,
      "full": 8,
      "props": [
       {
        "name": "Show reset",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 6
+       "bound": 8
       },
       {
        "name": "Show today",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 6
+       "bound": 8
       },
       {
        "name": "Hint",
@@ -19767,7 +19767,7 @@
       "Layout": "Row",
       "State": "Default"
      },
-     "variants": 5,
+     "variants": 9,
      "full": 9,
      "props": [
       {
@@ -19780,42 +19780,42 @@
        "name": "Show divider",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 5
+       "bound": 9
       },
       {
        "name": "Show stat 4",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 5
+       "bound": 9
       },
       {
        "name": "Show stat 3",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 5
+       "bound": 9
       },
       {
        "name": "Header trailing",
        "type": "SLOT",
-       "bound": 5
+       "bound": 9
       },
       {
        "name": "Show header",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 5
+       "bound": 9
       },
       {
        "name": "Title",
        "type": "TEXT",
        "def": "Доход",
-       "bound": 5
+       "bound": 9
       },
       {
        "name": "Show info",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 5
+       "bound": 9
       }
      ],
      "nested": {
@@ -19833,7 +19833,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 5,
+     "rawCount": 9,
      "raw": [
       "(root):w=1096",
       "(root):w=343"
@@ -20020,7 +20020,7 @@
       "Layout": "Row",
       "State": "Default"
      },
-     "variants": 12,
+     "variants": 14,
      "full": 24,
      "props": [],
      "nested": {

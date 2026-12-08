@@ -28,7 +28,7 @@
 - stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption; у stat 3 — label row: label · info ⓘ)
 - Слои с токенами: `header`, `title`, `Button`, `hero`, `label`, `value`, `stats`, `stat 1`, `caption`, `stat 2`, `stat 3`, `label row`, `info`, `stat 4`, `stale`, `updated`.
 - Вложено: `Button` ×5, `Divider` ×10, иконки ×6.
-- Служебные слои (вариантов из 5): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Служебные слои (вариантов из 9): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Ось State: Default · No data · Stale. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
@@ -41,20 +41,20 @@
 | Layout | Row · Stack · Hero | Row |
 | State | Default · No data · Stale | Default |
 
-Матрица: 5 из 9.
+Матрица полная: 9 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show captions | булево | вкл | 4 из 5 · так задумано: Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack |
-| Show divider | булево | вкл | 5 из 5 |
-| Show stat 4 | булево | вкл | 5 из 5 |
-| Show stat 3 | булево | вкл | 5 из 5 |
-| Header trailing | слот | — | 5 из 5 |
-| Show header | булево | выкл | 5 из 5 |
-| Title | текст | «Доход» | 5 из 5 |
-| Show info | булево | выкл | 5 из 5 |
+| Show captions | булево | вкл | 4 из 9 · так задумано: Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack |
+| Show divider | булево | вкл | 9 из 9 |
+| Show stat 4 | булево | вкл | 9 из 9 |
+| Show stat 3 | булево | вкл | 9 из 9 |
+| Header trailing | слот | — | 9 из 9 |
+| Show header | булево | выкл | 9 из 9 |
+| Title | текст | «Доход» | 9 из 9 |
+| Show info | булево | выкл | 9 из 9 |
 
 ## 6. Content / slots
 - Label, Value, Caption — одна строка, «…» (03.12); label row с ⓘ — FILL, подпись FILL «…», ⓘ у края ячейки (Figma: HUG-строка не сжимается в узкой ячейке; в коде ⓘ сразу после подписи)
@@ -89,13 +89,13 @@
 - `stale`: интервал `space/4`.
 - `updated`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 5 (напр. `(root):w=1096`, `(root):w=343`).
+- Значений без переменной: 9 (напр. `(root):w=1096`, `(root):w=343`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Stat strip`, вариантов 5 из 9; оси: Layout, State.
+- Набор `Stat strip`, вариантов 9 из 9; оси: Layout, State.
 - Борда: «Stat strip — борда · шаблон v3», разделов 10.
 - Описание: 2830 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет: State (08.
 
@@ -110,7 +110,6 @@
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
-  - MATRIX: 5 из 9
 
 ## 15. Migration
 - Legacy: Row — WL B2C «Статистика» (02.12); Stack — основной майнинг mobile web 127811:87013; Hero — основной майнинг App 112802:82270

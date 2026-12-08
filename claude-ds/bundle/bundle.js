@@ -66,8 +66,12 @@ function amountParse(text, decimals = 8) {
   let s = String(text == null ? '' : text).replace(/[\s   ]/g, '');
   if (s === '') return { ok: false, code: 'empty', value: null };
   const dots = (s.match(/\./g) || []).length; const commas = (s.match(/,/g) || []).length;
-  if (dots && commas) { const last = Math.max(s.lastIndexOf('.'), s.lastIndexOf(',')); s = s.slice(0, last).replace(/[.,]/g, '') + '.' + s.slice(last + 1); }
-  else if (dots > 1 || commas > 1) s = s.replace(/[.,]/g, '');
+  // Разряды — только тройками одного знака («1,250,000», «1.250.000,5»); «1.5.5» и «0,5,1» — опечатка, а не число (E-546). См. docs/LESSONS.md#l-119
+  const grouped = (x) => /^\d{1,3}(\.\d{3})+$/.test(x) || /^\d{1,3}(,\d{3})+$/.test(x);
+  if (dots && commas) { const last = Math.max(s.lastIndexOf('.'), s.lastIndexOf(',')); const head = s.slice(0, last); const tail = s.slice(last + 1);
+    if (/[.,]/.test(tail) || head.includes(s[last]) || !(grouped(head) || /^\d{1,3}$/.test(head))) return { ok: false, code: 'format', value: null };
+    s = head.replace(/[.,]/g, '') + '.' + tail; }
+  else if (dots > 1 || commas > 1) { if (!grouped(s)) return { ok: false, code: 'format', value: null }; s = s.replace(/[.,]/g, ''); }
   else s = s.replace(',', '.');
   if (!/^\d*\.?\d*$/.test(s) || s === '.') return { ok: false, code: 'format', value: null };
   const parts = s.split('.'); const int = parts[0] || ''; const frac = parts[1] || '';
@@ -80,6 +84,15 @@ function amountUnits(value, decimals = 8) {
   const parts = p.value.split('.');
   return BigInt(parts[0] + (parts[1] || '').slice(0, decimals).padEnd(decimals, '0'));
 }
+// Предел от продукта (баланс, комиссия, минимум, максимум, резерв): строка или число. Число — через toFixed (1e-7 не теряется как «1e-7»).
+// Не разобралось (текст, минус, NaN, ≥ 1e21) — undefined: проверку нельзя молча снять, вызывающий отвечает ошибкой (E-547). null / undefined / '' — «не задано» (null).
+function amountLimit(v, decimals = 8) {
+  if (v == null || v === '') return null;
+  if (typeof v === 'bigint') return v < 0n ? undefined : v * 10n ** BigInt(decimals);
+  if (typeof v === 'number') { if (!Number.isFinite(v) || v < 0 || v >= 1e21) return undefined; const u = amountUnits(v.toFixed(Math.min(100, decimals)), decimals); return u == null ? undefined : u; }
+  if (typeof v !== 'string') return undefined;
+  const u = amountUnits(v, decimals); return u == null ? undefined : u;
+}
 function amountFromUnits(units, decimals = 8, trim = true) {
   const neg = units < 0n; const s = (neg ? -units : units).toString().padStart(decimals + 1, '0');
   const int = s.slice(0, s.length - decimals); let frac = decimals ? s.slice(s.length - decimals) : '';
@@ -91,10 +104,13 @@ function amountFormat(value) {
   const s = String(value == null ? '' : value); const neg = s[0] === '-'; const parts = (neg ? s.slice(1) : s).split('.');
   return (neg ? '−' : '') + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, DATA_NBSP) + (parts[1] != null ? '.' + parts[1] : '');
 }
-// «Макс»: баланс − комиссия (если она в том же активе) − резерв сети, вниз по точности монеты, не меньше нуля.
+// «Макс»: баланс − комиссия (если она в том же активе и сверх суммы) − резерв сети, вниз по точности монеты, не меньше нуля.
+// feeMode 'inside' — комиссия из суммы: «Макс» = баланс − резерв (E-556). Предел не разобрался — null и предупреждение, а не «комиссия 0» (E-547).
 function amountMax(o) {
-  const d = o.decimals == null ? 8 : o.decimals; const bal = amountUnits(o.balance, d); if (bal == null) return null;
-  const fee = o.feeSameAsset === false ? 0n : amountUnits(o.fee == null ? 0 : o.fee, d) || 0n; const res = amountUnits(o.reserve == null ? 0 : o.reserve, d) || 0n;
+  const d = o.decimals == null ? 8 : o.decimals; const bal = amountLimit(o.balance, d); const fee0 = amountLimit(o.fee, d); const res0 = amountLimit(o.reserve, d);
+  if (bal === undefined || fee0 === undefined || res0 === undefined) { devWarn('amountMax.rules', 'balance, fee или reserve не разобраны как число — «Макс» не посчитан.'); return null; }
+  if (bal == null) return null;
+  const fee = o.feeSameAsset === false || o.feeMode === 'inside' ? 0n : fee0 || 0n; const res = res0 || 0n;
   const m = bal - fee - res; return amountFromUnits(m > 0n ? m : 0n, d);
 }
 // Проверка суммы. feeMode: 'on-top' (по умолчанию) — комиссия сверх суммы: списывается сумма + комиссия, получатель получает сумму;
@@ -106,16 +122,20 @@ function amountCheck(value, o = {}) {
   const p = amountParse(value, d);
   if (!p.ok) return bad(p.code, p.code === 'precision' ? `Не больше ${d} знаков после запятой` : p.code === 'format' ? 'Введите сумму числом' : '');
   const u = amountUnits(p.value, d); const same = o.feeSameAsset !== false; const inside = o.feeMode === 'inside';
-  const fee = amountUnits(o.fee == null ? 0 : o.fee, d) || 0n; const res = amountUnits(o.reserve == null ? 0 : o.reserve, d) || 0n;
+  // Пределы от продукта: не разобрался хоть один — ошибка 'rules' (операцию не пропускаем) и предупреждение разработки (E-547)
+  const lim = { fee: amountLimit(o.fee, d), reserve: amountLimit(o.reserve, d), min: amountLimit(o.min, d), max: amountLimit(o.max, d), balance: amountLimit(o.balance, d), feeBalance: amountLimit(o.feeBalance, d) };
+  const wrong = Object.keys(lim).filter((k) => lim[k] === undefined);
+  if (wrong.length) { devWarn('amountCheck.rules', `не разобраны как число: ${wrong.join(', ')} — проверка суммы не выполнена, результат ok: false.`); return bad('rules', 'Не удалось проверить сумму. Повторите позже'); }
+  const fee = lim.fee || 0n; const res = lim.reserve || 0n;
   if (u === 0n) return bad('zero', 'Введите сумму больше нуля');
-  const min = o.min == null ? null : amountUnits(o.min, d); const max = o.max == null ? null : amountUnits(o.max, d);
+  const min = lim.min; const max = lim.max;
   if (min != null && u < min) return bad('min', `Минимум — ${fmt(min)}${tk}`);
   if (max != null && u > max) return bad('max', `Максимум за операцию — ${fmt(max)}${tk}`);
   if (same && inside && u <= fee) return bad('fee', `Сумма меньше комиссии ${fmt(fee)}${tk}`);
   const total = u + (same && !inside ? fee : 0n) + res;
-  const bal = o.balance == null ? null : amountUnits(o.balance, d);
+  const bal = lim.balance;
   if (bal != null && total > bal) return bad('balance', same && !inside && fee > 0n ? `Недостаточно средств: нужно ${fmt(total)}${tk} с комиссией` : `Недостаточно средств: доступно ${fmt(bal)}${tk}`);
-  if (!same && o.feeBalance != null) { const fb = amountUnits(o.feeBalance, d); if (fb != null && fee > fb) return bad('fee-balance', `Для комиссии нужно ${fmt(fee)}${ftk}`); }
+  if (!same && lim.feeBalance != null) { const fb = lim.feeBalance; if (fee > fb) return bad('fee-balance', `Для комиссии нужно ${fmt(fee)}${ftk}`); }
   return { ok: true, code: null, message: '', value: p.value, total: amountFromUnits(total, d), receive: amountFromUnits(same && inside ? u - fee : u, d) };
 }
 
@@ -154,9 +174,19 @@ function addressCheck(address, o = {}) {
 }
 
 // ── Диапазон дат: строки ISO «ГГГГ-ММ-ДД». Начало ≤ конец; пределы min / max; длина — не больше maxDays (включая оба конца).
+// Дата — строка «ГГГГ-ММ-ДД…» или объект Date (берётся местная дата). Несуществующая («2026-02-31») и нечитаемая («abc») — code 'invalid';
+// нечитаемые пределы min / max — code 'rules': проверка не снимается молча (E-555).
+function dateISO(x) {
+  if (x == null || x === '') return null;
+  if (x instanceof Date) { if (Number.isNaN(x.getTime())) return undefined; return `${String(x.getFullYear()).padStart(4, '0')}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:$|[T ])/.exec(String(x)); if (!m) return undefined;
+  const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return t.getUTCFullYear() === +m[1] && t.getUTCMonth() === +m[2] - 1 && t.getUTCDate() === +m[3] ? `${m[1]}-${m[2]}-${m[3]}` : undefined;
+}
 function dateRangeCheck(range, o = {}) {
-  const iso = (x) => (x == null || x === '' ? null : String(x).slice(0, 10));
-  const from = iso(range && range.from); const to = iso(range && range.to); const min = iso(o.min); const max = iso(o.max);
+  const from = dateISO(range && range.from); const to = dateISO(range && range.to); const min = dateISO(o.min); const max = dateISO(o.max);
+  if (from === undefined || to === undefined) return { ok: false, code: 'invalid', days: null };
+  if (min === undefined || max === undefined) { devWarn('dateRangeCheck.rules', 'min или max — не дата «ГГГГ-ММ-ДД»: диапазон не проверен, результат ok: false.'); return { ok: false, code: 'rules', days: null }; }
   if (!from || !to) return { ok: false, code: 'incomplete', days: null };
   const t = (s) => { const p = s.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
   const days = Math.round((t(to) - t(from)) / 864e5) + 1;
@@ -169,7 +199,7 @@ function dateRangeCheck(range, o = {}) {
 function dateRangeMessage(code, o = {}) {
   const f = o.format || ((s) => String(s).slice(0, 10).split('-').reverse().join('.'));
   return code === 'inverted' ? 'Дата начала позже даты окончания' : code === 'before-min' ? `Начало периода — не раньше ${f(o.min)}` : code === 'after-max' ? `Конец периода — не позже ${f(o.max)}`
-    : code === 'too-long' ? `Период — не длиннее ${o.maxDays} дн.` : '';
+    : code === 'too-long' ? `Период — не длиннее ${o.maxDays} дн.` : code === 'invalid' ? 'Такой даты нет' : code === 'rules' ? 'Не удалось проверить период' : '';
 }
 // Вложенное действие в нажимаемой строке (Table row; 08.12, E-493): клик и Enter на интерактивном внутри строки строку не открывают.
 // Своя зона — ссылка, кнопка, поле, роль действия, tabindex или data-row-action на любом узле.
@@ -1827,7 +1857,8 @@ const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars':
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
 function chartScale(max, ticks = 4, fixed, min = 0) {
-  if (fixed && fixed.length) { const m = Math.max(...fixed); const lo = Math.min(0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
+  // Своя шкала (ticks): деления — как заданы, но поле охватывает и данные вне шкалы — значение не прижимается к краю, тултип = геометрия (E-550)
+  if (fixed && fixed.length) { const m = Math.max(Number(max) || 0, ...fixed); const lo = Math.min(0, Number(min) || 0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, fixed: true, outside: Number(max) > Math.max(...fixed) || Number(min) < Math.min(0, ...fixed), digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
   const hi = Number(max) > 0 ? Number(max) : 0; const lo = Number(min) < 0 ? Number(min) : 0;
   const raw = (hi - lo > 0 ? hi - lo : 1) / ticks; // нет данных — шкала 0…1
   const p = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -1841,6 +1872,13 @@ function chartScale(max, ticks = 4, fixed, min = 0) {
   for (const s of [1, 2, 2.5, 5, 10, 20, 25, 50, 100].map((k) => k * p)) { up = Math.ceil(hi / s - 1e-9); down = Math.ceil(-lo / s - 1e-9); if (up + down <= ticks) { step = s; break; } }
   up = Math.ceil(hi / step - 1e-9); down = Math.ceil(-lo / step - 1e-9);
   return { min: +(-down * step).toFixed(6), max: +(up * step).toFixed(6), ticks: Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * step).toFixed(6)), digits: digitsOf(step) };
+}
+// Две оси со знаком: ноль левой и правой — на одной высоте (делений вверх и вниз поровну у обеих шкал), иначе столбцы «растут из середины» без линии нуля (E-551).
+function chartAlignZero(a, b) {
+  if (!b || a.fixed || b.fixed || (a.min >= 0 && b.min >= 0)) return;
+  const parts = (sc) => { const step = sc.ticks.length > 1 ? sc.ticks[1] - sc.ticks[0] : sc.max - sc.min || 1; return { step, up: Math.round(sc.max / step), down: Math.round(-sc.min / step) }; };
+  const pa = parts(a); const pb = parts(b); const up = Math.max(pa.up, pb.up, 1); const down = Math.max(pa.down, pb.down);
+  for (const [sc, p] of [[a, pa], [b, pb]]) { sc.min = +(-down * p.step).toFixed(6); sc.max = +(up * p.step).toFixed(6); sc.ticks = Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * p.step).toFixed(6)); }
 }
 // → { W, H, n, L, R, grid: [y], zero: y | null, gaps: [{ key, x, width }], marks: [{ tag, key, cls, attrs }], xl: [{ key, left, text }], left: [{ t, top, text }], right: [...], skeleton, empty, error, hoverAt(k) }
 function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', dates, times, valueFormat, noDataText = 'Нет данных' }) {
@@ -1860,6 +1898,9 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   const minOf = (axis) => Math.min(0, ...(stacked ? sums(-1) : ofAxis(axis)));
   const L = chartScale(maxOf('left'), 4, yLeft && yLeft.ticks, minOf('left'));
   const R = dual ? chartScale(maxOf('right'), 4, yRight && yRight.ticks, minOf('right')) : null;
+  chartAlignZero(L, R);
+  if (L.outside || (R && R.outside)) devWarn('ChartPlot.ticks', 'данные выходят за свою шкалу (yLeft.ticks / yRight.ticks): поле расширено до данных, деления остались прежними — задайте шкалу, которая охватывает значения.');
+  if (R && (L.fixed || R.fixed) && (L.min < 0 || R.min < 0) && Math.abs(L.max / (L.max - L.min) - R.max / (R.max - R.min)) > 1e-6) devWarn('ChartPlot.zero', 'ноль левой и правой оси на разной высоте: при своей шкале (ticks) и отрицательных значениях задайте обе шкалы с нулём на одной доле высоты.');
   const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(v.toFixed(sc.digits)));
   const y = (v, sc) => Math.min(H, Math.max(0, ((sc.max - v) / (sc.max - sc.min)) * H));
   const x = (k) => (k + 0.5) * slot;
@@ -1905,7 +1946,8 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
           if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
           if (ks.length > 1) marks.push({ tag: 'path', key: `l${i}-${ri}`, z: 1, cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''), attrs: { d: 'M' + pts.join(' L') } });
           // точки на концах участка у пропуска; одиночная точка между пропусками — только точка
-          const ends = ks.length === 1 ? (d.length > 1 ? [a] : []) : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);
+          // ряд из одной точки — тоже точка: данные есть, поле не пустое (E-549)
+          const ends = ks.length === 1 ? [a] : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);
           ends.forEach((k) => marks.push({ tag: 'path', key: `p${i}-${k}`, z: 2, cls: cls + ' emcd-chart-plot__dot', attrs: { d: `M${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}h0.01` } }));
         });
       }
@@ -1919,7 +1961,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   const bare = skeleton || empty || error;
   const ticks = (sc, side) => (bare ? [] : sc.ticks.map((t) => ({ t, top: ((sc.max - t) / (sc.max - sc.min)) * 100 + '%', text: fmt(t, side, sc) })));
   const grid = skeleton && !barKind ? [] : L.ticks.map((t) => y(t, L));
-  const zero = !bare && L.min < 0 ? y(0, L) : null;
+  const zero = !bare && (L.min < 0 || (R && R.min < 0 && !R.fixed && !L.fixed)) ? y(0, L) : null;
   // Hover: точка k → Chart crosshair (линии — точки серий, столбцы — полоса) + строки Chart tooltip + текст для aria-live. Пропуск — строка «—» + «Нет данных», точки перекрестия нет
   const band = barKind;
   const name = (s, i) => s.name ?? `Серия ${i + 1}`;
@@ -2321,10 +2363,11 @@ function ChartGauge({ type = 'segments', state = 'default', segments = [], value
   if (type === 'value') {
     // 08.12 (GOAL-7 Q2): перегрузка — percent > 100 или state="overload": полная дуга status/danger, Badge «Перегрузка N %» (число и слово, не только цвет)
     const over = !empty && (state === 'overload' || Number(percent) > 100);
-    if (over) { tone = 'danger'; badge = badge ?? `${overloadLabel} ${Math.round(Number(percent) || 0)}${DATA_NBSP}%`; }
+    if (over) { tone = 'danger'; badge = badge ?? `${overloadLabel} ${Number(percent) > 100 ? Math.max(101, Math.round(Number(percent))) : Math.round(Number(percent) || 0)}${DATA_NBSP}%`; } // 100.4 → «101 %», как capacityState (E-553)
     const p = empty ? 0 : Math.min(100, Math.max(0, Number(percent) || 0)) / 100;
     const [min, t1, t2, max] = scale;
-    return h('div', { role: 'img', 'aria-label': label ?? [caption, value, badge].filter((x) => typeof x === 'string').join(', '), className: cx('emcd-gauge', 'emcd-gauge--value', 'emcd-gauge--' + tone, empty && 'emcd-gauge--empty', over && 'emcd-gauge--overload', className), ...rest },
+    // Empty: на экране «—» — и читалке «нет данных», а не прежнее значение (E-553)
+    return h('div', { role: 'img', 'aria-label': empty ? [label ?? caption, emptyCaption].filter((x) => typeof x === 'string').join(', ') : label ?? [caption, value, badge].filter((x) => typeof x === 'string').join(', '), className: cx('emcd-gauge', 'emcd-gauge--value', 'emcd-gauge--' + tone, empty && 'emcd-gauge--empty', over && 'emcd-gauge--overload', className), ...rest },
       h('svg', { className: 'emcd-gauge__svg', viewBox: '0 0 306 217', 'aria-hidden': true, focusable: 'false' },
         h('path', { className: 'emcd-gauge__track', d: arcPath(153, 189, 138, 0, 1) }),
         p > 0 && h('path', { className: 'emcd-gauge__value-arc', d: arcPath(153, 189, 138, 0, Math.min(p, 0.9999)) })),
@@ -2765,8 +2808,10 @@ function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout
 function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], caption, segments = [], capacity = {}, label, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
   const c = { caption: 'Мощность', usedLabel: 'Используемая', restLabel: 'Остаток', overLabel: 'Перегрузка', excessLabel: 'Превышение', ...capacity };
   // 08.12 (E-485, GOAL-7 Q2): доля не обрезается в тексте — 120 из 100 → «120 %» и «Перегрузка»; предел 0 или неизвестен — «нет данных», не «0 %».
-  // Перегрузка (used > total или state="overload"): шкала = факт, предел — граница, сверх предела — status/danger; Badge «Перегрузка N %» и пункт «Превышение» вместо «Остатка».
+  // Перегрузка (used > total): шкала = факт, предел — граница, сверх предела — status/danger; Badge «Перегрузка N %» и пункт «Превышение» вместо «Остатка».
   const noData = state === 'no-data'; const stale = state === 'stale';
+  // Перегрузка — только по данным (used > total): state="overload" числа не меняет и не действует (E-552) — предупреждение разработки
+  if (state === 'overload') devWarn('FleetSummary.state', 'state="overload" не действует: перегрузка считается по данным (capacity.used > capacity.total).');
   const cap = capacityState(c.used, c.total);
   const known = cap.known && !noData;
   const over = known && cap.over;
@@ -2799,22 +2844,30 @@ function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], 
  *  (шаг проверки перед отправкой: без предела строк, E-496). state: default | copied | warning | error — без state считается сам: copied — 2 с после «Копировать»;
  *  network (+ networkLabel) — выбранная сеть: адрес другой сети — Warning, текст называет обе; verify(address, family) → false — Error «контрольная сумма не сошлась» (продолжить нельзя).
  *  message — свой текст; onCopy(address) — своё копирование (иначе буфер обмена); showQR + onQR — «Показать QR-код». Проверка — addressCheck (DS не подтверждает адрес сам: контрольную сумму считает продукт). */
-function Address({ format = 'short', state, address, label, showQR = true, onCopy, onQR, copyLabel = 'Копировать адрес', qrLabel = 'Показать QR-код', copiedText = 'Адрес скопирован',
+function Address({ format = 'short', state, address, label, showQR = true, onCopy, onQR, copyLabel = 'Копировать адрес', qrLabel = 'Показать QR-код', copiedText = 'Адрес скопирован', copyFailedText = 'Не удалось скопировать',
   message, network, networkLabel, verify, className, ...rest }) {
-  const [copied, setCopied] = React.useState(false);
+  const [copied, setCopied] = React.useState(false); // false | true | 'failed'
   const tm = React.useRef(null);
   React.useEffect(() => () => clearTimeout(tm.current), []);
   const full = String(address ?? '');
   const chk = network != null || verify ? addressCheck(full, { network, networkLabel, verify }) : null;
   const alert = state === 'warning' || state === 'error' ? state : state == null && chk && chk.state !== 'default' ? chk.state : null;
   const msg = message ?? (chk ? chk.message : '');
-  const isCopied = state === 'copied' || (state == null && copied);
+  const isCopied = state === 'copied' || (state == null && copied === true);
+  const isFailed = state == null && copied === 'failed';
+  // «Скопирован» — только после успеха: нет буфера обмена или запись отклонена — «Не удалось скопировать» (E-548). onCopy вернул false или отклонённый Promise — тоже неудача.
   const copy = (e) => {
-    if (onCopy) onCopy(full, e); else if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).catch(() => {});
-    setCopied(true); clearTimeout(tm.current); tm.current = setTimeout(() => setCopied(false), 2000);
+    const show = (v) => { setCopied(v); clearTimeout(tm.current); tm.current = setTimeout(() => setCopied(false), 2000); };
+    const ok = () => show(true); const fail = () => show('failed');
+    try {
+      if (onCopy) { const r = onCopy(full, e); if (r && typeof r.then === 'function') r.then((v) => (v === false ? fail() : ok()), fail); else if (r === false) fail(); else ok(); }
+      else if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(ok, fail);
+      else fail();
+    } catch (err) { fail(); }
   };
   return h('div', { className: cx('emcd-address', format === 'full' && 'emcd-address--full', alert && 'emcd-address--' + alert, className), ...rest },
-    isCopied ? h('span', { className: 'emcd-address__status', role: 'status' }, copiedText) : label != null && h('span', { className: 'emcd-address__label' }, label),
+    isCopied ? h('span', { className: 'emcd-address__status', role: 'status' }, copiedText)
+      : isFailed ? h('span', { className: 'emcd-address__status emcd-address__status--failed', role: 'alert' }, copyFailedText) : label != null && h('span', { className: 'emcd-address__label' }, label),
     h('div', { className: 'emcd-address__row' },
       format === 'full' ? h('span', { className: 'emcd-address__value' }, full)
         : h('span', { className: 'emcd-address__value' }, h('span', { 'aria-hidden': true }, addressShort(full)), h('span', { className: 'emcd-sr-only' }, full)),

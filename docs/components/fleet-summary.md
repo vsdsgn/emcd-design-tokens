@@ -24,7 +24,7 @@
 - status bar (Status bar) или capacity bar (caption · track — used · legend)
 - Слои с токенами: `metrics`, `metric`, `label`, `value`, `status bar`, `unit`, `capacity bar`, `caption`, `track`, `used`, `legend`, `item · Используемая`, `marker`, `icon/info-tooltip`, `item · Остаток`, `title`, `no data`, `caption row`, `stale`, `updated`, `overload`, `over`, `item · Превышение`.
 - Вложено: `Status bar` ×6, `Marker` ×10, иконки ×11, `Badge` ×2.
-- Служебные слои (вариантов из 12): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Служебные слои (вариантов из 14): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Ось State: Default · No data · Stale · Overload. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
@@ -38,7 +38,7 @@
 | Layout | Row · Stack | Row |
 | State | Default · No data · Stale · Overload | Default |
 
-Матрица: 12 из 24.
+Матрица: 14 из 24.
 
 ## 6. Content / slots
 - Title, Label и Caption — одна строка, «…» (03.12)
@@ -86,7 +86,7 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Fleet summary`, вариантов 12 из 24; оси: Type, Layout, State.
+- Набор `Fleet summary`, вариантов 14 из 24; оси: Type, Layout, State.
 - Борда: «Fleet summary — борда · шаблон v3», разделов 11.
 - Описание: 2116 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет: State (08.
 
@@ -94,14 +94,14 @@
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsFleetSummary>`; Flutter: `DsFleetSummary`.
-- Props: `type`: statuses | capacity | hashrate; `layout`: row | stack; `title`, `metrics`: [{ label, value, unit }], `caption`, `segments`; `capacity`: { caption, used, total, unit, usedLabel, restLabel, overLabel, excessLabel, excessValue, usedInfo, restInfo, excessInfo }; `state`: default | no-data | stale | overload; `updated`: давность для stale; `noDataText`; `label`.
+- Props: `type`: statuses | capacity | hashrate; `layout`: row | stack; `title`, `metrics`: [{ label, value, unit }], `caption`, `segments`; `capacity`: { caption, used, total, unit, usedLabel, restLabel, overLabel, excessLabel, excessValue, usedInfo, restInfo, excessInfo }; `state`: default | no-data | stale (перегрузка — только по данным: `capacity.used` > `capacity.total`; Figma State=Overload — тот же случай); `updated`: давность для stale; `noDataText`; `label`.
 - Состояния (Default, No data, Stale, Overload): No data, Stale, Overload — значения prop `state`; Overload (capacity) ставится и сам при used > total; предел 0 или неизвестен — «Нет данных» (08.12, E-485).
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: A11y:
-  - MATRIX: 12 из 24
+  - MATRIX: 14 из 24
   - RAW: `track:h=16`
 
 ## 15. Migration

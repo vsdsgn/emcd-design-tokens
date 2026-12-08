@@ -21,7 +21,7 @@
     "contracts": "node scripts/contract-build.mjs",
     "contracts:schema": "node scripts/contract-schema.mjs",
     "defaults": "node scripts/defaults-check.mjs",
-    "contracts:check": "node scripts/code-build.mjs --check && node scripts/contract-build.mjs --check && node scripts/contract-schema.mjs && node scripts/rules-build.mjs --check && node scripts/defaults-check.mjs && node scripts/api-diff.mjs && node scripts/agent-tree.mjs --check && node scripts/when-check.mjs && node scripts/legacy-inventory.mjs --check && node scripts/chain-check.mjs && node scripts/patterns-check.mjs && node scripts/cds-registry.mjs --check",
+    "contracts:check": "node scripts/code-build.mjs --check && node scripts/contract-build.mjs --check && node scripts/contract-schema.mjs && node scripts/rules-build.mjs --check && node scripts/defaults-check.mjs && node scripts/api-diff.mjs && node scripts/agent-tree.mjs --check && node scripts/when-check.mjs && node scripts/legacy-inventory.mjs --check && node scripts/chain-check.mjs && node scripts/patterns-check.mjs && node scripts/cds-registry.mjs --check && node scripts/parity.mjs",
     "patterns": "node scripts/patterns-check.mjs",
     "rules": "node scripts/rules-build.mjs",
     "cds-registry": "node scripts/cds-registry.mjs --check",

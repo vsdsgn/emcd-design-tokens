@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "input-amount",
  "name": "Input amount",
- "version": "79aa1dfd11e9",
+ "version": "582386964cc3",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -256,7 +256,8 @@
  "behavior": {
   "items": [
    "Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.",
-   "Проверка суммы — State=Error: рамка, красное описание, сообщение снизу.",
+   "Проверка суммы — State=Error: рамка и сообщение снизу `text/danger`. Описание лимитов (`description`) остаётся `text/secondary`: красным выделяется только названная в сообщении причина, не весь набор лимитов (08.12, E-540).",
+   "Разряды в подсказке лимитов — как в поле: «От 1 000 USDT». Комиссия по умолчанию — сверх суммы: «К получению» = сумма, списание = сумма + комиссия (`feeMode: on-top`; `inside` — из суммы).",
    "Хаптик: `haptic/error` при ошибке суммы.",
    "Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`."
   ],

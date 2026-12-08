@@ -16,30 +16,44 @@ const props = defineProps({
   copyLabel: { type: String, default: 'Копировать адрес' },
   qrLabel: { type: String, default: 'Показать QR-код' },
   copiedText: { type: String, default: 'Адрес скопирован' },
+  copyFailedText: { type: String, default: 'Не удалось скопировать' },
   message: String,
   network: String,
   networkLabel: String,
   verify: Function,
   copyToClipboard: { type: Boolean, default: true }, // false — копирует продукт по событию copy
+  onCopy: Function, // слушатель @copy(address, event): его результат (false / отклонённый Promise) — неудача копирования, когда copyToClipboard=false
 });
-const emit = defineEmits(['copy', 'qr']);
-const copied = ref(false);
+const emit = defineEmits(['qr']);
+const copied = ref(false); // false | true | 'failed'
 let tm = null;
 onBeforeUnmount(() => clearTimeout(tm));
 const full = computed(() => String(props.address ?? ''));
 const chk = computed(() => (props.network != null || props.verify ? addressCheck(full.value, { network: props.network, networkLabel: props.networkLabel, verify: props.verify }) : null));
 const alert = computed(() => (props.state === 'warning' || props.state === 'error' ? props.state : props.state == null && chk.value && chk.value.state !== 'default' ? chk.value.state : null));
 const msg = computed(() => props.message ?? (chk.value ? chk.value.message : ''));
-const isCopied = computed(() => props.state === 'copied' || (props.state == null && copied.value));
+const isCopied = computed(() => props.state === 'copied' || (props.state == null && copied.value === true));
+const isFailed = computed(() => props.state == null && copied.value === 'failed');
+// «Скопирован» — только после успеха: нет буфера обмена или запись отклонена — «Не удалось скопировать» (E-548).
+// copyToClipboard=false — копирует продукт в слушателе @copy: вернул false или отклонённый Promise — неудача (как onCopy в React).
 const copy = (e) => {
-  emit('copy', full.value, e);
-  if (props.copyToClipboard && typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full.value).catch(() => {});
-  copied.value = true; clearTimeout(tm); tm = setTimeout(() => { copied.value = false; }, 2000);
+  const show = (v) => { copied.value = v; clearTimeout(tm); tm = setTimeout(() => { copied.value = false; }, 2000); };
+  const ok = () => show(true); const fail = () => show('failed');
+  try {
+    const r = props.onCopy ? props.onCopy(full.value, e) : undefined;
+    if (props.copyToClipboard) {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full.value).then(ok, fail);
+      else fail();
+    } else if (!props.onCopy) fail();
+    else if (r && typeof r.then === 'function') r.then((v) => (v === false ? fail() : ok()), fail);
+    else if (r === false) fail(); else ok();
+  } catch (err) { fail(); }
 };
 </script>
 <template>
   <div :class="['emcd-address', format === 'full' && 'emcd-address--full', alert && `emcd-address--${alert}`]">
     <span v-if="isCopied" class="emcd-address__status" role="status">{{ copiedText }}</span>
+    <span v-else-if="isFailed" class="emcd-address__status emcd-address__status--failed" role="alert">{{ copyFailedText }}</span>
     <span v-else-if="label != null" class="emcd-address__label">{{ label }}</span>
     <div class="emcd-address__row">
       <span v-if="format === 'full'" class="emcd-address__value">{{ full }}</span>

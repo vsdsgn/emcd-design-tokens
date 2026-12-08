@@ -8,6 +8,7 @@ import DsLegendSwatch from './DsLegendSwatch.vue';
 import DsIcon from './DsIcon.vue';
 import DsBadge from './DsBadge.vue';
 import { capacityState, amountFormat } from './data.js';
+import { devWarn } from './nextMajor.js';
 const props = defineProps({
   type: { type: String, default: 'statuses' }, // statuses | capacity | hashrate
   layout: { type: String, default: 'row' },    // 05.12 (E-029, только добавлено): row — прежний вид | stack — метрики столбиком (Compact), подпись над числом (E-131)
@@ -17,10 +18,11 @@ const props = defineProps({
   segments: { type: Array, default: () => [] },
   capacity: { type: Object, default: () => ({}) },
   label: String,
-  state: { type: String, default: 'default' }, // 08.12: default | no-data | stale | overload (capacity: и само при used > total)
+  state: { type: String, default: 'default' }, // 08.12: default | no-data | stale; перегрузка — только по данным (capacity.used > total), state="overload" не действует (E-552)
   updated: String,
   noDataText: { type: String, default: 'Нет данных' },
 });
+if (props.state === 'overload') devWarn('FleetSummary.state', 'state="overload" не действует: перегрузка считается по данным (capacity.used > capacity.total).');
 const c = computed(() => ({ caption: 'Мощность', usedLabel: 'Используемая', restLabel: 'Остаток', overLabel: 'Перегрузка', excessLabel: 'Превышение', ...props.capacity }));
 // 08.12 (E-485, GOAL-7 Q2): доля не обрезается в тексте — 120 из 100 → «120 %» и «Перегрузка»; предел 0 или неизвестен — «нет данных», не «0 %».
 // Перегрузка: шкала = факт, предел — граница, сверх предела — status/danger; Badge «Перегрузка N %» и пункт «Превышение» вместо «Остатка».

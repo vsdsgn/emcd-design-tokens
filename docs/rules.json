@@ -258,7 +258,7 @@
    "scope": [
     "component"
    ],
-   "text": "Подписи, заголовки и значения в контролах, строках, ячейках, чипах, бейджах, табах и графиках — одна строка; при нехватке места — усечение «…».",
+   "text": "Подписи, заголовки и значения в контролах, строках, ячейках, чипах, бейджах, табах и графиках — одна строка; при нехватке места — усечение «…». Числа и суммы — не усекаются: переносятся или строка растёт (R-DAT-04).",
    "source": {
     "decision": "Стефан: «всё умещается, без переносов»",
     "date": "2026-12-03",
@@ -711,16 +711,8 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/overlay.md"
    },
-   "check": "вручную",
-   "exceptions": [
-    {
-     "id": "X-OVL-06-1",
-     "text": "Modal с пустой шапкой и без заголовка остаётся без доступного имени (E-490).",
-     "expires": "2027-03-31",
-     "ref": "docs/ERRORS-LOG.md E-490"
-    }
-   ],
-   "new": true
+   "check": "tests/code/q2.mjs",
+   "exceptions": []
   },
   {
    "id": "R-OVL-07",
@@ -1037,16 +1029,15 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/data-presentation.md"
    },
-   "check": "вручную",
+   "check": "tests/code/q2.mjs",
    "exceptions": [
     {
      "id": "X-MET-02-1",
-     "text": "У Stat card, Chart metric, Status summary значение — строка от продукта: состояния «нет данных» и «устарело» в API наборов нет (E-483).",
+     "text": "Stat card, Chart metric, Stat strip, Fleet summary — State No data / Stale / Error в Figma и коде (167412ff; тест tests/code/q2.mjs). Осталось: у Status summary состояний данных нет; production DSP — значение строкой без состояний (E-483).",
      "expires": "2027-03-31",
      "ref": "docs/ERRORS-LOG.md E-483"
     }
-   ],
-   "new": true
+   ]
   },
   {
    "id": "R-MET-03",
@@ -1080,16 +1071,15 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/metric.md"
    },
-   "check": "вручную",
+   "check": "tests/code/q2.mjs",
    "exceptions": [
     {
      "id": "X-MET-04-1",
-     "text": "Fleet summary Capacity обрезает долю и в тексте: 120 из 100 → «100 %» (E-485); у Progress, Chart gauge, Status bar поведение сверх 100 % не описано.",
+     "text": "Fleet summary и Chart gauge — закрыто кодом и тестом (E-485, E-553, tests/code/q2.mjs). Осталось: у Progress и Status bar поведение сверх 100 % не описано; в Figma у Chart gauge Segments нет Overload (E-543).",
      "expires": "2027-03-31",
-     "ref": "docs/ERRORS-LOG.md E-485"
+     "ref": "docs/ERRORS-LOG.md E-543"
     }
-   ],
-   "new": true
+   ]
   },
   {
    "id": "R-MET-05",
@@ -1353,13 +1343,13 @@
     "date": "2026-12-08",
     "ref": "docs/patterns.md §6.1; docs/OPEN-QUESTIONS.md"
    },
-   "check": "вручную",
+   "check": "tests/code/q2.mjs",
    "exceptions": [
     {
      "id": "X-DAT-01-1",
-     "text": "Состояний «устарело» и «частично» нет ни в наборах, ни в коде (E-483); «частично» в patterns не описано; Status bar пишет «—» для известного нуля, пустой Chart gauge — «0» (E-499).",
+     "text": "No data и Stale есть в 7 наборах Figma и в коде (167412ff; тест tests/code/q2.mjs), ноль ≠ нет данных — закрыто (E-499). Осталось: состояние «частично» не описано ни в наборах, ни в patterns; симметрия осей по вариантам — E-543; production DSP состояний не имеет (E-483).",
      "expires": "2027-03-31",
-     "ref": "docs/ERRORS-LOG.md E-483, E-499"
+     "ref": "docs/ERRORS-LOG.md E-543"
     }
    ]
   },
@@ -1523,16 +1513,8 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/data-presentation.md"
    },
-   "check": "вручную",
-   "exceptions": [
-    {
-     "id": "X-DAT-09-1",
-     "text": "В коде Chart plot отрицательное значение и пропуск рисуются на нуле (E-484); в контракте поведение не описано, теста нет.",
-     "expires": "2027-03-31",
-     "ref": "docs/ERRORS-LOG.md E-484"
-    }
-   ],
-   "new": true
+   "check": "tests/code/q2.mjs",
+   "exceptions": []
   },
   {
    "id": "R-DAT-10",
@@ -1619,9 +1601,35 @@
     "construction",
     "code"
    ],
-   "text": "Время: хранится в UTC, показывается в часовом поясе аккаунта; пояс подписан у расписаний, выгрузки и границы «дня».",
+   "text": "Время хранится в UTC. У дат и времени в интерфейсе часовой пояс всегда подписан (GMT+3, UTC): у значения или один раз на блок — в подписи колонки, оси, периода.",
    "source": {
-    "decision": "Решение координатора по аудиту 08.12, п.4 (умолчание DS, Стефан может отменить)",
+    "decision": "Стефан 08.12: «пояс всегда подписан у дат; какая зона — настройка продукта» (OPEN-QUESTIONS «GOAL-7 Q1 — п. 11 решён»)",
+    "date": "2026-12-08",
+    "ref": "docs/OPEN-QUESTIONS.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-DAT-14-1",
+     "text": "Наборы и образцы пояс не подписывают (Date cell, Date range field, Transaction, Chart tooltip, таблицы истории); в коде подписи нет. Не «пройдено» (E-560).",
+     "expires": "2027-03-31",
+     "ref": "docs/ERRORS-LOG.md E-560"
+    }
+   ],
+   "new": true
+  },
+  {
+   "id": "R-DAT-15",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction",
+    "code"
+   ],
+   "text": "Какая зона показывается у дат и времени — пресет продукта: в EMCD — часовой пояс из настроек аккаунта (не устройства); подпись пояса — по R-DAT-14.",
+   "source": {
+    "decision": "Стефан 08.12: «пояс всегда подписан у дат; какая зона — настройка продукта» (OPEN-QUESTIONS «GOAL-7 Q1 — п. 11 решён»)",
     "date": "2026-12-08",
     "ref": "docs/OPEN-QUESTIONS.md"
    },
@@ -1774,16 +1782,15 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/action-placement.md"
    },
-   "check": "вручную",
+   "check": "tests/code/q2.mjs",
    "exceptions": [
     {
      "id": "X-ACT-08-1",
-     "text": "Table row: нажатие на кнопку внутри строки с действием вызывает и кнопку, и действие строки (E-493); List item, Notification, Radio card не проверены.",
+     "text": "Table row — закрыто кодом и тестом (E-493, tests/code/q2.mjs). Осталось: List item, Notification, Transaction, Card, Radio card — вложенные действия в коде не проверены (E-527).",
      "expires": "2027-03-31",
-     "ref": "docs/ERRORS-LOG.md E-493"
+     "ref": "docs/ERRORS-LOG.md E-527"
     }
-   ],
-   "new": true
+   ]
   },
   {
    "id": "R-ACT-09",
@@ -2076,7 +2083,7 @@
    "scope": [
     "component"
    ],
-   "text": "Один словарь состояний с одной логикой во всех наборах: Default, Hover, Pressed, Focus, Selected, Disabled, Loading, Error, Read-only, Skeleton.",
+   "text": "Значения оси State — только из общих словарей, с одним смыслом во всех наборах: интерактивные — Default, Hover, Pressed, Focus, Selected, Disabled, Loading, Error, Read-only, Skeleton; у полей к ним — Filled (R-FLD-07); проверка ввода — Invalid, Warning, Success; данные — Empty, No data, Stale, Overload (контракт data-presentation, R-DAT-01, R-MET-04). Значения вне словарей набор не вводит.",
    "source": {
     "decision": "Правило 5 CLAUDE.md; модель состояний",
     "date": null,
@@ -2542,15 +2549,8 @@
     "date": null,
     "ref": "docs/components.md"
    },
-   "check": "вручную",
-   "exceptions": [
-    {
-     "id": "X-A11Y-03-1",
-     "text": "Без доступного имени: Status без подписи (E-489), Progress — имя на обёртке (E-491); Tooltip затирает прежнее описание триггера (E-492).",
-     "expires": "2027-03-31",
-     "ref": "docs/ERRORS-LOG.md E-489, E-491, E-492"
-    }
-   ]
+   "check": "tests/code/q2.mjs",
+   "exceptions": []
   },
   {
    "id": "R-A11Y-04",
@@ -2804,9 +2804,9 @@
    "exceptions": [
     {
      "id": "X-MOT-09-1",
-     "text": "Копии не сведены: Toast — 4 с в docs/motion.md (E-488), 4–6 с в docs/patterns.md §6.7 (E-501); код без длительности не скрывает Toast (E-487). Задержка Tooltip — 300 мс (motion.md) против 500 мс (контракт), значение не выбрано (E-502).",
+     "text": "Toast 5 / 8 с — закрыто (E-487 код и тест, E-488 docs/motion.md). Осталось: docs/patterns.md §6.7 ещё пишет 4–6 с (E-501); задержка Tooltip — копии не сведены (E-502).",
      "expires": "2027-01-31",
-     "ref": "docs/ERRORS-LOG.md E-487, E-488, E-501, E-502"
+     "ref": "docs/ERRORS-LOG.md E-501"
     }
    ]
   },
