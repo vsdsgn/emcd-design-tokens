@@ -1353,15 +1353,15 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-nav-item--collapsed .emcd-nav-item__counter { position: absolute; top: -4px; inset-inline-end: -4px; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .emcd-nav-item::before { transition: none; } }
 
-/* Key-value row — 🟡 beta (Figma «🟡 Key-value row»: Emphasis × Leader). «Название — значение» в сводке: dt (text-secondary, body-md, до 2 строк) и dd (text-primary, одна строка до 200);
+/* Key-value row — 🟡 beta (Figma «🟡 Key-value row»: Emphasis × Leader). «Название — значение» в сводке: dt (text-secondary, body-md, до 2 строк) и dd (text-primary, до 200 px, перенос без усечения — R-DAT-04 / E-495);
    зазор space/16, поля space/8 сверху и снизу. Total — итог: линия сверху border-subtle, поле space/12, оба Label/MD Medium. Muted — значение text-secondary. Leader — точечная линия border-strong.
    Ряд строк — в <dl class="emcd-kv-list">. Числа — шрифт текста с табличными цифрами. min-width size/row/content-min 120 (04.12, как Figma; до этого 0). */
 .emcd-kv-list { display: flex; flex-direction: column; margin: 0; padding: 0; }
-.emcd-kv { display: flex; align-items: baseline; gap: var(--space-16, 16px); min-width: 0; /* NM-17: min = size/row/content-min 120 в next-major */ padding: var(--space-8, 8px) 0; }
-.emcd-kv__key { flex: 1 1 auto; display: flex; align-items: baseline; min-width: 0; margin: 0; color: var(--text-secondary);
+.emcd-kv { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4, 4px) var(--space-16, 16px); min-width: 0; /* NM-17: min = size/row/content-min 120 в next-major */ padding: var(--space-8, 8px) 0; }
+.emcd-kv__key { flex: 1 1 min-content; display: flex; align-items: baseline; min-width: 0; margin: 0; color: var(--text-secondary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
 .emcd-kv__key-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }
-.emcd-kv__value { flex: none; max-width: 200px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; color: var(--text-primary);
+.emcd-kv__value { flex: 0 1 auto; min-width: 0; max-width: min(200px, 100%); margin: 0; margin-inline-start: auto; white-space: normal; overflow-wrap: anywhere; text-align: end; color: var(--text-primary);
   font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; }
 .emcd-kv--muted .emcd-kv__value { color: var(--text-secondary); }
 .emcd-kv--total { padding-top: var(--space-12, 12px); box-shadow: inset 0 var(--border-width-default, 1px) 0 var(--border-subtle); }
@@ -1382,6 +1382,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (ноль — «0», это значение); устарело — значение text/secondary, перед ним часы 16 (зазор space/4) */
 .emcd-kv--no-data .emcd-kv__value { color: var(--text-tertiary); }
 .emcd-kv--stale .emcd-kv__value { display: inline-flex; align-items: center; gap: var(--space-4, 4px); color: var(--text-secondary); }
+.emcd-kv--stale .emcd-kv__value > :last-child { min-width: 0; }
 /* ит. 2 (E-543): часы не задают базовую линию значения — у обёртки строка нулевой ширины, значок по центру строки; высота строки Stale = Default (36 / Total — как Default) */
 .emcd-kv__stale { display: inline-flex; align-items: center; flex: none; height: var(--type-body-md-line-height, 20px); color: var(--icon-tertiary); }
 .emcd-kv__stale::before { content: "\200b"; }

@@ -42,7 +42,8 @@
     "q6": "flock /tmp/emcd-chromium.lock node tests/q6/run.mjs",
     "styles:select": "node scripts/styles-select.mjs",
     "q6:defects": "flock /tmp/emcd-chromium.lock node tests/q6/defects.mjs",
-    "q6:styles": "flock /tmp/emcd-chromium.lock node tests/q6/styles.mjs"
+    "q6:styles": "flock /tmp/emcd-chromium.lock node tests/q6/styles.mjs",
+    "q6:values": "flock /tmp/emcd-chromium.lock node tests/q6/values.mjs"
   },
   "files": [
     "tokens",

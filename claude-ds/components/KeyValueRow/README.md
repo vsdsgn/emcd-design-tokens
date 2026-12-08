@@ -2,7 +2,9 @@
 
 Строка «название — значение» в сводке: подтверждение вывода, детали операции, сводка воркеров на Compact.
 
-**Оси (как в Figma «🟡 Key-value row»):** Emphasis Default · Total · Muted × Leader Off · On. Название `text-secondary` body-md (до 2 строк; с `emcd-fit` — одна строка «…», по умолчанию в следующем major), значение `text-primary` (одна строка до 200), зазор 16, поля 8; Total — линия сверху `border-subtle`, оба Label/MD Medium; Leader — точечная линия `border-strong`.
+**Оси (как в Figma «🟡 Key-value row»):** Emphasis Default · Total · Muted × Leader Off · On. Название `text-secondary` body-md (до 2 строк; с `emcd-fit` — одна строка «…», по умолчанию в следующем major), значение `text-primary` (до 200 px, не шире контейнера, перенос без усечения), зазор 16, поля 8; Total — линия сверху `border-subtle`, оба Label/MD Medium; Leader — точечная линия `border-strong`.
+
+**Перенос (R-DAT-04, E-495):** длинное значение показано целиком, включая 200 % текста. Если пара не помещается, значение переходит под название с зазором space/4; строка растёт. Выравнивание по концу и направление чисел сохраняются. Это исправление кода по принятому правилу; Figma не обновлялась.
 
 **Правила:** Total — одна на сводку, последней; числа — шрифт текста с табличными цифрами. Нажатие по строке не делаем — для этого List item. В коде название — `label` (`key` занят в React и Vue).
 
@@ -10,7 +12,7 @@
 
 Классы: `emcd-kv-list`, `emcd-kv [emcd-kv--{total|muted}] [emcd-kv--leader]`, `emcd-kv__key`, `emcd-kv__key-text`, `emcd-kv__value`.
 
-**Состояния данных (08.12, GOAL-7 Q2):** `state="no-data"` — «—» `text/tertiary` (ноль — «0», это значение); `state="stale"` — значение `text/secondary`, перед ним часы; давность пишется один раз в шапке блока, не в каждой строке. Сочетаются с любым `emphasis` и `leader` (матрица Figma полная — 24, ит. 2); высота строки = Default. Классы: `emcd-kv--no-data`, `emcd-kv--stale`, `emcd-kv__stale`.
+**Состояния данных (08.12, GOAL-7 Q2):** `state="no-data"` — «—» `text/tertiary` (ноль — «0», это значение); `state="stale"` — значение `text/secondary`, перед ним часы; давность пишется один раз в шапке блока, не в каждой строке. Сочетаются с любым `emphasis` и `leader` (матрица Figma полная — 24, ит. 2); высота короткой строки = Default; длинное значение переносится, высота растёт. Классы: `emcd-kv--no-data`, `emcd-kv--stale`, `emcd-kv__stale`.
 
 
 Q6 (08.12.2026): правила пагинации, прокрутки, формы, направления значений и композиции — `packages/README.md`, разделы Q6.
