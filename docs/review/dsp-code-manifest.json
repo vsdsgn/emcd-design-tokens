@@ -1,0 +1,6501 @@
+{
+ "_about": "Метаданные API production-библиотеки DSP (Vue): имена, свойства, умолчания, события, слоты, статусы, версии. Не исходный код. Снято только чтением с песочницы DSP (VPN) 2026-12-08 скриптом; адрес — в docs/private/LINKS.md.",
+ "snapshot": "2026-12-08",
+ "library": "ui-emcd-web",
+ "framework": "vue3",
+ "libraryVersion": "0.11.0",
+ "defaultCodeStatus": "draft",
+ "counts": {
+  "manifestComponents": 80,
+  "vueFiles": 82,
+  "exportedComponents": 79,
+  "specFiles": 97
+ },
+ "exports": [
+  "Accordion",
+  "ActionBar",
+  "Address",
+  "Avatar",
+  "AvatarGroup",
+  "Badge",
+  "BreadcrumbItem",
+  "Breadcrumbs",
+  "Button",
+  "Calendar",
+  "Card",
+  "ChartCrosshair",
+  "ChartMetric",
+  "ChartTooltip",
+  "Checkbox",
+  "Chip",
+  "CodeCell",
+  "CodeInput",
+  "DateCell",
+  "DateRangeField",
+  "DateRangePanel",
+  "Divider",
+  "DropdownPanel",
+  "EmptyState",
+  "FloatingButton",
+  "Icon",
+  "IconButton",
+  "Input",
+  "InputAmount",
+  "KeyValueRow",
+  "LegendItem",
+  "ListItem",
+  "Marker",
+  "Menu",
+  "MenuItem",
+  "Modal",
+  "Multiselect",
+  "MultiselectOption",
+  "NavItem",
+  "Notification",
+  "PageHeader",
+  "PageIndicator",
+  "PaginationItem",
+  "PasswordField",
+  "Progress",
+  "ProgressCircle",
+  "PromoCard",
+  "Radio",
+  "RadioCard",
+  "Scrollbar",
+  "SectionHeader",
+  "Segment",
+  "Segmented",
+  "Select",
+  "SelectionGroup",
+  "Sidebar",
+  "Skeleton",
+  "StatCard",
+  "Status",
+  "StatusSummary",
+  "Step",
+  "StepProgress",
+  "StepSymbol",
+  "StepTrail",
+  "Suggest",
+  "Tab",
+  "TabBarItem",
+  "TableCell",
+  "TableHeaderCell",
+  "TableRow",
+  "Tabs",
+  "Textarea",
+  "Toast",
+  "ToastRegion",
+  "Toggle",
+  "Tooltip",
+  "TooltipTour",
+  "TopBar",
+  "Transaction"
+ ],
+ "components": {
+  "button": {
+   "name": "Button",
+   "kind": "component",
+   "category": "Actions",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "3.1.0",
+   "figmaNodes": [
+    "218:16966"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Button",
+   "props": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "ButtonType",
+     "default": "'primary'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "ButtonTone",
+     "default": "'default'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "ButtonSize",
+     "default": "'m'"
+    },
+    {
+     "name": "loading",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "iconLeft",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "iconRight",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "badge",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "badgeIcon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "nativeType",
+     "required": false,
+     "type": "'button' | 'submit' | 'reset'",
+     "default": "'button'"
+    },
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "default",
+    "icon-left"
+   ],
+   "models": [],
+   "enums": {
+    "BUTTON_TYPES": [
+     "primary",
+     "secondary",
+     "tertiary",
+     "link"
+    ],
+    "BUTTON_TONES": [
+     "default",
+     "danger",
+     "accent"
+    ],
+    "BUTTON_SIZES": [
+     "xs",
+     "s",
+     "m",
+     "l",
+     "xl"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 17
+  },
+  "icon-button": {
+   "name": "Icon button",
+   "kind": "component",
+   "category": "Actions",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "3.1.0",
+   "figmaNodes": [
+    "301:4958"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "IconButton",
+   "props": [
+    {
+     "name": "icon",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "label",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "type",
+     "required": false,
+     "type": "IconButtonType",
+     "default": "'link'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "IconButtonTone",
+     "default": "'default'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "IconButtonSize",
+     "default": "'m'"
+    },
+    {
+     "name": "loading",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "nativeType",
+     "required": false,
+     "type": "'button' | 'submit' | 'reset'",
+     "default": "'button'"
+    },
+    {
+     "name": "tooltip",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "ICON_BUTTON_TYPES": [
+     "primary",
+     "secondary",
+     "tertiary",
+     "link"
+    ],
+    "ICON_BUTTON_TONES": [
+     "default",
+     "danger",
+     "accent"
+    ],
+    "ICON_BUTTON_SIZES": [
+     "xs",
+     "s",
+     "m",
+     "l"
+    ],
+    "ICON_BUTTON_LOADING_VALUES": [
+     "false",
+     "true"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 21
+  },
+  "checkbox": {
+   "name": "Checkbox",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.1.0",
+   "figmaNodes": [
+    "320:700"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Checkbox",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "indeterminate",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "badge",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "CheckboxTone",
+     "default": "'default'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "CheckboxSize",
+     "default": "'m'"
+    },
+    {
+     "name": "controlPosition",
+     "required": false,
+     "type": "CheckboxControlPosition",
+     "default": "'start'"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "update:indeterminate"
+   ],
+   "slots": [
+    "badge",
+    "default",
+    "description"
+   ],
+   "models": [],
+   "enums": {
+    "CHECKBOX_STATUSES": [
+     "off",
+     "on",
+     "indeterminate"
+    ],
+    "CHECKBOX_TONES": [
+     "default",
+     "danger"
+    ],
+    "CHECKBOX_SIZES": [
+     "s",
+     "m"
+    ],
+    "CHECKBOX_CONTROL_POSITIONS": [
+     "start",
+     "end"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 19
+  },
+  "radio": {
+   "name": "Radio",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.3",
+   "figmaNodes": [
+    "322:435"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Radio",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "unknown"
+    },
+    {
+     "name": "value",
+     "required": true,
+     "type": "unknown"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "badge",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "RadioTone",
+     "default": "'default'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "RadioSize",
+     "default": "'m'"
+    },
+    {
+     "name": "controlPosition",
+     "required": false,
+     "type": "RadioControlPosition",
+     "default": "'start'"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [
+    "badge",
+    "default",
+    "description"
+   ],
+   "models": [],
+   "enums": {
+    "RADIO_STATUSES": [
+     "off",
+     "on"
+    ],
+    "RADIO_TONES": [
+     "default",
+     "danger"
+    ],
+    "RADIO_SIZES": [
+     "s",
+     "m"
+    ],
+    "RADIO_CONTROL_POSITIONS": [
+     "start",
+     "end"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 15
+  },
+  "toggle": {
+   "name": "Toggle",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.1.0",
+   "figmaNodes": [
+    "323:227"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Toggle",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "badge",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "ToggleSize",
+     "default": "'m'"
+    },
+    {
+     "name": "controlPosition",
+     "required": false,
+     "type": "ToggleControlPosition",
+     "default": "'end'"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [
+    "badge",
+    "default",
+    "description"
+   ],
+   "models": [],
+   "enums": {
+    "TOGGLE_STATUSES": [
+     "off",
+     "on"
+    ],
+    "TOGGLE_SIZES": [
+     "s",
+     "m"
+    ],
+    "TOGGLE_CONTROL_POSITIONS": [
+     "end",
+     "start"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 14
+  },
+  "input": {
+   "name": "Input",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.4",
+   "figmaNodes": [
+    "393:14122"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Input",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "string | number | null"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "labelPosition",
+     "required": false,
+     "type": "InputLabelPosition",
+     "default": "'on-border'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "InputSize",
+     "default": "'m'"
+    },
+    {
+     "name": "helper",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "counter",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean | string",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "readonly",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "loading",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [
+    "leading"
+   ],
+   "models": [],
+   "enums": {
+    "INPUT_SIZES": [
+     "m",
+     "l"
+    ],
+    "INPUT_LABEL_POSITIONS": [
+     "on-border",
+     "above"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 20
+  },
+  "textarea": {
+   "name": "Textarea",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.3",
+   "figmaNodes": [
+    "168:1324"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Textarea",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "string | null"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "TextareaSize",
+     "default": "'m'"
+    },
+    {
+     "name": "rows",
+     "required": false,
+     "type": "number",
+     "default": "3"
+    },
+    {
+     "name": "helper",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "counter",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean | string",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "readonly",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "loading",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [
+    "leading"
+   ],
+   "models": [],
+   "enums": {
+    "TEXTAREA_SIZES": [
+     "m",
+     "l"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 14
+  },
+  "badge": {
+   "name": "Badge",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.2",
+   "figmaNodes": [
+    "44:255"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Badge",
+   "props": [
+    {
+     "name": "content",
+     "required": false,
+     "type": "BadgeContent",
+     "default": "'text'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "BadgeTone",
+     "default": "'neutral'"
+    },
+    {
+     "name": "appearance",
+     "required": false,
+     "type": "BadgeAppearance",
+     "default": "'subtle'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "BadgeSize",
+     "default": "'s'"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "BADGE_SIZES": [
+     "xs",
+     "s",
+     "m",
+     "l"
+    ],
+    "BADGE_TONES": [
+     "neutral",
+     "accent",
+     "success",
+     "warning",
+     "danger"
+    ],
+    "BADGE_APPEARANCES": [
+     "subtle",
+     "solid"
+    ],
+    "BADGE_CONTENTS": [
+     "text",
+     "number"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 12
+  },
+  "counter": {
+   "name": "Counter",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "deprecated",
+   "designStatus": "deprecated",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "43:16"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Counter",
+   "props": [
+    {
+     "name": "value",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "CounterTone",
+     "default": "'neutral'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "CounterSize",
+     "default": "'s'"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "COUNTER_SIZES": [
+     "s",
+     "m"
+    ],
+    "COUNTER_TONES": [
+     "neutral",
+     "accent",
+     "danger"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 4
+  },
+  "status": {
+   "name": "Status",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "47:401"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Status",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "showLabel",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "StatusTone",
+     "default": "'success'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "StatusSize",
+     "default": "'s'"
+    },
+    {
+     "name": "live",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "STATUS_SIZES": [
+     "s",
+     "m"
+    ],
+    "STATUS_TONES": [
+     "success",
+     "warning",
+     "danger",
+     "info",
+     "neutral"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 5
+  },
+  "chip": {
+   "name": "Chip",
+   "kind": "component",
+   "category": "Tabs & Selection",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.2.0",
+   "figmaNodes": [
+    "47:364"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Chip",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "ChipSize",
+     "default": "'s'"
+    },
+    {
+     "name": "meta",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "trailingIcon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "statusDot",
+     "required": false,
+     "type": "StatusTone"
+    },
+    {
+     "name": "remove",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "removeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "selection",
+     "required": false,
+     "type": "'multiple' | 'single' | 'none'",
+     "default": "'multiple'"
+    }
+   ],
+   "emits": [
+    "update:selected",
+    "click",
+    "remove"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "CHIP_SIZES": [
+     "s",
+     "m"
+    ],
+    "CHIP_SELECTED_VALUES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 15
+  },
+  "tab": {
+   "name": "Tab",
+   "kind": "component",
+   "category": "Tabs & Selection",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.2",
+   "figmaNodes": [
+    "45:155"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Tab",
+   "props": [
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "TabSize",
+     "default": "'l'"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "counter",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "statusDot",
+     "required": false,
+     "type": "StatusTone"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "TAB_SIZES": [
+     "m",
+     "l",
+     "page",
+     "s"
+    ],
+    "TAB_SELECTED_VALUES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 10
+  },
+  "segment": {
+   "name": "Segment",
+   "kind": "component",
+   "category": "Tabs & Selection",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.2",
+   "figmaNodes": [
+    "46:336"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Segment",
+   "props": [
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "SegmentTone",
+     "default": "'neutral'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "SegmentSize",
+     "default": "'m'"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "SEGMENT_SELECTED_VALUES": [
+     "off",
+     "on"
+    ],
+    "SEGMENT_TONES": [
+     "neutral",
+     "accent"
+    ],
+    "SEGMENT_SIZES": [
+     "s",
+     "m",
+     "l"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 6
+  },
+  "tab-bar-item": {
+   "name": "Tab bar item",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.2.0",
+   "figmaNodes": [
+    "65:105"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "TabBarItem",
+   "props": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "TabBarItemType",
+     "default": "'item'"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "badgeDot",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "badgeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "default",
+    "icon"
+   ],
+   "models": [],
+   "enums": {
+    "TAB_BAR_ITEM_SELECTED_VALUES": [
+     "off",
+     "on"
+    ],
+    "TAB_BAR_ITEM_TYPES": [
+     "item",
+     "action"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 10
+  },
+  "breadcrumb-item": {
+   "name": "Breadcrumb item",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "168:10635"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "BreadcrumbItem",
+   "props": [
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "current",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 5
+  },
+  "code-cell": {
+   "name": "CodeCell",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "111:1272"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "CodeCell",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "string",
+     "default": "''"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "CodeCellSize",
+     "default": "'l'"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "success",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "CODE_CELL_SIZES": [
+     "m",
+     "l"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 10
+  },
+  "date-cell": {
+   "name": "DateCell",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "169:1370"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "DateCell",
+   "props": [
+    {
+     "name": "day",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "today",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "range",
+     "required": false,
+     "type": "DateCellRange"
+    },
+    {
+     "name": "outside",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "preview",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "selectedLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 9
+  },
+  "segmented": {
+   "name": "Segmented",
+   "kind": "component",
+   "category": "Tabs & Selection",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "46:549"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Segmented",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "SegmentedValue"
+    },
+    {
+     "name": "options",
+     "required": true,
+     "type": "SegmentedOption[]"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "SegmentedSize",
+     "default": "'m'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "SegmentTone",
+     "default": "'neutral'"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "SEGMENTED_SIZES": [
+     "s",
+     "m",
+     "l"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 11
+  },
+  "menu-item": {
+   "name": "MenuItem",
+   "kind": "component",
+   "category": "Lists & Menus",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "407:1987"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "MenuItem",
+   "props": [
+    {
+     "name": "size",
+     "required": false,
+     "type": "MenuItemSize",
+     "default": "'m'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "MenuItemTone",
+     "default": "'default'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "hint",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "showSelection",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "checked",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "click",
+    "update:checked",
+    "update:selected"
+   ],
+   "slots": [
+    "default",
+    "description",
+    "leading",
+    "trailing"
+   ],
+   "models": [],
+   "enums": {
+    "MENU_ITEM_SIZES": [
+     "m",
+     "l"
+    ],
+    "MENU_ITEM_TONES": [
+     "default",
+     "danger"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 11
+  },
+  "multiselect-option": {
+   "name": "MultiselectOption",
+   "kind": "component",
+   "category": "Lists & Menus",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.4",
+   "figmaNodes": [
+    "170:1565"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "MultiselectOption",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:selected"
+   ],
+   "slots": [
+    "default",
+    "description",
+    "leading"
+   ],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 7
+  },
+  "progress": {
+   "name": "Progress",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "56:376"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Progress",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "showLabel",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "progress",
+     "required": false,
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "ProgressSize",
+     "default": "'s'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "ProgressTone",
+     "default": "'accent'"
+    },
+    {
+     "name": "mode",
+     "required": false,
+     "type": "ProgressMode",
+     "default": "'determinate'"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "label",
+    "value"
+   ],
+   "models": [],
+   "enums": {
+    "PROGRESS_SIZES": [
+     "s",
+     "m"
+    ],
+    "PROGRESS_TONES": [
+     "accent",
+     "success",
+     "warning",
+     "danger"
+    ],
+    "PROGRESS_MODES": [
+     "determinate",
+     "indeterminate"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 5
+  },
+  "progress-circle": {
+   "name": "Progress circle",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "56:388"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "ProgressCircle",
+   "props": [
+    {
+     "name": "mode",
+     "required": false,
+     "type": "ProgressCircleMode",
+     "default": "'determinate'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "ProgressCircleSize",
+     "default": "'m'"
+    },
+    {
+     "name": "progress",
+     "required": false,
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "value",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "duration",
+     "required": false,
+     "type": "number"
+    }
+   ],
+   "emits": [
+    "end"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "PROGRESS_CIRCLE_MODES": [
+     "determinate",
+     "indeterminate",
+     "timer"
+    ],
+    "PROGRESS_CIRCLE_SIZES": [
+     "xs",
+     "s",
+     "m",
+     "l",
+     "xl"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 9
+  },
+  "skeleton": {
+   "name": "Skeleton",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "34:14"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Skeleton",
+   "props": [
+    {
+     "name": "shape",
+     "required": false,
+     "type": "SkeletonShape",
+     "default": "'text'"
+    },
+    {
+     "name": "width",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "height",
+     "required": false,
+     "type": "number | string"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "SKELETON_SHAPES": [
+     "text",
+     "title",
+     "circle",
+     "rect"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 4
+  },
+  "marker": {
+   "name": "Marker",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "84:595"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Marker",
+   "props": [
+    {
+     "name": "shape",
+     "required": false,
+     "type": "MarkerShape",
+     "default": "'dot'"
+    },
+    {
+     "name": "color",
+     "required": false,
+     "type": "MarkerColor",
+     "default": "'series-1'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "MarkerSize"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "MARKER_SHAPES": [
+     "dot",
+     "line"
+    ],
+    "MARKER_COLORS": [
+     "series-1",
+     "series-2",
+     "series-3",
+     "series-4",
+     "series-5",
+     "series-6",
+     "series-7",
+     "series-8",
+     "success",
+     "warning",
+     "danger",
+     "info",
+     "neutral"
+    ],
+    "MARKER_SIZES": [
+     "s",
+     "m",
+     "l"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 5
+  },
+  "tooltip": {
+   "name": "Tooltip",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "317:33734"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Tooltip",
+   "props": [
+    {
+     "name": "text",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "placement",
+     "required": false,
+     "type": "TooltipPlacement",
+     "default": "'top'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "TooltipTone",
+     "default": "'neutral'"
+    },
+    {
+     "name": "arrow",
+     "required": false,
+     "type": "TooltipArrow",
+     "default": "'center'"
+    },
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "announce",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "describe",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:open"
+   ],
+   "slots": [
+    "default",
+    "content"
+   ],
+   "models": [],
+   "enums": {
+    "TOOLTIP_PLACEMENTS": [
+     "top",
+     "bottom",
+     "start",
+     "end"
+    ],
+    "TOOLTIP_TONES": [
+     "neutral",
+     "accent"
+    ],
+    "TOOLTIP_ARROWS": [
+     "center",
+     "start",
+     "end"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 20
+  },
+  "notification": {
+   "name": "Notification",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.1",
+   "figmaNodes": [
+    "179:620"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Notification",
+   "props": [
+    {
+     "name": "status",
+     "required": false,
+     "type": "NotificationStatus",
+     "default": "'unread'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "time",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "divider",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "action",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "close",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "closeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "unreadLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "click",
+    "action",
+    "close"
+   ],
+   "slots": [
+    "action",
+    "default",
+    "description",
+    "leading"
+   ],
+   "models": [],
+   "enums": {
+    "NOTIFICATION_STATUSES": [
+     "unread",
+     "read"
+    ],
+    "NOTIFICATION_ACTIONS": [
+     "action",
+     "close",
+     "none",
+     "both"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 15
+  },
+  "step-symbol": {
+   "name": "StepSymbol",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "108:1416"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "StepSymbol",
+   "props": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "StepSymbolType",
+     "default": "'numbered'"
+    },
+    {
+     "name": "state",
+     "required": false,
+     "type": "StepSymbolState",
+     "default": "'default'"
+    },
+    {
+     "name": "number",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string",
+     "default": "'star'"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "STEP_SYMBOL_TYPES": [
+     "numbered",
+     "icon",
+     "bullet"
+    ],
+    "STEP_SYMBOL_STATES": [
+     "default",
+     "current",
+     "success"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 7
+  },
+  "step-trail": {
+   "name": "StepTrail",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.0",
+   "figmaNodes": [
+    "108:1429"
+   ],
+   "lastChange": "2026-11-27",
+   "export": "StepTrail",
+   "props": [
+    {
+     "name": "state",
+     "required": false,
+     "type": "StepTrailState",
+     "default": "'default'"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "STEP_TRAIL_STATES": [
+     "default",
+     "current",
+     "success"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 2
+  },
+  "step-progress": {
+   "name": "StepProgress",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "149:1939"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "StepProgress",
+   "props": [
+    {
+     "name": "count",
+     "required": false,
+     "type": "number",
+     "default": "3"
+    },
+    {
+     "name": "step",
+     "required": false,
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "valueText",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 8
+  },
+  "avatar": {
+   "name": "Avatar",
+   "kind": "component",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "108:1270"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Avatar",
+   "props": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "AvatarType",
+     "default": "'text'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "AvatarSize",
+     "default": "'xs'"
+    },
+    {
+     "name": "initials",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string",
+     "default": "'user'"
+    },
+    {
+     "name": "src",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "networkSrc",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "status",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "statusLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "coin",
+    "network"
+   ],
+   "models": [],
+   "enums": {
+    "AVATAR_SIZES": [
+     "2xs",
+     "xs",
+     "s",
+     "m",
+     "l",
+     "xl"
+    ],
+    "AVATAR_TYPES": [
+     "text",
+     "icon",
+     "image",
+     "coin"
+    ],
+    "AVATAR_NETWORKS": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 12
+  },
+  "table-cell": {
+   "name": "TableCell",
+   "kind": "component",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "92:592"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "TableCell",
+   "props": [
+    {
+     "name": "primary",
+     "required": false,
+     "type": "string | number"
+    },
+    {
+     "name": "secondary",
+     "required": false,
+     "type": "string | number"
+    },
+    {
+     "name": "align",
+     "required": false,
+     "type": "TableCellAlign",
+     "default": "'start'"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "TABLE_CELL_ALIGNS": [
+     "start",
+     "end"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 11
+  },
+  "chart-crosshair": {
+   "name": "ChartCrosshair",
+   "kind": "component",
+   "category": "Charts",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "101:981"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "ChartCrosshair",
+   "props": [
+    {
+     "name": "target",
+     "required": false,
+     "type": "ChartCrosshairTarget",
+     "default": "'line'"
+    },
+    {
+     "name": "x",
+     "required": true,
+     "type": "number"
+    },
+    {
+     "name": "y",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "series",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "bandWidth",
+     "required": false,
+     "type": "number"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "CHART_CROSSHAIR_TARGETS": [
+     "line",
+     "bar"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 7
+  },
+  "divider": {
+   "name": "Divider",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "107:1275"
+   ],
+   "lastChange": "2026-11-30",
+   "export": "Divider",
+   "props": [
+    {
+     "name": "orientation",
+     "required": false,
+     "type": "DividerOrientation",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "appearance",
+     "required": false,
+     "type": "DividerAppearance",
+     "default": "'solid'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "decorative",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "DIVIDER_ORIENTATIONS": [
+     "horizontal",
+     "vertical"
+    ],
+    "DIVIDER_LABELS": [
+     "off",
+     "on"
+    ],
+    "DIVIDER_APPEARANCES": [
+     "solid",
+     "dotted"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 5
+  },
+  "card": {
+   "name": "Card",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "664:73999"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Card",
+   "props": [
+    {
+     "name": "level",
+     "required": false,
+     "type": "CardLevel | 0 | 1 | 2 | 3",
+     "default": "'1'"
+    },
+    {
+     "name": "radius",
+     "required": false,
+     "type": "CardRadius",
+     "default": "'container'"
+    },
+    {
+     "name": "padding",
+     "required": false,
+     "type": "CardPadding",
+     "default": "'s'"
+    },
+    {
+     "name": "border",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "ambientLight",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "as",
+     "required": false,
+     "type": "string",
+     "default": "'div'"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "CARD_LEVELS": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "CARD_RADIUSES": [
+     "container",
+     "surface",
+     "inner"
+    ],
+    "CARD_PADDINGS": [
+     "s",
+     "m",
+     "l"
+    ],
+    "CARD_BORDERS": [
+     "on",
+     "off"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 7
+  },
+  "section-header": {
+   "name": "SectionHeader",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "2342:1351"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "SectionHeader",
+   "props": [
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "caption",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "SectionHeaderSize",
+     "default": "'m'"
+    },
+    {
+     "name": "level",
+     "required": false,
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": "3"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default",
+    "caption",
+    "trailing"
+   ],
+   "models": [],
+   "enums": {
+    "SECTION_HEADER_SIZES": [
+     "s",
+     "m",
+     "l"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 7
+  },
+  "accordion": {
+   "name": "Accordion",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "107:1266"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Accordion",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "AccordionSize",
+     "default": "'l'"
+    },
+    {
+     "name": "divider",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "level",
+     "required": false,
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": "3"
+    }
+   ],
+   "emits": [
+    "update:open"
+   ],
+   "slots": [
+    "default",
+    "label"
+   ],
+   "models": [],
+   "enums": {
+    "ACCORDION_SIZES": [
+     "m",
+     "l"
+    ],
+    "ACCORDION_OPEN_VALUES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 11
+  },
+  "breadcrumbs": {
+   "name": "Breadcrumbs",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "168:10672"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Breadcrumbs",
+   "props": [
+    {
+     "name": "items",
+     "required": true,
+     "type": "BreadcrumbsItem[]"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "moreLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "navigate"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 17
+  },
+  "nav-item": {
+   "name": "NavItem",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "65:82"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "NavItem",
+   "props": [
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "collapsed",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "counter",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "badge",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "badge",
+    "default",
+    "icon"
+   ],
+   "models": [],
+   "enums": {
+    "NAV_ITEM_COLLAPSED_VALUES": [
+     "off",
+     "on"
+    ],
+    "NAV_ITEM_SELECTED_VALUES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 9
+  },
+  "page-indicator": {
+   "name": "PageIndicator",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "149:1764"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "PageIndicator",
+   "props": [
+    {
+     "name": "count",
+     "required": false,
+     "type": "number",
+     "default": "2"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "interactive",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "itemLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:selected"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 10
+  },
+  "pagination-item": {
+   "name": "PaginationItem",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "148:1633"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "PaginationItem",
+   "props": [
+    {
+     "name": "page",
+     "required": true,
+     "type": "number | string"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "PaginationItemSize",
+     "default": "'m'"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "PAGINATION_ITEM_SIZES": [
+     "s",
+     "m"
+    ],
+    "PAGINATION_ITEM_SELECTED_VALUES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 9
+  },
+  "scrollbar": {
+   "name": "Scrollbar",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "149:1690"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Scrollbar",
+   "props": [
+    {
+     "name": "orientation",
+     "required": false,
+     "type": "ScrollbarOrientation",
+     "default": "'vertical'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "SCROLLBAR_ORIENTATIONS": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 12
+  },
+  "floating-button": {
+   "name": "Floating button",
+   "kind": "component",
+   "category": "Actions",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "179:1295"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "FloatingButton",
+   "props": [
+    {
+     "name": "label",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "layout",
+     "required": false,
+     "type": "FloatingButtonLayout",
+     "default": "'icon'"
+    },
+    {
+     "name": "type",
+     "required": false,
+     "type": "FloatingButtonType",
+     "default": "'primary'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "FloatingButtonSize",
+     "default": "'l'"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string",
+     "default": "'plus'"
+    },
+    {
+     "name": "loading",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "nativeType",
+     "required": false,
+     "type": "'button' | 'submit' | 'reset'",
+     "default": "'button'"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "FLOATING_BUTTON_LAYOUTS": [
+     "icon",
+     "extended"
+    ],
+    "FLOATING_BUTTON_LOADING_VALUES": [
+     "false",
+     "true"
+    ],
+    "FLOATING_BUTTON_SIZES": [
+     "m",
+     "l"
+    ],
+    "FLOATING_BUTTON_TYPES": [
+     "primary",
+     "secondary"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 8
+  },
+  "password-field": {
+   "name": "Password field",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "178:1850"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "PasswordField",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "string | null"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "helper",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean | string",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "requirements",
+     "required": false,
+     "type": "PasswordRequirement[]"
+    },
+    {
+     "name": "visible",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "toggleLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "metLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "unmetLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "id",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "update:visible"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 12
+  },
+  "code-input": {
+   "name": "Code input",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "111:1379"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "CodeInput",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "string",
+     "default": "undefined"
+    },
+    {
+     "name": "length",
+     "required": false,
+     "type": "CodeInputLength | 4 | 6",
+     "default": "'4'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "CodeCellSize"
+    },
+    {
+     "name": "message",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "success",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "cellLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "clearOnError",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "complete"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "CODE_INPUT_LENGTHS": [
+     "4",
+     "6"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 19
+  },
+  "radio-card": {
+   "name": "Radio card",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "1597:106"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "RadioCard",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "unknown"
+    },
+    {
+     "name": "value",
+     "required": true,
+     "type": "unknown"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "details",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "showDetails",
+     "required": false,
+     "type": "boolean | 'selected'",
+     "default": "'selected'"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [
+    "default",
+    "details"
+   ],
+   "models": [],
+   "enums": {
+    "RADIO_CARD_STATUSES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 14
+  },
+  "selection-group": {
+   "name": "Selection group",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "631:1256"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "SelectionGroup",
+   "props": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "SelectionGroupType",
+     "default": "'checkbox'"
+    },
+    {
+     "name": "direction",
+     "required": false,
+     "type": "SelectionGroupDirection",
+     "default": "'vertical'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "SelectionGroupSize",
+     "default": "'s'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "helper",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean | string",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "options",
+     "required": false,
+     "type": "SelectionGroupOption[]",
+     "default": "() => []"
+    },
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "unknown"
+    },
+    {
+     "name": "name",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "controlPosition",
+     "required": false,
+     "type": "'start' | 'end'"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [
+    "default",
+    "helper",
+    "label"
+   ],
+   "models": [],
+   "enums": {
+    "SELECTION_GROUP_TYPES": [
+     "checkbox",
+     "radio",
+     "toggle"
+    ],
+    "SELECTION_GROUP_DIRECTIONS": [
+     "vertical",
+     "horizontal"
+    ],
+    "SELECTION_GROUP_SIZES": [
+     "s",
+     "m"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 13
+  },
+  "tabs": {
+   "name": "Tabs",
+   "kind": "component",
+   "category": "Tabs & Selection",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "45:250"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Tabs",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "TabsValue"
+    },
+    {
+     "name": "items",
+     "required": true,
+     "type": "TabsItem[]"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "TabsSize",
+     "default": "'l'"
+    },
+    {
+     "name": "fill",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "activation",
+     "required": false,
+     "type": "'manual' | 'automatic'",
+     "default": "'manual'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "labelledby",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "TABS_SIZES": [
+     "m",
+     "l",
+     "page",
+     "s"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 14
+  },
+  "toast": {
+   "name": "Toast",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "1576:2"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Toast",
+   "props": [
+    {
+     "name": "layout",
+     "required": false,
+     "type": "ToastLayout",
+     "default": "'card'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "ToastTone",
+     "default": "'info'"
+    },
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "actions",
+     "required": false,
+     "type": "readonly ToastAction[]"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "close",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "timer",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "safeArea",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "closeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "duration",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "paused",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "announce",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "emits": [
+    "close",
+    "action"
+   ],
+   "slots": [
+    "actions",
+    "default",
+    "title"
+   ],
+   "models": [],
+   "enums": {
+    "TOAST_LAYOUTS": [
+     "card",
+     "informer",
+     "snack"
+    ],
+    "TOAST_TONES": [
+     "info",
+     "success",
+     "warning",
+     "danger",
+     "neutral"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 18
+  },
+  "tooltip-tour": {
+   "name": "Tooltip tour",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "1662:1318"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "TooltipTour",
+   "props": [
+    {
+     "name": "placement",
+     "required": false,
+     "type": "TooltipTourPlacement",
+     "default": "'top'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "TooltipTourTone",
+     "default": "'neutral'"
+    },
+    {
+     "name": "step",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "showSkip",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "anchor",
+     "required": false,
+     "type": "HTMLElement | string | null",
+     "default": "null"
+    },
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "last",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "backdrop",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "skipLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "nextLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "doneLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "next",
+    "prev",
+    "skip",
+    "done",
+    "update:open"
+   ],
+   "slots": [
+    "default",
+    "step",
+    "title"
+   ],
+   "models": [],
+   "enums": {
+    "TOOLTIP_TOUR_PLACEMENTS": [
+     "top",
+     "bottom"
+    ],
+    "TOOLTIP_TOUR_TONES": [
+     "neutral",
+     "accent"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 18
+  },
+  "suggest": {
+   "name": "Suggest",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "1577:3185"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Suggest",
+   "props": [
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "leading",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "primaryAction",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "secondaryAction",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "close",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "closeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "layout",
+     "required": false,
+     "type": "SuggestLayout",
+     "default": "'card'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "SuggestTone",
+     "default": "'neutral'"
+    }
+   ],
+   "emits": [
+    "primary",
+    "secondary",
+    "close"
+   ],
+   "slots": [
+    "default",
+    "title",
+    "leading"
+   ],
+   "models": [],
+   "enums": {
+    "SUGGEST_LAYOUTS": [
+     "card",
+     "strip"
+    ],
+    "SUGGEST_TONES": [
+     "neutral",
+     "accent",
+     "success",
+     "warning",
+     "danger"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 11
+  },
+  "step": {
+   "name": "Step",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "108:1450"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Step",
+   "props": [
+    {
+     "name": "state",
+     "required": false,
+     "type": "StepState",
+     "default": "'default'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "symbolType",
+     "required": false,
+     "type": "StepSymbolType",
+     "default": "'numbered'"
+    },
+    {
+     "name": "number",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "as",
+     "required": false,
+     "type": "string",
+     "default": "'li'"
+    },
+    {
+     "name": "upcomingLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "doneLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default",
+    "description"
+   ],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 4
+  },
+  "stat-card": {
+   "name": "Stat card",
+   "kind": "component",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "60:57"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "StatCard",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "required": false,
+     "type": "string | number"
+    },
+    {
+     "name": "unit",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "info",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "infoLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "delta",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "deltaTone",
+     "required": false,
+     "type": "StatCardDeltaTone",
+     "default": "'neutral'"
+    },
+    {
+     "name": "deltaCaption",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "deltaLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "ambientLight",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "link",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "StatCardTone",
+     "default": "'neutral'"
+    },
+    {
+     "name": "align",
+     "required": false,
+     "type": "StatCardAlign",
+     "default": "'start'"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "link"
+   ],
+   "slots": [
+    "default",
+    "label",
+    "footer"
+   ],
+   "models": [],
+   "enums": {
+    "STAT_CARD_TONES": [
+     "neutral",
+     "danger",
+     "warning",
+     "success"
+    ],
+    "STAT_CARD_ALIGNS": [
+     "start",
+     "center"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 18
+  },
+  "key-value-row": {
+   "name": "Key-value row",
+   "kind": "component",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "199:227"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "KeyValueRow",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "required": false,
+     "type": "string | number"
+    },
+    {
+     "name": "emphasis",
+     "required": false,
+     "type": "KeyValueRowEmphasis",
+     "default": "'default'"
+    },
+    {
+     "name": "leader",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default",
+    "label"
+   ],
+   "models": [],
+   "enums": {
+    "KEY_VALUE_ROW_EMPHASES": [
+     "default",
+     "total",
+     "muted"
+    ],
+    "KEY_VALUE_ROW_LEADERS": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 10
+  },
+  "address": {
+   "name": "Address",
+   "kind": "component",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "171:126"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Address",
+   "props": [
+    {
+     "name": "address",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "format",
+     "required": false,
+     "type": "AddressFormat",
+     "default": "'short'"
+    },
+    {
+     "name": "qr",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "copyLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "qrLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "copiedText",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "copy",
+    "copy-error",
+    "qr"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "ADDRESS_FORMATS": [
+     "short",
+     "full"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 15
+  },
+  "avatar-group": {
+   "name": "Avatar group",
+   "kind": "component",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "108:1379"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "AvatarGroup",
+   "props": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "AvatarGroupType",
+     "default": "'person'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "AvatarGroupSize",
+     "default": "'xs'"
+    },
+    {
+     "name": "items",
+     "required": true,
+     "type": "AvatarGroupItem[]"
+    },
+    {
+     "name": "total",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "max",
+     "required": false,
+     "type": "number",
+     "default": "5"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "moreLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "moreButton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "more"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "AVATAR_GROUP_TYPES": [
+     "person",
+     "coin"
+    ],
+    "AVATAR_GROUP_SIZES": [
+     "xs",
+     "s",
+     "m",
+     "l"
+    ],
+    "AVATAR_GROUP_COUNTS": [
+     "2",
+     "3",
+     "4"
+    ],
+    "AVATAR_GROUP_MORE_VALUES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 8
+  },
+  "table-header-cell": {
+   "name": "Table header cell",
+   "kind": "component",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.2",
+   "figmaNodes": [
+    "62:67"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "TableHeaderCell",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "align",
+     "required": false,
+     "type": "TableHeaderCellAlign",
+     "default": "'start'"
+    },
+    {
+     "name": "sort",
+     "required": false,
+     "type": "TableHeaderCellSort",
+     "default": "'none'"
+    },
+    {
+     "name": "sortable",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "selectAll",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "checked",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "indeterminate",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "selectAllLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "info",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "infoLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:sort",
+    "update:checked",
+    "update:indeterminate"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "TABLE_HEADER_CELL_ALIGNS": [
+     "start",
+     "end"
+    ],
+    "TABLE_HEADER_CELL_SORTS": [
+     "none",
+     "ascending",
+     "descending"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 9
+  },
+  "table-row": {
+   "name": "TableRow",
+   "kind": "component",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "63:291"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "TableRow",
+   "props": [
+    {
+     "name": "density",
+     "required": false,
+     "type": "TableRowDensity",
+     "default": "'compact'"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "interactive",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "TABLE_ROW_DENSITIES": [
+     "compact",
+     "regular"
+    ],
+    "TABLE_ROW_SELECTED_VALUES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 8
+  },
+  "chart-metric": {
+   "name": "ChartMetric",
+   "kind": "component",
+   "category": "Charts",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "101:1011"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "ChartMetric",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "unit",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "icon",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "ChartMetricTone",
+     "default": "'default'"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default",
+    "label"
+   ],
+   "models": [],
+   "enums": {
+    "CHART_METRIC_TONES": [
+     "default",
+     "danger",
+     "warning",
+     "success"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 13
+  },
+  "chart-tooltip": {
+   "name": "ChartTooltip",
+   "kind": "component",
+   "category": "Charts",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "101:974"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "ChartTooltip",
+   "props": [
+    {
+     "name": "rows",
+     "required": false,
+     "type": "ChartTooltipRow[]",
+     "default": "() => []"
+    },
+    {
+     "name": "date",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "time",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "moreLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "moreAriaLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "CHART_TOOLTIP_ROWS": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 14
+  },
+  "legend-item": {
+   "name": "LegendItem",
+   "kind": "component",
+   "category": "Charts",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "84:613"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "LegendItem",
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "required": false,
+     "type": "number | string"
+    },
+    {
+     "name": "series",
+     "required": false,
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "shape",
+     "required": false,
+     "type": "MarkerShape",
+     "default": "'dot'"
+    },
+    {
+     "name": "selected",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "highlighted",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "interactive",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "update:selected"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "LEGEND_ITEM_SELECTED_VALUES": [
+     "off",
+     "on"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 11
+  },
+  "pagination": {
+   "name": "Pagination",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "148:10702"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Pagination",
+   "props": [
+    {
+     "name": "page",
+     "required": false,
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "pageCount",
+     "required": true,
+     "type": "number"
+    },
+    {
+     "name": "type",
+     "required": false,
+     "type": "PaginationType",
+     "default": "'pages'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "PaginationSize",
+     "default": "'s'"
+    },
+    {
+     "name": "itemCount",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "pageSize",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "previousLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "nextLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "rangeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "positionLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "pageLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:page"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "PAGINATION_TYPES": [
+     "pages",
+     "compact"
+    ],
+    "PAGINATION_SIZES": [
+     "s",
+     "m"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 14
+  },
+  "promo-card": {
+   "name": "Promo card",
+   "kind": "component",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "1662:1174"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "PromoCard",
+   "props": [
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "action",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "image",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "badge",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "showClose",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "closeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "PromoCardSize",
+     "default": "'s'"
+    },
+    {
+     "name": "tone",
+     "required": false,
+     "type": "PromoCardTone",
+     "default": "'neutral'"
+    },
+    {
+     "name": "align",
+     "required": false,
+     "type": "PromoCardAlign",
+     "default": "'start'"
+    }
+   ],
+   "emits": [
+    "action",
+    "close"
+   ],
+   "slots": [
+    "default",
+    "title",
+    "media"
+   ],
+   "models": [],
+   "enums": {
+    "PROMO_CARD_SIZES": [
+     "s",
+     "m",
+     "l"
+    ],
+    "PROMO_CARD_TONES": [
+     "neutral",
+     "accent"
+    ],
+    "PROMO_CARD_ALIGNS": [
+     "start",
+     "center"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 11
+  },
+  "select": {
+   "name": "Select",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "51:1753"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Select",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "unknown"
+    },
+    {
+     "name": "options",
+     "required": false,
+     "type": "SelectOption[]",
+     "default": "() => []"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "labelPosition",
+     "required": false,
+     "type": "SelectLabelPosition",
+     "default": "'above'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "SelectSize",
+     "default": "'m'"
+    },
+    {
+     "name": "placeholder",
+     "required": false,
+     "type": "string",
+     "default": "''"
+    },
+    {
+     "name": "helper",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean | string",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "loading",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "id",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "update:open"
+   ],
+   "slots": [
+    "leading"
+   ],
+   "models": [],
+   "enums": {
+    "SELECT_SIZES": [
+     "m",
+     "l"
+    ],
+    "SELECT_LABEL_POSITIONS": [
+     "above",
+     "on-border"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 16
+  },
+  "multiselect": {
+   "name": "Multiselect",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "1516:1052"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Multiselect",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "unknown[]",
+     "default": "undefined"
+    },
+    {
+     "name": "options",
+     "required": false,
+     "type": "MultiselectItem[]",
+     "default": "() => []"
+    },
+    {
+     "name": "display",
+     "required": false,
+     "type": "MultiselectDisplay",
+     "default": "'count'"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "MultiselectSize",
+     "default": "'m'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "labelPosition",
+     "required": false,
+     "type": "MultiselectLabelPosition",
+     "default": "'above'"
+    },
+    {
+     "name": "placeholder",
+     "required": false,
+     "type": "string",
+     "default": "''"
+    },
+    {
+     "name": "helper",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean | string",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "countLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "removeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "moreLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "id",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "update:open"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "MULTISELECT_SIZES": [
+     "m",
+     "l"
+    ],
+    "MULTISELECT_LABEL_POSITIONS": [
+     "above",
+     "on-border"
+    ],
+    "MULTISELECT_DISPLAYS": [
+     "count",
+     "chips"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 17
+  },
+  "date-range-field": {
+   "name": "Date range field",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.1",
+   "figmaNodes": [
+    "1611:115"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "DateRangeField",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "DateRange | null",
+     "default": "undefined"
+    },
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "helper",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean | string",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "readonly",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "loading",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "min",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "max",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "isDateDisabled",
+     "required": false,
+     "type": "(date: IsoDate) => boolean"
+    },
+    {
+     "name": "locale",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "weekStart",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "today",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "presets",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "presetOptions",
+     "required": false,
+     "type": "DatePreset[]",
+     "default": "undefined"
+    },
+    {
+     "name": "showReset",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "startLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "endLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "calendarLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "invalidText",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "id",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "update:open"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 27
+  },
+  "calendar": {
+   "name": "Calendar",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "169:1713"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Calendar",
+   "props": [
+    {
+     "name": "mode",
+     "required": false,
+     "type": "CalendarMode",
+     "default": "'single'"
+    },
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "IsoDate | DateRange | null",
+     "default": "undefined"
+    },
+    {
+     "name": "month",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "min",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "max",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "isDateDisabled",
+     "required": false,
+     "type": "(date: IsoDate) => boolean"
+    },
+    {
+     "name": "locale",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "weekStart",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "today",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "previousLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "nextLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "selectedLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "update:month"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "CALENDAR_MODES": [
+     "single",
+     "range"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 23
+  },
+  "date-range-panel": {
+   "name": "Date range panel",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "1663:8388"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "DateRangePanel",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "DateRange | null",
+     "default": "null"
+    },
+    {
+     "name": "presets",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "presetOptions",
+     "required": false,
+     "type": "DatePreset[]",
+     "default": "() => DEFAULT_DATE_PRESETS"
+    },
+    {
+     "name": "showReset",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "applyOnSelect",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "min",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "max",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "isDateDisabled",
+     "required": false,
+     "type": "(date: IsoDate) => boolean"
+    },
+    {
+     "name": "locale",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "weekStart",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "today",
+     "required": false,
+     "type": "IsoDate"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "presetsLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "resetLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "applyLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "apply",
+    "reset"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "DATE_RANGE_PANEL_PRESETS": [
+     "on",
+     "off"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 14
+  },
+  "menu": {
+   "name": "Menu",
+   "kind": "component",
+   "category": "Lists & Menus",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "51:195"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Menu",
+   "props": [
+    {
+     "name": "items",
+     "required": false,
+     "type": "MenuEntry[]"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "MenuSize",
+     "default": "'m'"
+    },
+    {
+     "name": "search",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "searchLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "emptyText",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "query",
+     "required": false,
+     "type": "string",
+     "default": "undefined"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "anchor",
+     "required": false,
+     "type": "HTMLElement | null"
+    }
+   ],
+   "emits": [
+    "update:open",
+    "update:query",
+    "select"
+   ],
+   "slots": [
+    "trigger",
+    "default",
+    "empty"
+   ],
+   "models": [],
+   "enums": {
+    "MENU_SIZES": [
+     "m",
+     "l"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 22
+  },
+  "dropdown-panel": {
+   "name": "Dropdown panel",
+   "kind": "component",
+   "category": "Lists & Menus",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "1661:300"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "DropdownPanel",
+   "props": [
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "undefined"
+    },
+    {
+     "name": "options",
+     "required": false,
+     "type": "DropdownPanelOption[]",
+     "default": "() => []"
+    },
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "DropdownPanelValue[]",
+     "default": "() => []"
+    },
+    {
+     "name": "tabs",
+     "required": false,
+     "type": "TabsItem[]"
+    },
+    {
+     "name": "tab",
+     "required": false,
+     "type": "TabsValue"
+    },
+    {
+     "name": "search",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "query",
+     "required": false,
+     "type": "string",
+     "default": "undefined"
+    },
+    {
+     "name": "filter",
+     "required": false,
+     "type": "boolean | ((option: DropdownPanelOption, query: string) => boolean)",
+     "default": "true"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "searchLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "resetLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "emptyTitle",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "emptyHint",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "foundText",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:open",
+    "update:modelValue",
+    "update:tab",
+    "update:query",
+    "reset"
+   ],
+   "slots": [
+    "default",
+    "leading"
+   ],
+   "models": [],
+   "enums": {
+    "DROPDOWN_PANEL_CONTENTS": [
+     "list",
+     "empty"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 15
+  },
+  "modal": {
+   "name": "Modal",
+   "kind": "component",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "81:829"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Modal",
+   "props": [
+    {
+     "name": "open",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "ModalSize",
+     "default": "'md'"
+    },
+    {
+     "name": "header",
+     "required": false,
+     "type": "ModalHeader",
+     "default": "'title'"
+    },
+    {
+     "name": "footer",
+     "required": false,
+     "type": "ModalFooter",
+     "default": "'single'"
+    },
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "divider",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "showClose",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "closeLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "dismissible",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "initialFocus",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:open",
+    "close"
+   ],
+   "slots": [
+    "coin",
+    "default",
+    "description",
+    "footer",
+    "title"
+   ],
+   "models": [],
+   "enums": {
+    "MODAL_SIZES": [
+     "sm",
+     "md"
+    ],
+    "MODAL_HEADERS": [
+     "title",
+     "coin",
+     "empty"
+    ],
+    "MODAL_FOOTERS": [
+     "single",
+     "stacked",
+     "horizontal",
+     "none"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 27
+  },
+  "chart-plot": {
+   "name": "Chart plot",
+   "kind": "component",
+   "category": "Charts",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.0",
+   "figmaNodes": [
+    "97:921"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "ChartPlot",
+   "props": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "ChartPlotType",
+     "default": "'bars'"
+    },
+    {
+     "name": "series",
+     "required": false,
+     "type": "ChartPlotSeries[]",
+     "default": "() => []"
+    },
+    {
+     "name": "labels",
+     "required": false,
+     "type": "string[]",
+     "default": "() => []"
+    },
+    {
+     "name": "label",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "height",
+     "required": false,
+     "type": "number",
+     "default": "140"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "hidden",
+     "required": false,
+     "type": "number[]",
+     "default": "() => []"
+    },
+    {
+     "name": "emptyText",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "yDomain",
+     "required": false,
+     "type": "[number, number]"
+    },
+    {
+     "name": "formatValue",
+     "required": false,
+     "type": "(value: number, series: ChartPlotSeries) => string"
+    },
+    {
+     "name": "locale",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "keyboardHint",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "moreLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "moreAriaLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "select",
+    "active"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "CHART_PLOT_TYPES": [
+     "bars",
+     "line",
+     "area",
+     "line-bars",
+     "multi-line",
+     "dual-area",
+     "stacked-bars",
+     "range-bars"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 37
+  },
+  "page-header": {
+   "name": "Page header",
+   "kind": "widget",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.1",
+   "figmaNodes": [
+    "67:410"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "PageHeader",
+   "props": [
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "subtitle",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "breadcrumbs",
+     "required": false,
+     "type": "BreadcrumbsItem[]"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "PageHeaderSize",
+     "default": "'large'"
+    },
+    {
+     "name": "level",
+     "required": false,
+     "type": "1 | 2 | 3 | 4 | 5 | 6",
+     "default": "1"
+    }
+   ],
+   "emits": [
+    "navigate"
+   ],
+   "slots": [
+    "default",
+    "subtitle",
+    "breadcrumbs",
+    "actions",
+    "tabs"
+   ],
+   "models": [],
+   "enums": {
+    "PAGE_HEADER_SIZES": [
+     "large",
+     "compact"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 7
+  },
+  "sidebar": {
+   "name": "Sidebar",
+   "kind": "widget",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "66:370"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Sidebar",
+   "props": [
+    {
+     "name": "collapsed",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "layout",
+     "required": false,
+     "type": "SidebarLayout",
+     "default": "'sidebar'"
+    },
+    {
+     "name": "items",
+     "required": false,
+     "type": "SidebarItem[]"
+    },
+    {
+     "name": "footerItems",
+     "required": false,
+     "type": "SidebarItem[]"
+    },
+    {
+     "name": "account",
+     "required": false,
+     "type": "SidebarAccount"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "dialogLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "closeLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "navigate",
+    "account",
+    "close"
+   ],
+   "slots": [
+    "header",
+    "nav",
+    "promo",
+    "footer"
+   ],
+   "models": [],
+   "enums": {
+    "SIDEBAR_COLLAPSED_VALUES": [
+     "off",
+     "on"
+    ],
+    "SIDEBAR_LAYOUTS": [
+     "sidebar",
+     "fullscreen"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 20
+  },
+  "action-bar": {
+   "name": "Action bar",
+   "kind": "widget",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "2.0.1",
+   "figmaNodes": [
+    "2311:70"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "ActionBar",
+   "props": [
+    {
+     "name": "actions",
+     "required": false,
+     "type": "ActionBarAction[]"
+    },
+    {
+     "name": "badge",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "action"
+   ],
+   "slots": [
+    "default"
+   ],
+   "models": [],
+   "enums": {
+    "ACTION_BAR_ACTIONS": [
+     "1",
+     "2"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 9
+  },
+  "empty-state": {
+   "name": "Empty state",
+   "kind": "widget",
+   "category": "Feedback",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.3",
+   "figmaNodes": [
+    "55:426"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "EmptyState",
+   "props": [
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "text",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "size",
+     "required": false,
+     "type": "EmptyStateSize",
+     "default": "'l'"
+    },
+    {
+     "name": "layout",
+     "required": false,
+     "type": "EmptyStateLayout",
+     "default": "'vertical'"
+    },
+    {
+     "name": "dashed",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "level",
+     "required": false,
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": "2"
+    }
+   ],
+   "emits": [],
+   "slots": [
+    "default",
+    "text",
+    "illustration",
+    "actions"
+   ],
+   "models": [],
+   "enums": {
+    "EMPTY_STATE_SIZES": [
+     "s",
+     "m",
+     "l"
+    ],
+    "EMPTY_STATE_LAYOUTS": [
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 8
+  },
+  "status-summary": {
+   "name": "Status summary",
+   "kind": "widget",
+   "category": "Data display",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "2309:3299"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "StatusSummary",
+   "props": [
+    {
+     "name": "items",
+     "required": true,
+     "type": "StatusSummaryItem[]"
+    },
+    {
+     "name": "layout",
+     "required": false,
+     "type": "StatusSummaryLayout",
+     "default": "'column'"
+    },
+    {
+     "name": "showAllLink",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "allLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "allHref",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "select",
+    "all"
+   ],
+   "slots": [],
+   "models": [],
+   "enums": {
+    "STATUS_SUMMARY_LAYOUTS": [
+     "column",
+     "row"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 8
+  },
+  "list-item": {
+   "name": "List item",
+   "kind": "component",
+   "category": "Lists & Menus",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "82:891"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "ListItem",
+   "props": [
+    {
+     "name": "size",
+     "required": false,
+     "type": "ListItemSize",
+     "default": "'l'"
+    },
+    {
+     "name": "content",
+     "required": false,
+     "type": "ListItemContent",
+     "default": "'text-first'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "subvalue",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "amount",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "ticker",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "fiat",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "divider",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "interactive",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "default",
+    "description",
+    "leading",
+    "subvalue",
+    "trailing"
+   ],
+   "models": [],
+   "enums": {
+    "LIST_ITEM_SIZES": [
+     "s",
+     "m",
+     "l"
+    ],
+    "LIST_ITEM_CONTENTS": [
+     "text-first",
+     "description-first",
+     "big-value",
+     "description-only"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 16
+  },
+  "transaction": {
+   "name": "Transaction",
+   "kind": "component",
+   "category": "Lists & Menus",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "172:832"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "Transaction",
+   "props": [
+    {
+     "name": "type",
+     "required": false,
+     "type": "TransactionType",
+     "default": "'withdrawal'"
+    },
+    {
+     "name": "status",
+     "required": false,
+     "type": "TransactionStatus",
+     "default": "'completed'"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "amount",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "ticker",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "fiat",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "statusLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "showLeading",
+     "required": false,
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "divider",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "href",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "click"
+   ],
+   "slots": [
+    "default",
+    "description"
+   ],
+   "models": [],
+   "enums": {
+    "TRANSACTION_TYPES": [
+     "withdrawal",
+     "deposit",
+     "reward",
+     "exchange"
+    ],
+    "TRANSACTION_STATUSES": [
+     "completed",
+     "pending",
+     "failed"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 11
+  },
+  "input-amount": {
+   "name": "Input amount",
+   "kind": "component",
+   "category": "Inputs",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.1.0",
+   "figmaNodes": [
+    "106:1358"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "InputAmount",
+   "props": [
+    {
+     "name": "modelValue",
+     "required": false,
+     "type": "string | number | null"
+    },
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "info",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "balance",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "description",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "error",
+     "required": false,
+     "type": "boolean | string",
+     "default": "false"
+    },
+    {
+     "name": "currency",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "coinSrc",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "precision",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "disabled",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "skeleton",
+     "required": false,
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "maxLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "maxAriaLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "id",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "locale",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "update:modelValue",
+    "max",
+    "currency"
+   ],
+   "slots": [
+    "currency",
+    "coin"
+   ],
+   "models": [],
+   "enums": {},
+   "hasSpec": true,
+   "specCases": 36
+  },
+  "top-bar": {
+   "name": "Top bar",
+   "kind": "widget",
+   "category": "Shell & Layout",
+   "codeStatus": "draft",
+   "designStatus": "beta",
+   "version": "1.0.2",
+   "figmaNodes": [
+    "2312:35"
+   ],
+   "lastChange": "2026-12-01",
+   "export": "TopBar",
+   "props": [
+    {
+     "name": "platform",
+     "required": false,
+     "type": "TopBarPlatform",
+     "default": "'mobile-web'"
+    },
+    {
+     "name": "level",
+     "required": false,
+     "type": "TopBarLevel",
+     "default": "'root'"
+    },
+    {
+     "name": "account",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "balance",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "cents",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "coin",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "coinSrc",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "title",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "action",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "actionIcon",
+     "required": false,
+     "type": "string",
+     "default": "'question'"
+    },
+    {
+     "name": "menuLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "addLabel",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "backLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [
+    "account",
+    "balance",
+    "coin",
+    "menu",
+    "add",
+    "back",
+    "action"
+   ],
+   "slots": [
+    "logo",
+    "coin"
+   ],
+   "models": [],
+   "enums": {
+    "TOP_BAR_PLATFORMS": [
+     "mobile-web",
+     "app"
+    ],
+    "TOP_BAR_LEVELS": [
+     "root",
+     "inner"
+    ]
+   },
+   "hasSpec": true,
+   "specCases": 10
+  }
+ },
+ "subcomponentsNotInManifest": {
+  "Icon": {
+   "props": [
+    {
+     "name": "name",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {},
+   "hasSpec": false
+  },
+  "ToastRegion": {
+   "props": [
+    {
+     "name": "label",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "hotkey",
+     "required": false,
+     "type": "string",
+     "default": "'F8'"
+    },
+    {
+     "name": "closeLabel",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "emits": [],
+   "slots": [],
+   "models": [],
+   "enums": {},
+   "hasSpec": true
+  }
+ }
+}
