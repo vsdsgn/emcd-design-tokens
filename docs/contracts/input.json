@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "input",
  "name": "Input",
- "version": "4b3d63e19957",
- "revised": "2026-12-07",
+ "version": "2bfc50908aa6",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Input",
@@ -370,7 +370,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 (2026-11-13)",
   "variablesCheck": "0 у набора (2026-11-13; у `Input addon / Clear` — толщина глифа 1.5 числом; набор удалён 2026-11-15, очистка — Icon button Link S)",
   "auditParity": "0 (2026-11-13)",

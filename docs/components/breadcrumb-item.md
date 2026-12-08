@@ -1,4 +1,4 @@
-# Breadcrumb item — контракт (2026-12-07)
+# Breadcrumb item — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/breadcrumb-item.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -78,7 +78,7 @@
 - Props: `label`: string или слот; `current`: boolean; `disabled`: boolean.
 - Состояния (Default, Hover, Current, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `current`, `disabled` — props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — `raw text: label` — текст без текстового стиля.
 - `variables-check.plugin.js` — `maxWidth 200 @label` числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

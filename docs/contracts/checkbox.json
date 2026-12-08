@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "checkbox",
  "name": "Checkbox",
- "version": "967d5837c8fa",
- "revised": "2026-12-07",
+ "version": "126fcbe20087",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Checkbox",
@@ -326,7 +326,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "`maxWidth 436 @label` числом в базе — ждёт токена `size/*`",
   "auditParity": "0 (2026-11-13)",

@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "page-dot",
  "name": "_Page dot",
- "version": "55c7b4256a27",
- "revised": "2026-12-07",
+ "version": "21f7c959c41d",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "_Page dot",
@@ -207,7 +207,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

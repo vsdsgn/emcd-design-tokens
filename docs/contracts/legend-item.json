@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "legend-item",
  "name": "Legend item",
- "version": "c442498019d7",
- "revised": "2026-12-07",
+ "version": "b86e74fc1652",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Legend item",
@@ -441,7 +441,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (label 96)",
   "auditParity": "0 (2026-11-13)",

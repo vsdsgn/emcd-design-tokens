@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "breadcrumbs",
  "name": "Breadcrumbs",
- "version": "47b702ec4d9e",
- "revised": "2026-12-07",
+ "version": "43f2acd724bc",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Breadcrumbs",
@@ -266,7 +266,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

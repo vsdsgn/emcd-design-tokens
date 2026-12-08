@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "table-summary-bar",
  "name": "Table summary bar",
- "version": "332889a85b0a",
- "revised": "2026-12-07",
+ "version": "972accb07e68",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Table summary bar",
@@ -336,7 +336,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

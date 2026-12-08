@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "suggest",
  "name": "Suggest",
- "version": "d20ef167ea7f",
- "revised": "2026-12-07",
+ "version": "2e228854bad1",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Suggest",
@@ -538,7 +538,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не перезапускался после правок 13.11 (ряд кнопок скрывается с Primary action) и 14.11 (Accent — Button Primary)",
   "variablesCheck": "ширина корня 480 (Card) / 960 (Strip) числом",
   "auditParity": "0 (13.11, прогон по страницам компонентов)",

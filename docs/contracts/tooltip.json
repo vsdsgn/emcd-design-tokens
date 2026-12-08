@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "tooltip",
  "name": "Tooltip",
- "version": "f63fedd6561b",
- "revised": "2026-12-07",
+ "version": "b621ad76978c",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Tooltip",
@@ -341,7 +341,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 14.11 (Accent `text/on-accent`, обводка `border/default` на `overlay surface`) не перезапускался",
   "variablesCheck": "не перезапускался после привязки min / max к `size/tooltip/*` (13.11) и правок 14.11; по манифесту значений без переменной 0",
   "auditParity": "0 (13.11, прогон по страницам компонентов)",

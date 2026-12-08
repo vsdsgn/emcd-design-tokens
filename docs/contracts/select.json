@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "select",
  "name": "Select",
- "version": "78879aca3142",
- "revised": "2026-12-07",
+ "version": "94064a64ce66",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Select",
@@ -350,7 +350,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

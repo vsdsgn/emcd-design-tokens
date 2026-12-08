@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "date-cell",
  "name": "Date cell",
- "version": "c696a2519289",
- "revised": "2026-12-07",
+ "version": "62b72d73b0c4",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Date cell",
@@ -394,7 +394,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

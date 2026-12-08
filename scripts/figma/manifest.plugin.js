@@ -4,8 +4,9 @@
 // служебные слои (focus ring, hit area · web|app, safe margin / safe area), борда и её разделы.
 // Ответ use_figma ≤ 20 KB: вывод режется на куски, CHUNK = номер куска; первая строка «chunk i/N».
 // Каждый ответ сохранить как <батч>.<кусок>.txt (батч: A* атомы, M* молекулы, O* организмы), затем node scripts/manifest-build.mjs <папка>.
-const PAGES = ['320:11']; // id страниц (несколько маленьких можно вместе)
-const CHUNK = 0; const CHUNK_SIZE = 18500;
+// 08.12: ARGS = { pages, chunk } — запуск из текстового узла «manifest» на «⚑ Генератор · временный» (HOW-IT-WORKS, «Скрипт в текстовом узле»).
+const PAGES = (typeof ARGS !== 'undefined' && ARGS && ARGS.pages) || ['320:11']; // id страниц (несколько маленьких можно вместе)
+const CHUNK = (typeof ARGS !== 'undefined' && ARGS && ARGS.chunk != null) ? ARGS.chunk : 0; const CHUNK_SIZE = 18500;
 figma.skipInvisibleInstanceChildren = false;
 const cache = {}; const vn = async id => { if (!(id in cache)) { const v = await figma.variables.getVariableByIdAsync(id); cache[id] = v ? v.name : '?'; } return cache[id]; };
 const SHORT = { fills: 'f', strokes: 's', itemSpacing: 'gap', counterAxisSpacing: 'gap2', width: 'w', height: 'h', minWidth: 'minw', maxWidth: 'maxw', minHeight: 'minh', maxHeight: 'maxh', opacity: 'o' };

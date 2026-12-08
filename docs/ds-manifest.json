@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "source": "Figma Components, scripts/figma/manifest.plugin.js, manifest-bases.plugin.js (read-only)",
  "summary": {
   "pages": {
@@ -26,9 +26,9 @@
   },
   "variants": 1994,
   "incompleteMatrix": 29,
-  "propsNotBoundEverywhere": 24,
+  "propsNotBoundEverywhere": 23,
   "rawMinMax": 1,
-  "withRawValues": 105,
+  "withRawValues": 104,
   "withFocusRing": 25,
   "withHitArea": 21,
   "withSafeMargin": 22,
@@ -104,6 +104,11 @@
        "Disabled",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M",
+      "Open": "Off",
+      "State": "Default"
      },
      "variants": 20,
      "full": 20,
@@ -239,12 +244,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Open": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -302,6 +302,9 @@
        "1",
        "2"
       ]
+     },
+     "defaultVariant": {
+      "Actions": "1"
      },
      "variants": 2,
      "full": 2,
@@ -364,10 +367,7 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Actions": "1"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -428,6 +428,10 @@
        "Default",
        "Copied"
       ]
+     },
+     "defaultVariant": {
+      "Format": "Short",
+      "State": "Default"
      },
      "variants": 4,
      "full": 4,
@@ -509,11 +513,7 @@
        "w:control/height/sm"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Format": "Short",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -584,6 +584,13 @@
        "Success",
        "Danger"
       ]
+     },
+     "defaultVariant": {
+      "Size": "S",
+      "Sign": "None",
+      "Align": "Start",
+      "State": "Default",
+      "Tone": "Default"
      },
      "variants": 48,
      "full": 144,
@@ -705,14 +712,7 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "S",
-      "Sign": "None",
-      "Align": "Start",
-      "State": "Default",
-      "Tone": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -1166,6 +1166,13 @@
        "Number"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Neutral",
+      "Style": "Subtle",
+      "State": "Default",
+      "Content": "Text"
+     },
      "variants": 39,
      "full": 160,
      "props": [
@@ -1284,14 +1291,7 @@
        "lineHeight:type/label/sm/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Tone": "Neutral",
-      "Style": "Subtle",
-      "State": "Default",
-      "Content": "Text"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -1348,6 +1348,9 @@
        "Pressed",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 5,
      "full": 5,
@@ -1427,10 +1430,7 @@
        "sw:control/safe-margin"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -1487,6 +1487,9 @@
        "Collapsed"
       ]
      },
+     "defaultVariant": {
+      "Items": "2"
+     },
      "variants": 4,
      "full": 4,
      "props": [],
@@ -1519,10 +1522,7 @@
        "lineHeight:type/body/md/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Items": "2"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -1888,12 +1888,12 @@
        "w:space/2"
       ],
       "label": [
-       "f:action/primary/default",
        "f:text/accent",
        "f:text/accent-hover",
        "f:text/accent-pressed",
        "f:text/danger",
        "f:text/disabled",
+       "f:text/link",
        "f:text/on-accent",
        "f:text/primary",
        "fontFamily:font/family/text",
@@ -2007,6 +2007,9 @@
        "Single",
        "Range"
       ]
+     },
+     "defaultVariant": {
+      "Mode": "Single"
      },
      "variants": 2,
      "full": 2,
@@ -2124,10 +2127,7 @@
        "w:control/height/md"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Mode": "Single"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -2203,6 +2203,12 @@
        "Off"
       ]
      },
+     "defaultVariant": {
+      "Level": "1",
+      "Radius": "Container",
+      "Padding": "S",
+      "Border": "On"
+     },
      "variants": 72,
      "full": 72,
      "props": [
@@ -2254,13 +2260,7 @@
        "r:radius/surface"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Level": "1",
-      "Radius": "Container",
-      "Padding": "S",
-      "Border": "On"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -2500,6 +2500,9 @@
        "Bar"
       ]
      },
+     "defaultVariant": {
+      "Target": "Line"
+     },
      "variants": 2,
      "full": 2,
      "props": [],
@@ -2540,10 +2543,7 @@
        "w:chart/band"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Target": "Line"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -2605,6 +2605,10 @@
        "Default",
        "Skeleton"
       ]
+     },
+     "defaultVariant": {
+      "Tone": "Default",
+      "State": "Default"
      },
      "variants": 5,
      "full": 8,
@@ -2703,11 +2707,7 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Tone": "Default",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -3035,6 +3035,9 @@
        "4"
       ]
      },
+     "defaultVariant": {
+      "Rows": "1"
+     },
      "variants": 4,
      "full": 4,
      "props": [
@@ -3077,14 +3080,8 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 20,
-     "raw": [
-      "row 1 group:gap=2",
-      "fiat:p=20",
-      "row 2 group:gap=2",
-      "row 3 group:gap=2",
-      "row 4 group:gap=2"
-     ],
+     "rawCount": 0,
+     "raw": [],
      "tokens": {
       "(root)": [
        "effects:material/thick/blur",
@@ -3098,6 +3095,9 @@
        "r:radius/sm",
        "s:border/default",
        "sw:border/width/default"
+      ],
+      "row 1 group": [
+       "gap:space/2"
       ],
       "row 1": [
        "gap:space/8"
@@ -3123,6 +3123,9 @@
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/md/line-height"
+      ],
+      "fiat": [
+       "p:space/20"
       ],
       "unit": [
        "f:text/tertiary",
@@ -3169,20 +3172,26 @@
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/md/line-height"
       ],
+      "row 2 group": [
+       "gap:space/2"
+      ],
       "row 2": [
        "gap:space/8"
       ],
+      "row 3 group": [
+       "gap:space/2"
+      ],
       "row 3": [
        "gap:space/8"
+      ],
+      "row 4 group": [
+       "gap:space/2"
       ],
       "row 4": [
        "gap:space/8"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Rows": "1"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -3331,7 +3340,7 @@
      "id": "47:364",
      "type": "SET",
      "status": "beta",
-     "descLen": 1675,
+     "descLen": 1709,
      "descHeads": [
       "Status:",
       "Level:",
@@ -3344,7 +3353,7 @@
       "Legacy:",
       "Размеры (01.",
       "Selected (18.",
-      "Status dot (18."
+      "Статус (18."
      ],
      "inBoard": false,
      "axes": {
@@ -3363,6 +3372,11 @@
        "Disabled",
        "Skeleton"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M",
+      "Selected": "Off",
+      "State": "Default"
      },
      "variants": 20,
      "full": 20,
@@ -3545,18 +3559,14 @@
       ],
       "state layer": [
        "f:state/layer",
+       "f:state/layer-inverse",
        "o:state/hover",
        "o:state/pressed",
        "r:radius/control",
        "r:radius/sm"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Selected": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -3619,6 +3629,10 @@
        "Success",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M",
+      "State": "Empty"
      },
      "variants": 12,
      "full": 12,
@@ -3719,11 +3733,7 @@
        "w:size/caret/width"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "State": "Empty"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -3789,6 +3799,10 @@
        "Success",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Length": "4",
+      "State": "Default"
      },
      "variants": 8,
      "full": 8,
@@ -3857,11 +3871,7 @@
        "lineHeight:type/label/sm/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Length": "4",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -3922,6 +3932,9 @@
        "Disabled",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 10,
      "full": 10,
@@ -4016,10 +4029,7 @@
        "r:radius/control-sm"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -4184,6 +4194,10 @@
        "2"
       ]
      },
+     "defaultVariant": {
+      "Presets": "On",
+      "Months": "1"
+     },
      "variants": 4,
      "full": 4,
      "props": [
@@ -4272,11 +4286,7 @@
        "gap:space/12"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Presets": "On",
-      "Months": "1"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -4449,6 +4459,9 @@
        "Empty"
       ]
      },
+     "defaultVariant": {
+      "Content": "List"
+     },
      "variants": 2,
      "full": 2,
      "props": [
@@ -4542,10 +4555,7 @@
        "lineHeight:type/label/md/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Content": "List"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -4609,6 +4619,10 @@
        "Horizontal",
        "Vertical"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M",
+      "Layout": "Vertical"
      },
      "variants": 5,
      "full": 6,
@@ -4752,11 +4766,7 @@
        "gap:space/16"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Layout": "Vertical"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -4816,6 +4826,9 @@
        "Disabled",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 6,
      "full": 6,
@@ -4920,10 +4933,7 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -5001,6 +5011,13 @@
        "Primary",
        "Secondary"
       ]
+     },
+     "defaultVariant": {
+      "Layout": "Extended",
+      "Loading": "False",
+      "State": "Default",
+      "Size": "M",
+      "Type": "Primary"
      },
      "variants": 25,
      "full": 64,
@@ -5116,14 +5133,7 @@
        "lineHeight:type/label/md/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Layout": "Extended",
-      "Loading": "False",
-      "State": "Default",
-      "Size": "M",
-      "Type": "Primary"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -5410,6 +5420,13 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Type": "Primary",
+      "Tone": "Default",
+      "Size": "M",
+      "Loading": "False",
+      "State": "Default"
+     },
      "variants": 140,
      "full": 384,
      "props": [
@@ -5545,14 +5562,7 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Primary",
-      "Tone": "Default",
-      "Size": "M",
-      "Loading": "False",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -5725,6 +5735,9 @@
        "Skeleton",
        "Filled"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 7,
      "full": 7,
@@ -5942,10 +5955,7 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -6013,6 +6023,11 @@
        "Default",
        "Skeleton"
       ]
+     },
+     "defaultVariant": {
+      "Emphasis": "Default",
+      "Leader": "Off",
+      "State": "Default"
      },
      "variants": 12,
      "full": 12,
@@ -6086,12 +6101,7 @@
        "r:radius/container"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Emphasis": "Default",
-      "Leader": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -6339,6 +6349,11 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Content": "Text first",
+      "State": "Default"
+     },
      "variants": 48,
      "full": 48,
      "props": [],
@@ -6371,12 +6386,7 @@
        "p:space/8"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Content": "Text first",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -6470,10 +6480,9 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 14,
+     "rawCount": 4,
      "raw": [
-      "marker:sw=2",
-      "marker:r=9999"
+      "marker:sw=2"
      ],
      "tokens": {
       "(root)": [
@@ -6510,6 +6519,7 @@
        "f:status/success/solid",
        "f:status/warning/solid",
        "r:radius/chip",
+       "r:radius/full",
        "s:data/5",
        "s:data/6",
        "s:data/7",
@@ -6576,6 +6586,9 @@
        "M",
        "L"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M"
      },
      "variants": 2,
      "full": 2,
@@ -6646,14 +6659,15 @@
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/sm/line-height"
       ],
+      "Menu item": [
+       "maxw:size/menu/max",
+       "minw:size/menu/min"
+      ],
       "line": [
        "f:border/subtle"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -6724,6 +6738,11 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Default",
+      "State": "Default"
+     },
      "variants": 16,
      "full": 16,
      "props": [],
@@ -6746,24 +6765,19 @@
       "(root):w=290"
      ],
      "tokens": {
+      "(root)": [
+       "maxw:size/menu/max",
+       "minw:size/menu/min"
+      ],
       "_List row": [
        "gap:space/12",
        "p:space/10",
        "p:space/12",
        "p:space/16",
        "r:radius/sm"
-      ],
-      "(root)": [
-       "maxw:size/menu/max",
-       "minw:size/menu/min"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Tone": "Default",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -7082,6 +7096,12 @@
        "Skeleton"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Label position": "Above",
+      "Display": "Count",
+      "State": "Default"
+     },
      "variants": 48,
      "full": 48,
      "props": [],
@@ -7139,13 +7159,7 @@
        "sw:border/width/default"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Label position": "Above",
-      "Display": "Count",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -7203,6 +7217,9 @@
        "Pressed"
       ]
      },
+     "defaultVariant": {
+      "State": "Default"
+     },
      "variants": 4,
      "full": 4,
      "props": [],
@@ -7230,10 +7247,7 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -7300,6 +7314,11 @@
        "Hover",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "Collapsed": "Off",
+      "Selected": "Off",
+      "State": "Default"
      },
      "variants": 12,
      "full": 12,
@@ -7441,12 +7460,7 @@
        "visible:decor/light"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Collapsed": "Off",
-      "Selected": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -7511,6 +7525,10 @@
        "Fullscreen",
        "Full"
       ]
+     },
+     "defaultVariant": {
+      "Collapsed": "On",
+      "Layout": "Sidebar"
      },
      "variants": 4,
      "full": 6,
@@ -7591,13 +7609,15 @@
        "gap:space/12"
       ],
       "language": [
-       "f:action/secondary/default",
+       "f:action/tertiary/default",
        "f:surface/level-2",
        "gap:space/2",
        "h:control/height/xs",
        "p:space/10",
        "p:space/4",
-       "r:radius/control-xs"
+       "r:radius/control-xs",
+       "s:control/border/default",
+       "sw:border/width/default"
       ],
       "Nav": [
        "gap:space/2"
@@ -7618,6 +7638,7 @@
       ],
       "line": [
        "f:border/subtle",
+       "f:surface/level-3",
        "h:border/width/default"
       ],
       "promo": [
@@ -7716,9 +7737,6 @@
       "Divider": [
        "p:space/16"
       ],
-      "Rectangle": [
-       "f:surface/level-3"
-      ],
       "Secondary navigation": [
        "gap:space/4",
        "p:space/10"
@@ -7732,7 +7750,7 @@
       "icon": [
        "p:space/4"
       ],
-      "Text": [
+      "name group": [
        "p:space/6",
        "p:space/8"
       ],
@@ -7748,11 +7766,7 @@
        "fontSize:type/label/sm/size"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Collapsed": "On",
-      "Layout": "Sidebar"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "_Sidebar avatar trigger",
@@ -7772,6 +7786,9 @@
        "Hover",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 3,
      "full": 3,
@@ -7813,10 +7830,7 @@
        "r:radius/full"
       ]
      },
-     "statusFirstLine": false,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": false
     },
     {
      "name": "_Sidebar nav item",
@@ -7845,6 +7859,11 @@
        "Neutral",
        "Accent"
       ]
+     },
+     "defaultVariant": {
+      "Selected": "False",
+      "State": "Default",
+      "Badge tone": "Neutral"
      },
      "variants": 12,
      "full": 12,
@@ -7914,7 +7933,7 @@
       "icon": [
        "p:space/4"
       ],
-      "Text": [
+      "label group": [
        "gap:space/8",
        "p:space/6"
       ],
@@ -7960,12 +7979,7 @@
        "s:border/subtle"
       ]
      },
-     "statusFirstLine": false,
-     "defaultVariant": {
-      "Selected": "False",
-      "State": "Default",
-      "Badge tone": "Neutral"
-     }
+     "statusFirstLine": false
     }
    ]
   },
@@ -8034,6 +8048,11 @@
        "Both"
       ]
      },
+     "defaultVariant": {
+      "Status": "Unread",
+      "State": "Default",
+      "Actions": "None"
+     },
      "variants": 24,
      "full": 24,
      "props": [],
@@ -8068,12 +8087,7 @@
        "p:space/12"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Status": "Unread",
-      "State": "Default",
-      "Actions": "None"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -8129,6 +8143,9 @@
        "On"
       ]
      },
+     "defaultVariant": {
+      "Selected": "Off"
+     },
      "variants": 2,
      "full": 2,
      "props": [],
@@ -8152,10 +8169,7 @@
        "w:size/dot/sm"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Selected": "Off"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -8220,6 +8234,10 @@
        "5"
       ]
      },
+     "defaultVariant": {
+      "Count": "2",
+      "Selected": "1"
+     },
      "variants": 14,
      "full": 20,
      "props": [
@@ -8260,11 +8278,7 @@
        "sw:border/width/focus-ring"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Count": "2",
-      "Selected": "1"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -8325,6 +8339,10 @@
        "S",
        "M"
       ]
+     },
+     "defaultVariant": {
+      "Type": "Pages",
+      "Size": "M"
      },
      "variants": 4,
      "full": 4,
@@ -8395,11 +8413,7 @@
        "p:space/8"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Pages",
-      "Size": "M"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -8463,6 +8477,11 @@
        "Pressed",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M",
+      "Selected": "Off",
+      "State": "Default"
      },
      "variants": 14,
      "full": 16,
@@ -8558,12 +8577,7 @@
        "r:radius/sm"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Selected": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -8622,6 +8636,9 @@
        "Hover",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 6,
      "full": 6,
@@ -8710,10 +8727,7 @@
        "w:icon/size/md"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -8781,6 +8795,11 @@
        "Determinate",
        "Indeterminate"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Accent",
+      "Mode": "Determinate"
      },
      "variants": 10,
      "full": 16,
@@ -8859,12 +8878,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Tone": "Accent",
-      "Mode": "Determinate"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -9702,6 +9716,10 @@
        "Dragging"
       ]
      },
+     "defaultVariant": {
+      "Orientation": "Vertical",
+      "State": "Default"
+     },
      "variants": 6,
      "full": 6,
      "props": [],
@@ -9744,11 +9762,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Orientation": "Vertical",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -9804,6 +9818,10 @@
        "Filled",
        "Disabled"
       ]
+     },
+     "defaultVariant": {
+      "Size": "S",
+      "State": "Default"
      },
      "variants": 10,
      "full": 10,
@@ -9867,11 +9885,7 @@
        "w:control/height/sm"
       ]
      },
-     "statusFirstLine": false,
-     "defaultVariant": {
-      "Size": "S",
-      "State": "Default"
-     }
+     "statusFirstLine": false
     }
    ]
   },
@@ -9929,6 +9943,9 @@
        "M",
        "L"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M"
      },
      "variants": 3,
      "full": 3,
@@ -10011,10 +10028,7 @@
        "gap:space/12"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -10087,6 +10101,12 @@
        "Disabled",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M",
+      "Selected": "Off",
+      "Tone": "Neutral",
+      "State": "Default"
      },
      "variants": 21,
      "full": 48,
@@ -10218,13 +10238,7 @@
        "r:radius/xs"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Selected": "Off",
-      "Tone": "Neutral",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -10289,6 +10303,10 @@
        "3",
        "4"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M",
+      "Items": "2"
      },
      "variants": 9,
      "full": 9,
@@ -10375,11 +10393,7 @@
        "r:radius/xs"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Items": "2"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -10450,6 +10464,11 @@
        "Skeleton"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Label position": "Above",
+      "State": "Default"
+     },
      "variants": 32,
      "full": 32,
      "props": [],
@@ -10480,12 +10499,7 @@
        "p:space/8"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Label position": "Above",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -10540,6 +10554,10 @@
        "Disabled",
        "Pressed"
       ]
+     },
+     "defaultVariant": {
+      "Size": "S",
+      "State": "Default"
      },
      "variants": 15,
      "full": 15,
@@ -10655,11 +10673,7 @@
        "r:radius/control-sm"
       ]
      },
-     "statusFirstLine": false,
-     "defaultVariant": {
-      "Size": "S",
-      "State": "Default"
-     }
+     "statusFirstLine": false
     }
    ]
   },
@@ -11083,6 +11097,9 @@
        "L"
       ]
      },
+     "defaultVariant": {
+      "Size": "M"
+     },
      "variants": 2,
      "full": 2,
      "props": [
@@ -11196,10 +11213,7 @@
        "r:radius/control"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -11262,6 +11276,9 @@
        "Rect"
       ]
      },
+     "defaultVariant": {
+      "Shape": "Text"
+     },
      "variants": 4,
      "full": 4,
      "props": [
@@ -11300,10 +11317,7 @@
        "r:radius/inner"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Shape": "Text"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -11450,7 +11464,7 @@
       "hit": 56,
       "safe": 0
      },
-     "rawCount": 348,
+     "rawCount": 292,
      "raw": [
       "(root):w=343",
       "track:h=18",
@@ -11460,9 +11474,7 @@
       "hit area · fine:w=24",
       "hit area · fine:h=24",
       "thumb · start:sw=3",
-      "thumb · end:sw=3",
-      "bg:r=2",
-      "fill:r=2"
+      "thumb · end:sw=3"
      ],
      "tokens": {
       "(root)": [
@@ -12037,6 +12049,10 @@
        "Neutral"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Tone": "Success"
+     },
      "variants": 10,
      "full": 10,
      "props": [
@@ -12085,11 +12101,7 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Tone": "Success"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -12361,7 +12373,7 @@
      "id": "2309:3299",
      "type": "SET",
      "status": "beta",
-     "descLen": 1277,
+     "descLen": 1410,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12380,6 +12392,9 @@
        "Row"
       ]
      },
+     "defaultVariant": {
+      "Layout": "Column"
+     },
      "variants": 2,
      "full": 2,
      "props": [
@@ -12387,12 +12402,12 @@
        "name": "Show all link",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 1
+       "bound": 2
       }
      ],
      "nested": {
       "Stat card": 6,
-      "Button": 1
+      "Button": 2
      },
      "minmax": [],
      "layers": {
@@ -12418,22 +12433,29 @@
       "tile · Отключённые": [
        "f:status/danger/subtle",
        "gap:space/8",
+       "minw:size/field/min",
        "p:space/32",
        "p:space/4",
        "p:surface/padding/md",
-       "r:radius/container"
+       "r:radius/container",
+       "s:status/danger/subtle",
+       "sw:border/width/default"
       ],
       "tile · Нестабильные": [
        "f:status/warning/subtle",
        "gap:space/8",
+       "minw:size/field/min",
        "p:space/32",
        "p:space/4",
        "p:surface/padding/md",
-       "r:radius/container"
+       "r:radius/container",
+       "s:status/warning/subtle",
+       "sw:border/width/default"
       ],
       "tile · Активные": [
        "f:surface/next",
        "gap:space/8",
+       "minw:size/field/min",
        "p:space/32",
        "p:space/4",
        "p:surface/padding/md",
@@ -12447,10 +12469,7 @@
        "r:radius/xs"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Layout": "Column"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -12507,6 +12526,9 @@
        "Current",
        "Success"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 3,
      "full": 3,
@@ -12576,10 +12598,7 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -12647,6 +12666,10 @@
        "7"
       ]
      },
+     "defaultVariant": {
+      "Count": "3",
+      "Step": "1"
+     },
      "variants": 25,
      "full": 35,
      "props": [],
@@ -12677,11 +12700,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Count": "3",
-      "Step": "1"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -12738,6 +12757,9 @@
        "Upcoming"
       ]
      },
+     "defaultVariant": {
+      "State": "Done"
+     },
      "variants": 3,
      "full": 3,
      "props": [],
@@ -12762,10 +12784,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Done"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -12827,6 +12846,10 @@
        "Success"
       ]
      },
+     "defaultVariant": {
+      "Type": "Numbered",
+      "State": "Default"
+     },
      "variants": 9,
      "full": 9,
      "props": [
@@ -12881,11 +12904,7 @@
        "f:status/success/solid"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Numbered",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -12941,6 +12960,9 @@
        "Success"
       ]
      },
+     "defaultVariant": {
+      "State": "Default"
+     },
      "variants": 3,
      "full": 3,
      "props": [],
@@ -12968,10 +12990,7 @@
        "sw:border/width/default"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -13527,6 +13546,11 @@
        "Action"
       ]
      },
+     "defaultVariant": {
+      "Selected": "Off",
+      "State": "Default",
+      "Type": "Item"
+     },
      "variants": 6,
      "full": 8,
      "props": [
@@ -13647,12 +13671,7 @@
        "visible:decor/nav-expressive"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Selected": "Off",
-      "State": "Default",
-      "Type": "Item"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -13850,6 +13869,10 @@
        "Disabled"
       ]
      },
+     "defaultVariant": {
+      "Align": "Start",
+      "State": "Default"
+     },
      "variants": 6,
      "full": 6,
      "props": [
@@ -13902,11 +13925,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Align": "Start",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -14047,12 +14066,12 @@
      "raw": [
       "(root):w=160",
       "hit area · web:w=160",
-      "hit area · web:h=40"
+      "hit area · web:h=44"
      ],
      "tokens": {
       "(root)": [
        "gap:space/4",
-       "h:size/row/min",
+       "h:size/table/header",
        "minw:size/table-cell/min",
        "p:space/12"
       ],
@@ -14173,6 +14192,11 @@
        "Pressed"
       ]
      },
+     "defaultVariant": {
+      "Density": "Compact",
+      "Selected": "Off",
+      "State": "Default"
+     },
      "variants": 12,
      "full": 12,
      "props": [
@@ -14218,7 +14242,7 @@
       "(root):w=840",
       "hit area · web:w=840",
       "hit area · web:h=48",
-      "hit area · web:h=80"
+      "hit area · web:h=64"
      ],
      "tokens": {
       "(root)": [
@@ -14282,12 +14306,7 @@
        "o:state/pressed"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Density": "Compact",
-      "Selected": "Off",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -14349,6 +14368,9 @@
        "L",
        "Page"
       ]
+     },
+     "defaultVariant": {
+      "Size": "M"
      },
      "variants": 4,
      "full": 4,
@@ -14449,10 +14471,7 @@
        "h:control/height/xl"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -14972,6 +14991,9 @@
        "Accent"
       ]
      },
+     "defaultVariant": {
+      "Tone": "Neutral"
+     },
      "variants": 2,
      "full": 2,
      "props": [],
@@ -15001,10 +15023,7 @@
        "f:surface/raised"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Tone": "Neutral"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "Tooltip",
@@ -15043,6 +15062,11 @@
        "Start",
        "End"
       ]
+     },
+     "defaultVariant": {
+      "Placement": "Top",
+      "Tone": "Neutral",
+      "Arrow": "Center"
      },
      "variants": 24,
      "full": 24,
@@ -15103,12 +15127,7 @@
        "w:size/tooltip/arrow-width"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Placement": "Top",
-      "Tone": "Neutral",
-      "Arrow": "Center"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -15170,6 +15189,10 @@
        "Neutral",
        "Accent"
       ]
+     },
+     "defaultVariant": {
+      "Placement": "Top",
+      "Tone": "Neutral"
      },
      "variants": 4,
      "full": 4,
@@ -15240,10 +15263,9 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 8,
+     "rawCount": 4,
      "raw": [
-      "(root):w=320",
-      "header:gap=8"
+      "(root):w=320"
      ],
      "tokens": {
       "(root)": [
@@ -15266,6 +15288,9 @@
        "fontSize:type/label/md/size",
        "fontWeight:font-weight/medium",
        "lineHeight:type/label/md/line-height"
+      ],
+      "header": [
+       "gap:space/8"
       ],
       "title": [
        "f:text/on-accent",
@@ -15314,11 +15339,7 @@
        "r:radius/sm"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Placement": "Top",
-      "Tone": "Neutral"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -15439,6 +15460,7 @@
        "gap:space/8",
        "h:size/top-bar/height",
        "p:space/16",
+       "p:space/4",
        "p:space/8"
       ],
       "account": [
@@ -15815,7 +15837,7 @@
      "id": "173:648",
      "type": "SET",
      "status": "template",
-     "descLen": 1142,
+     "descLen": 1194,
      "descHeads": [
       "Status:",
       "Level:",
@@ -15832,6 +15854,9 @@
        "Error",
        "Pending"
       ]
+     },
+     "defaultVariant": {
+      "Result": "Success"
      },
      "variants": 3,
      "full": 3,
@@ -15933,10 +15958,7 @@
        "w:icon/size/md"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Result": "Success"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -15992,6 +16014,9 @@
        "Grabbed"
       ]
      },
+     "defaultVariant": {
+      "Type": "Pointer"
+     },
      "variants": 3,
      "full": 3,
      "props": [],
@@ -16016,10 +16041,7 @@
       "arrow:f=#000000"
      ],
      "tokens": {},
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Pointer"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -16076,6 +16098,10 @@
        "Description first"
       ]
      },
+     "defaultVariant": {
+      "Size": "M",
+      "Order": "Title first"
+     },
      "variants": 4,
      "full": 4,
      "props": [
@@ -16107,12 +16133,14 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 8,
+     "rawCount": 4,
      "raw": [
-      "(root):gap=2",
       "(root):w=269"
      ],
      "tokens": {
+      "(root)": [
+       "gap:space/2"
+      ],
       "title": [
        "f:text/primary",
        "fontFamily:font/family/text",
@@ -16132,11 +16160,7 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Size": "M",
-      "Order": "Title first"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -16447,6 +16471,10 @@
        "Empty"
       ]
      },
+     "defaultVariant": {
+      "Type": "Segments",
+      "State": "Default"
+     },
      "variants": 4,
      "full": 4,
      "props": [
@@ -16575,11 +16603,7 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Segments",
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -16636,6 +16660,9 @@
        "Bottom"
       ]
      },
+     "defaultVariant": {
+      "Position": "Left"
+     },
      "variants": 3,
      "full": 3,
      "props": [],
@@ -16664,10 +16691,7 @@
        "lineHeight:type/body/sm/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Position": "Left"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -16977,6 +17001,9 @@
        "Right"
       ]
      },
+     "defaultVariant": {
+      "Range": "Default"
+     },
      "variants": 4,
      "full": 4,
      "props": [],
@@ -17022,10 +17049,7 @@
        "r:radius/md"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Range": "Default"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "Period grid · Mobile",
@@ -17048,6 +17072,9 @@
        "Center",
        "Right"
       ]
+     },
+     "defaultVariant": {
+      "Range": "Default"
      },
      "variants": 4,
      "full": 4,
@@ -17091,10 +17118,7 @@
        "r:radius/md"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Range": "Default"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "Time picker wheel",
@@ -17220,6 +17244,9 @@
        "Empty"
       ]
      },
+     "defaultVariant": {
+      "State": "Default"
+     },
      "variants": 6,
      "full": 6,
      "props": [],
@@ -17257,10 +17284,7 @@
        "lineHeight:type/label/md/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "Period grid item · Mobile",
@@ -17284,6 +17308,9 @@
        "Disabled",
        "Empty"
       ]
+     },
+     "defaultVariant": {
+      "State": "Default"
      },
      "variants": 6,
      "full": 6,
@@ -17322,10 +17349,7 @@
        "lineHeight:type/label/lg/line-height"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Default"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -17971,6 +17995,9 @@
        "Android"
       ]
      },
+     "defaultVariant": {
+      "Platform": "iOS"
+     },
      "variants": 2,
      "full": 2,
      "props": [],
@@ -17993,10 +18020,7 @@
       "(root):h=338"
      ],
      "tokens": {},
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Platform": "iOS"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "OS status bar",
@@ -18016,6 +18040,9 @@
        "iOS",
        "Android"
       ]
+     },
+     "defaultVariant": {
+      "Platform": "iOS"
      },
      "variants": 2,
      "full": 2,
@@ -18037,10 +18064,7 @@
       "(root):w=375"
      ],
      "tokens": {},
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Platform": "iOS"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "Home indicator",
@@ -18061,6 +18085,9 @@
        "iOS",
        "Android"
       ]
+     },
+     "defaultVariant": {
+      "Platform": "iOS"
      },
      "variants": 2,
      "full": 2,
@@ -18090,10 +18117,7 @@
        "r:radius/chip"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Platform": "iOS"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "Browser bar",
@@ -18114,6 +18138,9 @@
        "Chrome Android",
        "Desktop"
       ]
+     },
+     "defaultVariant": {
+      "Platform": "Safari iOS"
      },
      "variants": 3,
      "full": 3,
@@ -18228,10 +18255,7 @@
        "f:text/primary"
       ]
      },
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Platform": "Safari iOS"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "iOS Face ID prompt",
@@ -18251,6 +18275,9 @@
        "Authenticating",
        "Success"
       ]
+     },
+     "defaultVariant": {
+      "State": "Authenticating"
      },
      "variants": 2,
      "full": 2,
@@ -18276,10 +18303,7 @@
       "Touch ID Symbol:font=raw"
      ],
      "tokens": {},
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "State": "Authenticating"
-     }
+     "statusFirstLine": true
     },
     {
      "name": "iOS Permission alert",
@@ -18304,6 +18328,9 @@
        "Mic",
        "Activity Tracker"
       ]
+     },
+     "defaultVariant": {
+      "Type": "Notification"
      },
      "variants": 7,
      "full": 7,
@@ -18351,10 +18378,7 @@
       "Разреши доступ к контактам, чтобы переводить быстрее:f=#ebebf5"
      ],
      "tokens": {},
-     "statusFirstLine": true,
-     "defaultVariant": {
-      "Type": "Notification"
-     }
+     "statusFirstLine": true
     }
    ]
   },
@@ -20231,7 +20255,7 @@
       "_Hit area",
       "_Safe margin",
       "_State layer",
-      "smbl-bitcoin-btc"
+      "symbol/coin/bitcoin-btc"
      ],
      "tokens": [
       "border/focus-ring",
@@ -20345,7 +20369,7 @@
     ]
    },
    "variants": 8,
-   "desc": "Каркас Web (patterns §1.3, §1.6, решения D1–D9 04.12). Sidebar 252 (size/sidebar/expanded) с полем space/12, main: поле layout/margin, сверху space/12, Page header Large → Content через layout/gutter;"
+   "desc": "Каркас Web (patterns §1.3, §1.6, решения D1–D9 04.12). Sidebar 252 (size/sidebar/expanded) с полем space/12, main: поле layout/margin, сверху space/12, Page header Large → Content через layout/gutter; сетка layout/columns|gutter|margin на main; Content не шире layout/content-max. Page: Section (дашборд / список), Details (объект: Breadcrumbs + Tabs), Table (админка: Card + таблица), Auth (split: промо + Authorization widget Panel), Status (полноэкранный статус). Viewport: Large 1440×900 (D9); XLarge 1920, Expanded 1024, Medium 768 (Sidebar Collapsed) — производные, не сверено с продуктом.\nКогд"
   },
   {
    "name": "Layout / Compact",
@@ -20365,7 +20389,7 @@
     ]
    },
    "variants": 9,
-   "desc": "Каркас Compact 375 (patterns §1.4–1.5, решения 04.12). Мобильный веб (Platform=Mobile web): Top bar (size/top-bar/height 52) + Tabs раздела; бургер → Kind=Mobile web · Menu (Sidebar Fullscreen); флоу "
+   "desc": "Каркас Compact 375 (patterns §1.4–1.5, решения 04.12). Мобильный веб (Platform=Mobile web): Top bar (size/top-bar/height 52) + Tabs раздела; бургер → Kind=Mobile web · Menu (Sidebar Fullscreen); флоу — Kind=Mobile web · Inner (Top bar «назад» + Action bar). App (Platform=iOS): статус-бар, Top bar 64, Tab bar; App · Root · Tabs — лист L1 (radius/surface, surface/padding/lg, card/gap); App · Root — карточки на L0 (D5); App · Inner и Flow — Top bar «назад», главная кнопка внизу (Action bar, Button L). Флоу: App — Kind=Flow, мобильный веб — Kind=Mobile web · Inner. Auth (Authorization widget Scree"
   }
  ]
 }

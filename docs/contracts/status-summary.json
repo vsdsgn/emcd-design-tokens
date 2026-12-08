@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "status-summary",
  "name": "Status summary",
- "version": "3bb893f55581",
- "revised": "2026-12-07",
+ "version": "bf8cbe9cfd5d",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Status summary",
@@ -31,7 +31,7 @@
   "when": "дашборд основного майнинга на Web: плитки воркеров по статусам с переходом к списку «Все воркеры» (Layout=Column, колонка справа от графика; patterns §3.4, §7.3).",
   "whenNot": "Compact (App и мобильный веб) — строки List item со Status и числом (patterns §7.3, §0 п. 7); Layout=Row — не применять, пока не решено (OPEN-QUESTIONS п. 6, E-203); обзор парка с долями статусов — Fleet summary (Status bar внутри); одна метрика — Stat card.",
   "choice": [
-   "Layout: Column — Web, колонка справа от графика, плитки делят высоту, ниже ссылка «Все воркеры»; Row — три равные плитки в ряд + «Все воркеры». На Compact сводка воркеров — строки Status + число и Button «Все воркеры» (patterns §0 п.7, §7.3, решение 03.12; Row — до решения Стефана, E-203).",
+   "Layout: Column — Web, колонка справа от графика, плитки по содержимому (HUG, одной высоты), ниже ссылка «Все воркеры»; в ряду с графиком Status summary — HUG, Chart card — FILL по высоте (08.12, E-410: FILL по соседу сжимал плитки ниже содержимого); Row — три равные плитки в ряд + «Все воркеры». На Compact сводка воркеров — строки Status + число и Button «Все воркеры» (patterns §0 п.7, §7.3, решение 03.12; Row — до решения Стефана, E-203).",
    "Порядок фиксирован, проблемы первыми: Danger (Отключённые) → Warning (Нестабильные) → Neutral (Активные).",
    "Плитка — Stat card Align=Center, Tone по статусу, Link=On (стрелка — «Воркеры» с фильтром статуса); Delta и Info выключены.",
    "Show all link — Row и Column (07.12, E-198: в Mining US и WL B2C ссылка есть у колонки); по умолчанию On.",
@@ -54,7 +54,7 @@
   ],
   "nested": {
    "Stat card": 6,
-   "Button": 1
+   "Button": 2
   },
   "serviceLayers": {
    "ring": 0,
@@ -99,7 +99,7 @@
     "name": "Show all link",
     "type": "boolean",
     "default": true,
-    "boundIn": 1,
+    "boundIn": 2,
     "service": false,
     "partialReason": null
    }
@@ -122,7 +122,7 @@
  "behavior": {
   "items": [
    "Статична; смена чисел — без анимации счётчика (по Stat card).",
-   "Column — плитки делят высоту колонки у графика."
+   "Column — высота по содержимому (плитки HUG): соседняя карточка графика тянется до Status summary, а не наоборот; плитки не сжимаются ниже содержимого ни в одном режиме Viewport (E-410)."
   ],
   "motion": [
    "Статична; смена чисел — без анимации счётчика (по Stat card)."
@@ -145,22 +145,29 @@
    "tile · Отключённые": [
     "f:status/danger/subtle",
     "gap:space/8",
+    "minw:size/field/min",
     "p:space/32",
     "p:space/4",
     "p:surface/padding/md",
-    "r:radius/container"
+    "r:radius/container",
+    "s:status/danger/subtle",
+    "sw:border/width/default"
    ],
    "tile · Нестабильные": [
     "f:status/warning/subtle",
     "gap:space/8",
+    "minw:size/field/min",
     "p:space/32",
     "p:space/4",
     "p:surface/padding/md",
-    "r:radius/container"
+    "r:radius/container",
+    "s:status/warning/subtle",
+    "sw:border/width/default"
    ],
    "tile · Активные": [
     "f:surface/next",
     "gap:space/8",
+    "minw:size/field/min",
     "p:space/32",
     "p:space/4",
     "p:surface/padding/md",
@@ -180,6 +187,7 @@
    "radius/container",
    "radius/xs",
    "size/button/min",
+   "size/field/min",
    "space/12",
    "space/32",
    "space/4",
@@ -204,7 +212,7 @@
    },
    {
     "name": "Button",
-    "count": 1
+    "count": 2
    }
   ],
   "base": null,
@@ -234,7 +242,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1277,
+  "descriptionLength": 1410,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -322,7 +330,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "variablesCheck": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "auditParity": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",

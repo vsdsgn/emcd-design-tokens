@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "list-item",
  "name": "List item",
- "version": "d318c4a8483a",
- "revised": "2026-12-07",
+ "version": "9c7923435c92",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "List item",
@@ -341,7 +341,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 по набору после замены на месте 13.11; после снятия Style=Card (15.11) не перезапускался",
   "variablesCheck": "ширина корня 375 числом",
   "auditParity": "0 по набору после замены 13.11; после 15.11 не перезапускался",

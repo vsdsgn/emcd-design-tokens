@@ -15,7 +15,8 @@ const frames = figma.currentPage.children.filter((n) => n.type === 'FRAME' && re
 if (ARGS.layouts) { frames.length = 0; for (const n of figma.currentPage.children) { if (n.type === 'COMPONENT_SET' && /^Layout \//.test(n.name)) frames.push(...n.children); else if (n.type === 'FRAME' && /^Окно поверх/.test(n.name)) frames.push(n); } }
 // 04.12 (E-064): ARGS.screens — образцы «Конструкций» в каркасе: экземпляры «Compact screen · …» (Layout / Compact) и кадры «Окно поверх ·» на странице; содержимое слотов судится как своё. См. docs/LESSONS.md#l-089
 // 07.12 (P4 экраны): и экземпляры «Web screen · …» (Layout / Web) на страницах пересборки.
-if (ARGS.screens) { frames.length = 0; frames.push(...figma.currentPage.findAll((n) => (n.type === 'INSTANCE' && /^(Compact|Web) screen/.test(n.name)) || (n.type === 'FRAME' && /^Окно поверх/.test(n.name)))); }
+// 08.12 (E-415): и Web-образцы «Конструкций» (кадр «Web sample» 1158) — раньше не судились: график §3.4 Web схлопнулся незамеченным.
+if (ARGS.screens) { frames.length = 0; frames.push(...figma.currentPage.findAll((n) => (n.type === 'INSTANCE' && /^(Compact|Web) screen/.test(n.name)) || (n.type === 'FRAME' && /^(Окно поверх|Web sample$)/.test(n.name)))); }
 const BOX = (ARGS.layouts || ARGS.screens) ? ['FRAME', 'INSTANCE', 'SLOT'] : ['FRAME', 'INSTANCE'];
 // 22.11: findAll не заходит в содержимое слотов экземпляров (карточки, строки) — свой обход
 const walkAll = (n, f, acc = []) => { if (f(n)) acc.push(n); for (const c of (n.children || [])) walkAll(c, f, acc); return acc; };
@@ -33,7 +34,7 @@ for (const f of frames) {
   for (const n of walkAll(f, (x) => x.visible && BOX.includes(x.type))) {
     const p = n.parent;
     if (!own(n) || !p || !('layoutMode' in p) || p.layoutMode === 'NONE' || n.layoutPositioning === 'ABSOLUTE') continue;
-    if (/chips|scroll|track|Slides|carousel|tabs/i.test(p.name) || /chips/i.test(n.name)) continue;
+    if (/chips|scroll|track|Slides|carousel|tabs/i.test(p.name) || /chips/i.test(n.name) || (p.overflowDirection && p.overflowDirection !== 'NONE')) continue; // 08.12: прокручиваемый ряд (карусель шагов) — по overflowDirection
     const pb = p.absoluteBoundingBox, b = n.absoluteBoundingBox; if (!pb || !b) continue;
     const L = pb.x + (p.paddingLeft || 0), R = pb.x + pb.width - (p.paddingRight || 0);
     if (b.x < L - 2 || b.x + b.width > R + 2) iss.push(`OVER ${n.name} в ${p.name}: ${Math.round(b.x - pb.x)}..${Math.round(b.x + b.width - pb.x)}`);
@@ -76,6 +77,17 @@ for (const f of frames) {
       const b = t.absoluteRenderBounds || t.absoluteBoundingBox, pb = p.absoluteBoundingBox; if (!b || !pb) continue;
       if (b.y + b.height > pb.y + pb.height + 1 || b.y < pb.y - 1 || b.x + b.width > pb.x + pb.width + 1 || b.x < pb.x - 1) iss.push(`CLIP "${t.characters.slice(0, 20)}" обрезан рамкой ${p.name}`);
     }
+    // 08.12 (E-410): SQUASH — автолейаут (свой или внутри экземпляра: плитки Stat card в Status summary) ниже своего содержимого:
+    // FILL / FIXED по соседу сжал его, текст уходит под рамку или наезжает на соседей. Судим по фактическим детям. См. docs/LESSONS.md#l-105
+    { const sq = new Set();
+      for (const n of walkAll(f, (x) => x !== f && x.visible && ['INSTANCE', 'FRAME', 'SLOT'].includes(x.type) && x.layoutMode && x.layoutMode !== 'NONE' && x.layoutSizingVertical !== 'HUG' && !/^(Status Bar - iPhone|OS status bar)/.test(x.name))) {
+        let p = n.parent, dup = false; while (p && p !== f) { if (sq.has(p.id) || /^(Status Bar - iPhone|OS status bar)/.test(p.name)) { dup = true; break; } p = p.parent; } if (dup || scrolly(n, f)) continue;
+        const kids = n.children.filter((c) => c.visible && c.layoutPositioning !== 'ABSOLUTE'); if (!kids.length || (n.overflowDirection && n.overflowDirection !== 'NONE')) continue; // прокручиваемый слот (L-090) — длиннее себя законно
+        // 08.12 (E-415): слот / рамка FILL схлопнулись в 0–2 px вместе с детьми (график §3.4 Web пустой) — по содержимому не видно.
+        if (n.height <= 2 && n.layoutSizingVertical === 'FILL') { sq.add(n.id); iss.push(`SQUASH ${n.name} схлопнут: ${Math.round(n.height)} px (${n.parent ? n.parent.name : ''})`); continue; }
+        const need = n.layoutMode === 'VERTICAL' ? kids.reduce((a, c) => a + c.height, 0) + Math.max(0, n.itemSpacing) * (kids.length - 1) + n.paddingTop + n.paddingBottom : Math.max(...kids.map((c) => c.height)) + n.paddingTop + n.paddingBottom;
+        if (need > n.height + 2) { sq.add(n.id); iss.push(`SQUASH ${n.name} ${Math.round(n.height)} < ${Math.round(need)} (${n.parent ? n.parent.name : ''})`); }
+      } }
     for (const t of walkAll(f, (x) => x.type === 'TEXT' && x.visible && own(x))) if (!t.textStyleId) iss.push(`NOSTYLE "${t.characters.slice(0, 24)}"`);
     // 07.12 (E-246): DEPRECATED — и старая версия набора без пометки в имени («Select compact» в файле Web App); и внутри слотов каркаса (Sidebar, шапка Stat strip) — свои экземпляры, в т. ч. в слотах вложенных наборов (own с ROOT).
     for (const i of walkAll(f, (x) => x.type === 'INSTANCE' && x !== f && x.visible && own(x))) { const m = await i.getMainComponentAsync(); const nm = m ? ((m.parent && m.parent.type === 'COMPONENT_SET') ? m.parent.name : m.name) : ''; if (/deprecated/i.test(nm) || /^Select compact$/i.test(nm.trim())) iss.push(`DEPRECATED ${nm} (${i.id})`); }

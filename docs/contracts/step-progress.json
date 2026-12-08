@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "step-progress",
  "name": "Step progress",
- "version": "9080bed93732",
- "revised": "2026-12-07",
+ "version": "71a171f9e449",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Step progress",
@@ -314,7 +314,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

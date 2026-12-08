@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "segmented",
  "name": "Segmented",
- "version": "0e40a690d743",
- "revised": "2026-12-07",
+ "version": "8da40f36dd34",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Segmented",
@@ -348,7 +348,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (вложенный Segment, label)",
   "auditParity": "0 (2026-11-13)",

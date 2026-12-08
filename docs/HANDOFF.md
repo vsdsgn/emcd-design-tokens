@@ -1,6 +1,6 @@
 # DS 2.0 — передача контекста (handoff)
 
-Документ для нового чата / нового исполнителя. Обновлено: 2026-12-07.
+Документ для нового чата / нового исполнителя. Обновлено: 2026-12-08.
 
 ## Где работать (решение Стефана 2026-10-17)
 
@@ -52,6 +52,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 Репо — источник правды по состоянию; чат может обрываться. После каждого заметного шага: обновить этот файл / OPEN-QUESTIONS, `npm run all`, commit, push.
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
+
+## 08.12 — GOAL-6 итерация 2: Figma (единственный писатель)
+- Publish 08.12 проверен: Components и «Migration — все продукты» на последних библиотеках; Web App и App — на старой версии Components (E-441, Accept updates — Стефан). rebind-stale — 0 залипаний; скрипт: SCALED по scaleFactor, ICON-SIZE (E-442).
+- E-410 системно: Status summary Column — плитки HUG (330 → 380), Chart card FILL; P4 Mining US, WL B2C Web, Web App и образец §3.4 пересделаны. layout-audit: SQUASH (сжатие ниже детей, схлопнутый слот), Web-образцы в обходе.
+- Закрыты в Figma: E-058, E-059, E-063, E-178, E-263, E-312, E-344, E-345, E-389, E-412; новые E-441…E-451 (открыты E-444 → OPEN-QUESTIONS, E-446, E-450, E-451). Своя ошибка E-449 → L-110.
+- Манифест переснят целиком (112 страниц, 5 пачек + bases + layouts) 08.12, контракты пересобраны. Скрипты в узлах «⚑ Генератор · временный»: `manifest` (ARGS pages / chunk), `layout-audit` — сверены с репо по контрольной сумме.
+- Следующее: Publish Components / Icons (Стефан) → Accept updates в Web App и App → обход P4 снимками (L-105) и layout-audit; код: TopBar поля, StatusSummary — высота по содержимому (L-092, после Figma).
 
 ## 08.12 — GOAL-6 E4: сквозная сверка цепочки (только репо, Figma — чтение)
 - `npm run chain` (`scripts/chain-check.mjs`) — в `contracts:check`: Figma (снимок `figma/foundations-snapshot.json`) → export → tokens → build/css + Flutter JSON → code syntax → CSS-переменные кода → манифест → контракты / md → React / Vue → status.json + опубликованный Claude DS (`claude-ds/live-snapshot.json`) → ссылки на токены в доках; отчёты DEPRECATED и LAYERS. Принятое — `docs/chain-baseline.json`. Мутации: 28 / 28 пойманы. L-108.

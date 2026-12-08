@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "multiselect-option",
  "name": "Multiselect option",
- "version": "2325b6e1b026",
- "revised": "2026-12-07",
+ "version": "7e44caf616e5",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Multiselect option",
@@ -256,7 +256,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

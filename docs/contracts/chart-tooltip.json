@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "chart-tooltip",
  "name": "Chart tooltip",
- "version": "4dbcdd225d12",
- "revised": "2026-12-07",
+ "version": "abfc009e7067",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Chart tooltip",
@@ -167,6 +167,9 @@
     "s:border/default",
     "sw:border/width/default"
    ],
+   "row 1 group": [
+    "gap:space/2"
+   ],
    "row 1": [
     "gap:space/8"
    ],
@@ -191,6 +194,9 @@
     "fontSize:type/label/md/size",
     "fontWeight:font-weight/medium",
     "lineHeight:type/label/md/line-height"
+   ],
+   "fiat": [
+    "p:space/20"
    ],
    "unit": [
     "f:text/tertiary",
@@ -237,11 +243,20 @@
     "fontWeight:font-weight/regular",
     "lineHeight:type/body/md/line-height"
    ],
+   "row 2 group": [
+    "gap:space/2"
+   ],
    "row 2": [
     "gap:space/8"
    ],
+   "row 3 group": [
+    "gap:space/2"
+   ],
    "row 3": [
     "gap:space/8"
+   ],
+   "row 4 group": [
+    "gap:space/2"
    ],
    "row 4": [
     "gap:space/8"
@@ -264,6 +279,8 @@
    "size/tooltip/max",
    "space/12",
    "space/16",
+   "space/2",
+   "space/20",
    "space/8",
    "text/primary",
    "text/secondary",
@@ -279,14 +296,8 @@
    "minw=168 size/chart-tooltip/min",
    "maxw=320 size/tooltip/max"
   ],
-  "rawCount": 20,
-  "raw": [
-   "row 1 group:gap=2",
-   "fiat:p=20",
-   "row 2 group:gap=2",
-   "row 3 group:gap=2",
-   "row 4 group:gap=2"
-  ]
+  "rawCount": 0,
+  "raw": []
  },
  "dependencies": {
   "nested": [
@@ -414,7 +425,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

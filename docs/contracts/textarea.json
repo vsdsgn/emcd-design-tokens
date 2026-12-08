@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "textarea",
  "name": "Textarea",
- "version": "596ae8eb645e",
- "revised": "2026-12-07",
+ "version": "db983e8d4d19",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Textarea",
@@ -347,7 +347,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 (2026-11-13)",
   "variablesCheck": "0 у набора (2026-11-13; у базы `minHeight 96 @field` привязан к `size/field/multi-min` 13.11)",
   "auditParity": "0 (2026-11-13)",

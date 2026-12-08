@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "avatar",
  "name": "Avatar",
- "version": "c36e18836b82",
- "revised": "2026-12-07",
+ "version": "b0686983a688",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Avatar",
@@ -619,7 +619,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний сверх реестра",
   "variablesCheck": "нет: корень — `size/media/xs` / `md` / `lg` / `xl` (привязано 2026-11-16)",
   "auditParity": "0 (2026-11-13)",

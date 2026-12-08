@@ -1,4 +1,4 @@
-# Top bar — контракт (2026-12-07)
+# Top bar — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/top-bar.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -83,7 +83,7 @@
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Icon button и Select compact.
 
 ## 10. Tokens
-- `корень`: заливка / цвет `surface/level-0`; интервал `space/12`, `space/8`; высота `size/top-bar/height`; отступы `space/16`, `space/8`.
+- `корень`: заливка / цвет `surface/level-0`; интервал `space/12`, `space/8`; высота `size/top-bar/height`; отступы `space/16`, `space/4`, `space/8`.
 - `account`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - `balance`: интервал `space/4`.
 - `menu`: интервал `space/6`; высота `control/height/md`; радиус `radius/control`; ширина `control/height/md`.
@@ -114,7 +114,7 @@
 - Mobile web: `logo` (по умолчанию знак EMCD, 24), `account`, `balance`, `cents`, `showBalance`, `onMenu`, `menuLabel` (по умолчанию «Меню»).
 - App: `account` + `accountOptions` / `accountValue` / `onAccountChange`; `coin` + `coins` (тикеры Coin stack, по умолчанию `[coin]`) + `coinOptions` / `coinValue` / `onCoinChange`; `onAdd`, `addLabel` (по умолчанию «Подключить»).
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — не прогонялся: перевод в beta 21.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся (ширина 375 и высота 56 корня — числом, образец).
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 21.11 по репо.

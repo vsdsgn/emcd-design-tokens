@@ -1,4 +1,4 @@
-# Marker — контракт (2026-12-07)
+# Marker — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/marker.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -58,8 +58,8 @@
 ## 10. Tokens
 - `корень`: высота `size/dot/md`, `size/dot/sm`, `size/legend-swatch`; ширина `size/dot/md`, `size/dot/sm`, `size/legend-swatch`.
 - `dot`: заливка / цвет `status/danger/solid`, `status/info/solid`, `status/neutral/solid`, `status/success/solid`, `status/warning/solid`; высота `size/dot/md`, `size/dot/sm`; ширина `size/dot/md`, `size/dot/sm`.
-- `marker`: заливка / цвет `border/accent`, `data/2`, `data/3`, `data/4`, `data/5`, `data/6`, `data/7`, `data/8`, `status/danger/solid`, `status/info/solid`, `status/neutral/solid`, `status/success/solid`, `status/warning/solid`; радиус `radius/chip`; обводка `data/5`, `data/6`, `data/7`, `data/8`.
-- Значений без переменной: 14 (напр. `marker:sw=2`, `marker:r=9999`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `marker`: заливка / цвет `border/accent`, `data/2`, `data/3`, `data/4`, `data/5`, `data/6`, `data/7`, `data/8`, `status/danger/solid`, `status/info/solid`, `status/neutral/solid`, `status/success/solid`, `status/warning/solid`; радиус `radius/chip`, `radius/full`; обводка `data/5`, `data/6`, `data/7`, `data/8`.
+- Значений без переменной: 4 (напр. `marker:sw=2`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Цвета `data/*` зависят только от темы; от бренда и режима Platform не зависят.
@@ -76,7 +76,7 @@
 - Props: `shape`: dot | line | bar; `color`: series-1 | series-2 | series-3 | series-4 | series-5 | series-6 | series-7 | series-8 | success | warning | danger | info | neutral; `size`: s | m | l.
 - В коде — `LegendSwatch`, умолчание = Figma (03.12): `marker` dot (по умолчанию) | bar | line; `tone` success (по умолчанию, когда нет `series`) | warning | danger | info | neutral; `series` 1–8; `size` s 6 · m 8 (по умолчанию) · l 12. Legend item и Chart tooltip задают `marker="bar"`, `series`, `size="l"` явно.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

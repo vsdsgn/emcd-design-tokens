@@ -1,4 +1,4 @@
-# Table header cell — контракт (2026-12-07)
+# Table header cell — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/table-header-cell.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -81,7 +81,7 @@
 - Клавиатура: Tab — по сортируемым заголовкам, Enter / Space — сменить сортировку.
 
 ## 10. Tokens
-- `корень`: интервал `space/4`; высота `size/row/min`; мин. ширина `size/table-cell/min`; отступы `space/12`.
+- `корень`: интервал `space/4`; высота `size/table/header`; мин. ширина `size/table-cell/min`; отступы `space/12`.
 - `select all`: maxw `size/field/max`.
 - `sort`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `label`: заливка / цвет `text/primary`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
@@ -89,7 +89,7 @@
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/sm`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
 - Min / max корня: minWidth 80 size/table-cell/min.
-- Значений без переменной: 60 (напр. `(root):w=160`, `hit area · web:w=160`, `hit area · web:h=40`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 60 (напр. `(root):w=160`, `hit area · web:w=160`, `hit area · web:h=44`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -108,7 +108,7 @@
 - Состояния (Skeleton, Default, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props; `skeleton` — props.
 - Сортировка (01.12): иконка — только у активной колонки (`sort` descending | ascending → `sort-line-down` / `sort-line-up`); у `none` — без иконки, клик по подписи сортирует. `selectAll` + `selectStatus` (off | on | indeterminate) + `onSelectAll` — Checkbox перед подписью; `showInfo` — «i» отдельной кнопкой после подписи (своя остановка Tab, `onInfo` / Vue `info` — открыть Tooltip, `infoLabel` — имя). `showFilter` — устарело (фильтр — в шапке блока).
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

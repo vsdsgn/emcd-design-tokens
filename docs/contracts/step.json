@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "step",
  "name": "Step",
- "version": "f040e69407ac",
- "revised": "2026-12-07",
+ "version": "daac6ea7ce3a",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Step",
@@ -316,7 +316,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (label 120)",
   "auditParity": "0 (2026-11-13)",

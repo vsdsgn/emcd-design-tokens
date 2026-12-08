@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "text-block",
  "name": "Text block",
- "version": "dee0d5346dad",
- "revised": "2026-12-07",
+ "version": "42c47841194b",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Text block",
@@ -125,6 +125,9 @@
  "a11y": [],
  "tokens": {
   "layers": {
+   "(root)": [
+    "gap:space/2"
+   ],
    "title": [
     "f:text/primary",
     "fontFamily:font/family/text",
@@ -148,6 +151,7 @@
    "font-weight/medium",
    "font-weight/regular",
    "font/family/text",
+   "space/2",
    "text/primary",
    "text/secondary",
    "type/body/md/line-height",
@@ -160,9 +164,8 @@
    "type/label/md/size"
   ],
   "minmax": [],
-  "rawCount": 8,
+  "rawCount": 4,
   "raw": [
-   "(root):gap=2",
    "(root):w=269"
   ]
  },
@@ -264,7 +267,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,
@@ -273,10 +276,6 @@
    {
     "code": "DESC",
     "text": "нет: Правила:, A11y:"
-   },
-   {
-    "code": "RAW",
-    "text": "`(root):gap=2`"
    }
   ],
   "done": [
@@ -288,7 +287,7 @@
    {
     "id": "manifest-findings",
     "status": "issues",
-    "evidence": "2 замечаний npm run draft-audit"
+    "evidence": "1 замечаний npm run draft-audit"
    },
    {
     "id": "stand",

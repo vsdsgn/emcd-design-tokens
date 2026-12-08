@@ -1,4 +1,4 @@
-# Step symbol — контракт (2026-12-07)
+# Step symbol — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/step-symbol.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -84,7 +84,7 @@
 - Props: `type`: numbered | icon | bullet; `number`: string или слот; `current`: boolean; `success`: boolean.
 - Состояния (Default, Current, Success): `current`, `success` — props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

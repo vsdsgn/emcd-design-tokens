@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "menu",
  "name": "Menu",
- "version": "0d7516caf263",
- "revised": "2026-12-07",
+ "version": "9a7d4b61c22c",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Menu",
@@ -190,6 +190,10 @@
     "fontWeight:font-weight/medium",
     "lineHeight:type/label/sm/line-height"
    ],
+   "Menu item": [
+    "maxw:size/menu/max",
+    "minw:size/menu/min"
+   ],
    "line": [
     "f:border/subtle"
    ]
@@ -355,7 +359,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "ширина корня 300 — числом (min / max — токены)",
   "auditParity": "0 (2026-11-13)",

@@ -108,7 +108,7 @@
 После фазы A (не раньше) пришли: 5–10 пунктов главных расхождений, план фаз B–D с оценкой по дням до цели «Base закрыт», и чем займёшься прямо сейчас. Не жди ответа — начинай фазу B.
 
 <!-- tree:start -->
-<!-- Собрано scripts/agent-tree.mjs из docs/ds-manifest.json (2026-12-07), docs/contracts/*.json и docs/patterns.md — править там, не здесь. -->
+<!-- Собрано scripts/agent-tree.mjs из docs/ds-manifest.json (2026-12-08), docs/contracts/*.json и docs/patterns.md — править там, не здесь. -->
 
 ## 7. Дерево решений «задача → каркас / конструкция / компонент» (P5, 07.12)
 

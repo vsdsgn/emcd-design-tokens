@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "side-panel",
  "name": "Side panel",
- "version": "925ef96722b1",
- "revised": "2026-12-07",
+ "version": "673b496b7db8",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Side panel",
@@ -352,7 +352,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

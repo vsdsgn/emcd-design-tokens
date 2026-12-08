@@ -1,4 +1,4 @@
-# Notification — контракт (2026-12-07)
+# Notification — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/notification.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -89,7 +89,7 @@
 - Props: `status`: unread | read; `actions`: action | close | none | both.
 - Состояния (Default, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

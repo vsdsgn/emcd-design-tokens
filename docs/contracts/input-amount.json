@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "input-amount",
  "name": "Input amount",
- "version": "18d0c171fd01",
- "revised": "2026-12-07",
+ "version": "9999ae44a6f5",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Input amount",
@@ -559,7 +559,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (label text 180)",
   "auditParity": "0 (2026-11-13)",

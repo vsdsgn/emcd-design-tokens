@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "code-cell",
  "name": "Code cell",
- "version": "4630ff7f8ecc",
- "revised": "2026-12-07",
+ "version": "0e1d217afefa",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Code cell",
@@ -391,7 +391,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "marker",
  "name": "Marker",
- "version": "aa72e216e69f",
- "revised": "2026-12-07",
+ "version": "462f1164b900",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Marker",
@@ -396,6 +396,7 @@
     "f:status/success/solid",
     "f:status/warning/solid",
     "r:radius/chip",
+    "r:radius/full",
     "s:data/5",
     "s:data/6",
     "s:data/7",
@@ -412,6 +413,7 @@
    "data/7",
    "data/8",
    "radius/chip",
+   "radius/full",
    "size/dot/md",
    "size/dot/sm",
    "size/legend-swatch",
@@ -422,10 +424,9 @@
    "status/warning/solid"
   ],
   "minmax": [],
-  "rawCount": 14,
+  "rawCount": 4,
   "raw": [
-   "marker:sw=2",
-   "marker:r=9999"
+   "marker:sw=2"
   ]
  },
  "dependencies": {
@@ -523,7 +524,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

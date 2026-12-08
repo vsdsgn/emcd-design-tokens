@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "progress-circle",
  "name": "Progress circle",
- "version": "320262d91616",
- "revised": "2026-12-07",
+ "version": "abd11e983517",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Progress circle",
@@ -558,7 +558,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

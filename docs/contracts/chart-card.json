@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "chart-card",
  "name": "Chart card",
- "version": "6e905fd844d5",
- "revised": "2026-12-07",
+ "version": "0755e01b0037",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Chart card",
@@ -451,7 +451,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "ширина корня 580 числом",
   "auditParity": "0 (2026-11-13)",

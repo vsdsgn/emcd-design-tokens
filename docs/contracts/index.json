@@ -1,7 +1,7 @@
 {
  "$comment": "Реестр контрактов (scripts/contract-build.mjs). Один файл на набор: docs/contracts/<id>.json, схема docs/contracts/schema.json.",
  "schemaVersion": "1.0.0",
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "count": 123,
  "contracts": [
   {
@@ -11,7 +11,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "eb5522e52ecd",
+   "version": "8daca043134f",
    "file": "accordion.json",
    "md": "docs/components/accordion.md"
   },
@@ -22,7 +22,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "c1c5aa42ddf9",
+   "version": "b168afbe3797",
    "file": "account-widget.json",
    "md": "docs/components/account-widget.md"
   },
@@ -33,7 +33,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "263b76686a28",
+   "version": "550d2a0d5de1",
    "file": "action-bar.json",
    "md": "docs/components/action-bar.md"
   },
@@ -44,7 +44,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "f52964922108",
+   "version": "456417938cfb",
    "file": "address.json",
    "md": "docs/components/address.md"
   },
@@ -55,7 +55,7 @@
    "kind": "full",
    "status": "deprecated",
    "level": "atom",
-   "version": "52de11a1ce52",
+   "version": "e176bbcffb66",
    "file": "amount.json",
    "md": "docs/components/amount.md"
   },
@@ -66,7 +66,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "bf54c0ded04b",
+   "version": "74a43b2d5bab",
    "file": "authorization-widget.json",
    "md": "docs/components/authorization-widget.md"
   },
@@ -77,7 +77,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "c36e18836b82",
+   "version": "b0686983a688",
    "file": "avatar.json",
    "md": "docs/components/avatar.md"
   },
@@ -88,7 +88,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "a2918ba967ad",
+   "version": "45e2a0e43d09",
    "file": "avatar-group.json",
    "md": "docs/components/avatar-group.md"
   },
@@ -99,7 +99,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "cf7fc052744f",
+   "version": "e78922f01419",
    "file": "badge.json",
    "md": "docs/components/badge.md"
   },
@@ -110,7 +110,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "bea944325b0b",
+   "version": "6aa130a7bbab",
    "file": "breadcrumb-item.json",
    "md": "docs/components/breadcrumb-item.md"
   },
@@ -121,7 +121,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "47b702ec4d9e",
+   "version": "43f2acd724bc",
    "file": "breadcrumbs.json",
    "md": "docs/components/breadcrumbs.md"
   },
@@ -132,7 +132,7 @@
    "kind": "platform",
    "status": "beta",
    "level": "platform",
-   "version": "0f5c88ce94e1",
+   "version": "c41d2bd625b9",
    "file": "browser-bar.json",
    "md": null
   },
@@ -143,7 +143,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "5ce057520c13",
+   "version": "2799c4aea7ca",
    "file": "bulk-action-bar.json",
    "md": "docs/components/bulk-action-bar.md"
   },
@@ -154,7 +154,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "37de79d8f958",
+   "version": "ca06c0941fc4",
    "file": "button.json",
    "md": "docs/components/button.md"
   },
@@ -165,7 +165,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "402e517074ca",
+   "version": "5d377fc3631a",
    "file": "calendar.json",
    "md": "docs/components/calendar.md"
   },
@@ -176,7 +176,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "5c6c4b6e1a77",
+   "version": "8f7079ac8533",
    "file": "card.json",
    "md": "docs/components/card.md"
   },
@@ -187,7 +187,7 @@
    "kind": "full",
    "status": "draft",
    "level": "molecule",
-   "version": "f38acddbfde6",
+   "version": "0e9d0cabcbf8",
    "file": "chart-axis.json",
    "md": "docs/components/chart-axis.md"
   },
@@ -198,7 +198,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "6e905fd844d5",
+   "version": "0755e01b0037",
    "file": "chart-card.json",
    "md": "docs/components/chart-card.md"
   },
@@ -209,7 +209,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "887d21e5bd32",
+   "version": "3e2cff5ddeb3",
    "file": "chart-crosshair.json",
    "md": "docs/components/chart-crosshair.md"
   },
@@ -220,7 +220,7 @@
    "kind": "full",
    "status": "draft",
    "level": "organism",
-   "version": "5711d89e8582",
+   "version": "4e6bc641ad98",
    "file": "chart-gauge.json",
    "md": "docs/components/chart-gauge.md"
   },
@@ -231,7 +231,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "8c58ca2a284d",
+   "version": "25c8e6f02d00",
    "file": "chart-metric.json",
    "md": "docs/components/chart-metric.md"
   },
@@ -242,7 +242,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "fac7ebf7e6de",
+   "version": "f7dc07566f31",
    "file": "chart-plot.json",
    "md": "docs/components/chart-plot.md"
   },
@@ -253,7 +253,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "4dbcdd225d12",
+   "version": "abfc009e7067",
    "file": "chart-tooltip.json",
    "md": "docs/components/chart-tooltip.md"
   },
@@ -264,7 +264,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "967d5837c8fa",
+   "version": "126fcbe20087",
    "file": "checkbox.json",
    "md": "docs/components/checkbox.md"
   },
@@ -275,7 +275,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "d892f3f0a13d",
+   "version": "a6eafaca92b2",
    "file": "chip.json",
    "md": "docs/components/chip.md"
   },
@@ -286,7 +286,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "4630ff7f8ecc",
+   "version": "0e1d217afefa",
    "file": "code-cell.json",
    "md": "docs/components/code-cell.md"
   },
@@ -297,7 +297,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "4098717e9c24",
+   "version": "bb74330c4f83",
    "file": "code-input.json",
    "md": "docs/components/code-input.md"
   },
@@ -308,7 +308,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "45872226db18",
+   "version": "8caa70b3c27e",
    "file": "currency-item.json",
    "md": "docs/components/currency-item.md"
   },
@@ -319,7 +319,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "atom",
-   "version": "7cbbdca58692",
+   "version": "ceeb209e245e",
    "file": "cursor.json",
    "md": "docs/components/cursor.md"
   },
@@ -330,7 +330,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "c696a2519289",
+   "version": "62b72d73b0c4",
    "file": "date-cell.json",
    "md": "docs/components/date-cell.md"
   },
@@ -341,7 +341,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "09f5bca29b82",
+   "version": "1472883857e1",
    "file": "date-range-field.json",
    "md": "docs/components/date-range-field.md"
   },
@@ -352,7 +352,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "1bc748be6dd3",
+   "version": "ea353bf4381b",
    "file": "date-range-panel.json",
    "md": "docs/components/date-range-panel.md"
   },
@@ -363,7 +363,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "9fa17f7c86bd",
+   "version": "6e995bc0ecfb",
    "file": "divider.json",
    "md": "docs/components/divider.md"
   },
@@ -374,7 +374,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "578cabaa51d6",
+   "version": "bd83e94d68e7",
    "file": "dropdown-panel.json",
    "md": "docs/components/dropdown-panel.md"
   },
@@ -385,7 +385,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "9c5400ed98c2",
+   "version": "3ece50126751",
    "file": "empty-state.json",
    "md": "docs/components/empty-state.md"
   },
@@ -396,7 +396,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "0d73ed8f6fbe",
+   "version": "5f3021f7eb78",
    "file": "file-upload.json",
    "md": "docs/components/file-upload.md"
   },
@@ -407,7 +407,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "0d526ab99845",
+   "version": "083581d0bd68",
    "file": "fleet-summary.json",
    "md": "docs/components/fleet-summary.md"
   },
@@ -418,7 +418,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "a42c4b710f03",
+   "version": "7a3a1eb6b466",
    "file": "floating-button.json",
    "md": "docs/components/floating-button.md"
   },
@@ -429,7 +429,7 @@
    "kind": "platform",
    "status": "beta",
    "level": "platform",
-   "version": "e36101e8839c",
+   "version": "5477b83fad43",
    "file": "home-indicator.json",
    "md": null
   },
@@ -440,7 +440,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "856544e788a4",
+   "version": "bc8223561d54",
    "file": "icon-button.json",
    "md": "docs/components/icon-button.md"
   },
@@ -451,7 +451,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "4b3d63e19957",
+   "version": "2bfc50908aa6",
    "file": "input.json",
    "md": "docs/components/input.md"
   },
@@ -462,7 +462,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "18d0c171fd01",
+   "version": "9999ae44a6f5",
    "file": "input-amount.json",
    "md": "docs/components/input-amount.md"
   },
@@ -473,7 +473,7 @@
    "kind": "platform",
    "status": "draft",
    "level": "platform",
-   "version": "05fa64d85da1",
+   "version": "e49f01255eec",
    "file": "ios-face-id-prompt.json",
    "md": null
   },
@@ -484,7 +484,7 @@
    "kind": "platform",
    "status": "draft",
    "level": "platform",
-   "version": "76df6b65c944",
+   "version": "1f01e1cb6a62",
    "file": "ios-permission-alert.json",
    "md": null
   },
@@ -495,7 +495,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "26581f8dd475",
+   "version": "6a67784d3bb4",
    "file": "key-value-row.json",
    "md": "docs/components/key-value-row.md"
   },
@@ -506,7 +506,7 @@
    "kind": "platform",
    "status": "beta",
    "level": "platform",
-   "version": "3ccc4d34e485",
+   "version": "1175fd75a64d",
    "file": "keyboard.json",
    "md": null
   },
@@ -517,7 +517,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "c442498019d7",
+   "version": "b86e74fc1652",
    "file": "legend-item.json",
    "md": "docs/components/legend-item.md"
   },
@@ -528,7 +528,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "d318c4a8483a",
+   "version": "9c7923435c92",
    "file": "list-item.json",
    "md": "docs/components/list-item.md"
   },
@@ -539,7 +539,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "aa72e216e69f",
+   "version": "462f1164b900",
    "file": "marker.json",
    "md": "docs/components/marker.md"
   },
@@ -550,7 +550,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "0d7516caf263",
+   "version": "9a7d4b61c22c",
    "file": "menu.json",
    "md": "docs/components/menu.md"
   },
@@ -561,7 +561,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "69f0740827ee",
+   "version": "a7df06eac52c",
    "file": "menu-item.json",
    "md": "docs/components/menu-item.md"
   },
@@ -572,7 +572,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "f7e83038306d",
+   "version": "bf75ae4aecb5",
    "file": "modal.json",
    "md": "docs/components/modal.md"
   },
@@ -583,7 +583,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "49d911c18e83",
+   "version": "772173d79549",
    "file": "multiselect.json",
    "md": "docs/components/multiselect.md"
   },
@@ -594,7 +594,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "2325b6e1b026",
+   "version": "7e44caf616e5",
    "file": "multiselect-option.json",
    "md": "docs/components/multiselect-option.md"
   },
@@ -605,7 +605,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "0ac4eff86d93",
+   "version": "1c1d130cf5a8",
    "file": "nav-item.json",
    "md": "docs/components/nav-item.md"
   },
@@ -616,7 +616,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "75c94f67a471",
+   "version": "9048502adae6",
    "file": "notification.json",
    "md": "docs/components/notification.md"
   },
@@ -627,7 +627,7 @@
    "kind": "platform",
    "status": "beta",
    "level": "platform",
-   "version": "55b48f05a3bb",
+   "version": "a360a5bcc460",
    "file": "os-status-bar.json",
    "md": null
   },
@@ -638,7 +638,7 @@
    "kind": "full",
    "status": "service",
    "level": "atom",
-   "version": "55c7b4256a27",
+   "version": "21f7c959c41d",
    "file": "page-dot.json",
    "md": "docs/components/page-dot.md"
   },
@@ -649,7 +649,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "303e910bde3d",
+   "version": "11839c91417a",
    "file": "page-header.json",
    "md": "docs/components/page-header.md"
   },
@@ -660,7 +660,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "d16e7458440a",
+   "version": "66e3e895e5a2",
    "file": "page-indicator.json",
    "md": "docs/components/page-indicator.md"
   },
@@ -671,7 +671,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "e16049bdacb9",
+   "version": "1d8b8c6407e1",
    "file": "pagination.json",
    "md": "docs/components/pagination.md"
   },
@@ -682,7 +682,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "23f5b095745b",
+   "version": "e46756d253aa",
    "file": "pagination-item.json",
    "md": "docs/components/pagination-item.md"
   },
@@ -693,7 +693,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "9c4f720e2ed8",
+   "version": "29e062d3c218",
    "file": "password-field.json",
    "md": "docs/components/password-field.md"
   },
@@ -704,7 +704,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "c1331bb6d0fe",
+   "version": "aa98f711d43b",
    "file": "period-grid-desktop.json",
    "md": "docs/components/period-grid-desktop.md"
   },
@@ -715,7 +715,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "fc9f9ae20c70",
+   "version": "4acbb43b19ee",
    "file": "period-grid-item-desktop.json",
    "md": "docs/components/period-grid-item-desktop.md"
   },
@@ -726,7 +726,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "e97bfe255c8d",
+   "version": "3124ee4ff3ab",
    "file": "period-grid-item-mobile.json",
    "md": "docs/components/period-grid-item-mobile.md"
   },
@@ -737,7 +737,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "c55f2c865ea8",
+   "version": "3ea3be52f4aa",
    "file": "period-grid-mobile.json",
    "md": "docs/components/period-grid-mobile.md"
   },
@@ -748,7 +748,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "e330e7b31df3",
+   "version": "7b670bbd4942",
    "file": "profile-block.json",
    "md": "docs/components/profile-block.md"
   },
@@ -759,7 +759,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "15d1144358da",
+   "version": "9d381b5c110b",
    "file": "progress.json",
    "md": "docs/components/progress.md"
   },
@@ -770,7 +770,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "320262d91616",
+   "version": "abd11e983517",
    "file": "progress-circle.json",
    "md": "docs/components/progress-circle.md"
   },
@@ -781,7 +781,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "552f0e126def",
+   "version": "df86d5ae08a8",
    "file": "promo-card.json",
    "md": "docs/components/promo-card.md"
   },
@@ -792,7 +792,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "bb0bcfc7775a",
+   "version": "d40003e8ab39",
    "file": "promo-carousel.json",
    "md": "docs/components/promo-carousel.md"
   },
@@ -803,7 +803,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "eee4c35702c5",
+   "version": "1e0ab190f91e",
    "file": "radio.json",
    "md": "docs/components/radio.md"
   },
@@ -814,7 +814,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "49848f1491cf",
+   "version": "28a5becded45",
    "file": "radio-card.json",
    "md": "docs/components/radio-card.md"
   },
@@ -825,7 +825,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "162d49656825",
+   "version": "942f94cf4230",
    "file": "scrollbar.json",
    "md": "docs/components/scrollbar.md"
   },
@@ -836,7 +836,7 @@
    "kind": "full",
    "status": "deprecated",
    "level": "molecule",
-   "version": "b2562067db56",
+   "version": "738157d9680e",
    "file": "search.json",
    "md": "docs/components/search.md"
   },
@@ -847,7 +847,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "536068b9aa54",
+   "version": "5e078d85a026",
    "file": "section-header.json",
    "md": "docs/components/section-header.md"
   },
@@ -858,7 +858,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "321f60a6dcd0",
+   "version": "3a2c1d08bd82",
    "file": "segment.json",
    "md": "docs/components/segment.md"
   },
@@ -869,7 +869,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "0e40a690d743",
+   "version": "8da40f36dd34",
    "file": "segmented.json",
    "md": "docs/components/segmented.md"
   },
@@ -880,7 +880,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "78879aca3142",
+   "version": "94064a64ce66",
    "file": "select.json",
    "md": "docs/components/select.md"
   },
@@ -891,7 +891,7 @@
    "kind": "full",
    "status": "deprecated",
    "level": "molecule",
-   "version": "146b8c143126",
+   "version": "ffe980958967",
    "file": "select-compact.json",
    "md": "docs/components/select-compact.md"
   },
@@ -902,7 +902,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "4f785300dcaf",
+   "version": "acef6c47e2f5",
    "file": "selection-group.json",
    "md": "docs/components/selection-group.md"
   },
@@ -913,7 +913,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "670d04233f13",
+   "version": "c2225c333ca4",
    "file": "sheet.json",
    "md": "docs/components/sheet.md"
   },
@@ -924,7 +924,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "925ef96722b1",
+   "version": "673b496b7db8",
    "file": "side-panel.json",
    "md": "docs/components/side-panel.md"
   },
@@ -935,7 +935,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "c18ca2d1ff4f",
+   "version": "906b1b506638",
    "file": "sidebar.json",
    "md": "docs/components/sidebar.md"
   },
@@ -946,7 +946,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "a2738768cc9b",
+   "version": "51ca14e49760",
    "file": "skeleton.json",
    "md": "docs/components/skeleton.md"
   },
@@ -957,7 +957,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "6ac01a0097fa",
+   "version": "b0b83dfb56ed",
    "file": "slider.json",
    "md": "docs/components/slider.md"
   },
@@ -968,7 +968,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "89b75bfddf9d",
+   "version": "05f0daf67a3f",
    "file": "sparkline.json",
    "md": "docs/components/sparkline.md"
   },
@@ -979,7 +979,7 @@
    "kind": "full",
    "status": "deprecated",
    "level": "widget",
-   "version": "67a89d1e9498",
+   "version": "fdce7b28c74b",
    "file": "stacked-bar-widget.json",
    "md": "docs/components/stacked-bar-widget.md"
   },
@@ -990,7 +990,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "b99304ce967b",
+   "version": "e87551c88d0d",
    "file": "stat-card.json",
    "md": "docs/components/stat-card.md"
   },
@@ -1001,7 +1001,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "45917705d470",
+   "version": "6fdf7c482773",
    "file": "stat-strip.json",
    "md": "docs/components/stat-strip.md"
   },
@@ -1012,7 +1012,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "aa0315847dfe",
+   "version": "970f42ab6e08",
    "file": "status.json",
    "md": "docs/components/status.md"
   },
@@ -1023,7 +1023,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "ab93cadfa8be",
+   "version": "b14104841084",
    "file": "status-bar.json",
    "md": "docs/components/status-bar.md"
   },
@@ -1034,7 +1034,7 @@
    "kind": "template",
    "status": "template",
    "level": "organism",
-   "version": "665d2c7e8645",
+   "version": "4214d82d2cae",
    "file": "status-screen.json",
    "md": null
   },
@@ -1045,7 +1045,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "f2118611ae01",
+   "version": "d08a384be4b0",
    "file": "status-screen-fullscreen.json",
    "md": "docs/components/status-screen-fullscreen.md"
   },
@@ -1056,7 +1056,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "a51ccbc4ebcf",
+   "version": "ca9072083983",
    "file": "status-screen-fullscreen-details.json",
    "md": "docs/components/status-screen-fullscreen-details.md"
   },
@@ -1067,7 +1067,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "3bb893f55581",
+   "version": "bf8cbe9cfd5d",
    "file": "status-summary.json",
    "md": "docs/components/status-summary.md"
   },
@@ -1078,7 +1078,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "f040e69407ac",
+   "version": "daac6ea7ce3a",
    "file": "step.json",
    "md": "docs/components/step.md"
   },
@@ -1089,7 +1089,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "9080bed93732",
+   "version": "71a171f9e449",
    "file": "step-progress.json",
    "md": "docs/components/step-progress.md"
   },
@@ -1100,7 +1100,7 @@
    "kind": "full",
    "status": "service",
    "level": "atom",
-   "version": "b634c7e2541d",
+   "version": "35e4789c4c64",
    "file": "step-segment.json",
    "md": "docs/components/step-segment.md"
   },
@@ -1111,7 +1111,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "372728e3bcd9",
+   "version": "5b67c6d956ac",
    "file": "step-symbol.json",
    "md": "docs/components/step-symbol.md"
   },
@@ -1122,7 +1122,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "09e8855fdee5",
+   "version": "0db15958c5a3",
    "file": "step-text-vertical.json",
    "md": "docs/components/step-text-vertical.md"
   },
@@ -1133,7 +1133,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "bda432dc6780",
+   "version": "f9877356a1cf",
    "file": "step-trail.json",
    "md": "docs/components/step-trail.md"
   },
@@ -1144,7 +1144,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "a793b9d61e08",
+   "version": "72dfe9efcdd2",
    "file": "stepper-vertical.json",
    "md": "docs/components/stepper-vertical.md"
   },
@@ -1155,7 +1155,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "d20ef167ea7f",
+   "version": "2e228854bad1",
    "file": "suggest.json",
    "md": "docs/components/suggest.md"
   },
@@ -1166,7 +1166,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "7675689dfc11",
+   "version": "16344ff210b7",
    "file": "tab.json",
    "md": "docs/components/tab.md"
   },
@@ -1177,7 +1177,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "d14098ad6783",
+   "version": "6b9d304d1075",
    "file": "tab-bar.json",
    "md": "docs/components/tab-bar.md"
   },
@@ -1188,7 +1188,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "1d35a9bd8158",
+   "version": "bb26a7b3106b",
    "file": "tab-bar-item.json",
    "md": "docs/components/tab-bar-item.md"
   },
@@ -1199,7 +1199,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "6d15eb7c8a10",
+   "version": "fb79d0e09dcc",
    "file": "table-cell.json",
    "md": "docs/components/table-cell.md"
   },
@@ -1210,7 +1210,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "32de6841f73d",
+   "version": "04d334dd8e09",
    "file": "table-header-cell.json",
    "md": "docs/components/table-header-cell.md"
   },
@@ -1221,7 +1221,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "46432c010ff5",
+   "version": "5880393d1415",
    "file": "table-row.json",
    "md": "docs/components/table-row.md"
   },
@@ -1232,7 +1232,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "332889a85b0a",
+   "version": "972accb07e68",
    "file": "table-summary-bar.json",
    "md": "docs/components/table-summary-bar.md"
   },
@@ -1243,7 +1243,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "3444fad7d604",
+   "version": "62389733a7f2",
    "file": "tabs.json",
    "md": "docs/components/tabs.md"
   },
@@ -1254,7 +1254,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "dee0d5346dad",
+   "version": "42c47841194b",
    "file": "text-block.json",
    "md": "docs/components/text-block.md"
   },
@@ -1265,7 +1265,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "596ae8eb645e",
+   "version": "db983e8d4d19",
    "file": "textarea.json",
    "md": "docs/components/textarea.md"
   },
@@ -1276,7 +1276,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "bd9af6ed4543",
+   "version": "fefae94ed522",
    "file": "time-picker-wheel.json",
    "md": "docs/components/time-picker-wheel.md"
   },
@@ -1287,7 +1287,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "5c6d028f0f5c",
+   "version": "5aa671b4b208",
    "file": "toast.json",
    "md": "docs/components/toast.md"
   },
@@ -1298,7 +1298,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "2f9c2b4cca89",
+   "version": "bfb18aa489f6",
    "file": "toggle.json",
    "md": "docs/components/toggle.md"
   },
@@ -1309,7 +1309,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "f63fedd6561b",
+   "version": "b621ad76978c",
    "file": "tooltip.json",
    "md": "docs/components/tooltip.md"
   },
@@ -1320,7 +1320,7 @@
    "kind": "full",
    "status": "service",
    "level": "atom",
-   "version": "97dd5a262b4d",
+   "version": "c42cf1c226ab",
    "file": "tooltip-arrow.json",
    "md": "docs/components/tooltip-arrow.md"
   },
@@ -1331,7 +1331,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "7aec6564ee1c",
+   "version": "ea1ac0a28799",
    "file": "tooltip-tour.json",
    "md": "docs/components/tooltip-tour.md"
   },
@@ -1342,7 +1342,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "a345354da2ac",
+   "version": "1396882686dd",
    "file": "top-bar.json",
    "md": "docs/components/top-bar.md"
   },
@@ -1353,7 +1353,7 @@
    "kind": "full",
    "status": "beta",
    "level": "widget",
-   "version": "fb26fda5aa9e",
+   "version": "6a45f840e0e5",
    "file": "transaction.json",
    "md": "docs/components/transaction.md"
   }

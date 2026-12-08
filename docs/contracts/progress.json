@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "progress",
  "name": "Progress",
- "version": "15d1144358da",
- "revised": "2026-12-07",
+ "version": "9d381b5c110b",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Progress",
@@ -385,7 +385,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (value 200)",
   "auditParity": "0 (2026-11-13)",

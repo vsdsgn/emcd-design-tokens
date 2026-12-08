@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "button",
  "name": "Button",
- "version": "37de79d8f958",
- "revised": "2026-12-07",
+ "version": "ca06c0941fc4",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Button",
@@ -531,12 +531,12 @@
     "w:space/2"
    ],
    "label": [
-    "f:action/primary/default",
     "f:text/accent",
     "f:text/accent-hover",
     "f:text/accent-pressed",
     "f:text/danger",
     "f:text/disabled",
+    "f:text/link",
     "f:text/on-accent",
     "f:text/primary",
     "fontFamily:font/family/text",
@@ -640,6 +640,7 @@
    "text/accent-pressed",
    "text/danger",
    "text/disabled",
+   "text/link",
    "text/on-accent",
    "text/primary",
    "touch/is-coarse",
@@ -852,7 +853,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний (min-width — `size/button/min` во всех вариантах)",
   "auditParity": "0 (2026-11-13)",

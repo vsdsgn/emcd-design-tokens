@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "date-range-field",
  "name": "Date range field",
- "version": "09f5bca29b82",
- "revised": "2026-12-07",
+ "version": "1472883857e1",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Date range field",
@@ -342,7 +342,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

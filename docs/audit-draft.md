@@ -1,4 +1,4 @@
-# Аудит draft-наборов (2026-12-07)
+# Аудит draft-наборов (2026-12-08)
 
 Собрано `scripts/draft-audit.mjs` из `docs/ds-manifest.json` — править там, не здесь. Наборы в Figma не менялись.
 Это проверка по манифесту, а не «Готово»: плагины `audit` и `variables-check`, стенд и контракт по каждому набору — при переводе в beta.
@@ -7,7 +7,7 @@
 
 - Наборов не в beta: 39 (draft 28, другой статус 11: Amount · deprecated (deprecated), _Sidebar avatar trigger (нет), _Sidebar nav item (нет), _Page dot (service), Search · deprecated (deprecated), Select compact · deprecated (deprecated), _Step segment (service), _Tooltip arrow (service), _Top bar trigger (нет), Status screen (template), Stacked bar widget · deprecated (deprecated)).
 - Без замечаний по манифесту: 9 (Bulk action bar, File upload, _Page dot, Side panel, Status bar, _Step segment, _Tooltip arrow, Status screen, Profile block).
-- Наборов с замечанием: DESC — 27, RAW — 17, SERVICE — 7, AXES — 6, MATRIX — 4, BOARD — 2, MINMAX — 1.
+- Наборов с замечанием: DESC — 27, RAW — 16, SERVICE — 7, AXES — 6, MATRIX — 4, BOARD — 2, MINMAX — 1.
 
 Коды: DESC — разделы описания; MATRIX — неполная матрица осей; AXES — булева ось (кроме осей выбора Status / Selected и списка BOOL_OK) или Left / Right; PROPS — свойство не привязано ни в одном варианте; MINMAX — min / max числом; RAW — значения без переменной (без размеров образца на корне и зоны нажатия; строки реестра docs/exceptions.md — в списке RAW_OK); SERVICE — у набора с Hover / Pressed / Focus нет служебных слоёв; BOARD — нет борды v3 или её разделов (разделы, которых у набора нет по смыслу, перечисляет блок «Не собрано в этой версии» на самой борде).
 
@@ -30,12 +30,12 @@
 | Period grid item · Mobile | Period grid item | 6 | DESC: нет: Правила:, A11y:<br>RAW: `(root):p=3`, `(root):p=2`, `(root):r=10`, `(root):sw=1`<br>SERVICE: нет кольца фокуса, зоны нажатия, безопасного поля |
 | Search · deprecated | Search | 10 | DESC: нет: Status: первой строкой, Когда использовать:, Правила:, A11y:<br>SERVICE: нет кольца фокуса, зоны нажатия, безопасного поля |
 | Select compact · deprecated | Select compact | 15 | DESC: нет: Status: первой строкой, Когда использовать:, Правила:, A11y: |
-| Slider | Slider | 56 | DESC: нет: Правила:<br>MATRIX: 56 из 128<br>AXES: `Labels` — булева ось (On \| Off)<br>RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 4<br>SERVICE: нет безопасного поля |
+| Slider | Slider | 56 | DESC: нет: Правила:<br>MATRIX: 56 из 128<br>AXES: `Labels` — булева ось (On \| Off)<br>RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 2<br>SERVICE: нет безопасного поля |
 | Sparkline | Sparkline | 7 | DESC: нет: Правила:<br>RAW: `halo:o=0.24`, `area:o=0.45` |
 | Status bar | Status bar | 1 | — |
 | Step text vertical | Stepper vertical | 24 | DESC: нет: Правила:, A11y:<br>AXES: `Leading Text` — булева ось (On \| Off)<br>RAW: `Step Symbol:sw=1`, `Vector:sw=1.13` |
 | Stepper vertical | Stepper vertical | 8 | DESC: нет: Правила:, A11y:<br>AXES: `Spacing` — булева ось (Off \| On)<br>AXES: `Leading Text` — булева ось (Off \| On)<br>RAW: `Step Symbol:sw=1`, `Step Trail:gap=3` |
-| Text block | Text block | 4 | DESC: нет: Правила:, A11y:<br>RAW: `(root):gap=2` |
+| Text block | Text block | 4 | DESC: нет: Правила:, A11y: |
 
 ## Организмы (13)
 

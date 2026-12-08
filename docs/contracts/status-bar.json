@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "status-bar",
  "name": "Status bar",
- "version": "ab93cadfa8be",
- "revised": "2026-12-07",
+ "version": "b14104841084",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Status bar",
@@ -433,7 +433,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

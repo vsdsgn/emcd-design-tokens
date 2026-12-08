@@ -1,4 +1,4 @@
-# Accordion — контракт (2026-12-07)
+# Accordion — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/accordion.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -105,7 +105,7 @@
 - Props: `size`: m | l; `open`: boolean; `label`: string или слот; `divider`: boolean = true; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean.
 - Состояния (Default, Hover, Skeleton, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; `skeleton`, `disabled` — props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

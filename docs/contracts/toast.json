@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "toast",
  "name": "Toast",
- "version": "5c6d028f0f5c",
- "revised": "2026-12-07",
+ "version": "5aa671b4b208",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Toast",
@@ -535,7 +535,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 13.11 (ночь: крестик Informer Neutral `icon/inverse`, полоса Informer по высоте, ряд кнопок Card по центру) не перезапускался",
   "variablesCheck": "ширина корня 400 / 375 числом",
   "auditParity": "0 (13.11, прогон по страницам компонентов)",

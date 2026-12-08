@@ -1,4 +1,4 @@
-# Dropdown panel — контракт (2026-12-07)
+# Dropdown panel — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/dropdown-panel.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -104,7 +104,7 @@
 - Vue: `<DsDropdownPanel>`; Flutter: `DsDropdownPanel`.
 - Props: `content`: list | empty; `showTabs`: boolean = true; `showReset`: boolean = true; `showSearch`: boolean = true.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 480 — числом.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "empty-state",
  "name": "Empty state",
- "version": "9c5400ed98c2",
- "revised": "2026-12-07",
+ "version": "3ece50126751",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Empty state",
@@ -481,7 +481,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "ширина корня числом (560 / 320 / 280 / 720 / 520)",
   "auditParity": "0 (2026-11-13)",

@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "page-header",
  "name": "Page header",
- "version": "303e910bde3d",
- "revised": "2026-12-07",
+ "version": "11839c91417a",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Page header",
@@ -464,7 +464,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "ширина корня числом (1120 / 375)",
   "auditParity": "0 (2026-11-13)",

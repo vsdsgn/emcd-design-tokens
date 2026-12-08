@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "file-upload",
  "name": "File upload",
- "version": "0d73ed8f6fbe",
- "revised": "2026-12-07",
+ "version": "5f3021f7eb78",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "File upload",
@@ -356,7 +356,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

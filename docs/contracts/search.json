@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "search",
  "name": "Search",
- "version": "b2562067db56",
- "revised": "2026-12-07",
+ "version": "738157d9680e",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Search",
@@ -352,7 +352,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "variablesCheck": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "auditParity": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",

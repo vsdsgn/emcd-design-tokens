@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "promo-carousel",
  "name": "Promo carousel",
- "version": "bb0bcfc7775a",
- "revised": "2026-12-07",
+ "version": "d40003e8ab39",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Promo carousel",
@@ -273,7 +273,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "variablesCheck": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "auditParity": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",

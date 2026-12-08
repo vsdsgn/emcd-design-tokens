@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "floating-button",
  "name": "Floating button",
- "version": "a42c4b710f03",
- "revised": "2026-12-07",
+ "version": "7a3a1eb6b466",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Floating button",
@@ -563,7 +563,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

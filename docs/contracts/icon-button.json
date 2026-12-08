@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "icon-button",
  "name": "Icon button",
- "version": "856544e788a4",
- "revised": "2026-12-07",
+ "version": "bc8223561d54",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Icon button",
@@ -933,7 +933,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "`minWidth 58 @tooltip` числом",
   "auditParity": "0 (2026-11-13)",

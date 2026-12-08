@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "tooltip-tour",
  "name": "Tooltip tour",
- "version": "7aec6564ee1c",
- "revised": "2026-12-07",
+ "version": "ea1ac0a28799",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Tooltip tour",
@@ -226,6 +226,9 @@
     "fontWeight:font-weight/medium",
     "lineHeight:type/label/md/line-height"
    ],
+   "header": [
+    "gap:space/8"
+   ],
    "title": [
     "f:text/on-accent",
     "f:text/primary",
@@ -311,10 +314,9 @@
    "minw=58 size/tooltip/min",
    "maxw=320 size/tooltip/max"
   ],
-  "rawCount": 8,
+  "rawCount": 4,
   "raw": [
-   "(root):w=320",
-   "header:gap=8"
+   "(root):w=320"
   ]
  },
  "dependencies": {
@@ -478,7 +480,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

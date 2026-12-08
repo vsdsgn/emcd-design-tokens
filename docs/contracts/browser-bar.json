@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "browser-bar",
  "name": "Browser bar",
- "version": "0f5c88ce94e1",
- "revised": "2026-12-07",
+ "version": "c41d2bd625b9",
+ "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
   "name": "Browser bar",
@@ -260,7 +260,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "currency-item",
  "name": "Currency item",
- "version": "45872226db18",
- "revised": "2026-12-07",
+ "version": "8caa70b3c27e",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Currency item",
@@ -475,7 +475,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

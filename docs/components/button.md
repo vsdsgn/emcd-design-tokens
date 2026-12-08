@@ -1,4 +1,4 @@
-# Button — контракт (2026-12-07)
+# Button — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/button.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -91,7 +91,7 @@
 - `spinner`: высота `icon/size/control`, `icon/size/inline`, `icon/size/sm`; ширина `icon/size/control`, `icon/size/inline`, `icon/size/sm`.
 - `icon left`: высота `icon/size/control`, `icon/size/inline`, `icon/size/sm`; ширина `icon/size/control`, `icon/size/inline`, `icon/size/sm`.
 - `pad L`: ширина `space/2`.
-- `label`: заливка / цвет `action/primary/default`, `text/accent`, `text/accent-hover`, `text/accent-pressed`, `text/danger`, `text/disabled`, `text/on-accent`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`, `type/label/sm`.
+- `label`: заливка / цвет `text/accent`, `text/accent-hover`, `text/accent-pressed`, `text/danger`, `text/disabled`, `text/link`, `text/on-accent`, `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`, `type/label/sm`.
 - `pad R`: ширина `space/2`.
 - `badge`: заливка / цвет `accent/subtle`, `action/inverse/default`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
 - `icon right`: высота `icon/size/control`, `icon/size/inline`, `icon/size/sm`; ширина `icon/size/control`, `icon/size/inline`, `icon/size/sm`.
@@ -118,7 +118,7 @@
 - `iconLeft` / `iconRight` в коде — слоты, а не boolean + swap.
 - `type`: primary | secondary | tertiary | link; `tone` вне матрицы (Primary · Danger, Tertiary · Accent) код не применяет — класс тона не ставится.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний (min-width — `size/button/min` во всех вариантах).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

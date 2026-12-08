@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "ios-permission-alert",
  "name": "iOS Permission alert",
- "version": "76df6b65c944",
- "revised": "2026-12-07",
+ "version": "1f01e1cb6a62",
+ "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
   "name": "iOS Permission alert",
@@ -176,7 +176,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

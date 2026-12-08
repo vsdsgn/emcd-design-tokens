@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "slider",
  "name": "Slider",
- "version": "6ac01a0097fa",
- "revised": "2026-12-07",
+ "version": "b0b83dfb56ed",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Slider",
@@ -512,7 +512,7 @@
   "minmax": [
    "minw=160 size/field/min"
   ],
-  "rawCount": 348,
+  "rawCount": 292,
   "raw": [
    "(root):w=343",
    "track:h=18",
@@ -522,9 +522,7 @@
    "hit area · fine:w=24",
    "hit area · fine:h=24",
    "thumb · start:sw=3",
-   "thumb · end:sw=3",
-   "bg:r=2",
-   "fill:r=2"
+   "thumb · end:sw=3"
   ]
  },
  "dependencies": {
@@ -690,7 +688,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,
@@ -710,7 +708,7 @@
    },
    {
     "code": "RAW",
-    "text": "`track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 4"
+    "text": "`track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 2"
    },
    {
     "code": "SERVICE",

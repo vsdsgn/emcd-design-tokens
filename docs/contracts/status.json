@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "status",
  "name": "Status",
- "version": "aa0315847dfe",
- "revised": "2026-12-07",
+ "version": "970f42ab6e08",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Status",
@@ -289,7 +289,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний (Status и `_Dot`)",
   "variablesCheck": "`maxWidth 240 @label` числом",
   "auditParity": "0 (2026-11-13), включая `_Dot`",

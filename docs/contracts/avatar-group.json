@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "avatar-group",
  "name": "Avatar group",
- "version": "a2918ba967ad",
- "revised": "2026-12-07",
+ "version": "45e2a0e43d09",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Avatar group",
@@ -410,7 +410,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: отрицательный зазор −4 / −6 / −8 (нахлёст аватаров)",
   "auditParity": "0 (2026-11-13)",

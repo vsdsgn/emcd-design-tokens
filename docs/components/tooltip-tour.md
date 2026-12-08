@@ -1,4 +1,4 @@
-# Tooltip tour — контракт (2026-12-07)
+# Tooltip tour — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/tooltip-tour.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -80,6 +80,7 @@
 ## 10. Tokens
 - `корень`: эффект `shadow/ambient`, `shadow/key`; заливка / цвет `surface/accent`, `surface/raised`; интервал `space/8`; maxw `size/tooltip/max`; мин. ширина `size/tooltip/min`; отступы `surface/padding/md`; радиус `radius/container`; обводка `border/default`; толщина обводки `border/width/default`.
 - `step`: заливка / цвет `text/on-accent`, `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `header`: интервал `space/8`.
 - `title`: заливка / цвет `text/on-accent`, `text/primary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/sm`.
 - `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - `description`: заливка / цвет `text/on-accent`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
@@ -89,7 +90,7 @@
 - `skip`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - `next`: заливка / цвет `action/secondary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`.
 - Min / max корня: minWidth 58 size/tooltip/min, maxWidth 320 size/tooltip/max.
-- Значений без переменной: 8 (напр. `(root):w=320`, `header:gap=8`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 4 (напр. `(root):w=320`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -107,7 +108,7 @@
 - Props: `placement`: top | bottom; `tone`: neutral | accent; `step`: string или слот; `title`: string или слот; `description`: string или слот; `showStep`: boolean = false; `showSkip`: boolean = false; `showClose`: boolean = true; `showMedia`: boolean = true; `showProgress`: boolean = true.
 - Код (02.12): `TooltipTour` — `title`, `description`, `step` / `total` (точки Page indicator и «Шаг N из M»), `showStep` / `showSkip` (по умолчанию false), `showClose` + `onClose`, `showMedia` + `media` (узел картинки), `showProgress`, `onNext` (на последнем шаге — `doneLabel` «Готово»), `onSkip`; `placement` top | bottom, `tone` neutral | accent; Esc — `onSkip` ?? `onClose`. В Accent «Далее» — `action/secondary/default` + `text/primary`, как в Figma.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

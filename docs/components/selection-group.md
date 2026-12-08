@@ -1,4 +1,4 @@
-# Selection group — контракт (2026-12-07)
+# Selection group — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/selection-group.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -106,7 +106,7 @@
 - Props: `type`: checkbox | radio | toggle; `direction`: vertical | horizontal; `size`: s | m; `showLabel`: boolean = true; `showHelper`: boolean = true; `label`: string или слот; `helper`: string или слот; `error`: boolean; `disabled`: boolean.
 - Состояния (Default, Error, Disabled): `error`, `disabled` — props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (label 436, helper 436).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

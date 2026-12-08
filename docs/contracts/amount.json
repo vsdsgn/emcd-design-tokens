@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "amount",
  "name": "Amount",
- "version": "52de11a1ce52",
- "revised": "2026-12-07",
+ "version": "e176bbcffb66",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Amount",
@@ -613,7 +613,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

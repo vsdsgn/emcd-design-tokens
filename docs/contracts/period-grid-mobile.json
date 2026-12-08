@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "period-grid-mobile",
  "name": "Period grid · Mobile",
- "version": "c55f2c865ea8",
- "revised": "2026-12-07",
+ "version": "3ea3be52f4aa",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Period grid · Mobile",
@@ -205,7 +205,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

@@ -1,4 +1,4 @@
-# Slider — контракт · draft (2026-12-07)
+# Slider — контракт · draft (2026-12-08)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/slider.json` (источники — `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs`) — править там, не здесь.
@@ -91,7 +91,7 @@
 - `thumb · end`: заливка / цвет `control/knob`, `control/knob-disabled`; высота `icon/size/2xs`; обводка `control/checked`; ширина `icon/size/2xs`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/chip`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · fine`: видимость `touch/is-fine` · `hit area · coarse`: видимость `touch/is-coarse` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
 - Min / max корня: minWidth 160 size/field/min.
-- Значений без переменной: 348 (напр. `(root):w=343`, `track:h=18`, `thumb:sw=3`, `thumb:w=18`).
+- Значений без переменной: 292 (напр. `(root):w=343`, `track:h=18`, `thumb:sw=3`, `thumb:w=18`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
@@ -108,13 +108,13 @@
 - Props: `type`: single | range; `steps`: 3 | 5 | 10 | continuous; `labels`: boolean; `size`: s | m; `label`: string или слот; `value`: string или слот; `description`: string или слот; `showLabel`: boolean = true; `showDescription`: boolean = true; `infoIcon`: boolean = false; `disabled`: boolean.
 - Состояния (Default, Disabled, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:
   - MATRIX: 56 из 128
   - AXES: `Labels` — булева ось (On | Off)
-  - RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 4
+  - RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 2
   - SERVICE: нет безопасного поля
 
 ## 15. Migration

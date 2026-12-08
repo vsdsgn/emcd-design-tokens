@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "code-input",
  "name": "Code input",
- "version": "4098717e9c24",
- "revised": "2026-12-07",
+ "version": "bb74330c4f83",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Code input",
@@ -350,7 +350,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (message 356)",
   "auditParity": "0 (2026-11-13)",

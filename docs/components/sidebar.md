@@ -1,4 +1,4 @@
-# Sidebar — контракт (2026-12-07)
+# Sidebar — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/sidebar.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -88,11 +88,11 @@
 - `Header`: интервал `space/12`; отступы `space/12`, `space/20`.
 - `brand`: отступы `space/12`, `space/4`.
 - `logo`: интервал `space/12`.
-- `language`: заливка / цвет `action/secondary/default`, `surface/level-2`; интервал `space/2`; высота `control/height/xs`; отступы `space/10`, `space/4`; радиус `radius/control-xs`.
+- `language`: заливка / цвет `action/tertiary/default`, `surface/level-2`; интервал `space/2`; высота `control/height/xs`; отступы `space/10`, `space/4`; радиус `radius/control-xs`; обводка `control/border/default`; толщина обводки `border/width/default`.
 - `Nav`: интервал `space/2`.
 - `Nav item`: заливка / цвет `action/secondary/default`; интервал `space/12`, `space/8`; высота `control/height/md`; отступы `space/6`, `space/8`; радиус `radius/control`; ширина `size/row/compact`.
 - `divider`: отступы `space/6`, `space/8`.
-- `line`: заливка / цвет `border/subtle`; высота `border/width/default`.
+- `line`: заливка / цвет `border/subtle`, `surface/level-3`; высота `border/width/default`.
 - `promo`: заливка / цвет `surface/level-1`; интервал `space/8`; отступы `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `Footer`: интервал `space/12`, `space/4`; отступы `space/16`, `space/8`.
 - `account`: заливка / цвет `surface/level-2`; интервал `space/12`; отступы `space/8`; радиус `radius/control`.
@@ -111,11 +111,10 @@
 - `Circle button`: заливка / цвет `surface/level-2`; радиус `radius/full`.
 - `Primary navigation`: интервал `space/4`; отступы `space/10`.
 - `Divider`: отступы `space/16`.
-- `Rectangle`: заливка / цвет `surface/level-3`.
 - `Secondary navigation`: интервал `space/4`; отступы `space/10`.
 - `Account`: заливка / цвет `surface/level-2`; интервал `space/4`; отступы `space/8`; радиус `radius/control`.
 - `icon`: отступы `space/4`.
-- `Text`: отступы `space/6`, `space/8`.
+- `name group`: отступы `space/6`, `space/8`.
 - `Alexandrewang`: заливка / цвет `text/primary`; типографика `font/family/text`, `type/label/lg`.
 - `Профиль`: заливка / цвет `text/accent`; типографика `font/family/text`, `type/label/sm`.
 - Значений без переменной: 10 (напр. `(root):h=800`, `(root):w=375`, `(root):h=812`, `actions:gap=8`) — размеры слоёв зон и то, что перечислено в разделе 14.
@@ -136,7 +135,7 @@
 - Props: `collapsed`: boolean; `layout`: sidebar | fullscreen | full; `header`: string или слот; `nav`: string или слот; `footer`: string или слот; `promo`: boolean = true.
 - Layout=Full (код 02.12): `layout="full"` — `SidebarFull`: панель 250 / 238, шапка (`showPlatform` / `onPlatform` — чип платформы, `logo`, `language` / `onLanguage`), `balance` { label, currency, value, cents, hideLabel, onHide }, `hotkeys` [{ icon, label, onClick }] — круглые кнопки 40, `items` и `secondaryItems` → `SidebarNavItem` (служебный `_Sidebar nav item`: `label`, `icon` — `nav-*`, `selected`, `lock`, `badge`, `badgeTone` neutral | accent, `href` / `onClick`), `promo` (узел), `account` { name, link, onClick }. Layout=Fullscreen в коде пока нет.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — высота 800 корня — числом (образец).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

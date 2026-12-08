@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "tab",
  "name": "Tab",
- "version": "7675689dfc11",
- "revised": "2026-12-07",
+ "version": "16344ff210b7",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Tab",
@@ -577,7 +577,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "`maxWidth 240 @label` числом",
   "auditParity": "0 (2026-11-13)",

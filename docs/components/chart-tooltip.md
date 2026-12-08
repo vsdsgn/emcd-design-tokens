@@ -1,4 +1,4 @@
-# Chart tooltip — контракт (2026-12-07)
+# Chart tooltip — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/chart-tooltip.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -66,11 +66,13 @@
 
 ## 10. Tokens
 - `корень`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/12`; maxw `size/tooltip/max`; мин. ширина `size/chart-tooltip/min`; отступы `space/12`; радиус `radius/sm`; обводка `border/default`; толщина обводки `border/width/default`.
+- `row 1 group`: интервал `space/2`.
 - `row 1`: интервал `space/8`.
 - `label`: интервал `space/8`; отступы `space/16`.
 - `swatch`: высота `size/legend-swatch`; ширина `size/legend-swatch`.
 - `series`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `value`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `fiat`: отступы `space/20`.
 - `unit`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `fiat value`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `more`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
@@ -79,11 +81,13 @@
 - `date wrap`: отступы `space/16`.
 - `date`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `time`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
+- `row 2 group`: интервал `space/2`.
 - `row 2`: интервал `space/8`.
+- `row 3 group`: интервал `space/2`.
 - `row 3`: интервал `space/8`.
+- `row 4 group`: интервал `space/2`.
 - `row 4`: интервал `space/8`.
 - Min / max корня: minWidth 168 size/chart-tooltip/min, maxWidth 320 size/tooltip/max.
-- Значений без переменной: 20 (напр. `row 1 group:gap=2`, `fiat:p=20`, `row 2 group:gap=2`, `row 3 group:gap=2`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -101,7 +105,7 @@
 - Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).
 - `rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "pagination-item",
  "name": "Pagination item",
- "version": "23f5b095745b",
- "revised": "2026-12-07",
+ "version": "e46756d253aa",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Pagination item",
@@ -391,7 +391,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

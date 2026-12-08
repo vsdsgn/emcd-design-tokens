@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "key-value-row",
  "name": "Key-value row",
- "version": "26581f8dd475",
- "revised": "2026-12-07",
+ "version": "6a67784d3bb4",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Key-value row",
@@ -356,7 +356,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (value 200)",
   "auditParity": "0 (2026-11-13)",

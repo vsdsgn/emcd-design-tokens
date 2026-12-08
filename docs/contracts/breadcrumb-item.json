@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "breadcrumb-item",
  "name": "Breadcrumb item",
- "version": "bea944325b0b",
- "revised": "2026-12-07",
+ "version": "6aa130a7bbab",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Breadcrumb item",
@@ -323,7 +323,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "`raw text: label` — текст без текстового стиля",
   "variablesCheck": "`maxWidth 200 @label` числом",
   "auditParity": "0 (2026-11-13)",

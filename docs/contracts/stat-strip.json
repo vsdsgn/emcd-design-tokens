@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "stat-strip",
  "name": "Stat strip",
- "version": "45917705d470",
- "revised": "2026-12-07",
+ "version": "6fdf7c482773",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Stat strip",
@@ -461,7 +461,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

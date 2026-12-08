@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "chart-gauge",
  "name": "Chart gauge",
- "version": "5711d89e8582",
- "revised": "2026-12-07",
+ "version": "4e6bc641ad98",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Chart gauge",
@@ -426,7 +426,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся (draft)",
   "variablesCheck": "не прогонялся (draft)",
   "auditParity": "не прогонялся (draft)",

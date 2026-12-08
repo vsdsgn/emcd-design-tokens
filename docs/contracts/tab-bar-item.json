@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "tab-bar-item",
  "name": "Tab bar item",
- "version": "1d35a9bd8158",
- "revised": "2026-12-07",
+ "version": "bb26a7b3106b",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Tab bar item",
@@ -444,7 +444,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "`raw radius 12 @state layer` — радиус слоя состояния числом",
   "variablesCheck": "`maxWidth 72 @label` числом",
   "auditParity": "0 (2026-11-13)",

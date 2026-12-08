@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "chart-crosshair",
  "name": "Chart crosshair",
- "version": "887d21e5bd32",
- "revised": "2026-12-07",
+ "version": "3e2cff5ddeb3",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Chart crosshair",
@@ -254,7 +254,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

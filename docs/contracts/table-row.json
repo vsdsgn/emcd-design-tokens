@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "table-row",
  "name": "Table row",
- "version": "46432c010ff5",
- "revised": "2026-12-07",
+ "version": "5880393d1415",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Table row",
@@ -284,7 +284,7 @@
    "(root):w=840",
    "hit area · web:w=840",
    "hit area · web:h=48",
-   "hit area · web:h=80"
+   "hit area · web:h=64"
   ]
  },
  "dependencies": {
@@ -423,7 +423,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

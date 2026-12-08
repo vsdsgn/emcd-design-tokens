@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "chip",
  "name": "Chip",
- "version": "d892f3f0a13d",
- "revised": "2026-12-07",
+ "version": "a6eafaca92b2",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Chip",
@@ -336,6 +336,7 @@
    ],
    "state layer": [
     "f:state/layer",
+    "f:state/layer-inverse",
     "o:state/hover",
     "o:state/pressed",
     "r:radius/control",
@@ -371,6 +372,7 @@
    "space/8",
    "state/hover",
    "state/layer",
+   "state/layer-inverse",
    "state/pressed",
    "status/danger/solid",
    "status/success/solid",
@@ -443,7 +445,7 @@
     "12 · Локали и RTL"
    ]
   },
-  "descriptionLength": 1675,
+  "descriptionLength": 1709,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -456,7 +458,7 @@
    "Legacy:",
    "Размеры (01.",
    "Selected (18.",
-   "Status dot (18."
+   "Статус (18."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -564,7 +566,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "`maxWidth 192 @label` числом (корень — `size/chip/max`)",
   "auditParity": "0 (2026-11-13)",

@@ -1,4 +1,4 @@
-# Table row — контракт (2026-12-07)
+# Table row — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/table-row.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -89,7 +89,7 @@
 - `cell · Статус`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/12`.
 - `cell · ⋯`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/xs`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
-- Значений без переменной: 36 (напр. `(root):w=840`, `hit area · web:w=840`, `hit area · web:h=48`, `hit area · web:h=80`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 36 (напр. `(root):w=840`, `hit area · web:w=840`, `hit area · web:h=48`, `hit area · web:h=64`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Только Web: строка данных в Table; на Compact — List item.
@@ -107,7 +107,7 @@
 - Props: `density`: compact | regular; `selected`: boolean; `cells`: string или слот.
 - Состояния (Default, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

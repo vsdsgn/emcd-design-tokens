@@ -1,4 +1,4 @@
-# Chip — контракт (2026-12-07)
+# Chip — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/chip.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -86,7 +86,7 @@
 - `meta`: заливка / цвет `text/disabled`, `text/inverse`, `text/inverse-secondary`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
 - `icon trailing`: высота `icon/size/md`; ширина `icon/size/md`.
 - `remove`: высота `icon/size/md`, `icon/size/sm`; ширина `icon/size/md`, `icon/size/sm`.
-- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-inner`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`, `radius/sm`.
+- Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring`, `radius/focus-ring-inner`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`, `state/layer-inverse`; прозрачность `state/hover`, `state/pressed`; радиус `radius/control`, `radius/sm`.
 - Min / max корня: maxWidth 240 size/chip/max.
 - Значений без переменной: 48 (напр. `hit area · web:w=80`, `hit area · web:h=32`, `hit area · web:w=78`, `hit area · web:w=97`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -97,7 +97,7 @@
 ## 12. Figma projection
 - Набор `Chip`, вариантов 20 из 20; оси: Size, Selected, State.
 - Борда: «Chip — борда · шаблон v3», разделов 12.
-- Описание: 1675 знаков, разделы: Status: Level: Чип: Когда использовать: Когда нет: Правила: A11y: Поиск: Legacy: Размеры (01. Selected (18. Status dot (18.
+- Описание: 1709 знаков, разделы: Status: Level: Чип: Когда использовать: Когда нет: Правила: A11y: Поиск: Legacy: Размеры (01. Selected (18. Статус (18.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Chip`), Vue `packages/vue/src/DsChip.vue`, CSS `claude-ds/components/Chip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -106,7 +106,7 @@
 - Props: `size`: s | m; `selected`: boolean; `label`: string или слот; `meta`: boolean = false; `metaText`: string или слот; `icon`: boolean = false; `remove`: boolean = false; `trailingIcon`: boolean = false; `statusDot`: boolean = false; `disabled`: boolean; `skeleton`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled, Skeleton): Focus, Hover, Pressed — из платформы, не props; `disabled`, `skeleton` — props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — `maxWidth 192 @label` числом (корень — `size/chip/max`).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

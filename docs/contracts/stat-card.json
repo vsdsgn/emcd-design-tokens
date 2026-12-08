@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "stat-card",
  "name": "Stat card",
- "version": "b99304ce967b",
- "revised": "2026-12-07",
+ "version": "e87551c88d0d",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Stat card",
@@ -633,7 +633,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (value 240, unit 64, delta caption 160) и maxWidth 248 у delta row",
   "auditParity": "0 (2026-11-13)",

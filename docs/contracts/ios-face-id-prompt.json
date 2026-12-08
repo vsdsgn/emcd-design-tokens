@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "ios-face-id-prompt",
  "name": "iOS Face ID prompt",
- "version": "05fa64d85da1",
- "revised": "2026-12-07",
+ "version": "e49f01255eec",
+ "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
   "name": "iOS Face ID prompt",
@@ -152,7 +152,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

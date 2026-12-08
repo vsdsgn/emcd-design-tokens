@@ -1,4 +1,4 @@
-# Menu — контракт (2026-12-07)
+# Menu — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/menu.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -81,6 +81,7 @@
 - `Items`: maxh `size/menu/max-height`.
 - `group label`: отступы `space/10`, `space/12`.
 - `Воркеры`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `Menu item`: maxw `size/menu/max`; мин. ширина `size/menu/min`.
 - `line`: заливка / цвет `border/subtle`.
 - Min / max корня: minWidth 160 size/menu/min, maxWidth 320 size/menu/max.
 - Значений без переменной: 2 (напр. `(root):w=300`) — размеры слоёв зон и то, что перечислено в разделе 14.
@@ -100,7 +101,7 @@
 - Vue: `<DsMenu>`; Flutter: `DsMenu`.
 - Props: `size`: m | l; `items`: string или слот; `search`: boolean = false.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — ширина корня 300 — числом (min / max — токены).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

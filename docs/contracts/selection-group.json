@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "selection-group",
  "name": "Selection group",
- "version": "4f785300dcaf",
- "revised": "2026-12-07",
+ "version": "acef6c47e2f5",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Selection group",
@@ -440,7 +440,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (label 436, helper 436)",
   "auditParity": "0 (2026-11-13)",

@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "period-grid-item-desktop",
  "name": "Period grid item · Desktop",
- "version": "fc9f9ae20c70",
- "revised": "2026-12-07",
+ "version": "4acbb43b19ee",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Period grid item · Desktop",
@@ -237,7 +237,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

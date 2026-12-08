@@ -1,4 +1,4 @@
-# Date range field — контракт (2026-12-07)
+# Date range field — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/date-range-field.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -93,7 +93,7 @@
 - Props: `labelPosition`: on-border | above; `state`: default | error | disabled | readonly | loading | skeleton (одним prop, как у Input; readonly / loading — 07.12, E-147); `size`: s | m | l (без size — m, в следующем major l, NM-21); `hint`, `error`: текст; `panel`: boolean или props Date range panel.
 - Состояния (Default, Focus, Filled, Error, Disabled, Hover, Skeleton, Read-only, Loading): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; Error, Disabled, Read-only, Loading, Skeleton — значения prop `state`; в Disabled, Read-only, Loading и Skeleton панель не открывается (07.12, E-147).
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

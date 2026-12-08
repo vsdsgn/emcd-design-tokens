@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "chart-metric",
  "name": "Chart metric",
- "version": "8c58ca2a284d",
- "revised": "2026-12-07",
+ "version": "25c8e6f02d00",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Chart metric",
@@ -414,7 +414,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "только реестр: maxWidth текстового слоя числом (label 228, value 228)",
   "auditParity": "0 (2026-11-13)",

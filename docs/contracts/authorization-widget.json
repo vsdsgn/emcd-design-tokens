@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "authorization-widget",
  "name": "Authorization widget",
- "version": "bf54c0ded04b",
- "revised": "2026-12-07",
+ "version": "74a43b2d5bab",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Authorization widget",
@@ -1011,7 +1011,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

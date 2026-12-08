@@ -1,4 +1,4 @@
-# Status summary — контракт (2026-12-07)
+# Status summary — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/status-summary.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -13,7 +13,7 @@
 - Когда использовать: дашборд основного майнинга на Web: плитки воркеров по статусам с переходом к списку «Все воркеры» (Layout=Column, колонка справа от графика; patterns §3.4, §7.3).
 - Когда нет: Compact (App и мобильный веб) — строки List item со Status и числом (patterns §7.3, §0 п. 7); Layout=Row — не применять, пока не решено (OPEN-QUESTIONS п. 6, E-203); обзор парка с долями статусов — Fleet summary (Status bar внутри); одна метрика — Stat card.
 - Правило выбора варианта:
-  - Layout: Column — Web, колонка справа от графика, плитки делят высоту, ниже ссылка «Все воркеры»; Row — три равные плитки в ряд + «Все воркеры». На Compact сводка воркеров — строки Status + число и Button «Все воркеры» (patterns §0 п.7, §7.3, решение 03.12; Row — до решения Стефана, E-203).
+  - Layout: Column — Web, колонка справа от графика, плитки по содержимому (HUG, одной высоты), ниже ссылка «Все воркеры»; в ряду с графиком Status summary — HUG, Chart card — FILL по высоте (08.12, E-410: FILL по соседу сжимал плитки ниже содержимого); Row — три равные плитки в ряд + «Все воркеры». На Compact сводка воркеров — строки Status + число и Button «Все воркеры» (patterns §0 п.7, §7.3, решение 03.12; Row — до решения Стефана, E-203).
   - Порядок фиксирован, проблемы первыми: Danger (Отключённые) → Warning (Нестабильные) → Neutral (Активные).
   - Плитка — Stat card Align=Center, Tone по статусу, Link=On (стрелка — «Воркеры» с фильтром статуса); Delta и Info выключены.
   - Show all link — Row и Column (07.12, E-198: в Mining US и WL B2C ссылка есть у колонки); по умолчанию On.
@@ -25,7 +25,7 @@
 - `tiles` — плитки, зазор `space/8`: Column — колонкой, Row — рядом поровну.
 - `tile · Отключённые` — Stat card Tone=Danger (`status/danger/subtle`); `tile · Нестабильные` — Warning (`status/warning/subtle`); `tile · Активные` — Neutral (`surface/next`, обводка `border/subtle`, `border/width/default`). У всех `radius/container`, отступы `card/padding` / `space/32` / `space/4` (у Center боковые поля `space/4`).
 - `all link` — Button Link S «Все воркеры» со стрелкой: `radius/control-xs`, min-width `size/button/min`, зазор `space/4` (Row).
-- Вложено: `Stat card` ×6, `Button` ×1.
+- Вложено: `Stat card` ×6, `Button` ×2.
 - Служебные слои (вариантов из 2): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -46,7 +46,7 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show all link | булево | вкл | 1 из 2 |
+| Show all link | булево | вкл | 2 из 2 |
 
 - Show all link — по умолчанию On; привязано только к Layout=Row (1 из 2).
 - Подписи и числа — у вложенных Stat card.
@@ -62,7 +62,7 @@
 
 ## 8. Behavior
 - Статична; смена чисел — без анимации счётчика (по Stat card).
-- Column — плитки делят высоту колонки у графика.
+- Column — высота по содержимому (плитки HUG): соседняя карточка графика тянется до Status summary, а не наоборот; плитки не сжимаются ниже содержимого ни в одном режиме Viewport (E-410).
 
 ## 9. Accessibility
 - Статус не только цветом: подпись всегда.
@@ -72,9 +72,9 @@
 ## 10. Tokens
 - `корень`: интервал `space/12`, `space/8`.
 - `tiles`: интервал `space/8`.
-- `tile · Отключённые`: заливка / цвет `status/danger/subtle`; интервал `space/8`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`.
-- `tile · Нестабильные`: заливка / цвет `status/warning/subtle`; интервал `space/8`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`.
-- `tile · Активные`: заливка / цвет `surface/next`; интервал `space/8`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `tile · Отключённые`: заливка / цвет `status/danger/subtle`; интервал `space/8`; мин. ширина `size/field/min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `status/danger/subtle`; толщина обводки `border/width/default`.
+- `tile · Нестабильные`: заливка / цвет `status/warning/subtle`; интервал `space/8`; мин. ширина `size/field/min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `status/warning/subtle`; толщина обводки `border/width/default`.
+- `tile · Активные`: заливка / цвет `surface/next`; интервал `space/8`; мин. ширина `size/field/min`; отступы `space/32`, `space/4`, `surface/padding/md`; радиус `radius/container`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `all link`: интервал `space/4`; мин. ширина `size/button/min`; радиус `radius/xs`.
 - Значений без переменной: 2 (напр. `(root):w=160`, `(root):w=343`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -85,7 +85,7 @@
 ## 12. Figma projection
 - Набор `Status summary`, вариантов 2 из 2; оси: Layout.
 - Борда: «Status summary — борда · шаблон v3», разделов 11.
-- Описание: 1277 знаков, разделы: Status: Level: Layout: Правила: Когда использовать: Когда нет: Поиск: A11y: Beta (20.
+- Описание: 1410 знаков, разделы: Status: Level: Layout: Правила: Когда использовать: Когда нет: Поиск: A11y: Beta (20.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatusSummary`), Vue `packages/vue/src/DsStatusSummary.vue`, CSS `claude-ds/components/StatusSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -94,7 +94,7 @@
 - Props: `layout`: column | row; `showAllLink`: boolean = true.
 - `offline` / `unstable` / `active` — числа или `items: [{ tone, label, value }]`; `skeleton` — загрузка; `allLinkLabel` — по умолчанию «Все воркеры»; «Все воркеры» рисуется только при `layout="row"`.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `variables-check.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

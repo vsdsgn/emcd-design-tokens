@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "tooltip-arrow",
  "name": "_Tooltip arrow",
- "version": "97dd5a262b4d",
- "revised": "2026-12-07",
+ "version": "c42cf1c226ab",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "_Tooltip arrow",
@@ -213,7 +213,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "отдельно не прогонялся — в составе Tooltip (прогон после замены на месте 13.11)",
   "variablesCheck": "корень 26 × 9 числом (4 значения без переменной)",
   "auditParity": "отдельно не прогонялся — в составе Tooltip",

@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "table-header-cell",
  "name": "Table header cell",
- "version": "32de6841f73d",
- "revised": "2026-12-07",
+ "version": "04d334dd8e09",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Table header cell",
@@ -253,7 +253,7 @@
   "layers": {
    "(root)": [
     "gap:space/4",
-    "h:size/row/min",
+    "h:size/table/header",
     "minw:size/table-cell/min",
     "p:space/12"
    ],
@@ -314,8 +314,8 @@
    "radius/chip",
    "radius/sm",
    "size/field/max",
-   "size/row/min",
    "size/table-cell/min",
+   "size/table/header",
    "skeleton/base",
    "space/12",
    "space/4",
@@ -338,7 +338,7 @@
   "raw": [
    "(root):w=160",
    "hit area · web:w=160",
-   "hit area · web:h=40"
+   "hit area · web:h=44"
   ]
  },
  "dependencies": {
@@ -502,7 +502,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

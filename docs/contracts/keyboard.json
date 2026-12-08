@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "keyboard",
  "name": "Keyboard",
- "version": "3ccc4d34e485",
- "revised": "2026-12-07",
+ "version": "1175fd75a64d",
+ "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
   "name": "Keyboard",
@@ -155,7 +155,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

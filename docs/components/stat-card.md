@@ -1,4 +1,4 @@
-# Stat card — контракт (2026-12-07)
+# Stat card — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/stat-card.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -119,7 +119,7 @@
 - Props: `tone`: neutral | danger | warning | success; `align`: start | center; `size`: s | m; `label`: string или слот; `value`: string или слот; `unit`: string или слот; `info`: boolean = false; `delta`: boolean = true; `deltaCaption`: string или слот; `showFooter`: boolean = false; `footer`: string или слот; `ambientLight`: boolean = false; `link`: boolean = false; `skeleton`: boolean.
 - Состояния (Default, Skeleton): `skeleton` — props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — только реестр: maxWidth текстового слоя числом (value 240, unit 64, delta caption 160) и maxWidth 248 у delta row.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

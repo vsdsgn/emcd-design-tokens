@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "tab-bar",
  "name": "Tab bar",
- "version": "d14098ad6783",
- "revised": "2026-12-07",
+ "version": "6b9d304d1075",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Tab bar",
@@ -318,7 +318,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся (набор 30.11)",
   "variablesCheck": "не прогонялся",
   "auditParity": "не прогонялся",

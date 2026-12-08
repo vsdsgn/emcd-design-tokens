@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "transaction",
  "name": "Transaction",
- "version": "fb26fda5aa9e",
- "revised": "2026-12-07",
+ "version": "6a45f840e0e5",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Transaction",
@@ -732,7 +732,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

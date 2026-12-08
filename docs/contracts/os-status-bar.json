@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "os-status-bar",
  "name": "OS status bar",
- "version": "55b48f05a3bb",
- "revised": "2026-12-07",
+ "version": "a360a5bcc460",
+ "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
   "name": "OS status bar",
@@ -157,7 +157,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

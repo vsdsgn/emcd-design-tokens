@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "menu-item",
  "name": "Menu item",
- "version": "69f0740827ee",
- "revised": "2026-12-07",
+ "version": "a7df06eac52c",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Menu item",
@@ -153,16 +153,16 @@
  ],
  "tokens": {
   "layers": {
+   "(root)": [
+    "maxw:size/menu/max",
+    "minw:size/menu/min"
+   ],
    "_List row": [
     "gap:space/12",
     "p:space/10",
     "p:space/12",
     "p:space/16",
     "r:radius/sm"
-   ],
-   "(root)": [
-    "maxw:size/menu/max",
-    "minw:size/menu/min"
    ]
   },
   "all": [
@@ -324,7 +324,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

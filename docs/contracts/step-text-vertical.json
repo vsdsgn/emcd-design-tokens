@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "step-text-vertical",
  "name": "Step text vertical",
- "version": "09e8855fdee5",
- "revised": "2026-12-07",
+ "version": "0db15958c5a3",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Step text vertical",
@@ -303,7 +303,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

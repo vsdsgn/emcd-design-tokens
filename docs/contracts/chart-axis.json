@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "chart-axis",
  "name": "Chart axis",
- "version": "f38acddbfde6",
- "revised": "2026-12-07",
+ "version": "0e9d0cabcbf8",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Chart axis",
@@ -232,7 +232,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся (draft)",
   "variablesCheck": "не прогонялся (draft)",
   "auditParity": "не прогонялся (draft)",

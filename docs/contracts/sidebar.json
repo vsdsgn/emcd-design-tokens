@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "sidebar",
  "name": "Sidebar",
- "version": "c18ca2d1ff4f",
- "revised": "2026-12-07",
+ "version": "906b1b506638",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Sidebar",
@@ -239,13 +239,15 @@
     "gap:space/12"
    ],
    "language": [
-    "f:action/secondary/default",
+    "f:action/tertiary/default",
     "f:surface/level-2",
     "gap:space/2",
     "h:control/height/xs",
     "p:space/10",
     "p:space/4",
-    "r:radius/control-xs"
+    "r:radius/control-xs",
+    "s:control/border/default",
+    "sw:border/width/default"
    ],
    "Nav": [
     "gap:space/2"
@@ -266,6 +268,7 @@
    ],
    "line": [
     "f:border/subtle",
+    "f:surface/level-3",
     "h:border/width/default"
    ],
    "promo": [
@@ -364,9 +367,6 @@
    "Divider": [
     "p:space/16"
    ],
-   "Rectangle": [
-    "f:surface/level-3"
-   ],
    "Secondary navigation": [
     "gap:space/4",
     "p:space/10"
@@ -380,7 +380,7 @@
    "icon": [
     "p:space/4"
    ],
-   "Text": [
+   "name group": [
     "p:space/6",
     "p:space/8"
    ],
@@ -398,8 +398,10 @@
   },
   "all": [
    "action/secondary/default",
+   "action/tertiary/default",
    "border/subtle",
    "border/width/default",
+   "control/border/default",
    "control/height/md",
    "control/height/xs",
    "edge/hairline",
@@ -627,7 +629,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "высота 800 корня — числом (образец)",
   "auditParity": "0 (2026-11-13)",

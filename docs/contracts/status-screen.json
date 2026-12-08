@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "status-screen",
  "name": "Status screen",
- "version": "665d2c7e8645",
- "revised": "2026-12-07",
+ "version": "4214d82d2cae",
+ "revised": "2026-12-08",
  "kind": "template",
  "identity": {
   "name": "Status screen",
@@ -245,7 +245,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1142,
+  "descriptionLength": 1194,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -289,7 +289,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

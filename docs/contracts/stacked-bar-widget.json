@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "stacked-bar-widget",
  "name": "Stacked bar widget",
- "version": "67a89d1e9498",
- "revised": "2026-12-07",
+ "version": "fdce7b28c74b",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Stacked bar widget",
@@ -418,7 +418,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся: набор deprecated (03.12)",
   "variablesCheck": "не прогонялся",
   "auditParity": "не прогонялся",

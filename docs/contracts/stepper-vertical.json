@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "stepper-vertical",
  "name": "Stepper vertical",
- "version": "a793b9d61e08",
- "revised": "2026-12-07",
+ "version": "72dfe9efcdd2",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Stepper vertical",
@@ -291,7 +291,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

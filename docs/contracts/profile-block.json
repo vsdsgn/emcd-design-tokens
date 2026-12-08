@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "profile-block",
  "name": "Profile block",
- "version": "e330e7b31df3",
- "revised": "2026-12-07",
+ "version": "7b670bbd4942",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Profile block",
@@ -546,7 +546,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

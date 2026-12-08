@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "status-screen-fullscreen-details",
  "name": "Status screen · Fullscreen · Details",
- "version": "a51ccbc4ebcf",
- "revised": "2026-12-07",
+ "version": "ca9072083983",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Status screen · Fullscreen · Details",
@@ -299,7 +299,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

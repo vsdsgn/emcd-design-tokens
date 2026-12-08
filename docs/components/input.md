@@ -1,4 +1,4 @@
-# Input — контракт (2026-12-07)
+# Input — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/input.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -108,7 +108,7 @@
 - Vue `Input` (DSP) — сверка не сделана, код недоступен.
 - Свойства базы (слой `Field`) в коде (07.12, E-173): Label → `label`, Value → `value` (Vue — v-model), Helper → `hint`, Counter → `counter`, Leading / Trailing → `leading` / `trailing`, Inline (единица) → `suffix`; Show … — по наличию значения; состояние — один prop `state`.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 (2026-11-13).
 - `variables-check.plugin.js` — 0 у набора (2026-11-13; у `Input addon / Clear` — толщина глифа 1.5 числом; набор удалён 2026-11-15, очистка — Icon button Link S).
 - `audit-parity.plugin.js` — 0 (2026-11-13).

@@ -1,4 +1,4 @@
-# Text block — контракт · draft (2026-12-07)
+# Text block — контракт · draft (2026-12-08)
 
 Заготовка: собрана автоматически, набор в Figma не менялся и по критерию «Готово» не проверялся. В макеты и код не брать.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/text-block.json` (источники — `docs/ds-manifest.json`, `scripts/contract-draft-data.txt` (выжимка описания набора в Figma) и `scripts/draft-findings.mjs`) — править там, не здесь.
@@ -55,9 +55,10 @@
 - Не описано: заполнить при переводе в beta.
 
 ## 10. Tokens
+- `корень`: интервал `space/2`.
 - `title`: заливка / цвет `text/primary`; типографика `font-weight/medium`, `font/family/text`, `type/label/lg`, `type/label/md`.
 - `description`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`, `type/body/sm`.
-- Значений без переменной: 8 (напр. `(root):gap=2`, `(root):w=269`).
+- Значений без переменной: 4 (напр. `(root):w=269`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
@@ -73,11 +74,10 @@
 - Vue: `<DsTextBlock>`; Flutter: `DsTextBlock`.
 - Props: `size`: s | m; `order`: title-first | description-first; `title`: string или слот; `description`: string или слот; `showDescription`: boolean = true.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:, A11y:
-  - RAW: `(root):gap=2`
 
 ## 15. Migration
 - Legacy: не указано в описании набора — искать в `docs/migration/components.csv`, DS Web / App и продуктах

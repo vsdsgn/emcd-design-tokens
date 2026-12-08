@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "top-bar",
  "name": "Top bar",
- "version": "a345354da2ac",
- "revised": "2026-12-07",
+ "version": "1396882686dd",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Top bar",
@@ -188,6 +188,7 @@
     "gap:space/8",
     "h:size/top-bar/height",
     "p:space/16",
+    "p:space/4",
     "p:space/8"
    ],
    "account": [
@@ -440,7 +441,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся: перевод в beta 21.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "variablesCheck": "не прогонялся (ширина 375 и высота 56 корня — числом, образец)",
   "auditParity": "не прогонялся: перевод в beta 21.11 по репо",

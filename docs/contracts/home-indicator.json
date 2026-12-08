@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "home-indicator",
  "name": "Home indicator",
- "version": "e36101e8839c",
- "revised": "2026-12-07",
+ "version": "5477b83fad43",
+ "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
   "name": "Home indicator",
@@ -161,7 +161,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,

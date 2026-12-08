@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "action-bar",
  "name": "Action bar",
- "version": "263b76686a28",
- "revised": "2026-12-07",
+ "version": "550d2a0d5de1",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Action bar",
@@ -304,7 +304,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "variablesCheck": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
   "auditParity": "не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",

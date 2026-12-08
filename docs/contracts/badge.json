@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "badge",
  "name": "Badge",
- "version": "cf7fc052744f",
- "revised": "2026-12-07",
+ "version": "e78922f01419",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Badge",
@@ -709,7 +709,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "`maxWidth 112 @label` числом (корень — `size/badge/max`)",
   "auditParity": "0 (2026-11-13)",

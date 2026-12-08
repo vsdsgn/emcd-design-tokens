@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "chart-plot",
  "name": "Chart plot",
- "version": "fac7ebf7e6de",
- "revised": "2026-12-07",
+ "version": "f7dc07566f31",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Chart plot",
@@ -628,7 +628,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "размер корня 473 × 140 и прозрачности `area` 0.45 / `bar` 0.35 / `halo` 0.24 — числом",
   "auditParity": "0 (2026-11-13)",

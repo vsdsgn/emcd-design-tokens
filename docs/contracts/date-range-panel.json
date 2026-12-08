@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "date-range-panel",
  "name": "Date range panel",
- "version": "1bc748be6dd3",
- "revised": "2026-12-07",
+ "version": "ea353bf4381b",
+ "revised": "2026-12-08",
  "kind": "full",
  "identity": {
   "name": "Date range panel",
@@ -402,7 +402,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",

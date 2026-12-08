@@ -1,4 +1,4 @@
-# Menu item — контракт (2026-12-07)
+# Menu item — контракт (2026-12-08)
 
 Схема разделов — `docs/component-contract.md`. Системные правила (состояния, фокус, зоны, движение) — ссылками, не повтором.
 Собрано `scripts/contract-build.mjs` из `docs/contracts/menu-item.json` (источники — `docs/ds-manifest.json` и `scripts/contract-data.mjs`) — править там, не здесь.
@@ -66,8 +66,8 @@
 - Зона нажатия ≥ `touch/min`: Web 24, касание 44 (слои `hit area · web` / `hit area · app`, проверка — Show hit area); безопасное поле — `control/safe-margin`.
 
 ## 10. Tokens
-- `_List row`: интервал `space/12`; отступы `space/10`, `space/12`, `space/16`; радиус `radius/sm`.
 - `корень`: maxw `size/menu/max`; мин. ширина `size/menu/min`.
+- `_List row`: интервал `space/12`; отступы `space/10`, `space/12`, `space/16`; радиус `radius/sm`.
 - Min / max корня: minWidth 160 size/menu/min, maxWidth 320 size/menu/max.
 - Значений без переменной: 16 (напр. `(root):w=290`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -87,7 +87,7 @@
 - Props: `size`: m | l; `tone`: default | danger; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 
-## 14. Acceptance (2026-12-07)
+## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).

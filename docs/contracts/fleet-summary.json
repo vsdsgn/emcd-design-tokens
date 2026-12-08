@@ -3,8 +3,8 @@
  "schemaVersion": "1.0.0",
  "id": "fleet-summary",
  "name": "Fleet summary",
- "version": "0d526ab99845",
- "revised": "2026-12-07",
+ "version": "083581d0bd68",
+ "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
   "name": "Fleet summary",
@@ -374,7 +374,7 @@
   }
  },
  "acceptance": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "audit": null,
   "variablesCheck": null,
   "auditParity": null,
