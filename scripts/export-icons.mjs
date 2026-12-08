@@ -35,6 +35,8 @@ for (let i = 0; i < comps.length; i += 50) {
 }
 
 // 3. Download, normalise to 24×24 + currentColor, write
+// icons added in the repo before Figma (manifest «Источник: репо») must not vanish silently on a full re-export
+const before = existsSync('icons/manifest.json') ? JSON.parse(readFileSync('icons/manifest.json', 'utf8')).icons.map(i => i.name) : [];
 for (const d of ['icons/svg', 'icons/flutter']) { rmSync(d, { recursive: true, force: true }); mkdirSync(d, { recursive: true }); }
 const manifest = [];
 for (const c of comps) {
@@ -61,5 +63,7 @@ for (const { name } of manifest) {
     outlined++;
   } catch { /* picosvg missing or failed for this icon — web SVG still exported */ }
 }
+const lost = before.filter(n => !manifest.some(m => m.name === n));
+if (lost.length) { console.error(`Not in Figma Icons, removed by this export: ${lost.join(', ')}. Add them to Figma (icons/ui) first, or restore with git checkout icons/.`); process.exitCode = 1; }
 writeFileSync('icons/manifest.json', JSON.stringify({ source: `figma:icons`, count: manifest.length, icons: manifest }, null, 2) + '\n');
 console.log(`Wrote ${manifest.length} web SVGs, ${outlined} Flutter SVGs`);

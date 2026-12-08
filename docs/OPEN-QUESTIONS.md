@@ -1,3 +1,9 @@
+## Иконки pause и skip-forward (08.12): нужны компоненты в Figma Icons
+- Добавлены в репо: `icons/svg` и `icons/flutter`, `manifest.json`, реестр кода React / Vue. Сетка Lucide 20, обводка 1.5. Нужны плееру историй (Recap 2026).
+- В Figma Icons (`icons/ui`) их пока нет: ключа файла нет в контейнере (`docs/private/LINKS.md`).
+- Нужно добавить `icon/pause` и `icon/skip-forward` по SVG из репо и сделать Publish.
+- До этого `npm run icons` предупредит, что иконки пропали после экспорта, и подскажет `git checkout icons/`. Это защита в `scripts/export-icons.mjs`.
+
 ## Recap 2026 — фильм One Scene (03.12)
 - Опциональные слайды Fleet / Network / Efficiency своих станций в Blender-сцене не имеют. Сейчас камера на них стоит у кубка (Best), чтобы фильм шёл только вперёд. Решить: делать 3 доп. станции + перелёты (≈1.5 ч рендера на маке) или оставить так.
 

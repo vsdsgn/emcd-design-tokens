@@ -1,11 +1,9 @@
-// EMCD DS 2.0 icons (Lucide frame, 20 px, stroke 1.5): copied from icons/svg/*.svg in this repo.
-// pause and chevrons-right are not in the DS set yet: drawn on the same grid and stroke (docs/OPEN-QUESTIONS.md).
-const svg = (d: string) => `<svg class="ds-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+// EMCD DS 2.0 icons, generated from icons/svg/*.svg by scripts/ds-icons.py. Do not edit by hand.
 export const DS_ICON = {
-  close: svg('M15 5L5 15M5 5L15 15'),
-  chevronLeft: svg('M12.5 15L7.5 10L12.5 5'),
-  arrowRight: svg('M4.16666 10H15.8333M10 15.8333L15.8333 10L10 4.16667'),
-  play: svg('M5.83 3.33L15.83 10L5.83 16.67Z'),
-  pause: svg('M7.5 4.17V15.83M12.5 4.17V15.83'),
-  chevronsRight: svg('M5.83 14.17L10 10L5.83 5.83M10.83 14.17L15 10L10.83 5.83'),
+  close: '<svg class="ds-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>',
+  chevronLeft: '<svg class="ds-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>',
+  arrowRight: '<svg class="ds-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.16666 10H15.8333M10 15.8333L15.8333 10L10 4.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>',
+  play: '<svg class="ds-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.16666 4.16667C4.16657 3.87342 4.24386 3.58533 4.39073 3.3315C4.53759 3.07767 4.74883 2.86708 5.00312 2.721C5.2574 2.57492 5.54573 2.49853 5.83898 2.49952C6.13224 2.50052 6.42004 2.57887 6.67332 2.72667L16.6708 8.55834C16.9231 8.70474 17.1326 8.91479 17.2783 9.16751C17.424 9.42023 17.5008 9.70675 17.501 9.99845C17.5013 10.2902 17.425 10.5768 17.2797 10.8298C17.1345 11.0828 16.9254 11.2932 16.6733 11.44L6.67332 17.2733C6.42004 17.4211 6.13224 17.4995 5.83898 17.5005C5.54573 17.5015 5.2574 17.4251 5.00312 17.279C4.74883 17.1329 4.53759 16.9223 4.39073 16.6685C4.24386 16.4147 4.16657 16.1266 4.16666 15.8333V4.16667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>',
+  pause: '<svg class="ds-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5.83333 3.33333H7.5C7.96024 3.33333 8.33333 3.70643 8.33333 4.16667V15.8333C8.33333 16.2936 7.96024 16.6667 7.5 16.6667H5.83333C5.3731 16.6667 5 16.2936 5 15.8333V4.16667C5 3.70643 5.3731 3.33333 5.83333 3.33333ZM12.5 3.33333H14.1667C14.6269 3.33333 15 3.70643 15 4.16667V15.8333C15 16.2936 14.6269 16.6667 14.1667 16.6667H12.5C12.0398 16.6667 11.6667 16.2936 11.6667 15.8333V4.16667C11.6667 3.70643 12.0398 3.33333 12.5 3.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>',
+  skipForward: '<svg class="ds-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.16667 3.33333L12.5 10L4.16667 16.6667V3.33333ZM15.8333 4.16667V15.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>',
 };

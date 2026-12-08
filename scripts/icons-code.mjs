@@ -25,6 +25,8 @@ export const LIST = [
   'home', 'asic', 'qr-scan',
   // WL B2B (Users: правка колонок, CSV, копировать ID)
   'edit', 'file-csv',
+  // плеер историй (Year in Review): воспроизвести · пауза · пропустить
+  'play', 'pause', 'skip-forward',
 ];
 // Монеты: тикер → файл icons/symbols/coin
 const COIN_FILES = { btc: 'bitcoin-btc', kas: 'kaspa-kas', ltc: 'litecoin-ltc', doge: 'dogecoin-doge', eth: 'ethereum-eth', usdt: 'tether-usdt',

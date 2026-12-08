@@ -1,6 +1,6 @@
 {
   "source": "figma:icons",
-  "count": 115,
+  "count": 118,
   "icons": [
     {
       "name": "add-phone-number",
@@ -413,6 +413,11 @@
       "description": "Ключ доступа.\nПоиск: ключ доступа, passkey, отпечаток, биометрия, fingerprint, biometrics, зфыылун\nLegacy: ic-passkey.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
     },
     {
+      "name": "pause",
+      "figma": "icon/pause",
+      "description": "Пауза.\nПоиск: пауза, остановить, видео, история, pause, video, story, gfepf, зфгыу\nLegacy: —.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular.\nИсточник: репо (08.12); компонент в Figma Icons — добавить (docs/OPEN-QUESTIONS.md)."
+    },
+    {
       "name": "percentage",
       "figma": "icon/percentage",
       "description": "Процент.\nПоиск: процент, доходность, apy, скидка, percent, зуксуте\nLegacy: ic-percentage.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
@@ -501,6 +506,11 @@
       "name": "shield-check",
       "figma": "icon/shield-check",
       "description": "Защищено.\nПоиск: защищено, безопасность, проверено, shield check, secured, ыршудв\nLegacy: ic-shield-check.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular."
+    },
+    {
+      "name": "skip-forward",
+      "figma": "icon/skip-forward",
+      "description": "Пропустить вперёд.\nПоиск: пропустить, дальше, следующий, перемотать, skip, next, forward, ghjgecnbnm, ылшз\nLegacy: —.\nТокены: цвет icon/primary, размер icon/size/*, толщина icon/stroke/regular.\nИсточник: репо (08.12); компонент в Figma Icons — добавить (docs/OPEN-QUESTIONS.md)."
     },
     {
       "name": "sort",

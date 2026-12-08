@@ -62,6 +62,7 @@ export function Player(props: PlayerProps) {
   const [share, setShare] = useState(false);
   const [summary, setSummary] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [flat, setFlat] = useState(false);
   const reduced = look.params.motion.reducedMotion || (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const isPaused = props.paused ?? paused;
 
@@ -105,7 +106,7 @@ export function Player(props: PlayerProps) {
     e.show(id, phasesFor());
     track('recap_story_viewed', { story_id: id, index, recap_id: insight.recap.recap_id, user_segment: insight.lifecycle, archetype: insight.recap.archetype?.id ?? 'none', platform: 'web-prototype' });
   }, [id, index, cal3d, insight.recap.recap_id, preset.share.composition, preset.share.variant, look.concept.id]);
-  useEffect(() => { setCal3d(null); setSkip(0); }, [id]);
+  useEffect(() => { setCal3d(null); setSkip(0); setFlat(false); }, [id]);
   useEffect(() => { eng.current?.setPaused(isPaused); }, [isPaused]);
   useEffect(() => { eng.current?.scrub(props.scrub ?? null); }, [props.scrub]);
   useEffect(() => { if (props.mode === 'user') { track('recap_started', { recap_id: insight.recap.recap_id, entry_point: 'dashboard' }); } }, []);
@@ -135,6 +136,14 @@ export function Player(props: PlayerProps) {
     if (eng.current) (eng.current as any).t = Math.max(eng.current.sceneTime, end);
     setSkip(s => s + 1); track('recap_story_skipped', { story_id: id, index });
   };
+  // one action row (docs/LESSONS.md#l-063): Back · the story's own action · Next (the CTA replaces Next on the last story)
+  const last = index === scenes.length - 1; const cta = insight.recap.primary_cta;
+  const onCta = () => { track('recap_cta_clicked', { cta_type: cta?.type ?? 'none', user_segment: insight.lifecycle }); setToast(`MOCK destination → ${cta?.destination}`); };
+  const action: { label: string; type: 'secondary' | 'tertiary'; on: () => void; expanded?: boolean } | null =
+    id === 'poster' ? { label: 'Share my recap', type: 'secondary', on: () => { setShare(true); track('recap_share_previewed', { story_id: id }); } }
+    : id === 'consistency' && insight.d.algos[insight.d.primary] ? { label: flat ? 'Hide days' : 'Show days', type: 'tertiary', on: () => setFlat(f => !f), expanded: flat }
+    : last && insight.lifecycle !== 'never_mined' ? { label: 'All results', type: 'tertiary', on: () => setSummary(true) }
+    : null;
   const exit = () => { track('recap_closed', { story_id: id, index }); props.onExit?.(index >= scenes.length - 1 ? 'completed' : 'in_progress'); };
   const onKey = (e: React.KeyboardEvent) => {
     if (share || summary) return;
@@ -186,9 +195,9 @@ export function Player(props: PlayerProps) {
       <div className="player__top">
         <span className="player__mark" dangerouslySetInnerHTML={{ __html: MARK_SVG }} />
         <span className="player__title">{insight.d.isSimulation ? 'Mining 2026 · simulation' : 'Mining 2026'}</span>
-        <button className="emcd-btn emcd-btn--ghost emcd-icon-btn icon" onClick={() => setPaused(p => !p)} aria-label={isPaused ? 'Play' : 'Pause'} dangerouslySetInnerHTML={{ __html: isPaused ? DS_ICON.play : DS_ICON.pause }} />
-        {!filmMode && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn icon" onClick={skipAnim} aria-label="Skip animation" dangerouslySetInnerHTML={{ __html: DS_ICON.chevronsRight }} />}
-        {props.mode === 'user' && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn icon" onClick={exit} aria-label="Close and save progress" dangerouslySetInnerHTML={{ __html: DS_ICON.close }} />}
+        <button className="emcd-btn emcd-btn--ghost emcd-icon-btn" onClick={() => setPaused(p => !p)} aria-label={isPaused ? 'Play' : 'Pause'} dangerouslySetInnerHTML={{ __html: isPaused ? DS_ICON.play : DS_ICON.pause }} />
+        {!filmMode && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn" onClick={skipAnim} aria-label="Skip animation" dangerouslySetInnerHTML={{ __html: DS_ICON.skipForward }} />}
+        {props.mode === 'user' && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn" onClick={exit} aria-label="Close and save progress" dangerouslySetInnerHTML={{ __html: DS_ICON.close }} />}
       </div>
       <button className="tap tap--prev" onClick={prev} aria-label="Previous story" disabled={index === 0} />
       <button className="tap tap--next" onClick={next} aria-label="Next story" disabled={index === scenes.length - 1} />
@@ -197,16 +206,16 @@ export function Player(props: PlayerProps) {
         calendar3d={cal3d ?? false} onToggle3d={() => setCal3d(v => !(v ?? (eng.current?.sceneTime ?? 0) > 4.2))}
         onShare={() => { setShare(true); track('recap_share_previewed', { story_id: id }); }} onSummary={() => setSummary(true)}
         onReplay={() => setIndex(0)} onDone={exit}
-        onCta={() => { track('recap_cta_clicked', { cta_type: insight.recap.primary_cta?.type ?? 'none', user_segment: insight.lifecycle }); setToast(`MOCK destination → ${insight.recap.primary_cta?.destination}`); }}
+        onCta={onCta} flat={flat}
         posterSlot={<PosterFrame insight={insight} fields={fields} />} renderMode={renderMode} />
       <nav className="player__nav" aria-label="Story navigation">
-        <button className="navbtn emcd-btn emcd-btn--tertiary emcd-btn--l" onClick={prev} disabled={index === 0} aria-label="Back">
+        <button className="navbtn navbtn--back emcd-btn emcd-btn--tertiary emcd-btn--l" onClick={prev} hidden={index === 0} aria-label="Back">
           <span className="navbtn__icon" dangerouslySetInnerHTML={{ __html: DS_ICON.chevronLeft }} /><span className="navbtn__label">Back</span>
         </button>
-        <span className="navcount" aria-hidden="true">{String(index + 1).padStart(2, '0')}<i>/</i>{String(scenes.length).padStart(2, '0')}</span>
-        <button className="navbtn navbtn--next emcd-btn emcd-btn--primary emcd-btn--l" onClick={next} disabled={index === scenes.length - 1}>
-          <span>Next</span><span className="navbtn__icon" dangerouslySetInnerHTML={{ __html: DS_ICON.arrowRight }} />
-        </button>
+        {action && <button className={`navbtn navbtn--action emcd-btn emcd-btn--${action.type} emcd-btn--l`} onClick={action.on} aria-expanded={action.expanded}>{action.label}</button>}
+        {last && cta
+          ? <button className="navbtn navbtn--cta emcd-btn emcd-btn--primary emcd-btn--l" onClick={onCta} title={cta.destination}>{cta.label}</button>
+          : <button className="navbtn navbtn--next emcd-btn emcd-btn--primary emcd-btn--l" onClick={next} hidden={last}><span>Next</span><span className="navbtn__icon" dangerouslySetInnerHTML={{ __html: DS_ICON.arrowRight }} /></button>}
       </nav>
       {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} stage={(film.current ?? world.current ?? stage.current) as any} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
       {summary && <Summary insight={insight} preset={preset} onClose={() => setSummary(false)} />}
