@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "key-value-row",
  "name": "Key-value row",
- "version": "bce92c95df8b",
+ "version": "f42598213dc4",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -359,13 +359,12 @@
   "props": [
    "`emphasis`: default | total | muted",
    "`leader`: boolean",
-   "`key`: string или слот",
-   "`value`: string или слот",
-   "`skeleton`: boolean",
-   "`stale`: boolean",
-   "`noData`: boolean"
+   "`label` (Key в Figma: `key` занят во Vue и React)",
+   "`value`: строка или слот",
+   "`state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен)",
+   "`noDataText`, `staleLabel` — тексты для читалки"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -380,7 +379,7 @@
     "`stale`",
     "`noData`"
    ],
-   "note": null
+   "note": "Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)"
   },
   "notes": []
  },
@@ -394,6 +393,9 @@
    "name": "KeyValueRow",
    "file": "packages/react/src/index.js",
    "props": [
+    "state",
+    "noDataText",
+    "staleLabel",
     "emphasis",
     "leader",
     "label",
@@ -411,7 +413,10 @@
     "leader",
     "label",
     "value",
-    "skeleton"
+    "skeleton",
+    "state",
+    "noDataText",
+    "staleLabel"
    ]
   },
   "claudeDs": {

@@ -25,3 +25,7 @@
 .emcd-chart-tooltip__fiat-value { flex: none; }
 .emcd-chart-tooltip__divider { height: var(--border-width-default, 1px); background: var(--border-subtle); }
 .emcd-chart-tooltip__more { color: var(--text-secondary); }
+
+/* Data=No data (08.12, GOAL-7 Q2): над пропуском графика — «—» text/tertiary и строка «Нет данных» (body-sm, отступ 20 = маркер + зазор); габарит как у Default */
+.emcd-chart-tooltip__value--no-data { color: var(--text-tertiary); }
+.emcd-chart-tooltip__nodata { padding-inline-start: var(--space-20, 20px); color: var(--text-tertiary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); white-space: nowrap; }

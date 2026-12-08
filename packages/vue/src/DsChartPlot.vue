@@ -7,6 +7,7 @@ import { computed, ref, watch, nextTick, onBeforeUnmount } from 'vue';
 import { chartModel, placeTooltip } from './chart.js';
 import DsChartCrosshair from './DsChartCrosshair.vue';
 import DsChartTooltip from './DsChartTooltip.vue';
+import DsButton from './DsButton.vue';
 const props = defineProps({
   type: { type: String, default: 'bars' },
   series: { type: Array, default: () => [] },
@@ -16,17 +17,22 @@ const props = defineProps({
   yRight: Object,
   format: Function,
   height: { type: Number, default: 200 },
-  state: { type: String, default: 'default' },  // default | skeleton | empty | disabled
+  state: { type: String, default: 'default' },  // default | skeleton | empty | disabled | error (08.12: сетка остаётся, errorText + «Повторить» — событие retry)
   emptyText: { type: String, default: 'Нет данных за период' },
   label: String,
   interactive: { type: Boolean, default: true },
   dates: Array,
   times: Array,
   valueFormat: Function,
+  errorText: { type: String, default: 'Не удалось загрузить' },
+  retryLabel: { type: String, default: 'Повторить' },
+  showRetry: { type: Boolean, default: true },
+  noDataText: { type: String, default: 'Нет данных' }, // строка тултипа над пропуском (null / '' / NaN в данных — пропуск, не ноль)
 });
+const emit = defineEmits(['retry']);
 const index = defineModel('index', { type: Number, default: null });
 const m = computed(() => chartModel(props));
-const live = computed(() => props.interactive && !m.value.skeleton && !m.value.empty && props.state !== 'disabled');
+const live = computed(() => props.interactive && !m.value.skeleton && !m.value.empty && !m.value.error && props.state !== 'disabled');
 const k = computed(() => (live.value && index.value != null && index.value >= 0 && index.value < m.value.n ? Math.floor(index.value) : null));
 const hv = computed(() => (k.value == null ? null : m.value.hoverAt(k.value)));
 const pinned = ref(false);
@@ -59,19 +65,22 @@ watch(k, (v, old) => {
 onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEventListener('pointerdown', out); });
 </script>
 <template>
-  <div ref="root" :role="live ? 'group' : 'img'" :aria-roledescription="live ? 'график' : undefined" :aria-label="label" :aria-busy="m.skeleton || undefined" :tabindex="live ? 0 : undefined"
+  <div ref="root" :role="live || m.error ? 'group' : 'img'" :aria-roledescription="live ? 'график' : undefined" :aria-label="label" :aria-busy="m.skeleton || undefined" :tabindex="live ? 0 : undefined"
     :style="{ '--emcd-chart-h': m.H + 'px' }" @keydown="onKey" @focusout="onBlur"
-    :class="['emcd-chart-plot', m.R && 'emcd-chart-plot--dual', live && 'emcd-chart-plot--interactive', m.skeleton && 'emcd-chart-plot--skeleton', m.empty && 'emcd-chart-plot--empty', state === 'disabled' && 'emcd-chart-plot--disabled']">
+    :class="['emcd-chart-plot', m.R && 'emcd-chart-plot--dual', live && 'emcd-chart-plot--interactive', m.skeleton && 'emcd-chart-plot--skeleton', m.empty && 'emcd-chart-plot--empty', m.error && 'emcd-chart-plot--error', state === 'disabled' && 'emcd-chart-plot--disabled']">
     <div class="emcd-chart-plot__axis emcd-chart-plot__axis--left" aria-hidden="true"><span v-for="t in m.left" :key="t.t" class="emcd-chart-plot__tick" :style="{ top: t.top }">{{ t.text }}</span></div>
     <div ref="box" class="emcd-chart-plot__area-box" @pointermove="onMove" @pointerdown="onDown" @pointerleave="onLeave">
       <DsChartCrosshair v-if="hv && hv.target === 'bar'" target="bar" :x="hv.x" :band="hv.band" />
       <svg class="emcd-chart-plot__svg" :viewBox="`0 0 ${m.W} ${m.H}`" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect v-for="g in m.gaps" :key="'gap' + g.key" class="emcd-chart-plot__gap" :x="g.x" y="0" :width="g.width" :height="m.H" />
         <line v-for="(gy, i) in m.grid" :key="'g' + i" class="emcd-chart-plot__grid" x1="0" :x2="m.W" :y1="gy" :y2="gy" />
+        <line v-if="m.zero != null" class="emcd-chart-plot__zero" x1="0" :x2="m.W" :y1="m.zero" :y2="m.zero" />
         <component :is="mk.tag" v-for="mk in m.marks" :key="mk.key" :class="mk.cls" v-bind="mk.attrs" />
       </svg>
       <DsChartCrosshair v-if="hv && hv.target === 'line'" target="line" :x="hv.x" :points="hv.points" />
       <DsChartTooltip v-if="hv" ref="tip" :live="false" aria-hidden="true" class="emcd-chart-plot__tooltip" :rows="hv.rows" :date="hv.date" :time="hv.time" />
       <span v-if="m.empty" class="emcd-chart-plot__empty">{{ emptyText }}</span>
+      <div v-if="m.error" class="emcd-chart-plot__error" role="status"><span class="emcd-chart-plot__error-text">{{ errorText }}</span><DsButton v-if="showRetry" type="link" size="s" :label="retryLabel" @click="emit('retry', $event)" /></div>
     </div>
     <div v-if="m.R" class="emcd-chart-plot__axis emcd-chart-plot__axis--right" aria-hidden="true"><span v-for="t in m.right" :key="t.t" class="emcd-chart-plot__tick" :style="{ top: t.top }">{{ t.text }}</span></div>
     <div class="emcd-chart-plot__x-row" aria-hidden="true"><span v-for="l in m.xl" :key="l.key" class="emcd-chart-plot__x" :style="{ left: l.left }">{{ l.text }}</span></div>

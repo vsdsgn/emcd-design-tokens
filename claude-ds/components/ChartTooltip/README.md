@@ -11,3 +11,5 @@
 **Доступность:** `role=status`, `aria-live=polite`; в Chart plot тултип `aria-hidden`, озвучивает сам график (одна живая область). Серия всегда текстом, не только цветом.
 
 Классы: `emcd-chart-tooltip`, `__group`, `__fiat`, `__unit`, `__fiat-value`, `__divider`, `__header`, `__date`, `__time`, `__row`, `__label`, `__series`, `__value [--danger|--warning]`, `__more`.
+
+**Data=No data (08.12, GOAL-7 Q2):** строка `rows[].noData` — значение «—» и ниже «Нет данных» (`noDataText`); маркер серии и дата остаются, ноль показывается числом «0». Классы: `emcd-chart-tooltip__value--no-data`, `emcd-chart-tooltip__nodata`.

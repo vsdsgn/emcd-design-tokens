@@ -17,3 +17,5 @@
 Классы: `emcd-modal [emcd-modal--{sm|lg}]` → `__header [__header--illustration]` (`__title`, `__heading` + `__coin` + `__desc` для Coin, `__close`) → `[__hero` (`__media`, `__hero-text` → `__title` + `__desc`) для Illustration`]` → `[__divider]` → `__body` → `__footer [__footer--horizontal]`.
 
 **Высота и прокрутка (03.12):** формы и выгрузка — `width="md"` (560). Окно не выше экрана − 2 × `layout-margin`; тело (`emcd-modal__body`) прокручивается, шапка и Footer («Сохранить изменения») закреплены. API прежний.
+
+**Доступное имя (08.12, E-490):** у окна без заголовка (`header="empty"`) имя задаёт `label`; без `title` и `label` — предупреждение разработки.

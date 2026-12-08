@@ -15,3 +15,5 @@
 Классы: `emcd-stat-strip`, `--row` / `--stack` / `--hero`, `--header`, `__header`, `__title`, `__trailing`, `__hero`, `__hero-label`, `__hero-value`, `__hero-divider`, `__stats`, `__stat`, `__label`, `__body`, `__value`, `__caption`, `__divider`.
 
 **03.12 (1:1 источников):** Stack по умолчанию — 3 ячейки одной валюты («Добыто за 20.09», «Прогноз на сегодня» ⓘ, итог «Сумма к выплате» за Divider); ⓘ — `stats[i].info` (текст тултипа, иконка сразу после подписи; Figma Show info, Off по умолчанию); Hero — без подписей под значениями (как App): `caption` в `layout="hero"` не выводится.
+
+**Состояния данных (08.12, GOAL-7 Q2):** `state="no-data"` — значения «—», подпись «Нет данных»; `state="stale"` — значения `text/secondary`, под показателями одна строка с часами и давностью (`updated`). Больше четырёх показателей не показывается — в разработке предупреждение. Классы: `emcd-stat-strip--no-data`, `emcd-stat-strip--stale`, `emcd-stat-strip__updated`.

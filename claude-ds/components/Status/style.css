@@ -16,3 +16,11 @@
 .emcd-dot--danger { --dot: var(--status-danger-solid); }
 .emcd-dot--info { --dot: var(--status-info-solid); }
 .emcd-dot--neutral { --dot: var(--status-neutral-solid); }
+
+/* Общие части семантики данных (08.12, GOAL-7 Q2; см. docs/LESSONS.md#l-116). emcd-sr-only — текст только для читалки («Нет данных», полный адрес).
+   emcd-data-age — давность у State=Stale: часы 16 + «5 мин назад», Label/SM text/tertiary; один раз на источник данных (карточка, виджет, шапка блока). */
+.emcd-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.emcd-data-age { display: inline-flex; align-items: center; gap: var(--space-4, 4px); flex: none; min-width: 0; color: var(--text-tertiary); white-space: nowrap;
+  font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-data-age svg { flex: none; width: 16px; height: 16px; }
+.emcd-data-age__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

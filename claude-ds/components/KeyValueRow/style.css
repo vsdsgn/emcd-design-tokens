@@ -23,3 +23,9 @@
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-kv__key-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; -webkit-line-clamp: none; }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (ноль — «0», это значение); устарело — значение text/secondary, перед ним часы 16 (зазор space/4) */
+.emcd-kv--no-data .emcd-kv__value { color: var(--text-tertiary); }
+.emcd-kv--stale .emcd-kv__value { display: inline-flex; align-items: center; gap: var(--space-4, 4px); color: var(--text-secondary); }
+.emcd-kv__stale { display: inline-flex; flex: none; color: var(--icon-tertiary); }
+.emcd-kv__stale svg { width: 16px; height: 16px; }

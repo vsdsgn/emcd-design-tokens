@@ -48,3 +48,9 @@
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption, .emcd-stat-strip__title, .emcd-stat-strip__hero-label, .emcd-stat-strip__hero-value) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — значения «—» text/tertiary и подпись «Нет данных»; устарело — значения text/secondary, под показателями одна строка с часами и давностью */
+.emcd-stat-strip--no-data :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-tertiary); }
+.emcd-stat-strip--stale :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-secondary); }
+.emcd-stat-strip__updated { display: flex; min-width: 0; }
+.emcd-stat-strip__updated .emcd-data-age { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }

@@ -15,3 +15,5 @@
 **Доступность:** `role="status"` (`aria-live="polite"`); Danger — `role="alert"`. Крестик — Icon button с `aria-label`. Автоскрытие ставится на паузу при наведении; важное действие не прячется только в Toast.
 
 Классы: `emcd-toast [emcd-toast--informer] [emcd-toast--{success|warning|danger|neutral}] [emcd-toast--safe-area]`; внутри `emcd-toast__icon`, `emcd-toast__content` (`emcd-toast__title`, `emcd-toast__desc`, `emcd-toast__actions`), `emcd-toast__tools` (`emcd-toast__timer`, `emcd-toast__close`); стек — `emcd-toast-stack`.
+
+**Автоскрытие (08.12, E-487):** без `duration` — 5 с, с действием — 8 с; Danger сам не закрывается (явный `duration` разрешён, в разработке — предупреждение); `duration={0}` — не закрывать. Таймер стоит, пока указатель над уведомлением или фокус внутри него.

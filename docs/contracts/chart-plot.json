@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-plot",
  "name": "Chart plot",
- "version": "76fbd64895ea",
+ "version": "e7597142ef9a",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -783,14 +783,14 @@
   "flutter": "DsChartPlot",
   "service": false,
   "props": [
-   "`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars",
-   "`values`: positive | negative | gaps",
-   "`skeleton`: boolean",
-   "`empty`: boolean",
-   "`disabled`: boolean",
-   "`error`: boolean"
+   "`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars (Range bars — только в Figma)",
+   "`series`: [{ name, data, unit, format, marker }]; `labels`, `xTicks`, `yLeft`, `yRight`, `format`, `height`",
+   "`state`: default | skeleton | empty | disabled | error",
+   "`emptyText`; `errorText`, `retryLabel`, повтор — `onRetry` (React) / событие `retry` (Vue, `showRetry`)",
+   "`interactive`: boolean = true; `index` (v-model:index), `dates`, `times`, `valueFormat`, `noDataText`",
+   "ось Values — не prop, а данные: отрицательное число → шкала со знаком и линия нуля; null / '' / NaN → пропуск"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -810,7 +810,7 @@
     "`disabled`",
     "`error`"
    ],
-   "note": null
+   "note": "Skeleton, Empty, Disabled, Error — значения prop `state`; Empty ставится и сам, когда нет ни одной конечной точки (08.12, E-484)"
   },
   "notes": []
  },
@@ -824,6 +824,10 @@
    "name": "ChartPlot",
    "file": "packages/react/src/index.js",
    "props": [
+    "errorText",
+    "retryLabel",
+    "onRetry",
+    "noDataText",
     "type",
     "series",
     "labels",
@@ -864,7 +868,11 @@
     "interactive",
     "dates",
     "times",
-    "valueFormat"
+    "valueFormat",
+    "errorText",
+    "retryLabel",
+    "showRetry",
+    "noDataText"
    ]
   },
   "claudeDs": {

@@ -93,8 +93,8 @@
 Код в репо: React `packages/react/src/index.js` (`KeyValueRow`), Vue `packages/vue/src/DsKeyValueRow.vue`, CSS `claude-ds/components/KeyValueRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsKeyValueRow>`; Flutter: `DsKeyValueRow`.
-- Props: `emphasis`: default | total | muted; `leader`: boolean; `key`: string или слот; `value`: string или слот; `skeleton`: boolean; `stale`: boolean; `noData`: boolean.
-- Состояния (Default, Skeleton, No data, Stale): `skeleton`, `stale`, `noData` — props.
+- Props: `emphasis`: default | total | muted; `leader`: boolean; `label` (Key в Figma: `key` занят во Vue и React); `value`: строка или слот; `state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен); `noDataText`, `staleLabel` — тексты для читалки.
+- Состояния (Default, Skeleton, No data, Stale): Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2).
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

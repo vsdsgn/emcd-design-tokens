@@ -28,3 +28,14 @@
 :where(.emcd-fit) :is(.emcd-fleet__label, .emcd-fleet__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where(.emcd-fit) .emcd-fleet__item { max-width: var(--size-legend-item-max, 160px); } /* 07.12 (E-161): пункт легенды Capacity ≤ 160, как Figma 2774:1037 / 1045 (NM-08) */
 :where(.emcd-fit) .emcd-fleet__item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* State (08.12, GOAL-7 Q2; E-485). Overload — шкала равна факту: занятое до предела data/5, сверх предела status/danger/solid (зазор 2), в строке подписи Badge «Перегрузка N %»,
+   в легенде «Превышение» вместо «Остатка». No data — числа «—», пустая дорожка и «Нет данных». Stale — числа text/secondary, давность один раз (в строке подписи). */
+.emcd-fleet__caption--row { display: flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-fleet__caption-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-fleet--overload .emcd-fleet__track { gap: 2px; background: none; }
+.emcd-fleet__over { flex: 1 1 0; min-width: 8px; height: 100%; border-radius: var(--radius-xs, 4px); background: var(--status-danger-solid); }
+.emcd-fleet--overload .emcd-fleet__used { min-width: 8px; }
+.emcd-fleet--no-data .emcd-fleet__value { color: var(--text-tertiary); }
+.emcd-fleet--stale .emcd-fleet__value { color: var(--text-secondary); }
+.emcd-fleet__no-data { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }

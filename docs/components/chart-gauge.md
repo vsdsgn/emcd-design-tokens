@@ -15,7 +15,7 @@
 - Когда нет: динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — строки List item или Chart plot Type=Stacked bars; доли статусов строкой — Status bar.
 - Правило выбора варианта:
   - Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям.
-  - State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», значения легенды 0.
+  - State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», в легенде «—» (не «0»: нет данных — не ноль; 08.12, E-499, E-518).
   - Легенда — Legend item со значением, 2 колонки (Show legend); клик по сегменту или пункту легенды — фильтр списка ниже.
   - Сборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom не нужен). Ширина 306 по умолчанию; дуга растягивается.
 - Не делаем: цвета не из статусов; больше 5 сегментов; сегмент тоньше 8 % дуги; число без подписи (Caption).
@@ -91,8 +91,8 @@
 Код в репо: React `packages/react/src/index.js` (`ChartGauge`), Vue `packages/vue/src/DsChartGauge.vue`, CSS `claude-ds/components/ChartGauge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartGauge>`; Flutter: `DsChartGauge`.
-- Props: `type`: segments | value; `value`: string или слот; `caption`: string или слот; `showLegend`: boolean = true; `empty`: boolean; `overload`: boolean.
-- Состояния (Default, Empty, Overload): `empty`, `overload` — props.
+- Props: `type`: segments | value; `state`: default | empty | overload; `segments`: [{ tone, label, count, value }]; `value`, `caption`; `showLegend`: boolean = true; `tone`, `percent`, `badge`, `scale` — для type=value; `emptyCaption` = «Нет данных», `overloadLabel` = «Перегрузка»; `label`; выбор пункта легенды — `onSegment` (React) / `interactive` + событие `segment` (Vue).
+- Состояния (Default, Empty, Overload): Empty, Overload — значения prop `state`; Overload (type=value) ставится и сам при percent > 100 (08.12, GOAL-7 Q2); в Empty легенда «—», не «0» (E-499).
 - Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине.
 
 ## 14. Acceptance (2026-12-08)

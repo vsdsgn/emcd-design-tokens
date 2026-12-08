@@ -1,0 +1,20 @@
+/* Address — 🟡 beta (Figma «🟡 Address»: Format × State; Show QR, Message). Код — 08.12 (GOAL-7 Q2). Вертикальный стек space/6: подпись (body-sm, text/secondary; в Copied — «Адрес скопирован» text/success) →
+   строка: плашка surface/next, radius/control, отступы space/12 / space/6 / space/4, зазор space/4 — адрес (font/family/mono, body-md) и кнопки Icon button S «Копировать» и «QR».
+   Short — 6 + «•••» + 6, одна строка; Full — целиком, перенос по символам, без предела строк (шаг проверки, E-496).
+   Warning (сеть ≠ выбранной) — обводка status/warning/solid и строка сообщения text/warning; Error (контрольная сумма) — control/border/error и text/danger. */
+.emcd-address { display: flex; flex-direction: column; gap: var(--space-6, 6px); min-width: 0; max-width: 360px; }
+.emcd-address__label, .emcd-address__status { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-address__status { color: var(--text-success); }
+.emcd-address__row { box-sizing: border-box; display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; padding: var(--space-6, 6px) var(--space-4, 4px) var(--space-6, 6px) var(--space-12, 12px);
+  border-radius: var(--radius-control); background: var(--surface-next, var(--surface-level-1)); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--edge, transparent); }
+.emcd-address__value { flex: 1 1 auto; min-width: 0; color: var(--text-primary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-mono); white-space: nowrap; overflow: hidden; }
+.emcd-address--full .emcd-address__value { white-space: normal; overflow: visible; overflow-wrap: anywhere; word-break: break-all; }
+.emcd-address--full .emcd-address__row { align-items: flex-start; }
+.emcd-address--warning { --edge: var(--status-warning-solid); }
+.emcd-address--error { --edge: var(--control-border-error); }
+.emcd-address__message { display: flex; align-items: flex-start; gap: var(--space-4, 4px); margin: 0; min-width: 0; font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-warning); }
+.emcd-address--error .emcd-address__message { color: var(--text-danger); }
+.emcd-address__message-icon { display: inline-flex; flex: none; }
+.emcd-address__message-icon svg { width: 16px; height: 16px; }
+.emcd-address__message-text { min-width: 0; }
+.emcd-address__copy, .emcd-address__qr { flex: none; }

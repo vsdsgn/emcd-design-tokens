@@ -92,8 +92,8 @@
 Код в репо: React `packages/react/src/index.js` (`TableCell`), Vue `packages/vue/src/DsTableCell.vue`, CSS `claude-ds/components/TableCell/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTableCell>`; Flutter: `DsTableCell`.
-- Props: `align`: start | end; `content`: string или слот; `skeleton`: boolean; `disabled`: boolean; `stale`: boolean; `noData`: boolean.
-- Состояния (Default, Skeleton, Disabled, No data, Stale): `skeleton`, `disabled`, `stale`, `noData` — props.
+- Props: `align`: start | end; `primary`, `secondary`: текст; содержимое-слот — `children` (React) / слот по умолчанию (Vue); `state`: default | skeleton | disabled | no-data | stale (`skeleton`, `disabled`: boolean — прежний способ, оставлен); `updated`: давность для stale (вторая строка); `noDataText` — текст для читалки.
+- Состояния (Default, Skeleton, Disabled, No data, Stale): Skeleton, Disabled, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2).
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

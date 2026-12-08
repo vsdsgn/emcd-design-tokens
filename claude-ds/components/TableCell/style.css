@@ -13,3 +13,8 @@
 .emcd-td__secondary { color: var(--text-secondary); }
 .emcd-td--disabled :is(.emcd-td__primary, .emcd-td__secondary), .emcd-td--disabled { color: var(--text-disabled); }
 .emcd-td__bone { display: inline-block; width: 72%; max-width: 160px; height: 12px; border-radius: var(--radius-chip, 999px); background: var(--skeleton-base); }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (пустая ячейка без «—» запрещена); устарело — значение text/secondary, вторая строка — часы и давность */
+.emcd-td--no-data .emcd-td__primary { color: var(--text-tertiary); }
+.emcd-td--stale, .emcd-td--stale .emcd-td__primary { color: var(--text-secondary); }
+.emcd-td--stale .emcd-data-age { max-width: 100%; }

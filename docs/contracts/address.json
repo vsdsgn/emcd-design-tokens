@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "address",
  "name": "Address",
- "version": "9a79369ec5de",
+ "version": "37c96d490fb0",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -316,19 +316,22 @@
   "notes": []
  },
  "code": {
-  "inRepo": false,
+  "inRepo": true,
   "react": "Address",
   "vue": "DsAddress",
   "flutter": "DsAddress",
   "service": false,
   "props": [
    "`format`: short | full",
+   "`state`: default | copied | warning | error — без него считается сам (копирование, проверка)",
+   "`address`, `label`: строка",
    "`showQR`: boolean = true",
-   "`message`: string или слот",
-   "`warning`: boolean",
-   "`error`: boolean"
+   "`message`: свой текст предупреждения или ошибки",
+   "`network`, `networkLabel`: выбранная сеть — адрес другой сети даёт Warning",
+   "`verify(address, family)`: проверка контрольной суммы продуктом — false даёт Error",
+   "`onCopy` / событие `copy`, `onQR` / событие `qr`; `copyLabel`, `qrLabel`, `copiedText`"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -344,7 +347,7 @@
     "`warning`",
     "`error`"
    ],
-   "note": null
+   "note": "Copied, Warning, Error — значения prop `state` или считаются сами: Copied — 2 с после копирования, Warning / Error — по `network` и `verify` (08.12, GOAL-7 Q2)"
   },
   "notes": []
  },
@@ -354,10 +357,46 @@
    "id": "171:126"
   },
   "react": {
-   "status": "absent"
+   "status": "implemented",
+   "name": "Address",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "format",
+    "state",
+    "address",
+    "label",
+    "showQR",
+    "onCopy",
+    "onQR",
+    "copyLabel",
+    "qrLabel",
+    "copiedText",
+    "message",
+    "network",
+    "networkLabel",
+    "verify",
+    "className"
+   ]
   },
   "vue": {
-   "status": "absent"
+   "status": "implemented",
+   "name": "DsAddress",
+   "file": "packages/vue/src/DsAddress.vue",
+   "props": [
+    "format",
+    "state",
+    "address",
+    "label",
+    "showQR",
+    "copyLabel",
+    "qrLabel",
+    "copiedText",
+    "message",
+    "network",
+    "networkLabel",
+    "verify",
+    "copyToClipboard"
+   ]
   },
   "claudeDs": {
    "status": "beta",
@@ -408,7 +447,7 @@
    },
    {
     "id": "code-tests",
-    "status": "no-code",
+    "status": "available",
     "evidence": "npm run test:code"
    },
    {
@@ -426,7 +465,8 @@
  "tests": {
   "commands": [
    "npm run contracts:check",
-   "npm run parity"
+   "npm run parity",
+   "npm run test:code"
   ]
  },
  "migration": {
@@ -443,6 +483,8 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
   "claude-ds/status.json",
   "scripts/system-contracts.mjs"
  ],

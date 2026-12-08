@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "modal",
  "name": "Modal",
- "version": "3e9cdb17ca9e",
+ "version": "db9bf9f65b32",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -493,6 +493,7 @@
    "name": "Modal",
    "file": "packages/react/src/index.js",
    "props": [
+    "label",
     "open",
     "header",
     "footer",
@@ -519,6 +520,7 @@
     "header",
     "footer",
     "title",
+    "label",
     "description",
     "divider",
     "showClose",

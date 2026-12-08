@@ -6,11 +6,14 @@ defineProps({
   label: String,
   value: [String, Number],
   skeleton: Boolean, // загрузка: ключ остаётся, значение — плашка
+  state: { type: String, default: 'default' }, // 08.12: default | skeleton | no-data («—»; ноль — «0», это значение) | stale (значение text/secondary, часы перед ним)
+  noDataText: { type: String, default: 'Нет данных' },
+  staleLabel: { type: String, default: 'Данные устарели' },
 });
 </script>
 <template>
-  <div :class="['emcd-kv', emphasis !== 'default' && `emcd-kv--${emphasis}`, leader && 'emcd-kv--leader', skeleton && 'emcd-kv--skeleton']" :aria-busy="skeleton || undefined">
+  <div :class="['emcd-kv', emphasis !== 'default' && `emcd-kv--${emphasis}`, leader && 'emcd-kv--leader', (skeleton || state === 'skeleton') && 'emcd-kv--skeleton', !skeleton && (state === 'no-data' || state === 'stale') && `emcd-kv--${state}`]" :aria-busy="skeleton || state === 'skeleton' || undefined">
     <dt class="emcd-kv__key"><span class="emcd-kv__key-text"><slot name="label">{{ label }}</slot></span></dt>
-    <dd class="emcd-kv__value"><span v-if="skeleton" class="emcd-kv__bone" aria-hidden="true" /><slot v-else>{{ value }}</slot></dd>
+    <dd class="emcd-kv__value"><span v-if="skeleton || state === 'skeleton'" class="emcd-kv__bone" aria-hidden="true" /><template v-else-if="state === 'no-data'"><span aria-hidden="true">—</span><span class="emcd-sr-only">{{ noDataText }}</span></template><template v-else><span v-if="state === 'stale'" class="emcd-kv__stale" role="img" :aria-label="staleLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></span><span v-if="state === 'stale'"><slot>{{ value }}</slot></span><slot v-else>{{ value }}</slot></template></dd>
   </div>
 </template>

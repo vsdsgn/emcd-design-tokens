@@ -103,8 +103,8 @@
 Код в репо: React `packages/react/src/index.js` (`DateRangePanel`), Vue `packages/vue/src/DsDateRangePanel.vue`, CSS `claude-ds/components/DateRangePanel/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsDateRangePanel>`; Flutter: `DsDateRangePanel`.
-- Props: `presets`: boolean; `months`: 1 | 2; `showReset`: boolean = true; `showToday`: boolean = true; `hint`: string или слот; `invalid`: boolean.
-- Состояния (Default, Invalid): `invalid` — props.
+- Props: `presets`: boolean = true; `presetItems`, `preset` (v-model:preset); `months`: 1 | 2; `value` / `onChange` (React), v-model (Vue) — период { from, to }; `showReset`: boolean = true; `showToday`: boolean = true; `today`, `min`, `max`, `maxDays`, `isDateDisabled`, `locale`, `weekStart`; `state`: default | invalid; `hint`: строка причины; `applyOnSelect`; `onApply` / событие `apply`, `onReset` / `reset`, `onClose` / `close`.
+- Состояния (Default, Invalid): Invalid — значение prop `state`; ставится и сам, когда период вне min / max / maxDays: «Применить» выключена, пресет за пределом недоступен (08.12, E-486).
 - `months` (01.12): 1 | 2 — ось Figma Months; при 2 Calendar рисует два месяца рядом с общей навигацией (`Calendar months={2}`), дни чужого месяца не показываются; месяц выбранной даты — справа.
 - `showToday` (по умолчанию true, Show today) — Button Tertiary S «Сегодня» (`todayLabel`) в начале футера: показывает текущий месяц, выбор не меняет; событие `onToday` / Vue `today`.
 

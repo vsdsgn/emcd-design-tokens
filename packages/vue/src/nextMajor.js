@@ -14,6 +14,14 @@ export function nextMajor(key, msg) {
   console.warn(`[EMCD DS next-major] ${key}: ${msg} См. docs/migration/next-major.md`);
 }
 
+// Предупреждение разработки (08.12, GOAL-7 Q1 / Q8): неверное использование — один раз на ключ; в production — тишина. Как devWarn в React.
+const warnedDev = new Set();
+export function devWarn(key, msg) {
+  if (!DEV || warnedDev.has(key)) return;
+  warnedDev.add(key);
+  console.warn(`[EMCD DS] ${key}: ${msg}`);
+}
+
 // Свойство не передано (в разметке нет ни prop, ни kebab-case), а его умолчание сменится в следующем major. Вызывать в setup.
 export function pendingDefault(comp, prop, now, next) {
   if (!DEV) return;

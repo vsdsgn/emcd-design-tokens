@@ -40,3 +40,6 @@
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-gauge__caption { max-width: var(--size-legend-item-max, 160px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* State=Overload (08.12, GOAL-7 Q2), Type=Value: полная дуга status/danger/solid (тон Danger) + Badge «Перегрузка N %» — число и слово, не только цвет */
+.emcd-gauge--overload { --tone: var(--status-danger-solid); --tone-text: var(--text-danger); }

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "date-range-panel",
  "name": "Date range panel",
- "version": "c3d5f3b5b92e",
+ "version": "8f246c3a8a10",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -369,14 +369,15 @@
   "flutter": "DsDateRangePanel",
   "service": false,
   "props": [
-   "`presets`: boolean",
+   "`presets`: boolean = true; `presetItems`, `preset` (v-model:preset)",
    "`months`: 1 | 2",
-   "`showReset`: boolean = true",
-   "`showToday`: boolean = true",
-   "`hint`: string или слот",
-   "`invalid`: boolean"
+   "`value` / `onChange` (React), v-model (Vue) — период { from, to }",
+   "`showReset`: boolean = true; `showToday`: boolean = true",
+   "`today`, `min`, `max`, `maxDays`, `isDateDisabled`, `locale`, `weekStart`",
+   "`state`: default | invalid; `hint`: строка причины",
+   "`applyOnSelect`; `onApply` / событие `apply`, `onReset` / `reset`, `onClose` / `close`"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -387,7 +388,7 @@
    "props": [
     "`invalid`"
    ],
-   "note": null
+   "note": "Invalid — значение prop `state`; ставится и сам, когда период вне min / max / maxDays: «Применить» выключена, пресет за пределом недоступен (08.12, E-486)"
   },
   "notes": [
    "`months` (01.12): 1 | 2 — ось Figma Months; при 2 Calendar рисует два месяца рядом с общей навигацией (`Calendar months={2}`), дни чужого месяца не показываются; месяц выбранной даты — справа.",
@@ -404,6 +405,9 @@
    "name": "DateRangePanel",
    "file": "packages/react/src/index.js",
    "props": [
+    "maxDays",
+    "state",
+    "hint",
     "presets",
     "presetItems",
     "preset",
@@ -454,6 +458,9 @@
     "today",
     "min",
     "max",
+    "maxDays",
+    "state",
+    "hint",
     "isDateDisabled",
     "locale",
     "weekStart"

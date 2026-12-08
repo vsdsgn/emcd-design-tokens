@@ -15,3 +15,9 @@
 /* Skeleton (State=Skeleton, 19.11) — подпись остаётся, строка значения → плашка той же высоты (heading-lg line-height), radius/container. Пульс — общий (блок Skeleton). */
 .emcd-chart-metric__bone { display: block; width: 120px; max-width: 100%; height: var(--type-heading-lg-line-height, 32px); border-radius: var(--radius-container, 12px); background: var(--skeleton-base); }
 .emcd-chart-metric--skeleton .emcd-chart-metric__value-row { align-items: center; }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (единица остаётся); устарело — значение text/secondary, после него часы и давность. Тон — только у подтверждённого значения. */
+.emcd-chart-metric--no-data { --value: var(--text-tertiary); }
+.emcd-chart-metric--stale { --value: var(--text-secondary); max-width: none; }
+.emcd-chart-metric--stale .emcd-chart-metric__value-row { max-width: none; }
+.emcd-chart-metric--stale .emcd-data-age { align-self: center; }

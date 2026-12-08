@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-metric",
  "name": "Chart metric",
- "version": "d4e9157fad8a",
+ "version": "8340747b1787",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -408,17 +408,14 @@
   "service": false,
   "props": [
    "`tone`: default | danger | warning | success",
-   "`label`: string или слот",
-   "`value`: string или слот",
-   "`icon`: boolean = false",
-   "`unit`: string или слот",
-   "`showUnit`: boolean = false",
-   "`updated`: string или слот",
-   "`skeleton`: boolean",
-   "`stale`: boolean",
-   "`noData`: boolean"
+   "`label`, `value`, `unit`: строка или слот",
+   "`showUnit`: boolean = true (Figma Show unit = Off)",
+   "`icon`: boolean или имя иконки",
+   "`state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен)",
+   "`updated`: давность для stale",
+   "`noDataText` = «Нет данных» (для имени читалки)"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -433,7 +430,7 @@
     "`stale`",
     "`noData`"
    ],
-   "note": null
+   "note": "Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); в No data и Stale тон не применяется"
   },
   "notes": []
  },
@@ -447,6 +444,9 @@
    "name": "ChartMetric",
    "file": "packages/react/src/index.js",
    "props": [
+    "state",
+    "updated",
+    "noDataText",
     "tone",
     "label",
     "value",
@@ -468,7 +468,10 @@
     "unit",
     "showUnit",
     "icon",
-    "skeleton"
+    "skeleton",
+    "state",
+    "updated",
+    "noDataText"
    ]
   },
   "claudeDs": {

@@ -49,3 +49,14 @@
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-chart-plot__empty { display: block; padding: 0 var(--space-8, 8px); line-height: var(--emcd-chart-h); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 08.12 (GOAL-7 Q2, E-484; см. docs/LESSONS.md#l-116). Values: отрицательные — линия нуля border/strong сплошная, столбцы и области от нуля; пропуск — полоса border/subtle на всю высоту,
+   линия рвётся, на концах участка точки; ноль — столбец 2 px. State=Error — сетка остаётся, текст + «Повторить». */
+.emcd-chart-plot__zero { stroke: var(--border-strong); stroke-width: var(--border-width-default, 1px); vector-effect: non-scaling-stroke; }
+.emcd-chart-plot__gap { fill: var(--border-subtle); }
+.emcd-chart-plot__bar--zero { fill: var(--c); }
+.emcd-chart-plot__dot { fill: none; stroke: var(--c); stroke-width: 6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.emcd-chart-plot__error { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4, 4px); padding: 0 var(--space-8, 8px); text-align: center;
+  color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-chart-plot__error-text { max-width: 100%; }
+.emcd-chart-plot--error .emcd-chart-plot__x-row { visibility: hidden; }

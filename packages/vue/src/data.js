@@ -1,0 +1,135 @@
+// Семантика данных, проверка сумм, адресов и диапазона дат (08.12, GOAL-7 Q2). Блок между маркерами @data-core дословно повторён в packages/react/src/index.js
+// (tests/code/dom.mjs сверяет тексты). См. docs/LESSONS.md#l-116
+// @data-core:begin
+// Семантика данных (08.12, GOAL-7 Q2) — один текст на React и Vue (packages/vue/src/data.js; tests/code/dom.mjs сверяет блоки). См. docs/LESSONS.md#l-116
+// Число из данных: null / undefined / '' / NaN / ±Infinity — «нет данных» (null); 0 — значение.
+const DATA_DASH = '—';
+const DATA_NBSP = ' ';
+function dataNum(v) { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
+// Занятость шкалы (Fleet summary Capacity, Chart gauge Value): pct — фактический процент (может быть больше 100), share — ширина заливки 0…1,
+// over — превышение: шкала = факт, limit — где на шкале стоит предел, excess — на сколько больше. Предел 0 или неизвестен — known=false («—», не «0 %»).
+function capacityState(used, total) {
+  const u = dataNum(used); const t = dataNum(total);
+  if (u == null || t == null || t <= 0 || u < 0) return { known: false, pct: null, over: false, share: 0, limit: 1, excess: 0 };
+  const over = u > t; const pct = Math.round((u / t) * 100);
+  return { known: true, pct: over ? Math.max(101, pct) : Math.min(100, pct), over, share: over ? 1 : u / t, limit: over ? t / u : 1, excess: over ? u - t : 0 };
+}
+
+// ── Суммы: строки и целые единицы (BigInt), без плавающей точки. decimals — точность монеты.
+// Разделители: пробелы — тысячи; «.» и «,» — если оба, последний — дробный; один знак несколько раз — тысячи; один раз — дробный.
+function amountParse(text, decimals = 8) {
+  let s = String(text == null ? '' : text).replace(/[\s   ]/g, '');
+  if (s === '') return { ok: false, code: 'empty', value: null };
+  const dots = (s.match(/\./g) || []).length; const commas = (s.match(/,/g) || []).length;
+  if (dots && commas) { const last = Math.max(s.lastIndexOf('.'), s.lastIndexOf(',')); s = s.slice(0, last).replace(/[.,]/g, '') + '.' + s.slice(last + 1); }
+  else if (dots > 1 || commas > 1) s = s.replace(/[.,]/g, '');
+  else s = s.replace(',', '.');
+  if (!/^\d*\.?\d*$/.test(s) || s === '.') return { ok: false, code: 'format', value: null };
+  const parts = s.split('.'); const int = parts[0] || ''; const frac = parts[1] || '';
+  if (frac.length > decimals) return { ok: false, code: 'precision', value: null }; // лишние знаки не обрезаем молча: вставка длиннее точности — ошибка
+  return { ok: true, code: null, value: (int.replace(/^0+(?=\d)/, '') || '0') + (frac ? '.' + frac : '') };
+}
+// Строка → единицы; лишние знаки отбрасываются вниз (баланс, комиссия, лимиты приходят от продукта с любой точностью). Не число — null.
+function amountUnits(value, decimals = 8) {
+  const p = amountParse(value, 1e9); if (!p.ok) return null;
+  const parts = p.value.split('.');
+  return BigInt(parts[0] + (parts[1] || '').slice(0, decimals).padEnd(decimals, '0'));
+}
+function amountFromUnits(units, decimals = 8, trim = true) {
+  const neg = units < 0n; const s = (neg ? -units : units).toString().padStart(decimals + 1, '0');
+  const int = s.slice(0, s.length - decimals); let frac = decimals ? s.slice(s.length - decimals) : '';
+  if (trim) frac = frac.replace(/0+$/, '');
+  return (neg ? '-' : '') + int + (frac ? '.' + frac : '');
+}
+// Показ: тысячи неразрывным пробелом, дробная часть — как введена.
+function amountFormat(value) {
+  const s = String(value == null ? '' : value); const neg = s[0] === '-'; const parts = (neg ? s.slice(1) : s).split('.');
+  return (neg ? '−' : '') + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, DATA_NBSP) + (parts[1] != null ? '.' + parts[1] : '');
+}
+// «Макс»: баланс − комиссия (если она в том же активе) − резерв сети, вниз по точности монеты, не меньше нуля.
+function amountMax(o) {
+  const d = o.decimals == null ? 8 : o.decimals; const bal = amountUnits(o.balance, d); if (bal == null) return null;
+  const fee = o.feeSameAsset === false ? 0n : amountUnits(o.fee == null ? 0 : o.fee, d) || 0n; const res = amountUnits(o.reserve == null ? 0 : o.reserve, d) || 0n;
+  const m = bal - fee - res; return amountFromUnits(m > 0n ? m : 0n, d);
+}
+// Проверка суммы. feeMode: 'on-top' (по умолчанию) — комиссия сверх суммы: списывается сумма + комиссия, получатель получает сумму;
+// 'inside' — комиссия из суммы: списывается сумма, получатель получает сумму − комиссия. Ошибка называет число (минимум, максимум, сколько нужно).
+function amountCheck(value, o = {}) {
+  const d = o.decimals == null ? 8 : o.decimals; const tk = o.ticker ? DATA_NBSP + o.ticker : ''; const ftk = o.feeTicker ? DATA_NBSP + o.feeTicker : tk;
+  const fmt = (u) => amountFormat(amountFromUnits(u, d, o.trim !== false));
+  const bad = (code, message) => ({ ok: false, code, message, value: null, total: null, receive: null });
+  const p = amountParse(value, d);
+  if (!p.ok) return bad(p.code, p.code === 'precision' ? `Не больше ${d} знаков после запятой` : p.code === 'format' ? 'Введите сумму числом' : '');
+  const u = amountUnits(p.value, d); const same = o.feeSameAsset !== false; const inside = o.feeMode === 'inside';
+  const fee = amountUnits(o.fee == null ? 0 : o.fee, d) || 0n; const res = amountUnits(o.reserve == null ? 0 : o.reserve, d) || 0n;
+  if (u === 0n) return bad('zero', 'Введите сумму больше нуля');
+  const min = o.min == null ? null : amountUnits(o.min, d); const max = o.max == null ? null : amountUnits(o.max, d);
+  if (min != null && u < min) return bad('min', `Минимум — ${fmt(min)}${tk}`);
+  if (max != null && u > max) return bad('max', `Максимум за операцию — ${fmt(max)}${tk}`);
+  if (same && inside && u <= fee) return bad('fee', `Сумма меньше комиссии ${fmt(fee)}${tk}`);
+  const total = u + (same && !inside ? fee : 0n) + res;
+  const bal = o.balance == null ? null : amountUnits(o.balance, d);
+  if (bal != null && total > bal) return bad('balance', same && !inside && fee > 0n ? `Недостаточно средств: нужно ${fmt(total)}${tk} с комиссией` : `Недостаточно средств: доступно ${fmt(bal)}${tk}`);
+  if (!same && o.feeBalance != null) { const fb = amountUnits(o.feeBalance, d); if (fb != null && fee > fb) return bad('fee-balance', `Для комиссии нужно ${fmt(fee)}${ftk}`); }
+  return { ok: true, code: null, message: '', value: p.value, total: amountFromUnits(total, d), receive: amountFromUnits(same && inside ? u - fee : u, d) };
+}
+
+// ── Адреса. Усечение — только серединой: 6 + «•••» + 6 (тонкие шпации). Формат подсказывает семейство сети — для предупреждения «другая сеть».
+// Контрольную сумму считает продукт (verify): DS не подтверждает адрес сам — без verify результат помечен checksum='unverified'.
+function addressShort(address, head = 6, tail = 6) {
+  const a = String(address == null ? '' : address).trim();
+  return a.length <= head + tail + 3 ? a : a.slice(0, head) + ' ••• ' + a.slice(a.length - tail);
+}
+const ADDRESS_FAMILY = [
+  ['evm', /^0x[0-9a-fA-F]{40}$/, 'EVM (ERC20, BEP20)'],
+  ['tron', /^T[1-9A-HJ-NP-Za-km-z]{33}$/, 'TRC20'],
+  ['bitcoin', /^(bc1[a-z0-9]{11,71}|BC1[A-Z0-9]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/, 'Bitcoin'],
+  ['litecoin', /^(ltc1[a-z0-9]{11,71}|[LM][1-9A-HJ-NP-Za-km-z]{26,33})$/, 'Litecoin'],
+  ['ton', /^(EQ|UQ)[A-Za-z0-9_-]{46}$/, 'TON'],
+];
+const ADDRESS_NETWORK = { erc20: 'evm', bep20: 'evm', eth: 'evm', ethereum: 'evm', bsc: 'evm', arbitrum: 'evm', polygon: 'evm', optimism: 'evm', base: 'evm', trc20: 'tron', tron: 'tron', trx: 'tron',
+  btc: 'bitcoin', bitcoin: 'bitcoin', ltc: 'litecoin', litecoin: 'litecoin', ton: 'ton' };
+function addressFamily(address) {
+  const a = String(address == null ? '' : address).trim(); const f = ADDRESS_FAMILY.find((x) => x[1].test(a));
+  return f ? f[0] : null;
+}
+// → { state: 'default' | 'warning' | 'error', code: null | 'empty' | 'format' | 'network' | 'checksum', message, family, checksum: 'ok' | 'failed' | 'unverified', blocking }
+// network — выбранная сеть (id продукта: «TRC20», «ERC20»…); networkLabel — её подпись; families — свои соответствия сеть → семейство; verify(address, family) → true | false.
+function addressCheck(address, o = {}) {
+  const a = String(address == null ? '' : address).trim();
+  const out = (state, code, message, family, checksum) => ({ state, code, message, family: family || null, checksum: checksum || 'unverified', blocking: state === 'error' || code === 'empty' });
+  if (!a) return out('default', 'empty', '');
+  const fam = addressFamily(a); const map = { ...ADDRESS_NETWORK, ...(o.families || {}) };
+  const want = o.network == null ? null : map[String(o.network).toLowerCase()] || null;
+  const label = (f) => { const x = ADDRESS_FAMILY.find((y) => y[0] === f); return x ? x[2] : f; };
+  if (/\s/.test(a) || (want && !fam)) return out('error', 'format', 'Проверьте адрес: формат не распознан', fam);
+  if (want && fam && fam !== want) return out('warning', 'network', `Адрес из другой сети: ${o.addressLabel || label(fam)}, выбрана ${o.networkLabel || o.network}`, fam);
+  if (typeof o.verify === 'function') { const v = o.verify(a, fam); if (v === false) return out('error', 'checksum', 'Адрес введён с ошибкой: контрольная сумма не сошлась', fam, 'failed'); if (v === true) return out('default', null, '', fam, 'ok'); }
+  return out('default', null, '', fam);
+}
+
+// ── Диапазон дат: строки ISO «ГГГГ-ММ-ДД». Начало ≤ конец; пределы min / max; длина — не больше maxDays (включая оба конца).
+function dateRangeCheck(range, o = {}) {
+  const iso = (x) => (x == null || x === '' ? null : String(x).slice(0, 10));
+  const from = iso(range && range.from); const to = iso(range && range.to); const min = iso(o.min); const max = iso(o.max);
+  if (!from || !to) return { ok: false, code: 'incomplete', days: null };
+  const t = (s) => { const p = s.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
+  const days = Math.round((t(to) - t(from)) / 864e5) + 1;
+  if (from > to) return { ok: false, code: 'inverted', days };
+  if (min && from < min) return { ok: false, code: 'before-min', days };
+  if (max && to > max) return { ok: false, code: 'after-max', days };
+  if (o.maxDays && days > o.maxDays) return { ok: false, code: 'too-long', days };
+  return { ok: true, code: null, days };
+}
+function dateRangeMessage(code, o = {}) {
+  const f = o.format || ((s) => String(s).slice(0, 10).split('-').reverse().join('.'));
+  return code === 'inverted' ? 'Дата начала позже даты окончания' : code === 'before-min' ? `Начало периода — не раньше ${f(o.min)}` : code === 'after-max' ? `Конец периода — не позже ${f(o.max)}`
+    : code === 'too-long' ? `Период — не длиннее ${o.maxDays} дн.` : '';
+}
+// Вложенное действие в нажимаемой строке (Table row; 08.12, E-493): клик и Enter на интерактивном внутри строки строку не открывают.
+// Своя зона — ссылка, кнопка, поле, роль действия, tabindex или data-row-action на любом узле.
+const NESTED_ACTION = 'a[href], button, input, select, textarea, summary, label, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="menuitem"], [role="tab"], [role="option"], [tabindex]:not([tabindex="-1"]), [data-row-action]';
+function nestedAction(target, row) { const hit = target && target.closest ? target.closest(NESTED_ACTION) : null; return !!hit && hit !== row && !!row && row.contains(hit); }
+// @data-core:end
+
+export { DATA_DASH, DATA_NBSP, dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction };

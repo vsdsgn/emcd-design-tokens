@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-card",
  "name": "Stat card",
- "version": "976cafdffc0a",
+ "version": "3d385ff41cae",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -673,23 +673,17 @@
    "`tone`: neutral | danger | warning | success",
    "`align`: start | center",
    "`size`: s | m",
-   "`label`: string или слот",
-   "`value`: string или слот",
-   "`unit`: string или слот",
-   "`info`: boolean = false",
-   "`delta`: boolean = true",
-   "`deltaCaption`: string или слот",
-   "`showFooter`: boolean = false",
-   "`footer`: string или слот",
+   "`label`, `value`, `unit`: строка или слот",
+   "`info`: boolean = true (Figma Info = Off; false — в следующем major, NM-16) + `infoText`",
+   "`delta`: boolean = true; `deltaValue`, `deltaTone`, `deltaCaption`",
+   "`showFooter`: boolean = false; `footer`: слот",
+   "`link`: boolean = false; `linkLabel`",
    "`ambientLight`: boolean = false",
-   "`link`: boolean = false",
-   "`updated`: string или слот",
-   "`skeleton`: boolean",
-   "`stale`: boolean",
-   "`error`: boolean",
-   "`noData`: boolean"
+   "`state`: default | skeleton | no-data | stale | error (`skeleton`: boolean — прежний способ, оставлен)",
+   "`updated`: давность для stale («5 мин назад»)",
+   "`noDataText` = «Нет данных», `errorText` = «Ошибка загрузки», `retryLabel` = «Повторить»; повтор — `onRetry` (React) / событие `retry` (Vue, `showRetry`)"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -706,7 +700,7 @@
     "`error`",
     "`noData`"
    ],
-   "note": null
+   "note": "Skeleton, No data, Stale, Error — значения prop `state` (08.12, GOAL-7 Q2; не булевы); в No data / Stale / Error тон — neutral: тон только у подтверждённого значения. Ноль — обычное значение «0»"
   },
   "notes": []
  },
@@ -720,6 +714,12 @@
    "name": "StatCard",
    "file": "packages/react/src/index.js",
    "props": [
+    "state",
+    "updated",
+    "noDataText",
+    "errorText",
+    "retryLabel",
+    "onRetry",
     "tone",
     "align",
     "size",
@@ -762,6 +762,12 @@
     "link",
     "linkLabel",
     "ambientLight",
+    "state",
+    "updated",
+    "noDataText",
+    "errorText",
+    "retryLabel",
+    "showRetry",
     "skeleton"
    ]
   },

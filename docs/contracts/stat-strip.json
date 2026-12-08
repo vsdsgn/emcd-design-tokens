@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-strip",
  "name": "Stat strip",
- "version": "5ddb2bb5992d",
+ "version": "2007c8ddda3d",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -452,19 +452,16 @@
   "flutter": "DsStatStrip",
   "service": false,
   "props": [
+   "`stats`: [{ label, value, caption, info }] — до 4 (больше — предупреждение разработки, E-494)",
    "`layout`: row | stack | hero",
    "`showCaptions`: boolean = true",
    "`showDivider`: boolean = true",
-   "`showStat4`: boolean = true",
-   "`showStat3`: boolean = true",
-   "`headerTrailing`: string или слот",
-   "`showHeader`: boolean = false",
-   "`title`: string или слот",
-   "`showInfo`: boolean = false",
-   "`stale`: boolean",
-   "`noData`: boolean"
+   "`showHeader`: boolean = false; `title`, `headerTrailing`",
+   "`state`: default | no-data | stale",
+   "`updated`: давность для stale (один раз под показателями); `noDataText`",
+   "`label`"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -477,7 +474,7 @@
     "`stale`",
     "`noData`"
    ],
-   "note": null
+   "note": "No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)"
   },
   "notes": []
  },
@@ -491,6 +488,9 @@
    "name": "StatStrip",
    "file": "packages/react/src/index.js",
    "props": [
+    "state",
+    "updated",
+    "noDataText",
     "stats",
     "showCaptions",
     "showDivider",
@@ -514,7 +514,10 @@
     "showHeader",
     "title",
     "headerTrailing",
-    "label"
+    "label",
+    "state",
+    "updated",
+    "noDataText"
    ]
   },
   "claudeDs": {

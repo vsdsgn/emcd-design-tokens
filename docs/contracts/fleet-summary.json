@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "fleet-summary",
  "name": "Fleet summary",
- "version": "e4d104da4218",
+ "version": "df668fb33d5e",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -442,11 +442,13 @@
   "props": [
    "`type`: statuses | capacity | hashrate",
    "`layout`: row | stack",
-   "`stale`: boolean",
-   "`overload`: boolean",
-   "`noData`: boolean"
+   "`title`, `metrics`: [{ label, value, unit }], `caption`, `segments`",
+   "`capacity`: { caption, used, total, unit, usedLabel, restLabel, overLabel, excessLabel, excessValue, usedInfo, restInfo, excessInfo }",
+   "`state`: default | no-data | stale | overload",
+   "`updated`: давность для stale; `noDataText`",
+   "`label`"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -461,7 +463,7 @@
     "`overload`",
     "`noData`"
    ],
-   "note": null
+   "note": "No data, Stale, Overload — значения prop `state`; Overload (capacity) ставится и сам при used > total; предел 0 или неизвестен — «Нет данных» (08.12, E-485)"
   },
   "notes": []
  },
@@ -475,6 +477,9 @@
    "name": "FleetSummary",
    "file": "packages/react/src/index.js",
    "props": [
+    "state",
+    "updated",
+    "noDataText",
     "type",
     "layout",
     "title",
@@ -498,7 +503,10 @@
     "caption",
     "segments",
     "capacity",
-    "label"
+    "label",
+    "state",
+    "updated",
+    "noDataText"
    ]
   },
   "claudeDs": {

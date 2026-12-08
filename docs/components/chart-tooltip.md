@@ -106,7 +106,7 @@
 Код в репо: React `packages/react/src/index.js` (`ChartTooltip`), Vue `packages/vue/src/DsChartTooltip.vue`, CSS `claude-ds/components/ChartTooltip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartTooltip>`; Flutter: `DsChartTooltip`.
-- Props: `rows`: 1 | 2 | 3 | 4; `data`: value | no-data; `showDate`: boolean = true; `showMore`: boolean = false; `more`: string или слот; `showFiat`: boolean = true.
+- Props: `rows`: [{ label, value, unit, fiat, series, marker, tone, noData, noDataText }] — 1–4, больше — «+N»; `date`, `time`; `showDate`: boolean = true; `showFiat`: boolean = true; `showMore`, `moreLabel`; `live`: boolean = true; `noDataText` = «Нет данных»; ось Data — не prop: строка с `noData` показывает «—» и «Нет данных».
 - Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).
 - `rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.
 

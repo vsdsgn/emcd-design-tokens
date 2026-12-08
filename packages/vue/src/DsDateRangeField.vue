@@ -7,6 +7,7 @@ import DsInput from './DsInput.vue';
 import DsIcon from './DsIcon.vue';
 import DsDateRangePanel from './DsDateRangePanel.vue';
 import { normRange, shortDate } from './calendar.js';
+import { dateRangeMessage } from './data.js';
 const props = defineProps({
   label: { type: String, default: 'Период' },
   from: String,
@@ -32,6 +33,10 @@ const text = computed(() => {
   const f = props.from ?? (props.panel ? fmt(r.value.from) : null); const t = props.to ?? (props.panel ? fmt(r.value.to) : null);
   return f || t ? `${f || '…'} → ${t || '…'}` : '';
 });
+// 08.12 (GOAL-7 Q2): начало ≤ конец — период с началом позже конца — ошибка поля, а не молчаливая перестановка
+const inverted = computed(() => !!(r.value.from && r.value.to && r.value.from > r.value.to));
+const err = computed(() => props.error ?? (inverted.value ? dateRangeMessage('inverted') : undefined));
+const fieldState = computed(() => (inverted.value && props.state === 'default' ? 'error' : props.state));
 const off = computed(() => ['disabled', 'skeleton', 'readonly', 'loading'].includes(props.state)); // 07.12 E-147
 const shown = computed(() => !!props.panel && open.value && !off.value);
 const panelProps = computed(() => (props.panel === true ? {} : props.panel || {}));
@@ -63,7 +68,7 @@ onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEven
 </script>
 <template>
   <div ref="root" role="group" :aria-label="label" :class="['emcd-date-range', shown && 'emcd-date-range--open']">
-    <DsInput :model-value="text" :label="label" :label-position="labelPosition" :size="size" :state="state" :hint="hint" :error="error" :placeholder="placeholder" readonly aria-haspopup="dialog"
+    <DsInput :model-value="text" :label="label" :label-position="labelPosition" :size="size" :state="fieldState" :hint="hint" :error="err" :placeholder="placeholder" readonly aria-haspopup="dialog"
       :aria-expanded="panel ? shown : undefined" :aria-controls="shown ? id : undefined" @click="trigger" @keydown="onKey">
       <template #trailing><DsIcon name="calendar" /></template>
     </DsInput>

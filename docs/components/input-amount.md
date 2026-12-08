@@ -119,11 +119,11 @@
 - Описание: 1668 знаков, разделы: Status: Level: A11y: Когда использовать: Когда нет: Хаптик: Поиск: Legacy: State: Info focus ring — Комиссия (08.
 
 ## 13. Code projection
-Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
+Код в репо: React `packages/react/src/index.js` (`InputAmount`), Vue `packages/vue/src/DsInputAmount.vue`, CSS `claude-ds/components/InputAmount/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsInputAmount>`; Flutter: `DsInputAmount`.
-- Props: `label`: string или слот; `value`: string или слот; `description`: string или слот; `balance`: string или слот; `infoIcon`: boolean = false; `showBalance`: boolean = true; `message`: string или слот; `showCurrency`: boolean = true; `infoFocusRing`: boolean = false; `showFee`: boolean = false; `fee`: string или слот; `receive`: string или слот; `error`: boolean; `disabled`: boolean; `skeleton`: boolean.
-- Состояния (Default, Focus, Error, Disabled, Hover, Skeleton, Filled): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; `error`, `disabled`, `skeleton` — props.
+- Props: `state`: default | focus | hover | filled | error | disabled | skeleton; `label`: строка; `value` / `onChange` (React), v-model (Vue) — сумма строкой; `description`: лимиты под суммой; `balance`; `showBalance`: boolean = true; `maxLabel`; «Макс» — `onMax` / событие `max`; `infoIcon`: boolean = false + `infoText`; `message`: текст ошибки; `showCurrency`: boolean = true; `currency`, `coin`; `onCurrency` / событие `currency`; `showFee`: boolean = false; `fee`, `receive`: строки комиссии и «К получению»; `rules`: { decimals, min, max, balance, fee, feeSameAsset, feeMode, reserve, ticker } — проверка на месте (`amountCheck`).
+- Состояния (Default, Focus, Error, Disabled, Hover, Skeleton, Filled): Focus, Hover — из платформы, не props; Filled — из значения или внутреннее, не props; Error, Disabled, Skeleton — значения prop `state`; Error ставится и сам по `rules` (текст называет число); Focus / Hover — из платформы; Filled — когда сумма введена (08.12, GOAL-7 Q2).
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

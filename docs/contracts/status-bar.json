@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-bar",
  "name": "Status bar",
- "version": "6bd2902ef14d",
+ "version": "fd5ad41b12fb",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -30,7 +30,7 @@
   "whenNot": "одна доля «занято / всего» — Progress; 2–3 статуса крупными числами с переходом — Status summary; динамика — Chart card.",
   "choice": [
    "порядок сегментов фиксирован: Danger → Warning → Success → Neutral",
-   "статус с нулём — сегмента в дорожке нет, пункт легенды остаётся со значением «—» (E-158)",
+   "статус с известным нулём — сегмента в дорожке нет, в легенде «0» (ноль — значение); значение не пришло — «—» (08.12, E-499; E-158 пересмотрена)",
    "Show danger / warning / success / neutral = Off — только если статуса нет в продукте: сегмент и пункт легенды скрываются вместе"
   ],
   "never": null,
@@ -444,7 +444,8 @@
    "`caption`: строка или слот",
    "`showCaption`: boolean = true",
    "`showLegend`: boolean = true",
-   "`segments`: [{ tone: danger | warning | success | neutral, label, count, value }] — вместо свойств Figma «Danger label», «Danger value», «Show danger» и т. д.: сегмент дорожки — при count > 0, пункт легенды — у каждого статуса, значение `value` или count, при нуле «—» (E-158); статуса нет в продукте — не передавать"
+   "`segments`: [{ tone: danger | warning | success | neutral, label, count, value }] — вместо свойств Figma «Danger label», «Danger value», «Show danger» и т. д.: сегмент дорожки — при count > 0, пункт легенды — у каждого статуса, значение `value` или count: известный ноль — «0», count не задан — «—» (08.12, E-499; E-158 пересмотрена); статуса нет в продукте — не передавать",
+   "`state`: default | no-data | stale; `updated`: давность для stale; `noDataText` = «Нет данных»"
   ],
   "propsSource": "code",
   "states": {
@@ -459,7 +460,7 @@
     "`stale`",
     "`noData`"
    ],
-   "note": null
+   "note": "No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)"
   },
   "notes": []
  },
@@ -473,6 +474,9 @@
    "name": "StatusBar",
    "file": "packages/react/src/index.js",
    "props": [
+    "state",
+    "updated",
+    "noDataText",
     "caption",
     "showCaption",
     "showLegend",
@@ -487,7 +491,10 @@
     "caption",
     "showCaption",
     "showLegend",
-    "segments"
+    "segments",
+    "state",
+    "updated",
+    "noDataText"
    ]
   },
   "claudeDs": {

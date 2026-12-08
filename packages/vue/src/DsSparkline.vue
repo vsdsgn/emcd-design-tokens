@@ -1,3 +1,4 @@
+<!-- 08.12: отрицательные значения и пропуски (null) — как у Chart plot (линия нуля, разрыв линии, полоса пропуска). -->
 <!-- Sparkline — 🟠 draft: мини-график тренда без осей, сетки и подсказки (строка таблицы, плитка, List item). type — любой вид Chart plot. data — одна серия или series: [{ data }]; width — 80 ('fill' — на ширину контейнера); label — смысл для читалки (role=img), без него — aria-hidden. Контракт: docs/components/sparkline.md -->
 <script setup>
 import { computed } from 'vue';

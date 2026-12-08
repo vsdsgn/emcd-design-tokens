@@ -1,6 +1,6 @@
 {
   "$comment": "Реестр Claude DS ↔ Figma Components (E9 GOAL-6, 08.12). Каждый набор Figma со статусом beta / stable — карточка Claude DS (папка claude-ds/components или карточка базы артефакта) либо строка здесь. Проверка — node scripts/cds-registry.mjs --check (в contracts:check). spec — карточка-спецификация без кода: README генерируется из контракта (node scripts/cds-registry.mjs --write), руками не править. covered — набор показан в чужой карточке. excluded — карточки нет намеренно.",
-  "spec": ["Accordion", "Address", "Code input", "Dropdown panel", "Input amount", "Multiselect", "Radio card", "Selection group", "Step", "Step progress", "Scrollbar"],
+  "spec": ["Accordion", "Code input", "Dropdown panel", "Multiselect", "Radio card", "Selection group", "Step", "Step progress", "Scrollbar"],
   "covered": {
     "Progress circle": { "card": "Spinner", "why": "слит 22.11 (Spinner + Progress circle + Circle timer): Mode=Indeterminate — код Spinner; Determinate и Timer — кода нет" },
     "Marker": { "card": "LegendSwatch", "why": "слит 22.11: Legend swatch → Marker Shape × Color=Series N; код — LegendSwatch" },

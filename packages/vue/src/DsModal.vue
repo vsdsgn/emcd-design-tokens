@@ -4,13 +4,15 @@
      open / scrim (05.12) — как в React: open=false — не показывать; scrim=false — встроенный макет (без затемнения, без удержания фокуса).
      Контракт: docs/components/modal.md -->
 <script setup>
-import { ref, watch, onMounted, onBeforeUnmount, useId } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount, useId } from 'vue';
+import { devWarn } from './nextMajor.js';
 import DsIconButton from './DsIconButton.vue';
 import { overlayOpen, overlayScrimDismiss } from './overlay.js';
 const props = defineProps({
   header: { type: String, default: 'title' },
   footer: { type: String, default: 'single' },
   title: String,
+  label: String, // 08.12 (E-490): доступное имя окна без заголовка (header="empty"); без title и label — предупреждение разработки
   description: String,
   divider: Boolean,
   showClose: { type: Boolean, default: true },
@@ -22,6 +24,10 @@ const props = defineProps({
 });
 const emit = defineEmits(['close']);
 const id = useId();
+// 08.12 (E-490): у окна всегда есть имя — заголовок шапки, иначе label (или title)
+const labelled = computed(() => props.header !== 'empty' && !!props.title);
+const name = computed(() => (labelled.value ? undefined : props.label ?? (props.title || undefined)));
+watch(() => [props.open, labelled.value, name.value], () => { if (props.open && !labelled.value && !name.value) devWarn('Modal.label', 'у окна нет доступного имени: задайте title (шапка) или label (header="empty").'); }, { immediate: true });
 const dialog = ref(null);
 let release = null;
 const stop = () => { if (release) release(); release = null; };
@@ -32,7 +38,7 @@ onBeforeUnmount(stop);
 </script>
 <template>
   <div v-if="open && scrim" class="emcd emcd-modal-scrim" @click.self="overlayScrimDismiss(dialog, $event)">
-    <div ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer']" role="dialog" aria-modal="true" :aria-labelledby="header !== 'empty' ? id : undefined" :aria-label="header === 'empty' ? title : undefined" data-open>
+    <div ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer']" role="dialog" aria-modal="true" :aria-labelledby="labelled ? id : undefined" :aria-label="name" data-open>
       <div :class="['emcd-modal__header', header === 'illustration' && 'emcd-modal__header--illustration']">
         <div v-if="header === 'coin'" class="emcd-modal__heading">
           <slot name="coin"><span class="emcd-modal__coin" /></slot>
@@ -52,7 +58,7 @@ onBeforeUnmount(stop);
       <div v-if="footer !== 'none'" :class="['emcd-modal__footer', footer === 'horizontal' && 'emcd-modal__footer--horizontal']"><slot name="footer" /></div>
     </div>
   </div>
-  <div v-else-if="open" ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer']" role="dialog" aria-modal="true" :aria-labelledby="header !== 'empty' ? id : undefined" :aria-label="header === 'empty' ? title : undefined" data-open>
+  <div v-else-if="open" ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer']" role="dialog" aria-modal="true" :aria-labelledby="labelled ? id : undefined" :aria-label="name" data-open>
     <div :class="['emcd-modal__header', header === 'illustration' && 'emcd-modal__header--illustration']">
       <div v-if="header === 'coin'" class="emcd-modal__heading">
         <slot name="coin"><span class="emcd-modal__coin" /></slot>

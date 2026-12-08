@@ -843,6 +843,8 @@ export const DATA = [
   },
   {
     name: 'Chart metric',
+    codeProps: ['`tone`: default | danger | warning | success', '`label`, `value`, `unit`: строка или слот', '`showUnit`: boolean = true (Figma Show unit = Off)', '`icon`: boolean или имя иконки', '`state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен)', '`updated`: давность для stale', '`noDataText` = «Нет данных» (для имени читалки)'],
+    codeStates: 'Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); в No data и Stale тон не применяется',
     what: 'Показатель над графиком: подпись и крупное значение, при необходимости иконка слева от значения.',
     use: 'ключевое значение над графиком (текущий хешрейт, прибыль).',
     dont: 'список показателей — Key-value row; карточка с динамикой — Stat card.',
@@ -883,6 +885,7 @@ export const DATA = [
   },
   {
     name: 'Chart tooltip',
+    codeProps: ['`rows`: [{ label, value, unit, fiat, series, marker, tone, noData, noDataText }] — 1–4, больше — «+N»', '`date`, `time`; `showDate`: boolean = true', '`showFiat`: boolean = true', '`showMore`, `moreLabel`', '`live`: boolean = true', '`noDataText` = «Нет данных»; ось Data — не prop: строка с `noData` показывает «—» и «Нет данных»'],
     code: ['Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).', '`rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.'],
     what: 'Тултип точки графика: дата и время, под ними строки «маркер серии — название — значение».',
     use: 'значения серий в выбранной точке графика.',
@@ -1105,6 +1108,8 @@ export const DATA = [
   },
   {
     name: 'Input amount',
+    codeProps: ['`state`: default | focus | hover | filled | error | disabled | skeleton', '`label`: строка; `value` / `onChange` (React), v-model (Vue) — сумма строкой', '`description`: лимиты под суммой', '`balance`; `showBalance`: boolean = true; `maxLabel`; «Макс» — `onMax` / событие `max`', '`infoIcon`: boolean = false + `infoText`', '`message`: текст ошибки', '`showCurrency`: boolean = true; `currency`, `coin`; `onCurrency` / событие `currency`', '`showFee`: boolean = false; `fee`, `receive`: строки комиссии и «К получению»', '`rules`: { decimals, min, max, balance, fee, feeSameAsset, feeMode, reserve, ticker } — проверка на месте (`amountCheck`)'],
+    codeStates: 'Error, Disabled, Skeleton — значения prop `state`; Error ставится и сам по `rules` (текст называет число); Focus / Hover — из платформы; Filled — когда сумма введена (08.12, GOAL-7 Q2)',
     what: 'Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (вложенный `Button` Secondary M: монета слева, chevron-down справа → `Menu`; 08.12, E-468 — было Select compact, deprecated). Ошибка — рамка `control/border/error` и сообщение снизу.',
     use: 'суммы вывода и перевода с монетой и «Макс».',
     dont: 'обычное число — Input.',
@@ -1210,6 +1215,8 @@ export const DATA = [
   },
   {
     name: 'Key-value row',
+    codeProps: ['`emphasis`: default | total | muted', '`leader`: boolean', '`label` (Key в Figma: `key` занят во Vue и React)', '`value`: строка или слот', '`state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен)', '`noDataText`, `staleLabel` — тексты для читалки'],
+    codeStates: 'Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)',
     identity: ['Лежит на странице Payout summary.'],
     what: 'Строка «название — значение» в сводке: название в начале строки, значение в конце.',
     use: 'пара «название — значение» в сводке: подтверждение вывода, детали операции, параметры тарифа.',
@@ -2015,6 +2022,8 @@ export const DATA = [
   },
   {
     name: 'Stat card',
+    codeProps: ['`tone`: neutral | danger | warning | success', '`align`: start | center', '`size`: s | m', '`label`, `value`, `unit`: строка или слот', '`info`: boolean = true (Figma Info = Off; false — в следующем major, NM-16) + `infoText`', '`delta`: boolean = true; `deltaValue`, `deltaTone`, `deltaCaption`', '`showFooter`: boolean = false; `footer`: слот', '`link`: boolean = false; `linkLabel`', '`ambientLight`: boolean = false', '`state`: default | skeleton | no-data | stale | error (`skeleton`: boolean — прежний способ, оставлен)', '`updated`: давность для stale («5 мин назад»)', '`noDataText` = «Нет данных», `errorText` = «Ошибка загрузки», `retryLabel` = «Повторить»; повтор — `onRetry` (React) / событие `retry` (Vue, `showRetry`)'],
+    codeStates: 'Skeleton, No data, Stale, Error — значения prop `state` (08.12, GOAL-7 Q2; не булевы); в No data / Stale / Error тон — neutral: тон только у подтверждённого значения. Ноль — обычное значение «0»',
     what: 'Один показатель с подписью: хешрейт, баланс, начислено за 24 ч, активные воркеры. Основа дашборда.',
     use: 'одно ключевое число с подписью и динамикой (хешрейт, доход).',
     dont: 'несколько чисел для сравнения — таблица из Table row (Web) или строки List item (Compact).',
@@ -2150,6 +2159,8 @@ export const DATA = [
   },
   {
     name: 'Table cell',
+    codeProps: ['`align`: start | end', '`primary`, `secondary`: текст; содержимое-слот — `children` (React) / слот по умолчанию (Vue)', '`state`: default | skeleton | disabled | no-data | stale (`skeleton`, `disabled`: boolean — прежний способ, оставлен)', '`updated`: давность для stale (вторая строка)', '`noDataText` — текст для читалки'],
+    codeStates: 'Skeleton, Disabled, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)',
     identity: ['Ячейка строки таблицы; вне Table row не используется.', 'С 2026-11-15 — одна ячейка со слотом Content вместо 14 наборов `Table cell / *` (решение 16.10, п. 3 «Перепроверки 14.11»). Бывший `Table cell / Text` (ид. сохранён).'],
     what: 'Ячейка таблицы: выравнивание, отступы, состояние и слот Content. Содержимое — текст (основная + вторая строка) или атом DS.',
     use: 'любая ячейка в Table row.',
@@ -2636,6 +2647,8 @@ export const DATA = [
   },
   {
     name: 'Address',
+    codeProps: ['`format`: short | full', '`state`: default | copied | warning | error — без него считается сам (копирование, проверка)', '`address`, `label`: строка', '`showQR`: boolean = true', '`message`: свой текст предупреждения или ошибки', '`network`, `networkLabel`: выбранная сеть — адрес другой сети даёт Warning', '`verify(address, family)`: проверка контрольной суммы продуктом — false даёт Error', '`onCopy` / событие `copy`, `onQR` / событие `qr`; `copyLabel`, `qrLabel`, `copiedText`'],
+    codeStates: 'Copied, Warning, Error — значения prop `state` или считаются сами: Copied — 2 с после копирования, Warning / Error — по `network` и `verify` (08.12, GOAL-7 Q2)',
     what: 'Адрес кошелька или хэш с копированием и QR: подпись, строка с адресом и двумя кнопками, статус «Адрес скопирован».',
     use: 'адрес кошелька или хеш транзакции с копированием: реквизиты пополнения, детали операции, строка кошелька.',
     dont: 'ввод адреса — Input с проверкой сети; ссылка (реферальная, Watcher link) — Input Read-only с копированием; ID, IP и другой короткий текст — Icon button copy рядом (patterns §6.7).',
@@ -3177,6 +3190,8 @@ export const DATA = [
   },
 {
     name: 'Date range panel',
+    codeProps: ['`presets`: boolean = true; `presetItems`, `preset` (v-model:preset)', '`months`: 1 | 2', '`value` / `onChange` (React), v-model (Vue) — период { from, to }', '`showReset`: boolean = true; `showToday`: boolean = true', '`today`, `min`, `max`, `maxDays`, `isDateDisabled`, `locale`, `weekStart`', '`state`: default | invalid; `hint`: строка причины', '`applyOnSelect`; `onApply` / событие `apply`, `onReset` / `reset`, `onClose` / `close`'],
+    codeStates: 'Invalid — значение prop `state`; ставится и сам, когда период вне min / max / maxDays: «Применить» выключена, пресет за пределом недоступен (08.12, E-486)',
     code: ['`months` (01.12): 1 | 2 — ось Figma Months; при 2 Calendar рисует два месяца рядом с общей навигацией (`Calendar months={2}`), дни чужого месяца не показываются; месяц выбранной даты — справа.', '`showToday` (по умолчанию true, Show today) — Button Tertiary S «Сегодня» (`todayLabel`) в начале футера: показывает текущий месяц, выбор не меняет; событие `onToday` / Vue `today`.'],
     identity: ['Organism; открывается из Date range field. Собран из Menu item (пресеты), Calendar (Mode=Range) и Button (футер).'],
     what: 'Панель выбора периода: слева пресеты («Сегодня», «7 дней», «30 дней», «Квартал», «Год», «Свой период»), справа календарь с диапазоном, внизу «Сбросить» и «Применить».',
@@ -3391,6 +3406,8 @@ export const DATA = [
   },
   {
     name: 'Chart plot',
+    codeProps: ['`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars (Range bars — только в Figma)', '`series`: [{ name, data, unit, format, marker }]; `labels`, `xTicks`, `yLeft`, `yRight`, `format`, `height`', '`state`: default | skeleton | empty | disabled | error', '`emptyText`; `errorText`, `retryLabel`, повтор — `onRetry` (React) / событие `retry` (Vue, `showRetry`)', '`interactive`: boolean = true; `index` (v-model:index), `dates`, `times`, `valueFormat`, `noDataText`', 'ось Values — не prop, а данные: отрицательное число → шкала со знаком и линия нуля; null / \'\' / NaN → пропуск'],
+    codeStates: 'Skeleton, Empty, Disabled, Error — значения prop `state`; Empty ставится и сам, когда нет ни одной конечной точки (08.12, E-484)',
     identity: ['Молекула (docs/levels.md, 02.12); область графика внутри Chart card. Матрица 28 из 40: Empty и Disabled — у базовых типов Bars, Line, Area и Empty у Range bars; Skeleton — у базовых, Line + Bars и Range bars. Вложены Chart crosshair и Chart tooltip (в Hover).'],
     what: 'Область графика: серии данных, сетка и состояния. В коде — библиотека графиков с теми же токенами (`data/1…8`, `border/subtle` для сетки, `text/tertiary` для подписей).',
     use: 'график внутри Chart card.',
@@ -3930,6 +3947,8 @@ export const DATA = [
   },
   {
     name: 'Chart gauge',
+    codeProps: ['`type`: segments | value', '`state`: default | empty | overload', '`segments`: [{ tone, label, count, value }]; `value`, `caption`', '`showLegend`: boolean = true', '`tone`, `percent`, `badge`, `scale` — для type=value', '`emptyCaption` = «Нет данных», `overloadLabel` = «Перегрузка»', '`label`; выбор пункта легенды — `onSegment` (React) / `interactive` + событие `segment` (Vue)'],
+    codeStates: 'Empty, Overload — значения prop `state`; Overload (type=value) ставится и сам при percent > 100 (08.12, GOAL-7 Q2); в Empty легенда «—», не «0» (E-499)',
     code: ['Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине.'],
     identity: ['Страница «Chart gauge» (раздел ОРГАНИЗМЫ), draft с 28.11; Type Value — 01.12 (как legacy bar widget circle). Вложены Legend item (Marker Bar Size M) и Badge.'],
     what: 'Полукольцо: распределение одного множества по 2–5 статусам с итогом в центре (Segments) или одно значение на шкале с порогами (Value).',
@@ -3937,7 +3956,7 @@ export const DATA = [
     dont: 'динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — строки List item или Chart plot Type=Stacked bars; доли статусов строкой — Status bar.',
     rule: [
       'Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям.',
-      'State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», значения легенды 0.',
+      'State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», в легенде «—» (не «0»: нет данных — не ноль; 08.12, E-499, E-518).',
       'Легенда — Legend item со значением, 2 колонки (Show legend); клик по сегменту или пункту легенды — фильтр списка ниже.',
       'Сборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom не нужен). Ширина 306 по умолчанию; дуга растягивается.',
     ],

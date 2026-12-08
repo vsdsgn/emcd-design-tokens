@@ -11,3 +11,5 @@
 **Код:** React `FleetSummary` (`type` = statuses | capacity | hashrate, `title` (03.12, только добавлено), `metrics: [{ label, value, unit }]`, `caption` + `segments` — как у StatusBar, `capacity: { caption, used, total, usedLabel, restLabel, usedInfo, restInfo }`), Vue `DsFleetSummary`.
 
 Классы: `emcd-fleet` (`data-type`), `__title`, `__metrics`, `__metric`, `__label`, `__value`, `__unit`, `__capacity`, `__caption`, `__track`, `__used`, `__legend`, `__item`, `__item-label`, `__info`.
+
+**Перегрузка и состояния данных (08.12, GOAL-7 Q2; E-485):** занятость больше предела (`used > total` или `state="overload"`) — шкала равна факту: до предела `data/5`, сверх предела `status/danger/solid`; Badge «Перегрузка 110 %» в строке подписи, в легенде «Превышение +11 kW» вместо «Остатка» — число и слово, не только цвет. Предел 0 или неизвестен — «Нет данных», не «0 %». `state="no-data"` — числа «—»; `state="stale"` — числа `text/secondary`, давность один раз. Классы: `emcd-fleet--overload`, `emcd-fleet__over`, `emcd-fleet__caption--row`, `emcd-fleet--no-data`, `emcd-fleet--stale`, `emcd-fleet__no-data`.

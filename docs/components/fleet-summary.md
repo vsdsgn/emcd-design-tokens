@@ -94,8 +94,8 @@
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsFleetSummary>`; Flutter: `DsFleetSummary`.
-- Props: `type`: statuses | capacity | hashrate; `layout`: row | stack; `stale`: boolean; `overload`: boolean; `noData`: boolean.
-- Состояния (Default, No data, Stale, Overload): `stale`, `overload`, `noData` — props.
+- Props: `type`: statuses | capacity | hashrate; `layout`: row | stack; `title`, `metrics`: [{ label, value, unit }], `caption`, `segments`; `capacity`: { caption, used, total, unit, usedLabel, restLabel, overLabel, excessLabel, excessValue, usedInfo, restInfo, excessInfo }; `state`: default | no-data | stale | overload; `updated`: давность для stale; `noDataText`; `label`.
+- Состояния (Default, No data, Stale, Overload): No data, Stale, Overload — значения prop `state`; Overload (capacity) ставится и сам при used > total; предел 0 или неизвестен — «Нет данных» (08.12, E-485).
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-tooltip",
  "name": "Chart tooltip",
- "version": "d3327c33b797",
+ "version": "2522ccaedd4c",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -406,14 +406,14 @@
   "flutter": "DsChartTooltip",
   "service": false,
   "props": [
-   "`rows`: 1 | 2 | 3 | 4",
-   "`data`: value | no-data",
-   "`showDate`: boolean = true",
-   "`showMore`: boolean = false",
-   "`more`: string или слот",
-   "`showFiat`: boolean = true"
+   "`rows`: [{ label, value, unit, fiat, series, marker, tone, noData, noDataText }] — 1–4, больше — «+N»",
+   "`date`, `time`; `showDate`: boolean = true",
+   "`showFiat`: boolean = true",
+   "`showMore`, `moreLabel`",
+   "`live`: boolean = true",
+   "`noDataText` = «Нет данных»; ось Data — не prop: строка с `noData` показывает «—» и «Нет данных»"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": null,
   "notes": [
    "Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).",
@@ -430,6 +430,7 @@
    "name": "ChartTooltip",
    "file": "packages/react/src/index.js",
    "props": [
+    "noDataText",
     "rows",
     "date",
     "time",
@@ -454,7 +455,8 @@
     "showFiat",
     "showMore",
     "moreLabel",
-    "live"
+    "live",
+    "noDataText"
    ]
   },
   "claudeDs": {

@@ -96,8 +96,8 @@
 Код в репо: React `packages/react/src/index.js` (`ChartMetric`), Vue `packages/vue/src/DsChartMetric.vue`, CSS `claude-ds/components/ChartMetric/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartMetric>`; Flutter: `DsChartMetric`.
-- Props: `tone`: default | danger | warning | success; `label`: string или слот; `value`: string или слот; `icon`: boolean = false; `unit`: string или слот; `showUnit`: boolean = false; `updated`: string или слот; `skeleton`: boolean; `stale`: boolean; `noData`: boolean.
-- Состояния (Default, Skeleton, No data, Stale): `skeleton`, `stale`, `noData` — props.
+- Props: `tone`: default | danger | warning | success; `label`, `value`, `unit`: строка или слот; `showUnit`: boolean = true (Figma Show unit = Off); `icon`: boolean или имя иконки; `state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен); `updated`: давность для stale; `noDataText` = «Нет данных» (для имени читалки).
+- Состояния (Default, Skeleton, No data, Stale): Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); в No data и Stale тон не применяется.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

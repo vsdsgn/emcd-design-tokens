@@ -235,12 +235,12 @@ const labels = (sel) => [...document.querySelectorAll(sel)].map((el) => el.textC
   check('React AccountWidget compact: больше 4 — первые 4', labels('.emcd-account__action-label').join(' · ') === ORDER.join(' · '));
   await m.unmount();
 }
-// 8. 07.12 (E-158): Status bar — статус с нулём: сегмента нет, пункт легенды остаётся «—» (React и Vue одинаково)
+// 8. 07.12 (E-158) → 08.12 (E-499, решение 1 GOAL-7 Q1): Status bar — известный ноль: сегмента нет, в легенде «0»; «—» — только когда count не задан (tests/code/q2.mjs)
 const ZERO = [{ tone: 'danger', label: 'Сбой', count: 3 }, { tone: 'success', label: 'Норма', count: 7, value: '7' }, { tone: 'neutral', label: 'Выкл', count: 0 }];
 {
   const m = await reactMount();
   await m.render(h(R.StatusBar, { caption: 'Статусы', segments: ZERO }));
-  check('React StatusBar: count 0 — сегмента нет, в легенде «—»', document.querySelectorAll('.emcd-status-bar__segment').length === 2 && labels('.emcd-status-bar__value').join(' · ') === '3 · 7 · —' && /Выкл —/.test(document.querySelector('.emcd-status-bar__track').getAttribute('aria-label')), labels('.emcd-status-bar__value').join(' · '));
+  check('React StatusBar: count 0 — сегмента нет, в легенде «0» (известный ноль — значение; 08.12, E-499, E-158 пересмотрена)', document.querySelectorAll('.emcd-status-bar__segment').length === 2 && labels('.emcd-status-bar__value').join(' · ') === '3 · 7 · 0' && /Выкл 0/.test(document.querySelector('.emcd-status-bar__track').getAttribute('aria-label')), labels('.emcd-status-bar__value').join(' · '));
   await m.unmount();
 }
 {
@@ -421,7 +421,7 @@ await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
   check('Vue DsAccountWidget compact: 3 действия — прежний вид (без --four)', labels('.emcd-account__action-label').length === 3 && !document.querySelector('.emcd-account__action-group--four'));
   m.unmount();
   m = await vueMount(() => vh(DsStatusBar, { caption: 'Статусы', segments: ZERO }));
-  check('Vue DsStatusBar: count 0 — сегмента нет, в легенде «—» (как React)', document.querySelectorAll('.emcd-status-bar__segment').length === 2 && labels('.emcd-status-bar__value').join(' · ') === '3 · 7 · —', labels('.emcd-status-bar__value').join(' · '));
+  check('Vue DsStatusBar: count 0 — сегмента нет, в легенде «0» (как React; 08.12, E-499)', document.querySelectorAll('.emcd-status-bar__segment').length === 2 && labels('.emcd-status-bar__value').join(' · ') === '3 · 7 · 0', labels('.emcd-status-bar__value').join(' · '));
   m.unmount();
 }
 

@@ -15,3 +15,5 @@
   { tone: 'neutral', label: 'Выкл', count: 61 },
 ]} />
 ```
+
+**Состояния данных (08.12, GOAL-7 Q2; E-499):** известный ноль (`count: 0`) — сегмента нет, в легенде «0»; значение не пришло (`count` не задан) — «—». `state="no-data"` — пустая дорожка и «Нет данных», без легенды; `state="stale"` — дорожка приглушена, в строке подписи часы и давность (`updated`). Классы: `emcd-status-bar--no-data`, `emcd-status-bar--stale`, `emcd-status-bar__no-data`, `emcd-status-bar__caption-text`.

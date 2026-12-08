@@ -9,3 +9,5 @@
 **Доступность:** `td`; обрезанный текст — в `title`.
 
 Классы: `emcd-td [emcd-td--end] [emcd-td--skeleton] [emcd-td--disabled]`, `emcd-td__content`, `__primary`, `__secondary`, `__bone`.
+
+**Состояния данных (08.12, GOAL-7 Q2):** `state="no-data"` — «—» (пустая ячейка без «—» запрещена: не отличить от загрузки и от нуля); `state="stale"` — значение `text/secondary`, вторая строка — часы и давность (`updated`). Классы: `emcd-td--no-data`, `emcd-td--stale`, `emcd-data-age`.

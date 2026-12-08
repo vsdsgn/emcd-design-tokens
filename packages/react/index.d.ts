@@ -141,6 +141,8 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 }
 
 export interface ModalProps {
+  /** 08.12 (E-490): доступное имя окна без заголовка (header="empty"). Без title и label — предупреждение разработки. */
+  label?: string;
   open?: boolean;
   /** title — заголовок-действие; coin — монета + название + описание; empty — только крестик; illustration — иллюстрация, заголовок и описание (до 3 строк) по центру. */
   header?: 'title' | 'coin' | 'empty' | 'illustration';
@@ -252,6 +254,11 @@ export interface StatusBarSegment {
   count?: number;
 }
 export interface StatusBarProps {
+  /** 08.12 (GOAL-7 Q2): no-data — пустая дорожка и «Нет данных», без легенды; stale — дорожка приглушена, у подписи часы и давность. Ноль: count 0 — «0», count не задан — «—» (E-499). */
+  state?: 'default' | 'no-data' | 'stale';
+  /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
+  updated?: ReactNode;
+  noDataText?: ReactNode;
   /** Подпись над дорожкой: «Статусы активных устройств». */
   caption?: ReactNode;
   showCaption?: boolean;
@@ -438,6 +445,14 @@ export interface PageHeaderProps {
 }
 
 export interface StatCardProps {
+  /** 08.12 (GOAL-7 Q2): no-data — «—» + «Нет данных», без дельты; stale — значение text/secondary + часы и давность; error — «Ошибка загрузки» + «Повторить» (onRetry). В них тон — neutral. Ноль — обычное значение «0». */
+  state?: 'default' | 'skeleton' | 'no-data' | 'stale' | 'error';
+  /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
+  updated?: ReactNode;
+  noDataText?: ReactNode;
+  errorText?: ReactNode;
+  retryLabel?: string;
+  onRetry?: (event: MouseEvent) => void;
   /** neutral — по умолчанию; danger / warning / success — плитки статусной сводки (Отключённые / Нестабильные / Активные): подложка status-*-subtle, значение text-*. */
   tone?: 'neutral' | 'danger' | 'warning' | 'success';
   /** start — по умолчанию; center — плитки-счётчики статусов воркеров: всё по центру, поля 4 по бокам и 32 снизу. */
@@ -848,6 +863,10 @@ export interface NavItemProps {
   className?: string;
 }
 export interface KeyValueRowProps {
+  /** 08.12 (GOAL-7 Q2): no-data — «—» (ноль — «0», это значение); stale — значение text/secondary, часы перед ним (давность — в шапке блока). */
+  state?: 'default' | 'skeleton' | 'no-data' | 'stale';
+  noDataText?: string;
+  staleLabel?: string;
   /** Total — итог: одна на сводку, последней (линия сверху, Medium); Muted — второстепенная. */
   emphasis?: 'default' | 'total' | 'muted';
   /** Точечная линия от названия к значению — широкая строка. */
@@ -974,6 +993,12 @@ export interface CalendarProps {
 }
 export interface DatePreset { value: string; label: ReactNode; days?: number; months?: number; range?: (today: string) => DateRange }
 export interface DateRangePanelProps {
+  /** 08.12 (E-486): предел длины периода, дней (включая оба конца). Пределы min / max / maxDays действуют на пресеты (за пределом — недоступен) и на «Применить». */
+  maxDays?: number;
+  /** invalid — причина строкой hint (text/danger), «Применить» выключена; ставится и само, когда период вне пределов. */
+  state?: 'default' | 'invalid';
+  /** Ограничение периода строкой над кнопками; без текста при нарушении — причина по проверке. */
+  hint?: ReactNode;
   /** true — пресеты слева (Web); false — без них (мобильный, в Sheet). */
   presets?: boolean;
   /** По умолчанию: Сегодня · 7 дней · 30 дней · Квартал · Год · Свой период. */
@@ -1049,6 +1074,11 @@ export interface LegendItemProps {
   className?: string;
 }
 export interface ChartMetricProps {
+  /** 08.12 (GOAL-7 Q2): no-data — «—», единица остаётся, тон не применяется; stale — значение text/secondary + часы и давность. */
+  state?: 'default' | 'skeleton' | 'no-data' | 'stale';
+  /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
+  updated?: ReactNode;
+  noDataText?: string;
   /** Смысл значения, не оценка. */
   tone?: 'default' | 'danger' | 'warning' | 'success';
   label: ReactNode;
@@ -1088,6 +1118,11 @@ export interface TableHeaderCellProps {
   className?: string;
 }
 export interface TableCellProps {
+  /** 08.12 (GOAL-7 Q2): no-data — «—» (пустая ячейка без «—» запрещена); stale — значение text/secondary, вторая строка — часы и давность. */
+  state?: 'default' | 'skeleton' | 'disabled' | 'no-data' | 'stale';
+  /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
+  updated?: ReactNode;
+  noDataText?: string;
   align?: 'start' | 'end';
   /** Две строки текста по умолчанию; иначе — children (атом DS: Coin, Amount, Status, Icon button…). */
   primary?: ReactNode;
@@ -1219,8 +1254,10 @@ export interface ChartCrosshairProps {
   style?: Record<string, unknown>;
 }
 /** unit + fiat — строка под значением («Dollar, $» … «≈ $1 268.22», showFiat). */
-export interface ChartTooltipRow { label: ReactNode; value: ReactNode; unit?: ReactNode; fiat?: ReactNode; series?: number; marker?: 'bar' | 'dot' | 'line'; tone?: 'default' | 'danger' | 'warning' }
+export interface ChartTooltipRow { /** 08.12: noData — пропуск графика: «—» и строка noDataText вместо значения. */ noData?: boolean; noDataText?: ReactNode; label: ReactNode; value?: ReactNode; unit?: ReactNode; fiat?: ReactNode; series?: number; marker?: 'bar' | 'dot' | 'line'; tone?: 'default' | 'danger' | 'warning' }
 export interface ChartTooltipProps {
+  /** 08.12: строка под «—» у rows[].noData (пропуск графика). По умолчанию «Нет данных». */
+  noDataText?: ReactNode;
   /** 1–4 строки (Figma Rows); больше — первые 4 и «+N». */
   rows?: ChartTooltipRow[];
   date?: ReactNode;
@@ -1238,6 +1275,11 @@ export interface ChartTooltipProps {
   style?: Record<string, unknown>;
 }
 export interface ChartPlotProps {
+  /** 08.12 (GOAL-7 Q2): state="error" — сетка остаётся, текст и «Повторить». Данные: отрицательные — шкала со знаком и линия нуля; null / '' / NaN — пропуск (не ноль): линия рвётся, полоса, тултип «—» + noDataText. */
+  errorText?: ReactNode;
+  retryLabel?: string;
+  onRetry?: (event: MouseEvent) => void;
+  noDataText?: string;
   /** line-bars — хешрейт + реджекты на второй оси; dual-area — две величины; stacked-bars — доли по статусам. */
   type?: 'bars' | 'line' | 'area' | 'line-bars' | 'multi-line' | 'dual-area' | 'stacked-bars';
   /** Серия 1 — border/accent, далее data/2…8; вторая ось — data/4. */
@@ -1249,7 +1291,7 @@ export interface ChartPlotProps {
   yRight?: { ticks: number[] };
   format?: (value: number, axis: 'left' | 'right') => string;
   height?: number;
-  state?: 'default' | 'skeleton' | 'empty' | 'disabled';
+  state?: 'default' | 'skeleton' | 'empty' | 'disabled' | 'error';
   emptyText?: string;
   /** Что показывает и за какой период (role=img; интерактивный — role=group «график»). */
   label?: string;
@@ -1528,10 +1570,12 @@ export declare function TabBarDeprecated(props: TabBarDeprecatedProps): JSX.Elem
 // ───────────── Пачка 02.12 — структурные пункты синка 01.12 ─────────────
 export interface ChartGaugeSegment { tone: 'danger' | 'warning' | 'success' | 'neutral' | 'info'; label?: ReactNode; count: number; value?: ReactNode }
 export interface ChartGaugeProps {
+  /** 08.12: подпись Badge при перегрузке (type="value", percent > 100 или state="overload"): «Перегрузка 112 %». */
+  overloadLabel?: string;
   /** segments — распределение по 2–5 статусам с итогом и легендой; value — одно значение на шкале (как legacy bar widget circle). */
   type?: 'segments' | 'value';
   /** empty — серая дуга, «—», «Нет данных», значения 0. */
-  state?: 'default' | 'empty';
+  state?: 'default' | 'empty' | 'overload';
   /** От плохого к хорошему: danger → warning → success → neutral. Сегмент не меньше 8 % дуги. */
   segments?: ChartGaugeSegment[];
   /** Итог в центре (segments, Heading/XL) или значение (value, Display/MD цвета статуса). */
@@ -1857,6 +1901,11 @@ export interface TableSummaryBarProps {
 }
 /** Stat strip (draft, виджет) — 2–4 показателя в ряд на равной ширине; Divider перед последним (итоговым). */
 export interface StatStripProps {
+  /** 08.12 (GOAL-7 Q2): no-data — значения «—», подпись «Нет данных»; stale — значения text/secondary, давность (updated) один раз под показателями. Больше 4 показателей — предупреждение разработки (E-494). */
+  state?: 'default' | 'no-data' | 'stale';
+  /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
+  updated?: ReactNode;
+  noDataText?: ReactNode;
   /** info (03.12) — текст тултипа: ⓘ сразу после подписи (Figma Show info). caption в layout="hero" не выводится (App: подписей нет). */
   stats?: { label: ReactNode; value: ReactNode; caption?: ReactNode; info?: string }[];
   showCaptions?: boolean;
@@ -1873,6 +1922,11 @@ export interface StatStripProps {
 }
 /** Fleet summary (draft, виджет) — три числа + Status bar (statuses, hashrate) или полоса занятости мощности (capacity). */
 export interface FleetSummaryProps {
+  /** 08.12 (GOAL-7 Q2, E-485): no-data — числа «—»; stale — числа text/secondary + давность; overload (capacity; и само при used > total) — шкала = факт, сверх предела status/danger, Badge «Перегрузка N %», «Превышение» вместо «Остатка». Предел 0 — «Нет данных», не «0 %». */
+  state?: 'default' | 'no-data' | 'stale' | 'overload';
+  /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
+  updated?: ReactNode;
+  noDataText?: ReactNode;
   /** hashrate (03.12) — WL B2B: заголовок «Хешрейт», средний / текущий хешрейт, реджекты + Status bar «Воркеры» из трёх статусов. */
   type?: 'statuses' | 'capacity' | 'hashrate';
   /** 05.12 (E-029): row — три числа в ряд (по умолчанию); stack — метрики столбиком через 16 (Compact), подпись над числом через 8 (06.12, E-131). */
@@ -1884,7 +1938,7 @@ export interface FleetSummaryProps {
   caption?: ReactNode;
   segments?: StatusBarProps['segments'];
   /** capacity: used / total — доля полосы (data/5 на control/track). */
-  capacity?: { caption?: ReactNode; used?: number; total?: number; usedLabel?: ReactNode; restLabel?: ReactNode; usedInfo?: string; restInfo?: string };
+  capacity?: { caption?: ReactNode; used?: number; total?: number; usedLabel?: ReactNode; restLabel?: ReactNode; usedInfo?: string; restInfo?: string; overLabel?: string; excessLabel?: string; excessValue?: ReactNode; excessInfo?: string; unit?: string };
   label?: string;
   className?: string;
 }
@@ -1902,3 +1956,101 @@ export declare function AuthorizationWidget(props: AuthorizationWidgetProps): JS
 export declare function TableSummaryBar(props: TableSummaryBarProps): JSX.Element;
 export declare function StatStrip(props: StatStripProps): JSX.Element;
 export declare function FleetSummary(props: FleetSummaryProps): JSX.Element;
+
+// ── 08.12 (GOAL-7 Q2): первый код наборов Address и Input amount; помощники семантики данных и проверок (те же функции — в @emcd/vue)
+export interface AddressProps {
+  /** short — 6 + «•••» + 6 (усечение только серединой; полный адрес — читалке); full — целиком, моноширинным, без предела строк (шаг проверки). */
+  format?: 'short' | 'full';
+  /** Без state считается сам: copied — 2 с после «Копировать»; warning / error — по network и verify. */
+  state?: 'default' | 'copied' | 'warning' | 'error';
+  address?: string;
+  label?: ReactNode;
+  showQR?: boolean;
+  /** Своё копирование; без него — буфер обмена. */
+  onCopy?: (address: string, event: MouseEvent) => void;
+  onQR?: (event: MouseEvent) => void;
+  copyLabel?: string;
+  qrLabel?: string;
+  copiedText?: ReactNode;
+  /** Свой текст предупреждения или ошибки. */
+  message?: ReactNode;
+  /** Выбранная сеть (id продукта: «TRC20», «ERC20»…): адрес другой сети — Warning, текст называет обе. */
+  network?: string;
+  networkLabel?: string;
+  /** Контрольную сумму считает продукт: false — Error «контрольная сумма не сошлась». */
+  verify?: (address: string, family: string | null) => boolean | undefined;
+  className?: string;
+}
+export interface AmountRules {
+  /** Точность монеты (знаков после запятой), по умолчанию 8. */
+  decimals?: number;
+  min?: string | number;
+  max?: string | number;
+  balance?: string | number;
+  fee?: string | number;
+  /** false — комиссия в другом активе: из суммы не вычитается, проверяется feeBalance. */
+  feeSameAsset?: boolean;
+  feeBalance?: string | number;
+  /** on-top (по умолчанию) — комиссия сверх суммы; inside — комиссия из суммы. */
+  feeMode?: 'on-top' | 'inside';
+  /** Резерв сети, который нельзя вывести. */
+  reserve?: string | number;
+  ticker?: string;
+  feeTicker?: string;
+  /** false — числа в текстах без обрезки нулей («1 251.00»). */
+  trim?: boolean;
+}
+export interface AmountCheck { ok: boolean; code: null | 'empty' | 'format' | 'precision' | 'zero' | 'min' | 'max' | 'fee' | 'balance' | 'fee-balance'; message: string; value: string | null; total: string | null; receive: string | null }
+export interface InputAmountProps {
+  state?: 'default' | 'focus' | 'hover' | 'filled' | 'error' | 'disabled' | 'skeleton';
+  label?: ReactNode;
+  /** Строка, как введена. Без value — неуправляемое (defaultValue). */
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string, event?: unknown) => void;
+  placeholder?: string;
+  /** Лимиты под суммой: «От 1000 USDT». В Error — text/danger. */
+  description?: ReactNode;
+  balance?: ReactNode;
+  showBalance?: boolean;
+  /** Своя логика «Макс»; без неё и с rules.balance — баланс − комиссия − резерв, вниз по точности. */
+  onMax?: (event: MouseEvent) => void;
+  maxLabel?: string;
+  infoIcon?: boolean;
+  infoText?: string;
+  infoLabel?: string;
+  /** Текст ошибки; без него при rules — текст проверки (называет число). */
+  message?: ReactNode;
+  showCurrency?: boolean;
+  /** Тикер на кнопке монеты. */
+  currency?: string;
+  coin?: string;
+  onCurrency?: (event: MouseEvent) => void;
+  /** Строка комиссии — видна до подтверждения. */
+  showFee?: boolean;
+  fee?: ReactNode;
+  receive?: ReactNode;
+  receiveLabel?: string;
+  /** Проверка на месте: лишние знаки не вводятся, вставка длиннее точности — ошибка. */
+  rules?: AmountRules;
+  className?: string;
+}
+export declare function Address(props: AddressProps): JSX.Element;
+export declare const InputAmount: React.ForwardRefExoticComponent<InputAmountProps & React.RefAttributes<HTMLInputElement>>;
+/** null / undefined / '' / NaN / ±Infinity — «нет данных» (null); 0 — значение. */
+export declare function dataNum(value: unknown): number | null;
+/** Занятость шкалы: pct — фактический процент (может быть больше 100), over — превышение, предел 0 или неизвестен — known=false. */
+export declare function capacityState(used: unknown, total: unknown): { known: boolean; pct: number | null; over: boolean; share: number; limit: number; excess: number };
+export declare function amountParse(text: unknown, decimals?: number): { ok: boolean; code: null | 'empty' | 'format' | 'precision'; value: string | null };
+export declare function amountUnits(value: unknown, decimals?: number): bigint | null;
+export declare function amountFromUnits(units: bigint, decimals?: number, trim?: boolean): string;
+export declare function amountFormat(value: string | number): string;
+export declare function amountMax(options: AmountRules & { balance: string | number }): string | null;
+export declare function amountCheck(value: unknown, rules?: AmountRules): AmountCheck;
+export declare function addressShort(address: string, head?: number, tail?: number): string;
+export declare function addressFamily(address: string): 'evm' | 'tron' | 'bitcoin' | 'litecoin' | 'ton' | null;
+export declare function addressCheck(address: string, options?: { network?: string; networkLabel?: string; addressLabel?: string; families?: Record<string, string>; verify?: (address: string, family: string | null) => boolean | undefined }): { state: 'default' | 'warning' | 'error'; code: null | 'empty' | 'format' | 'network' | 'checksum'; message: string; family: string | null; checksum: 'ok' | 'failed' | 'unverified'; blocking: boolean };
+export declare function dateRangeCheck(range: { from?: string | null; to?: string | null } | null | undefined, limits?: { min?: string | null; max?: string | null; maxDays?: number }): { ok: boolean; code: null | 'incomplete' | 'inverted' | 'before-min' | 'after-max' | 'too-long'; days: number | null };
+export declare function dateRangeMessage(code: string | null, options?: { min?: string | null; max?: string | null; maxDays?: number; format?: (iso: string) => string }): string;
+/** Вложенное действие в нажимаемой строке: true — цель внутри интерактивного элемента строки (строку не открывать). */
+export declare function nestedAction(target: EventTarget | null, row: Element | null): boolean;

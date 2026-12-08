@@ -18,3 +18,11 @@
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-date-panel__presets .emcd-menu-item__label { display: block; white-space: nowrap; -webkit-line-clamp: none; }
+
+/* State=Invalid + Hint (08.12, GOAL-7 Q2; E-486): строка причины над кнопками — значок 16 + текст body-sm; обычная — text/tertiary, Invalid — text/danger; «Применить» выключена */
+.emcd-date-panel__hint { display: flex; align-items: flex-start; gap: var(--space-4, 4px); margin: 0; min-width: 0; color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-date-panel__hint-icon { display: inline-flex; flex: none; height: var(--type-body-md-line-height, 20px); align-items: center; }
+.emcd-date-panel__hint-icon svg { width: 16px; height: 16px; }
+.emcd-date-panel__hint-text { min-width: 0; }
+.emcd-date-panel__hint--invalid { color: var(--text-danger); }
+.emcd-date-panel--invalid { min-width: 0; }

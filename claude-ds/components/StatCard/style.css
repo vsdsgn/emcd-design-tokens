@@ -43,3 +43,12 @@
 .emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-display-md-line-height, 36px); align-items: center; }
 .emcd-stat--s.emcd-stat--skeleton .emcd-stat__label-row { height: var(--type-label-sm-line-height, 16px); }
 .emcd-stat--s.emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-heading-lg-line-height, 28px); }
+
+/* State=No data / Stale / Error (08.12, GOAL-7 Q2): только Neutral. Нет данных — «—» text/tertiary + «Нет данных» на месте дельты; устарело — значение text/secondary + часы и давность;
+   ошибка — «Ошибка загрузки» на месте значения (высота строки значения сохранена) и Link «Повторить» на месте дельты. */
+.emcd-stat--no-data { --value: var(--text-tertiary); }
+.emcd-stat--stale { --value: var(--text-secondary); }
+.emcd-stat--stale .emcd-data-age__text, .emcd-stat--no-data .emcd-stat__caption { overflow: hidden; text-overflow: ellipsis; }
+.emcd-stat__error { min-width: 0; align-self: center; color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat--error .emcd-stat__value-row { align-items: center; min-height: var(--type-display-md-line-height, 36px); }
+.emcd-stat--error.emcd-stat--s .emcd-stat__value-row { min-height: var(--type-heading-lg-line-height, 28px); }

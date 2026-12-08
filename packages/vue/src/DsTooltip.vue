@@ -15,7 +15,8 @@ const slots = useSlots();
 <template>
   <span v-if="slots.default" class="emcd-tooltip-anchor" :data-open="open ? '' : undefined" :data-hidden="hidden ? '' : undefined"
     @keydown.esc="hidden = true" @mouseleave="hidden = false" @focusout="hidden = false">
-    <slot :describedby="id" />
+    <!-- 08.12 (E-492): open=false — подсказки в DOM нет, id для aria-describedby не отдаётся (прежние id триггера — за продуктом: слот их не затирает) -->
+    <slot :describedby="open === false ? undefined : id" />
     <span v-if="open !== false" role="tooltip" :id="id" :class="['emcd-tooltip', `emcd-tooltip--${placement}`, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && `emcd-tooltip--arrow-${arrow}`]">
       <span class="emcd-tooltip__text"><slot name="text">{{ text }}</slot></span>
       <svg class="emcd-tooltip__arrow" viewBox="0 0 26 9" aria-hidden="true"><path class="emcd-tooltip__arrow-fill" d="M0 -1.5V.5L10.6 7.9Q13 9.6 15.4 7.9L26 .5V-1.5Z"/><path class="emcd-tooltip__arrow-edge" d="M0 .5L10.6 7.9Q13 9.6 15.4 7.9L26 .5"/></svg>

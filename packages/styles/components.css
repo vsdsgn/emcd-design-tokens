@@ -411,6 +411,14 @@
 .emcd-dot--info { --dot: var(--status-info-solid); }
 .emcd-dot--neutral { --dot: var(--status-neutral-solid); }
 
+/* Общие части семантики данных (08.12, GOAL-7 Q2; см. docs/LESSONS.md#l-116). emcd-sr-only — текст только для читалки («Нет данных», полный адрес).
+   emcd-data-age — давность у State=Stale: часы 16 + «5 мин назад», Label/SM text/tertiary; один раз на источник данных (карточка, виджет, шапка блока). */
+.emcd-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.emcd-data-age { display: inline-flex; align-items: center; gap: var(--space-4, 4px); flex: none; min-width: 0; color: var(--text-tertiary); white-space: nowrap;
+  font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-data-age svg { flex: none; width: 16px; height: 16px; }
+.emcd-data-age__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
 /* Avatar — 🟡 beta (Figma «🟡 Avatar»: Size × Type × State). Круг: инициал, иконка или фото; точка «в сети». */
 .emcd-avatar { --s: 20px; --fs: 12px; --dot: 6px; /* шкала 22.11: 2XS 16 · XS 20 · S 24 · M 32 · L 40 · XL 56 (24.11 — выровнено с Figma) */
   position: relative; display: inline-flex; flex: none; width: var(--s); height: var(--s); vertical-align: middle; }
@@ -526,6 +534,13 @@
 :where(.emcd-fit) .emcd-status-bar__label, :where(.emcd-fit) .emcd-status-bar__value { white-space: nowrap; }
 /* 07.12 (E-146, Figma 2773:499…508): подпись легенды — не шире 120, «…»; полное имя — title / aria-label пункта */
 :where(.emcd-fit) .emcd-status-bar__label { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — пустая дорожка control/track и «Нет данных», легенды нет; устарело — дорожка приглушена, в строке подписи справа часы и давность */
+.emcd-status-bar--no-data .emcd-status-bar__track { border-radius: var(--radius-xs, 4px); background: var(--control-track); }
+.emcd-status-bar__no-data { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-status-bar--stale .emcd-status-bar__caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-status-bar__caption-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.emcd-status-bar--stale .emcd-status-bar__track { opacity: 0.45; }
 
 /* Bulk action bar — 🟠 draft (Figma «🟠 Bulk action bar», 22.11). Поверхность — как у Toast (surface/raised, обводка border/subtle, тень);
    отступы space/8 · space/16 слева · space/8 справа, зазор space/12, радиус radius/control (как Toast). Web — плавающая по центру над низом окна; Compact — над Tab bar. */
@@ -704,6 +719,15 @@
 .emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-display-md-line-height, 36px); align-items: center; }
 .emcd-stat--s.emcd-stat--skeleton .emcd-stat__label-row { height: var(--type-label-sm-line-height, 16px); }
 .emcd-stat--s.emcd-stat--skeleton .emcd-stat__value-row { height: var(--type-heading-lg-line-height, 28px); }
+
+/* State=No data / Stale / Error (08.12, GOAL-7 Q2): только Neutral. Нет данных — «—» text/tertiary + «Нет данных» на месте дельты; устарело — значение text/secondary + часы и давность;
+   ошибка — «Ошибка загрузки» на месте значения (высота строки значения сохранена) и Link «Повторить» на месте дельты. */
+.emcd-stat--no-data { --value: var(--text-tertiary); }
+.emcd-stat--stale { --value: var(--text-secondary); }
+.emcd-stat--stale .emcd-data-age__text, .emcd-stat--no-data .emcd-stat__caption { overflow: hidden; text-overflow: ellipsis; }
+.emcd-stat__error { min-width: 0; align-self: center; color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat--error .emcd-stat__value-row { align-items: center; min-height: var(--type-display-md-line-height, 36px); }
+.emcd-stat--error.emcd-stat--s .emcd-stat__value-row { min-height: var(--type-heading-lg-line-height, 28px); }
 
 /* Tooltip — 🟡 beta (Figma «🟡 Tooltip»: Placement × Tone × Arrow). Только Web и указатель; без действий внутри.
    Пузырь — overlay surface (surface-raised, обводка border-default, тени); уголок 26 × 9 — одна SVG-форма с пузырём, остриё в 8 от элемента. */
@@ -1343,6 +1367,12 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-kv__key-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; -webkit-line-clamp: none; }
 
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (ноль — «0», это значение); устарело — значение text/secondary, перед ним часы 16 (зазор space/4) */
+.emcd-kv--no-data .emcd-kv__value { color: var(--text-tertiary); }
+.emcd-kv--stale .emcd-kv__value { display: inline-flex; align-items: center; gap: var(--space-4, 4px); color: var(--text-secondary); }
+.emcd-kv__stale { display: inline-flex; flex: none; color: var(--icon-tertiary); }
+.emcd-kv__stale svg { width: 16px; height: 16px; }
+
 /* Search — 🟡 beta (Figma «Search»: Size × State). Поле поиска: подложка surface/level-2, обводка border/subtle, радиус radius/control; S 32 · M 40;
    лупа 20 (icon-tertiary) → текст (body-md; S — body-sm) → «Очистить» (Icon button Ghost S, когда введено). Hover — слой 6 %, Focus — обводка border/focus. */
 .emcd-search { --h: var(--control-height-md, 40px); --fs: var(--type-body-md-size, 14px); --lh: var(--type-body-md-line-height, 20px);
@@ -1482,6 +1512,14 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-date-panel__presets .emcd-menu-item__label { display: block; white-space: nowrap; -webkit-line-clamp: none; }
 
+/* State=Invalid + Hint (08.12, GOAL-7 Q2; E-486): строка причины над кнопками — значок 16 + текст body-sm; обычная — text/tertiary, Invalid — text/danger; «Применить» выключена */
+.emcd-date-panel__hint { display: flex; align-items: flex-start; gap: var(--space-4, 4px); margin: 0; min-width: 0; color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-date-panel__hint-icon { display: inline-flex; flex: none; height: var(--type-body-md-line-height, 20px); align-items: center; }
+.emcd-date-panel__hint-icon svg { width: 16px; height: 16px; }
+.emcd-date-panel__hint-text { min-width: 0; }
+.emcd-date-panel__hint--invalid { color: var(--text-danger); }
+.emcd-date-panel--invalid { min-width: 0; }
+
 /* Chart metric — 🟡 beta (Figma «🟡 Chart metric»: Tone; Label, Value, Icon, Unit, Show unit). Показатель над графиком: подпись body-sm text-tertiary (до 228, многоточие) →
    зазор space/4 → значение font/display, heading-lg Bold (цвет по Tone) + единица того же кегля text-tertiary; иконка 20 слева от значения цвета значения. max-width size/chart-metric/max. */
 .emcd-chart-metric { --value: var(--text-primary); display: flex; flex-direction: column; gap: var(--space-4, 4px); min-width: 0; max-width: var(--size-chart-metric-max, 240px); }
@@ -1499,6 +1537,12 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Skeleton (State=Skeleton, 19.11) — подпись остаётся, строка значения → плашка той же высоты (heading-lg line-height), radius/container. Пульс — общий (блок Skeleton). */
 .emcd-chart-metric__bone { display: block; width: 120px; max-width: 100%; height: var(--type-heading-lg-line-height, 32px); border-radius: var(--radius-container, 12px); background: var(--skeleton-base); }
 .emcd-chart-metric--skeleton .emcd-chart-metric__value-row { align-items: center; }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (единица остаётся); устарело — значение text/secondary, после него часы и давность. Тон — только у подтверждённого значения. */
+.emcd-chart-metric--no-data { --value: var(--text-tertiary); }
+.emcd-chart-metric--stale { --value: var(--text-secondary); max-width: none; }
+.emcd-chart-metric--stale .emcd-chart-metric__value-row { max-width: none; }
+.emcd-chart-metric--stale .emcd-data-age { align-self: center; }
 
 /* Table header cell — 🟡 beta (Figma «🟡 Table header cell»: Align × Sort × State; Sortable, Show filter, Show info). th: высота size/table/header 44, поля space/12, min-width size/table-cell/min 80;
    подпись label-md Medium — несортированная text-tertiary, отсортированная text-primary; иконка сортировки 16 перед подписью — только у активной колонки (01.12): sort-line-down · sort-line-up, у None иконки нет.
@@ -1545,6 +1589,11 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-td__secondary { color: var(--text-secondary); }
 .emcd-td--disabled :is(.emcd-td__primary, .emcd-td__secondary), .emcd-td--disabled { color: var(--text-disabled); }
 .emcd-td__bone { display: inline-block; width: 72%; max-width: 160px; height: 12px; border-radius: var(--radius-chip, 999px); background: var(--skeleton-base); }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (пустая ячейка без «—» запрещена); устарело — значение text/secondary, вторая строка — часы и давность */
+.emcd-td--no-data .emcd-td__primary { color: var(--text-tertiary); }
+.emcd-td--stale, .emcd-td--stale .emcd-td__primary { color: var(--text-secondary); }
+.emcd-td--stale .emcd-data-age { max-width: 100%; }
 
 /* Table row — 🟡 beta (Figma «🟡 Table row»: Density × Selected × State). tr из Table cell: Compact 48 (size/table/row-sm) · Regular 64 (size/row/lg); разделитель снизу border/subtle;
    без своих боковых полей. Selected — accent/subtle. Кликабельная (onClick) — Hover / Pressed слоем state/layer, фокус — внутреннее кольцо. */
@@ -1786,6 +1835,10 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-chart-tooltip__divider { height: var(--border-width-default, 1px); background: var(--border-subtle); }
 .emcd-chart-tooltip__more { color: var(--text-secondary); }
 
+/* Data=No data (08.12, GOAL-7 Q2): над пропуском графика — «—» text/tertiary и строка «Нет данных» (body-sm, отступ 20 = маркер + зазор); габарит как у Default */
+.emcd-chart-tooltip__value--no-data { color: var(--text-tertiary); }
+.emcd-chart-tooltip__nodata { padding-inline-start: var(--space-20, 20px); color: var(--text-tertiary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); white-space: nowrap; }
+
 /* Chart plot — 🟡 beta (Figma «🟡 Chart plot»: Type × State). Область графика: SVG-серии + сетка пунктиром border/subtle; подписи осей — font/family/mono, label-sm, text-tertiary (только здесь моно).
    Серия 1 — border/accent (бренд), 2–8 — data/2…8 (вторая ось Line + Bars / Dual area — data/4); линии chart/stroke, серии 5–8 пунктиром; область — заливка 0.45.
    Hover (--interactive): Chart crosshair + Chart tooltip в области графика; фокус с клавиатуры — кольцо border/focus-ring; касание — горизонтальный скраб (touch-action: pan-y).
@@ -1837,6 +1890,17 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-chart-plot__empty { display: block; padding: 0 var(--space-8, 8px); line-height: var(--emcd-chart-h); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 08.12 (GOAL-7 Q2, E-484; см. docs/LESSONS.md#l-116). Values: отрицательные — линия нуля border/strong сплошная, столбцы и области от нуля; пропуск — полоса border/subtle на всю высоту,
+   линия рвётся, на концах участка точки; ноль — столбец 2 px. State=Error — сетка остаётся, текст + «Повторить». */
+.emcd-chart-plot__zero { stroke: var(--border-strong); stroke-width: var(--border-width-default, 1px); vector-effect: non-scaling-stroke; }
+.emcd-chart-plot__gap { fill: var(--border-subtle); }
+.emcd-chart-plot__bar--zero { fill: var(--c); }
+.emcd-chart-plot__dot { fill: none; stroke: var(--c); stroke-width: 6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.emcd-chart-plot__error { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4, 4px); padding: 0 var(--space-8, 8px); text-align: center;
+  color: var(--text-secondary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-chart-plot__error-text { max-width: 100%; }
+.emcd-chart-plot--error .emcd-chart-plot__x-row { visibility: hidden; }
 
 /* Sparkline — 🟠 draft (Figma «🟠 Sparkline»: Type = все виды Chart plot). Мини-график тренда без осей, сетки и подсказки: строка таблицы, плитка, List item.
    80 × 24 по умолчанию, растягивается по ширине контейнера; линия — chart/stroke, как у Chart plot; цвета серий — как у Chart plot (серия 1 — border/accent, далее data/2…8, вторая ось — data/4). */
@@ -2167,6 +2231,27 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-account__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* Address — 🟡 beta (Figma «🟡 Address»: Format × State; Show QR, Message). Код — 08.12 (GOAL-7 Q2). Вертикальный стек space/6: подпись (body-sm, text/secondary; в Copied — «Адрес скопирован» text/success) →
+   строка: плашка surface/next, radius/control, отступы space/12 / space/6 / space/4, зазор space/4 — адрес (font/family/mono, body-md) и кнопки Icon button S «Копировать» и «QR».
+   Short — 6 + «•••» + 6, одна строка; Full — целиком, перенос по символам, без предела строк (шаг проверки, E-496).
+   Warning (сеть ≠ выбранной) — обводка status/warning/solid и строка сообщения text/warning; Error (контрольная сумма) — control/border/error и text/danger. */
+.emcd-address { display: flex; flex-direction: column; gap: var(--space-6, 6px); min-width: 0; max-width: 360px; }
+.emcd-address__label, .emcd-address__status { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-address__status { color: var(--text-success); }
+.emcd-address__row { box-sizing: border-box; display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; padding: var(--space-6, 6px) var(--space-4, 4px) var(--space-6, 6px) var(--space-12, 12px);
+  border-radius: var(--radius-control); background: var(--surface-next, var(--surface-level-1)); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--edge, transparent); }
+.emcd-address__value { flex: 1 1 auto; min-width: 0; color: var(--text-primary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-mono); white-space: nowrap; overflow: hidden; }
+.emcd-address--full .emcd-address__value { white-space: normal; overflow: visible; overflow-wrap: anywhere; word-break: break-all; }
+.emcd-address--full .emcd-address__row { align-items: flex-start; }
+.emcd-address--warning { --edge: var(--status-warning-solid); }
+.emcd-address--error { --edge: var(--control-border-error); }
+.emcd-address__message { display: flex; align-items: flex-start; gap: var(--space-4, 4px); margin: 0; min-width: 0; font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-warning); }
+.emcd-address--error .emcd-address__message { color: var(--text-danger); }
+.emcd-address__message-icon { display: inline-flex; flex: none; }
+.emcd-address__message-icon svg { width: 16px; height: 16px; }
+.emcd-address__message-text { min-width: 0; }
+.emcd-address__copy, .emcd-address__qr { flex: none; }
+
 /* Authorization widget — 🟠 draft (виджет; Figma «Authorization widget», 1:1 по составу Geometria «AuthorizationWidget»). Карточка surface/level-1 + border/subtle, radius/sm, поля space/48,
    ширина 436 (Figma; ширина колонки 338 = 436 − 2 × 48). Sign in · Registration: зазор 56 между формой и действиями; форма и поля — 32 (Segmented L, Input L, Password field L);
    действия — 16: Button Primary XL, Divider «Или» + Button Tertiary XL, Button Text «Забыли пароль?» по центру. Reset password: зазор 32 — Icon button M «назад»,
@@ -2275,6 +2360,9 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-gauge__caption { max-width: var(--size-legend-item-max, 160px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* State=Overload (08.12, GOAL-7 Q2), Type=Value: полная дуга status/danger/solid (тон Danger) + Badge «Перегрузка N %» — число и слово, не только цвет */
+.emcd-gauge--overload { --tone: var(--status-danger-solid); --tone-text: var(--text-danger); }
 
 /* Currency item — 🟠 draft (виджет; Figma «Currency item», 1:1 по составу Geometria «Currency Item»). Монета Coin XL 40 (Avatar Coin L) + название Label/LG, число Heading/XL; зазор space/8. */
 .emcd-currency-item { display: inline-flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; color: var(--text-primary); }
@@ -2389,6 +2477,52 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 :where(.emcd-fit) :is(.emcd-fleet__label, .emcd-fleet__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where(.emcd-fit) .emcd-fleet__item { max-width: var(--size-legend-item-max, 160px); } /* 07.12 (E-161): пункт легенды Capacity ≤ 160, как Figma 2774:1037 / 1045 (NM-08) */
 :where(.emcd-fit) .emcd-fleet__item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* State (08.12, GOAL-7 Q2; E-485). Overload — шкала равна факту: занятое до предела data/5, сверх предела status/danger/solid (зазор 2), в строке подписи Badge «Перегрузка N %»,
+   в легенде «Превышение» вместо «Остатка». No data — числа «—», пустая дорожка и «Нет данных». Stale — числа text/secondary, давность один раз (в строке подписи). */
+.emcd-fleet__caption--row { display: flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-fleet__caption-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-fleet--overload .emcd-fleet__track { gap: 2px; background: none; }
+.emcd-fleet__over { flex: 1 1 0; min-width: 8px; height: 100%; border-radius: var(--radius-xs, 4px); background: var(--status-danger-solid); }
+.emcd-fleet--overload .emcd-fleet__used { min-width: 8px; }
+.emcd-fleet--no-data .emcd-fleet__value { color: var(--text-tertiary); }
+.emcd-fleet--stale .emcd-fleet__value { color: var(--text-secondary); }
+.emcd-fleet__no-data { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+
+/* Input amount — 🟡 beta (Figma «🟡 Input amount»: State; Show balance, Show currency, Info icon, Show fee, Fee, Receive, Message). Код — 08.12 (GOAL-7 Q2).
+   Подложка control/surface/default, рамка control/border/*, radius/control, отступы space/20, зазор space/16; min-width size/field/min 160.
+   header: подпись (label-md, text/secondary) + ⓘ · баланс (body-sm) + «Макс» (Button Link S). Строка: сумма heading-lg font/display (плейсхолдер text/tertiary, введённая — text/primary, и в Error — E-519),
+   под ней описание label-sm; справа — кнопка монеты (Button Secondary M). Строка комиссии (Show fee): «Комиссия …» и «К получению …» по краям, body-sm, линия border/subtle сверху.
+   Error — рамка control/border/error, описание и сообщение text/danger; Disabled — токены disabled; Skeleton — плашка skeleton/base. */
+.emcd-input-amount { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16, 16px); min-width: var(--size-field-min, 160px); padding: var(--space-20, 20px);
+  border-radius: var(--radius-control); background: var(--control-surface-default); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--edge, var(--control-border-default)); color: var(--text-primary); }
+.emcd-input-amount:focus-within, .emcd-input-amount--focus { --edge: var(--control-border-focus); }
+.emcd-input-amount--error, .emcd-input-amount--error:focus-within { --edge: var(--control-border-error); }
+.emcd-input-amount__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12, 12px); min-width: 0; }
+.emcd-input-amount__label { display: inline-flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; color: var(--text-secondary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-input-amount__label-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-input-amount__info { display: inline-flex; flex: none; padding: 0; border: 0; background: none; color: var(--icon-tertiary); cursor: help; border-radius: 50%; }
+.emcd-input-amount__info svg { width: 16px; height: 16px; }
+.emcd-input-amount__info:focus-visible { outline: var(--border-width-focus-ring, 2px) solid var(--border-focus-ring); outline-offset: 2px; }
+.emcd-input-amount__balance { display: inline-flex; align-items: center; gap: var(--space-8, 8px); flex: none; color: var(--text-secondary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-input-amount__row { display: flex; align-items: flex-start; gap: var(--space-12, 12px); min-width: 0; }
+.emcd-input-amount__amount { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--space-4, 4px); min-width: 0; }
+.emcd-input-amount__value { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; outline: none; background: none; color: var(--text-primary);
+  font: 700 var(--type-heading-lg-size, 24px)/var(--type-heading-lg-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
+.emcd-input-amount__value::placeholder { color: var(--text-tertiary); opacity: 1; }
+.emcd-input-amount__description { color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-input-amount--error .emcd-input-amount__description { color: var(--text-danger); }
+.emcd-input-amount__currency { flex: none; gap: var(--space-8, 8px); }
+.emcd-input-amount__fee { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4, 4px) var(--space-12, 12px); padding-top: var(--space-12, 12px);
+  box-shadow: inset 0 var(--border-width-default, 1px) 0 var(--border-subtle); color: var(--text-secondary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-input-amount__receive { color: var(--text-primary); }
+.emcd-input-amount__message { margin: 0; color: var(--text-danger); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); }
+.emcd-input-amount--disabled { --edge: var(--control-border-disabled); background: var(--control-surface-disabled); }
+.emcd-input-amount--disabled :is(.emcd-input-amount__label, .emcd-input-amount__balance, .emcd-input-amount__value, .emcd-input-amount__description, .emcd-input-amount__fee, .emcd-input-amount__receive) { color: var(--text-disabled); }
+.emcd-input-amount--disabled .emcd-input-amount__info { color: var(--icon-disabled); }
+.emcd-input-amount--skeleton { min-height: 132px; background: var(--skeleton-base); box-shadow: none; }
+.emcd-input-amount__balance-value { white-space: nowrap; }
+.emcd-input-amount__fee-text { min-width: 0; }
 
 /* Period grid · Desktop / Mobile + Period grid item + Time picker wheel — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Выбор месяца / квартала / года и времени в Date range panel.
    Ячейка Desktop 40 (поле 2) — кнопка 36, radius/sm, Label/MD; Mobile 48 (поле 3) — 42, радиус 10, Label/LG. Item: Hover — control/track; Selected — text/primary, текст surface/level-0;
@@ -2545,6 +2679,12 @@ button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-fo
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption, .emcd-stat-strip__title, .emcd-stat-strip__hero-label, .emcd-stat-strip__hero-value) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — значения «—» text/tertiary и подпись «Нет данных»; устарело — значения text/secondary, под показателями одна строка с часами и давностью */
+.emcd-stat-strip--no-data :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-tertiary); }
+.emcd-stat-strip--stale :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-secondary); }
+.emcd-stat-strip__updated { display: flex; min-width: 0; }
+.emcd-stat-strip__updated .emcd-data-age { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
 
 /* Stepper vertical + Step text vertical — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Символ 24 (круг): Default — surface/level-2 + border/subtle, text/tertiary;
    Active — surface/level-0 + border/accent, номер text/primary, подпись text/accent; Success — surface/level-0 + status/success/solid, подпись text/success.

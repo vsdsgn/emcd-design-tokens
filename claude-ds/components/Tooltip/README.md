@@ -17,3 +17,5 @@
 **Код:** React `<Tooltip text="…"><button …/></Tooltip>` — оборачивает триггер; без children — сам пузырь. В пакете позиционирование CSS-ом относительно триггера (без flip / shift); в продукте — Floating UI (`offset 17`, `flip`, `shift`, `arrow`).
 
 Классы: `emcd-tooltip emcd-tooltip--{top|bottom|start|end} [emcd-tooltip--accent] [emcd-tooltip--arrow-{start|end}]`, уголок `emcd-tooltip__arrow`; обёртка триггера `emcd-tooltip-anchor [data-open]`.
+
+**aria-describedby (08.12, E-492):** прежнее значение у триггера сохраняется, id подсказки добавляется; при `open=false` ссылки на подсказку нет.

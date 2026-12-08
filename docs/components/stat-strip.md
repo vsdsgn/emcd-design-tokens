@@ -103,8 +103,8 @@
 Код в репо: React `packages/react/src/index.js` (`StatStrip`), Vue `packages/vue/src/DsStatStrip.vue`, CSS `claude-ds/components/StatStrip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatStrip>`; Flutter: `DsStatStrip`.
-- Props: `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showStat4`: boolean = true; `showStat3`: boolean = true; `headerTrailing`: string или слот; `showHeader`: boolean = false; `title`: string или слот; `showInfo`: boolean = false; `stale`: boolean; `noData`: boolean.
-- Состояния (Default, No data, Stale): `stale`, `noData` — props.
+- Props: `stats`: [{ label, value, caption, info }] — до 4 (больше — предупреждение разработки, E-494); `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showHeader`: boolean = false; `title`, `headerTrailing`; `state`: default | no-data | stale; `updated`: давность для stale (один раз под показателями); `noDataText`; `label`.
+- Состояния (Default, No data, Stale): No data, Stale — значения prop `state` (08.12, GOAL-7 Q2).
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

@@ -12,6 +12,7 @@ const props = defineProps({
   showMore: { type: Boolean, default: undefined },
   moreLabel: String,
   live: { type: Boolean, default: true },
+  noDataText: { type: String, default: 'Нет данных' }, // 08.12: строка под «—» у rows[].noData (пропуск графика)
 });
 const list = computed(() => props.rows.slice(0, 4));
 const more = computed(() => props.rows.length - list.value.length);
@@ -23,9 +24,10 @@ const foot = computed(() => props.showDate && (props.date != null || props.time 
     <div v-for="(r, i) in list" :key="i" class="emcd-chart-tooltip__group">
       <div class="emcd-chart-tooltip__row">
         <span class="emcd-chart-tooltip__label"><DsLegendSwatch :marker="r.marker || 'bar'" :series="r.series ?? i + 1" size="l" /><span class="emcd-chart-tooltip__series">{{ r.label }}</span></span>
-        <span :class="['emcd-chart-tooltip__value', r.tone && r.tone !== 'default' && `emcd-chart-tooltip__value--${r.tone}`]">{{ r.value }}</span>
+        <span :class="['emcd-chart-tooltip__value', r.noData ? 'emcd-chart-tooltip__value--no-data' : r.tone && r.tone !== 'default' && `emcd-chart-tooltip__value--${r.tone}`]">{{ r.noData ? '—' : r.value }}</span>
       </div>
-      <div v-if="showFiat && (r.fiat != null || r.unit != null)" class="emcd-chart-tooltip__fiat"><span class="emcd-chart-tooltip__unit">{{ r.unit }}</span><span class="emcd-chart-tooltip__fiat-value">{{ r.fiat }}</span></div>
+      <div v-if="r.noData" class="emcd-chart-tooltip__nodata">{{ r.noDataText ?? noDataText }}</div>
+      <div v-else-if="showFiat && (r.fiat != null || r.unit != null)" class="emcd-chart-tooltip__fiat"><span class="emcd-chart-tooltip__unit">{{ r.unit }}</span><span class="emcd-chart-tooltip__fiat-value">{{ r.fiat }}</span></div>
     </div>
     <div v-if="moreOn" class="emcd-chart-tooltip__more">{{ moreLabel ?? `+${Math.max(more, 0)}` }}</div>
     <div v-if="foot" class="emcd-chart-tooltip__divider" aria-hidden="true" />

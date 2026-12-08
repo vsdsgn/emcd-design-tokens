@@ -49,7 +49,10 @@ const css = ['/* EMCD DS 2.0 — стили компонентов (классы
 
 const src = r('packages/react/src/index.js');
 const names = [...src.matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]).filter((n) => n !== 'components');
+// 08.12 (GOAL-7 Q2): функции-помощники (проверка сумм, адресов, дат) экспортируются списком `export { a, b };` — в window.EMCD попадают, компонентами в шапке бандла не числятся
+const helpers = [...src.matchAll(/^export \{([^}]*)\};\n/gm)].flatMap((m) => m[1].split(',').map((x) => x.trim()).filter(Boolean));
 let body = src
+  .replace(/^export \{[^}]*\};\n/gm, '')
   .replace(/^import \* as React from 'react';\n/m, '')
   .replace(/^export const components = \{[\s\S]*?\};\n/m, '')
   .replace(/^export (const|function) /gm, '$1 ');
@@ -62,7 +65,7 @@ const bundle = `${header}
 'use strict';
 var React = window.React;
 ${body.trim()}
-window.EMCD = { ${names.join(', ')} };
+window.EMCD = { ${[...names, ...helpers].join(', ')} };
 })();
 `;
 

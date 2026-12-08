@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EMCD","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Badge"},{"name":"Chip"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Modal"},{"name":"Counter"},{"name":"Status"},{"name":"Avatar"},{"name":"Divider"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"Progress"},{"name":"StatusBar"},{"name":"BulkActionBar"},{"name":"Amount"},{"name":"Card"},{"name":"SectionHeader"},{"name":"Slider"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"StatCard"},{"name":"Tooltip"},{"name":"Toast"},{"name":"Suggest"},{"name":"Tab"},{"name":"Tabs"},{"name":"Segment"},{"name":"Segmented"},{"name":"ListItem"},{"name":"Transaction"},{"name":"MenuItem"},{"name":"Menu"},{"name":"Select"},{"name":"PasswordField"},{"name":"Icon"},{"name":"Coin"},{"name":"AvatarGroup"},{"name":"CoinStack"},{"name":"NavItem"},{"name":"KeyValueRow"},{"name":"Search"},{"name":"SelectCompact"},{"name":"DateCell"},{"name":"Calendar"},{"name":"DateRangePanel"},{"name":"DateRangeField"},{"name":"PageIndicator"},{"name":"LegendSwatch"},{"name":"LegendItem"},{"name":"ChartMetric"},{"name":"TableHeaderCell"},{"name":"TableCell"},{"name":"TableRow"},{"name":"Table"},{"name":"PromoCard"},{"name":"SidebarNavItem"},{"name":"Sidebar"},{"name":"ChartCrosshair"},{"name":"ChartTooltip"},{"name":"Sparkline"},{"name":"ChartPlot"},{"name":"ChartCard"},{"name":"Sheet"},{"name":"TopBar"},{"name":"StatusSummary"},{"name":"PromoCarousel"},{"name":"ActionBar"},{"name":"FloatingButton"},{"name":"TabBarItem"},{"name":"TabBarDeprecated"},{"name":"TabBar"},{"name":"ChartGauge"},{"name":"ChartAxis"},{"name":"TooltipTour"},{"name":"EmptyState"},{"name":"TextBlock"},{"name":"StepperVertical"},{"name":"StepTextVertical"},{"name":"PeriodGrid"},{"name":"TimePickerWheel"},{"name":"StackedBarWidget"},{"name":"AccountWidget"},{"name":"CurrencyItem"},{"name":"ProfileBlock"},{"name":"AuthorizationWidget"},{"name":"TableSummaryBar"},{"name":"StatStrip"},{"name":"FleetSummary"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EMCD","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Badge"},{"name":"Chip"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Modal"},{"name":"Counter"},{"name":"Status"},{"name":"Avatar"},{"name":"Divider"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"Progress"},{"name":"StatusBar"},{"name":"BulkActionBar"},{"name":"Amount"},{"name":"Card"},{"name":"SectionHeader"},{"name":"Slider"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"StatCard"},{"name":"Tooltip"},{"name":"Toast"},{"name":"Suggest"},{"name":"Tab"},{"name":"Tabs"},{"name":"Segment"},{"name":"Segmented"},{"name":"ListItem"},{"name":"Transaction"},{"name":"MenuItem"},{"name":"Menu"},{"name":"Select"},{"name":"PasswordField"},{"name":"Icon"},{"name":"Coin"},{"name":"AvatarGroup"},{"name":"CoinStack"},{"name":"NavItem"},{"name":"KeyValueRow"},{"name":"Search"},{"name":"SelectCompact"},{"name":"DateCell"},{"name":"Calendar"},{"name":"DateRangePanel"},{"name":"DateRangeField"},{"name":"PageIndicator"},{"name":"LegendSwatch"},{"name":"LegendItem"},{"name":"ChartMetric"},{"name":"TableHeaderCell"},{"name":"TableCell"},{"name":"TableRow"},{"name":"Table"},{"name":"PromoCard"},{"name":"SidebarNavItem"},{"name":"Sidebar"},{"name":"ChartCrosshair"},{"name":"ChartTooltip"},{"name":"Sparkline"},{"name":"ChartPlot"},{"name":"ChartCard"},{"name":"Sheet"},{"name":"TopBar"},{"name":"StatusSummary"},{"name":"PromoCarousel"},{"name":"ActionBar"},{"name":"FloatingButton"},{"name":"TabBarItem"},{"name":"TabBarDeprecated"},{"name":"TabBar"},{"name":"ChartGauge"},{"name":"ChartAxis"},{"name":"TooltipTour"},{"name":"EmptyState"},{"name":"TextBlock"},{"name":"StepperVertical"},{"name":"StepTextVertical"},{"name":"PeriodGrid"},{"name":"TimePickerWheel"},{"name":"StackedBarWidget"},{"name":"AccountWidget"},{"name":"CurrencyItem"},{"name":"ProfileBlock"},{"name":"AuthorizationWidget"},{"name":"TableSummaryBar"},{"name":"StatStrip"},{"name":"FleetSummary"},{"name":"Address"},{"name":"InputAmount"}]} */
 /* EMCD DS 2.0 — компоненты React 18. Генерируется scripts/code-build.mjs из packages/react/src/index.js — не править руками. */
 (function () {
 'use strict';
@@ -37,6 +37,146 @@ function nextMajor(key, msg) {
 function pendingDefault(comp, props, prop, now, next) {
   if (props && props[prop] === undefined) nextMajor(`${comp}.${prop}`, `без ${prop} сейчас «${now}», в следующем major будет «${next}» — задайте ${prop} явно.`);
 }
+// Предупреждение разработки (08.12, GOAL-7 Q1 / Q8): неверное использование — один раз на ключ; в production и без process — тишина.
+const warnedDev = new Set();
+function devWarn(key, msg) {
+  if (!DEV || warnedDev.has(key)) return;
+  warnedDev.add(key);
+  console.warn(`[EMCD DS] ${key}: ${msg}`);
+}
+
+// @data-core:begin
+// Семантика данных (08.12, GOAL-7 Q2) — один текст на React и Vue (packages/vue/src/data.js; tests/code/dom.mjs сверяет блоки). См. docs/LESSONS.md#l-116
+// Число из данных: null / undefined / '' / NaN / ±Infinity — «нет данных» (null); 0 — значение.
+const DATA_DASH = '—';
+const DATA_NBSP = ' ';
+function dataNum(v) { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
+// Занятость шкалы (Fleet summary Capacity, Chart gauge Value): pct — фактический процент (может быть больше 100), share — ширина заливки 0…1,
+// over — превышение: шкала = факт, limit — где на шкале стоит предел, excess — на сколько больше. Предел 0 или неизвестен — known=false («—», не «0 %»).
+function capacityState(used, total) {
+  const u = dataNum(used); const t = dataNum(total);
+  if (u == null || t == null || t <= 0 || u < 0) return { known: false, pct: null, over: false, share: 0, limit: 1, excess: 0 };
+  const over = u > t; const pct = Math.round((u / t) * 100);
+  return { known: true, pct: over ? Math.max(101, pct) : Math.min(100, pct), over, share: over ? 1 : u / t, limit: over ? t / u : 1, excess: over ? u - t : 0 };
+}
+
+// ── Суммы: строки и целые единицы (BigInt), без плавающей точки. decimals — точность монеты.
+// Разделители: пробелы — тысячи; «.» и «,» — если оба, последний — дробный; один знак несколько раз — тысячи; один раз — дробный.
+function amountParse(text, decimals = 8) {
+  let s = String(text == null ? '' : text).replace(/[\s   ]/g, '');
+  if (s === '') return { ok: false, code: 'empty', value: null };
+  const dots = (s.match(/\./g) || []).length; const commas = (s.match(/,/g) || []).length;
+  if (dots && commas) { const last = Math.max(s.lastIndexOf('.'), s.lastIndexOf(',')); s = s.slice(0, last).replace(/[.,]/g, '') + '.' + s.slice(last + 1); }
+  else if (dots > 1 || commas > 1) s = s.replace(/[.,]/g, '');
+  else s = s.replace(',', '.');
+  if (!/^\d*\.?\d*$/.test(s) || s === '.') return { ok: false, code: 'format', value: null };
+  const parts = s.split('.'); const int = parts[0] || ''; const frac = parts[1] || '';
+  if (frac.length > decimals) return { ok: false, code: 'precision', value: null }; // лишние знаки не обрезаем молча: вставка длиннее точности — ошибка
+  return { ok: true, code: null, value: (int.replace(/^0+(?=\d)/, '') || '0') + (frac ? '.' + frac : '') };
+}
+// Строка → единицы; лишние знаки отбрасываются вниз (баланс, комиссия, лимиты приходят от продукта с любой точностью). Не число — null.
+function amountUnits(value, decimals = 8) {
+  const p = amountParse(value, 1e9); if (!p.ok) return null;
+  const parts = p.value.split('.');
+  return BigInt(parts[0] + (parts[1] || '').slice(0, decimals).padEnd(decimals, '0'));
+}
+function amountFromUnits(units, decimals = 8, trim = true) {
+  const neg = units < 0n; const s = (neg ? -units : units).toString().padStart(decimals + 1, '0');
+  const int = s.slice(0, s.length - decimals); let frac = decimals ? s.slice(s.length - decimals) : '';
+  if (trim) frac = frac.replace(/0+$/, '');
+  return (neg ? '-' : '') + int + (frac ? '.' + frac : '');
+}
+// Показ: тысячи неразрывным пробелом, дробная часть — как введена.
+function amountFormat(value) {
+  const s = String(value == null ? '' : value); const neg = s[0] === '-'; const parts = (neg ? s.slice(1) : s).split('.');
+  return (neg ? '−' : '') + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, DATA_NBSP) + (parts[1] != null ? '.' + parts[1] : '');
+}
+// «Макс»: баланс − комиссия (если она в том же активе) − резерв сети, вниз по точности монеты, не меньше нуля.
+function amountMax(o) {
+  const d = o.decimals == null ? 8 : o.decimals; const bal = amountUnits(o.balance, d); if (bal == null) return null;
+  const fee = o.feeSameAsset === false ? 0n : amountUnits(o.fee == null ? 0 : o.fee, d) || 0n; const res = amountUnits(o.reserve == null ? 0 : o.reserve, d) || 0n;
+  const m = bal - fee - res; return amountFromUnits(m > 0n ? m : 0n, d);
+}
+// Проверка суммы. feeMode: 'on-top' (по умолчанию) — комиссия сверх суммы: списывается сумма + комиссия, получатель получает сумму;
+// 'inside' — комиссия из суммы: списывается сумма, получатель получает сумму − комиссия. Ошибка называет число (минимум, максимум, сколько нужно).
+function amountCheck(value, o = {}) {
+  const d = o.decimals == null ? 8 : o.decimals; const tk = o.ticker ? DATA_NBSP + o.ticker : ''; const ftk = o.feeTicker ? DATA_NBSP + o.feeTicker : tk;
+  const fmt = (u) => amountFormat(amountFromUnits(u, d, o.trim !== false));
+  const bad = (code, message) => ({ ok: false, code, message, value: null, total: null, receive: null });
+  const p = amountParse(value, d);
+  if (!p.ok) return bad(p.code, p.code === 'precision' ? `Не больше ${d} знаков после запятой` : p.code === 'format' ? 'Введите сумму числом' : '');
+  const u = amountUnits(p.value, d); const same = o.feeSameAsset !== false; const inside = o.feeMode === 'inside';
+  const fee = amountUnits(o.fee == null ? 0 : o.fee, d) || 0n; const res = amountUnits(o.reserve == null ? 0 : o.reserve, d) || 0n;
+  if (u === 0n) return bad('zero', 'Введите сумму больше нуля');
+  const min = o.min == null ? null : amountUnits(o.min, d); const max = o.max == null ? null : amountUnits(o.max, d);
+  if (min != null && u < min) return bad('min', `Минимум — ${fmt(min)}${tk}`);
+  if (max != null && u > max) return bad('max', `Максимум за операцию — ${fmt(max)}${tk}`);
+  if (same && inside && u <= fee) return bad('fee', `Сумма меньше комиссии ${fmt(fee)}${tk}`);
+  const total = u + (same && !inside ? fee : 0n) + res;
+  const bal = o.balance == null ? null : amountUnits(o.balance, d);
+  if (bal != null && total > bal) return bad('balance', same && !inside && fee > 0n ? `Недостаточно средств: нужно ${fmt(total)}${tk} с комиссией` : `Недостаточно средств: доступно ${fmt(bal)}${tk}`);
+  if (!same && o.feeBalance != null) { const fb = amountUnits(o.feeBalance, d); if (fb != null && fee > fb) return bad('fee-balance', `Для комиссии нужно ${fmt(fee)}${ftk}`); }
+  return { ok: true, code: null, message: '', value: p.value, total: amountFromUnits(total, d), receive: amountFromUnits(same && inside ? u - fee : u, d) };
+}
+
+// ── Адреса. Усечение — только серединой: 6 + «•••» + 6 (тонкие шпации). Формат подсказывает семейство сети — для предупреждения «другая сеть».
+// Контрольную сумму считает продукт (verify): DS не подтверждает адрес сам — без verify результат помечен checksum='unverified'.
+function addressShort(address, head = 6, tail = 6) {
+  const a = String(address == null ? '' : address).trim();
+  return a.length <= head + tail + 3 ? a : a.slice(0, head) + ' ••• ' + a.slice(a.length - tail);
+}
+const ADDRESS_FAMILY = [
+  ['evm', /^0x[0-9a-fA-F]{40}$/, 'EVM (ERC20, BEP20)'],
+  ['tron', /^T[1-9A-HJ-NP-Za-km-z]{33}$/, 'TRC20'],
+  ['bitcoin', /^(bc1[a-z0-9]{11,71}|BC1[A-Z0-9]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/, 'Bitcoin'],
+  ['litecoin', /^(ltc1[a-z0-9]{11,71}|[LM][1-9A-HJ-NP-Za-km-z]{26,33})$/, 'Litecoin'],
+  ['ton', /^(EQ|UQ)[A-Za-z0-9_-]{46}$/, 'TON'],
+];
+const ADDRESS_NETWORK = { erc20: 'evm', bep20: 'evm', eth: 'evm', ethereum: 'evm', bsc: 'evm', arbitrum: 'evm', polygon: 'evm', optimism: 'evm', base: 'evm', trc20: 'tron', tron: 'tron', trx: 'tron',
+  btc: 'bitcoin', bitcoin: 'bitcoin', ltc: 'litecoin', litecoin: 'litecoin', ton: 'ton' };
+function addressFamily(address) {
+  const a = String(address == null ? '' : address).trim(); const f = ADDRESS_FAMILY.find((x) => x[1].test(a));
+  return f ? f[0] : null;
+}
+// → { state: 'default' | 'warning' | 'error', code: null | 'empty' | 'format' | 'network' | 'checksum', message, family, checksum: 'ok' | 'failed' | 'unverified', blocking }
+// network — выбранная сеть (id продукта: «TRC20», «ERC20»…); networkLabel — её подпись; families — свои соответствия сеть → семейство; verify(address, family) → true | false.
+function addressCheck(address, o = {}) {
+  const a = String(address == null ? '' : address).trim();
+  const out = (state, code, message, family, checksum) => ({ state, code, message, family: family || null, checksum: checksum || 'unverified', blocking: state === 'error' || code === 'empty' });
+  if (!a) return out('default', 'empty', '');
+  const fam = addressFamily(a); const map = { ...ADDRESS_NETWORK, ...(o.families || {}) };
+  const want = o.network == null ? null : map[String(o.network).toLowerCase()] || null;
+  const label = (f) => { const x = ADDRESS_FAMILY.find((y) => y[0] === f); return x ? x[2] : f; };
+  if (/\s/.test(a) || (want && !fam)) return out('error', 'format', 'Проверьте адрес: формат не распознан', fam);
+  if (want && fam && fam !== want) return out('warning', 'network', `Адрес из другой сети: ${o.addressLabel || label(fam)}, выбрана ${o.networkLabel || o.network}`, fam);
+  if (typeof o.verify === 'function') { const v = o.verify(a, fam); if (v === false) return out('error', 'checksum', 'Адрес введён с ошибкой: контрольная сумма не сошлась', fam, 'failed'); if (v === true) return out('default', null, '', fam, 'ok'); }
+  return out('default', null, '', fam);
+}
+
+// ── Диапазон дат: строки ISO «ГГГГ-ММ-ДД». Начало ≤ конец; пределы min / max; длина — не больше maxDays (включая оба конца).
+function dateRangeCheck(range, o = {}) {
+  const iso = (x) => (x == null || x === '' ? null : String(x).slice(0, 10));
+  const from = iso(range && range.from); const to = iso(range && range.to); const min = iso(o.min); const max = iso(o.max);
+  if (!from || !to) return { ok: false, code: 'incomplete', days: null };
+  const t = (s) => { const p = s.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
+  const days = Math.round((t(to) - t(from)) / 864e5) + 1;
+  if (from > to) return { ok: false, code: 'inverted', days };
+  if (min && from < min) return { ok: false, code: 'before-min', days };
+  if (max && to > max) return { ok: false, code: 'after-max', days };
+  if (o.maxDays && days > o.maxDays) return { ok: false, code: 'too-long', days };
+  return { ok: true, code: null, days };
+}
+function dateRangeMessage(code, o = {}) {
+  const f = o.format || ((s) => String(s).slice(0, 10).split('-').reverse().join('.'));
+  return code === 'inverted' ? 'Дата начала позже даты окончания' : code === 'before-min' ? `Начало периода — не раньше ${f(o.min)}` : code === 'after-max' ? `Конец периода — не позже ${f(o.max)}`
+    : code === 'too-long' ? `Период — не длиннее ${o.maxDays} дн.` : '';
+}
+// Вложенное действие в нажимаемой строке (Table row; 08.12, E-493): клик и Enter на интерактивном внутри строки строку не открывают.
+// Своя зона — ссылка, кнопка, поле, роль действия, tabindex или data-row-action на любом узле.
+const NESTED_ACTION = 'a[href], button, input, select, textarea, summary, label, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="menuitem"], [role="tab"], [role="option"], [tabindex]:not([tabindex="-1"]), [data-row-action]';
+function nestedAction(target, row) { const hit = target && target.closest ? target.closest(NESTED_ACTION) : null; return !!hit && hit !== row && !!row && row.contains(hit); }
+// @data-core:end
+
 // Точка статуса _Dot S (Status dot у Tab и Chip): success | warning | danger | neutral
 const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone), 'aria-hidden': true });
 
@@ -301,8 +441,9 @@ function useSwipe(ref, open, opts) {
 
 /** Modal — диалог. header: title | coin | empty | illustration (иллюстрация, заголовок и описание до 3 строк по центру); footer: single | stacked | horizontal | none. width: sm | md | lg. На Compact — Sheet.
  *  Фокус заперт в окне, начальный — [data-autofocus] или первый контрол, после закрытия — на триггер; прокрутка страницы заблокирована; Escape и фон — только у верхнего слоя.
- *  dismissible (по умолчанию true) — false для необратимого шага: Escape и клик по фону не закрывают (крестик — отдельно, showClose). scrim=false — встроенный макет: без удержания фокуса. */
-function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, className }) {
+ *  dismissible (по умолчанию true) — false для необратимого шага: Escape и клик по фону не закрывают (крестик — отдельно, showClose). scrim=false — встроенный макет: без удержания фокуса.
+ *  label (08.12, E-490) — доступное имя окна без заголовка (header="empty"); без title и label — предупреждение разработки. */
+function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, label, className }) {
   const id = useId();
   const ref = React.useRef(null);
   // dismissible=false (E-111) — необратимый шаг: Escape и клик по затемнению не закрывают; крестик — по showClose отдельно
@@ -316,8 +457,11 @@ function Modal({ open = true, header = 'title', footer = 'single', title, descri
   const hero = header === 'illustration' && h('div', { className: 'emcd-modal__hero' },
     h('div', { className: 'emcd-modal__media' }, illustration),
     h('div', { className: 'emcd-modal__hero-text' }, h('h2', { className: 'emcd-modal__title', id }, title), description && h('p', { className: 'emcd-modal__desc' }, description)));
-  const labelled = !!head || !!hero;
-  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': labelled ? undefined : title, 'data-open': '', ref, tabIndex: -1 },
+  // 08.12 (E-490): у окна всегда есть имя — заголовок шапки, иначе label (или title); имени нет — предупреждение разработки
+  const labelled = (!!head || !!hero) && title != null && title !== '';
+  const name = labelled ? undefined : label ?? (typeof title === 'string' && title !== '' ? title : undefined);
+  if (open && !labelled && !name) devWarn('Modal.label', 'у окна нет доступного имени: задайте title (шапка) или label (header="empty").');
+  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': name, 'data-open': '', ref, tabIndex: -1 },
     h('div', { className: cx('emcd-modal__header', hero && 'emcd-modal__header--illustration') }, head, close),
     hero,
     divider && h('hr', { className: 'emcd-modal__divider' }),
@@ -338,6 +482,7 @@ const I = {
   eye: () => ICO(P('M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0', 'p'), C(3)),
   eyeOff: () => ICO(P('M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61M9.88 9.88a3 3 0 1 0 4.24 4.24M3 3l18 18')),
   info: () => ICO(C(), P('M12 11v5M12 8h.01', 'p')),
+  clock: () => ICO(C(), P('M12 7.5V12l3 2', 'p')),
   checkCircle: () => ICO(C(), P('M8.5 12.5l2.5 2.5 4.5-5', 'p')),
   alertTriangle: () => ICO(P('M10.3 4.2L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 10v4M12 17h.01')),
   alertCircle: () => ICO(C(), P('M12 8v4.5M12 16h.01', 'p')),
@@ -379,8 +524,13 @@ function Counter({ size = 's', tone = 'neutral', value, children, className, ...
 function Status({ size = 's', tone = 'success', label, children, showLabel = true, className, ...rest }) {
   pendingDefault('Status', arguments[0], 'size', 's', 'm');
   const text = label ?? children;
+  // 08.12 (E-489): без подписи имя — строка label или aria-label / aria-labelledby; имени нет — точка декоративна (aria-hidden) и предупреждение разработки
+  const named = typeof text === 'string' && text !== '' ? text : undefined;
+  const ext = rest['aria-label'] != null || rest['aria-labelledby'] != null;
+  const mute = !showLabel && !named && !ext;
+  if (mute) devWarn('Status.label', 'showLabel=false без строки label (или aria-label): у статуса нет доступного имени — точка скрыта от читалки.');
   return h('span', { className: cx('emcd-status', size === 'm' && 'emcd-status--m', tone !== 'success' && 'emcd-status--' + tone, className),
-    role: showLabel ? undefined : 'img', 'aria-label': showLabel ? undefined : (typeof text === 'string' ? text : undefined), ...rest },
+    role: showLabel || mute ? undefined : 'img', 'aria-label': showLabel ? undefined : named, 'aria-hidden': mute ? true : undefined, ...rest },
   h('span', { className: 'emcd-status__dot', 'aria-hidden': true }), showLabel && h('span', { className: 'emcd-status__label' }, text));
 }
 
@@ -428,14 +578,18 @@ function Skeleton({ shape = 'text', width, height, className, style, ...rest }) 
 }
 
 /** Progress — доля выполненного. percent 0–100 — ширина fill; value — текст справа («6 000 / 10 000 USDT»). Indeterminate — только Accent. */
-function Progress({ size = 's', tone = 'accent', mode = 'determinate', label, value, percent = 0, showLabel = true, className, ...rest }) {
+function Progress({ size = 's', tone = 'accent', mode = 'determinate', label, value, percent = 0, showLabel = true, className, ...restAll }) {
   pendingDefault('Progress', arguments[0], 'size', 's', 'm');
   const ind = mode === 'indeterminate';
   const pct = Math.max(0, Math.min(100, Number(percent) || 0));
+  // 08.12 (E-491): имя — на элементе с role=progressbar: aria-label / aria-labelledby уходят на дорожку, не на обёртку; без имени — предупреждение разработки
+  const { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, ...rest } = restAll;
+  const name = ariaLabel ?? (ariaLabelledby ? undefined : typeof label === 'string' && label !== '' ? label : undefined);
+  if (!name && !ariaLabelledby) devWarn('Progress.label', 'у индикатора нет доступного имени: задайте label строкой, aria-label или aria-labelledby.');
   return h('div', { className: cx('emcd-progress', size === 'm' && 'emcd-progress--m', !ind && tone !== 'accent' && 'emcd-progress--' + tone, ind && 'emcd-progress--indeterminate', className), ...rest },
     showLabel && (label != null || value != null) && h('div', { className: 'emcd-progress__row' },
       h('span', { className: 'emcd-progress__label' }, label), !ind && value != null && h('span', { className: 'emcd-progress__value' }, value)),
-    h('div', { className: 'emcd-progress__track', role: 'progressbar', 'aria-label': typeof label === 'string' ? label : undefined,
+    h('div', { className: 'emcd-progress__track', role: 'progressbar', 'aria-label': name, 'aria-labelledby': ariaLabelledby,
       'aria-valuemin': ind ? undefined : 0, 'aria-valuemax': ind ? undefined : 100, 'aria-valuenow': ind ? undefined : pct, 'aria-valuetext': !ind && typeof value === 'string' ? value : undefined },
     h('span', { className: 'emcd-progress__fill', style: ind ? undefined : { width: pct + '%' } })));
 }
@@ -443,17 +597,22 @@ function Progress({ size = 's', tone = 'accent', mode = 'determinate', label, va
 /** Status bar — полоса статусов парка (draft; 02.12 — 1:1 как в Мониторинге): подпись Label/MD, дорожка 16 из сегментов по статусам, легенда «Marker Bar M + подпись Label/SM + число Body/SM».
  *  segments: [{ tone: 'danger'|'warning'|'success'|'neutral', label, value, count }] — порядок Danger → Warning → Success → Neutral, ширина сегмента — доля count (минимум 8 px). */
 const STATUS_BAR_ORDER = ['danger', 'warning', 'success', 'neutral'];
-function StatusBar({ caption, showCaption = true, showLegend = true, segments = [], className, ...rest }) {
-  // 07.12 (E-158): пункт легенды есть у каждого статуса; статус с нулём — сегмента в дорожке нет, значение «—» (как Vue и контракт).
+// Давность данных (State=Stale): часы + «5 мин назад»; читалке — «Данные устарели, обновлено …». Один раз на источник данных (карточка, виджет, шапка блока).
+const dataAge = (text, k) => (text == null || text === '' ? null : h('span', { key: k, className: 'emcd-data-age' }, I.clock(), h('span', { className: 'emcd-sr-only' }, 'Данные устарели, обновлено '), h('span', { className: 'emcd-data-age__text' }, text)));
+function StatusBar({ caption, showCaption = true, showLegend = true, segments = [], state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+  // 08.12 (решение 1, E-499; E-158 пересмотрена): известный ноль — «0» (сегмента в дорожке нет), count не задан — «—» (нет данных).
+  // state: no-data — пустая дорожка и «Нет данных», без легенды; stale — дорожка приглушена, у подписи часы и давность (updated).
   const segs = segments.filter(Boolean).slice().sort((a, b) => STATUS_BAR_ORDER.indexOf(a.tone) - STATUS_BAR_ORDER.indexOf(b.tone));
-  const shown = (x) => x.value ?? (Number(x.count) > 0 ? x.count : '—');
+  const shown = (x) => x.value ?? (dataNum(x.count) == null ? DATA_DASH : x.count);
   const total = segs.reduce((a, x) => a + (Number(x.count) || 0), 0);
-  const summary = segs.map((x) => `${x.label} ${shown(x)}`).join(', ');
-  return h('div', { className: cx('emcd-status-bar', className), ...rest },
-    showCaption && caption != null && h('p', { className: 'emcd-status-bar__caption' }, caption),
+  const noData = state === 'no-data'; const stale = state === 'stale';
+  const summary = noData ? noDataText : segs.map((x) => `${x.label} ${shown(x)}`).join(', ') + (stale && updated ? `, устарело: ${updated}` : '');
+  return h('div', { className: cx('emcd-status-bar', noData && 'emcd-status-bar--no-data', stale && 'emcd-status-bar--stale', className), ...rest },
+    showCaption && caption != null && h('p', { className: 'emcd-status-bar__caption' }, stale && updated ? h('span', { className: 'emcd-status-bar__caption-text' }, caption) : caption, stale && dataAge(updated)),
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
-      segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), style: { flexGrow: total ? Number(x.count) / total : 1 } }))),
-    showLegend && h('ul', { className: 'emcd-status-bar__legend', 'aria-hidden': true },
+      !noData && segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), style: { flexGrow: total ? Number(x.count) / total : 1 } }))),
+    noData && h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText),
+    showLegend && !noData && h('ul', { className: 'emcd-status-bar__legend', 'aria-hidden': true },
       segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label', title: typeof x.label === 'string' ? x.label : undefined }, x.label), h('span', { className: 'emcd-status-bar__value' }, shown(x))))));
 }
 
@@ -593,10 +752,15 @@ function PageHeader({ size = 'large', content = 'title', level = 1, title, subti
 const DELTA_TONE = { success: 'success', danger: 'danger', neutral: 'neutral' };
 /** Stat card — один показатель. skeleton — полосы на месте подписи, числа и дельты (дельта — если delta), высота как у Default; тон в загрузке — neutral (решает родитель). tone: neutral | danger | warning | success (плитки статусной сводки); align: start | center (плитки статусов).
  *  delta + deltaValue («+4,2 %») + deltaTone: success рост · danger падение · neutral без изменений. link — Icon button XS с шевроном chevron-right, как в Figma (onLink): Danger — Secondary Danger, иначе Tertiary. */
-function StatCard({ tone = 'neutral', align = 'start', size = 'm', label, value, unit, info = true, infoText, delta = true, deltaValue, deltaTone = 'success', deltaCaption, showFooter = false, footer,
-  link = false, linkLabel = 'Открыть список', onLink, ambientLight = false, skeleton = false, className, ...rest }) {
+function StatCard({ tone: toneProp = 'neutral', align = 'start', size = 'm', label, value, unit, info = true, infoText, delta = true, deltaValue, deltaTone = 'success', deltaCaption, showFooter = false, footer,
+  link = false, linkLabel = 'Открыть список', onLink, ambientLight = false, skeleton: skeletonProp = false, state = 'default', updated, noDataText = 'Нет данных', errorText = 'Ошибка загрузки', retryLabel = 'Повторить', onRetry, className, ...rest }) {
+  // 08.12 (GOAL-7 Q2): state — default | skeleton | no-data | stale | error. Тон — только у подтверждённого значения: в no-data / stale / error плитка Neutral.
+  let tone = toneProp;
+  const skeleton = skeletonProp || state === 'skeleton';
+  const st = skeleton ? 'skeleton' : ['no-data', 'stale', 'error'].includes(state) ? state : 'default';
+  if (st !== 'default' && st !== 'skeleton') tone = 'neutral';
   if (arguments[0] && arguments[0].info === undefined && infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
-  const cls = cx('emcd-stat', tone !== 'neutral' && 'emcd-stat--' + tone, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', ambientLight && 'emcd-stat--ambient', skeleton && 'emcd-stat--skeleton', className);
+  const cls = cx('emcd-stat', tone !== 'neutral' && 'emcd-stat--' + tone, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', ambientLight && 'emcd-stat--ambient', skeleton && 'emcd-stat--skeleton', st !== 'default' && st !== 'skeleton' && 'emcd-stat--' + st, className);
   if (skeleton) {
     const bones = size === 's' ? [72, 100, 16, 56] : [100, 140, 20, 80]; // 07.12 E-150: полосы как в Figma (S 72 · 100 · 56, M 100 · 140 · 80)
     return h('div', { className: cls, 'aria-busy': true, ...rest },
@@ -609,9 +773,15 @@ function StatCard({ tone = 'neutral', align = 'start', size = 'm', label, value,
   return h('div', { className: cls, ...rest },
     h('div', { className: 'emcd-stat__label-row' }, h('span', { className: 'emcd-stat__label' }, label),
       info && infoText && h(Tooltip, { text: infoText }, h('button', { type: 'button', className: 'emcd-stat__info', 'aria-label': 'Что это' }, I.info()))),
-    h('div', { className: 'emcd-stat__value-row' }, h('span', { className: 'emcd-stat__value' }, value), unit != null && h('span', { className: 'emcd-stat__unit' }, unit)),
-    delta && deltaValue != null && h('div', { className: 'emcd-stat__delta-row' },
-      h(Badge, { size: 's', tone: DELTA_TONE[deltaTone] || 'neutral', label: deltaValue }), deltaCaption != null && h('span', { className: 'emcd-stat__caption' }, deltaCaption)),
+    // ноль — «0» с единицей (значение); нет данных — «—» + «Нет данных», без дельты, единица остаётся; устарело — значение text/secondary + часы и давность;
+    // ошибка — текст на месте значения и «Повторить» на месте дельты (высота плитки не прыгает)
+    st === 'error' ? h('div', { className: 'emcd-stat__value-row', role: 'status' }, h('span', { className: 'emcd-stat__error' }, errorText))
+      : h('div', { className: 'emcd-stat__value-row' }, h('span', { className: 'emcd-stat__value' }, st === 'no-data' ? DATA_DASH : value), unit != null && h('span', { className: 'emcd-stat__unit' }, unit)),
+    st === 'no-data' ? h('div', { className: 'emcd-stat__delta-row' }, h('span', { className: 'emcd-stat__caption' }, noDataText))
+      : st === 'stale' ? (updated != null && h('div', { className: 'emcd-stat__delta-row' }, dataAge(updated)))
+        : st === 'error' ? (onRetry && h('div', { className: 'emcd-stat__delta-row' }, h(Button, { type: 'link', size: 's', label: retryLabel, onClick: onRetry })))
+          : delta && deltaValue != null && h('div', { className: 'emcd-stat__delta-row' },
+            h(Badge, { size: 's', tone: DELTA_TONE[deltaTone] || 'neutral', label: deltaValue }), deltaCaption != null && h('span', { className: 'emcd-stat__caption' }, deltaCaption)),
     showFooter && footer != null && h('div', { className: 'emcd-stat__footer' }, footer),
     link && h(IconButton, { type: tone === 'danger' ? 'secondary' : 'tertiary', tone: tone === 'danger' ? 'danger' : 'default', size: 'xs', label: linkLabel, className: 'emcd-stat__link', icon: h(Icon, { name: 'chevron-right' }), onClick: onLink }));
 }
@@ -625,18 +795,23 @@ function Tooltip({ placement = 'top', tone = 'neutral', arrow = 'center', text, 
   const [hidden, setHidden] = React.useState(false);
   const bubble = h('span', { role: 'tooltip', id, className: cx('emcd-tooltip', 'emcd-tooltip--' + placement, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && 'emcd-tooltip--arrow-' + arrow, className), ...rest }, h('span', { className: 'emcd-tooltip__text' }, text), TIP_ARROW);
   if (children == null) return bubble;
-  const trigger = React.isValidElement(children) ? React.cloneElement(children, { 'aria-describedby': id }) : children;
+  // 08.12 (E-492): прежний aria-describedby триггера сохраняется, id подсказки добавляется; open=false — подсказки в DOM нет, ссылки на неё тоже
+  const own = React.isValidElement(children) ? children.props['aria-describedby'] : undefined;
+  const trigger = React.isValidElement(children) ? React.cloneElement(children, { 'aria-describedby': open === false ? own : [own, id].filter(Boolean).join(' ') }) : children;
   return h('span', { className: 'emcd-tooltip-anchor', 'data-open': open ? '' : undefined, 'data-hidden': hidden ? '' : undefined,
     onKeyDown: (e) => { if (e.key === 'Escape') setHidden(true); }, onMouseLeave: () => setHidden(false), onBlur: () => setHidden(false) }, trigger, open === false ? null : bubble);
 }
 
 const TOAST_GLYPH = { info: 'M12 11v5M12 7.8h.01', success: 'M8 12.3l2.8 2.8 5.2-5.6', warning: 'M12 7.5v5M12 16.2h.01', danger: 'M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6' };
-/** Toast — отклик на действие, исчезает сам (duration, мс). Card — Web; Informer — App сверху; Snack — App снизу (22.11, бывший Snack). Без onClose крестик скрывает сам Toast. */
+/** Toast — отклик на действие, исчезает сам (duration, мс; без него — 5 с, с действием — 8 с; Danger — не закрывается сам; 0 — не закрывать; пауза — наведение и фокус). Card — Web; Informer — App сверху; Snack — App снизу (22.11, бывший Snack). Без onClose крестик скрывает сам Toast. */
 function Toast({ layout = 'card', tone = 'info', title, showTitle = true, description, showDescription = true, actions = false, actionLabel = 'Открыть', onAction,
   close = true, onClose, closeLabel = 'Закрыть уведомление', icon = true, timer = false, duration, safeArea = true, open, className, children, ...rest }) {
   const [shown, setShown] = React.useState(true);
   const visible = open ?? shown;
-  const left = React.useRef(duration);
+  // 08.12 (E-487, решение 6): без duration — 5 с, с действием — 8 с; Danger сам не закрывается (явный duration разрешён); duration=0 — не закрывать. Пауза — наведение и фокус внутри
+  const auto = duration !== undefined ? Number(duration) || 0 : tone === 'danger' ? 0 : actions ? 8000 : 5000;
+  if (tone === 'danger' && auto > 0) devWarn('Toast.duration', 'tone="danger" с duration: ошибка исчезнет сама — по контракту Danger закрывает пользователь.');
+  const left = React.useRef(auto);
   const started = React.useRef(0);
   const tm = React.useRef(null);
   const closeRef = React.useRef(onClose);
@@ -644,12 +819,13 @@ function Toast({ layout = 'card', tone = 'info', title, showTitle = true, descri
   const hide = React.useCallback(() => { setShown(false); if (closeRef.current) closeRef.current(); }, []);
   const start = React.useCallback(() => { if (!left.current) return; started.current = Date.now(); clearTimeout(tm.current); tm.current = setTimeout(hide, left.current); }, [hide]);
   const pause = () => { if (!tm.current) return; clearTimeout(tm.current); tm.current = null; left.current = Math.max(0, left.current - (Date.now() - started.current)); };
-  React.useEffect(() => { left.current = duration; if (visible && duration) start(); return () => clearTimeout(tm.current); }, [visible, duration, start]);
+  React.useEffect(() => { left.current = auto; if (visible && auto) start(); return () => clearTimeout(tm.current); }, [visible, auto, start]);
+  const hold = auto ? { onMouseEnter: pause, onMouseLeave: start, onFocus: pause, onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) start(); } } : null;
   if (!visible) return null;
   if (layout === 'snack') { // 22.11: Snack слит в Toast — тёмная плашка App у нижнего края, одна строка, линейная иконка, действие без крестика
     const ico = { info: I.info, neutral: I.info, success: I.checkCircle, warning: I.alertTriangle, danger: I.alertCircle }[tone] || I.info;
     return h('div', { role: tone === 'danger' ? 'alert' : 'status', 'aria-live': tone === 'danger' ? 'assertive' : 'polite',
-      className: cx('emcd-toast', 'emcd-toast--snack', tone !== 'info' && 'emcd-toast--' + tone, className), onMouseEnter: duration ? pause : undefined, onMouseLeave: duration ? start : undefined, ...rest },
+      className: cx('emcd-toast', 'emcd-toast--snack', tone !== 'info' && 'emcd-toast--' + tone, className), ...hold, ...rest },
     icon && h('span', { className: 'emcd-toast__snack-icon', 'aria-hidden': true }, ico()),
     h('p', { className: 'emcd-toast__title' }, title), children,
     actions && (actions === true ? h(Button, { type: 'link', size: 'm', label: actionLabel, onClick: onAction, className: 'emcd-toast__snack-action' }) : actions));
@@ -658,7 +834,7 @@ function Toast({ layout = 'card', tone = 'info', title, showTitle = true, descri
   const btns = actions === true ? h(Button, { type: 'secondary', size: 's', label: actionLabel, onClick: onAction }) : actions || null;
   return h('div', { role: tone === 'danger' ? 'alert' : 'status', 'aria-live': tone === 'danger' ? 'assertive' : 'polite',
     className: cx('emcd-toast', !card && 'emcd-toast--informer', tone !== 'info' && 'emcd-toast--' + tone, !card && safeArea && 'emcd-toast--safe-area', className),
-    style: timer && duration ? { '--emcd-toast-duration': duration + 'ms' } : undefined, onMouseEnter: duration ? pause : undefined, onMouseLeave: duration ? start : undefined, ...rest },
+    style: timer && auto ? { '--emcd-toast-duration': auto + 'ms' } : undefined, ...hold, ...rest },
   card && icon && tone !== 'neutral' && h('span', { className: 'emcd-toast__icon' },
     h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, h('circle', { cx: 12, cy: 12, r: 12 }), h('path', { d: TOAST_GLYPH[tone] }))),
   h('div', { className: 'emcd-toast__content' },
@@ -1120,10 +1296,16 @@ function NavItem({ label, children, icon: ic = 'dots-grid', href, selected = fal
 /** Key-value row — «название — значение» в сводке (dt + dd; ряд строк оборачивать в <dl class="emcd-kv-list">). label — название (Key в Figma: `key` занят в React и Vue).
  *  emphasis: default | total (итог: одна, последней, линия сверху, Medium) | muted (второстепенная); leader — точечная линия от названия к значению.
  *  skeleton — загрузка: название остаётся, значение — плашка высотой строки. */
-function KeyValueRow({ emphasis = 'default', leader = false, label, value, children, skeleton = false, className, ...rest }) {
-  return h('div', { className: cx('emcd-kv', emphasis !== 'default' && 'emcd-kv--' + emphasis, leader && 'emcd-kv--leader', skeleton && 'emcd-kv--skeleton', className), 'aria-busy': skeleton || undefined, ...rest },
+function KeyValueRow({ emphasis = 'default', leader = false, label, value, children, skeleton: skeletonProp = false, state = 'default', noDataText = 'Нет данных', staleLabel = 'Данные устарели', className, ...rest }) {
+  // 08.12 (GOAL-7 Q2): state — default | skeleton | no-data («—» text/tertiary; ноль — «0», это значение) | stale (значение text/secondary, часы перед ним; давность — один раз в шапке блока)
+  const skeleton = skeletonProp || state === 'skeleton';
+  const st = skeleton ? 'skeleton' : state === 'no-data' || state === 'stale' ? state : 'default';
+  const body = skeleton ? h('span', { className: 'emcd-kv__bone', 'aria-hidden': true })
+    : st === 'no-data' ? [h('span', { key: 'd', 'aria-hidden': true }, DATA_DASH), h('span', { key: 's', className: 'emcd-sr-only' }, noDataText)]
+      : st === 'stale' ? [h('span', { key: 'i', className: 'emcd-kv__stale', role: 'img', 'aria-label': staleLabel }, I.clock()), h('span', { key: 'v' }, value ?? children)] : value ?? children;
+  return h('div', { className: cx('emcd-kv', emphasis !== 'default' && 'emcd-kv--' + emphasis, leader && 'emcd-kv--leader', skeleton && 'emcd-kv--skeleton', (st === 'no-data' || st === 'stale') && 'emcd-kv--' + st, className), 'aria-busy': skeleton || undefined, ...rest },
     h('dt', { className: 'emcd-kv__key' }, h('span', { className: 'emcd-kv__key-text' }, label)),
-    h('dd', { className: 'emcd-kv__value' }, skeleton ? h('span', { className: 'emcd-kv__bone', 'aria-hidden': true }) : value ?? children));
+    h('dd', { className: 'emcd-kv__value' }, body));
 }
 
 /** Search — поле поиска (лупа, текст, крестик «Очистить», когда введено). size: s 32 · m 40. text / placeholder — подсказка. Esc очищает.
@@ -1310,10 +1492,11 @@ const presetRange = (p, t) => (p.range ? normRange(p.range(t)) : p.days ? { from
 /** Date range panel — панель выбора периода (months: 1 — Compact и узкие места, 2 — два месяца рядом, Web; showToday — «Сегодня» Tertiary S слева в футере, onToday): слева пресеты (Menu item, выбранный с галочкой; presets=false — без них, мобильный в Sheet), справа Calendar Mode=Range, внизу «Сбросить» и «Применить».
  *  value / defaultValue / onChange({ from, to }) — период в календаре (черновик); preset / defaultPreset / onPresetChange — выбранный пресет; presetItems — [{ value, label, days | months | range(today) }].
  *  onApply({ from, to }) — «Применить» (Web — только по кнопке; applyOnSelect — сразу по второй дате, по умолчанию при presets=false); onReset — «Сбросить» (showReset); onClose — Esc.
- *  role=dialog «Период»; пресеты — listbox (↑ / ↓); календарь — grid. today / min / max / isDateDisabled / locale — как у Calendar. RTL: пресеты справа, кнопки меняются местами. */
+ *  role=dialog «Период»; пресеты — listbox (↑ / ↓); календарь — grid. today / min / max / isDateDisabled / locale — как у Calendar.
+ *  Пределы (08.12, E-486): min / max / maxDays (длина периода, дней) — пресет за пределом недоступен, «Свой период» доступен всегда; state: default | invalid — причина строкой hint (text/danger), «Применить» выключена. RTL: пресеты справа, кнопки меняются местами. */
 function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, preset, defaultPreset, onPresetChange, value, defaultValue, onChange, onApply, onReset, onClose, showReset = true,
   months = 1, showToday = true, todayLabel = 'Сегодня', onToday,
-  applyOnSelect, resetLabel = 'Сбросить', applyLabel = 'Применить', label = 'Период', presetsLabel = 'Быстрый выбор', today, min, max, isDateDisabled, locale = 'ru', weekStart, className, ...rest }) {
+  applyOnSelect, resetLabel = 'Сбросить', applyLabel = 'Применить', label = 'Период', presetsLabel = 'Быстрый выбор', today, min, max, maxDays, state = 'default', hint, isDateDisabled, locale = 'ru', weekStart, className, ...rest }) {
   const id = useId();
   const t = toISO(today ?? new Date());
   const [raw, setRange] = useControllable(value, defaultValue ?? { from: null, to: null }, onChange);
@@ -1324,28 +1507,37 @@ function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, preset, de
   const viewFor = (d) => monthStart(two ? addMonths(d, -1) : d); // Months=2: месяц даты — справа
   const [view, setView] = React.useState(() => viewFor(r.to || r.from || t));
   const instant = applyOnSelect ?? !presets;
-  const choose = (p) => { setPre(p.value); const pr = presetRange(p, t); if (pr) { setRange(pr); setView(viewFor(pr.to)); } };
+  // 08.12 (E-486, GOAL-7 Q2): пределы min / max / maxDays действуют и на пресеты, и на «Применить». Пресет за пределом — недоступен (aria-disabled), «Свой период» доступен всегда;
+  // период вне пределов (state="invalid" или сам по проверке) — причина строкой hint, «Применить» выключена, onApply с такими датами не вызывается.
+  const lim = { min: toISO(min), max: toISO(max), maxDays };
+  const presetOff = (p) => { const pr = presetRange(p, t); return !!pr && !dateRangeCheck(pr, lim).ok; };
+  const choose = (p) => { if (presetOff(p)) return; setPre(p.value); const pr = presetRange(p, t); if (pr) { setRange(pr); setView(viewFor(pr.to)); } };
+  const chk = dateRangeCheck(r, lim);
+  const invalid = state === 'invalid' || (!!(r.from && r.to) && !chk.ok);
+  const hintText = hint ?? (r.from && r.to && !chk.ok ? dateRangeMessage(chk.code, { ...lim, format: (s) => shortDate(s, locale) }) : null);
   const listKeys = (e) => {
     const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
     if (!d) return;
-    e.preventDefault(); const i = presetItems.findIndex((p) => p.value === pre);
-    choose(presetItems[i < 0 ? (d > 0 ? 0 : presetItems.length - 1) : (i + d + presetItems.length) % presetItems.length]);
+    e.preventDefault(); const n = presetItems.length; let i = presetItems.findIndex((p) => p.value === pre); i = i < 0 ? (d > 0 ? -1 : n) : i;
+    for (let s = 0; s < n; s++) { i = (i + d + n) % n; if (!presetOff(presetItems[i])) { choose(presetItems[i]); break; } } // недоступные пресеты пропускаются
   };
-  const done = !!(r.from && r.to);
-  return h('div', { role: 'dialog', 'aria-label': label, className: cx('emcd-date-panel', !presets && 'emcd-date-panel--compact', className),
+  const done = !!(r.from && r.to) && !invalid;
+  return h('div', { role: 'dialog', 'aria-label': label, 'aria-describedby': hintText ? `${id}-hint` : undefined, className: cx('emcd-date-panel', !presets && 'emcd-date-panel--compact', invalid && 'emcd-date-panel--invalid', className),
     onKeyDown: (e) => { if (e.key === 'Escape' && onClose) { e.stopPropagation(); onClose(e); } }, ...rest },
   presets && h(MenuCtx.Provider, { value: { size: 'm', role: 'listbox' } },
     h('div', { role: 'listbox', 'aria-label': presetsLabel, tabIndex: 0, className: 'emcd-date-panel__presets', 'aria-activedescendant': pre != null ? `${id}-p-${pre}` : undefined, onKeyDown: listKeys },
-      presetItems.map((p) => h(MenuItem, { key: p.value, id: `${id}-p-${p.value}`, label: p.label, title: typeof p.label === 'string' ? p.label : undefined, selected: p.value === pre, onClick: () => choose(p) })))),
+      presetItems.map((p) => h(MenuItem, { key: p.value, id: `${id}-p-${p.value}`, label: p.label, title: typeof p.label === 'string' ? p.label : undefined, selected: p.value === pre, disabled: presetOff(p), onClick: () => choose(p) })))),
   h('div', { className: 'emcd-date-panel__column' },
-    h(Calendar, { mode: 'range', plain: true, months, value: r, onChange: (x) => { setRange(x); setPre(match(x)); if (instant && onApply) onApply(x); }, month: view, onMonthChange: setView,
+    h(Calendar, { mode: 'range', plain: true, months, value: r, onChange: (x) => { setRange(x); setPre(match(x)); if (instant && onApply && dateRangeCheck(x, lim).ok) onApply(x); }, month: view, onMonthChange: setView,
       today: t, min, max, isDateDisabled, locale, weekStart }),
+    hintText && h('p', { id: `${id}-hint`, className: cx('emcd-date-panel__hint', invalid && 'emcd-date-panel__hint--invalid'), role: invalid ? 'alert' : undefined },
+      h('span', { className: 'emcd-date-panel__hint-icon', 'aria-hidden': true }, invalid ? I.alertCircle() : I.info()), h('span', { className: 'emcd-date-panel__hint-text' }, hintText)),
     h('div', { className: 'emcd-date-panel__footer' },
       // «Сегодня» (01.12, legacy): Tertiary S слева — показать текущий месяц (выбор не меняет)
       showToday && h(Button, { type: 'tertiary', size: 's', label: todayLabel, className: 'emcd-date-panel__today', onClick: (e) => { setView(viewFor(t)); if (onToday) onToday(e); } }),
       showReset && h(Button, { type: 'link', size: 's', label: resetLabel, className: 'emcd-date-panel__reset', disabled: !r.from && !r.to,
         onClick: () => { setRange({ from: null, to: null }); setPre(undefined); if (onReset) onReset(); } }),
-      h(Button, { type: 'primary', size: 's', label: applyLabel, disabled: !done, onClick: () => { if (onApply) onApply(r); } }))));
+      h(Button, { type: 'primary', size: 's', label: applyLabel, disabled: !done, onClick: () => { if (done && onApply) onApply(r); } }))));
 }
 
 /** Date range field — поле периода на базе Input (size: Figma / legacy DateRange.Field — l 56; без size — m, NM-21; подпись на рамке): «ДД.ММ.ГГ → ДД.ММ.ГГ» + иконка календаря. state: default | error | disabled | readonly | loading | skeleton (в disabled, readonly, loading, skeleton панель не открывается — 07.12, E-147); hint — ограничение периода до выбора, error — после.
@@ -1362,6 +1554,10 @@ function DateRangeField({ label = 'Период', from, to, placeholder = 'ДД.
   const fmt = (s) => (s ? (formatDate ? formatDate(s) : shortDate(s, locale)) : null);
   const f = from ?? (builtIn ? fmt(r.from) : null); const tt = to ?? (builtIn ? fmt(r.to) : null);
   const val = f || tt ? `${f || '…'} → ${tt || '…'}` : '';
+  // 08.12 (GOAL-7 Q2): начало ≤ конец — период с началом позже конца (ввод, вставка, значение продукта) — ошибка поля, а не молчаливая перестановка
+  const inverted = !!(r.from && r.to && r.from > r.to);
+  const err = error ?? (inverted ? dateRangeMessage('inverted') : undefined);
+  const fieldState = inverted && state === 'default' ? 'error' : state;
   const off = ['disabled', 'skeleton', 'readonly', 'loading'].includes(state); // 07.12 E-147: Read-only и Loading тоже не открывают панель
   const root = React.useRef(null); const input = React.useRef(null); const pop = React.useRef(null);
   const shown = builtIn && isOpen && !off;
@@ -1382,7 +1578,7 @@ function DateRangeField({ label = 'Период', from, to, placeholder = 'ДД.
   }, [shown]);
   const panelProps = panel === true ? {} : panel || {};
   return h('div', { ref: root, role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, className: cx('emcd-date-range', shown && 'emcd-date-range--open', className) },
-    h(Input, { ref: input, label, labelPosition, state, hint, error, value: val, placeholder, readOnly: true, 'aria-haspopup': 'dialog',
+    h(Input, { ref: input, label, labelPosition, state: fieldState, hint, error: err, value: val, placeholder, readOnly: true, 'aria-haspopup': 'dialog',
       'aria-expanded': builtIn ? shown : undefined, 'aria-controls': shown ? id : undefined,
       onClick: off ? undefined : trigger,
       onKeyDown: (e) => {
@@ -1436,20 +1632,25 @@ function LegendItem({ label, children, value, showValue = false, selected = fals
 /** Chart metric — показатель над графиком: подпись (text-tertiary) + крупное значение (heading-lg, display) + единица. tone: default | danger | warning | success — смысл значения.
  *  icon — true (lightning), имя иконки DS или узел: иконка слева от значения цвета тона. role=group с aria-label «Подпись: значение единица».
  *  skeleton — загрузка: подпись остаётся, строка значения — плашка той же высоты; тон не применяется. */
-function ChartMetric({ tone = 'default', label, value, unit, showUnit = true, icon: ic = false, skeleton = false, className, ...rest }) {
-  if (skeleton) {
+function ChartMetric({ tone = 'default', label, value, unit, showUnit = true, icon: ic = false, skeleton = false, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+  if (skeleton || state === 'skeleton') {
     return h('div', { role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, 'aria-busy': true, className: cx('emcd-chart-metric', 'emcd-chart-metric--skeleton', className), ...rest },
       h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label),
       h('span', { className: 'emcd-chart-metric__value-row', 'aria-hidden': true }, h('span', { className: 'emcd-chart-metric__bone' })));
   }
-  const iconNode = ic === true ? h(Icon, { name: 'lightning' }) : icon(ic || null);
-  const aria = typeof label === 'string' && value != null && typeof value !== 'object' ? `${label}: ${value}${showUnit && unit ? ' ' + unit : ''}` : undefined;
-  return h('div', { role: 'group', 'aria-label': aria, className: cx('emcd-chart-metric', tone !== 'default' && 'emcd-chart-metric--' + tone, className), ...rest },
+  // 08.12 (GOAL-7 Q2): no-data — «—» text/tertiary (единица остаётся), тон и иконка не применяются; stale — значение text/secondary, рядом часы и давность (updated), тон не применяется
+  const noData = state === 'no-data'; const stale = state === 'stale';
+  const iconNode = noData ? null : ic === true ? h(Icon, { name: 'lightning' }) : icon(ic || null);
+  const unitText = showUnit && unit ? ' ' + unit : '';
+  const aria = typeof label !== 'string' ? undefined : noData ? `${label}: ${String(noDataText).toLowerCase()}`
+    : value != null && typeof value !== 'object' ? `${label}: ${value}${unitText}${stale ? ', данные устарели' + (updated ? ', обновлено ' + updated : '') : ''}` : undefined;
+  return h('div', { role: 'group', 'aria-label': aria, className: cx('emcd-chart-metric', !noData && !stale && tone !== 'default' && 'emcd-chart-metric--' + tone, noData && 'emcd-chart-metric--no-data', stale && 'emcd-chart-metric--stale', className), ...rest },
     h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label),
     h('span', { className: 'emcd-chart-metric__value-row', 'aria-hidden': aria ? true : undefined },
       iconNode && h('span', { className: 'emcd-chart-metric__icon' }, iconNode),
-      h('span', { className: 'emcd-chart-metric__value' }, value),
-      showUnit && unit != null && h('span', { className: 'emcd-chart-metric__unit' }, unit)));
+      h('span', { className: 'emcd-chart-metric__value' }, noData ? DATA_DASH : value),
+      showUnit && unit != null && h('span', { className: 'emcd-chart-metric__unit' }, unit),
+      stale && dataAge(updated)));
 }
 
 const SORT_NEXT = { none: 'descending', descending: 'ascending', ascending: 'descending' };
@@ -1480,20 +1681,25 @@ function TableHeaderCell({ align = 'start', sort, defaultSort = 'none', onSort, 
 
 /** Table cell — ячейка (`td`). align: start | end (числа, суммы, действия). Содержимое — children (атом DS: Coin, Amount, Status, Icon button…) или primary + secondary (две строки текста).
  *  skeleton — одна полоса; disabled — текст text-disabled (атомы гасить их disabled). */
-function TableCell({ align = 'start', primary, secondary, children, content, skeleton = false, disabled = false, className, ...rest }) {
+function TableCell({ align = 'start', primary, secondary, children, content, skeleton: skeletonProp = false, disabled: disabledProp = false, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+  // 08.12 (GOAL-7 Q2): state — default | skeleton | disabled | no-data («—»; пустая ячейка без «—» запрещена) | stale (значение text/secondary, вторая строка — часы и давность)
+  const skeleton = skeletonProp || state === 'skeleton'; const disabled = disabledProp || state === 'disabled';
+  const noData = !skeleton && state === 'no-data'; const stale = !skeleton && state === 'stale';
   const slot = children ?? content;
   const body = skeleton ? h('span', { className: 'emcd-td__bone', 'aria-hidden': true })
-    : slot != null ? slot
-      : [h('span', { key: 'p', className: 'emcd-td__primary', title: typeof primary === 'string' ? primary : undefined }, primary),
-        secondary != null && h('span', { key: 's', className: 'emcd-td__secondary', title: typeof secondary === 'string' ? secondary : undefined }, secondary)];
-  return h('td', { className: cx('emcd-td', align === 'end' && 'emcd-td--end', skeleton && 'emcd-td--skeleton', disabled && 'emcd-td--disabled', className), 'aria-busy': skeleton || undefined, ...rest },
+    : noData ? [h('span', { key: 'p', className: 'emcd-td__primary', 'aria-hidden': true }, DATA_DASH), h('span', { key: 's', className: 'emcd-sr-only' }, noDataText)]
+      : slot != null ? (stale ? h(React.Fragment, null, slot, dataAge(updated)) : slot)
+        : [h('span', { key: 'p', className: 'emcd-td__primary', title: typeof primary === 'string' ? primary : undefined }, primary),
+          stale ? dataAge(updated, 'age') : secondary != null && h('span', { key: 's', className: 'emcd-td__secondary', title: typeof secondary === 'string' ? secondary : undefined }, secondary)];
+  return h('td', { className: cx('emcd-td', align === 'end' && 'emcd-td--end', skeleton && 'emcd-td--skeleton', disabled && 'emcd-td--disabled', noData && 'emcd-td--no-data', stale && 'emcd-td--stale', className), 'aria-busy': skeleton || undefined, ...rest },
     h('div', { className: 'emcd-td__content' }, body));
 }
 
 /** Table row — строка (`tr`) из Table cell. density: compact 48 | regular 64 (одна на таблицу). selected — accent-subtle. onClick — строка открывает детали: Hover / Pressed, Tab + Enter. */
 function TableRow({ density = 'compact', selected = false, onClick, children, className, ...rest }) {
+  // 08.12 (E-493): вложенное действие — своя зона: клик и Enter на интерактивном внутри строки строку не открывают (nestedAction, блок @data-core)
   return h('tr', { className: cx('emcd-tr', density === 'regular' && 'emcd-tr--regular', selected && 'emcd-tr--selected', onClick && 'emcd-tr--interactive', className),
-    'data-selected': selected ? '' : undefined, tabIndex: onClick ? 0 : undefined, onClick,
+    'data-selected': selected ? '' : undefined, tabIndex: onClick ? 0 : undefined, onClick: onClick ? (e) => { if (!nestedAction(e.target, e.currentTarget)) onClick(e); } : undefined,
     onKeyDown: onClick ? (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onClick(e); } : undefined, ...rest }, children);
 }
 
@@ -1613,14 +1819,124 @@ function SidebarPanel({ collapsed = false, onCollapsedChange, collapseLabel = '�
 }
 
 // Геометрия графика: шкала «круглых» делений 0…max (по умолчанию 4 интервала) и подписи с нужным числом знаков
-function chartScale(max, ticks = 4, fixed) {
-  if (fixed && fixed.length) { const m = Math.max(...fixed); return { max: m || 1, ticks: fixed, digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
-  const raw = (Number(max) > 0 ? Number(max) : 1) / ticks; // нет данных — шкала 0…1
+// @chart-core:begin
+// Геометрия Chart plot — один текст на React и Vue (packages/vue/src/chart.js; tests/code/dom.mjs сверяет блоки). 08.12 (GOAL-7 Q2, E-484):
+// шкала со знаком (линия нуля, столбцы и области — от нуля), пропуск (null / '' / NaN / ±Infinity) — не ноль: линия рвётся с точками на концах, под пропуском полоса,
+// ноль — столбец 2 px, минус — «−» U+2212; Empty — только когда нет ни одной конечной точки. См. docs/LESSONS.md#l-116
+const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
+const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
+const chartMinus = (t) => String(t).replace(/^-/, '−');
+function chartScale(max, ticks = 4, fixed, min = 0) {
+  if (fixed && fixed.length) { const m = Math.max(...fixed); const lo = Math.min(0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
+  const hi = Number(max) > 0 ? Number(max) : 0; const lo = Number(min) < 0 ? Number(min) : 0;
+  const raw = (hi - lo > 0 ? hi - lo : 1) / ticks; // нет данных — шкала 0…1
   const p = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= raw - 1e-12) || 10 * p;
-  const digits = step >= 1 ? 0 : (String(+step.toFixed(6)).split('.')[1] || '').length;
-  return { max: step * ticks, ticks: Array.from({ length: ticks + 1 }, (_, i) => +(i * step).toFixed(6)), digits };
+  const digitsOf = (step) => (step >= 1 && Number.isInteger(+step.toFixed(6)) ? 0 : (String(+step.toFixed(6)).split('.')[1] || '').length);
+  if (!lo) {
+    const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= raw - 1e-12) || 10 * p;
+    return { min: 0, max: step * ticks, ticks: Array.from({ length: ticks + 1 }, (_, i) => +(i * step).toFixed(6)), digits: digitsOf(step) }; // шаг 2.5 — один знак («2.5», не «3»)
+  }
+  // со знаком: шаг — «круглый», делений вверх и вниз вместе не больше ticks; ноль — всегда деление
+  let step = 100 * p; let up = 0; let down = 0;
+  for (const s of [1, 2, 2.5, 5, 10, 20, 25, 50, 100].map((k) => k * p)) { up = Math.ceil(hi / s - 1e-9); down = Math.ceil(-lo / s - 1e-9); if (up + down <= ticks) { step = s; break; } }
+  up = Math.ceil(hi / step - 1e-9); down = Math.ceil(-lo / step - 1e-9);
+  return { min: +(-down * step).toFixed(6), max: +(up * step).toFixed(6), ticks: Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * step).toFixed(6)), digits: digitsOf(step) };
 }
+// → { W, H, n, L, R, grid: [y], zero: y | null, gaps: [{ key, x, width }], marks: [{ tag, key, cls, attrs }], xl: [{ key, left, text }], left: [{ t, top, text }], right: [...], skeleton, empty, error, hoverAt(k) }
+function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', dates, times, valueFormat, noDataText = 'Нет данных' }) {
+  const W = 1000; const H = Number(height) || 200;
+  const kinds = CHART_KIND[type] || CHART_KIND.bars;
+  const n = Math.max(1, ...series.map((s) => (s.data || []).length), labels.length);
+  const slot = W / n;
+  const dual = type === 'line-bars' || type === 'dual-area';
+  const stacked = type === 'stacked-bars';
+  const kindOf = (i) => (stacked ? 'stack' : kinds[Math.min(i, kinds.length - 1)]);
+  const axisOf = (i) => (dual && i === 1 ? 'right' : 'left');
+  const colorOf = (i) => (dual && i === 1 ? 4 : i + 1);
+  const nums = series.map((s) => (s.data || []).map(chartNum));
+  const sums = (sign) => Array.from({ length: n }, (_, k) => nums.reduce((a, d) => a + (d[k] != null && d[k] * sign > 0 ? d[k] : 0), 0));
+  const ofAxis = (axis) => nums.filter((_, i) => axisOf(i) === axis).flat().filter((v) => v != null);
+  const maxOf = (axis) => Math.max(0, ...(stacked ? sums(1) : ofAxis(axis)));
+  const minOf = (axis) => Math.min(0, ...(stacked ? sums(-1) : ofAxis(axis)));
+  const L = chartScale(maxOf('left'), 4, yLeft && yLeft.ticks, minOf('left'));
+  const R = dual ? chartScale(maxOf('right'), 4, yRight && yRight.ticks, minOf('right')) : null;
+  const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(v.toFixed(sc.digits)));
+  const y = (v, sc) => Math.min(H, Math.max(0, ((sc.max - v) / (sc.max - sc.min)) * H));
+  const x = (k) => (k + 0.5) * slot;
+  const skeleton = state === 'skeleton';
+  const error = state === 'error';
+  const empty = !error && (state === 'empty' || (!skeleton && !nums.some((d) => d.some((v) => v != null))));
+  const barKind = kinds[0] === 'bar' || kinds[0] === 'stack';
+  const bars = series.map((s, i) => i).filter((i) => kindOf(i) === 'bar');
+  const marks = [];
+  const gapAt = new Set();
+  // Skeleton: столбцы — «пила», линии и области — силуэт; составные — по базовому (Line + Bars как Line, 19.11), колонки осей и строка X сохраняют место
+  if (skeleton) {
+    if (barKind) { const m = n > 1 ? Math.min(n, 24) : 12; const w = W / m; for (let k = 0; k < m; k++) { const v = 0.35 + 0.25 * ((k % 4) / 3); marks.push({ tag: 'rect', key: 'k' + k, z: 0, cls: 'emcd-chart-plot__bone', attrs: { x: k * w + w * 0.3, y: H * (1 - v), width: w * 0.4, height: H * v } }); } }
+    else marks.push({ tag: 'path', key: 'k', z: 0, cls: 'emcd-chart-plot__bone', attrs: { d: `M0 ${H * 0.55} C ${W * 0.2} ${H * 0.25}, ${W * 0.35} ${H * 0.75}, ${W * 0.55} ${H * 0.45} S ${W * 0.85} ${H * 0.3}, ${W} ${H * 0.5} L ${W} ${H} L 0 ${H} Z` } });
+  } else if (!empty && !error) {
+    const bw = slot * (stacked ? 0.5 : 0.45) / Math.max(1, bars.length);
+    const up = new Array(n).fill(0); const down = new Array(n).fill(0);
+    nums.forEach((d, i) => {
+      const kind = kindOf(i); const sc = axisOf(i) === 'right' ? R : L; const y0 = y(0, sc);
+      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${colorOf(i)}`;
+      d.forEach((v, k) => { if (v == null) gapAt.add(k); });
+      if (kind === 'bar') {
+        const j = bars.indexOf(i);
+        d.forEach((v, k) => {
+          if (v == null) return;
+          const yv = y(v, sc); const bx = x(k) - (bw * bars.length) / 2 + j * bw;
+          if (v === 0) marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar emcd-chart-plot__bar--zero', attrs: { x: bx, y: Math.min(H - 2, Math.max(0, y0 - (sc.min < 0 ? 1 : 2))), width: bw, height: 2 } });
+          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
+        });
+      } else if (kind === 'stack') {
+        d.forEach((v, k) => {
+          if (v == null || v === 0) return;
+          const acc = v > 0 ? up : down; const a = y(acc[k], sc); acc[k] += v; const b = y(acc[k], sc);
+          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
+        });
+      } else {
+        // непрерывные участки между пропусками: линия не соединяет точки через пропуск и не интерполирует
+        const runs = []; let run = null;
+        d.forEach((v, k) => { if (v == null) { run = null; return; } if (!run) { run = []; runs.push(run); } run.push(k); });
+        runs.forEach((ks, ri) => {
+          const pts = ks.map((k) => `${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}`);
+          const a = ks[0]; const b = ks[ks.length - 1];
+          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
+          if (ks.length > 1) marks.push({ tag: 'path', key: `l${i}-${ri}`, z: 1, cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''), attrs: { d: 'M' + pts.join(' L') } });
+          // точки на концах участка у пропуска; одиночная точка между пропусками — только точка
+          const ends = ks.length === 1 ? (d.length > 1 ? [a] : []) : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);
+          ends.forEach((k) => marks.push({ tag: 'path', key: `p${i}-${k}`, z: 2, cls: cls + ' emcd-chart-plot__dot', attrs: { d: `M${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}h0.01` } }));
+        });
+      }
+    });
+  }
+  marks.sort((a, b) => a.z - b.z); // линии — поверх столбцов и областей, точки разрыва — поверх линий
+  const gaps = [...gapAt].sort((a, b) => a - b).map((k) => ({ key: k, x: k * slot, width: slot }));
+  const filled = labels.map((t, k) => (t != null && t !== '' ? k : -1)).filter((k) => k >= 0);
+  const step = Math.max(1, Math.ceil(filled.length / Math.max(1, xTicks)));
+  const xl = filled.filter((_, j) => j % step === 0).map((k) => ({ key: k, left: ((k + 0.5) / n) * 100 + '%', text: labels[k] }));
+  const bare = skeleton || empty || error;
+  const ticks = (sc, side) => (bare ? [] : sc.ticks.map((t) => ({ t, top: ((sc.max - t) / (sc.max - sc.min)) * 100 + '%', text: fmt(t, side, sc) })));
+  const grid = skeleton && !barKind ? [] : L.ticks.map((t) => y(t, L));
+  const zero = !bare && L.min < 0 ? y(0, L) : null;
+  // Hover: точка k → Chart crosshair (линии — точки серий, столбцы — полоса) + строки Chart tooltip + текст для aria-live. Пропуск — строка «—» + «Нет данных», точки перекрестия нет
+  const band = barKind;
+  const name = (s, i) => s.name ?? `Серия ${i + 1}`;
+  const value = (s, i, v) => (s.format ? s.format(v) : valueFormat ? valueFormat(v, i) : `${chartMinus(v)}${s.unit ? ' ' + s.unit : ''}`);
+  const hoverAt = (k) => {
+    const hx = ((k + 0.5) / n) * 100;
+    const points = band ? [] : series.map((s, i) => i).filter((i) => kindOf(i) === 'line' || kindOf(i) === 'area').filter((i) => nums[i][k] != null)
+      .map((i) => ({ series: colorOf(i), y: (y(nums[i][k], axisOf(i) === 'right' ? R : L) / H) * 100 }));
+    const rows = series.map((s, i) => { const v = nums[i][k]; return v == null ? { label: name(s, i), value: '—', noData: true, noDataText, series: colorOf(i), marker: s.marker } : { label: name(s, i), value: value(s, i, (s.data || [])[k]), series: colorOf(i), marker: s.marker }; });
+    const date = dates ? dates[k] : labels[k];
+    const time = times ? times[k] : undefined;
+    const summary = [date, time, ...rows.map((r) => `${r.label} ${r.noData ? String(noDataText).toLowerCase() : r.value}`)].filter((t) => t != null && t !== '').join(', ');
+    return { x: hx, target: band ? 'bar' : 'line', band: (band ? 70 : 0) / n, points, rows, date, time, summary };
+  };
+  return { W, H, n, L, R, grid, zero, gaps: bare ? [] : gaps, marks, xl: bare ? [] : xl, left: ticks(L, 'left'), right: R ? ticks(R, 'right') : [], skeleton, empty, error, hoverAt };
+}
+// @chart-core:end
 /** Chart crosshair — перекрестие выбранной точки графика: target line — вертикальная линия `border/default` + точки серий (`point` цвета серии, обводка `surface/current`, ореол 0.24);
  *  bar — полоса на ширину столбца (`status/neutral/subtle`). x — положение по X в % ширины области; points: [{ y (%), series (цвет 1–8) }]; band — ширина полосы, %.
  *  Неинтерактивен: положение и видимость выставляет Chart plot (наведение, касание, стрелки). Без анимации движения. */
@@ -1635,7 +1951,7 @@ function ChartCrosshair({ target = 'line', x = 50, points = [], band = 4, classN
 /** Chart tooltip — значения серий в выбранной точке: шапка (date — слева, time — справа; showDate=false — без шапки) и строки «маркер — серия — значение».
  *  rows: [{ label, value, series, marker, tone }] — 1–4 (Figma Rows = длина); больше четырёх — первые 4 и «+N» (moreLabel). tone: danger | warning — значение вне нормы.
  *  Шрифт — текста (моно только у подписей осей, 17.11). role=status + aria-live=polite; live=false — без них (озвучивает Chart plot). Показ и положение — у графика. */
-const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], date, time, showDate = true, showFiat = true, showMore, moreLabel, live = true, className, ...rest }, ref) {
+const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], date, time, showDate = true, showFiat = true, showMore, moreLabel, live = true, noDataText = 'Нет данных', className, ...rest }, ref) {
   const list = rows.slice(0, 4);
   const more = rows.length - list.length;
   const moreOn = showMore ?? more > 0;
@@ -1645,8 +1961,9 @@ const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], date, t
     list.map((r, i) => h('div', { key: i, className: 'emcd-chart-tooltip__group' },
       h('div', { className: 'emcd-chart-tooltip__row' },
         h('span', { className: 'emcd-chart-tooltip__label' }, h(LegendSwatch, { marker: r.marker ?? 'bar', series: r.series ?? i + 1, size: 'l' }), h('span', { className: 'emcd-chart-tooltip__series' }, r.label)),
-        h('span', { className: cx('emcd-chart-tooltip__value', r.tone && r.tone !== 'default' && 'emcd-chart-tooltip__value--' + r.tone) }, r.value)),
-      showFiat && (r.fiat != null || r.unit != null) && h('div', { className: 'emcd-chart-tooltip__fiat' },
+        h('span', { className: cx('emcd-chart-tooltip__value', r.noData ? 'emcd-chart-tooltip__value--no-data' : r.tone && r.tone !== 'default' && 'emcd-chart-tooltip__value--' + r.tone) }, r.noData ? DATA_DASH : r.value)),
+      // Data=No data (08.12): над пропуском графика — «—» и строка «Нет данных»; маркер серии и дата остаются
+      r.noData ? h('div', { className: 'emcd-chart-tooltip__nodata' }, r.noDataText ?? noDataText) : showFiat && (r.fiat != null || r.unit != null) && h('div', { className: 'emcd-chart-tooltip__fiat' },
         h('span', { className: 'emcd-chart-tooltip__unit' }, r.unit), h('span', { className: 'emcd-chart-tooltip__fiat-value' }, r.fiat)))),
     moreOn && h('div', { className: 'emcd-chart-tooltip__more' }, moreLabel ?? `+${Math.max(more, 0)}`),
     foot && h('div', { className: 'emcd-chart-tooltip__divider', 'aria-hidden': true }),
@@ -1668,12 +1985,11 @@ function placeTooltip(box, tip, xPct, yPct) {
   tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.visibility = 'visible';
 }
 
-const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
-const chartValue = (s, i, v, valueFormat) => (v == null || v === '' ? '—' : s.format ? s.format(v) : valueFormat ? valueFormat(v, i) : `${v}${s.unit ? ' ' + s.unit : ''}`);
 /** Chart plot — область графика (SVG): серии, сетка пунктиром, подписи осей (моно, text-tertiary). type: bars | line | area | line-bars | multi-line | dual-area | stacked-bars.
  *  series: [{ name, data: number[], unit, format, marker }] — серия 1 — `border/accent` (бренд), остальные — `data/2…8` (вторая ось Line + Bars и Dual area — `data/4`); line-bars и dual-area: серия 2 — по правой оси.
  *  labels — подписи X по точкам (показывается не больше xTicks, по умолчанию 6); yLeft / yRight — { ticks: [...] } вместо автошкалы; format(v, axis) — подпись деления.
- *  state: default | skeleton | empty | disabled (emptyText — «Нет данных за период»); label — aria-label «что и за какой период».
+ *  state: default | skeleton | empty | disabled | error (emptyText — «Нет данных за период»; error — сетка остаётся, errorText + «Повторить»: retryLabel, onRetry); label — aria-label «что и за какой период».
+ *  Данные (08.12): отрицательные — шкала со знаком и линия нуля, столбцы и области от нуля; null / '' / NaN — пропуск (линия рвётся, полоса, тултип «—» + noDataText), не ноль; 0 — столбец 2 px; пусто — когда нет ни одной точки.
  *  Hover (interactive, по умолчанию вкл.): указатель / касание → ближайшая точка: Chart crosshair (линии — точки серий, столбцы — полоса) + Chart tooltip (dates / times — шапка, иначе labels;
  *  значение — series.format(v) | valueFormat(v, i) | «v unit»). Клавиатура: график в фокусе, ← / → — по точкам, Home / End — края, Enter — закрепить, Esc — скрыть; aria-live озвучивает точку.
  *  index / defaultIndex / onIndexChange(k | null) — выбранная точка (управляемо). Тултип: справа от перекрестия, у края — слева или прижат к границе. */
@@ -1688,57 +2004,14 @@ function Sparkline({ type = 'line', data, series, width = 80, height = 24, label
 }
 
 function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', emptyText = 'Нет данных за период', label,
-  interactive = true, index, defaultIndex = null, onIndexChange, dates, times, valueFormat, className, style, ...rest }) {
-  const W = 1000; const H = Number(height) || 200;
-  const kinds = CHART_KIND[type] || CHART_KIND.bars;
-  const n = Math.max(1, ...series.map((s) => (s.data || []).length), labels.length);
-  const slot = W / n;
-  const dual = type === 'line-bars' || type === 'dual-area';
-  const kindOf = (i) => (type === 'stacked-bars' ? 'stack' : kinds[Math.min(i, kinds.length - 1)]);
-  const axisOf = (i) => (dual && i === 1 ? 'right' : 'left');
-  const colorOf = (i) => (dual && i === 1 ? 4 : i + 1);
-  const maxOf = (axis) => (type === 'stacked-bars'
-    ? Math.max(0, ...Array.from({ length: n }, (_, k) => series.reduce((a, s) => a + (Number((s.data || [])[k]) || 0), 0)))
-    : Math.max(0, ...series.filter((_, i) => axisOf(i) === axis).flatMap((s) => (s.data || []).map(Number).filter(Number.isFinite))));
-  const L = chartScale(maxOf('left'), 4, yLeft && yLeft.ticks);
-  const R = dual ? chartScale(maxOf('right'), 4, yRight && yRight.ticks) : null;
-  const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : v.toFixed(sc.digits));
-  const y = (v, sc) => H - (Math.max(0, Number(v) || 0) / sc.max) * H;
-  const x = (k) => (k + 0.5) * slot;
-  const skeleton = state === 'skeleton';
-  const empty = state === 'empty' || (!skeleton && !series.some((s) => (s.data || []).length));
-  const live = interactive && !skeleton && !empty && state !== 'disabled';
-  const bars = series.map((s, i) => [s, i]).filter(([, i]) => kindOf(i) === 'bar');
-  const marks = [];
-  // Skeleton: столбцы — «пила»; линии и области — силуэт. Составные типы — по базовому (Line + Bars как Line, 19.11): данных нет, колонки осей (и правая у Line + Bars) и строка X сохраняют место
-  if (skeleton) {
-    if (kinds[0] === 'bar' || kinds[0] === 'stack') { const m = n > 1 ? Math.min(n, 24) : 12; for (let k = 0; k < m; k++) { const w = W / m; const v = 0.35 + 0.25 * ((k % 4) / 3); marks.push(h('rect', { key: 'k' + k, className: 'emcd-chart-plot__bone', x: k * w + w * 0.3, y: H * (1 - v), width: w * 0.4, height: H * v })); } }
-    else marks.push(h('path', { key: 'k', className: 'emcd-chart-plot__bone', d: `M0 ${H * 0.55} C ${W * 0.2} ${H * 0.25}, ${W * 0.35} ${H * 0.75}, ${W * 0.55} ${H * 0.45} S ${W * 0.85} ${H * 0.3}, ${W} ${H * 0.5} L ${W} ${H} L 0 ${H} Z` }));
-  } else if (!empty) {
-    const bw = slot * (type === 'stacked-bars' ? 0.5 : 0.45) / Math.max(1, bars.length);
-    const base = new Array(n).fill(0);
-    series.forEach((s, i) => {
-      const kind = kindOf(i); const sc = axisOf(i) === 'right' ? R : L; const d = s.data || [];
-      const cls = cx('emcd-chart-plot__series', 'emcd-chart-plot__series--' + colorOf(i));
-      if (kind === 'bar') { const j = bars.findIndex(([, bi]) => bi === i); d.forEach((v, k) => { const top = y(v, sc); marks.push(h('rect', { key: `b${i}-${k}`, className: cls + ' emcd-chart-plot__bar', x: x(k) - (bw * bars.length) / 2 + j * bw, y: top, width: bw, height: H - top })); }); }
-      else if (kind === 'stack') d.forEach((v, k) => { const top = y(base[k] + (Number(v) || 0), sc); const bot = y(base[k], sc); base[k] += Number(v) || 0; marks.push(h('rect', { key: `s${i}-${k}`, className: cls + ' emcd-chart-plot__bar', x: x(k) - bw / 2, y: top, width: bw, height: bot - top })); });
-      else {
-        const pts = d.map((v, k) => `${x(k).toFixed(1)} ${y(v, sc).toFixed(1)}`);
-        if (!pts.length) return;
-        if (kind === 'area') marks.push(h('path', { key: `a${i}`, className: cls + ' emcd-chart-plot__area', d: `M${x(0).toFixed(1)} ${H} L${pts.join(' L')} L${x(d.length - 1).toFixed(1)} ${H} Z` }));
-        marks.push(h('path', { key: `l${i}`, className: cx(cls, 'emcd-chart-plot__line', i >= 4 && 'emcd-chart-plot__line--dash-' + (i + 1)), d: 'M' + pts.join(' L') }));
-      }
-    });
-  }
-  // линии — поверх столбцов и областей
-  const isLine = (el) => (/__line/.test(el.props.className) ? 1 : 0);
-  marks.sort((a, b) => isLine(a) - isLine(b));
-  // подписи X: только непустые, не больше xTicks — равномерно
-  const filled = labels.map((t, k) => (t != null && t !== '' ? k : -1)).filter((k) => k >= 0);
-  const step = Math.max(1, Math.ceil(filled.length / Math.max(1, xTicks)));
-  const xl = filled.filter((_, j) => j % step === 0).map((k) => h('span', { key: k, className: 'emcd-chart-plot__x', style: { left: ((k + 0.5) / n) * 100 + '%' } }, labels[k]));
-  const axis = (sc, side) => h('div', { className: 'emcd-chart-plot__axis emcd-chart-plot__axis--' + side, 'aria-hidden': true },
-    !skeleton && !empty && sc.ticks.map((t) => h('span', { key: t, className: 'emcd-chart-plot__tick', style: { top: (1 - t / sc.max) * 100 + '%' } }, fmt(t, side, sc))));
+  interactive = true, index, defaultIndex = null, onIndexChange, dates, times, valueFormat, errorText = 'Не удалось загрузить', retryLabel = 'Повторить', onRetry, noDataText = 'Нет данных', className, style, ...rest }) {
+  // Геометрия — chartModel (блок @chart-core, общий с Vue): шкала со знаком, пропуски, ноль 2 px. См. docs/LESSONS.md#l-116
+  const m = chartModel({ type, series, labels, xTicks, yLeft, yRight, format, height, state, dates, times, valueFormat, noDataText });
+  const { W, H, n, R, skeleton, empty, error } = m;
+  const live = interactive && !skeleton && !empty && !error && state !== 'disabled';
+  const marks = m.marks.map((mk) => h(mk.tag, { key: mk.key, className: mk.cls, ...mk.attrs }));
+  const axis = (ticks, side) => h('div', { className: 'emcd-chart-plot__axis emcd-chart-plot__axis--' + side, 'aria-hidden': true },
+    ticks.map((t) => h('span', { key: t.t, className: 'emcd-chart-plot__tick', style: { top: t.top } }, t.text)));
 
   // ── Hover: выбранная точка k (Chart crosshair + Chart tooltip)
   const [cur, setCur] = useControllable(index, defaultIndex, onIndexChange);
@@ -1746,18 +2019,10 @@ function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft,
   const [say, setSay] = React.useState('');
   const root = React.useRef(null); const box = React.useRef(null); const tip = React.useRef(null);
   const k = live && cur != null && cur >= 0 && cur < n ? Math.floor(cur) : null;
-  const bandKind = kinds[0] === 'bar' || kinds[0] === 'stack';
-  const xPct = k == null ? 0 : ((k + 0.5) / n) * 100;
-  const points = k == null || bandKind ? [] : series.map((s, i) => [s, i]).filter(([, i]) => kindOf(i) === 'line' || kindOf(i) === 'area')
-    .map(([s, i]) => ({ v: (s.data || [])[k], i })).filter((p) => p.v != null && Number.isFinite(Number(p.v)))
-    .map((p) => ({ series: colorOf(p.i), y: (y(p.v, axisOf(p.i) === 'right' ? R : L) / H) * 100 }));
-  const rows = k == null ? [] : series.map((s, i) => ({ label: s.name ?? `Серия ${i + 1}`, value: chartValue(s, i, (s.data || [])[k], valueFormat), series: colorOf(i), marker: s.marker }));
-  const date = k == null ? null : (dates ? dates[k] : labels[k]);
-  const time = k == null || !times ? undefined : times[k];
-  const summary = (j) => [dates ? dates[j] : labels[j], times && times[j], ...series.map((s, i) => `${s.name ?? `Серия ${i + 1}`} ${chartValue(s, i, (s.data || [])[j], valueFormat)}`)].filter((t) => t != null && t !== '').join(', ');
+  const hv = k == null ? null : m.hoverAt(k);
   const pick = (e) => { const r = box.current && box.current.getBoundingClientRect(); return r && r.width ? Math.min(n - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * n))) : null; };
-  const show = (j, speak) => { if (j !== cur) setCur(j); if (speak) setSay(j == null ? '' : summary(j)); };
-  useIsoLayoutEffect(() => { if (k != null) placeTooltip(box.current, tip.current, xPct, points.length ? Math.min(...points.map((p) => p.y)) : null); });
+  const show = (j, speak) => { if (j !== cur) setCur(j); if (speak) setSay(j == null ? '' : m.hoverAt(j).summary); };
+  useIsoLayoutEffect(() => { if (hv) placeTooltip(box.current, tip.current, hv.x, hv.points.length ? Math.min(...hv.points.map((p) => p.y)) : null); });
   // касание: перекрестие остаётся до тапа вне графика; закреплённое (Enter) — до клика вне
   React.useEffect(() => {
     if (k == null) return undefined;
@@ -1779,23 +2044,29 @@ function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft,
     onPointerDown: (e) => { const j = pick(e); if (j != null) { setPinned(false); show(j, e.pointerType !== 'mouse'); } },
     onPointerLeave: (e) => { if (!pinned && e.pointerType === 'mouse') show(null); },
   } : null;
-  const crosshair = k != null && h(ChartCrosshair, { key: 'ch', target: bandKind ? 'bar' : 'line', x: xPct, points, band: (bandKind ? 70 : 0) / n });
+  const bandKind = hv && hv.target === 'bar';
+  const crosshair = hv && h(ChartCrosshair, { key: 'ch', target: hv.target, x: hv.x, points: hv.points, band: hv.band });
 
-  return h('div', { ref: root, role: live ? 'group' : 'img', 'aria-roledescription': live ? 'график' : undefined, 'aria-label': label, 'aria-busy': skeleton || undefined,
+  // State=Error (08.12): сетка остаётся, вместо серий — текст и «Повторить» (onRetry); группа, не картинка — кнопка доступна читалке
+  return h('div', { ref: root, role: live || error ? 'group' : 'img', 'aria-roledescription': live ? 'график' : undefined, 'aria-label': label, 'aria-busy': skeleton || undefined,
     tabIndex: live ? 0 : undefined, onKeyDown: live ? onKeyDown : undefined, onBlur: live ? (e) => { if (!pinned && !(root.current && root.current.contains(e.relatedTarget))) show(null); } : undefined,
     style: { '--emcd-chart-h': H + 'px', ...style },
-    className: cx('emcd-chart-plot', R && 'emcd-chart-plot--dual', live && 'emcd-chart-plot--interactive', skeleton && 'emcd-chart-plot--skeleton', empty && 'emcd-chart-plot--empty', state === 'disabled' && 'emcd-chart-plot--disabled', className), ...rest },
-  axis(L, 'left'),
+    className: cx('emcd-chart-plot', R && 'emcd-chart-plot--dual', live && 'emcd-chart-plot--interactive', skeleton && 'emcd-chart-plot--skeleton', empty && 'emcd-chart-plot--empty', error && 'emcd-chart-plot--error', state === 'disabled' && 'emcd-chart-plot--disabled', className), ...rest },
+  axis(m.left, 'left'),
   h('div', { ref: box, className: 'emcd-chart-plot__area-box', ...hover },
     bandKind && crosshair,
     h('svg', { className: 'emcd-chart-plot__svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': true, focusable: 'false' },
-      !(skeleton && kinds[0] !== 'bar' && kinds[0] !== 'stack') && L.ticks.map((t) => h('line', { key: 'g' + t, className: 'emcd-chart-plot__grid', x1: 0, x2: W, y1: y(t, L), y2: y(t, L) })),
+      m.gaps.map((g) => h('rect', { key: 'gap' + g.key, className: 'emcd-chart-plot__gap', x: g.x, y: 0, width: g.width, height: H })),
+      m.grid.map((gy, i) => h('line', { key: 'g' + i, className: 'emcd-chart-plot__grid', x1: 0, x2: W, y1: gy, y2: gy })),
+      m.zero != null && h('line', { key: 'zero', className: 'emcd-chart-plot__zero', x1: 0, x2: W, y1: m.zero, y2: m.zero }),
       marks),
-    !bandKind && crosshair,
-    k != null && h(ChartTooltip, { ref: tip, live: false, 'aria-hidden': true, className: 'emcd-chart-plot__tooltip', rows, date, time }),
-    empty && h('span', { className: 'emcd-chart-plot__empty' }, emptyText)),
-  R ? axis(R, 'right') : null,
-  h('div', { className: 'emcd-chart-plot__x-row', 'aria-hidden': true }, !skeleton && !empty && xl),
+    hv && !bandKind && crosshair,
+    hv && h(ChartTooltip, { ref: tip, live: false, 'aria-hidden': true, className: 'emcd-chart-plot__tooltip', rows: hv.rows, date: hv.date, time: hv.time }),
+    empty && h('span', { className: 'emcd-chart-plot__empty' }, emptyText),
+    error && h('div', { className: 'emcd-chart-plot__error', role: 'status' }, h('span', { className: 'emcd-chart-plot__error-text' }, errorText),
+      onRetry && h(Button, { type: 'link', size: 's', label: retryLabel, onClick: onRetry }))),
+  R ? axis(m.right, 'right') : null,
+  h('div', { className: 'emcd-chart-plot__x-row', 'aria-hidden': true }, m.xl.map((l) => h('span', { key: l.key, className: 'emcd-chart-plot__x', style: { left: l.left } }, l.text))),
   live && h('span', { className: 'emcd-chart-plot__live', role: 'status', 'aria-live': 'polite' }, say));
 }
 
@@ -2042,14 +2313,18 @@ const arcPath = (cx, cy, r, f0, f1) => { const [x0, y0] = arcPt(cx, cy, r, f0); 
 /** Chart gauge (draft) — полукольцо. type: segments — распределение одного множества по 2–5 статусам с итогом в центре (segments: [{ tone, label, count, value }],
  *  порядок — от плохого к хорошему: danger → warning → success → neutral; линия 16, скруглённые концы, зазор 10°, сегмент не меньше 8 % дуги; легенда — Legend item со значением, 2 колонки (showLegend);
  *  onSegment(segment) — клик по пункту легенды (фильтр списка ниже)); value — одно значение на шкале (percent 0–100, tone — статус, badge — подпись Badge, scale — до 4 подписей порогов: [min, t1, t2, max]).
- *  state: default | empty — серая дуга control/track, «—», emptyCaption, значения 0. label — доступное имя (role=img / group). */
-function ChartGauge({ type = 'segments', state = 'default', segments = [], value, caption, showLegend = true, tone = 'success', percent = 0, badge, scale = [], emptyCaption = 'Нет данных',
+ *  state: default | empty — серая дуга control/track, «—», emptyCaption, в легенде «—» (08.12, E-499: нет данных — не «0») | overload (type=value: полная дуга danger + Badge «Перегрузка N %»; и само при percent > 100). label — доступное имя (role=img / group). */
+function ChartGauge({ type = 'segments', state = 'default', segments = [], value, caption, showLegend = true, tone: toneProp = 'success', percent = 0, badge: badgeProp, scale = [], emptyCaption = 'Нет данных', overloadLabel = 'Перегрузка',
   label, onSegment, className, ...rest }) {
+  let tone = toneProp; let badge = badgeProp;
   const empty = state === 'empty';
   if (type === 'value') {
+    // 08.12 (GOAL-7 Q2): перегрузка — percent > 100 или state="overload": полная дуга status/danger, Badge «Перегрузка N %» (число и слово, не только цвет)
+    const over = !empty && (state === 'overload' || Number(percent) > 100);
+    if (over) { tone = 'danger'; badge = badge ?? `${overloadLabel} ${Math.round(Number(percent) || 0)}${DATA_NBSP}%`; }
     const p = empty ? 0 : Math.min(100, Math.max(0, Number(percent) || 0)) / 100;
     const [min, t1, t2, max] = scale;
-    return h('div', { role: 'img', 'aria-label': label ?? [caption, value, badge].filter((x) => typeof x === 'string').join(', '), className: cx('emcd-gauge', 'emcd-gauge--value', 'emcd-gauge--' + tone, empty && 'emcd-gauge--empty', className), ...rest },
+    return h('div', { role: 'img', 'aria-label': label ?? [caption, value, badge].filter((x) => typeof x === 'string').join(', '), className: cx('emcd-gauge', 'emcd-gauge--value', 'emcd-gauge--' + tone, empty && 'emcd-gauge--empty', over && 'emcd-gauge--overload', className), ...rest },
       h('svg', { className: 'emcd-gauge__svg', viewBox: '0 0 306 217', 'aria-hidden': true, focusable: 'false' },
         h('path', { className: 'emcd-gauge__track', d: arcPath(153, 189, 138, 0, 1) }),
         p > 0 && h('path', { className: 'emcd-gauge__value-arc', d: arcPath(153, 189, 138, 0, Math.min(p, 0.9999)) })),
@@ -2065,7 +2340,7 @@ function ChartGauge({ type = 'segments', state = 'default', segments = [], value
   let f = 0;
   const arcs = live.map(([sg, i], j) => { const f0 = f; const f1 = f + shares[j] * avail; f = f1 + GAP; return h('path', { key: i, className: 'emcd-gauge__segment emcd-gauge__segment--' + (sg.tone || 'neutral'), d: arcPath(153, 153, 137, f0, f1) }); });
   const legend = showLegend && segments.length > 0 && h('ul', { className: 'emcd-gauge__legend', style: { gridTemplateRows: `repeat(${Math.ceil(segments.length / 2)}, auto)` } }, segments.map((sg, i) => h('li', { key: i },
-    h(LegendItem, { label: sg.label ?? GAUGE_LABEL[sg.tone] ?? '', tone: sg.tone || 'neutral', value: empty ? '0' : sg.value ?? String(counts[i]), showValue: true, onClick: onSegment ? () => onSegment(sg) : undefined }))));
+    h(LegendItem, { label: sg.label ?? GAUGE_LABEL[sg.tone] ?? '', tone: sg.tone || 'neutral', value: empty ? DATA_DASH : sg.value ?? (dataNum(sg.count) == null ? DATA_DASH : String(counts[i])), showValue: true, onClick: onSegment ? () => onSegment(sg) : undefined }))));
   return h('div', { role: 'group', 'aria-label': label ?? caption, className: cx('emcd-gauge', empty && 'emcd-gauge--empty', className), ...rest },
     h('div', { className: 'emcd-gauge__arc' },
       h('svg', { className: 'emcd-gauge__svg', viewBox: '0 0 306 161', 'aria-hidden': true, focusable: 'false' }, empty || !arcs.length ? h('path', { className: 'emcd-gauge__track emcd-gauge__track--round', d: arcPath(153, 153, 137, 0, 1) }) : arcs),
@@ -2456,7 +2731,11 @@ function TableSummaryBar({ label = 'Всего устройств', total, statu
  *  03.12 (только добавлено): layout — row (по умолчанию, прежний вид) | stack (Compact, мобильный веб: столбиком, итог последним за Divider Horizontal)
  *  | hero (Compact, App: stats[0] — крупное значение сверху по центру, ниже 2–3 ячейки через Divider Vertical); showHeader + title + headerTrailing —
  *  шапка с ровно одним элементом (селектор — Button Tertiary + chevron-down, Button или Segmented). */
-function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout = 'row', showHeader = false, title, headerTrailing, label, className, ...rest }) {
+function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout = 'row', showHeader = false, title, headerTrailing, label, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+  // 08.12 (E-494): предел — 4 показателя; пятый и далее не показываются — предупреждение разработки, не молча
+  if (stats.length > 4) devWarn('StatStrip.stats', `показателей ${stats.length}, показываются первые 4 — остальные вынесите в другой блок.`);
+  // 08.12 (GOAL-7 Q2): state — no-data: значения «—», подпись «Нет данных»; stale: значения text/secondary, давность (updated) — один раз под показателями
+  const noData = state === 'no-data'; const stale = state === 'stale';
   const lay = layout === 'stack' || layout === 'hero' ? layout : 'row';
   const all = stats.slice(0, 4);
   const hero = lay === 'hero' ? all[0] : null;
@@ -2466,15 +2745,16 @@ function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout
   const lab = (st) => (st.info ? h('span', { className: 'emcd-stat-strip__label-row' }, h('span', { className: 'emcd-stat-strip__label' }, st.label),
     h(Tooltip, { text: st.info }, h('button', { type: 'button', className: 'emcd-stat-strip__info', 'aria-label': 'Подробнее: ' + st.label }, I.info()))) : h('span', { className: 'emcd-stat-strip__label' }, st.label));
   const stat = (st, i) => h('div', { key: 's' + i, className: 'emcd-stat-strip__stat' }, lab(st),
-    h('div', { className: 'emcd-stat-strip__body' }, h('span', { className: 'emcd-stat-strip__value' }, st.value),
-      showCaptions && lay !== 'hero' && st.caption != null && h('span', { className: 'emcd-stat-strip__caption' }, st.caption)));
+    h('div', { className: 'emcd-stat-strip__body' }, h('span', { className: 'emcd-stat-strip__value' }, noData ? DATA_DASH : st.value),
+      noData ? (lay !== 'hero' && h('span', { className: 'emcd-stat-strip__caption' }, noDataText)) : showCaptions && lay !== 'hero' && st.caption != null && h('span', { className: 'emcd-stat-strip__caption' }, st.caption)));
   const cells = list.flatMap((st, i) => (showDivider && list.length > 1 && i === list.length - 1 ? [h(Divider, { key: 'd', orientation: lay === 'stack' ? 'horizontal' : 'vertical', className: 'emcd-stat-strip__divider' }), stat(st, i)] : [stat(st, i)]));
-  if (lay === 'row' && !header) return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-stat-strip', className), ...rest }, cells);
-  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-stat-strip', 'emcd-stat-strip--' + lay, header && 'emcd-stat-strip--header', className), ...rest },
+  if (lay === 'row' && !header && !noData && !stale) return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-stat-strip', className), ...rest }, cells);
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-stat-strip', 'emcd-stat-strip--' + lay, header && 'emcd-stat-strip--header', noData && 'emcd-stat-strip--no-data', stale && 'emcd-stat-strip--stale', className), ...rest },
     header && h('div', { className: 'emcd-stat-strip__header' }, title != null && h('h3', { className: 'emcd-stat-strip__title' }, title), headerTrailing != null && h('div', { className: 'emcd-stat-strip__trailing' }, headerTrailing)),
-    hero && h('div', { className: 'emcd-stat-strip__hero' }, h('span', { className: 'emcd-stat-strip__hero-label' }, hero.label), h('span', { className: 'emcd-stat-strip__hero-value' }, hero.value)),
+    hero && h('div', { className: 'emcd-stat-strip__hero' }, h('span', { className: 'emcd-stat-strip__hero-label' }, hero.label), h('span', { className: 'emcd-stat-strip__hero-value' }, noData ? DATA_DASH : hero.value)),
     hero && h(Divider, { className: 'emcd-stat-strip__hero-divider' }),
-    h('div', { className: 'emcd-stat-strip__stats' }, cells));
+    h('div', { className: 'emcd-stat-strip__stats' }, cells),
+    stale && updated != null && h('div', { className: 'emcd-stat-strip__updated' }, dataAge(updated)));
 }
 
 /** Fleet summary (draft, виджет; Мониторинг «Главная» — «Устройства» и «Мощность», 1:1 по составу 02.12). Три числа в ряд (metrics: [{ label, value, unit }]: Label/MD text/tertiary,
@@ -2482,23 +2762,111 @@ function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout
  *  radius/xs, высота 16): capacity = { caption: 'Мощность', used, total, usedLabel, restLabel, usedInfo, restInfo } — легенда «Используемая / Остаток» с «i» (пояснение в title).
  *  05.12 (E-029, только добавлено): layout='stack' — метрики столбиком через 16 для Compact (06.12, E-131: подпись над числом, как в Figma Layout=Stack); по умолчанию 'row' — прежний вид.
  *  03.12 (только добавлено): type='hashrate' — WL B2B «Analytics → Mining» (карточка «Hashrates»): title (Label/LG text/primary) + три числа + Status bar «Воркеры» из трёх статусов; title — у любого type, без него прежний вид. */
-function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], caption, segments = [], capacity = {}, label, className, ...rest }) {
-  const c = { caption: 'Мощность', usedLabel: 'Используемая', restLabel: 'Остаток', ...capacity };
-  const share = Number(c.total) > 0 ? Math.min(1, Math.max(0, Number(c.used) / Number(c.total))) : 0;
+function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], caption, segments = [], capacity = {}, label, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+  const c = { caption: 'Мощность', usedLabel: 'Используемая', restLabel: 'Остаток', overLabel: 'Перегрузка', excessLabel: 'Превышение', ...capacity };
+  // 08.12 (E-485, GOAL-7 Q2): доля не обрезается в тексте — 120 из 100 → «120 %» и «Перегрузка»; предел 0 или неизвестен — «нет данных», не «0 %».
+  // Перегрузка (used > total или state="overload"): шкала = факт, предел — граница, сверх предела — status/danger; Badge «Перегрузка N %» и пункт «Превышение» вместо «Остатка».
+  const noData = state === 'no-data'; const stale = state === 'stale';
+  const cap = capacityState(c.used, c.total);
+  const known = cap.known && !noData;
+  const over = known && cap.over;
+  const pctText = `${cap.pct}${DATA_NBSP}%`;
+  const excess = c.excessValue ?? (over ? `+${amountFormat(String(+cap.excess.toFixed(6)))}${c.unit ? DATA_NBSP + c.unit : ''}` : null);
+  const trackName = !known ? `${c.caption ?? c.usedLabel}: ${String(noDataText).toLowerCase()}` : over ? `${c.usedLabel} ${pctText}, ${String(c.overLabel).toLowerCase()}: ${String(c.excessLabel).toLowerCase()} ${excess}` : `${c.usedLabel} ${pctText}`;
   const info = (text, k) => h('span', { key: k, className: 'emcd-fleet__info', role: 'img', 'aria-label': text || 'Пояснение', title: text || undefined }, h(Icon, { name: 'info', size: 'sm' }));
-  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-fleet', layout === 'stack' && 'emcd-fleet--stack', className), 'data-type': type, ...rest },
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-fleet', layout === 'stack' && 'emcd-fleet--stack', noData && 'emcd-fleet--no-data', stale && 'emcd-fleet--stale', over && 'emcd-fleet--overload', className), 'data-type': type, ...rest },
     title != null && h('p', { className: 'emcd-fleet__title' }, title),
     h('div', { className: 'emcd-fleet__metrics' }, metrics.slice(0, 3).map((m, i) => h('div', { key: i, className: 'emcd-fleet__metric' },
       h('span', { className: 'emcd-fleet__label' }, m.label),
-      h('span', { className: 'emcd-fleet__value' }, m.value, m.unit != null && h('span', { className: 'emcd-fleet__unit' }, m.unit))))),
+      h('span', { className: 'emcd-fleet__value' }, noData ? DATA_DASH : m.value, m.unit != null && h('span', { className: 'emcd-fleet__unit' }, m.unit))))),
     type === 'capacity'
       ? h('div', { className: 'emcd-fleet__capacity' },
-        c.caption != null && h('p', { className: 'emcd-fleet__caption' }, c.caption),
-        h('div', { className: 'emcd-fleet__track', role: 'img', 'aria-label': `${c.usedLabel} ${Math.round(share * 100)} %` }, h('span', { className: 'emcd-fleet__used', style: { width: share * 100 + '%' } })),
-        h('ul', { className: 'emcd-fleet__legend' },
-          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.usedLabel === 'string' ? c.usedLabel : undefined }, c.usedLabel), info(c.usedInfo)),
-          h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.restLabel === 'string' ? c.restLabel : undefined }, c.restLabel), info(c.restInfo))))
-      : h(StatusBar, { caption, segments }));
+        !(over || stale) ? c.caption != null && h('p', { className: 'emcd-fleet__caption' }, c.caption)
+          : h('p', { className: 'emcd-fleet__caption emcd-fleet__caption--row' }, h('span', { className: 'emcd-fleet__caption-text' }, c.caption),
+            over && h(Badge, { size: 's', tone: 'danger', label: `${c.overLabel} ${pctText}` }), stale && dataAge(updated)),
+        h('div', { className: 'emcd-fleet__track', role: 'img', 'aria-label': trackName },
+          known && h('span', { className: 'emcd-fleet__used', style: { width: (over ? cap.limit : cap.share) * 100 + '%' } }),
+          over && h('span', { className: 'emcd-fleet__over' })),
+        !known ? h('p', { className: 'emcd-fleet__no-data' }, noDataText)
+          : h('ul', { className: 'emcd-fleet__legend' },
+            h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.usedLabel === 'string' ? c.usedLabel : undefined }, c.usedLabel), info(c.usedInfo)),
+            over ? h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'danger', size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.excessLabel, ' ', excess), info(c.excessInfo))
+              : h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.restLabel === 'string' ? c.restLabel : undefined }, c.restLabel), info(c.restInfo))))
+      : h(StatusBar, { caption, segments, state: noData ? 'no-data' : stale ? 'stale' : 'default', updated, noDataText }));
 }
-window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, TableSummaryBar, StatStrip, FleetSummary };
+
+/** Address — адрес кошелька или хэш с копированием и QR (08.12, GOAL-7 Q2 — первый код набора). format: short — 6 + «•••» + 6 (усечение только серединой; полный адрес — читалке) | full — целиком, моноширинным
+ *  (шаг проверки перед отправкой: без предела строк, E-496). state: default | copied | warning | error — без state считается сам: copied — 2 с после «Копировать»;
+ *  network (+ networkLabel) — выбранная сеть: адрес другой сети — Warning, текст называет обе; verify(address, family) → false — Error «контрольная сумма не сошлась» (продолжить нельзя).
+ *  message — свой текст; onCopy(address) — своё копирование (иначе буфер обмена); showQR + onQR — «Показать QR-код». Проверка — addressCheck (DS не подтверждает адрес сам: контрольную сумму считает продукт). */
+function Address({ format = 'short', state, address, label, showQR = true, onCopy, onQR, copyLabel = 'Копировать адрес', qrLabel = 'Показать QR-код', copiedText = 'Адрес скопирован',
+  message, network, networkLabel, verify, className, ...rest }) {
+  const [copied, setCopied] = React.useState(false);
+  const tm = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(tm.current), []);
+  const full = String(address ?? '');
+  const chk = network != null || verify ? addressCheck(full, { network, networkLabel, verify }) : null;
+  const alert = state === 'warning' || state === 'error' ? state : state == null && chk && chk.state !== 'default' ? chk.state : null;
+  const msg = message ?? (chk ? chk.message : '');
+  const isCopied = state === 'copied' || (state == null && copied);
+  const copy = (e) => {
+    if (onCopy) onCopy(full, e); else if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).catch(() => {});
+    setCopied(true); clearTimeout(tm.current); tm.current = setTimeout(() => setCopied(false), 2000);
+  };
+  return h('div', { className: cx('emcd-address', format === 'full' && 'emcd-address--full', alert && 'emcd-address--' + alert, className), ...rest },
+    isCopied ? h('span', { className: 'emcd-address__status', role: 'status' }, copiedText) : label != null && h('span', { className: 'emcd-address__label' }, label),
+    h('div', { className: 'emcd-address__row' },
+      format === 'full' ? h('span', { className: 'emcd-address__value' }, full)
+        : h('span', { className: 'emcd-address__value' }, h('span', { 'aria-hidden': true }, addressShort(full)), h('span', { className: 'emcd-sr-only' }, full)),
+      h(IconButton, { type: 'tertiary', size: 's', label: copyLabel, className: 'emcd-address__copy', icon: h(Icon, { name: isCopied ? 'check' : 'copy' }), onClick: copy }),
+      showQR && h(IconButton, { type: 'tertiary', size: 's', label: qrLabel, className: 'emcd-address__qr', icon: h(Icon, { name: 'qr-scan' }), onClick: onQR })),
+    alert && msg && h('p', { className: 'emcd-address__message', role: alert === 'error' ? 'alert' : 'status' },
+      h('span', { className: 'emcd-address__message-icon', 'aria-hidden': true }, alert === 'error' ? I.alertCircle() : I.alertTriangle()), h('span', { className: 'emcd-address__message-text' }, msg)));
+}
+
+/** Input amount — поле суммы (08.12, GOAL-7 Q2 — первый код набора): подпись (+ ⓘ: infoIcon, infoText), баланс и «Макс» (showBalance, balance, onMax), сумма крупно, описание лимитов (description),
+ *  выбор монеты (showCurrency, currency — тикер, coin, onCurrency → Menu / Sheet продукта), строка комиссии (showFee: fee, receive — видны до подтверждения), ошибка (message).
+ *  state: default | focus | hover | filled | error | disabled | skeleton. value / defaultValue / onChange(text, event) — строка, как введена.
+ *  rules — проверка на месте (amountCheck): { decimals, min, max, balance, fee, feeSameAsset, feeMode, reserve, ticker } — лишние знаки не вводятся, вставка длиннее точности — ошибка;
+ *  ошибка называет число (минимум, максимум, сколько нужно с комиссией); «Макс» без onMax = баланс − комиссия − резерв, вниз по точности; receive без текста — «К получению …» из проверки. */
+const InputAmount = React.forwardRef(function InputAmount({ state = 'default', label, value, defaultValue = '', onChange, placeholder = '0.00', description, balance, showBalance = true, onMax, maxLabel = 'Макс',
+  infoIcon = false, infoText, infoLabel = 'Что это', message, showCurrency = true, currency, coin, onCurrency, showFee = false, fee, receive, receiveLabel = 'К получению', rules, className, ...rest }, ref) {
+  const id = useId();
+  const [val, setVal] = useControllable(value, defaultValue, onChange);
+  const text = val == null ? '' : String(val);
+  const d = rules && rules.decimals != null ? rules.decimals : 8;
+  const chk = rules && text !== '' ? amountCheck(text, rules) : null;
+  const bad = !!chk && !chk.ok;
+  const st = bad && state !== 'disabled' && state !== 'skeleton' ? 'error' : state;
+  const msg = message ?? (bad ? chk.message : undefined);
+  const off = st === 'disabled';
+  if (st === 'skeleton') return h('div', { className: cx('emcd-input-amount', 'emcd-input-amount--skeleton', className), 'aria-busy': true });
+  const onInput = (e) => {
+    const raw = e.target.value;
+    if (!/^[\d\s.,  ]*$/.test(raw)) return; // только цифры и разделители
+    const pasted = e.nativeEvent && e.nativeEvent.inputType === 'insertFromPaste';
+    if (!pasted && amountParse(raw, d).code === 'precision') return; // лишние знаки не вводятся; вставка длиннее — остаётся и даёт ошибку
+    setVal(raw, e);
+  };
+  const setMax = (e) => { if (onMax) { onMax(e); return; } const m = rules && rules.balance != null ? amountMax(rules) : null; if (m != null) setVal(m, e); };
+  const got = receive ?? (chk && chk.ok && rules && rules.fee != null ? `${receiveLabel} ${amountFormat(chk.receive)}${rules.ticker ? DATA_NBSP + rules.ticker : ''}` : undefined);
+  const describedby = [description != null && `${id}-d`, showFee && (fee != null || got != null) && `${id}-f`, st === 'error' && msg && `${id}-m`].filter(Boolean).join(' ') || undefined;
+  return h('div', { className: cx('emcd-input-amount', st === 'error' && 'emcd-input-amount--error', off && 'emcd-input-amount--disabled', st === 'focus' && 'emcd-input-amount--focus', className) },
+    h('div', { className: 'emcd-input-amount__header' },
+      h('span', { className: 'emcd-input-amount__label' }, h('label', { htmlFor: id, className: 'emcd-input-amount__label-text' }, label),
+        infoIcon && infoText && h(Tooltip, { text: infoText }, h('button', { type: 'button', className: 'emcd-input-amount__info', 'aria-label': infoLabel, disabled: off }, I.info()))),
+      showBalance && balance != null && h('span', { className: 'emcd-input-amount__balance' }, h('span', { className: 'emcd-input-amount__balance-value' }, balance),
+        h(Button, { type: 'link', size: 's', label: maxLabel, disabled: off, onClick: setMax }))),
+    h('div', { className: 'emcd-input-amount__row' },
+      h('div', { className: 'emcd-input-amount__amount' },
+        h('input', { ref, id, type: 'text', inputMode: 'decimal', autoComplete: 'off', className: 'emcd-input-amount__value', value: text, placeholder, disabled: off,
+          'aria-invalid': st === 'error' || undefined, 'aria-describedby': describedby, onChange: onInput, ...rest }),
+        description != null && h('span', { id: `${id}-d`, className: 'emcd-input-amount__description' }, description)),
+      showCurrency && currency != null && h(Button, { type: 'secondary', size: 'm', label: currency, className: 'emcd-input-amount__currency', disabled: off, onClick: onCurrency,
+        iconLeft: coin ? h(Coin, { coin, size: 'xs' }) : undefined, iconRight: h(Icon, { name: 'chevron-down' }) })),
+    showFee && (fee != null || got != null) && h('div', { id: `${id}-f`, className: 'emcd-input-amount__fee' },
+      fee != null && h('span', { className: 'emcd-input-amount__fee-text' }, fee), got != null && h('span', { className: 'emcd-input-amount__receive' }, got)),
+    st === 'error' && msg && h('p', { id: `${id}-m`, className: 'emcd-input-amount__message', role: 'alert' }, msg));
+});
+window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, TableSummaryBar, StatStrip, FleetSummary, Address, InputAmount, dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction };
 })();

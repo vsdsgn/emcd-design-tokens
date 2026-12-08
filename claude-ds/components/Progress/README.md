@@ -15,3 +15,5 @@
 **Доступность:** `role="progressbar"` с `aria-valuenow` / `aria-valuetext`; Indeterminate — без значения. Тон дублируется значением.
 
 Классы: `emcd-progress [emcd-progress--m] [emcd-progress--{success|warning|danger}] [emcd-progress--indeterminate]`; внутри `emcd-progress__row` (`emcd-progress__label`, `emcd-progress__value`), `emcd-progress__track` → `emcd-progress__fill`.
+
+**Доступное имя (08.12, E-491):** `aria-label` и `aria-labelledby` попадают на элемент с `role=progressbar`; без имени — предупреждение разработки.

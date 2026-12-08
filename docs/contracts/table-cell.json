@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "table-cell",
  "name": "Table cell",
- "version": "d19f07ef0b6b",
+ "version": "45a6eccad31c",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -282,13 +282,12 @@
   "service": false,
   "props": [
    "`align`: start | end",
-   "`content`: string или слот",
-   "`skeleton`: boolean",
-   "`disabled`: boolean",
-   "`stale`: boolean",
-   "`noData`: boolean"
+   "`primary`, `secondary`: текст; содержимое-слот — `children` (React) / слот по умолчанию (Vue)",
+   "`state`: default | skeleton | disabled | no-data | stale (`skeleton`, `disabled`: boolean — прежний способ, оставлен)",
+   "`updated`: давность для stale (вторая строка)",
+   "`noDataText` — текст для читалки"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -305,7 +304,7 @@
     "`stale`",
     "`noData`"
    ],
-   "note": null
+   "note": "Skeleton, Disabled, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)"
   },
   "notes": []
  },
@@ -319,6 +318,9 @@
    "name": "TableCell",
    "file": "packages/react/src/index.js",
    "props": [
+    "state",
+    "updated",
+    "noDataText",
     "align",
     "primary",
     "secondary",
@@ -337,7 +339,10 @@
     "primary",
     "secondary",
     "skeleton",
-    "disabled"
+    "disabled",
+    "state",
+    "updated",
+    "noDataText"
    ]
   },
   "claudeDs": {

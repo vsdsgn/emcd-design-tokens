@@ -123,8 +123,8 @@
 Код в репо: React `packages/react/src/index.js` (`ChartPlot`), Vue `packages/vue/src/DsChartPlot.vue`, CSS `claude-ds/components/ChartPlot/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartPlot>`; Flutter: `DsChartPlot`.
-- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars | range-bars; `values`: positive | negative | gaps; `skeleton`: boolean; `empty`: boolean; `disabled`: boolean; `error`: boolean.
-- Состояния (Default, Hover, Skeleton, Empty, Disabled, Error): Hover — из платформы, не props; `skeleton`, `empty`, `disabled`, `error` — props.
+- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars (Range bars — только в Figma); `series`: [{ name, data, unit, format, marker }]; `labels`, `xTicks`, `yLeft`, `yRight`, `format`, `height`; `state`: default | skeleton | empty | disabled | error; `emptyText`; `errorText`, `retryLabel`, повтор — `onRetry` (React) / событие `retry` (Vue, `showRetry`); `interactive`: boolean = true; `index` (v-model:index), `dates`, `times`, `valueFormat`, `noDataText`; ось Values — не prop, а данные: отрицательное число → шкала со знаком и линия нуля; null / '' / NaN → пропуск.
+- Состояния (Default, Hover, Skeleton, Empty, Disabled, Error): Hover — из платформы, не props; Skeleton, Empty, Disabled, Error — значения prop `state`; Empty ставится и сам, когда нет ни одной конечной точки (08.12, E-484).
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

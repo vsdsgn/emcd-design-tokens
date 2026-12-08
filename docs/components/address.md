@@ -91,11 +91,11 @@
 - Описание: 1633 знаков, разделы: Status: Level: Short — Копировать — Когда использовать: Когда нет: A11y: Формат адреса: Правила: State (08.
 
 ## 13. Code projection
-Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
+Код в репо: React `packages/react/src/index.js` (`Address`), Vue `packages/vue/src/DsAddress.vue`, CSS `claude-ds/components/Address/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsAddress>`; Flutter: `DsAddress`.
-- Props: `format`: short | full; `showQR`: boolean = true; `message`: string или слот; `warning`: boolean; `error`: boolean.
-- Состояния (Default, Copied, Warning, Error): Copied — из значения или внутреннее, не props; `warning`, `error` — props.
+- Props: `format`: short | full; `state`: default | copied | warning | error — без него считается сам (копирование, проверка); `address`, `label`: строка; `showQR`: boolean = true; `message`: свой текст предупреждения или ошибки; `network`, `networkLabel`: выбранная сеть — адрес другой сети даёт Warning; `verify(address, family)`: проверка контрольной суммы продуктом — false даёт Error; `onCopy` / событие `copy`, `onQR` / событие `qr`; `copyLabel`, `qrLabel`, `copiedText`.
+- Состояния (Default, Copied, Warning, Error): Copied — из значения или внутреннее, не props; Copied, Warning, Error — значения prop `state` или считаются сами: Copied — 2 с после копирования, Warning / Error — по `network` и `verify` (08.12, GOAL-7 Q2).
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

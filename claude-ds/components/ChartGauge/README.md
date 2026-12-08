@@ -17,3 +17,5 @@
 **Доступность:** Segments — `role=group` с именем (Caption), значения — в легенде словами; Value — `role=img` с именем «подпись, значение, статус».
 
 Классы: `emcd-gauge [--value] [--{success|warning|danger|neutral}] [--empty]`, `__arc`, `__svg`, `__track [--round]`, `__segment --{tone}`, `__value-arc`, `__center`, `__total`, `__caption`, `__number`, `__tick --{min|max|t1|t2}`, `__legend`.
+
+**Перегрузка и пустое состояние (08.12, GOAL-7 Q2; E-499):** Type=Value при `percent > 100` или `state="overload"` — полная дуга `status/danger/solid` и Badge «Перегрузка 112 %». В `state="empty"` значения легенды — «—», не «0»: нет данных — не ноль; известный ноль (`count: 0`) показывается «0».

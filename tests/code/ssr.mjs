@@ -49,10 +49,12 @@ const TX_NESTED = new Set(['Transaction', 'DsTransaction']);
 // Перехват предупреждений: React пишет их в console.error / console.warn.
 const captured = [];
 const orig = { error: console.error, warn: console.warn };
+// 08.12: предупреждения разработки [EMCD DS] — провал, кроме ожидаемых: Toast Danger с явным duration разрешён решением 6 (GOAL-7 Q1), но предупреждает
+const DEV_WARN_OK = new Set(['Toast.duration']); const devWarnKeys = new Set();
 console.error = (...a) => captured.push(a.map(String).join(' '));
 // Предупреждения «следующий major» (docs/migration/next-major.md, L-081) — ожидаемы и не провал; ключи собираются и сверяются в конце.
 const nextMajorKeys = new Set();
-console.warn = (...a) => { const m = a.map(String).join(' '); const k = m.match(/^\[EMCD DS next-major\] ([\w.]+):/); if (k) nextMajorKeys.add(k[1]); else captured.push(m); };
+console.warn = (...a) => { const m = a.map(String).join(' '); const k = m.match(/^\[EMCD DS next-major\] ([\w.]+):/); const dw = m.match(/^\[EMCD DS\] ([\w.]+):/); if (k) nextMajorKeys.add(k[1]); else if (dw && DEV_WARN_OK.has(dw[1])) devWarnKeys.add(dw[1]); else captured.push(m); };
 const restore = () => { console.error = orig.error; console.warn = orig.warn; };
 
 // ───────────── React ─────────────
@@ -336,7 +338,38 @@ const WRAP = {
   TableRow: (el) => h('table', null, h('tbody', null, el)),
   KeyValueRow: (el) => h('dl', null, el),
 };
-const exported = Object.keys(R).filter((k) => k !== 'components');
+// 08.12 (GOAL-7 Q2): состояния данных, перегрузка, графики со знаком и пропусками, ошибка / повтор, проверка сумм, адресов и дат
+RC.ChartPlot.push({ type: 'line', series: [{ name: 'PnL', data: [5, -5, 0, null, 5], unit: 'USDT' }], labels: ['1', '2', '3', '4', '5'], index: 3, label: 'PnL' }, { type: 'bars', series: [{ data: [3, -2, 0, null] }], label: 'x' }, { type: 'area', series: [{ data: [1, null, null, 2, 3] }], label: 'x' },
+  { type: 'stacked-bars', series: [{ data: [1, -2] }, { data: [3, null] }], label: 'x' }, { state: 'error', onRetry: () => {}, label: 'x' }, { state: 'error', label: 'x' }, { type: 'line', series: [{ data: [null, null] }], label: 'x' });
+RC.Sparkline.push({ data: [1, -1, null, 2], label: 'Тренд' }, { type: 'bars', data: [0, -3, null, 2] });
+RC.ChartTooltip.push({ date: '23.06.2026', rows: [{ label: 'Плата 1', noData: true }, { label: 'Плата 2', value: '0', series: 2 }] });
+RC.ChartMetric.push({ label: 'Текущий хешрейт', unit: 'TH/s', state: 'no-data', tone: 'danger', icon: true }, { label: 'Текущий хешрейт', value: '89.94', unit: 'TH/s', state: 'stale', updated: '5 мин назад' }, { label: 'x', value: '0', unit: 'TH/s' }, { label: 'x', state: 'skeleton' });
+RC.StatCard.push(...['s', 'm'].flatMap((size) => ['start', 'center'].flatMap((align) => [{ size, align, label: 'Хешрейт', unit: 'TH/s', state: 'no-data', tone: 'danger' }, { size, align, label: 'Хешрейт', value: '124.5', unit: 'TH/s', state: 'stale', updated: '5 мин назад' },
+  { size, align, label: 'Хешрейт', state: 'error', onRetry: () => {} }])), { label: 'x', state: 'error' }, { label: 'x', state: 'skeleton' }, { label: 'x', value: '0', unit: 'TH/s' });
+RC.KeyValueRow.push({ label: 'Комиссия сети', state: 'no-data' }, { label: 'Комиссия сети', value: '0.0005 BTC', state: 'stale' }, { label: 'x', state: 'skeleton' });
+RC.TableCell.push({ state: 'no-data' }, { align: 'end', state: 'no-data' }, { primary: '14.6 TH/s', secondary: 'x', state: 'stale', updated: '5 мин назад' }, { align: 'end', children: 'x', state: 'stale', updated: '1 ч назад' }, { state: 'skeleton' }, { primary: 'x', state: 'disabled' });
+RC.StatusBar.push({ caption: 'Статусы', state: 'no-data', segments: [{ tone: 'danger', label: 'Сбой' }] }, { caption: 'Статусы', state: 'stale', updated: '5 мин назад', segments: [{ tone: 'danger', label: 'Сбой', count: 0 }, { tone: 'success', label: 'Норма', count: 7 }, { tone: 'neutral', label: 'Выкл' }] });
+RC.FleetSummary.push({ type: 'capacity', metrics: [{ label: 'Общая', value: '115', unit: 'kW' }, { label: 'Используемая', value: '126', unit: 'kW' }, { label: 'Превышение', value: '+11', unit: 'kW' }], capacity: { used: 126, total: 115, unit: 'kW' } },
+  { type: 'capacity', layout: 'stack', metrics: [{ label: 'Общая', value: '115', unit: 'kW' }], capacity: { used: 20, total: 0 } }, { type: 'capacity', state: 'no-data', metrics: [{ label: 'Общая', unit: 'kW' }], capacity: {} },
+  { type: 'capacity', state: 'stale', updated: '5 мин назад', metrics: [{ label: 'Общая', value: '115', unit: 'kW' }], capacity: { used: 50, total: 115 } }, { state: 'no-data', metrics: [{ label: 'Всего' }], caption: 'Статусы', segments: [] }, { state: 'stale', updated: '5 мин назад', metrics: [{ label: 'Всего', value: '1' }], caption: 'Статусы', segments: [{ tone: 'success', label: 'Норма', count: 1 }] });
+RC.StatStrip.push({ state: 'no-data', stats: [{ label: 'Добыто', caption: 'x' }, { label: 'К выплате' }] }, { state: 'stale', updated: 'Обновлено 5 мин назад', stats: [{ label: 'Добыто', value: '1 ETC', caption: 'x' }, { label: 'К выплате', value: '2 ETC' }] }, { layout: 'hero', state: 'no-data', stats: [{ label: 'a' }, { label: 'b' }, { label: 'c' }] });
+RC.ChartGauge.push({ type: 'value', percent: 112, value: '20 561', scale: ['<50%', '>80%', '>90%', '>100%'] }, { type: 'value', state: 'overload', percent: 100, value: '1', badge: 'Перегрузка' }, { state: 'empty', segments: [{ tone: 'danger', count: 5 }, { tone: 'success' }], caption: 'x' }, { segments: [{ tone: 'danger', count: 0 }, { tone: 'success' }], value: '0', caption: 'x' });
+RC.DateRangePanel.push({ today: '2026-10-31', min: '2026-10-28', max: '2026-10-31' }, { today: '2026-10-31', state: 'invalid', hint: 'Конец периода — не позже сегодня', value: { from: '2026-10-30', to: '2026-10-31' } }, { today: '2026-10-31', maxDays: 7, value: { from: '2026-10-01', to: '2026-10-31' }, hint: undefined }, { today: '2026-10-31', hint: 'Не больше 90 дней', presets: false });
+RC.DateRangeField.push({ panel: true, value: { from: '2026-10-31', to: '2026-10-25' } });
+RC.Modal.push({ header: 'empty', label: 'Подтверждение', children: 'x' });
+RC.Status.push({ showLabel: false, 'aria-label': 'Онлайн' });
+RC.Progress.push({ percent: 30, 'aria-label': 'Загрузка файла' }, { percent: 30, 'aria-labelledby': 'x' });
+RC.Toast.push({ title: 'Нет сети', tone: 'danger' }, { title: 'x', duration: 0 }, { title: 'x', actions: true });
+RC.Address = [{ label: 'Адрес BTC', address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa' }, { format: 'full', label: 'Адрес USDT · TRC20', address: 'THKxXEr9uPq2Lm7VbN4cWz8sDy3AfpUh5K', showQR: false },
+  { state: 'copied', address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'x' }, { address: 'THKxXEr9uPq2Lm7VbN4cWz8sDy3AfpUh5K', network: 'ERC20', label: 'x' }, { format: 'full', address: '0x52908400098527886E0F7030069857D2E4169EE7', network: 'ERC20', verify: () => false, label: 'x' },
+  { state: 'warning', message: 'Адрес из другой сети: TRC20, выбрана ERC20', address: 'x', label: 'x' }, { state: 'error', message: 'Контрольная сумма не сошлась', address: 'x' }];
+RC.InputAmount = [{ label: 'Пополняю', description: 'От 1000 USDT', balance: '0.40004192', currency: 'USDT', coin: 'usdt' }, ...['focus', 'hover', 'filled', 'disabled', 'skeleton'].map((state) => ({ state, label: 'Вывожу', value: '1 250.00', balance: '1', currency: 'USDT', onChange: () => {} })),
+  { state: 'error', label: 'x', value: '1', message: 'Недостаточно средств на балансе', onChange: () => {}, infoIcon: true, infoText: 'x', showCurrency: false }, { label: 'x', value: '1250', onChange: () => {}, showFee: true, fee: 'Комиссия сети 1 USDT', receive: 'К получению 1 249.00 USDT' },
+  { label: 'x', value: '20000', onChange: () => {}, rules: { decimals: 2, max: '10000', ticker: 'USDT' }, showBalance: false }, { label: 'x', value: '100', onChange: () => {}, showFee: true, fee: 'Комиссия сети 1 USDT', rules: { decimals: 2, fee: 1, balance: 500, ticker: 'USDT' }, balance: '500' }];
+// Помощники (экспорт списком) — функции, не компоненты
+const HELPERS = ['dataNum', 'capacityState', 'amountParse', 'amountUnits', 'amountFromUnits', 'amountFormat', 'amountMax', 'amountCheck', 'addressShort', 'addressFamily', 'addressCheck', 'dateRangeCheck', 'dateRangeMessage', 'nestedAction'];
+for (const k of HELPERS) if (typeof R[k] !== 'function') failures.push(`React: помощник ${k} не экспортирован`);
+const exported = Object.keys(R).filter((k) => k !== 'components' && !HELPERS.includes(k));
 for (const name of exported) {
   const cases = RC[name];
   if (!cases) { failures.push(`React ${name}: нет представительных props в tests/code/ssr.mjs`); continue; }
@@ -402,7 +435,7 @@ const VC = {
   DsInput: [[{ label: 'Сумма' }], [{ size: 'l', labelPosition: 'above', label: 'x', hint: 'y', counter: '0/64', suffix: 'USDT' }, { leading: vico, trailing: vico }],
     ...['error', 'disabled', 'readonly', 'loading', 'skeleton'].map((state) => [{ state, label: 'x' }])],
   DsTextarea: [[{ label: 'Комментарий' }], [{ size: 'l', label: 'x', maxlength: 200, modelValue: 'Текст' }], [{ state: 'error', error: 'Пусто' }]],
-  DsModal: [[{ title: 'Вывод' }, { default: () => 'Текст', footer: () => 'кнопки' }], [{ header: 'illustration', title: 'Готово', description: 'Описание', width: 'lg' }, { illustration: () => 'img' }], [{ header: 'coin', footer: 'horizontal', title: 'x', description: 'y', divider: true, width: 'sm' }], [{ header: 'empty', footer: 'none', scrim: false }], [{ open: false }]],
+  DsModal: [[{ title: 'Вывод' }, { default: () => 'Текст', footer: () => 'кнопки' }], [{ header: 'illustration', title: 'Готово', description: 'Описание', width: 'lg' }, { illustration: () => 'img' }], [{ header: 'coin', footer: 'horizontal', title: 'x', description: 'y', divider: true, width: 'sm' }], [{ header: 'empty', footer: 'none', scrim: false, label: 'Окно' }], [{ open: false }]],
   DsCounter: [[{ value: 12 }], [{ size: 'm', tone: 'accent', value: 3 }], [{ tone: 'danger', value: 99 }]],
   DsStatus: ['success', 'warning', 'danger', 'info', 'neutral'].map((tone) => [{ tone, size: 'm', label: 'Активен' }]).concat([[{ showLabel: false, label: 'x' }]]),
   DsAvatar: [[{ name: 'Иван' }], [{ name: 'Иван Петров' }], [{ size: 'xs', name: 'Иван Петров' }], [{ size: 's', initials: 'И', status: true }], [{ size: 'm', src: 'a.png' }], [{ size: 'l', type: 'icon' }], [{ skeleton: true }]],
@@ -411,7 +444,7 @@ const VC = {
   DsSkeleton: [[{}], [{ shape: 'title', width: 200 }], [{ shape: 'circle', width: 24, height: 24 }], [{ shape: 'rect', height: '80px' }]],
   DsBulkActionBar: [[{ count: 2, total: 120, actions: [{ label: 'Перевести' }] }]],
   DsStatusBar: [[{ caption: 'Статусы', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'success', label: 'Норма', count: 16500 }, { tone: 'neutral', label: 'Выкл', count: 0, value: '—' }] }]],
-  DsProgress: [[{ label: 'Лимит', value: '6 000 / 10 000', percent: 60 }], [{ tone: 'danger', size: 'm', percent: 100 }], [{ mode: 'indeterminate', label: 'x' }]],
+  DsProgress: [[{ label: 'Лимит', value: '6 000 / 10 000', percent: 60 }], [{ tone: 'danger', size: 'm', percent: 100, label: 'x' }], [{ mode: 'indeterminate', label: 'x' }]],
   DsAmount: ['s', 'm', 'l', 'xl'].map((size) => [{ size, sign: 'positive', value: '0.1234', ticker: 'BTC', fiat: '≈ $2,731.40' }]).concat([[{ sign: 'negative', align: 'end', value: 5, ticker: 'USDT', showFiat: false }]])
     .concat(['s', 'm', 'l', 'xl'].map((size) => [{ size, skeleton: true, sign: 'positive' }]), [[{ skeleton: true, align: 'end', showFiat: false }]], [[{ size: 'xl', tone: 'success', value: '≈ $352 665.84' }], [{ tone: 'danger', value: '120.01', ticker: '$' }], [{ tone: 'success', sign: 'negative', value: 1 }]]),
   DsCard: [[{}, { default: () => 'x' }], [{ level: 0, radius: 'surface', padding: 'l' }, { default: () => 'x' }], [{ level: 2, href: '#' }, { default: () => 'x' }], [{ level: 2, ambientLight: true }, { default: () => 'x' }]],
@@ -545,6 +578,33 @@ VC.DsChartGauge = [[{ segments: [{ tone: 'danger', label: 'Сбой', count: 100
 VC.DsChartAxis = [[{ labels: ['20 TH/s', '0 TH/s'] }], [{ position: 'right', labels: ['2.0%', '0%'], height: '200px' }], [{ position: 'bottom', labels: ['00:00', '24:00'] }]];
 VC.DsTooltipTour = [[{ title: 'Подключи Watcher link', description: 'x' }, { media: () => vh('img', { src: 'a.png', alt: '' }) }], [{ tone: 'accent', placement: 'bottom', title: 'x', step: 4, total: 4, showStep: true, showSkip: true }], [{ title: 'x', showClose: false, showMedia: false, showProgress: false }]];
 VC.DsTableHeaderCell.push([{ label: 'Сумма', showInfo: true }], [{ label: 'ID', sort: 'ascending', selectAll: true, showInfo: true }]);
+
+// 08.12 (GOAL-7 Q2): те же состояния на Vue
+VC.DsChartPlot.push([{ type: 'line', series: [{ name: 'PnL', data: [5, -5, 0, null, 5], unit: 'USDT' }], labels: ['1', '2', '3', '4', '5'], index: 3, label: 'PnL' }], [{ type: 'bars', series: [{ data: [3, -2, 0, null] }], label: 'x' }], [{ type: 'area', series: [{ data: [1, null, null, 2, 3] }], label: 'x' }],
+  [{ type: 'stacked-bars', series: [{ data: [1, -2] }, { data: [3, null] }], label: 'x' }], [{ state: 'error', label: 'x' }], [{ state: 'error', showRetry: false, label: 'x' }]);
+VC.DsSparkline.push([{ data: [1, -1, null, 2], label: 'Тренд' }], [{ type: 'bars', data: [0, -3, null, 2] }]);
+VC.DsChartTooltip.push([{ date: '23.06.2026', rows: [{ label: 'Плата 1', noData: true }, { label: 'Плата 2', value: '0', series: 2 }] }]);
+VC.DsChartMetric.push([{ label: 'Текущий хешрейт', unit: 'TH/s', state: 'no-data', tone: 'danger', icon: true }], [{ label: 'Текущий хешрейт', value: '89.94', unit: 'TH/s', state: 'stale', updated: '5 мин назад' }], [{ label: 'x', state: 'skeleton' }]);
+VC.DsStatCard.push(...['s', 'm'].flatMap((size) => ['start', 'center'].flatMap((align) => [[{ size, align, label: 'Хешрейт', unit: 'TH/s', state: 'no-data', tone: 'danger' }], [{ size, align, label: 'Хешрейт', value: '124.5', unit: 'TH/s', state: 'stale', updated: '5 мин назад' }],
+  [{ size, align, label: 'Хешрейт', state: 'error' }]])), [{ label: 'x', state: 'error', showRetry: false }], [{ label: 'x', state: 'skeleton' }]);
+VC.DsKeyValueRow.push([{ label: 'Комиссия сети', state: 'no-data' }], [{ label: 'Комиссия сети', value: '0.0005 BTC', state: 'stale' }], [{ label: 'x', state: 'skeleton' }]);
+VC.DsTableCell.push([{ state: 'no-data' }], [{ align: 'end', state: 'no-data' }], [{ primary: '14.6 TH/s', secondary: 'x', state: 'stale', updated: '5 мин назад' }], [{ align: 'end', state: 'stale', updated: '1 ч назад' }, { default: () => 'x' }], [{ state: 'skeleton' }], [{ primary: 'x', state: 'disabled' }]);
+VC.DsStatusBar.push([{ caption: 'Статусы', state: 'no-data', segments: [{ tone: 'danger', label: 'Сбой' }] }], [{ caption: 'Статусы', state: 'stale', updated: '5 мин назад', segments: [{ tone: 'danger', label: 'Сбой', count: 0 }, { tone: 'success', label: 'Норма', count: 7 }, { tone: 'neutral', label: 'Выкл' }] }]);
+VC.DsFleetSummary.push([{ type: 'capacity', metrics: [{ label: 'Общая', value: '115', unit: 'kW' }], capacity: { used: 126, total: 115, unit: 'kW' } }], [{ type: 'capacity', layout: 'stack', metrics: [], capacity: { used: 20, total: 0 } }], [{ type: 'capacity', state: 'no-data', metrics: [{ label: 'Общая', unit: 'kW' }] }],
+  [{ type: 'capacity', state: 'stale', updated: '5 мин назад', metrics: [], capacity: { used: 50, total: 115 } }], [{ state: 'no-data', metrics: [{ label: 'Всего' }], caption: 'Статусы' }], [{ state: 'stale', updated: '5 мин назад', metrics: [], caption: 'Статусы', segments: [{ tone: 'success', label: 'Норма', count: 1 }] }]);
+VC.DsStatStrip.push([{ state: 'no-data', stats: [{ label: 'Добыто', caption: 'x' }, { label: 'К выплате' }] }], [{ state: 'stale', updated: 'Обновлено 5 мин назад', stats: [{ label: 'Добыто', value: '1 ETC', caption: 'x' }, { label: 'К выплате', value: '2 ETC' }] }], [{ layout: 'hero', state: 'no-data', stats: [{ label: 'a' }, { label: 'b' }, { label: 'c' }] }]);
+VC.DsChartGauge.push([{ type: 'value', percent: 112, value: '20 561' }], [{ type: 'value', state: 'overload', percent: 100, value: '1', badge: 'Перегрузка' }], [{ state: 'empty', segments: [{ tone: 'danger', count: 5 }, { tone: 'success' }], caption: 'x' }], [{ segments: [{ tone: 'danger', count: 0 }, { tone: 'success' }], value: '0', caption: 'x' }]);
+VC.DsDateRangePanel.push([{ today: '2026-10-31', min: '2026-10-28', max: '2026-10-31' }], [{ today: '2026-10-31', state: 'invalid', hint: 'Конец периода — не позже сегодня', modelValue: { from: '2026-10-30', to: '2026-10-31' } }], [{ today: '2026-10-31', maxDays: 7, modelValue: { from: '2026-10-01', to: '2026-10-31' } }], [{ today: '2026-10-31', hint: 'Не больше 90 дней', presets: false }]);
+VC.DsDateRangeField.push([{ panel: true, modelValue: { from: '2026-10-31', to: '2026-10-25' } }]);
+VC.DsModal.push([{ header: 'empty', label: 'Подтверждение' }]);
+VC.DsStatus.push([{ showLabel: false, 'aria-label': 'Онлайн' }]);
+VC.DsProgress.push([{ percent: 30, 'aria-label': 'Загрузка файла' }], [{ percent: 30, 'aria-labelledby': 'x' }]);
+VC.DsToast.push([{ title: 'Нет сети', tone: 'danger' }], [{ title: 'x', duration: 0 }], [{ title: 'x', actions: true }]);
+VC.DsAddress = [[{ label: 'Адрес BTC', address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa' }], [{ format: 'full', label: 'Адрес USDT · TRC20', address: 'THKxXEr9uPq2Lm7VbN4cWz8sDy3AfpUh5K', showQR: false }], [{ state: 'copied', address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'x' }],
+  [{ address: 'THKxXEr9uPq2Lm7VbN4cWz8sDy3AfpUh5K', network: 'ERC20', label: 'x' }], [{ format: 'full', address: '0x52908400098527886E0F7030069857D2E4169EE7', network: 'ERC20', verify: () => false, label: 'x' }], [{ state: 'warning', message: 'Адрес из другой сети: TRC20, выбрана ERC20', address: 'x', label: 'x' }], [{ state: 'error', message: 'x', address: 'x' }]];
+VC.DsInputAmount = [[{ label: 'Пополняю', description: 'От 1000 USDT', balance: '0.40004192', currency: 'USDT', coin: 'usdt' }], ...['focus', 'hover', 'filled', 'disabled', 'skeleton'].map((state) => [{ state, label: 'Вывожу', modelValue: '1 250.00', balance: '1', currency: 'USDT' }]),
+  [{ state: 'error', label: 'x', modelValue: '1', message: 'Недостаточно средств на балансе', infoIcon: true, infoText: 'x', showCurrency: false }], [{ label: 'x', modelValue: '1250', showFee: true, fee: 'Комиссия сети 1 USDT', receive: 'К получению 1 249.00 USDT' }],
+  [{ label: 'x', modelValue: '20000', rules: { decimals: 2, max: '10000', ticker: 'USDT' }, showBalance: false }], [{ label: 'x', modelValue: '100', showFee: true, fee: 'Комиссия сети 1 USDT', rules: { decimals: 2, fee: 1, balance: 500, ticker: 'USDT' }, balance: '500' }]];
 
 const VWRAP = {
   DsTableHeaderCell: (n) => vh('table', null, [vh('thead', null, [vh('tr', null, [n])])]),
