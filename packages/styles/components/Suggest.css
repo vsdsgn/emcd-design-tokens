@@ -1,0 +1,48 @@
+/* Suggest — 🟡 beta (Figma «🟡 Suggest»: Layout Card · Strip × Tone). Сообщение внутри страницы; заменяет Alert и Banner.
+   Тона Info нет: Info = цвет бренда → Accent. Действие — Secondary S у всех тонов (26.11; Primary внутри Suggest не используем).
+   01.12 — перенос 1:1 legacy Banner 2.0: подложка surface/level-2 + обводка border/subtle у всех тонов; тон — иконка. Только Expressive (Base — нейтрально, Стефан 01.12):
+   обводка цвета тона status/…/solid (decor/tint) и свечение снизу light/status/<тон> с размытием light/ambient/blur (decor/light).
+   Card — radius/control 12; Strip — radius/control-sm 10. */
+.emcd-suggest { --bg: var(--surface-level-2, var(--surface-raised)); --icon: var(--icon-secondary); --tone-border: var(--status-neutral-solid); --light: var(--light-status-neutral);
+  position: relative; box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--space-16, 16px); width: 480px; max-width: 100%;
+  padding: var(--surface-padding-md, 16px) var(--space-48, 48px) var(--surface-padding-md, 16px) var(--surface-padding-md, 16px); border-radius: var(--radius-control, 12px);
+  background: var(--bg); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
+.emcd-suggest > :not(.emcd-suggest__decor) { position: relative; }
+.emcd-suggest > .emcd-suggest__close.emcd-btn { position: absolute; }
+.emcd-suggest--strip > .emcd-suggest__close.emcd-btn { position: static; }
+.emcd-suggest__decor { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; display: none; }
+.emcd-suggest__light { position: absolute; left: 0; right: 0; top: calc(100% - 36px); height: 68px; border-radius: 50%; background: var(--light, transparent); filter: blur(var(--light-ambient-blur, 0px)); }
+[data-style="expressive"] .emcd-suggest__decor { display: block; }
+[data-style="expressive"] .emcd-suggest__decor::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--tone-border); }
+.emcd-suggest--no-close { padding-right: var(--surface-padding-md, 16px); }
+.emcd-suggest__leading { flex: none; display: inline-flex; color: var(--icon); }
+.emcd-suggest__leading > svg { width: var(--icon-size-md, 20px); height: var(--icon-size-md, 20px); }
+.emcd-suggest__content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-12, 12px); }
+.emcd-suggest__text { display: flex; flex-direction: column; gap: var(--space-4, 4px); min-width: 0; }
+.emcd-suggest__title { margin: 0; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 20px) var(--font-sans); color: var(--text-primary); }
+.emcd-suggest__desc { margin: 0; font: 400 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); }
+.emcd-suggest__actions { display: flex; flex-wrap: wrap; gap: var(--space-8, 8px); }
+.emcd-suggest__close.emcd-btn { position: absolute; top: var(--space-12, 12px); right: var(--space-12, 12px); }
+/* Strip (17.11, по продукту; радиус 01.12 — legacy App banner) — плашка radius/control-sm на всю ширину вверху страницы: без иконки, заголовок label/md цвета тона, центр по вертикали, кнопки и крестик в строку справа */
+.emcd-suggest--strip { width: 100%; align-items: center; padding: var(--surface-padding-sm, 12px) var(--surface-padding-md, 16px); border-radius: var(--radius-control-sm, 10px); }
+.emcd-suggest--strip .emcd-suggest__content { flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--space-16, 16px); }
+.emcd-suggest--strip .emcd-suggest__text { flex: 1 1 160px; } /* 19.11: в колонке 400 (Калькулятор) и на 375 текст и кнопка в одну строку, заголовок переносится */
+.emcd-suggest--strip .emcd-suggest__title { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); color: var(--text-primary); } /* 02.12 Стефан, вариант A: заголовок Strip — text/primary, как legacy Banner 2.0; тон — обводкой и иконкой */
+.emcd-suggest--strip .emcd-suggest__close.emcd-btn { position: static; flex: none; }
+/* Strip · toned (04.12, вариант A, ок Стефана; Figma Strip): подложка status/*/subtle (Accent — accent/subtle), обводка status/*/border (Accent — border/accent), иконка тона, кнопка Tertiary S.
+   Аддитивно: включается prop toned; в следующем major — умолчание для strip (NM-18, docs/LESSONS.md#l-081). Neutral — без изменений. */
+.emcd-suggest--strip.emcd-suggest--toned { align-items: flex-start; }
+.emcd-suggest--toned.emcd-suggest--accent { --bg: var(--accent-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-accent); }
+.emcd-suggest--toned.emcd-suggest--success { --bg: var(--status-success-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--status-success-border); }
+.emcd-suggest--toned.emcd-suggest--warning { --bg: var(--status-warning-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--status-warning-border); }
+.emcd-suggest--toned.emcd-suggest--danger { --bg: var(--status-danger-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--status-danger-border); }
+/* Tone */
+.emcd-suggest--accent { --icon: var(--icon-accent); --tone-border: var(--border-accent); --light: var(--light-status-brand); }
+.emcd-suggest--success { --icon: var(--icon-success); --tone-border: var(--status-success-solid); --light: var(--light-status-success); }
+.emcd-suggest--warning { --icon: var(--icon-warning); --tone-border: var(--status-warning-solid); --light: var(--light-status-attention); }
+.emcd-suggest--danger { --icon: var(--icon-danger); --tone-border: var(--status-danger-solid); --light: var(--light-status-error); }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-suggest__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:where(.emcd-fit) .emcd-suggest__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

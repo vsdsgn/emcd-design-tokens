@@ -129,9 +129,33 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   };
   return { W, H, n, L, R, grid, zero, gaps: bare ? [] : gaps, marks, xl: bare ? [] : xl, left: ticks(L, 'left'), right: R ? ticks(R, 'right') : [], skeleton, empty, error, hoverAt };
 }
+
+// E-639: thin X labels by their actual rendered bounds, preserving the point/tooltip data.
+function observeChartLabels(root) {
+  const row = root && root.querySelector('.emcd-chart-plot__x-row');
+  if (!row) return () => {};
+  const layout = () => {
+    const bounds = row.getBoundingClientRect();
+    if (!bounds.width) return;
+    let edge = bounds.left - 4;
+    for (const el of row.children) {
+      const box = el.getBoundingClientRect();
+      const show = box.left >= edge + 4 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1;
+      el.style.visibility = show ? '' : 'hidden';
+      if (show) edge = box.right;
+    }
+  };
+  layout();
+  const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(layout) : null;
+  observer?.observe(row);
+  // Font loading can change glyph widths without changing the row width.
+  const fonts = row.ownerDocument.fonts;
+  fonts?.addEventListener?.('loadingdone', layout);
+  return () => { observer?.disconnect(); fonts?.removeEventListener?.('loadingdone', layout); };
+}
 // @chart-core:end
 
-export { chartScale, chartModel };
+export { chartScale, chartModel, observeChartLabels };
 
 // Тултип у выбранной точки: справа от перекрестия, не помещается — слева, иначе прижат к краю области; если накрывает точку — в другую половину по высоте
 export function placeTooltip(box, tip, xPct, yPct) {

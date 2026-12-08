@@ -1,0 +1,7 @@
+:where(:root) {
+  --font-sans: var(--brand-font-family-text), "Inter", system-ui, sans-serif;
+  --font-display: var(--brand-font-family-display), "Inter", system-ui, sans-serif;
+  --font-mono: var(--brand-font-family-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --radius-xs: var(--brand-radius-xs); --radius-sm: var(--brand-radius-sm); --radius-control-xs: var(--brand-radius-control-xs);
+  --radius-2xs: var(--brand-radius-2xs); --radius-full: var(--brand-radius-full); --radius-lg: var(--brand-radius-lg); --radius-md: var(--brand-radius-md);
+}

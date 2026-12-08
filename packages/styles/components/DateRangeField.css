@@ -1,0 +1,16 @@
+/* Date range field — 🟡 beta (Figma «🟡 Date range field»: State). Поле периода на базе Input M с подписью на рамке: «ДД.ММ.ГГ → ДД.ММ.ГГ» + icon/calendar справа;
+   min-width size/field/min 160. Состояния — из Input (.emcd-field*). Панель с Calendar (Range) и пресетами — у продукта (onOpen). */
+.emcd-date-range { display: flex; min-width: var(--size-field-min, 160px); }
+.emcd-date-range .emcd-field { min-width: var(--size-field-min, 160px); }
+.emcd-date-range .emcd-input { cursor: pointer; }
+.emcd-date-range .emcd-input input { cursor: inherit; font-variant-numeric: tabular-nums; }
+.emcd-date-range .emcd-input__trailing { color: var(--icon-secondary); }
+.emcd-date-range .emcd-field--disabled .emcd-input { cursor: not-allowed; }
+.emcd-date-range .emcd-field--disabled .emcd-input__trailing { color: var(--icon-disabled); }
+/* Встроенная панель (panel): поповер с Date range panel под полем, у начала поля; у правого края экрана — по концу (--end); открыто (--open) — иконка календаря icon/primary. */
+.emcd-date-range { position: relative; }
+.emcd-date-range__popover { position: absolute; z-index: 30; top: calc(100% + var(--space-8, 8px)); inset-inline-start: 0; }
+.emcd-date-range__popover--end { inset-inline-start: auto; inset-inline-end: 0; }
+.emcd-date-range--open .emcd-input__trailing { color: var(--icon-primary); }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/dropdown` (1000) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-date-range__popover { z-index: var(--layer-dropdown, 1000); }

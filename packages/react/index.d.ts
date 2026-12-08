@@ -1146,6 +1146,16 @@ export interface TableRowProps {
 }
 export interface TableColumn<R = any> { key: string; label: ReactNode; align?: 'start' | 'end'; sortable?: boolean; width?: number | string; render?: (row: R) => ReactNode; /** Свойства Table header cell колонки: selectAll, selectStatus, onSelectAll. */ th?: Partial<TableHeaderCellProps> }
 export interface TableProps<R = any> {
+  /** Opt-in client pagination. Sort/filter the full rows before passing them; 0 keeps all rows. */
+  pageSize?: number;
+  page?: number;
+  defaultPage?: number;
+  onPageChange?: (page: number) => void;
+  /** Minimum table width; overflow stays inside a keyboard-focusable scroll region. */
+  minWidth?: number | string;
+  previousLabel?: string;
+  nextLabel?: string;
+  paginationLabel?: string;
   columns?: TableColumn<R>[];
   rows?: (R & { id?: string | number; selected?: boolean })[];
   density?: 'compact' | 'regular';

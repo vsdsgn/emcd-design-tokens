@@ -9,3 +9,6 @@
 **Доступность:** `table` с `aria-label` или `caption`; заголовки — `th scope=col` + `aria-sort`.
 
 Классы: `emcd-table-wrap`, `emcd-table`, `emcd-table__head`, `emcd-table__caption`. Набора в Figma нет (паттерн из beta-наборов Table header cell + Table row): статус в Claude DS — beta (08.12, E-469).
+
+
+Q6 (08.12.2026): правила пагинации, прокрутки, формы, направления значений и композиции — `packages/README.md`, разделы Q6.

@@ -962,3 +962,7 @@ Button заменён: новый компонент «Button» (страниц�
 
 ## 08.12 — Codex: восстановление после отключения Claude
 Изолированный checkpoint Q2/Q6 и исправление E-635; подробности и границы проверки: `docs/review/codex-recovery-2026-12-08.md`. Исходный рабочий каталог сохранён. Claude DS требует входа; синхронизация и Publish Figma не выполнены. GOAL-7 не закрыт.
+
+
+### Codex · Q6 и Chrome, 08.12.2026
+Chrome авторизован: экспорт Claude DS подтверждает отставание bundle.js/types. Обновление блокирует Organization disabled в связанном чате; live-snapshot не подменять. В изолированной ветке recovery — RTL React/Vue, пагинация и minWidth Table, выборочный CSS, формы/подписи графиков/документация Q6. Детали и проверенные результаты — docs/review/codex-recovery-2026-12-08.md. /srv исходник и main не менялись.

@@ -1,0 +1,10 @@
+/* Chart axis — 🟠 draft (Figma «🟠 Chart axis»: Position Left · Right · Bottom). Подписи осей рядом с Chart plot: Body/SM, text/tertiary, табличные цифры.
+   Left — ширина 48, текст по правому краю; Right — по левому краю; подпись Y центрирована на линии сетки (сверху вниз, равномерно). Bottom — ряд по краям и равномерно.
+   Сборка в Chart card · Content: [Chart axis Left] [Chart plot] [Chart axis Right] + под ними Chart axis Bottom шириной Chart plot. Цвет подписей не красим в цвет серии. */
+.emcd-chart-axis { box-sizing: border-box; color: var(--text-tertiary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-chart-axis--left, .emcd-chart-axis--right { position: relative; flex: none; width: 48px; }
+.emcd-chart-axis--left .emcd-chart-axis__label, .emcd-chart-axis--right .emcd-chart-axis__label { position: absolute; left: 0; right: 0; transform: translateY(-50%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-chart-axis--left .emcd-chart-axis__label { text-align: end; }
+.emcd-chart-axis--right .emcd-chart-axis__label { text-align: start; }
+.emcd-chart-axis--bottom { display: flex; justify-content: space-between; gap: var(--space-8, 8px); width: 100%; min-width: 0; }
+.emcd-chart-axis--bottom .emcd-chart-axis__label { white-space: nowrap; }

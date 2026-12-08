@@ -1,0 +1,73 @@
+/* Stat strip — 🟠 draft (виджет; Figma «Stat strip», WL B2C «Статистика», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md, поля space/28, зазор space/20;
+   2–4 показателя на равной ширине: подпись Label/LG text/secondary, через space/8 — значение Heading/LG и подпись Label/MD text/tertiary (зазор space/2); Divider Vertical перед итоговым. */
+.emcd-stat-strip { box-sizing: border-box; display: flex; align-items: stretch; gap: var(--surface-gap, 16px); width: 100%; min-width: 0; padding: var(--surface-padding-lg, 24px);
+  border-radius: var(--radius-container, 16px); /* 07.12 E-205: radius/container, surface/padding/lg, surface/gap (patterns §2.2) */ background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
+.emcd-stat-strip__stat { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-stat-strip__label { color: var(--text-secondary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+/* 03.12: ⓘ сразу после подписи (Figma Show info, label row HUG до ширины ячейки) */
+.emcd-stat-strip__label-row { display: flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; max-width: 100%; }
+.emcd-stat-strip__label-row .emcd-stat-strip__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat-strip__info { display: inline-flex; flex: none; padding: 0; border: 0; background: none; color: var(--icon-tertiary); cursor: help; border-radius: 50%; }
+.emcd-stat-strip__info svg { width: 16px; height: 16px; }
+.emcd-stat-strip__info:focus-visible { outline: var(--border-width-focus-ring, 2px) solid var(--border-focus-ring); outline-offset: 2px; }
+.emcd-stat-strip--hero .emcd-stat-strip__label-row { justify-content: center; }
+.emcd-stat-strip__body { display: flex; flex-direction: column; gap: var(--space-2, 2px); min-width: 0; }
+.emcd-stat-strip__value { color: var(--text-primary); font: 700 var(--type-heading-lg-size, 20px)/var(--type-heading-lg-line-height, 28px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.emcd-stat-strip__caption { color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-stat-strip__divider { align-self: stretch; height: auto; }
+/* Показатели — по верху (в Figma CENTER при равной высоте; длинное значение переносится — строки не съезжают). Узко (Compact): показатели в колонку, разделитель — горизонтальный */
+@media (max-width: 599px) { .emcd-stat-strip { flex-direction: column; align-items: stretch; } .emcd-stat-strip__divider { width: auto; height: var(--border-width-default, 1px); } }
+
+/* 03.12 (только добавлено): шапка и раскладки Stack / Hero. Без layout и шапки — прежний вид выше.
+   Шапка — Title (Heading/MD) + ровно один элемент справа (селектор — Button Tertiary + chevron-down, Button или Segmented). */
+.emcd-stat-strip--row, .emcd-stat-strip--stack, .emcd-stat-strip--hero { flex-direction: column; align-items: stretch; }
+.emcd-stat-strip__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); min-width: 0; }
+.emcd-stat-strip__title { margin: 0; flex: 1 1 auto; min-width: 0; color: var(--text-primary); font: 700 var(--type-heading-md-size, 18px)/var(--type-heading-md-line-height, 24px) var(--font-display, var(--font-sans)); }
+.emcd-stat-strip__trailing { flex: none; display: flex; align-items: center; }
+.emcd-stat-strip__stats { display: flex; align-items: stretch; gap: var(--space-20, 20px); min-width: 0; }
+.emcd-stat-strip--row .emcd-stat-strip__stats { flex-direction: row; }
+/* Stack — основной майнинг mobile web (127811:87013): поля 20, ячейки столбиком через 20, подпись Label/MD, зазоры 12 · 4, итог последним за линией */
+/* 07.12 E-205: Stack / Hero — отступ и радиус общие с корнем (surface/padding/lg, radius/container) */
+.emcd-stat-strip--stack .emcd-stat-strip__stats { flex-direction: column; }
+.emcd-stat-strip--stack .emcd-stat-strip__stat { gap: var(--space-12, 12px); }
+.emcd-stat-strip--stack .emcd-stat-strip__label { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
+.emcd-stat-strip--stack .emcd-stat-strip__body { gap: var(--space-4, 4px); }
+.emcd-stat-strip--stack .emcd-stat-strip__divider { width: auto; height: var(--border-width-default, 1px); }
+/* Hero — основной майнинг App (112802:82270): крупное значение по центру (Label/SM tertiary + Display/MD), линия, ниже ячейки по центру через Divider Vertical */
+.emcd-stat-strip__hero { display: flex; flex-direction: column; align-items: center; gap: var(--space-4, 4px); min-width: 0; text-align: center; }
+.emcd-stat-strip__hero-label { color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-stat-strip__hero-divider { flex: none; } /* 03.12: Divider Horizontal между hero и ячейками (маркер, ширина — от родителя) */
+.emcd-stat-strip__hero-value { color: var(--text-primary); font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
+.emcd-stat-strip--hero .emcd-stat-strip__stats { flex-direction: row; }
+.emcd-stat-strip--hero .emcd-stat-strip__stat { align-items: center; gap: var(--space-4, 4px); text-align: center; }
+.emcd-stat-strip--hero .emcd-stat-strip__body { align-items: center; }
+.emcd-stat-strip--hero .emcd-stat-strip__label, .emcd-stat-strip--hero .emcd-stat-strip__caption { color: var(--text-tertiary); font-size: var(--type-label-sm-size, 12px); line-height: var(--type-label-sm-line-height, 16px); }
+.emcd-stat-strip--hero .emcd-stat-strip__value { font: 700 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-display, var(--font-sans)); }
+@media (max-width: 599px) { .emcd-stat-strip--row .emcd-stat-strip__stats { flex-direction: column; } .emcd-stat-strip--hero .emcd-stat-strip__divider { width: var(--border-width-default, 1px); height: auto; } }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__caption, .emcd-stat-strip__title, .emcd-stat-strip__hero-label) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — значения «—» text/tertiary и подпись «Нет данных»; устарело — значения text/secondary и одна отметка давности (часы + «5 мин назад»)
+   в строке подписи у дальнего края — высота карточки = Default во всех Layout (ит. 2, E-544; Figma 3380:3823 · 3397:16818 · 3397:16890):
+   Row — отметка отдельной колонкой за показателями (stats row, зазор space/20), Stack — в строке первой подписи (зазор space/8), Hero — в строке подписи главного значения, подпись по центру.
+   Отметка в потоке: с подписью не пересекается при любой длине текста. */
+.emcd-stat-strip--no-data :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-tertiary); }
+.emcd-stat-strip--stale :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-secondary); }
+.emcd-stat-strip__age { flex: none; display: inline-flex; align-items: center; min-width: 0; max-width: 50%; }
+.emcd-stat-strip__age .emcd-data-age { min-width: 0; max-width: 100%; font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
+.emcd-stat-strip__stats-row { display: flex; align-items: flex-start; gap: var(--space-20, 20px); min-width: 0; }
+.emcd-stat-strip__stats-row > .emcd-stat-strip__stats { flex: 1 1 0; }
+.emcd-stat-strip__stats-row > .emcd-stat-strip__age { height: var(--type-label-lg-line-height, 24px); } /* по строке подписи Label/LG */
+.emcd-stat-strip__label-line { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-stat-strip__label-line > :first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat-strip__label-line > .emcd-stat-strip__label-row { overflow: visible; }
+/* Hero: боковые колонки равны, пока места хватает (подпись по центру); тесно — отметка не усекается, сжимается подпись («…») */
+.emcd-stat-strip__hero-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: var(--space-8, 8px); width: 100%; min-width: 0; }
+.emcd-stat-strip__hero-line > .emcd-stat-strip__hero-label { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat-strip__hero-line > .emcd-stat-strip__age { grid-column: 3; justify-self: end; max-width: none; }
+.emcd-stat-strip__hero-line .emcd-data-age { font-size: var(--type-label-sm-size, 12px); line-height: var(--type-label-sm-line-height, 16px); }
+
+/* E-635 / R-DAT-04: numeric values remain complete under emcd-fit. */
+:where(.emcd-fit) :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

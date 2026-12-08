@@ -3,8 +3,8 @@
      Hover (interactive, по умолчанию вкл.): указатель / касание → ближайшая точка — DsChartCrosshair + DsChartTooltip (dates / times — шапка, иначе labels); ← / → — по точкам, Home / End, Enter — закрепить, Esc — скрыть;
      aria-live озвучивает точку. v-model:index — выбранная точка (null — нет). Геометрия — chart.js. Контракт: docs/components/chart-plot.md -->
 <script setup>
-import { computed, ref, watch, nextTick, onBeforeUnmount } from 'vue';
-import { chartModel, placeTooltip } from './chart.js';
+import { computed, ref, watch, nextTick, onBeforeUnmount, onMounted } from 'vue';
+import { chartModel, placeTooltip, observeChartLabels } from './chart.js';
 import DsChartCrosshair from './DsChartCrosshair.vue';
 import DsChartTooltip from './DsChartTooltip.vue';
 import DsButton from './DsButton.vue';
@@ -38,6 +38,11 @@ const hv = computed(() => (k.value == null ? null : m.value.hoverAt(k.value)));
 const pinned = ref(false);
 const say = ref('');
 const root = ref(null); const box = ref(null); const tip = ref(null);
+let stopLabels = () => {};
+const refreshLabels = () => { stopLabels(); stopLabels = observeChartLabels(root.value); };
+onMounted(refreshLabels);
+watch(() => [props.labels, props.xTicks, props.state], refreshLabels, { flush: 'post', deep: true });
+onBeforeUnmount(() => stopLabels());
 const show = (j, speak) => { index.value = j; if (speak) say.value = j == null ? '' : m.value.hoverAt(j).summary; };
 const pick = (e) => { const r = box.value && box.value.getBoundingClientRect(); return r && r.width ? Math.min(m.value.n - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * m.value.n))) : null; };
 const onMove = (e) => { if (!live.value || pinned.value) return; const j = pick(e); if (j != null && j !== k.value) show(j); };

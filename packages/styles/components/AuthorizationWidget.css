@@ -1,0 +1,54 @@
+/* Authorization widget — 🟠 draft (виджет; Figma «Authorization widget», 1:1 по составу Geometria «AuthorizationWidget»). Карточка surface/level-1 + border/subtle, radius/sm, поля space/48,
+   ширина 436 (Figma; ширина колонки 338 = 436 − 2 × 48). Sign in · Registration: зазор 56 между формой и действиями; форма и поля — 32 (Segmented L, Input L, Password field L);
+   действия — 16: Button Primary XL, Divider «Или» + Button Tertiary XL, Button Text «Забыли пароль?» по центру. Reset password: зазор 32 — Icon button M «назад»,
+   заголовок Heading/XL + описание Body/LG text/tertiary (зазор 16), Input L, Button Primary XL (+ Button Text «Отправить письмо снова»). */
+.emcd-auth { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-56, 56px); width: 100%; max-width: 436px; margin: 0; padding: var(--space-48, 48px);
+  border-radius: var(--radius-sm, 8px); background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
+.emcd-auth--reset { gap: var(--space-32, 32px); }
+.emcd-auth__form, .emcd-auth__fields { display: flex; flex-direction: column; gap: var(--space-32, 32px); min-width: 0; }
+.emcd-auth__actions { display: flex; flex-direction: column; align-items: center; gap: var(--space-16, 16px); min-width: 0; }
+.emcd-auth__alt { display: flex; flex-direction: column; gap: var(--space-16, 16px); align-self: stretch; }
+.emcd-auth__wide { align-self: stretch; width: 100%; }
+.emcd-auth__back { align-self: flex-start; }
+.emcd-auth__header { display: flex; flex-direction: column; gap: var(--space-16, 16px); }
+.emcd-auth__title { margin: 0; color: var(--text-primary); font: 700 var(--type-heading-xl-size, 24px)/var(--type-heading-xl-line-height, 32px) var(--font-display, var(--font-sans)); overflow-wrap: anywhere; }
+.emcd-auth__desc { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-lg-size, 16px)/var(--type-body-lg-line-height, 24px) var(--font-sans); }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-auth__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.emcd-fit) .emcd-auth__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+/* 03.12 — оси Container × Step × Switch × State (Figma). Добавлено, прежний вид card (Sign in / Registration с Tabs, Reset) не меняется (L-081).
+   panel — правая панель split 585: без фона и рамки, поля space/64, зазор 32; screen — полный экран 375: фон surface/level-0, поля 16 / 32, кнопка внизу;
+   bare — только содержимое (тело Modal / Sheet), ширина size/modal/sm 400. Шапка шага: зазор 8 (Figma), заголовок Display/MD до 2 строк. */
+.emcd-auth--panel, .emcd-auth--screen, .emcd-auth--bare { gap: var(--space-32, 32px); border-radius: 0; box-shadow: none; background: none; }
+.emcd-auth--panel { max-width: 585px; padding: var(--space-64, 64px); }
+.emcd-auth--screen { max-width: 375px; min-height: 100%; padding: var(--space-16, 16px) var(--space-16, 16px) var(--space-32, 32px); background: var(--surface-level-0); }
+.emcd-auth--screen .emcd-auth__actions { margin-top: auto; }
+.emcd-auth--bare { max-width: var(--size-modal-sm, 400px); padding: 0; }
+.emcd-auth--card:not(.emcd-auth--reset)[data-step] { gap: var(--space-32, 32px); }
+.emcd-auth__nav { display: flex; align-items: center; justify-content: space-between; }
+.emcd-auth__close { margin-inline-start: auto; }
+.emcd-auth[data-step] .emcd-auth__header { gap: var(--space-8, 8px); }
+.emcd-auth[data-step] .emcd-auth__title { font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); }
+.emcd-auth[data-step="welcome"] .emcd-auth__header, .emcd-auth[data-step="code"] .emcd-auth__header { text-align: center; }
+.emcd-auth__fields { align-items: stretch; }
+.emcd-auth[data-step] .emcd-auth__fields { gap: var(--space-24, 24px); }
+.emcd-auth__switch { display: flex; align-items: center; gap: var(--space-4, 4px); margin: 0; min-width: 0; }
+.emcd-auth__switch-text { color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans);
+  max-width: var(--size-field-min, 160px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-auth__links { display: flex; justify-content: center; gap: var(--space-16, 16px); }
+.emcd-auth__code { align-self: center; box-sizing: border-box; height: var(--size-code-cell-md, 56px); padding: 0 var(--space-16, 16px); border: 0; border-radius: var(--radius-control, 12px);
+  background: var(--control-surface-default); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--control-border-default); color: var(--text-primary);
+  font: 500 var(--type-heading-md-size, 20px)/1 var(--font-mono, monospace); letter-spacing: 0.5em; text-align: center; }
+.emcd-auth__code[aria-invalid="true"] { box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--control-border-error); }
+.emcd-auth__error { margin: 0; color: var(--text-danger); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-auth__providers { display: flex; flex-direction: column; gap: var(--space-12, 12px); }
+.emcd-auth__footer { display: flex; flex-direction: column; gap: var(--space-8, 8px); }
+.emcd-auth__legal, .emcd-auth__support { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.emcd-auth__support { text-align: center; -webkit-line-clamp: 2; }
+.emcd-auth[data-step="welcome"] .emcd-auth__legal { text-align: center; }
+.emcd-auth[data-step] .emcd-auth__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }

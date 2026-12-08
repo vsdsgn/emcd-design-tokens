@@ -1,0 +1,32 @@
+/* Legend swatch — 🟡 beta (Figma «🟡 Legend swatch»: Marker × Series). Маркер серии 12 × 12 (size/legend-swatch): Dot — точка 8, Line — отрезок толщиной chart/stroke;
+   Bar (01.12, как legacy) — вертикальная полоска 2 × 12, radius/chip; маркер по умолчанию в Legend item и Chart tooltip. Tone — статусный цвет status/…/solid, размер 8 (Chart gauge).
+   Series 1 — border/accent (основная серия — бренд, 17.11), 2–8 — data/2…8; у линий серий 5–8 — пунктир (5 — 4/2, 6 — 2/2, 7 — 6/2/2/2, 8 — 1/2). Цвет тот же, что у серии на Chart plot. */
+.emcd-legend-swatch { --c: var(--border-accent); display: inline-grid; place-items: center; flex: none; width: var(--size-legend-swatch, 12px); height: var(--size-legend-swatch, 12px); }
+.emcd-legend-swatch__dot { width: 8px; height: 8px; border-radius: var(--radius-full, 9999px); /* E-382: Figma Marker — radius/full */ background: var(--c); }
+.emcd-legend-swatch svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.emcd-legend-swatch--line { place-items: stretch; }
+.emcd-legend-swatch line { stroke: var(--c); stroke-width: var(--chart-stroke, 2px); stroke-linecap: butt; }
+.emcd-legend-swatch--s1 { --c: var(--border-accent); }
+.emcd-legend-swatch--s2 { --c: var(--data-2); }
+.emcd-legend-swatch--s3 { --c: var(--data-3); }
+.emcd-legend-swatch--s4 { --c: var(--data-4); }
+.emcd-legend-swatch--s5 { --c: var(--data-5); }
+.emcd-legend-swatch--s6 { --c: var(--data-6); }
+.emcd-legend-swatch--s7 { --c: var(--data-7); }
+.emcd-legend-swatch--s8 { --c: var(--data-8); }
+.emcd-legend-swatch__dot { flex: none; }
+.emcd-legend-swatch--bar .emcd-legend-swatch__dot { width: 2px; height: 100%; }
+.emcd-legend-swatch--success, .emcd-legend-swatch--warning, .emcd-legend-swatch--danger, .emcd-legend-swatch--info, .emcd-legend-swatch--neutral { width: 8px; height: 8px; }
+.emcd-legend-swatch--success { --c: var(--status-success-solid); }
+.emcd-legend-swatch--warning { --c: var(--status-warning-solid); }
+.emcd-legend-swatch--danger { --c: var(--status-danger-solid); }
+.emcd-legend-swatch--info { --c: var(--status-info-solid); }
+.emcd-legend-swatch--neutral { --c: var(--status-neutral-solid); }
+
+/* 03.12 — совместимо с текущей версией (исправление выхода текста за компонент или новое свойство): */
+/* Size = Figma Marker (03.12): s 6 · m 8 (умолчание) · l 12 (поле легенды; точка внутри — 8). Классы размера идут после тона — тон не меняет размер. */
+.emcd-legend-swatch--size-s { width: 6px; height: 6px; }
+.emcd-legend-swatch--size-m { width: 8px; height: 8px; }
+.emcd-legend-swatch--size-l { width: var(--size-legend-swatch, 12px); height: var(--size-legend-swatch, 12px); }
+:is(.emcd-legend-swatch--size-s, .emcd-legend-swatch--size-m) .emcd-legend-swatch__dot { width: 100%; height: 100%; }
+.emcd-legend-swatch--bar:is(.emcd-legend-swatch--size-s, .emcd-legend-swatch--size-m, .emcd-legend-swatch--size-l) .emcd-legend-swatch__dot { width: 2px; height: 100%; }

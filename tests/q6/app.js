@@ -35,7 +35,7 @@ function B2C() {
       legend: [{ label: 'Текущий', series: 1 }, { label: 'Средний', series: 2 }] },
     h(DS.ChartPlot, { type: 'multi-line', label: 'Хешрейт за период', interactive: true, xTicks: XT, labels: labels(pts), series: [{ name: 'Текущий', data: series(pts, 7, 400, 30), unit: 'TH/s' }, { name: 'Средний', data: series(pts, 9, 400, 8), unit: 'TH/s' }] })),
     q.get('skeleton') && h(DS.StatCard, { state: 'skeleton', label: 'Доход' }),
-    h(DS.Table, { label: 'Начисления', rows, skeletonRows: q.get('skeleton') ? 3 : 0, columns: [{ key: 'date', label: 'Дата', sortable: true }, { key: 'coin', label: 'Монета' }, { key: 'amount', label: 'Сумма', align: 'end', sortable: true },
+    h(DS.Table, { label: 'Начисления', rows, minWidth: 640, skeletonRows: q.get('skeleton') ? 3 : 0, columns: [{ key: 'date', label: 'Дата', sortable: true }, { key: 'coin', label: 'Монета' }, { key: 'amount', label: 'Сумма', align: 'end', sortable: true },
       { key: 'status', label: 'Статус', render: (r) => h(DS.Status, { tone: r.tone, label: r.status }) }] }));
 }
 
@@ -55,8 +55,8 @@ function Workers() {
   const ST = [['В сети', 'success'], ['Нестабильно', 'warning'], ['Не в сети', 'danger']];
   return h(Shell, { title: 'Воркеры', subtitle: `${rows.length} из ${all.length}`, actions: h(DS.Button, { type: 'primary', label: 'Добавить воркер' }) },
     h('div', { className: 'q6-row' }, h(DS.Search, { label: 'Поиск по имени', placeholder: 'Имя воркера', value: text, onChange: (v) => setText(v) })),
-    h(DS.Table, { label: 'Воркеры', rows, sort, onSort: setSort, columns: [
-      { key: 'sel', label: 'Выбор', width: 48, th: { selectAll: true, selectStatus: sel.size === 0 ? 'off' : sel.size === all.length ? 'on' : 'indeterminate', onSelectAll: (c) => setSel(c ? new Set(all.map((r) => r.id)) : new Set()), selectLabel: 'Выбрать все' },
+    h(DS.Table, { label: 'Воркеры', rows, pageSize: 100, minWidth: 960, sort, onSort: setSort, columns: [
+      { key: 'sel', label: '', width: 160, th: { selectAll: true, selectStatus: sel.size === 0 ? 'off' : sel.size === all.length ? 'on' : 'indeterminate', onSelectAll: (c) => setSel(c ? new Set(all.map((r) => r.id)) : new Set()), selectLabel: 'Выбрать все' },
         render: (r) => h(DS.Checkbox, { status: r.selected ? 'on' : 'off', showLabel: false, label: `Выбрать ${r.name}`, onChange: () => toggle(r.id) }) },
       { key: 'name', label: 'Воркер', sortable: true }, { key: 'st', label: 'Статус', sortable: true, render: (r) => h(DS.Status, { tone: ST[r.st][1], label: ST[r.st][0] }) },
       { key: 'hr', label: 'Хешрейт, TH/s', align: 'end', sortable: true }, { key: 'temp', label: 'Температура, °C', align: 'end', sortable: true }, { key: 'upd', label: 'Обновлено' }] }));
@@ -73,8 +73,8 @@ function Withdraw() {
     h(DS.StatStrip, { label: 'Баланс', stats: [{ label: 'Доступно', value: '0,10421 BTC', caption: '≈ 6 520 $' }, { label: 'В обработке', value: '0 BTC' }] }),
     h('dl', { className: 'q6-col', style: { margin: 0 } }, Array.from({ length: 6 }, (_, i) => h(DS.KeyValueRow, { key: i, label: `Выплата 0${i + 1}.12.2026`, value: `0,0010${i} BTC` }))),
     step === 1 && h(DS.Modal, { title: 'Вывод BTC', description: 'Комиссия сети добавляется к сумме.', onClose: close, footer: 'horizontal',
-      actions: [h(DS.Button, { key: 'c', type: 'secondary', label: 'Отмена', onClick: close }), h(DS.Button, { key: 'n', type: 'primary', label: 'Продолжить', id: 'withdraw-next', onClick: next })] },
-    h('div', { className: 'q6-col' },
+      actions: [h(DS.Button, { key: 'c', type: 'secondary', label: 'Отмена', onClick: close }), h(DS.Button, { key: 'n', type: 'primary', label: 'Продолжить', id: 'withdraw-next', htmlType: 'submit', form: 'withdraw-address' })] },
+    h('form', { id: 'withdraw-address', className: 'q6-col', onSubmit: (e) => { e.preventDefault(); next(); } },
       h(DS.Input, { label: 'Адрес получателя', id: 'withdraw-addr', value: addr, onChange: (e) => setAddr(e.target.value), state: err === 'addr' ? 'error' : 'default', error: err === 'addr' ? 'Укажите адрес' : undefined, autoComplete: 'off' }),
       h(DS.InputAmount, { label: 'Сумма', value: amount, onChange: (v) => setAmount(v), currency: 'BTC', coin: 'btc', balance: '0,10421 BTC', onMax: () => setAmount('0.10421'), showFee: true, fee: '0,00002 BTC', receive: amount || '0', state: err === 'amount' ? 'error' : undefined, message: err === 'amount' ? 'Укажите сумму' : undefined }))),
     step === 2 && h(DS.Modal, { title: 'Подтверждение', description: 'Код из приложения-аутентификатора.', onClose: close, footer: 'horizontal',

@@ -2,6 +2,7 @@
      type=statuses — Status bar (caption, segments); type=capacity — полоса занятости (capacity: { caption, used, total, usedLabel, restLabel, usedInfo, restInfo }).
      03.12 (только добавлено): type=hashrate — WL B2B «Analytics → Mining»: title + три числа + Status bar «Воркеры» (3 статуса); title — у любого type, без него прежний вид. -->
 <script setup>
+import { bidiDir } from './bidi.js';
 import { computed } from 'vue';
 import DsStatusBar from './DsStatusBar.vue';
 import DsLegendSwatch from './DsLegendSwatch.vue';
@@ -42,7 +43,7 @@ const trackName = computed(() => (!known.value ? `${c.value.caption ?? c.value.u
     <div class="emcd-fleet__metrics">
       <div v-for="(m, i) in metrics.slice(0, 3)" :key="i" class="emcd-fleet__metric">
         <span class="emcd-fleet__label">{{ m.label }}</span>
-        <span class="emcd-fleet__value">{{ noData ? '—' : m.value }}<span v-if="!noData && m.unit != null" class="emcd-fleet__unit">{{ m.unit }}</span></span>
+        <span class="emcd-fleet__value"><bdi :dir="bidiDir(noData ? '—' : m.value)">{{ noData ? '—' : m.value }}</bdi><span v-if="!noData && m.unit != null" class="emcd-fleet__unit">{{ m.unit }}</span></span>
       </div>
     </div>
     <div v-if="type === 'capacity'" class="emcd-fleet__capacity">

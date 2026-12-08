@@ -11,3 +11,6 @@
 Классы: `emcd-kv-list`, `emcd-kv [emcd-kv--{total|muted}] [emcd-kv--leader]`, `emcd-kv__key`, `emcd-kv__key-text`, `emcd-kv__value`.
 
 **Состояния данных (08.12, GOAL-7 Q2):** `state="no-data"` — «—» `text/tertiary` (ноль — «0», это значение); `state="stale"` — значение `text/secondary`, перед ним часы; давность пишется один раз в шапке блока, не в каждой строке. Сочетаются с любым `emphasis` и `leader` (матрица Figma полная — 24, ит. 2); высота строки = Default. Классы: `emcd-kv--no-data`, `emcd-kv--stale`, `emcd-kv__stale`.
+
+
+Q6 (08.12.2026): правила пагинации, прокрутки, формы, направления значений и композиции — `packages/README.md`, разделы Q6.

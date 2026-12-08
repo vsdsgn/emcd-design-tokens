@@ -77,7 +77,11 @@ async function tabWalk(page, max = 60) {
     await page.keyboard.press('Tab');
     const s = await page.evaluate(([w, i]) => { const { desc, snap } = window.__w; const el = document.activeElement; if (!el || el === document.body) return null;
       if (el.hasAttribute('data-q6-i')) return { again: +el.getAttribute('data-q6-i') }; el.setAttribute('data-q6-i', i);
-      const box = (el.type === 'checkbox' || el.type === 'radio' ? el.closest('label') || el : el).getBoundingClientRect(); const cx = box.left + box.width / 2, cy = box.top + box.height / 2; const top = document.elementFromPoint(cx, cy);
+      const box = (el.type === 'checkbox' || el.type === 'radio' ? el.closest('label') || el : el).getBoundingClientRect(); // A scroll region can be taller than the viewport: test its visible intersection, not its offscreen centre.
+      const largeRegion = el.getAttribute('role') === 'region' && (box.height > innerHeight || box.width > innerWidth);
+      const cx = largeRegion ? (Math.max(0, box.left) + Math.min(innerWidth, box.right)) / 2 : box.left + box.width / 2;
+      const cy = largeRegion ? (Math.max(0, box.top) + Math.min(innerHeight, box.bottom)) / 2 : box.top + box.height / 2;
+      const top = document.elementFromPoint(cx, cy);
       const inView = box.width > 0 && cx >= 0 && cy >= 0 && cx <= innerWidth && cy <= innerHeight; const host = el.closest('label') || el;
       return { i, d: desc(el), dom: [...document.querySelectorAll('*')].indexOf(el), focused: snap(el), x: Math.round(box.left), y: Math.round(box.top + scrollY), w: Math.round(box.width), h: Math.round(box.height), inView, obscured: inView && top ? !(host.contains(top) || top.contains(el)) : false, by: inView && top && !(host.contains(top) || top.contains(el)) ? desc(top) + '.' + top.className : '' }; }, [null, i]);
     if (!s) { stops.push({ body: true }); continue; }
@@ -135,7 +139,8 @@ if (on('keyboard')) {
     const err = await page.evaluate(() => { const i = document.querySelector('#withdraw-addr'); const ids = (i.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean); const live = document.querySelector('.emcd-modal [role=alert], .emcd-modal [aria-live]');
       return { invalid: i.getAttribute('aria-invalid'), described: ids.map((x) => (document.getElementById(x) || {}).textContent).join(' '), live: !!live, focus: document.activeElement.id }; });
     check('keyboard', 'withdraw: ошибка поля связана с полем (aria-invalid + aria-describedby) и объявляется', err.invalid === 'true' && /адрес/i.test(err.described) && err.live, JSON.stringify(err));
-    await page.fill('#withdraw-addr', 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh'); await page.fill('.emcd-modal input:not(#withdraw-addr)', '0.01'); await page.focus('#withdraw-next'); await page.keyboard.press('Enter'); await page.waitForTimeout(350);
+    await page.fill('#withdraw-addr', 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh'); await page.fill('.emcd-modal input:not(#withdraw-addr)', '0.01'); await page.focus('#withdraw-addr'); await page.keyboard.press('Enter'); await page.waitForTimeout(350);
+    check('keyboard', 'withdraw: Enter в поле адреса отправляет форму первого шага', await page.locator('#withdraw-code').count() === 1);
     check('keyboard', 'withdraw: шаг 2FA — фокус внутри нового окна, на поле кода', (await inside(page, '[role=dialog]')) && (await page.evaluate(() => document.activeElement.id)) === 'withdraw-code', await active(page));
     await page.keyboard.type('123456'); await page.keyboard.press('Enter'); await page.waitForTimeout(350);
     const sub = await page.evaluate(() => (document.querySelector('[role=dialog] h2') || {}).textContent);
@@ -182,7 +187,7 @@ if (on('reflow')) {
       const cut = r.ellipsis.filter((t) => /«[^»]*\d/.test(t) && !/emcd-(th|chart-axis)/.test(t));
       check('reflow', `${id}${suffix} · ${mode}: числовые значения не обрезаны «…» (суммы, показатели)`, cut.length === 0, cut.slice(0, 4).join(', '));
       const cutText = r.ellipsis.filter((t) => !cut.includes(t)); if (cutText.length) console.log(`  [reflow] ${id}${suffix} · ${mode}: текст обрезан «…» (${cutText.length}): ${cutText.slice(0, 5).join(', ')}`);
-      const xl = await p.page.evaluate(() => { let n = 0; for (const row of document.querySelectorAll('.emcd-chart-plot__x-row')) { const rs = [...row.children].map((e) => e.getBoundingClientRect()).filter((b) => b.width).sort((a, b) => a.left - b.left); for (let i = 1; i < rs.length; i++) if (rs[i].left < rs[i - 1].right - 0.5) { n++; break; } } return n; });
+      const xl = await p.page.evaluate(() => { let n = 0; for (const row of document.querySelectorAll('.emcd-chart-plot__x-row')) { const rs = [...row.children].filter((e) => getComputedStyle(e).visibility !== 'hidden').map((e) => e.getBoundingClientRect()).filter((b) => b.width).sort((a, b) => a.left - b.left); for (let i = 1; i < rs.length; i++) if (rs[i].left < rs[i - 1].right - 0.5) { n++; break; } } return n; });
       if (!suffix && (id === 'b2c' || id === 'monitoring')) check('reflow', `${id} · ${mode}: подписи оси X не наезжают друг на друга`, xl === 0, `графиков с наложением: ${xl}`);
       if (r.clip.length) check('reflow', `${id}${suffix} · ${mode}: текст не обрезан без «…»`, false, r.clip.slice(0, 5).join(', '));
       if (sel) { const d = await p.page.evaluate(() => { const d = document.querySelector('[role=dialog]'); const r = d.getBoundingClientRect(); const b = [...d.querySelectorAll('button')].filter((x) => x.getBoundingClientRect().width).pop(); b.scrollIntoView({ block: 'nearest' }); const br = b.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), vw: innerWidth, top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight, lastBtn: br.top >= 0 && br.bottom <= innerHeight + 1 }; });
@@ -335,3 +340,6 @@ if (args.includes('--check')) {
   if (bad.length) { console.error('Q6 --check: ' + bad.length + ' регрессий\n' + bad.join('\n')); process.exit(1); }
   console.log(`Q6 --check: регрессий нет (известных непройденных ${failed.length}, в baseline ${base.known.length})`);
 }
+
+// Direct runs must not silently report success when a check fails.
+if (!args.includes('--check') && failed.length) process.exitCode = 1;

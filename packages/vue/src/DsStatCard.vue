@@ -1,5 +1,6 @@
 <!-- Stat card — один показатель: подпись, число, единица, дельта (Badge S + подпись). tone — плитки статусной сводки; align=center — плитки статусов; link — Icon button XS со стрелкой (событие link). Контракт: docs/components/stat-card.md -->
 <script setup>
+import { bidiDir } from './bidi.js';
 import DsBadge from './DsBadge.vue';
 import DsTooltip from './DsTooltip.vue';
 import DsIconButton from './DsIconButton.vue';
@@ -57,13 +58,13 @@ if (!isPassed('info') && props.infoText) nextMajor('StatCard.info', 'без info
       </DsTooltip>
     </div>
     <div v-if="st === 'error'" class="emcd-stat__value-row" role="status"><span class="emcd-stat__error">{{ errorText }}</span></div>
-    <div v-else class="emcd-stat__value-row"><span class="emcd-stat__value"><template v-if="st === 'no-data'">—</template><slot v-else name="value">{{ value }}</slot></span><span v-if="unit" class="emcd-stat__unit">{{ unit }}</span></div>
+    <div v-else class="emcd-stat__value-row"><span class="emcd-stat__value"><template v-if="st === 'no-data'">—</template><slot v-else name="value"><bdi :dir="bidiDir(value)">{{ value }}</bdi></slot></span><span v-if="unit" class="emcd-stat__unit"><bdi :dir="bidiDir(unit)">{{ unit }}</bdi></span></div>
     <div v-if="st === 'no-data'" class="emcd-stat__delta-row"><span class="emcd-stat__caption">{{ noDataText }}</span></div>
     <div v-else-if="st === 'stale'" v-show="updated != null" class="emcd-stat__delta-row"><span v-if="updated != null" class="emcd-data-age"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span class="emcd-sr-only">Данные устарели, обновлено </span><span class="emcd-data-age__text">{{ updated }}</span></span></div>
     <div v-else-if="st === 'error'" v-show="showRetry && onRetry" class="emcd-stat__delta-row"><DsButton v-if="showRetry && onRetry" type="link" size="s" :label="retryLabel" @click="onRetry($event)" /></div>
     <div v-else-if="delta && deltaValue" class="emcd-stat__delta-row">
       <DsBadge size="s" :tone="['success', 'danger'].includes(deltaTone) ? deltaTone : 'neutral'" :label="deltaValue" />
-      <span v-if="deltaCaption" class="emcd-stat__caption">{{ deltaCaption }}</span>
+      <span v-if="deltaCaption" class="emcd-stat__caption"><bdi :dir="bidiDir(deltaCaption)">{{ deltaCaption }}</bdi></span>
     </div>
     <div v-if="showFooter && $slots.footer" class="emcd-stat__footer"><slot name="footer" /></div>
     <DsIconButton v-if="link" :type="tn === 'danger' ? 'secondary' : 'tertiary'" :tone="tn === 'danger' ? 'danger' : 'default'" size="xs" :label="linkLabel" class="emcd-stat__link" @click="$emit('link', $event)">

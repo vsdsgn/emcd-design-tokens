@@ -10,3 +10,8 @@
   .emcd-table :is(.emcd-td, .emcd-th) { min-width: 0; padding-inline: var(--space-6, 6px); }
   .emcd-table .emcd-th { font-size: var(--type-label-sm-size, 12px); line-height: var(--type-label-sm-line-height, 16px); }
 }
+
+/* E-634/637: scroll only the table; page controls stay in the visible container. */
+.emcd-table-scroll { width: 100%; overflow-x: auto; }
+.emcd-table-scroll:focus-visible { outline: 2px solid var(--border-accent); outline-offset: -2px; }
+.emcd-table__pagination { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-12, 12px); padding-block: var(--space-12, 12px); }

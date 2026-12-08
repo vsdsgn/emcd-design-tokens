@@ -1636,6 +1636,11 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
   .emcd-table .emcd-th { font-size: var(--type-label-sm-size, 12px); line-height: var(--type-label-sm-line-height, 16px); }
 }
 
+/* E-634/637: scroll only the table; page controls stay in the visible container. */
+.emcd-table-scroll { width: 100%; overflow-x: auto; }
+.emcd-table-scroll:focus-visible { outline: 2px solid var(--border-accent); outline-offset: -2px; }
+.emcd-table__pagination { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-12, 12px); padding-block: var(--space-12, 12px); }
+
 /* Promo card — 🟡 beta (Figma «🟡 Promo card»: Size × Tone × Align; Title, Description, Show description / action / media / close / badge).
    Подложка surface/level-1, обводка border/subtle (Accent — градиент border/accent → border/subtle), обрезка по краю. S — сайдбар: поля surface/padding/md, radius/container, текст label-sm;
    M — мобильный: поля surface/padding/lg, radius/surface, заголовок heading-md Medium, описание body-md; L — дашборд Web: поля surface/padding/lg (E-169). Высота с картинкой — 120 · 178 · 204. Текст при картинке — фиксированной ширины (124 · 230 · 340), не уже колонки.

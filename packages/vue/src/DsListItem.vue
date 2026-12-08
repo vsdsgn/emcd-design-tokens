@@ -1,5 +1,7 @@
 <!-- List item — строка списка. content: text-first | description-first | big-value | description-only. href / interactive — строка открывает детали (Hover / Pressed). Контракт: docs/components/list-item.md -->
 <script setup>
+import { useSlots } from 'vue';
+import { bidiDir, bidiSlot } from './bidi.js';
 import { pendingDefault } from './nextMajor.js';
 import { computed } from 'vue';
 import { nestedActionGuard } from './data.js';
@@ -25,6 +27,8 @@ const tag = computed(() => props.as || (props.href ? 'a' : props.interactive ? '
 const box = computed(() => tag.value !== 'a' && tag.value !== 'button' && props.interactive && !props.disabled);
 const onClick = (e) => { if (props.disabled) return; if (!nestedActionGuard(e, 'DsListItem')) emit('click', e); };
 const onEnter = (e) => { if (box.value && e.target === e.currentTarget) emit('click', e); };
+const valueSlots = useSlots();
+const BidiSlot = () => bidiSlot(valueSlots['trailing']?.() || []);
 </script>
 <template>
   <component :is="tag" :href="disabled ? undefined : href" :type="tag === 'button' ? 'button' : undefined" :disabled="tag === 'button' ? disabled : undefined"
@@ -38,7 +42,7 @@ const onEnter = (e) => { if (box.value && e.target === e.currentTarget) emit('cl
       </template>
       <template v-else-if="content === 'big-value'">
         <span v-if="showDescription && description" class="emcd-list-item__desc">{{ description }}</span>
-        <span class="emcd-list-item__value-row"><span class="emcd-list-item__value">{{ value ?? label }}</span><span v-if="subvalue" class="emcd-list-item__subvalue">{{ subvalue }}</span></span>
+        <span class="emcd-list-item__value-row"><span class="emcd-list-item__value"><bdi :dir="bidiDir(value ?? label)">{{ value ?? label }}</bdi></span><span v-if="subvalue" class="emcd-list-item__subvalue"><bdi :dir="bidiDir(subvalue)">{{ subvalue }}</bdi></span></span>
       </template>
       <span v-else-if="content === 'description-only'" class="emcd-list-item__label">{{ label ?? description }}</span>
       <template v-else>
@@ -46,6 +50,6 @@ const onEnter = (e) => { if (box.value && e.target === e.currentTarget) emit('cl
       </template>
       <slot />
     </span>
-    <span v-if="$slots.trailing" class="emcd-list-item__trailing"><slot name="trailing" /></span>
+    <span v-if="$slots.trailing" class="emcd-list-item__trailing"><BidiSlot /></span>
   </component>
 </template>

@@ -1,0 +1,17 @@
+/* Stacked bar widget — 🟠 draft (виджет; Figma «Stacked bar widget», 1:1 legacy DS Web «bar widget» type=horizont). Карточка surface/level-1 + border/subtle, radius/container, поля 16, зазор space/12.
+   Верх: заголовок Label/LG, сумма Display/MD (зазор 12), подпись Body/MD text/tertiary (зазор 8). Полоса 16: сегменты-серии (data/4 · data/5 · data/8 …, до 6), зазор 4, radius/xs, ширина — доля.
+   Легенда — Legend item с маркером Bar тех же серий, зазор 16, отступ сверху 8. Цвета Light ≥ 600 (L-053). */
+.emcd-sbw { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-12, 12px); padding: var(--space-16, 16px); border-radius: var(--radius-container, 16px);
+  background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
+.emcd-sbw__top { display: flex; flex-direction: column; gap: var(--space-8, 8px); }
+.emcd-sbw__metric { display: flex; flex-direction: column; gap: var(--space-12, 12px); }
+.emcd-sbw__title { font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-sbw__value { font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-sbw__caption { color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-sbw__track { display: flex; gap: var(--space-4, 4px); height: 16px; }
+.emcd-sbw__segment { flex: 1 1 0; min-width: 4px; border-radius: var(--radius-xs, 4px); background: var(--c); }
+.emcd-sbw__legend { padding-top: var(--space-8, 8px); }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) :is(.emcd-sbw__title, .emcd-sbw__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

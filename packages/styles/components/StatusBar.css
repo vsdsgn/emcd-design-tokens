@@ -1,0 +1,34 @@
+/* Status bar — 🟠 draft (Figma «🟠 Status bar», 02.12 — вид как в Мониторинге 1:1). Подпись — Label/MD Medium `text/tertiary`; дорожка — высота 16, сегменты `radius/xs`, зазор space/4
+   (порядок Danger → Warning → Success → Neutral, ширина — доля, минимум 8); легенда — Marker Bar M (8, полоска 2) + подпись Label/SM Medium `text/tertiary` + число Body/SM `text/primary`,
+   внутри пункта space/6, между пунктами space/24, перенос строк space/4. Между частями — space/12. */
+.emcd-status-bar { display: flex; flex-direction: column; gap: var(--space-12, 12px); min-width: 0; }
+.emcd-status-bar__caption { margin: 0; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-tertiary); }
+.emcd-status-bar__track { display: flex; gap: var(--space-4, 4px); height: 16px; }
+.emcd-status-bar__segment { flex: 1 1 0; min-width: 8px; border-radius: var(--radius-xs, 4px); background: var(--status-neutral-solid); }
+.emcd-status-bar__segment--danger { background: var(--status-danger-solid); }
+.emcd-status-bar__segment--warning { background: var(--status-warning-solid); }
+.emcd-status-bar__segment--success { background: var(--status-success-solid); }
+.emcd-status-bar__segment--neutral { background: var(--status-neutral-solid); }
+.emcd-status-bar__legend { display: flex; flex-wrap: wrap; gap: var(--space-4, 4px) var(--space-24, 24px); margin: 0; padding: 0; list-style: none; }
+.emcd-status-bar__item { display: inline-flex; align-items: center; gap: var(--space-6, 6px); }
+.emcd-status-bar__label { font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); color: var(--text-tertiary); }
+/* 07.12 (E-146, как Figma после E-136): число легенды — не уже 24 (minWidth), не усекается */
+.emcd-status-bar__value { min-width: 24px; font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-status-bar__caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.emcd-fit) .emcd-status-bar__label, :where(.emcd-fit) .emcd-status-bar__value { white-space: nowrap; }
+/* 07.12 (E-146, Figma 2773:499…508): подпись легенды — не шире 120, «…»; полное имя — title / aria-label пункта */
+:where(.emcd-fit) .emcd-status-bar__label { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — пустая дорожка control/track и «Нет данных», легенды нет; устарело — дорожка приглушена, в строке подписи справа часы и давность */
+.emcd-status-bar--no-data .emcd-status-bar__track { border-radius: var(--radius-xs, 4px); background: var(--control-track); }
+/* ит. 2 (E-543, Figma «no data» — Label/SM Medium): высота = Default — текст стоит на месте легенды, легенда под ним невидима и держит высоту (в том числе при переносе пунктов) */
+.emcd-status-bar__no-data { margin: 0; color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-status-bar__foot { display: grid; min-width: 0; }
+.emcd-status-bar__foot > * { grid-area: 1 / 1; min-width: 0; }
+.emcd-status-bar__legend--ghost { visibility: hidden; }
+.emcd-status-bar--stale .emcd-status-bar__caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-status-bar__caption-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.emcd-status-bar--stale .emcd-status-bar__track { opacity: 0.45; }

@@ -3,6 +3,7 @@
      03.12 (только добавлено): layout row (по умолчанию, прежний вид) | stack (Compact, мобильный веб: столбиком, итог последним) | hero (Compact, App: stats[0] — крупное значение сверху);
      showHeader + title + слот #header-trailing (или prop headerTrailing) — шапка с ровно одним элементом (селектор — Button Tertiary + chevron-down, Button или Segmented). -->
 <script setup>
+import { bidiDir } from './bidi.js';
 import { computed, useSlots } from 'vue';
 import DsDivider from './DsDivider.vue';
 import DsTooltip from './DsTooltip.vue';
@@ -42,7 +43,7 @@ const plain = computed(() => lay.value === 'row' && !header.value && !noData.val
       <h3 v-if="title != null" class="emcd-stat-strip__title">{{ title }}</h3>
       <div v-if="slots['header-trailing'] || headerTrailing != null" class="emcd-stat-strip__trailing"><slot name="header-trailing">{{ headerTrailing }}</slot></div>
     </div>
-    <div v-if="hero" class="emcd-stat-strip__hero"><div v-if="age" class="emcd-stat-strip__hero-line"><span class="emcd-stat-strip__hero-label">{{ hero.label }}</span><span class="emcd-stat-strip__age"><span class="emcd-data-age"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span class="emcd-sr-only">Данные устарели, обновлено </span><span class="emcd-data-age__text">{{ updated }}</span></span></span></div><span v-else class="emcd-stat-strip__hero-label">{{ hero.label }}</span><span class="emcd-stat-strip__hero-value">{{ noData ? '—' : hero.value }}</span></div>
+    <div v-if="hero" class="emcd-stat-strip__hero"><div v-if="age" class="emcd-stat-strip__hero-line"><span class="emcd-stat-strip__hero-label">{{ hero.label }}</span><span class="emcd-stat-strip__age"><span class="emcd-data-age"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span class="emcd-sr-only">Данные устарели, обновлено </span><span class="emcd-data-age__text">{{ updated }}</span></span></span></div><span v-else class="emcd-stat-strip__hero-label">{{ hero.label }}</span><span class="emcd-stat-strip__hero-value"><bdi :dir="bidiDir(noData ? '—' : hero.value)">{{ noData ? '—' : hero.value }}</bdi></span></div>
     <DsDivider v-if="hero" class="emcd-stat-strip__hero-divider" />
     <template v-if="plain">
       <template v-for="(st, i) in list" :key="i">
@@ -51,8 +52,8 @@ const plain = computed(() => lay.value === 'row' && !header.value && !noData.val
           <span v-if="st.info" class="emcd-stat-strip__label-row"><span class="emcd-stat-strip__label">{{ st.label }}</span><DsTooltip :text="st.info" v-slot="{ describedby }"><button type="button" class="emcd-stat-strip__info" :aria-label="`Подробнее: ${st.label}`" :aria-describedby="describedby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></DsTooltip></span>
           <span v-else class="emcd-stat-strip__label">{{ st.label }}</span>
           <div class="emcd-stat-strip__body">
-            <span class="emcd-stat-strip__value">{{ st.value }}</span>
-            <span v-if="showCaptions && lay !== 'hero' && st.caption != null" class="emcd-stat-strip__caption">{{ st.caption }}</span>
+            <span class="emcd-stat-strip__value"><bdi :dir="bidiDir(st.value)">{{ st.value }}</bdi></span>
+            <span v-if="showCaptions && lay !== 'hero' && st.caption != null" class="emcd-stat-strip__caption"><bdi :dir="bidiDir(st.caption)">{{ st.caption }}</bdi></span>
           </div>
         </div>
       </template>
@@ -72,9 +73,9 @@ const plain = computed(() => lay.value === 'row' && !header.value && !noData.val
             <span v-else class="emcd-stat-strip__label">{{ st.label }}</span>
           </template>
           <div class="emcd-stat-strip__body">
-            <span class="emcd-stat-strip__value">{{ noData ? '—' : st.value }}</span>
+            <span class="emcd-stat-strip__value"><bdi :dir="bidiDir(noData ? '—' : st.value)">{{ noData ? '—' : st.value }}</bdi></span>
             <span v-if="noData && lay !== 'hero'" class="emcd-stat-strip__caption">{{ noDataText }}</span>
-            <span v-else-if="!noData && showCaptions && lay !== 'hero' && st.caption != null" class="emcd-stat-strip__caption">{{ st.caption }}</span>
+            <span v-else-if="!noData && showCaptions && lay !== 'hero' && st.caption != null" class="emcd-stat-strip__caption"><bdi :dir="bidiDir(st.caption)">{{ st.caption }}</bdi></span>
           </div>
         </div>
       </template>

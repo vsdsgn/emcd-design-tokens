@@ -1,0 +1,17 @@
+/* Table — паттерн Web (не набор Figma): шапка Table header cell + строки Table row из Table cell (patterns.md 3.5). Таблица на ширину карточки, колонки — col width (доли или px);
+   не помещается — горизонтальная прокрутка обёртки. Шапка без разделителя (разделители — у строк). На Compact — List item / Transaction. */
+.emcd-table-wrap { width: 100%; min-width: 0; overflow-x: auto; }
+.emcd-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; color: var(--text-primary); font-family: var(--font-sans); }
+/* Строка шапки — без разделителя и подложки: разделители у строк данных */
+.emcd-table__head { background: none; }
+.emcd-table__caption { padding: 0 0 var(--space-8, 8px); text-align: start; color: var(--text-secondary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); }
+/* Compact (< 600, мобильный веб «Воркеры» 19.11, замер экрана Figma): поля ячеек 6, шапка label-sm — 4 колонки помещаются в 343 без усечения */
+@media (max-width: 37.49em) {
+  .emcd-table :is(.emcd-td, .emcd-th) { min-width: 0; padding-inline: var(--space-6, 6px); }
+  .emcd-table .emcd-th { font-size: var(--type-label-sm-size, 12px); line-height: var(--type-label-sm-line-height, 16px); }
+}
+
+/* E-634/637: scroll only the table; page controls stay in the visible container. */
+.emcd-table-scroll { width: 100%; overflow-x: auto; }
+.emcd-table-scroll:focus-visible { outline: 2px solid var(--border-accent); outline-offset: -2px; }
+.emcd-table__pagination { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-12, 12px); padding-block: var(--space-12, 12px); }

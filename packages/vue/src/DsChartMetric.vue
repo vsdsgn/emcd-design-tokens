@@ -1,5 +1,6 @@
 <!-- Chart metric — показатель над графиком: подпись + крупное значение + единица. tone: default | danger | warning | success. icon — true (lightning) или имя иконки DS; слот icon — свой узел. Контракт: docs/components/chart-metric.md -->
 <script setup>
+import { bidiDir } from './bidi.js';
 import { computed } from 'vue';
 import DsIcon from './DsIcon.vue';
 const props = defineProps({
@@ -30,8 +31,8 @@ const aria = computed(() => (!props.label ? undefined : noData.value ? `${props.
     <span class="emcd-chart-metric__label" :title="label"><slot name="label">{{ label }}</slot></span>
     <span class="emcd-chart-metric__value-row" :aria-hidden="aria ? 'true' : undefined">
       <span v-if="!noData && (icon || $slots.icon)" class="emcd-chart-metric__icon"><slot name="icon"><DsIcon :name="icon === true ? 'lightning' : icon" /></slot></span>
-      <span class="emcd-chart-metric__value"><template v-if="noData">—</template><slot v-else>{{ value }}</slot></span>
-      <span v-if="showUnit && unit != null" class="emcd-chart-metric__unit">{{ unit }}</span>
+      <span class="emcd-chart-metric__value"><template v-if="noData">—</template><slot v-else><bdi :dir="bidiDir(value)">{{ value }}</bdi></slot></span>
+      <span v-if="showUnit && unit != null" class="emcd-chart-metric__unit"><bdi :dir="bidiDir(unit)">{{ unit }}</bdi></span>
       <span v-if="stale && updated" class="emcd-data-age"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span class="emcd-sr-only">Данные устарели, обновлено </span><span class="emcd-data-age__text">{{ updated }}</span></span>
     </span>
   </div>

@@ -1,59 +1,54 @@
 {
  "date": "2026-12-08",
- "known": [
-  "[reflow] b2c · 200 % : числовые значения не обрезаны «…»",
-  "[rtl] b2c: числа и суммы не переставлены",
-  "[rtl] mobile: числа и суммы не переставлены",
-  "[rtl] withdraw: числа и суммы не переставлены"
- ],
+ "known": [],
  "budgets": {
   "b2c": {
-   "nodes": 444,
-   "mount": 65
+   "nodes": 516,
+   "mount": 56
   },
   "workers 100": {
-   "nodes": 1923,
-   "mount": 88
+   "nodes": 2331,
+   "mount": 125
   },
   "workers 200": {
-   "nodes": 3723,
-   "mount": 104
+   "nodes": 2331,
+   "mount": 95
   },
   "workers 500": {
-   "nodes": 9123,
-   "mount": 202
+   "nodes": 2331,
+   "mount": 98
   },
   "workers 1 000": {
-   "nodes": 18123,
-   "mount": 367
+   "nodes": 2331,
+   "mount": 98
   },
   "workers 10 000": {
-   "nodes": 180123,
-   "mount": 3133
+   "nodes": 2331,
+   "mount": 121
   },
   "withdraw": {
-   "nodes": 112,
-   "mount": 61
-  },
-  "monitoring 12 × 1 000": {
-   "nodes": 426,
-   "mount": 88
-  },
-  "mobile": {
-   "nodes": 139,
+   "nodes": 121,
    "mount": 42
   },
+  "monitoring 12 × 1 000": {
+   "nodes": 438,
+   "mount": 76
+  },
+  "mobile": {
+   "nodes": 153,
+   "mount": 43
+  },
   "workers 1 000 · CPU 4×": {
-   "nodes": 18123,
-   "mount": 1507
+   "nodes": 2331,
+   "mount": 443
   },
   "monitoring 12 × 1 000 · CPU 4×": {
-   "nodes": 426,
-   "mount": 449
+   "nodes": 438,
+   "mount": 386
   }
  },
  "css": {
   "build/css/ds.min.css": 10.3,
-  "packages/styles/components.css": 69.1
+  "packages/styles/components.css": 69.2
  }
 }

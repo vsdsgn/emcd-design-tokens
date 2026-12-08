@@ -1,0 +1,32 @@
+/* Empty state — 🟡 beta (Figma «🟡 Empty state»: Size L · M · S × Layout Vertical · Horizontal; Show text, Show illustration, Show actions, Dashed background; слоты Illustration, Actions).
+   L — поля и зазор space/32, иллюстрация 200, заголовок Heading/LG + текст Body/LG (зазор 8), кнопки M (зазор 16, отступ сверху 8);
+   M — поля и зазор space/16, иллюстрация 96, Heading/SM + Body/MD (зазор 4), кнопка S (зазор 12); S — поля 16, зазор 8, без иллюстрации, Label/MD + Body/SM, Button Link S.
+   Vertical — по центру; Horizontal (L, M) — иллюстрация слева, текст и кнопки по левому краю. Иллюстрация — слот «media (заменить)» (30.11): заглушка surface/disabled, radius/container.
+   Dashed background — пунктир border/default 6 / 6, radius/container. */
+.emcd-empty { --gap: var(--space-32, 32px); --pad: var(--space-32, 32px); --media: 200px; --tgap: var(--space-8, 8px); --agap: var(--space-16, 16px);
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: var(--gap); padding: var(--pad); text-align: center; color: var(--text-primary); }
+.emcd-empty--m { --gap: var(--space-16, 16px); --pad: var(--space-16, 16px); --media: 96px; --tgap: var(--space-4, 4px); --agap: var(--space-12, 12px); }
+.emcd-empty--s { --gap: var(--space-8, 8px); --pad: var(--space-16, 16px); --tgap: var(--space-4, 4px); --agap: var(--space-8, 8px); }
+.emcd-empty--dashed { border: var(--border-width-default, 1px) dashed var(--border-default); border-radius: var(--radius-container, 16px); }
+.emcd-empty__media { flex: none; display: grid; place-items: center; width: var(--media); height: var(--media); border-radius: var(--radius-container, 16px); overflow: hidden; }
+.emcd-empty__media > :is(img, video, svg) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.emcd-empty__placeholder { display: block; width: 100%; height: 100%; background: var(--surface-disabled); }
+.emcd-empty__text { display: flex; flex-direction: column; gap: var(--tgap); max-width: 496px; }
+.emcd-empty__title { margin: 0; color: var(--text-primary); font: 700 var(--type-heading-lg-size, 20px)/var(--type-heading-lg-line-height, 28px) var(--font-display, var(--font-sans)); }
+.emcd-empty__desc { margin: 0; color: var(--text-secondary); font: 400 var(--type-body-lg-size, 16px)/var(--type-body-lg-line-height, 24px) var(--font-sans); }
+.emcd-empty--m .emcd-empty__title { font: 700 var(--type-heading-sm-size, 16px)/var(--type-heading-sm-line-height, 24px) var(--font-display, var(--font-sans)); }
+.emcd-empty--m .emcd-empty__desc { font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+.emcd-empty--s .emcd-empty__title { font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-empty--s .emcd-empty__desc { font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); }
+.emcd-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--agap); }
+.emcd-empty--l .emcd-empty__actions { padding-top: var(--space-8, 8px); }
+.emcd-empty--horizontal { flex-direction: row; text-align: start; }
+.emcd-empty__column { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-16, 16px); }
+.emcd-empty--m .emcd-empty__column { gap: var(--space-12, 12px); }
+.emcd-empty--horizontal .emcd-empty__actions { justify-content: flex-start; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-empty__text { max-width: min(100%, var(--size-text-measure, 640px)); min-width: 0; }
+:where(.emcd-fit) .emcd-empty__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:where(.emcd-fit) .emcd-empty__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

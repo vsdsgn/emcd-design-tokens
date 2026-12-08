@@ -107,6 +107,40 @@ const mountR = async (C, props, children) => rMount(h(R[C], props, children));
 // Vue: события React-стиля (onRetry) совпадают с слушателями Vue; children — слот default
 const mountV = async (C, props, children, wrap) => { const Comp = await V('Ds' + C); return vMount(() => { const n = vh(Comp, props, children == null ? undefined : { default: () => children }); return wrap ? wrap(n) : n; }); };
 
+// Q6 regressions: both renderers, opt-in pagination and bidi markup.
+both('Q6 pagination + bidi', async (side, mount) => {
+  let rows = Array.from({length:10000}, (_,id)=>({id,value:`row-${id}`}));
+  let m = await mount('Table', {label:'Workers', columns:[{key:'value',label:'Worker'}], rows, pageSize:100});
+  check(`${side} Q6: 10000 rows render 100`, qa('tbody tr').length===100);
+  const next = qa('button').find(e=>e.textContent==='Следующая страница');
+  if(next) { if(side==='React') await rClick(next); else {click(next);await tick();} }
+  check(`${side} Q6: next page row-100`, q('tbody tr')?.textContent==='row-100');
+  await m.unmount();
+  for(const [data,page,first,count] of [[rows,100,'row-9900',100],[rows.slice(0,3),100,'row-0',3],[[],100,undefined,0]]) {
+    m = await mount('Table',{label:'Workers',columns:[{key:'value',label:'Worker'}],rows:data,pageSize:100,page});
+    check(`${side} Q6: controlled/clamped ${data.length} rows`,qa('tbody tr').length===count && q('tbody tr')?.textContent===first);
+    await m.unmount();
+  }
+  m=await mount('Table',{label:'Small',columns:[{key:'value',label:'Value'}],rows:rows.slice(0,120)});
+  check(`${side} Q6: no pageSize preserves all rows`,qa('tbody tr').length===120 && !q('.emcd-table__pagination'));
+  await m.unmount();
+  for(const [C,props,selector] of [
+    ['ChartCard',{label:'Value',value:'38 / 40'},'.emcd-chart-card__value'],
+    ['ChartMetric',{label:'Value',value:'38 / 40'},'.emcd-chart-metric__value'],
+    ['StatCard',{label:'Value',value:'38 / 40',info:false,delta:false},'.emcd-stat__value'],
+    ['ListItem',{content:'big-value',value:'38 / 40'},'.emcd-list-item__value'],
+    ['KeyValueRow',{label:'Value',value:'38 / 40'},'.emcd-kv__value'],
+  ]) {
+    m=await mount(C,props);
+    check(`${side} Q6 ${C}: primitive value isolated`,q(selector+' bdi[dir=ltr]')?.textContent==='38 / 40');
+    await m.unmount();
+  }
+  m=await mount('StatStrip',{stats:[{label:'عدد',value:'38 / 40',caption:'≈ 6 520 $'},{label:'عربي',value:'مرحبا'}]});
+  check(`${side} Q6: numeric value and currency isolate LTR`,qa('bdi[dir=ltr]').map(e=>e.textContent).join('|')==='38 / 40|≈ 6 520 $');
+  check(`${side} Q6: Arabic gets auto direction`,q('bdi[dir=auto]')?.textContent==='مرحبا');
+  await m.unmount();
+});
+
 // ── E-484: график — отрицательные, пропуски, Empty, тултип = геометрия
 const svgY = (cls) => qa(`.emcd-chart-plot ${cls}`);
 const pathYs = (d) => [...d.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map((m) => Number(m[2]));

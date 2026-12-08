@@ -1,0 +1,34 @@
+/* Input amount — 🟡 beta (Figma «🟡 Input amount»: State; Show balance, Show currency, Info icon, Show fee, Fee, Receive, Message). Код — 08.12 (GOAL-7 Q2).
+   Подложка control/surface/default, рамка control/border/*, radius/control, отступы space/20, зазор space/16; min-width size/field/min 160.
+   header: подпись (label-md, text/secondary) + ⓘ · баланс (body-sm) + «Макс» (Button Link S). Строка: сумма heading-lg font/display (плейсхолдер text/tertiary, введённая — text/primary, и в Error — E-519),
+   под ней описание label-sm; справа — кнопка монеты (Button Secondary M). Строка комиссии (Show fee): «Комиссия …» и «К получению …» по краям, body-sm, линия border/subtle сверху.
+   Error — рамка control/border/error, описание и сообщение text/danger; Disabled — токены disabled; Skeleton — плашка skeleton/base. */
+.emcd-input-amount { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16, 16px); min-width: var(--size-field-min, 160px); padding: var(--space-20, 20px);
+  border-radius: var(--radius-control); background: var(--control-surface-default); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--edge, var(--control-border-default)); color: var(--text-primary); }
+.emcd-input-amount:focus-within, .emcd-input-amount--focus { --edge: var(--control-border-focus); }
+.emcd-input-amount--error, .emcd-input-amount--error:focus-within { --edge: var(--control-border-error); }
+.emcd-input-amount__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12, 12px); min-width: 0; }
+.emcd-input-amount__label { display: inline-flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; color: var(--text-secondary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-input-amount__label-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-input-amount__info { display: inline-flex; flex: none; padding: 0; border: 0; background: none; color: var(--icon-tertiary); cursor: help; border-radius: 50%; }
+.emcd-input-amount__info svg { width: 16px; height: 16px; }
+.emcd-input-amount__info:focus-visible { outline: var(--border-width-focus-ring, 2px) solid var(--border-focus-ring); outline-offset: 2px; }
+.emcd-input-amount__balance { display: inline-flex; align-items: center; gap: var(--space-8, 8px); flex: none; color: var(--text-secondary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-input-amount__row { display: flex; align-items: flex-start; gap: var(--space-12, 12px); min-width: 0; }
+.emcd-input-amount__amount { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--space-4, 4px); min-width: 0; }
+.emcd-input-amount__value { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; outline: none; background: none; color: var(--text-primary);
+  font: 700 var(--type-heading-lg-size, 24px)/var(--type-heading-lg-line-height, 32px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; }
+.emcd-input-amount__value::placeholder { color: var(--text-tertiary); opacity: 1; }
+.emcd-input-amount__description { color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-input-amount--error .emcd-input-amount__description { color: var(--text-danger); }
+.emcd-input-amount__currency { flex: none; gap: var(--space-8, 8px); }
+.emcd-input-amount__fee { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4, 4px) var(--space-12, 12px); padding-top: var(--space-12, 12px);
+  box-shadow: inset 0 var(--border-width-default, 1px) 0 var(--border-subtle); color: var(--text-secondary); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-input-amount__receive { color: var(--text-primary); }
+.emcd-input-amount__message { margin: 0; color: var(--text-danger); font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); }
+.emcd-input-amount--disabled { --edge: var(--control-border-disabled); background: var(--control-surface-disabled); }
+.emcd-input-amount--disabled :is(.emcd-input-amount__label, .emcd-input-amount__balance, .emcd-input-amount__value, .emcd-input-amount__description, .emcd-input-amount__fee, .emcd-input-amount__receive) { color: var(--text-disabled); }
+.emcd-input-amount--disabled .emcd-input-amount__info { color: var(--icon-disabled); }
+.emcd-input-amount--skeleton { min-height: 132px; background: var(--skeleton-base); box-shadow: none; }
+.emcd-input-amount__balance-value { white-space: nowrap; }
+.emcd-input-amount__fee-text { min-width: 0; }
