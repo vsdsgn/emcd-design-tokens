@@ -59,3 +59,16 @@ node tests/e2e/film-v2.e2e.cjs 60   # and 24
 - **Scenarios:** reveal → loop, every forward morph, poster→next crossfade, Back (reverse morph), tap during a morph, jump, rapid taps, reduced motion, long Russian copy.
 - **Performance:** presented fps, dropped frames, JS heap, 3 video elements, network on start.
 - Screenshots go to `tests/e2e/out/` (git-ignored).
+
+## Status 08.12
+- 60 fps assembled: 922 in-between frames from RIFE, the rest from mci or the source frames. Seams: loops 37–44 dB, morph ends 33–41 dB.
+- E2E 60 and 24: ALL PASSED. Playback in headless: mobile 55 fps (0 dropped), desktop morphs 50–56 fps.
+  - On desktop, headless `droppedVideoFrames` contradicts the presented frame count (the software compositor).
+  - Check on a real device (Mac Safari / iPhone / Android) before release.
+- The player chrome is on EMCD DS 2.0:
+  - tokens `build/css/ds.css` and `packages/styles/components.css`;
+  - Next = Primary L, Back = Tertiary L, icons = Ghost;
+  - scene actions are Secondary / Tertiary (one primary per screen);
+  - type = DS fluid scale on the container.
+- Not in the DS icon set yet: `pause` and `chevrons-right`. Drawn on the DS grid in `src/player/dsIcons.ts`; to be added to the set.
+- Demo: `film-src/demo/*.mp4` (mobile 393, desktop 1440, desktop modal 1040×680), recorded by `tools/record-demo.cjs`.
