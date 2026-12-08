@@ -8,4 +8,4 @@
 
 **Доступность:** `table` с `aria-label` или `caption`; заголовки — `th scope=col` + `aria-sort`.
 
-Классы: `emcd-table-wrap`, `emcd-table`, `emcd-table__head`, `emcd-table__caption`. Набора в Figma нет — в Claude DS draft.
+Классы: `emcd-table-wrap`, `emcd-table`, `emcd-table__head`, `emcd-table__caption`. Набора в Figma нет (паттерн из beta-наборов Table header cell + Table row): статус в Claude DS — beta (08.12, E-469).

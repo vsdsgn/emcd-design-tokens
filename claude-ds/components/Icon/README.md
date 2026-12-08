@@ -8,4 +8,4 @@
 
 **Доступность:** без `label` — декоративная (`aria-hidden`), смысл — в тексте рядом; с `label` — `role=img` + `aria-label` (иконка без подписи).
 
-Классы: `emcd-icon [emcd-icon--{sm|lg|xl}]`. Набора в Figma нет (иконки — библиотека Icons), статус в Claude DS — draft.
+Классы: `emcd-icon [emcd-icon--{sm|lg|xl}]`. Набора в Figma нет (иконки — опубликованная библиотека Icons): статус в Claude DS — beta (08.12, E-469); имена вне реестра кода — Concept (icons.md, «°»).
