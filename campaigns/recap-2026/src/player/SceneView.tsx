@@ -85,22 +85,22 @@ export function SceneView(p: SceneViewProps) {
             <button className="chip" onClick={() => setFlat(f => !f)} aria-expanded={flat}>{flat ? 'Hide' : 'Show'} days</button>
           </div>
         )}
-        {p.id === 'dna' && <div className="scene__tools enter" style={{ ['--i' as any]: 5 }}><button className="btn btn--primary" onClick={p.onShare}>{p.insight.recap.archetype ? 'Share my Mining DNA' : 'Share my mining journey'}</button></div>}
+        {p.id === 'dna' && <div className="scene__tools enter" style={{ ['--i' as any]: 5 }}><button className="emcd-btn emcd-btn--secondary emcd-btn--l" onClick={p.onShare}>{p.insight.recap.archetype ? 'Share my Mining DNA' : 'Share my mining journey'}</button></div>}
         {p.id === 'poster' && (
           <div className="scene__tools enter" style={{ ['--i' as any]: 3 }}>
-            <button className="btn btn--primary" onClick={p.onShare}>Share my recap</button>
-            <button className="btn" onClick={p.onSummary}>Private summary</button>
+            <button className="emcd-btn emcd-btn--secondary emcd-btn--l" onClick={p.onShare}>Share my recap</button>
+            <button className="emcd-btn emcd-btn--tertiary emcd-btn--l" onClick={p.onSummary}>Private summary</button>
           </div>
         )}
         {(p.id === 'next' || p.id === 'onboarding') && (
           <div className="next enter" style={{ ['--i' as any]: 4 }}>
-            {cta && <button className="btn btn--primary btn--wide" onClick={p.onCta} title={cta.destination}>{cta.label}</button>}
+            {cta && <button className="emcd-btn emcd-btn--primary emcd-btn--l" onClick={p.onCta} title={cta.destination}>{cta.label}</button>}
             {p.id === 'next' && (
               <div className="next__row">
-                {p.insight.lifecycle !== 'never_mined' && <button className="link" onClick={p.onShare}>Share</button>}
-                {p.insight.lifecycle !== 'never_mined' && <button className="link" onClick={p.onSummary}>All results</button>}
-                <button className="link" onClick={p.onReplay}>Replay</button>
-                <button className="link" onClick={p.onDone}>Done</button>
+                {p.insight.lifecycle !== 'never_mined' && <button className="emcd-btn emcd-btn--text" onClick={p.onShare}>Share</button>}
+                {p.insight.lifecycle !== 'never_mined' && <button className="emcd-btn emcd-btn--text" onClick={p.onSummary}>All results</button>}
+                <button className="emcd-btn emcd-btn--text" onClick={p.onReplay}>Replay</button>
+                <button className="emcd-btn emcd-btn--text" onClick={p.onDone}>Done</button>
               </div>
             )}
           </div>

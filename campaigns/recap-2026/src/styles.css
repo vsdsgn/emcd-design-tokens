@@ -156,9 +156,6 @@ table.spec th, table.spec td { text-align: left; vertical-align: top; padding: 6
 .tap:focus-visible { outline: none; }
 .tap--prev { left: 0; cursor: w-resize; } .tap--next { right: 0; cursor: e-resize; }
 .player__nav { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; padding: 10px var(--m) calc(14px + env(safe-area-inset-bottom,0px)); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.navbtn { min-height: 40px; min-width: 84px; padding: 0 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--ink); backdrop-filter: blur(19px); font-weight: 500; }
-.navbtn--next { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.navbtn:disabled { opacity: .35; }
 .navcount { font: 500 12px var(--mono); color: var(--muted); }
 
 .scene { position: absolute; inset: 0; z-index: 2; pointer-events: none; outline: none; }
@@ -372,3 +369,49 @@ table.spec th, table.spec td { text-align: left; vertical-align: top; padding: 6
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%);
     mask-image: linear-gradient(to right, transparent 0%, #000 24%); }
 }
+
+/* ---------------- EMCD DS 2.0 chrome (player). Type = DS fluid scale on the player container (cqw instead of vw:
+   the same 360→1600 ramp, so it also holds in the studio device frames and the desktop modal). Buttons = emcd-btn. */
+.player.ds { font-family: var(--brand-font-family-display, var(--font)); font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0;
+  --ds-display-lg: clamp(2rem, 1.4194rem + 2.5806cqw, 4rem); --ds-display-md: clamp(1.75rem, 1.2419rem + 2.2581cqw, 3.5rem);
+  --ds-heading-lg: clamp(1.25rem, 1.1048rem + 0.6452cqw, 1.75rem); --m: clamp(16px, 4cqw, 56px); }
+.ds .kicker { font: var(--font-weight-medium, 500) var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--brand-font-family-text, var(--font)); color: var(--text-secondary); letter-spacing: 0; }
+.ds .display { font-weight: var(--font-weight-medium, 500); font-size: calc(var(--ds-display-lg) * var(--fs)); line-height: 1.04; letter-spacing: -0.03em; }
+.ds .display__sub { color: var(--text-secondary); font-size: .5em; letter-spacing: -0.02em; margin-top: .4em; }
+.ds .headline { font-weight: var(--font-weight-medium, 500); font-size: calc(var(--ds-display-md) * var(--fs)); line-height: 1.07; letter-spacing: -0.03em; }
+.ds .body { font: var(--font-weight-regular, 400) var(--type-body-lg-size, 16px)/var(--type-body-lg-line-height, 24px) var(--brand-font-family-text, var(--font)); color: var(--text-secondary); max-width: 32em; letter-spacing: 0; }
+.ds .hero__unit, .ds .hero__label, .ds .stat dt, .ds .stat small, .ds .stat em, .ds .foot { color: var(--text-secondary); letter-spacing: 0; }
+.ds .stat { border-top: 1px solid var(--border-subtle, rgba(255,255,255,.12)); padding-top: 10px; }
+.ds .stat dt { font: var(--font-weight-regular, 400) var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--brand-font-family-text, var(--font)); }
+.ds .stat dd { font-size: calc(var(--ds-heading-lg) * var(--fs)); font-weight: var(--font-weight-medium, 500); font-variant-numeric: tabular-nums; }
+.ds .scene__copy { gap: 12px; max-width: min(560px, 100%); }
+.ds .scene__tools { gap: 12px; margin-top: 4px; }
+/* top bar: DS ghost icon buttons (M 40, touch ≥ 44 on mobile) */
+.ds .player__top { top: calc(28px + env(safe-area-inset-top,0px)); left: var(--m); right: calc(var(--m) - 10px); gap: 0; }
+.ds .player__mark svg { width: 22px; height: 22px; }
+.ds .player__title { font: var(--font-weight-medium, 500) var(--type-label-md-size, 14px)/1 var(--brand-font-family-text, var(--font)); margin-left: 10px; letter-spacing: 0; }
+.ds .player__progress { left: var(--m); right: var(--m); }
+.ds .seg i { height: 2px; background: color-mix(in srgb, var(--text-primary) 22%, transparent); }
+.ds .seg.is-done i, .ds .seg.is-on i::after { background: var(--text-primary); }
+/* nav: mobile = square Back + full-width primary Next (one main action); desktop = both under the copy column */
+.ds .player__nav { padding: 12px var(--m) calc(16px + env(safe-area-inset-bottom,0px)); gap: 12px; justify-content: flex-start; }
+.ds .navbtn { min-width: 0; backdrop-filter: none; border: 0; }
+.ds .navbtn .navbtn__icon { display: inline-flex; }
+.ds .navbtn:not(.navbtn--next) { width: var(--h); padding: 0; }
+.ds .navbtn:not(.navbtn--next) .navbtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ds .navbtn--next { flex: 1; }
+.ds .navbtn:disabled { opacity: .4; cursor: default; }
+.ds .navbtn--next:disabled { visibility: hidden; } /* last story: its own CTA is the main action */
+.ds .navcount { order: 3; display: none; font: var(--font-weight-medium, 500) var(--type-label-md-size, 14px)/1 var(--brand-font-family-mono, var(--mono)); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.ds .navcount i { font-style: normal; color: var(--text-tertiary); margin: 0 4px; }
+@container (min-aspect-ratio: 5/4) {
+  .ds .player__nav { right: auto; width: min(560px, 44cqw); padding-bottom: calc(32px + env(safe-area-inset-bottom,0px)); }
+  .ds .scene__copy { bottom: calc(108px + env(safe-area-inset-bottom,0px)); }
+  .ds .navbtn:not(.navbtn--next) { width: auto; padding: 0 var(--space-16, 16px) 0 var(--space-12, 12px); }
+  .ds .navbtn:not(.navbtn--next) .navbtn__label { position: static; width: auto; height: auto; clip: auto; }
+  .ds .navbtn--next { flex: none; min-width: 148px; }
+  .ds .navcount { display: inline; margin-left: auto; }
+}
+/* scene actions: DS buttons (L on every platform here: the player is a touch-first full-screen story) */
+.ds .next .emcd-btn--primary { width: 100%; max-width: 400px; }
+.ds .next__row { gap: 4px 24px; }

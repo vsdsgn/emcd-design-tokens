@@ -14,6 +14,7 @@ import { SceneView } from './SceneView';
 import { ShareSheet } from './Share';
 import { Summary } from './Summary';
 import { MARK_SVG } from '../creative/logo';
+import { DS_ICON } from './dsIcons';
 import { shareFields } from '../engine/share';
 import { sceneContent } from '../engine/narrative';
 
@@ -172,7 +173,7 @@ export function Player(props: PlayerProps) {
     if (stage.current) Object.assign(stage.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, glint: look.params.shader.glow, reduced, paused: isPaused, scrub: props.scrub ?? null, moveAmount: look.params.three.rotation }); });
 
   return (
-    <div className={`player ${ground.light ? 'is-light' : 'is-dark'} concept--${look.concept.id} ${reduced ? 'is-reduced' : ''}`} style={style} ref={root} tabIndex={0} onKeyDown={onKey}
+    <div data-brand="emcd" data-theme={ground.light ? 'light' : 'dark'} className={`player ds ${ground.light ? 'is-light' : 'is-dark'} concept--${look.concept.id} ${reduced ? 'is-reduced' : ''}`} style={style} ref={root} tabIndex={0} onKeyDown={onKey}
       onTouchStart={e => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={e => { const t0 = touch.current; if (!t0) return; const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next() : prev()); touch.current = null; }}
       aria-label="EMCD Mining 2026 recap">
@@ -185,9 +186,9 @@ export function Player(props: PlayerProps) {
       <div className="player__top">
         <span className="player__mark" dangerouslySetInnerHTML={{ __html: MARK_SVG }} />
         <span className="player__title">{insight.d.isSimulation ? 'Mining 2026 · simulation' : 'Mining 2026'}</span>
-        <button className="icon" onClick={() => setPaused(p => !p)} aria-label={isPaused ? 'Play' : 'Pause'}>{isPaused ? '▶' : '❚❚'}</button>
-        <button className="icon" onClick={skipAnim} aria-label="Skip animation">»</button>
-        {props.mode === 'user' && <button className="icon" onClick={exit} aria-label="Close and save progress">✕</button>}
+        <button className="emcd-btn emcd-btn--ghost emcd-icon-btn icon" onClick={() => setPaused(p => !p)} aria-label={isPaused ? 'Play' : 'Pause'} dangerouslySetInnerHTML={{ __html: isPaused ? DS_ICON.play : DS_ICON.pause }} />
+        {!filmMode && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn icon" onClick={skipAnim} aria-label="Skip animation" dangerouslySetInnerHTML={{ __html: DS_ICON.chevronsRight }} />}
+        {props.mode === 'user' && <button className="emcd-btn emcd-btn--ghost emcd-icon-btn icon" onClick={exit} aria-label="Close and save progress" dangerouslySetInnerHTML={{ __html: DS_ICON.close }} />}
       </div>
       <button className="tap tap--prev" onClick={prev} aria-label="Previous story" disabled={index === 0} />
       <button className="tap tap--next" onClick={next} aria-label="Next story" disabled={index === scenes.length - 1} />
@@ -199,9 +200,13 @@ export function Player(props: PlayerProps) {
         onCta={() => { track('recap_cta_clicked', { cta_type: insight.recap.primary_cta?.type ?? 'none', user_segment: insight.lifecycle }); setToast(`MOCK destination → ${insight.recap.primary_cta?.destination}`); }}
         posterSlot={<PosterFrame insight={insight} fields={fields} />} renderMode={renderMode} />
       <nav className="player__nav" aria-label="Story navigation">
-        <button className="navbtn" onClick={prev} disabled={index === 0}>Back</button>
-        <span className="navcount">{index + 1}/{scenes.length}</span>
-        <button className="navbtn navbtn--next" onClick={next} disabled={index === scenes.length - 1}>Next</button>
+        <button className="navbtn emcd-btn emcd-btn--tertiary emcd-btn--l" onClick={prev} disabled={index === 0} aria-label="Back">
+          <span className="navbtn__icon" dangerouslySetInnerHTML={{ __html: DS_ICON.chevronLeft }} /><span className="navbtn__label">Back</span>
+        </button>
+        <span className="navcount" aria-hidden="true">{String(index + 1).padStart(2, '0')}<i>/</i>{String(scenes.length).padStart(2, '0')}</span>
+        <button className="navbtn navbtn--next emcd-btn emcd-btn--primary emcd-btn--l" onClick={next} disabled={index === scenes.length - 1}>
+          <span>Next</span><span className="navbtn__icon" dangerouslySetInnerHTML={{ __html: DS_ICON.arrowRight }} />
+        </button>
       </nav>
       {share && <ShareSheet preset={preset} insight={insight} engine={eng.current} stage={(film.current ?? world.current ?? stage.current) as any} onClose={() => setShare(false)} onLanding={props.onLanding} onPreset={props.onPreset} />}
       {summary && <Summary insight={insight} preset={preset} onClose={() => setSummary(false)} />}
