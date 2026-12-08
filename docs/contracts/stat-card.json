@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-card",
  "name": "Stat card",
- "version": "9c42fcfa23e2",
+ "version": "9373e8948770",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -722,6 +722,18 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "data-presentation",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

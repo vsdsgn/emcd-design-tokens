@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-screen-fullscreen-details",
  "name": "Status screen · Fullscreen · Details",
- "version": "ca9072083983",
+ "version": "c4c317a5ac68",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -376,6 +376,17 @@
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
   "docs/when-figma.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "action-placement",
+   "adaptivity",
+   "financial-operations",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

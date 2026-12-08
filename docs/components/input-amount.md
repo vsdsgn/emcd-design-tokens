@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Input amount`. Status: beta. Level: molecule.
 - Figma: Components, страница «Input amount» (`353:1785`), набор `106:1358`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Data presentation (`data-presentation.md`), State management (`state-management.md`), Financial operations (`financial-operations.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (вложенный `Button` Secondary M: монета слева, chevron-down справа → `Menu`; 08.12, E-468 — было Select compact, deprecated). Ошибка — рамка `control/border/error` и сообщение снизу.

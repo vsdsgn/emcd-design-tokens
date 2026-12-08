@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step-trail",
  "name": "Step trail",
- "version": "f9877356a1cf",
+ "version": "087a746a4297",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -304,6 +304,15 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

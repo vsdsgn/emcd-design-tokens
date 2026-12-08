@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "marker",
  "name": "Marker",
- "version": "462f1164b900",
+ "version": "d6314605090d",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -604,6 +604,14 @@
   "scripts/contract-data.mjs",
   "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

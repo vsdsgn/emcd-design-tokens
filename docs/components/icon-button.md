@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Icon button`. Status: beta. Level: atom.
 - Figma: Components, страница «Icon button» (`301:2237`), набор `301:4958`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Action placement (`action-placement.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Кнопка-иконка: закрыть, «…», копировать, фильтр, обновить. Та же основа, что у Button.

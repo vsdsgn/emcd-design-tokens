@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "progress-circle",
  "name": "Progress circle",
- "version": "abd11e983517",
+ "version": "2a119d7fe64e",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -650,6 +650,15 @@
   "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

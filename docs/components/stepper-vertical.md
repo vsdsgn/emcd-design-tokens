@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Stepper vertical`. Status: draft. Level: molecule.
 - Figma: Components, страница «Stepper vertical» (`2731:3`), набор `2731:2117`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Вертикальные шаги — 1:1 из legacy DS Web «Stepper vertical» (01.12), на токенах DS 2.0.

@@ -7,6 +7,7 @@
 - Набор: `Menu`. Status: beta. Level: organism.
 - Figma: Components, страница «Menu» (`364:6`), набор `51:195`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Menu», организм. Собран из вложенных _Overlay surface (Kind=Popover), Input (поиск) и Menu item в слоте Items; служебных слоёв у корня нет.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Меню (Dropdown): всплывающий список действий или вариантов. В слоте Items — Menu item, подписи групп и разделители; сверху — необязательный поиск.

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Chart metric`. Status: beta. Level: molecule.
 - Figma: Components, страница «Chart metric» (`1012:19`), набор `101:1011`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Показатель над графиком: подпись и крупное значение, при необходимости иконка слева от значения.

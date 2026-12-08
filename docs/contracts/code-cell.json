@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "code-cell",
  "name": "Code cell",
- "version": "0e1d217afefa",
+ "version": "64276d644374",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -459,6 +459,15 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

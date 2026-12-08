@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildContracts, loadContracts, sortSizes } from './contract-json.mjs';
 import { validate } from './contract-schema.mjs';
+import { SYSTEM } from './system-contracts.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 process.chdir(ROOT);
@@ -94,6 +95,12 @@ const head = (c) => {
   };
 };
 
+// Системные контракты набора (docs/contracts-system/, правила — docs/rules.json)
+const SYS_NAME = Object.fromEntries(SYSTEM.map((s) => [s.id, s.name]));
+const systemLine = (c) => (c.system.contracts.length
+  ? `- Системные контракты (\`docs/contracts-system/\`): ${c.system.contracts.map((x) => `${SYS_NAME[x]} (\`${x}.md\`)`).join(', ')}.`
+  : `- Системные контракты: нет — ${c.system.none}.`);
+
 function renderFull(c, date) {
   const I = c.identity, N = c.intent, h = head(c), a = c.acceptance;
   const L = [];
@@ -104,6 +111,7 @@ function renderFull(c, date) {
   L.push(`- Набор: \`${I.figmaName}\`. Status: ${I.status}. Level: ${I.level}.`);
   L.push(`- Figma: Components, страница «${I.page}» (\`${I.pageId}\`), ${h.type} \`${I.figmaId}\`. Платформы: ${I.platformsText || I.platforms.join(', ')}.`);
   for (const x of I.notes) L.push(`- ${x}`);
+  L.push(systemLine(c));
   L.push('', '## 2. Intent');
   L.push(`- ${N.purpose}`);
   L.push(`- Когда использовать: ${N.when}`);
@@ -157,6 +165,7 @@ function renderDraft(c, date) {
   L.push('## 1. Identity');
   L.push(`- Набор: \`${I.figmaName}\`. Status: ${I.status || 'не указан'}. Level: ${I.level}.`);
   L.push(`- Figma: Components, страница «${I.page}» (\`${I.pageId}\`), ${h.type} \`${I.figmaId}\`. Платформы: ${I.platforms.join(', ')}.`);
+  L.push(systemLine(c));
   L.push('', '## 2. Intent');
   L.push(`- ${N.purpose || 'Не описано.'}`);
   L.push(`- Когда использовать: ${N.when || 'не описано'}`);

@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Step text vertical`. Status: draft. Level: molecule.
 - Figma: Components, страница «Stepper vertical» (`2731:3`), набор `2731:2656`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Номер и подпись шага — 1:1 из legacy DS Web «Step text vertical» (01.12).

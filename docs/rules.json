@@ -1,0 +1,2831 @@
+{
+ "$comment": "Реестр правил DS 2.0 с уровнями (GOAL-7 Q5, 08.12). Источник — этот файл (править здесь). Проверка и сборка — scripts/rules-build.mjs (npm run rules): из него собираются docs/contracts-system/*.md и раздел 7 docs/BUILD-RULES.md. Покрытие: правила docs/BUILD-RULES.md и системных контрактов. 17 паттернов docs/patterns.md §6 по отдельности ещё не размечены — их правила здесь только там, где на них опирается системный контракт. Поле softened: status=applied — формулировка смягчена здесь; status=proposed — правило стоит на текущем уровне, предложение ждёт решения (docs/OPEN-QUESTIONS.md). new=true — правило введено 08.12, реализация не подтверждена.",
+ "schemaVersion": "1.0.0",
+ "revised": "2026-12-08",
+ "levels": {
+  "MUST": "обязательно: отступление — дефект или запись-исключение со сроком",
+  "MUST NOT": "запрещено: то же, что MUST, для запрета",
+  "SHOULD": "рекомендуется: отступить можно, когда причина понятна и записана в описании решения",
+  "MAY": "разрешено: выбор автора, обе стороны верны",
+  "EXCEPTION": "исключение из MUST / MUST NOT / SHOULD: запись у правила (exceptions) с причиной и сроком; срок null — постоянное, это часть правила"
+ },
+ "layers": {
+  "universal": "универсальная часть: верна для любого продукта на DS",
+  "emcd-preset": "пресет EMCD: числа, имена наборов и решения продукта; другой продукт задаёт свои",
+  "process": "порядок работы над системой"
+ },
+ "rules": [
+  {
+   "id": "R-BLD-01",
+   "level": "MUST",
+   "contract": null,
+   "layer": "process",
+   "scope": [
+    "process"
+   ],
+   "text": "Порядок сборки: эталон → перечень сценариев → библиотеки → компонент → Publish → экран → аудит → отчёт по списку замечаний.",
+   "source": {
+    "decision": "Порядок сборки (уроки L-024, L-025, L-027, L-029, L-033, L-036, L-040)",
+    "date": null,
+    "ref": "docs/BUILD-RULES.md §1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-02",
+   "level": "MUST NOT",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "screen",
+    "figma"
+   ],
+   "text": "На экране нет локальных компонентов и отвязанных копий: только экземпляры опубликованных библиотек.",
+   "source": {
+    "decision": "Урок L-027",
+    "date": null,
+    "ref": "docs/BUILD-RULES.md §1 п.3; docs/levels.md §2 п.7"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-03",
+   "level": "MUST",
+   "contract": null,
+   "layer": "process",
+   "scope": [
+    "component",
+    "process"
+   ],
+   "text": "Общий дефект исправляется в компоненте, а не на экране; экраны — после Publish.",
+   "source": {
+    "decision": "Урок L-029",
+    "date": null,
+    "ref": "docs/BUILD-RULES.md §1 п.4"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-04",
+   "level": "MUST",
+   "contract": null,
+   "layer": "process",
+   "scope": [
+    "screen",
+    "figma"
+   ],
+   "text": "Экран сдаётся после `layout-audit` с 0 замечаний и чеклиста `docs/patterns.md` §0.3, просмотренного глазами в полном размере; после каждого Publish — повтор.",
+   "source": {
+    "decision": "Уроки L-036, L-040, L-087",
+    "date": null,
+    "ref": "docs/BUILD-RULES.md §1 п.6"
+   },
+   "check": "scripts/figma/layout-audit.plugin.js",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-05",
+   "level": "MUST",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component",
+    "construction"
+   ],
+   "text": "Одна задача — один способ; у каждого варианта есть правило применения («Когда / Когда нет»).",
+   "source": {
+    "decision": "Правило 5 CLAUDE.md; урок L-109",
+    "date": null,
+    "ref": "CLAUDE.md п.5; docs/levels.md §2 п.5"
+   },
+   "check": "npm run when-check",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-06",
+   "level": "MUST",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component",
+    "figma",
+    "code"
+   ],
+   "text": "Значения — токены. Число без переменной допустимо только записью в `docs/exceptions.md` со сроком.",
+   "source": {
+    "decision": "Реестр исключений",
+    "date": null,
+    "ref": "docs/exceptions.md"
+   },
+   "check": "npm run exceptions",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-07",
+   "level": "MUST",
+   "contract": null,
+   "layer": "emcd-preset",
+   "scope": [
+    "component"
+   ],
+   "text": "Вариант по умолчанию у наборов с осью Size — M.",
+   "source": {
+    "decision": "Стефан: «размер по умолчанию — M», XL у Button снят",
+    "date": "2026-12-03",
+    "ref": "docs/BUILD-RULES.md §2"
+   },
+   "check": "npm run defaults",
+   "exceptions": [
+    {
+     "id": "X-BLD-07-1",
+     "text": "Главная кнопка App и мобильного веба — L: это правило применения на платформе, умолчание набора остаётся M.",
+     "expires": null,
+     "ref": "docs/components/button.md"
+    }
+   ]
+  },
+  {
+   "id": "R-BLD-08",
+   "level": "MUST NOT",
+   "contract": null,
+   "layer": "process",
+   "scope": [
+    "code"
+   ],
+   "text": "Умолчание или внешний вид существующего API не меняется вне major: правка — опт-ин и пункт `docs/migration/next-major.json`.",
+   "source": {
+    "decision": "Уроки L-081, L-111",
+    "date": "2026-12-03",
+    "ref": "docs/LESSONS.md#l-081"
+   },
+   "check": "npm run api-diff",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-09",
+   "level": "MUST",
+   "contract": null,
+   "layer": "process",
+   "scope": [
+    "code",
+    "figma"
+   ],
+   "text": "Код идёт за Figma: свойство появляется в коде после того, как оно есть в наборе.",
+   "source": {
+    "decision": "Урок L-092",
+    "date": null,
+    "ref": "docs/LESSONS.md#l-092"
+   },
+   "check": "npm run chain",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-10",
+   "level": "MUST",
+   "contract": null,
+   "layer": "process",
+   "scope": [
+    "process"
+   ],
+   "text": "Находка закрывается фактическим результатом (узел Figma, код, тест), а не правкой документа; отсутствие данных не считается прохождением.",
+   "source": {
+    "decision": "GOAL-7, принято Стефаном",
+    "date": "2026-12-08",
+    "ref": "docs/GOAL-7-quality-ux-production.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-11",
+   "level": "MUST",
+   "contract": null,
+   "layer": "process",
+   "scope": [
+    "process"
+   ],
+   "text": "У каждого правила есть уровень (MUST / SHOULD / MAY / MUST NOT), область, источник решения и способ проверки; новое правило записывается в `docs/rules.json`. Исключение — только записью со сроком.",
+   "source": {
+    "decision": "GOAL-7 Q5",
+    "date": "2026-12-08",
+    "ref": "docs/rules.json"
+   },
+   "check": "npm run rules",
+   "exceptions": []
+  },
+  {
+   "id": "R-BLD-12",
+   "level": "MUST NOT",
+   "contract": null,
+   "layer": "process",
+   "scope": [
+    "process"
+   ],
+   "text": "Ограничение legacy или production не записывается как правило системы: production — источник сценариев, не эталон UX.",
+   "source": {
+    "decision": "GOAL-7, принято Стефаном",
+    "date": "2026-12-08",
+    "ref": "docs/GOAL-7-quality-ux-production.md §Q3"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-TXT-01",
+   "level": "MUST NOT",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Текст не выходит за границы компонента и не перекрывает соседей.",
+   "source": {
+    "decision": "Стефан: «всё умещается, без переносов»",
+    "date": "2026-12-03",
+    "ref": "docs/BUILD-RULES.md §2"
+   },
+   "check": "scripts/figma/lint-lite.plugin.js",
+   "exceptions": []
+  },
+  {
+   "id": "R-TXT-02",
+   "level": "MUST",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Подписи, заголовки и значения в контролах, строках, ячейках, чипах, бейджах, табах и графиках — одна строка; при нехватке места — усечение «…».",
+   "source": {
+    "decision": "Стефан: «всё умещается, без переносов»",
+    "date": "2026-12-03",
+    "ref": "docs/BUILD-RULES.md §2"
+   },
+   "check": "scripts/figma/lint-lite.plugin.js",
+   "exceptions": [],
+   "softened": {
+    "status": "proposed",
+    "was": "Компонент никогда не переносит подписи: всегда одна строка с «…».",
+    "proposal": "SHOULD: одна строка. MUST: не усекаются, а переносятся (до 2–3 строк по контракту) текст ошибки, текст о последствиях действия и подпись кнопки, когда она единственный носитель смысла (длинные локали, текст 200 %).",
+    "why": "Усечённая ошибка или последствие действия скрывает то, ради чего текст показан; при масштабе 200 % и в длинных локалях подпись кнопки теряет глагол. WCAG 1.4.4, 1.4.10.",
+    "blockedBy": "решение Стефана 03.12; копии в docs/patterns.md §6.16 (другой владелец)"
+   }
+  },
+  {
+   "id": "R-TXT-03",
+   "level": "MUST",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Описание и тело сообщения (Modal, Toast, Empty state, Suggest, Promo card) — предел строк из контракта (обычно 2–3), дальше «…».",
+   "source": {
+    "decision": "Стефан: «всё умещается, без переносов»",
+    "date": "2026-12-03",
+    "ref": "docs/BUILD-RULES.md §2"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-TXT-04",
+   "level": "MUST",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Усечённый текст доступен полностью без наведения мышью: подсказка открывается и по фокусу с клавиатуры (Web), на касании — детали; доступное имя элемента — полный текст.",
+   "source": {
+    "decision": "GOAL-7 Q5: дополнение к решению 03.12 (WCAG 1.4.13, 2.1.1)",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/accessibility.md"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-TXT-05",
+   "level": "MUST",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "У компонента с текстом есть min / max ширины на токенах (`docs/sizing.md`).",
+   "source": {
+    "decision": "Стефан: «всё умещается, без переносов»",
+    "date": "2026-12-03",
+    "ref": "docs/BUILD-RULES.md §2; docs/sizing.md"
+   },
+   "check": "scripts/figma/lint-lite.plugin.js",
+   "exceptions": []
+  },
+  {
+   "id": "R-TXT-06",
+   "level": "SHOULD",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component",
+    "screen"
+   ],
+   "text": "Иконки ⓘ по умолчанию нет: смысл понятен из подписи, единицы, пояснения вторым текстом и примера в плейсхолдере.",
+   "source": {
+    "decision": "Стефан: «иконка ⓘ — исключение, не норма»",
+    "date": "2026-12-04",
+    "ref": "docs/BUILD-RULES.md §2"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-TXT-07",
+   "level": "MAY",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component",
+    "screen"
+   ],
+   "text": "Иконку ⓘ с подсказкой можно поставить у сложного расчёта (комиссия, схема начислений, прогноз) и у термина, который нельзя заменить простым словом.",
+   "source": {
+    "decision": "Стефан: «иконка ⓘ — исключение, не норма»",
+    "date": "2026-12-04",
+    "ref": "docs/BUILD-RULES.md §2"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-TXT-08",
+   "level": "MUST",
+   "contract": null,
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Свойство вида Show info у компонента по умолчанию выключено.",
+   "source": {
+    "decision": "Стефан: «иконка ⓘ — исключение, не норма»",
+    "date": "2026-12-04",
+    "ref": "docs/BUILD-RULES.md §2"
+   },
+   "check": "npm run defaults",
+   "exceptions": [
+    {
+     "id": "X-TXT-08-1",
+     "text": "В коде `showInfo` у Account widget по умолчанию включён до следующего major (NM-16).",
+     "expires": "2027-06-30",
+     "ref": "docs/migration/next-major.json"
+    }
+   ]
+  },
+  {
+   "id": "R-FLD-01",
+   "level": "MUST",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "У поля есть видимая подпись; плейсхолдер подпись не заменяет.",
+   "source": {
+    "decision": "Контракт Input, «Не делаем»",
+    "date": null,
+    "ref": "docs/components/input.md §2"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLD-02",
+   "level": "MUST",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Ошибка — текстом у поля: что не так и как исправить. Не только цветом и не в подсказке; для читалки ошибка связана с полем.",
+   "source": {
+    "decision": "Паттерн «Формы: валидация» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.6; docs/components/input.md §9"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLD-03",
+   "level": "SHOULD",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Текст ошибки умещается в одну строку.",
+   "source": {
+    "decision": "Паттерн «Формы: валидация», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.6"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "softened": {
+    "status": "applied",
+    "was": "Текст ошибки — одна строка (предел без выхода).",
+    "proposal": "Уровень в реестре — SHOULD (применено). Осталось решить: MUST NOT усекать текст ошибки «…»; не уместился — перенос до 3 строк, поле растёт вниз.",
+    "remaining": "правило «ошибка не усекается, а переносится» — решение и проверка наборов Input / Select в Figma",
+    "why": "Ошибка должна объяснить, как исправить; на Compact и в длинных локалях это не помещается в строку, а усечение прячет исправление.",
+    "blockedBy": "docs/patterns.md §6.6 (другой владелец); поведение наборов Input / Select в Figma не проверено"
+   }
+  },
+  {
+   "id": "R-FLD-04",
+   "level": "SHOULD",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Проверка — после ухода с поля или при отправке, не на каждый символ.",
+   "source": {
+    "decision": "Паттерн «Формы: валидация», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.6"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-FLD-04-1",
+     "text": "Требования пароля отмечаются по мере ввода (Password field).",
+     "expires": null,
+     "ref": "docs/patterns.md §3.15"
+    }
+   ]
+  },
+  {
+   "id": "R-FLD-05",
+   "level": "MUST",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Пределы значения (минимум, максимум, формат) показаны подсказкой под полем до ошибки, а не только после неё.",
+   "source": {
+    "decision": "Паттерн «Формы: валидация», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.6"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLD-06",
+   "level": "MUST",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Disabled — причина рядом с полем. Read-only отличим от Disabled: значение можно выделить и скопировать.",
+   "source": {
+    "decision": "Контракт Input, состояния",
+    "date": null,
+    "ref": "docs/components/input.md §2"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLD-07",
+   "level": "MUST",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "У всех полей один словарь состояний с одним смыслом: Default, Hover, Focus, Filled, Error, Disabled, Read-only, Loading, Skeleton.",
+   "source": {
+    "decision": "Контракт Input (E-173)",
+    "date": "2026-12-07",
+    "ref": "docs/components/input.md §13"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLD-08",
+   "level": "MUST",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "construction"
+   ],
+   "text": "Главная кнопка формы видна всегда и Disabled, пока форма невалидна или (настройки) нет изменений.",
+   "source": {
+    "decision": "Паттерн «Формы: валидация» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.6"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "softened": {
+    "status": "proposed",
+    "was": "Кнопка всегда Disabled до валидности формы.",
+    "proposal": "SHOULD: кнопка активна, нажатие показывает ошибки у полей и ставит фокус на первое. MAY: Disabled — когда причина видна рядом (незаполнено одно обязательное поле, нет изменений в настройках). MUST: у Disabled-кнопки причина видна без наведения.",
+    "why": "Неактивная кнопка без причины — тупик: пользователь не знает, что исправить; Disabled-элемент не получает фокус и не объясняется читалкой.",
+    "blockedBy": "docs/patterns.md §6.6, §6.13, §6.15 (другой владелец); продуктовое решение"
+   }
+  },
+  {
+   "id": "R-FLD-09",
+   "level": "SHOULD",
+   "contract": "field",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Модель значения не расходится с показанным: знак, который поле не принимает, не обрезается молча — ввод отклоняется видимо.",
+   "source": {
+    "decision": "GOAL-7 Q2 (сверка с инженерным референсом, описание своими словами)",
+    "date": "2026-12-08",
+    "ref": "docs/review/dsp-reference-2026-12-08.md §3"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-FLD-10",
+   "level": "MUST",
+   "contract": "field",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Подпись поля: On border — формы операций с деньгами, вход и регистрация, калькуляторы, панели фильтров; Above — остальные формы и длинная подпись. В одной форме — одинаково.",
+   "source": {
+    "decision": "E6, заменяет «Above в формах» 16.11",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §0 п.12"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLD-11",
+   "level": "MUST",
+   "contract": "field",
+   "layer": "emcd-preset",
+   "scope": [
+    "component",
+    "construction"
+   ],
+   "text": "Высоты полей: S 40 · M 48 · L 56; поля флоу и App — L.",
+   "source": {
+    "decision": "E-152",
+    "date": "2026-12-07",
+    "ref": "docs/components/input.md; docs/patterns.md §3.15"
+   },
+   "check": "npm run defaults",
+   "exceptions": []
+  },
+  {
+   "id": "R-OVL-01",
+   "level": "MUST",
+   "contract": "overlay",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "При открытии фокус переходит в слой и удерживается в нём; при закрытии возвращается на элемент, который слой открыл. Фон не прокручивается и недоступен с клавиатуры.",
+   "source": {
+    "decision": "Внешний аудит 05.12 (E-110…E-115); WCAG 2.4.3",
+    "date": "2026-12-05",
+    "ref": "tests/code/dom.mjs"
+   },
+   "check": "npm run test:code",
+   "exceptions": [
+    {
+     "id": "X-OVL-01-1",
+     "text": "Тест покрывает Modal и Sheet (React, Vue); Side panel (draft) и платформы без реализации не проверены.",
+     "expires": "2027-03-31",
+     "ref": "docs/OPEN-QUESTIONS.md"
+    }
+   ]
+  },
+  {
+   "id": "R-OVL-02",
+   "level": "MUST",
+   "contract": "overlay",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Слой закрывается крестиком, Esc и нажатием на фон — кроме необратимого шага, где случайное закрытие отключено.",
+   "source": {
+    "decision": "Паттерн «Подтверждения»; контракт Modal",
+    "date": null,
+    "ref": "docs/patterns.md §6.2; docs/components/modal.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-OVL-03",
+   "level": "MUST NOT",
+   "contract": "overlay",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Больше двух слоёв: окно и одно подтверждение (или код) поверх. Второй слой — не форма и не флоу; следующий шаг — в том же окне.",
+   "source": {
+    "decision": "Стефан: «чтобы не было сто уровней модалок в модалках»",
+    "date": "2026-12-02",
+    "ref": "docs/patterns.md §6.3a"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-OVL-04",
+   "level": "MUST",
+   "contract": "overlay",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Высота слоя не больше экрана минус поля; прокручивается тело, шапка и Footer закреплены.",
+   "source": {
+    "decision": "Песочница Стефана «Настройки вывода»",
+    "date": null,
+    "ref": "docs/patterns.md §6.3"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-OVL-05",
+   "level": "MUST",
+   "contract": "overlay",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Размер окна между шагами одного флоу не меняется.",
+   "source": {
+    "decision": "Паттерн «Многошаговые сценарии» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.15"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-OVL-06",
+   "level": "MUST",
+   "contract": "overlay",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "У слоя есть доступное имя — его заголовок.",
+   "source": {
+    "decision": "GOAL-7 Q5 (WCAG 4.1.2)",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/overlay.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-OVL-06-1",
+     "text": "Modal с пустой шапкой и без заголовка остаётся без доступного имени (E-490).",
+     "expires": "2027-03-31",
+     "ref": "docs/ERRORS-LOG.md E-490"
+    }
+   ],
+   "new": true
+  },
+  {
+   "id": "R-OVL-07",
+   "level": "MUST",
+   "contract": "overlay",
+   "layer": "emcd-preset",
+   "scope": [
+    "component",
+    "construction"
+   ],
+   "text": "Ширина `Modal` — только шкала SM 400 · MD 560 · LG 720; промежуточные 480 / 600 не используются.",
+   "source": {
+    "decision": "Шкала окон (песочница Стефана)",
+    "date": null,
+    "ref": "docs/patterns.md §6.3"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-OVL-07-1",
+     "text": "Окна флоу входа 440 × 600 — вне шкалы до решения (BUILD-RULES §6, «Нет правила»).",
+     "expires": "2027-01-31",
+     "ref": "docs/patterns.md §3.15"
+    }
+   ],
+   "softened": {
+    "status": "proposed",
+    "was": "«Шире LG нет»: для задачи, которой нужно больше 720, ответа в системе нет.",
+    "proposal": "MUST: ширина окна — только токены шкалы. SHOULD: содержимому шире LG — страница или `Side panel`. MAY: рабочее окно на весь экран (таблица сравнения, настройка с предпросмотром) — отдельный вариант шкалы после образца в Figma; до него — запись-исключение со сроком.",
+    "why": "В Мониторинге окна 1128–1230 решают реальную задачу (широкая таблица с настройкой); запрет без альтернативы толкает к самодельным окнам.",
+    "blockedBy": "нужен образец в Figma и решение Стефана; docs/patterns.md §6.3 (другой владелец)"
+   }
+  },
+  {
+   "id": "R-OVL-08",
+   "level": "MUST NOT",
+   "contract": "overlay",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "`Modal` на Compact: вместо него `Sheet` или экран флоу.",
+   "source": {
+    "decision": "Таблица окон §6.3",
+    "date": null,
+    "ref": "docs/patterns.md §6.3"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-OVL-09",
+   "level": "MUST NOT",
+   "contract": "overlay",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Детали объекта и длинная форма в `Modal`: объект на Web — страница с Breadcrumbs, на Compact — экран Inner.",
+   "source": {
+    "decision": "E6, E-398",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §0 п.3, §6.3"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-01",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "code",
+    "figma"
+   ],
+   "text": "Порядок слоёв задают только токены `layer/*`: sticky < dropdown < overlay < modal < toast < tooltip.",
+   "source": {
+    "decision": "Слои (z-index)",
+    "date": "2026-11-27",
+    "ref": "docs/motion.md «Слои»"
+   },
+   "check": "npm run chain",
+   "exceptions": [
+    {
+     "id": "X-FLT-01-1",
+     "text": "10 компонентов кода держат z-index числом (ActionBar, Breadcrumbs, DateRangeField, Select, SelectCompact, Sheet, TabBar, TabBarDeprecated, Toast, Tooltip) — перевод на `layer/*` под `emcd-fit` (отчёт LAYERS `npm run chain`).",
+     "expires": "2027-03-31",
+     "ref": "docs/migration/next-major.json"
+    }
+   ]
+  },
+  {
+   "id": "R-FLT-02",
+   "level": "SHOULD",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Слой, открытый из окна, встаёт над этим окном (список Select внутри Modal).",
+   "source": {
+    "decision": "GOAL-7 Q2 (сверка с инженерным референсом, описание своими словами)",
+    "date": "2026-12-08",
+    "ref": "docs/review/dsp-reference-2026-12-08.md §3"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-FLT-03",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Всплывающий слой не выходит за экран: при нехватке места меняет сторону или сдвигается вдоль якоря.",
+   "source": {
+    "decision": "GOAL-7 Q5",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/floating-layer.md"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-FLT-04",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Esc и нажатие снаружи закрывают только верхний слой и не выполняют действие.",
+   "source": {
+    "decision": "Внешний аудит 05.12 (E-110…E-115): стек слоёв",
+    "date": "2026-12-05",
+    "ref": "tests/code/dom.mjs"
+   },
+   "check": "npm run test:code",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-05",
+   "level": "MUST NOT",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "В подсказке (Tooltip) нет интерактивных элементов, и она не единственный источник важного: на касании её нет.",
+   "source": {
+    "decision": "Контракт Tooltip (неинтерактивный элемент, только Web); паттерн «UX writing», усечение",
+    "date": null,
+    "ref": "docs/components/tooltip.md §4; docs/patterns.md §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-06",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Подсказка открывается по наведению и по фокусу, не исчезает, пока указатель на ней, закрывается Esc.",
+   "source": {
+    "decision": "Контракт Tooltip (WCAG 1.4.13)",
+    "date": null,
+    "ref": "docs/components/tooltip.md §8"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-07",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Сообщение с автоскрытием: пауза при наведении и фокусе; сообщение об ошибке (Danger) само не скрывается; одновременно не больше трёх.",
+   "source": {
+    "decision": "Сообщения, решение 06.11; контракт Toast",
+    "date": "2026-11-06",
+    "ref": "docs/components/toast.md §8; docs/motion.md п.7"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-08",
+   "level": "MUST NOT",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "construction"
+   ],
+   "text": "Всплывающее сообщение для того, что должно остаться на странице: для этого — сообщение в потоке (Suggest).",
+   "source": {
+    "decision": "Контракт Toast; паттерн «Обратная связь»",
+    "date": null,
+    "ref": "docs/patterns.md §6.7"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-09",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "universal",
+   "scope": [
+    "layout",
+    "code"
+   ],
+   "text": "Закреплённые у края панели не закрывают последнее содержимое: у прокрутки отступ на высоту панели и безопасную зону.",
+   "source": {
+    "decision": "Урок L-090",
+    "date": null,
+    "ref": "docs/LESSONS.md#l-090"
+   },
+   "check": "scripts/figma/layout-audit.plugin.js",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-10",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "На Compact одна плавающая кнопка на экран.",
+   "source": {
+    "decision": "E6",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §1.7, §3.5"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-11",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Выбор значения: Web — `Menu` / `Dropdown panel` под полем; мобильный веб и App — `Sheet`.",
+   "source": {
+    "decision": "Паттерн «Выбор значения» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.11"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FLT-12",
+   "level": "MUST",
+   "contract": "floating-layer",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Toast: Web — Card справа сверху; мобильный веб — Card сверху; App — Informer.",
+   "source": {
+    "decision": "Паттерн «Обратная связь» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.7"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MET-01",
+   "level": "MUST",
+   "contract": "metric",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Показатель — подпись, значение и единица; единица стоит у значения, в подписи или в шапке колонки, но не пропадает.",
+   "source": {
+    "decision": "Паттерн «UX writing и форматирование данных» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.16, §6.12"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MET-02",
+   "level": "MUST",
+   "contract": "metric",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "У показателя различимы все состояния данных контракта Data presentation (R-DAT-01): ноль, нет данных, загрузка, устарело.",
+   "source": {
+    "decision": "GOAL-7 Q2",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/data-presentation.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-MET-02-1",
+     "text": "У Stat card, Chart metric, Status summary значение — строка от продукта: состояния «нет данных» и «устарело» в API наборов нет (E-483).",
+     "expires": "2027-03-31",
+     "ref": "docs/ERRORS-LOG.md E-483"
+    }
+   ],
+   "new": true
+  },
+  {
+   "id": "R-MET-03",
+   "level": "MUST",
+   "contract": "metric",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Изменение (дельта) — знак и число; направление читается без цвета (знак или стрелка).",
+   "source": {
+    "decision": "GOAL-7 Q5 (WCAG 1.4.1); §0.4 «Знак»",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §0.4"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MET-04",
+   "level": "MUST",
+   "contract": "metric",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Перегрузка: значение сверх предела показывается числом как есть, шкала прижимается к границе, превышение отмечено тоном Danger и подписью.",
+   "source": {
+    "decision": "GOAL-7 Q2 «перегрузка мощности»",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/metric.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-MET-04-1",
+     "text": "Fleet summary Capacity обрезает долю и в тексте: 120 из 100 → «100 %» (E-485); у Progress, Chart gauge, Status bar поведение сверх 100 % не описано.",
+     "expires": "2027-03-31",
+     "ref": "docs/ERRORS-LOG.md E-485"
+    }
+   ],
+   "new": true
+  },
+  {
+   "id": "R-MET-05",
+   "level": "SHOULD",
+   "contract": "metric",
+   "layer": "universal",
+   "scope": [
+    "construction"
+   ],
+   "text": "В одном ряду показателей — одна единица и одна точность; при обновлении значение не меняет ширину (табличные цифры).",
+   "source": {
+    "decision": "Правило чисел 17.11",
+    "date": "2026-11-17",
+    "ref": "docs/patterns.md §0.0, §6.16; docs/motion.md п.8"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MET-06",
+   "level": "MUST",
+   "contract": "metric",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Загрузка показателя — Skeleton той же высоты, что строка значения.",
+   "source": {
+    "decision": "§0.4, паттерн «Состояния»",
+    "date": "2026-11-26",
+    "ref": "docs/patterns.md §0.4, §6.1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MET-07",
+   "level": "MUST",
+   "contract": "metric",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Доли одного итога — `Status bar` + `Legend item`, не график; одно число без динамики — `Stat card`.",
+   "source": {
+    "decision": "Паттерн «Графики» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.12"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MET-08",
+   "level": "MUST",
+   "contract": "metric",
+   "layer": "emcd-preset",
+   "scope": [
+    "component"
+   ],
+   "text": "Хешрейт: число, неразрывный пробел, единица `H/s … EH/s`; приставка такая, чтобы целая часть была 1–999; 2 знака.",
+   "source": {
+    "decision": "Правило чисел 17.11",
+    "date": "2026-11-17",
+    "ref": "docs/patterns.md §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MET-09",
+   "level": "MUST",
+   "contract": "metric",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Статусы воркеров — один способ и один порядок: Danger → Warning → Success (`Fleet summary`, `Status bar`).",
+   "source": {
+    "decision": "P3, §7.3",
+    "date": "2026-12-02",
+    "ref": "docs/patterns.md §7.3"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-SEM-01",
+   "level": "MUST",
+   "contract": "semantic-indicator",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "screen"
+   ],
+   "text": "Смысл не передаётся только цветом: статус — всегда подписью; где подписи нет — иконкой или формой.",
+   "source": {
+    "decision": "Паттерн «UX writing» (E6); WCAG 1.4.1",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-SEM-02",
+   "level": "MUST",
+   "contract": "semantic-indicator",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Один словарь тонов с одним смыслом во всех наборах: Neutral — без оценки; Info / Accent — к сведению; Success — норма, выполнено; Warning — требует внимания; Danger — ошибка, остановка, необратимое.",
+   "source": {
+    "decision": "GOAL-7 Q4",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/semantic-indicator.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-SEM-02-1",
+     "text": "Имена оси расходятся: Chart metric — Default вместо Neutral (E-503); Status screen — три разные оси Result / Color / Status (E-394); Info против Accent у Toast и Status (вопрос Стефану, OPEN-QUESTIONS). Переименование — ломающее, через next-major.",
+     "expires": "2027-06-30",
+     "ref": "docs/ERRORS-LOG.md E-503, E-394"
+    }
+   ],
+   "new": true
+  },
+  {
+   "id": "R-SEM-03",
+   "level": "MUST",
+   "contract": "semantic-indicator",
+   "layer": "universal",
+   "scope": [
+    "construction"
+   ],
+   "text": "Важность выбирает компонент и место: свойство объекта — Badge / Status в строке; условие блока или страницы — сообщение в потоке (Suggest); отклик на действие — Toast; итог операции — экран результата.",
+   "source": {
+    "decision": "Паттерн «Обратная связь»",
+    "date": null,
+    "ref": "docs/patterns.md §6.7"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-SEM-04",
+   "level": "MUST",
+   "contract": "semantic-indicator",
+   "layer": "universal",
+   "scope": [
+    "screen"
+   ],
+   "text": "Одно имя на сущность и на статус во всём продукте.",
+   "source": {
+    "decision": "Паттерн «UX writing» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-SEM-05",
+   "level": "MUST NOT",
+   "contract": "semantic-indicator",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "screen"
+   ],
+   "text": "Тон Danger для значения, которое не ошибка и не риск: отрицательное число или списание само по себе не красное.",
+   "source": {
+    "decision": "§0.4 «Знак»",
+    "date": "2026-11-26",
+    "ref": "docs/patterns.md §0.4"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-SEM-06",
+   "level": "MUST",
+   "contract": "semantic-indicator",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Графический индикатор (точка, полоса, сегмент) контрастен к подложке не ниже 3 : 1.",
+   "source": {
+    "decision": "Стандарт контраста (WCAG 1.4.11)",
+    "date": null,
+    "ref": "docs/a11y-contrast-standard.md"
+   },
+   "check": "npm run a11y",
+   "exceptions": [
+    {
+     "id": "X-SEM-06-1",
+     "text": "Warning в светлой теме 1.97–2.15 как единственный признак (E-356) — ждёт решения о токене `status/warning/graphic`.",
+     "expires": "2027-01-31",
+     "ref": "docs/ERRORS-LOG.md E-356"
+    }
+   ]
+  },
+  {
+   "id": "R-SEM-07",
+   "level": "SHOULD",
+   "contract": "semantic-indicator",
+   "layer": "universal",
+   "scope": [
+    "screen"
+   ],
+   "text": "На блок — одно сообщение, на страницу — одно сообщение страницы.",
+   "source": {
+    "decision": "Паттерны «Состояния», «Иерархия»",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.1, §6.8"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "softened": {
+    "status": "applied",
+    "was": "Suggest — один на блок, одно сообщение страницы (предел без правила, что делать при двух условиях сразу).",
+    "remaining": "правило приоритета при нескольких условиях сразу",
+    "proposal": "Уровень в реестре — SHOULD (применено). Осталось решить: MUST: при нескольких условиях показывается самое важное (блокирующее Danger раньше Warning и Info), остальные доступны («ещё N»); MUST NOT: блокирующее сообщение скрыто менее важным.",
+    "why": "Офлайн и «нужна верификация» случаются одновременно; без правила приоритета продукт либо ставит два сообщения, либо теряет блокирующее.",
+    "blockedBy": "docs/patterns.md §6.1, §6.8 (другой владелец)"
+   }
+  },
+  {
+   "id": "R-SEM-08",
+   "level": "MUST",
+   "contract": "semantic-indicator",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Статус операции: в строке истории — `Transaction` (Completed · Pending · Failed); итог денежной операции — Status screen; настройки и мелкие действия — Toast.",
+   "source": {
+    "decision": "§0 п.9",
+    "date": "2026-11-16",
+    "ref": "docs/patterns.md §0 п.9"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-01",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "construction",
+    "code"
+   ],
+   "text": "Шесть состояний данных различимы: загрузка (Skeleton); ноль («0» с единицей — настоящее значение); нет данных («—»); устарело (последнее значение с пометкой времени); ошибка (сообщение с «Повторить», значения «—»); частично (то, что пришло, с пометкой, чего нет).",
+   "source": {
+    "decision": "Паттерн «Состояния экрана и блока»; Решение координатора по аудиту 08.12, п.1",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.1; docs/OPEN-QUESTIONS.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-DAT-01-1",
+     "text": "Состояний «устарело» и «частично» нет ни в наборах, ни в коде (E-483); «частично» в patterns не описано; Status bar пишет «—» для известного нуля, пустой Chart gauge — «0» (E-499).",
+     "expires": "2027-03-31",
+     "ref": "docs/ERRORS-LOG.md E-483, E-499"
+    }
+   ]
+  },
+  {
+   "id": "R-DAT-02",
+   "level": "MUST NOT",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "«0» вместо отсутствующего значения и «—» вместо нуля: прочерк — только «нет данных».",
+   "source": {
+    "decision": "Паттерн «Состояния», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-03",
+   "level": "MUST NOT",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "construction"
+   ],
+   "text": "Пустое состояние (Empty state) вместо ошибки загрузки или вместо Skeleton.",
+   "source": {
+    "decision": "Паттерн «Состояния», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-04",
+   "level": "MUST NOT",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Число и сумма усечены «…»: при нехватке места значение переносится или строка растёт; в подтверждении опасного действия — точное число.",
+   "source": {
+    "decision": "Решение координатора по аудиту 08.12, п.2 (E-495); уточняет «всё умещается» 03.12",
+    "date": "2026-12-08",
+    "ref": "docs/OPEN-QUESTIONS.md"
+   },
+   "check": "scripts/figma/lint-lite.plugin.js",
+   "exceptions": [
+    {
+     "id": "X-DAT-04-1",
+     "text": "Контракты Key-value row, Table row (текст 200 %) и Bulk action bar ещё разрешают «…» у чисел (E-495); docs/patterns.md §6.16 и §0.4 ещё пишут «не переносятся».",
+     "expires": "2027-01-31",
+     "ref": "docs/ERRORS-LOG.md E-495"
+    }
+   ],
+   "softened": {
+    "status": "applied",
+    "was": "Числа и суммы не усекаются и не переносятся — компонент держит min ширины (без ответа, что делать, когда не помещается).",
+    "proposal": "Применено решением координатора: не усекать; не помещается — перенос или рост строки.",
+    "why": "Запрет и на усечение, и на перенос не оставлял выхода: контракты молча разрешали «…» (E-495).",
+    "remaining": "свести копии в docs/patterns.md §6.16, §0.4 и контрактах (E-495)"
+   }
+  },
+  {
+   "id": "R-DAT-05",
+   "level": "MUST NOT",
+   "contract": "data-presentation",
+   "layer": "emcd-preset",
+   "scope": [
+    "component",
+    "screen"
+   ],
+   "text": "Сокращение K / M вне подписей осей графиков; суммы денег не сокращаются, на Compact тоже.",
+   "source": {
+    "decision": "Паттерн «UX writing и форматирование данных» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.16"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "softened": {
+    "status": "proposed",
+    "was": "Числа никогда не сокращаются (кроме осей графиков).",
+    "proposal": "MUST NOT: сокращать и округлять суммы денег там, где по ним принимают решение (форма, подтверждение, итог, детали). MAY: в обзоре (плитка, строка списка, ось) нефинансовая величина сокращается по правилу контракта, если полное значение доступно в деталях или подсказке. MUST: правило сокращения записано в контракте набора.",
+    "why": "Счётчики устройств и хешрейт на плитке Compact не помещаются в min-ширину при 6 языках; оси графиков уже сокращаются по правилу.",
+    "blockedBy": "docs/patterns.md §6.16 (другой владелец); решение Стефана"
+   }
+  },
+  {
+   "id": "R-DAT-06",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Между числом и единицей или тикером — неразрывный пробел; в одной колонке и на одном графике — одна единица.",
+   "source": {
+    "decision": "Правило чисел 17.11",
+    "date": "2026-11-17",
+    "ref": "docs/patterns.md §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-07",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "construction",
+    "code"
+   ],
+   "text": "Точность — свойство величины (монеты, метрики), а не ширины компонента: на одном экране одна величина показана с одной точностью.",
+   "source": {
+    "decision": "§0.4; docs/typography-l10n.md",
+    "date": "2026-11-26",
+    "ref": "docs/patterns.md §0.4; docs/typography-l10n.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-08",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Чувствительное значение (адрес, хеш, почта, ключ) в обзоре показано маской; полное — по явному действию или там, где его сверяют. Копирование отдаёт полное значение.",
+   "source": {
+    "decision": "Паттерн «UX writing и форматирование данных» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.16; docs/components/address.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-09",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "График: пропуск данных — разрыв линии, а не ноль; отрицательные значения — шкала ниже нуля, минус — U+2212.",
+   "source": {
+    "decision": "GOAL-7 Q2 «графики: отрицательные значения и пропуски»",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/data-presentation.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-DAT-09-1",
+     "text": "В коде Chart plot отрицательное значение и пропуск рисуются на нуле (E-484); в контракте поведение не описано, теста нет.",
+     "expires": "2027-03-31",
+     "ref": "docs/ERRORS-LOG.md E-484"
+    }
+   ],
+   "new": true
+  },
+  {
+   "id": "R-DAT-10",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "emcd-preset",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Формат чисел EMCD: десятичная точка во всех локалях, разряды — пробел, минус U+2212, табличные цифры шрифта текста (моно — только оси графиков и Address).",
+   "source": {
+    "decision": "Правило чисел (решение 17.11)",
+    "date": "2026-11-17",
+    "ref": "docs/patterns.md §0.0, §6.16"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-DAT-10-1",
+     "text": "`docs/typography-l10n.md` ещё пишет запятую (E-438).",
+     "expires": "2027-01-31",
+     "ref": "docs/ERRORS-LOG.md E-438"
+    }
+   ]
+  },
+  {
+   "id": "R-DAT-11",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "emcd-preset",
+   "scope": [
+    "component"
+   ],
+   "text": "Фиат — знак перед числом (`$3.17`), эквивалент `≈ $78.90`, 2 знака; крипта — тикер после числа, точность монеты (монеты — 8, стейблкоины — 2).",
+   "source": {
+    "decision": "Паттерн «UX writing и форматирование данных» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-12",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "emcd-preset",
+   "scope": [
+    "component"
+   ],
+   "text": "Адрес и хеш: Short (6 ••• 6) в строках и таблицах, Full — где адрес сверяют; почта и ник в настройках — маска.",
+   "source": {
+    "decision": "Паттерн «UX writing и форматирование данных» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-13",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Skeleton — если ответ дольше 1 с, той же высоты, что содержимое; блоки сохраняют размер.",
+   "source": {
+    "decision": "Паттерн «Состояния», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-DAT-14",
+   "level": "MUST",
+   "contract": "data-presentation",
+   "layer": "universal",
+   "scope": [
+    "construction",
+    "code"
+   ],
+   "text": "Время: хранится в UTC, показывается в часовом поясе аккаунта; пояс подписан у расписаний, выгрузки и границы «дня».",
+   "source": {
+    "decision": "Решение координатора по аудиту 08.12, п.4 (умолчание DS, Стефан может отменить)",
+    "date": "2026-12-08",
+    "ref": "docs/OPEN-QUESTIONS.md"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-ACT-01",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "construction",
+    "screen"
+   ],
+   "text": "Одно главное действие (Primary) на блок и на окно.",
+   "source": {
+    "decision": "Паттерн «Иерархия и структура экрана» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.8"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ACT-02",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "construction"
+   ],
+   "text": "В паре кнопок отмена слева, действие справа. Подпись — глагол действия, не «ОК» и не «Да»; подпись подтверждения повторяет глагол вопроса.",
+   "source": {
+    "decision": "Паттерны «Подтверждения», «UX writing»",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.2, §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ACT-03",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "construction"
+   ],
+   "text": "Тон Danger — только у разрушающего действия; разрушающее действие не оформляется как главное.",
+   "source": {
+    "decision": "Контракт Button",
+    "date": null,
+    "ref": "docs/components/button.md §2"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ACT-04",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Уровень подтверждения — по последствиям: обратимое — без подтверждения, с откликом (и «Отменить», где это возможно); необратимое или массовое — подтверждение с объектом, числом и последствиями одной строкой; деньги и безопасность — итог операции и второй фактор.",
+   "source": {
+    "decision": "Паттерны «Подтверждения», «Финансовые операции»",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.2, §6.13"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ACT-05",
+   "level": "MUST NOT",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Подтверждение обратимого действия («Вы уверены?» на каждое нажатие).",
+   "source": {
+    "decision": "Паттерн «Подтверждения»: «подтверждаем только необратимое и массовое»",
+    "date": null,
+    "ref": "docs/patterns.md §6.2"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ACT-06",
+   "level": "SHOULD",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "В подтверждении необратимого действия начальный фокус — не на разрушающей кнопке.",
+   "source": {
+    "decision": "GOAL-7 Q5",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/action-placement.md"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-ACT-07",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Защита от повторной отправки: кнопка в Loading не принимает нажатие, не меняет ширину и не теряет фокус; остальной экран доступен.",
+   "source": {
+    "decision": "Паттерн «Состояния»: «Действие выполняется»",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.1"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-ACT-07-1",
+     "text": "Поведение «Loading не принимает нажатие» тестом в репо не покрыто (SSR-стенд проверяет только разметку).",
+     "expires": "2027-03-31",
+     "ref": "docs/OPEN-QUESTIONS.md"
+    }
+   ]
+  },
+  {
+   "id": "R-ACT-08",
+   "level": "MUST NOT",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Интерактивный элемент внутри интерактивного (кнопка в кнопке, в строке-ссылке): действия строки — отдельные цели с отдельным фокусом.",
+   "source": {
+    "decision": "GOAL-7 Q2 «конфликты вложенных действий»",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/action-placement.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-ACT-08-1",
+     "text": "Table row: нажатие на кнопку внутри строки с действием вызывает и кнопку, и действие строки (E-493); List item, Notification, Radio card не проверены.",
+     "expires": "2027-03-31",
+     "ref": "docs/ERRORS-LOG.md E-493"
+    }
+   ],
+   "new": true
+  },
+  {
+   "id": "R-ACT-09",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "construction"
+   ],
+   "text": "Когда запись невозможна (нет связи), действия записи Disabled, причина — в сообщении на странице.",
+   "source": {
+    "decision": "Паттерн «Состояния», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ACT-10",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Тупиков нет: у итога с ошибкой есть выход и альтернатива.",
+   "source": {
+    "decision": "Паттерн «Вход, KYC, 2FA» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.14"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ACT-11",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Место действий: шапка страницы — до двух, остальное в «⋯»; окно — Footer; мобильный веб и App — `Action bar`; строка таблицы — одно действие, от двух — «⋯»; «Сохранить» — шапка секции (Web-страница).",
+   "source": {
+    "decision": "E6",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §0 п.10, §6.4, §6.8"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ACT-12",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Промо: дашборд — ряд до 3 `Promo card` (App — `Promo carousel`); остальные экраны — одна; в Sidebar — одна.",
+   "source": {
+    "decision": "Решение 07.12, заменяет «одна на экран» 16.11 (E-336)",
+    "date": "2026-12-07",
+    "ref": "docs/patterns.md §0 п.11"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "softened": {
+    "status": "proposed",
+    "was": "«Одна промо на экран» (16.11) — уже смягчено 07.12 до «дашборд — до 3, остальные — одна».",
+    "proposal": "SHOULD: не больше одной промо вне дашборда. MUST NOT: промо выше рабочего блока, внутри флоу денежной операции, на экране ошибки и результата. MAY: вторая промо на длинной странице ниже рабочих блоков.",
+    "why": "Вред от промо определяет место (над задачей, внутри операции), а не количество; числовой предел без правила места этого не ловит.",
+    "blockedBy": "docs/patterns.md §0 п.11 (другой владелец); продуктовое решение"
+   }
+  },
+  {
+   "id": "R-ACT-13",
+   "level": "MUST",
+   "contract": "action-placement",
+   "layer": "universal",
+   "scope": [
+    "construction",
+    "code"
+   ],
+   "text": "«Выбрать все» выбирает текущую страницу; выбор всех записей по фильтру — отдельный явный шаг с числом записей; итог таблицы считается по фильтру.",
+   "source": {
+    "decision": "Решение координатора по аудиту 08.12, п.5",
+    "date": "2026-12-08",
+    "ref": "docs/OPEN-QUESTIONS.md"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-ADP-01",
+   "level": "MUST",
+   "contract": "adaptivity",
+   "layer": "universal",
+   "scope": [
+    "construction",
+    "screen"
+   ],
+   "text": "Узкий экран показывает те же данные и функции, что широкий, в том же порядке: меняется форма, не состав.",
+   "source": {
+    "decision": "Паттерн «Композиция и адаптация» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.9"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ADP-02",
+   "level": "MUST NOT",
+   "contract": "adaptivity",
+   "layer": "universal",
+   "scope": [
+    "construction",
+    "screen"
+   ],
+   "text": "Блок широкого экрана без пары на узком без записанного правила; «только на десктопе» — экран с объяснением, а не пустота.",
+   "source": {
+    "decision": "Паттерн «Композиция и адаптация», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.9, §7.9"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ADP-03",
+   "level": "MUST",
+   "contract": "adaptivity",
+   "layer": "universal",
+   "scope": [
+    "layout"
+   ],
+   "text": "Ряд карточек перестраивается по ширине колонки (3 → 2 → 1), а не сжатием карточек.",
+   "source": {
+    "decision": "Паттерн «Композиция и адаптация», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.9"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ADP-04",
+   "level": "MUST",
+   "contract": "adaptivity",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Зона нажатия не меньше `touch/min` (указатель 24, касание 44) — служебный слой `_Hit area`.",
+   "source": {
+    "decision": "Модель размеров; WCAG 2.5.8",
+    "date": null,
+    "ref": "docs/components.md «Размеры и движение»"
+   },
+   "check": "scripts/figma/audit-parity.plugin.js",
+   "exceptions": []
+  },
+  {
+   "id": "R-ADP-05",
+   "level": "MUST",
+   "contract": "adaptivity",
+   "layer": "universal",
+   "scope": [
+    "layout",
+    "code"
+   ],
+   "text": "Закреплённые панели и содержимое у краёв учитывают безопасные зоны ОС.",
+   "source": {
+    "decision": "Каркас App: главная кнопка над безопасной зоной",
+    "date": null,
+    "ref": "docs/patterns.md §1.5"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ADP-06",
+   "level": "MUST",
+   "contract": "adaptivity",
+   "layer": "universal",
+   "scope": [
+    "code",
+    "component"
+   ],
+   "text": "RTL: раскладка зеркалится (leading ↔ trailing), числа, адреса и тикеры — нет.",
+   "source": {
+    "decision": "docs/rtl.md",
+    "date": null,
+    "ref": "docs/rtl.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ADP-07",
+   "level": "MUST NOT",
+   "contract": "adaptivity",
+   "layer": "emcd-preset",
+   "scope": [
+    "construction"
+   ],
+   "text": "Таблица на Compact: вместо неё строки `List item` / `Transaction` в карточке.",
+   "source": {
+    "decision": "Пилот «Воркеры» 16.11; паттерн «Таблица», платформы",
+    "date": "2026-11-16",
+    "ref": "docs/patterns.md §0.1, §6.4"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "softened": {
+    "status": "proposed",
+    "was": "«Таблица на Compact не нужна».",
+    "proposal": "SHOULD: на Compact запись с 2–3 значимыми полями — строка списка. MAY: таблица с горизонтальной прокруткой и закреплённой первой колонкой, когда задача — сравнение по 4 и более числовым колонкам (мониторинг, отчёты, B2B). MUST NOT: при замене таблицы списком молча терять колонки — остальное доступно в деталях строки (R-ADP-01).",
+    "why": "Список показывает 2–3 поля; у воркеров и отчётов 6–10 колонок, и сравнение по ним на телефоне — реальная задача мониторинга. Запрет противоречит R-ADP-01 «ничего не теряется».",
+    "blockedBy": "docs/patterns.md §0.1, §6.4, §6.9 (другой владелец); нужен образец в Figma (один писатель)"
+   }
+  },
+  {
+   "id": "R-ADP-08",
+   "level": "MUST",
+   "contract": "adaptivity",
+   "layer": "emcd-preset",
+   "scope": [
+    "layout"
+   ],
+   "text": "Вьюпорты: Compact; Medium 600–839 — каркас Web с `Sidebar` Collapsed, 8 колонок; Expanded и Large — 12 колонок.",
+   "source": {
+    "decision": "Паттерн «Композиция и адаптация», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §1.1, §6.9"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-ADP-08-1",
+     "text": "Medium и Expanded не нарисованы ни в продуктах, ни в образцах (задача T10): правило не проверено на макете.",
+     "expires": "2027-03-31",
+     "ref": "docs/patterns.md §6 «Образцы — задачи»"
+    }
+   ]
+  },
+  {
+   "id": "R-ADP-09",
+   "level": "MUST",
+   "contract": "adaptivity",
+   "layer": "emcd-preset",
+   "scope": [
+    "layout"
+   ],
+   "text": "Навигация: Web — `Sidebar` (глобального Top bar нет); мобильный веб — Top bar и меню; App — `Tab bar` на 3–5 пунктов. Мобильный веб и App — разные каркасы.",
+   "source": {
+    "decision": "Паттерн «Навигация» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.10, §0.0"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-ADP-10",
+   "level": "MUST",
+   "contract": "adaptivity",
+   "layer": "emcd-preset",
+   "scope": [
+    "component"
+   ],
+   "text": "Размеры контролов по платформам: Web — M 40, App и мобильный веб — L 48 для главного действия; `Chip` — S на Web, M на Compact.",
+   "source": {
+    "decision": "Правила 17.11; контракт Button",
+    "date": "2026-11-17",
+    "ref": "docs/patterns.md §0.0; docs/components/button.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-01",
+   "level": "MUST",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Один словарь состояний с одной логикой во всех наборах: Default, Hover, Pressed, Focus, Selected, Disabled, Loading, Error, Read-only, Skeleton.",
+   "source": {
+    "decision": "Правило 5 CLAUDE.md; модель состояний",
+    "date": null,
+    "ref": "docs/components.md «Модель состояний»"
+   },
+   "check": "scripts/figma/audit-parity.plugin.js",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-02",
+   "level": "MUST",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Hover, Pressed, Focus приходят от платформы и не являются props; Error, Disabled, Read-only, Loading, Skeleton — данные.",
+   "source": {
+    "decision": "E-173",
+    "date": "2026-12-07",
+    "ref": "docs/components/input.md §13"
+   },
+   "check": "npm run contracts:check",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-03",
+   "level": "MUST",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "construction",
+    "screen"
+   ],
+   "text": "У блока одно состояние за раз, в месте блока; каркас (навигация, панель действий) живой во всех состояниях.",
+   "source": {
+    "decision": "Паттерн «Состояния экрана и блока»",
+    "date": null,
+    "ref": "docs/patterns.md §6.1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-04",
+   "level": "MUST",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "figma"
+   ],
+   "text": "Недопустимые сочетания осей перечислены в контракте набора; вариант по умолчанию — среди допустимых.",
+   "source": {
+    "decision": "E2: единый контракт (states.combinations)",
+    "date": "2026-12-07",
+    "ref": "docs/contracts/schema.json"
+   },
+   "check": "npm run contracts:check",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-05",
+   "level": "MUST",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "figma"
+   ],
+   "text": "Selected, Focus и Hover различимы, когда действуют одновременно; состояния проверяются в каждом контексте набора, а не на одном варианте.",
+   "source": {
+    "decision": "Урок L-104",
+    "date": null,
+    "ref": "docs/LESSONS.md#l-104"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-06",
+   "level": "MUST",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "flow",
+    "code"
+   ],
+   "text": "Введённое сохраняется при шаге «Назад» и при ошибке отправки.",
+   "source": {
+    "decision": "Паттерн «Многошаговые сценарии» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.15"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-07",
+   "level": "MUST",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Выход из заполненной формы или флоу с несохранёнными данными — через подтверждение.",
+   "source": {
+    "decision": "Паттерн «Подтверждения»",
+    "date": null,
+    "ref": "docs/patterns.md §6.2, §6.6"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-08",
+   "level": "MUST",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "component"
+   ],
+   "text": "Loading не меняет размер: блок сохраняет высоту, кнопка — ширину.",
+   "source": {
+    "decision": "Паттерн «Состояния экрана и блока»",
+    "date": null,
+    "ref": "docs/patterns.md §6.1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-STM-09",
+   "level": "SHOULD",
+   "contract": "state-management",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Loading объявляется одним способом во всех наборах.",
+   "source": {
+    "decision": "E-383",
+    "date": null,
+    "ref": "docs/ERRORS-LOG.md E-383"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-STM-09-1",
+     "text": "Button — булево свойство Loading, Icon button и Floating button — ось (E-383); выравнивание — next-major.",
+     "expires": "2027-06-30",
+     "ref": "docs/ERRORS-LOG.md E-383"
+    }
+   ]
+  },
+  {
+   "id": "R-FIN-01",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Порядок формы операции: что (актив, счёт) → куда (сеть, адрес, получатель) → сколько → комиссия и итог → одно главное действие с глаголом операции.",
+   "source": {
+    "decision": "Паттерн «Финансовые операции» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.13"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FIN-02",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Есть комиссия — есть итог; итог («Будет зачислено») — последняя строка перед действием.",
+   "source": {
+    "decision": "Паттерн «Финансовые операции», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.13"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FIN-03",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Перед необратимой операцией пользователь видит, что именно подтверждает (сумма и адресат), и подтверждает отдельным шагом.",
+   "source": {
+    "decision": "Паттерн «Финансовые операции» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.13"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-FIN-03-1",
+     "text": "Сценарий без включённого второго фактора в правилах не описан: чем подтверждается необратимая операция — вопрос Стефану.",
+     "expires": "2027-01-31",
+     "ref": "docs/OPEN-QUESTIONS.md"
+    }
+   ]
+  },
+  {
+   "id": "R-FIN-04",
+   "level": "MUST NOT",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "flow"
+   ],
+   "text": "Сумма в форме, подтверждении и итоге усечена, сокращена (K / M) или округлена: точность монеты полностью.",
+   "source": {
+    "decision": "§0.4; паттерн «Финансовые операции», пределы",
+    "date": "2026-11-26",
+    "ref": "docs/patterns.md §0.4, §6.13, §6.16"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FIN-05",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "flow",
+    "component"
+   ],
+   "text": "Адрес показан полностью там, где его сверяют; на шаге подтверждения — целиком, без предела строк и усечения; сеть стоит рядом с адресом.",
+   "source": {
+    "decision": "Решение координатора по аудиту 08.12, п.3 (E-496)",
+    "date": "2026-12-08",
+    "ref": "docs/OPEN-QUESTIONS.md; docs/patterns.md §6.13"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-FIN-05-1",
+     "text": "Address Format=Full усекает адрес длиннее 3 строк (E-496); в окне кода patterns §6.13 называет «адрес Short».",
+     "expires": "2027-01-31",
+     "ref": "docs/ERRORS-LOG.md E-496"
+    }
+   ]
+  },
+  {
+   "id": "R-FIN-06",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "flow"
+   ],
+   "text": "Итог операции — отдельный экран результата с состоянием (успех, в обработке, ошибка) и следующим шагом.",
+   "source": {
+    "decision": "§0 п.9; паттерн «Финансовые операции»",
+    "date": "2026-11-16",
+    "ref": "docs/patterns.md §0 п.9, §3.8, §6.13"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FIN-07",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "flow",
+    "component"
+   ],
+   "text": "«Макс» учитывает комиссию: в том же активе — вычитается; в другом активе — проверяется его баланс, причина — текстом под полем; учитывается резерв сети; округление — вниз по точности монеты. Минимум, максимум и лимиты — подсказка под полем до ошибки.",
+   "source": {
+    "decision": "Решение координатора по аудиту 08.12, п.10 (умолчание DS, Стефан может отменить)",
+    "date": "2026-12-08",
+    "ref": "docs/OPEN-QUESTIONS.md; docs/patterns.md §6.13"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-FIN-07-1",
+     "text": "В контракте Input amount три случая «Макс» ещё не записаны; в коде не проверено.",
+     "expires": "2027-03-31",
+     "ref": "docs/OPEN-QUESTIONS.md"
+    }
+   ]
+  },
+  {
+   "id": "R-FIN-08",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "flow",
+    "code"
+   ],
+   "text": "Повторная отправка исключена: после нажатия кнопка в Loading; после лимита попыток кода — Disabled.",
+   "source": {
+    "decision": "Паттерн «Финансовые операции», пределы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.13"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FIN-09",
+   "level": "SHOULD",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Ввод суммы: принимаются только знаки в пределах точности монеты, лишние не обрезаются молча; точка и запятая — десятичный знак; модель — строка, а не число с плавающей точкой.",
+   "source": {
+    "decision": "GOAL-7 Q2 «корректность сумм» (сверка с инженерным референсом, описание своими словами)",
+    "date": "2026-12-08",
+    "ref": "docs/review/dsp-reference-2026-12-08.md §3"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-FIN-09-1",
+     "text": "Поведение `InputAmount` в пакетах репо по этому правилу не проверено тестом.",
+     "expires": "2027-03-31",
+     "ref": "docs/OPEN-QUESTIONS.md"
+    }
+   ],
+   "new": true
+  },
+  {
+   "id": "R-FIN-10",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "emcd-preset",
+   "scope": [
+    "flow"
+   ],
+   "text": "Подтверждение необратимой операции EMCD — код 2FA (`Code input`, 6 ячеек, таймер повтора) поверх формы; в окне кода видно, что подтверждается (сумма и адресат); второго окна «Вы уверены?» нет.",
+   "source": {
+    "decision": "Паттерн «Финансовые операции» (E6)",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.13, §6.2"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-FIN-11",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "emcd-preset",
+   "scope": [
+    "flow"
+   ],
+   "text": "Окна операции: Web — `Modal` MD, код — `Modal` SM поверх; мобильный веб — экран и `Sheet`; App — экран флоу и `Sheet`; итог — Status screen.",
+   "source": {
+    "decision": "Паттерн «Финансовые операции», платформы",
+    "date": "2026-12-08",
+    "ref": "docs/patterns.md §6.13"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-FIN-11-1",
+     "text": "Перевод, обмен и пополнение — образцов нет (задача T6): правило проверено только на выводе.",
+     "expires": "2027-03-31",
+     "ref": "docs/patterns.md §6 «Образцы — задачи»"
+    }
+   ]
+  },
+  {
+   "id": "R-FIN-12",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "emcd-preset",
+   "scope": [
+    "component"
+   ],
+   "text": "Знак суммы: поступление «+» и `text/success`; списание «−» (U+2212) и `text/primary`; комиссия и итог — с фиатом «≈ $».",
+   "source": {
+    "decision": "§0.4",
+    "date": "2026-11-26",
+    "ref": "docs/patterns.md §0.4, §6.13"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-A11Y-01",
+   "level": "MUST",
+   "contract": "accessibility",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code",
+    "figma"
+   ],
+   "text": "Web соответствует WCAG 2.2 AA; падение пары токенов по контрасту WCAG блокирует публикацию. APCA — целевой уровень: падение — предупреждение с обоснованием.",
+   "source": {
+    "decision": "Стандарт контраста",
+    "date": null,
+    "ref": "docs/a11y-contrast-standard.md"
+   },
+   "check": "npm run a11y",
+   "exceptions": [
+    {
+     "id": "X-A11Y-01-1",
+     "text": "Текст на Secondary · Accent / Danger: Default до 3.70, Hover / Pressed до 2.79 (E-353) — ждёт решения о токенах.",
+     "expires": "2027-01-31",
+     "ref": "docs/ERRORS-LOG.md E-353"
+    },
+    {
+     "id": "X-A11Y-01-2",
+     "text": "Toggle Off и границы полей 1.32–1.53 (E-355) — ждёт решения.",
+     "expires": "2027-01-31",
+     "ref": "docs/ERRORS-LOG.md E-355"
+    }
+   ]
+  },
+  {
+   "id": "R-A11Y-02",
+   "level": "MUST",
+   "contract": "accessibility",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Всё интерактивное доступно с клавиатуры; фокус виден — служебный слой `_Focus ring`.",
+   "source": {
+    "decision": "Проверки перед Publish",
+    "date": null,
+    "ref": "docs/preflight.md; docs/components/service-layers.md"
+   },
+   "check": "scripts/figma/audit-parity.plugin.js",
+   "exceptions": []
+  },
+  {
+   "id": "R-A11Y-03",
+   "level": "MUST",
+   "contract": "accessibility",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "У каждого контрола есть доступное имя; у кнопки-иконки — из её подсказки.",
+   "source": {
+    "decision": "Модель доступности",
+    "date": null,
+    "ref": "docs/components.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-A11Y-03-1",
+     "text": "Без доступного имени: Status без подписи (E-489), Progress — имя на обёртке (E-491); Tooltip затирает прежнее описание триггера (E-492).",
+     "expires": "2027-03-31",
+     "ref": "docs/ERRORS-LOG.md E-489, E-491, E-492"
+    }
+   ]
+  },
+  {
+   "id": "R-A11Y-04",
+   "level": "MUST",
+   "contract": "accessibility",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Текст масштабируется до 200 % без потери содержимого и функций.",
+   "source": {
+    "decision": "Модель размеров (WCAG 1.4.4)",
+    "date": null,
+    "ref": "docs/components.md «Размеры и движение»"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-A11Y-05",
+   "level": "SHOULD",
+   "contract": "accessibility",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Статус (отклик, ошибка поля, «скопировано») объявляется читалке без переноса фокуса: ошибка и предупреждение — сразу, остальное — без прерывания.",
+   "source": {
+    "decision": "Решение координатора по аудиту 08.12, п.7 (WCAG 4.1.3)",
+    "date": "2026-12-08",
+    "ref": "docs/OPEN-QUESTIONS.md"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-A11Y-06",
+   "level": "MUST",
+   "contract": "accessibility",
+   "layer": "universal",
+   "scope": [
+    "layout",
+    "code"
+   ],
+   "text": "Элемент в фокусе не закрыт закреплённой панелью.",
+   "source": {
+    "decision": "GOAL-7 Q5 (WCAG 2.4.11)",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/accessibility.md"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-A11Y-07",
+   "level": "SHOULD",
+   "contract": "accessibility",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "У действия перетаскиванием (ползунок, карусель, шторка) есть альтернатива нажатием.",
+   "source": {
+    "decision": "GOAL-7 Q5 (WCAG 2.5.7)",
+    "date": "2026-12-08",
+    "ref": "docs/contracts-system/accessibility.md"
+   },
+   "check": "вручную",
+   "exceptions": [],
+   "new": true
+  },
+  {
+   "id": "R-A11Y-08",
+   "level": "MUST",
+   "contract": "accessibility",
+   "layer": "universal",
+   "scope": [
+    "process"
+   ],
+   "text": "Доступность реализации платформы подтверждается фактической проверкой; наличие теста или отсутствие реализации — не «пройдено».",
+   "source": {
+    "decision": "GOAL-7 Q8",
+    "date": "2026-12-08",
+    "ref": "docs/GOAL-7-quality-ux-production.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-01",
+   "level": "MUST",
+   "contract": "motion-interaction",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code",
+    "figma"
+   ],
+   "text": "Длительности, кривые и масштаб нажатия — только токены `motion/*`.",
+   "source": {
+    "decision": "Движение в DS 2.0",
+    "date": null,
+    "ref": "docs/motion.md"
+   },
+   "check": "npm run chain",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-02",
+   "level": "MUST",
+   "contract": "motion-interaction",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Уменьшение движения: длительности ≈ 0, масштаб нажатия 1, блик Skeleton заменён мягкой пульсацией.",
+   "source": {
+    "decision": "Движение в DS 2.0, п.10",
+    "date": null,
+    "ref": "docs/motion.md п.10"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-03",
+   "level": "MUST",
+   "contract": "motion-interaction",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Уменьшение прозрачности и слабое устройство: размытие выключается, поверхность непрозрачная.",
+   "source": {
+    "decision": "Эффекты",
+    "date": null,
+    "ref": "docs/effects.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-04",
+   "level": "SHOULD",
+   "contract": "motion-interaction",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Частое — мгновенно: наведение на строки, клавиши, частые переключения — только цвет и прозрачность за `motion/duration/feedback`.",
+   "source": {
+    "decision": "Движение в DS 2.0, п.1",
+    "date": null,
+    "ref": "docs/motion.md п.1"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-05",
+   "level": "SHOULD",
+   "contract": "motion-interaction",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Уход короче появления и без отскока.",
+   "source": {
+    "decision": "Движение в DS 2.0, п.3",
+    "date": null,
+    "ref": "docs/motion.md п.3"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-06",
+   "level": "SHOULD",
+   "contract": "motion-interaction",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Меняющееся число не дёргает раскладку: табличные цифры и фиксированная ширина.",
+   "source": {
+    "decision": "Движение в DS 2.0, п.8",
+    "date": null,
+    "ref": "docs/motion.md п.8"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-07",
+   "level": "MUST NOT",
+   "contract": "motion-interaction",
+   "layer": "universal",
+   "scope": [
+    "component",
+    "figma"
+   ],
+   "text": "Больше двух слоёв стекла друг над другом; размытие на статичных карточках.",
+   "source": {
+    "decision": "Эффекты, правила",
+    "date": null,
+    "ref": "docs/effects.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-08",
+   "level": "MUST",
+   "contract": "motion-interaction",
+   "layer": "universal",
+   "scope": [
+    "code"
+   ],
+   "text": "Хаптики — только токены `haptic/*`; набор по платформе: iOS — полный, Android и мобильный веб — базовый.",
+   "source": {
+    "decision": "Платформы",
+    "date": null,
+    "ref": "docs/components.md «Хаптики»; docs/platforms.md"
+   },
+   "check": "вручную",
+   "exceptions": []
+  },
+  {
+   "id": "R-MOT-09",
+   "level": "MUST",
+   "contract": "motion-interaction",
+   "layer": "emcd-preset",
+   "scope": [
+    "component",
+    "code"
+   ],
+   "text": "Задержки: Toast скрывается сам через 5 с, с действием — через 8 с; Danger сам не закрывается (явная длительность разрешена). Подсказка появляется с задержкой и скрывается сразу.",
+   "source": {
+    "decision": "Решение координатора по аудиту 08.12, п.6 (E-487, E-488); движение в DS 2.0, п.7",
+    "date": "2026-12-08",
+    "ref": "docs/OPEN-QUESTIONS.md; docs/components/toast.md"
+   },
+   "check": "вручную",
+   "exceptions": [
+    {
+     "id": "X-MOT-09-1",
+     "text": "Копии не сведены: Toast — 4 с в docs/motion.md (E-488), 4–6 с в docs/patterns.md §6.7 (E-501); код без длительности не скрывает Toast (E-487). Задержка Tooltip — 300 мс (motion.md) против 500 мс (контракт), значение не выбрано (E-502).",
+     "expires": "2027-01-31",
+     "ref": "docs/ERRORS-LOG.md E-487, E-488, E-501, E-502"
+    }
+   ]
+  },
+  {
+   "id": "R-MOT-10",
+   "level": "MUST",
+   "contract": "motion-interaction",
+   "layer": "emcd-preset",
+   "scope": [
+    "component"
+   ],
+   "text": "Слои: модальный слой появляется за `motion/duration/overlay` (Web 200 мс, App 320 мс); шторка — снизу из-за края экрана.",
+   "source": {
+    "decision": "Движение в DS 2.0, п.4",
+    "date": null,
+    "ref": "docs/motion.md п.4"
+   },
+   "check": "вручную",
+   "exceptions": []
+  }
+ ]
+}

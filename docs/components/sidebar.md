@@ -7,6 +7,7 @@
 - Набор: `Sidebar`. Status: beta. Level: organism.
 - Figma: Components, страница «Navigation» (`366:3392`), набор `66:370`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Navigation», организм. Слоты Header (логотип), Nav (Nav item), Footer (настройки, профиль); промо-карточка — вложенный Promo card (свойство Promo). Служебных слоёв у корня нет.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Сайдбар: основная навигация Web на Expanded и шире. Плавающая панель L1 на `bg/base` с отступом 12 (как в продуктах).

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Password field`. Status: beta. Level: molecule.
 - Figma: Components, страница «Password field» (`355:6`), набор `178:1850`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Поле пароля с кнопкой показа символов («глаз») и списком требований, которые отмечаются по мере ввода.

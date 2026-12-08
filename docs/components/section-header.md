@@ -7,6 +7,7 @@
 - Набор: `Section header`. Status: beta. Level: molecule.
 - Figma: Components, страница «Section header» (`2342:1340`), набор `2342:1351`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Section header»; новый набор 19.11 (Калькулятор и Настройки App). Вложенных наборов нет: контрол кладётся в слот Trailing. Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
+- Системные контракты (`docs/contracts-system/`): Action placement (`action-placement.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Заголовок раздела страницы (L) или секции внутри карточки / формы (S, M): Title, необязательная Caption, слот Trailing справа.

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "cursor",
  "name": "Cursor",
- "version": "ceeb209e245e",
+ "version": "259df4e931d9",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -260,6 +260,11 @@
   "scripts/draft-findings.mjs",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [],
+  "none": "только для макетов: курсор рисует платформа, в код не выходит"
+ }
 }

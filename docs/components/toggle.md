@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Toggle`. Status: beta. Level: atom.
 - Figma: Components, страница «Toggle» (`323:2`), набор `323:227`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Переключатель: мгновенно включает настройку, без «Сохранить». Основа — legacy `baseToggle` (дорожка 48×28 / 40×24, ползунок 20 / 16).

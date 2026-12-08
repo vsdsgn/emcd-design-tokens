@@ -7,6 +7,7 @@
 - Набор: `Notification`. Status: beta. Level: molecule.
 - Figma: Components, страница «Notification» (`366:2939`), набор `179:620`. Платформы: Web, Mobile web, iOS, Android.
 - С 2026-11-15 — надстройка над `_List row` (Type=List, Size=M), как Menu item: в каждом варианте раскрытый экземпляр базы (слой `_List row`); свойства набора удалены.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), Action placement (`action-placement.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Запись в центре уведомлений (колокольчик в шапке): иконка, заголовок, текст и время.

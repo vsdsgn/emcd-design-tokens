@@ -7,6 +7,7 @@
 - Набор: `Promo carousel`. Status: beta. Level: organism.
 - Figma: Components, страница «Promo carousel» (`2310:2`), компонент `2310:3`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Promo carousel», конструкция (`docs/patterns.md`, раздел 0.2); компонент без осей. Вложены Promo card (образец содержимого слота Slides) и Page indicator. Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
+- Системные контракты (`docs/contracts-system/`): Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Промо-карусель Compact: слот Slides — 2–5 Promo card M шириной 311 (следующая подглядывает), под ней Page indicator.

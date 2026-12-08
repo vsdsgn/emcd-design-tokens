@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Legend item`. Status: beta. Level: molecule.
 - Figma: Components, страница «Legend item» (`1012:20`), набор `84:613`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Элемент легенды графика: маркер серии (Legend swatch) + подпись и необязательное значение.

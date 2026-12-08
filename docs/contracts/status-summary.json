@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-summary",
  "name": "Status summary",
- "version": "bc846f03a4ee",
+ "version": "1a4db52ce9e9",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -406,6 +406,18 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "data-presentation",
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

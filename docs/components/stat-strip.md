@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Stat strip`. Status: draft. Level: widget.
 - Figma: Components, страница «Stat strip» (`2771:9036`), набор `3032:545`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12).

@@ -7,6 +7,7 @@
 - Набор: `_Tooltip arrow`. Status: service. Level: atom.
 - Figma: Components, страница «Tooltip» (`317:33689`), набор `317:33693`. Платформы: по родителю (Tooltip — Web).
 - Служебный набор (имя с «_», Status: service, с 2026-11-15): не публикуется, в макетах напрямую не используется — только внутри Tooltip (24 варианта), Tooltip tour и тултипа Icon button.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Уголок тултипа из legacy: вектор (у Neutral — с обводкой) и маска 1 px на стыке с пузырём, чтобы контур шёл одной линией. Остриё вниз; ориентация — трансформацией экземпляра.

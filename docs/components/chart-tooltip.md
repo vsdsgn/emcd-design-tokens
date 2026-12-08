@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Chart tooltip`. Status: beta. Level: molecule.
 - Figma: Components, страница «Chart tooltip» (`1012:18`), набор `101:974`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Data presentation (`data-presentation.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Тултип точки графика: дата и время, под ними строки «маркер серии — название — значение».

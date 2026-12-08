@@ -7,6 +7,7 @@
 - Набор: `Chart card`. Status: beta. Level: organism.
 - Figma: Components, страница «Chart card» (`367:45869`), компонент `99:802`. Платформы: Web, Mobile web, iOS, Android.
 - Organism, один вариант без осей; слоты Top, Content, Bottom. Вложены Chip (3, период), Chart plot и Legend item (3).
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Виджет графика: показатель + график + легенда. Сверху подпись, значение и итог, справа период — ряд Chip S, в центре Chart plot с подписями оси, снизу легенда и итог за период.

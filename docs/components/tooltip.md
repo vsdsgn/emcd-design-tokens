@@ -7,6 +7,7 @@
 - Набор: `Tooltip`. Status: beta. Level: atom.
 - Figma: Components, страница «Tooltip» (`317:33689`), набор `317:33734`. Платформы: Web.
 - Панель на базе `_Overlay surface` (замена на месте 13.11): фон, радиус и тень — нераскрытый экземпляр `_Overlay surface` (слой `overlay surface`, Kind=Tooltip); уголок — `_Tooltip arrow`.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Короткая подсказка к элементу на Web: что делает иконка, что значит термин, почему контрол неактивен, полный текст обрезанного значения. Без действий внутри. Форма — legacy `base tooltip`.

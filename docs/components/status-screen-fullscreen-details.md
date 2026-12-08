@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Status screen · Fullscreen · Details`. Status: draft. Level: organism.
 - Figma: Components, страница «Status screen · Fullscreen» (`2730:3251`), набор `2730:8687`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Financial operations (`financial-operations.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Полноэкранный экран результата операции со строками деталей на токенах DS (Base, 07.12, E-340): иллюстрация status + Status, заголовок, описание, Key-value row на surface/level-1, Button L; legacy DS App «status screen» — только исходник.

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "toggle",
  "name": "Toggle",
- "version": "bfb18aa489f6",
+ "version": "53120e155c4e",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -398,6 +398,16 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

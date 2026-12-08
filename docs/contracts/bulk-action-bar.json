@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "bulk-action-bar",
  "name": "Bulk action bar",
- "version": "2799c4aea7ca",
+ "version": "16d0a879f79e",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -374,6 +374,16 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "floating-layer",
+   "action-placement",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

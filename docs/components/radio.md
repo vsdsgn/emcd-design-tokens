@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Radio`. Status: beta. Level: atom.
 - Figma: Components, страница «Radio» (`322:2`), набор `322:435`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Один вариант из нескольких (2–5). Основа — legacy `baseRadio` (круг 20, точка 8, подпись через 12).

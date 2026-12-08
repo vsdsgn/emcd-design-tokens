@@ -7,6 +7,7 @@
 - Набор: `Tab bar`. Status: beta. Level: organism.
 - Figma: Components, страница «Tab bar» (`366:4724`), набор `2681:1078`. Платформы: iOS, Android.
 - Страница «Tab bar item», набор `Tab bar` (2681:1078, 30.11) — перенос 1:1 legacy DS App «--2.0-- tabbar»: ось Selected = Home · Mining · Earn · Assets. Старый набор «Tab bar · deprecated» (66:371) — в 🗄 Archive.
+- Системные контракты (`docs/contracts-system/`): Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Нижняя навигация App: четыре раздела Home, Mining, Earn, Assets; центральная кнопка со знаком EMCD — необязательная (Show action).

@@ -7,6 +7,7 @@
 - Набор: `Page header`. Status: beta. Level: organism.
 - Figma: Components, страница «Header» (`366:5290`), набор `67:410`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Header», организм. Вложены Breadcrumbs, Button (слот Actions) и Tabs (слот Tabs); служебных слоёв у корня нет.
+- Системные контракты (`docs/contracts-system/`): Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Шапка страницы: заголовок раздела / объекта, подзаголовок-сводка, действия страницы, табы разделов.

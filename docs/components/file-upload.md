@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `File upload`. Status: draft. Level: organism.
 - Figma: Components, страница «File upload» (`355:1829`), набор `179:3057`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Action placement (`action-placement.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Зона загрузки файла: документы KYC, скриншоты в поддержку.

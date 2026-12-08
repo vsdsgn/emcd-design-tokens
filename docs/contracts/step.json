@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step",
  "name": "Step",
- "version": "0884a435a833",
+ "version": "56f0dcedc2ac",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -396,6 +396,15 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

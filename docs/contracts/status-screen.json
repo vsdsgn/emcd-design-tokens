@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-screen",
  "name": "Status screen",
- "version": "4214d82d2cae",
+ "version": "c9f9e0c03c55",
  "revised": "2026-12-08",
  "kind": "template",
  "identity": {
@@ -315,6 +315,17 @@
   "docs/ds-manifest.json",
   "scripts/no-contract.mjs",
   "docs/when-figma.json",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "action-placement",
+   "adaptivity",
+   "financial-operations",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

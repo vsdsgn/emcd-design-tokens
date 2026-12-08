@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "notification",
  "name": "Notification",
- "version": "9048502adae6",
+ "version": "3ee408153e05",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -374,6 +374,18 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "data-presentation",
+   "action-placement",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

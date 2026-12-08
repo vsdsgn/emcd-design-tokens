@@ -7,6 +7,7 @@
 - Набор: `Search · deprecated`. Status: deprecated. Level: molecule.
 - Figma: Components, страница «Search» (`2233:839`), набор `2233:913`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Search». Вложены иконка лупы и Icon button Link S (крестик «Очистить»). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Поле поиска: лупа, текст, крестик «Очистить» (когда введено). Поиск воркеров, монет, операций.

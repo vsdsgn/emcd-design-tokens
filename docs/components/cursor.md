@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Cursor`. Status: draft. Level: atom.
 - Figma: Components, страница «Cursor» (`2728:2`), набор `2728:61`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты: нет — только для макетов: курсор рисует платформа, в код не выходит.
 
 ## 2. Intent
 - Курсоры Web — 1:1 из legacy DS Web «Cursor» (01.12), только для макетов.

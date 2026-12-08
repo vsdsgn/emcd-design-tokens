@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "fleet-summary",
  "name": "Fleet summary",
- "version": "083581d0bd68",
+ "version": "93840ecd15ec",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -451,6 +451,17 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "data-presentation",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

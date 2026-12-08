@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "pagination-item",
  "name": "Pagination item",
- "version": "e46756d253aa",
+ "version": "7c4e7e466425",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -462,6 +462,15 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/contracts/sources/figma-variants.json",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

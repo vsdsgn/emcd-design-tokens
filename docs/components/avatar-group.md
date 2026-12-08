@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Avatar group`. Status: beta. Level: molecule.
 - Figma: Components, страница «Avatar group» (`1012:5`), набор `108:1379`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Несколько аватаров одним блоком внахлёст; лишние сворачиваются в круг «+N».

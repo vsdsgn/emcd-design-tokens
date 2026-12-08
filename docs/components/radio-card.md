@@ -7,6 +7,7 @@
 - Набор: `Radio card`. Status: beta. Level: molecule.
 - Figma: Components, страница «Radio card» (`1597:2`), набор `1597:106`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Radio card», уровень — молекула. Внутри — вложенный Radio (круг); подпись и детали — свои слои карточки.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Выбираемая карточка: радио, подпись и необязательные детали, которые раскрываются у выбранной. Нажимается вся карточка.

@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Fleet summary`. Status: draft. Level: widget.
 - Figma: Components, страница «Fleet summary» (`2774:968`), набор `2774:1053`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Сводка парка устройств или воркеров: три числа в ряд и под ними полоса — Type Statuses (Status bar по статусам), Capacity (занятость мощности), Hashrate (заголовок «Хешрейт», средний / текущий хешрейт, реджекты и Status bar «Воркеры» из трёх статусов — WL B2B, 03.12).

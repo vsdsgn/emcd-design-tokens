@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "multiselect-option",
  "name": "Multiselect option",
- "version": "7e44caf616e5",
+ "version": "be7542d83bde",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -332,6 +332,16 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

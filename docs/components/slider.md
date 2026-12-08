@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Slider`. Status: draft. Level: molecule.
 - Figma: Components, страница «Slider» (`367:192`), набор `107:1423`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Слайдер: Type=Single — значение из шкалы шагов (3 / 5 / 10: плечо, срок, доля реинвеста); Type=Range — диапазон «от–до» на непрерывной шкале, два ползунка, заливка между ними (фильтры: комиссия, хешрейт; вернули 23.11 по B2B Coins).

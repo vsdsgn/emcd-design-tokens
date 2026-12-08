@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "tabs",
  "name": "Tabs",
- "version": "62389733a7f2",
+ "version": "3ea5305c05ef",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -449,6 +449,15 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

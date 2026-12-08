@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "card",
  "name": "Card",
- "version": "8f7079ac8533",
+ "version": "d19080dbe8e7",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -407,6 +407,13 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "accessibility"
+  ],
+  "none": null
+ }
 }

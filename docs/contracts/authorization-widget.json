@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "authorization-widget",
  "name": "Authorization widget",
- "version": "74a43b2d5bab",
+ "version": "e25c8527b6da",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -1089,6 +1089,18 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "action-placement",
+   "adaptivity",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

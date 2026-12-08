@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "keyboard",
  "name": "Keyboard",
- "version": "1175fd75a64d",
+ "version": "1a2dbbe018aa",
  "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
@@ -179,6 +179,11 @@
  "todo": [],
  "sources": [
   "docs/ds-manifest.json",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [],
+  "none": "системный элемент ОС: показываем на макетах, поведение задаёт платформа"
+ }
 }

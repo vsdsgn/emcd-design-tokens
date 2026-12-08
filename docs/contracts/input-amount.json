@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "input-amount",
  "name": "Input amount",
- "version": "28733c31116e",
+ "version": "e6e879437817",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -652,6 +652,18 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "data-presentation",
+   "state-management",
+   "financial-operations",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

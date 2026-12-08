@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Step trail`. Status: beta. Level: atom.
 - Figma: Components, страница «Step trail» (`1012:12`), набор `108:1429`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Линия между двумя шагами в Stepper: сплошная или пунктирная, в цвете состояния шага.

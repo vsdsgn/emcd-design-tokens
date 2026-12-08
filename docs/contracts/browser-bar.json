@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "browser-bar",
  "name": "Browser bar",
- "version": "c41d2bd625b9",
+ "version": "c6313bedb29e",
  "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
@@ -284,6 +284,11 @@
  "todo": [],
  "sources": [
   "docs/ds-manifest.json",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [],
+  "none": "системный элемент ОС: показываем на макетах, поведение задаёт платформа"
+ }
 }

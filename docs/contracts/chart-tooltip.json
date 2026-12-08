@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-tooltip",
  "name": "Chart tooltip",
- "version": "abfc009e7067",
+ "version": "f71b5b5499a4",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -505,6 +505,15 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "floating-layer",
+   "data-presentation",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

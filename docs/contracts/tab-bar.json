@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "tab-bar",
  "name": "Tab bar",
- "version": "6b9d304d1075",
+ "version": "5dde7e288ab5",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -411,6 +411,14 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

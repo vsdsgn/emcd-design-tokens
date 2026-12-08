@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Currency item`. Status: draft. Level: widget.
 - Figma: Components, страница «Currency item» (`2745:61258`), набор `2964:358`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Financial operations (`financial-operations.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Строка одной монеты в основном майнинге: монета, тикер и название, справа курс с изменением за 24 ч (Trailing=Rate) или «сумма тикер» и ≈ фиат в одну строку (Trailing=Balance); Layout Row — строка списка, Inline — плашка ленты тикеров App (монета 16, курс, изменение текстом, период «24Ч»), Account — строка App «Все счета» (сумма + ≈ фиат слева, курс + изменение справа, шеврон) (03.12).

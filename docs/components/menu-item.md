@@ -7,6 +7,7 @@
 - Набор: `Menu item`. Status: beta. Level: molecule.
 - Figma: Components, страница «Menu item» (`1012:21`), набор `407:1987`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Menu item», молекула. Надстройка над `_List row` (вложенный раскрытый экземпляр): оси Size, Tone, State — на корне; Label, Description, слоты Leading / Trailing, Selected, Show selection, Focus ring и зоны — во вложенном экземпляре.
+- Системные контракты (`docs/contracts-system/`): Action placement (`action-placement.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Пункт меню: слева необязательный слот (иконка, монета, аватар, эмодзи), затем подпись с необязательным описанием, справа необязательный слот (Badge, Counter, значение, шеврон подменю, кнопка). Нажимается вся строка, одно действие на пункт.

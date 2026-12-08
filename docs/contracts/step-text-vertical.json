@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step-text-vertical",
  "name": "Step text vertical",
- "version": "0db15958c5a3",
+ "version": "9200386db6b4",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -391,6 +391,15 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

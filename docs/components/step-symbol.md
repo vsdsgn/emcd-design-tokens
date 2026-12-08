@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Step symbol`. Status: beta. Level: atom.
 - Figma: Components, страница «Step symbol» (`1012:11`), набор `108:1416`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Кружок шага в Step: номер, иконка или точка в одном из трёх состояний.

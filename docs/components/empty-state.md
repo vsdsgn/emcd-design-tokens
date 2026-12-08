@@ -7,6 +7,7 @@
 - Набор: `Empty state`. Status: beta. Level: organism.
 - Figma: Components, страница «Empty state» (`366:3230`), набор `55:426`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Empty state», организм. Слоты Illustration (иллюстрация из Expressive) и Actions (Button / Link); служебных слоёв у корня нет. Матрица 5 из 6: Size=S только Vertical.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Пустое состояние раздела, списка, таблицы или поиска: объясняет, почему пусто, и что сделать.

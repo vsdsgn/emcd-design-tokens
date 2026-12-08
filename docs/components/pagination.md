@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Pagination`. Status: beta. Level: molecule.
 - Figma: Components, страница «Pagination» (`367:629`), набор `148:10702`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Пагинация таблиц и списков: номера страниц или диапазон со стрелками.

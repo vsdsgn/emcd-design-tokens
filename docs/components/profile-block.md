@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Profile block`. Status: draft. Level: widget.
 - Figma: Components, страница «Profile block» (`2746:56576`), набор `2995:1584`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Сводка аккаунта основного майнинга: аватар, логин ⓘ, UUID с копированием; ячейки «Верификация личности» (Badge Neutral с точкой статуса), ✎ после логина, «Безопасность» › (Badge «Низкая»), «Валюта отображения» ›, «Последний вход» ›; ссылка наблюдателя (Show address). Layout Row — Web, Stack — App и mobile web (03.12, 1:1 Web App «Профиль»).

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Avatar`. Status: beta. Level: atom.
 - Figma: Components, страница «Avatar» (`367:265`), набор `108:1270`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Круглое медиа: пользователь, субаккаунт, контрагент (инициал, иконка, фото) или монета (Type=Coin, бывший набор Coin, 22.11).

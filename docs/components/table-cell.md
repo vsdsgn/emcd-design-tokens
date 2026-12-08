@@ -8,6 +8,7 @@
 - Figma: Components, страница «Table cell» (`367:42849`), набор `92:592`. Платформы: Web, Mobile web, iOS, Android.
 - Ячейка строки таблицы; вне Table row не используется.
 - С 2026-11-15 — одна ячейка со слотом Content вместо 14 наборов `Table cell / *` (решение 16.10, п. 3 «Перепроверки 14.11»). Бывший `Table cell / Text` (ид. сохранён).
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Ячейка таблицы: выравнивание, отступы, состояние и слот Content. Содержимое — текст (основная + вторая строка) или атом DS.

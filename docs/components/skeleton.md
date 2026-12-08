@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Skeleton`. Status: beta. Level: atom.
 - Figma: Components, страница «Skeleton» (`366:3171`), набор `34:14`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Кирпичи скелетона: из них собираются Skeleton-состояния всех компонентов с данными (List item, Table row, Stat card, Chart card, Coin, Avatar).

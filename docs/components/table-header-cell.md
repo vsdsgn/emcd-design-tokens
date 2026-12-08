@@ -7,6 +7,7 @@
 - Набор: `Table header cell`. Status: beta. Level: molecule.
 - Figma: Components, страница «Table header cell» (`2093:1270`), набор `62:67`. Платформы: Web, Mobile web, iOS, Android.
 - Часть Table (страница «Table», молекула). Вне таблицы не используется.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Заголовок колонки таблицы; у сортируемой колонки — кнопка сортировки со стрелкой.

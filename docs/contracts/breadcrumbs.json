@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "breadcrumbs",
  "name": "Breadcrumbs",
- "version": "43f2acd724bc",
+ "version": "40c9864042c0",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -339,6 +339,15 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

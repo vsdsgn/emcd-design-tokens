@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "selection-group",
  "name": "Selection group",
- "version": "5aec8da6ab1a",
+ "version": "5983c7ea4045",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -520,6 +520,16 @@
   "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

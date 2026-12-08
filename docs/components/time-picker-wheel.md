@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Time picker wheel`. Status: draft. Level: organism.
 - Figma: Components, страница «Period grid» (`2731:2657`), компонент `2731:2975`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Колесо выбора времени — 1:1 из legacy DS Web (01.12).

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Tabs`. Status: beta. Level: molecule.
 - Figma: Components, страница «Tabs» (`355:33524`), набор `45:250`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Бар табов: переключение между разделами одного контекста. Внутри — экземпляры Tab, первый выбран; снизу разделитель `border/subtle` на всю ширину контейнера.

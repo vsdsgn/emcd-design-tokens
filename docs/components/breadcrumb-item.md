@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Breadcrumb item`. Status: beta. Level: atom.
 - Figma: Components, страница «Breadcrumb item» (`1012:10`), набор `168:10635`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Пункт хлебных крошек: ссылка на предыдущий уровень; Current — текущая страница, не ссылка.

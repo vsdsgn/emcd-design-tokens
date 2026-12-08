@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "icon-button",
  "name": "Icon button",
- "version": "bc8223561d54",
+ "version": "dc27d389a7b8",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -1024,6 +1024,16 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "action-placement",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

@@ -5,7 +5,7 @@
  "description": "Один файл на набор Figma (docs/contracts/<id>.json). Собирает scripts/contract-build.mjs из источников (scripts/contract-json.mjs); из него — docs/components/<id>.md, дерево агентов, сверка «Когда» (Figma, README Claude DS), docs/api.md. Разделы — docs/component-contract.md (15 разделов). Неизвестное — null или status \"unknown\", не пропуск. Валидатор — scripts/contract-schema.mjs (npm run contracts:check).",
  "type": "object",
  "additionalProperties": false,
- "required": ["$schema", "schemaVersion", "id", "name", "version", "revised", "kind", "identity", "intent", "anatomy", "states", "properties", "slots", "content", "events", "behavior", "a11y", "tokens", "dependencies", "platforms", "figma", "code", "implementations", "acceptance", "tests", "migration", "todo", "sources"],
+ "required": ["$schema", "schemaVersion", "id", "name", "version", "revised", "kind", "identity", "intent", "anatomy", "states", "properties", "slots", "content", "events", "behavior", "a11y", "tokens", "dependencies", "platforms", "figma", "code", "implementations", "acceptance", "tests", "migration", "todo", "sources", "system"],
  "properties": {
   "$schema": { "const": "./schema.json" },
   "schemaVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
@@ -158,7 +158,16 @@
    }
   },
   "todo": { "$ref": "#/$defs/lines" },
-  "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+  "system": {
+   "description": "Системные контракты, которые реализует набор (docs/contracts-system/<id>.md; правила — docs/rules.json). Источник — scripts/system-contracts.mjs. Пустой список — только с причиной в none.",
+   "type": "object", "additionalProperties": false,
+   "required": ["contracts", "none"],
+   "properties": {
+    "contracts": { "type": "array", "items": { "enum": ["field", "overlay", "floating-layer", "metric", "semantic-indicator", "data-presentation", "action-placement", "adaptivity", "state-management", "financial-operations", "accessibility", "motion-interaction"] } },
+    "none": { "description": "Почему набор не реализует ни одного системного контракта.", "type": ["string", "null"] }
+   }
+  }
  },
  "$defs": {
   "nodeId": { "type": "string", "pattern": "^\\d+:\\d+$" },

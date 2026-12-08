@@ -4,6 +4,7 @@
 // Запуск: node scripts/contract-schema.mjs — проверяет файлы на диске (входит в npm run contracts:check через contract-build --check).
 import fs from 'node:fs';
 import path from 'node:path';
+import { factCheck as systemFacts } from './system-contracts.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SCHEMA = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/contracts/schema.json'), 'utf8'));
@@ -61,6 +62,8 @@ function semantic(c, errs) {
   if (k.complete && P.variants !== P.full) errs.push(`${at}: combinations.complete, а матрица ${P.variants} из ${P.full}`);
   if (c.kind === 'full' && (!c.intent.purpose || !c.intent.when || !c.intent.whenNot)) errs.push(`${at}: full-контракт без назначения или «Когда / Когда нет»`);
   if ((c.kind === 'full' || c.kind === 'draft') && !c.code) errs.push(`${at}: нет раздела code`);
+  // Системные контракты: каждый набор объявил их (или причину «нет»), объявление сходится с фактами набора (GOAL-7 Q4)
+  errs.push(...systemFacts(c));
   for (const r of ['react', 'vue']) if (c.implementations[r].status === 'implemented' && c.code && !c.code.inRepo && c.implementations.react.status === c.implementations.vue.status) errs.push(`${at}: React и Vue есть, а code.inRepo = false`);
 }
 

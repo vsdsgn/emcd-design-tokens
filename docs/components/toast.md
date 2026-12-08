@@ -7,6 +7,7 @@
 - Набор: `Toast`. Status: beta. Level: molecule.
 - Figma: Components, страница «Toast» (`364:1389`), набор `1576:2`. Платформы: Web, Mobile web, iOS, Android.
 - Панель на базе `_Overlay surface` (замена на месте 13.11): фон, радиус и тень — нераскрытый экземпляр `_Overlay surface` (слой `overlay surface`, Kind=Toast). Snack — отдельный набор, в парковке: в проде — Toast Card / Informer (`docs/migration/prod-refs-2026-11-14.md`).
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Semantic indicator (`semantic-indicator.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Краткое всплывающее сообщение поверх страницы — отклик на действие («Настройки сохранены», «Вывод создан»). Исчезает само.

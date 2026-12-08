@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "transaction",
  "name": "Transaction",
- "version": "6a45f840e0e5",
+ "version": "928d374bf36f",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -826,6 +826,19 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "data-presentation",
+   "adaptivity",
+   "state-management",
+   "financial-operations",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

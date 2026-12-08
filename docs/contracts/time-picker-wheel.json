@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "time-picker-wheel",
  "name": "Time picker wheel",
- "version": "fefae94ed522",
+ "version": "97929007acde",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -306,6 +306,15 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

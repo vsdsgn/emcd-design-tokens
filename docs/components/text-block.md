@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Text block`. Status: draft. Level: molecule.
 - Figma: Components, страница «Text block» (`2729:2`), набор `2729:44`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Текстовый блок «заголовок + описание» — 1:1 из legacy DS Web baseTextComp / text with description (01.12).

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "pagination",
  "name": "Pagination",
- "version": "1d8b8c6407e1",
+ "version": "0c4de5490d83",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -368,6 +368,15 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "data-presentation",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

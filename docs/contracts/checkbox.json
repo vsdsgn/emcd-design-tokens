@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "checkbox",
  "name": "Checkbox",
- "version": "126fcbe20087",
+ "version": "d533a411a6f6",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -413,6 +413,16 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

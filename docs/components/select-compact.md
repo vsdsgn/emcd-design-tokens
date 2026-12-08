@@ -7,6 +7,7 @@
 - Набор: `Select compact · deprecated`. Status: deprecated. Level: molecule.
 - Figma: Components, страница «Select compact» (`2093:1269`), набор `75:1449`. Платформы: Web, Mobile web, iOS, Android.
 - Лежит на странице Select.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Floating layer (`floating-layer.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Компактный селектор без лейбла: выбор монеты, сети, валюты внутри строки, карточки, шапки виджета («USDT ▾»). По нажатию открывает Menu, на Compact — Sheet.

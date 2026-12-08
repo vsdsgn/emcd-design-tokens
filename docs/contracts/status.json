@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status",
  "name": "Status",
- "version": "970f42ab6e08",
+ "version": "36444cc1be9e",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -384,6 +384,15 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

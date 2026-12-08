@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Side panel`. Status: draft. Level: organism.
 - Figma: Components, страница «Side panel» (`364:3871`), набор `58:457`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Overlay (`overlay.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Side panel: детали объекта и редактирование без ухода со страницы на Large+ (Web) — справа, на всю высоту.

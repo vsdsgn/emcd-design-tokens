@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "input",
  "name": "Input",
- "version": "2bfc50908aa6",
+ "version": "4057f906371e",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -463,6 +463,16 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "adaptivity",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

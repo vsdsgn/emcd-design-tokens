@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Account widget`. Status: draft. Level: widget.
 - Figma: Components, страница «Account widget» (`2741:2`), набор `2741:2791`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Financial operations (`financial-operations.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Баланс счёта пользователя в основном майнинге: заголовок счёта с подсказкой ⓘ, сумма с дробной частью; Type Main — подсчета (Кошелек, Coinhold, P2P), «На выводе» и действия, Trading — «Перевести», Mining — только сумма; Layout Compact — карточка 355 (App, mobile web), Web — строка на всю ширину контента (03.12).

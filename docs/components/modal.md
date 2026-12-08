@@ -7,6 +7,7 @@
 - Набор: `Modal`. Status: beta. Level: organism.
 - Figma: Components, страница «Modal» (`364:3195`), набор `81:829`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Modal», организм. Собран из вложенных _Overlay surface (Kind=Modal), Icon button (крестик), Button (кнопки Footer) и монеты в Header=Coin; слоты Body и Footer slot; служебных слоёв у корня нет.
+- Системные контракты (`docs/contracts-system/`): Overlay (`overlay.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Модальное окно (диалог): короткое действие или подтверждение, прерывающее поток. Шапка, слот Body, кнопки в слоте Footer slot; под окном — затемнение `surface/overlay`.

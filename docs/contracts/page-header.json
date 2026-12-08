@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "page-header",
  "name": "Page header",
- "version": "11839c91417a",
+ "version": "673bcde4db20",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -544,6 +544,15 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "action-placement",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

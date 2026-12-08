@@ -7,6 +7,7 @@
 - Набор: `Sheet`. Status: beta. Level: organism.
 - Figma: Components, страница «Sheet» (`364:3332`), компонент `58:270`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Sheet», организм, один вариант (осей нет; Type=Menu удалён 2026-11-15). Собран из вложенных _Overlay surface (Kind=Sheet), Icon button (крестик) и Button (кнопки Footer); слоты Header actions, Body, Footer (неиспользуемое свойство Items удалено 2026-11-15: меню действий — Menu item L в Body); служебных слоёв нет.
+- Системные контракты (`docs/contracts-system/`): Overlay (`overlay.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Шторка на Compact (App и мобильный веб): панель от края до края — грабер, шапка с заголовком и крестиком, слот Body, кнопки L на всю ширину в слоте Footer. Меню действий — тот же Sheet с Menu item L в слоте Body.

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "date-cell",
  "name": "Date cell",
- "version": "62b72d73b0c4",
+ "version": "ced53dc325ec",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -465,6 +465,16 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
-  "packages/vue/src"
- ]
+  "packages/vue/src",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

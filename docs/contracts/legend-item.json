@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "legend-item",
  "name": "Legend item",
- "version": "b86e74fc1652",
+ "version": "dd8a142d6538",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -522,6 +522,16 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "data-presentation",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

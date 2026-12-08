@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-bar",
  "name": "Status bar",
- "version": "b14104841084",
+ "version": "78875c144aa5",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -501,6 +501,16 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "data-presentation",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

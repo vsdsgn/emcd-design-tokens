@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "breadcrumb-item",
  "name": "Breadcrumb item",
- "version": "6aa130a7bbab",
+ "version": "d386133bc3a6",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -391,6 +391,15 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

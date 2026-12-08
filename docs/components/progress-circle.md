@@ -7,6 +7,7 @@
 - Набор: `Progress circle`. Status: beta. Level: atom.
 - Figma: Components, страница «Progress circle» (`2093:1268`), набор `56:388`. Платформы: Web, Mobile web, iOS, Android.
 - Лежит на странице Progress.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Круговой прогресс: известная доля, когда места мало или прогресс — главное на карточке (заполнение пула, выполнение задания).

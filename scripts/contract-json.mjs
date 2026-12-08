@@ -9,6 +9,7 @@
 //   scripts/no-contract.mjs               — «Когда» шаблона экрана; scripts/partial-bound.mjs — частичные привязки «так задумано»;
 //   docs/when-figma.json                  — снимок описаний и бордов Figma («Когда» = контракт?);
 //   packages/react/index.d.ts, packages/react/src/index.js, packages/vue/src/*.vue — props кода; claude-ds/status.json, claude-ds/components/* — Claude DS;
+//   scripts/system-contracts.mjs          — системные контракты набора (Field, Overlay, …; правила — docs/rules.json);
 //   docs/migration/legacy-inventory.csv   — legacy-источники; docs/migration/next-major.json — ломающие правки следующего major.
 // DSP Vue и Flutter: манифеста кода нет (docs/code-manifest.json) — статус «unknown», не «есть».
 // Запуск: импорт buildContracts() из scripts/contract-build.mjs (npm run contracts / contracts:check). Схема — scripts/contract-schema.mjs.
@@ -19,6 +20,7 @@ import { DATA } from './contract-data.mjs';
 import { findings } from './draft-findings.mjs';
 import { PARTIAL_BOUND } from './partial-bound.mjs';
 import { NO_CONTRACT } from './no-contract.mjs';
+import { derive as systemOf, DECLARED as SYSTEM_DECLARED, NONE as SYSTEM_NONE } from './system-contracts.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -337,11 +339,20 @@ export function buildContracts() {
     if (c.implementations.claudeDs.status !== 'absent') sources.add('claude-ds/status.json');
     if (c.migration.legacy.length) sources.add('docs/migration/legacy-inventory.csv');
     if (c.migration.nextMajor.length) sources.add('docs/migration/next-major.json');
+    // Системные контракты набора (GOAL-7 Q4, 08.12): явные объявления + сквозные по фактам — scripts/system-contracts.mjs
+    const sys = systemOf(c.identity.figmaName, c);
+    if (sys.error) errors.push(sys.error);
+    c.system = { contracts: sys.contracts, none: sys.none };
+    sources.add('scripts/system-contracts.mjs');
     c.sources = [...sources];
     // версия = хеш содержимого без version / revised: меняется тогда и только тогда, когда меняется контракт
     const { version, revised, ...rest } = c;
     c.version = crypto.createHash('sha256').update(JSON.stringify(rest)).digest('hex').slice(0, 12);
   }
+
+  // объявление для набора, которого нет в сборке, — устаревшая запись (сверка в обе стороны, L-103)
+  const known = new Set(out.map((c) => c.identity.figmaName));
+  for (const n of [...Object.keys(SYSTEM_DECLARED), ...Object.keys(SYSTEM_NONE)]) if (!known.has(n)) errors.push(`scripts/system-contracts.mjs: «${n}» — набора нет в сборке контрактов`);
 
   out.sort((a, b) => a.id.localeCompare(b.id));
   return { contracts: out, errors, date };

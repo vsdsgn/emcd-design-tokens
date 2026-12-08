@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "list-item",
  "name": "List item",
- "version": "9c7923435c92",
+ "version": "42712ab3b5af",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -440,6 +440,17 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "data-presentation",
+   "action-placement",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

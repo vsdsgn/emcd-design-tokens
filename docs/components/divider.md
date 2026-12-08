@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Divider`. Status: beta. Level: atom.
 - Figma: Components, страница «Divider» (`367:164`), набор `107:1275`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Разделитель: линия 1 px между группами содержимого, с необязательной подписью «или».

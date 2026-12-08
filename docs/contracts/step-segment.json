@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step-segment",
  "name": "_Step segment",
- "version": "35e4789c4c64",
+ "version": "517c68ad98b4",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -299,6 +299,15 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

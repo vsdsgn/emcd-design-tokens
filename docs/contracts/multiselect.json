@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "multiselect",
  "name": "Multiselect",
- "version": "b6e09bafa2f3",
+ "version": "3680048d9dda",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -436,6 +436,16 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "floating-layer",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

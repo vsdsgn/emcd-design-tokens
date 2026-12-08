@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "home-indicator",
  "name": "Home indicator",
- "version": "5477b83fad43",
+ "version": "5b09a0f9339f",
  "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
@@ -193,6 +193,11 @@
  "sources": [
   "docs/ds-manifest.json",
   "docs/when-figma.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [],
+  "none": "системный элемент ОС: показываем на макетах, поведение задаёт платформа"
+ }
 }

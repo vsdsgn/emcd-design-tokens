@@ -7,6 +7,7 @@
 - Набор: `Transaction`. Status: beta. Level: widget.
 - Figma: Components, страница «Transaction» (`364:4553`), набор `172:832`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Transaction», уровень — виджет (docs/levels.md, 02.12). С 2026-11-15 — надстройка над `_List row` (Type=List, Size=M), как Menu item: в каждом варианте раскрытый экземпляр базы (слой `_List row`), свойства набора удалены. В слотах — иконка типа, Amount и Status. 03.12 (P2, шаг 5): ось Content (Accrual · Payout · Wallet) — строки основного майнинга 1:1 (App «История → Начисления / Выплаты» 92319:8612 / 10140, mobile web 141366:71317 / 73240, кошелёк 95249:32162 / 129278:36004); прежние 72 варианта = Wallet; набор и ключ прежние.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Financial operations (`financial-operations.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Строка операции в истории — только Compact (App, mobile web): начисление и выплата майнинга, операция кошелька. Нажимается целиком — открывает детали в Sheet.

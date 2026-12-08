@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Address`. Status: beta. Level: molecule.
 - Figma: Components, страница «Address» (`364:4435`), набор `171:126`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), State management (`state-management.md`), Financial operations (`financial-operations.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Адрес кошелька или хэш с копированием и QR: подпись, строка с адресом и двумя кнопками, статус «Адрес скопирован».

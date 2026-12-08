@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Chart crosshair`. Status: beta. Level: molecule.
 - Figma: Components, страница «Chart crosshair» (`1012:15`), набор `101:981`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Data presentation (`data-presentation.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Перекрестие под курсором на графике: вертикальная линия с точкой серии или подсветка полосы столбца. Работает вместе с Chart tooltip.

@@ -7,6 +7,7 @@
 - Набор: `Stacked bar widget · deprecated`. Status: deprecated. Level: widget.
 - Figma: Components, страница «Bar widget» (`2736:799`), компонент `2736:1037`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Bar widget», виджет, один компонент `Stacked bar widget · deprecated` (без осей).
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Устаревший виджет: заголовок, сумма, подпись и полоса долей одного итога с легендой (до 6 сегментов).

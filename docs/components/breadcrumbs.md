@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Breadcrumbs`. Status: beta. Level: molecule.
 - Figma: Components, страница «Breadcrumbs» (`366:5621`), набор `168:10672`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Путь к текущей странице в глубокой иерархии (Web): «Главная / Воркеры / rig-01».

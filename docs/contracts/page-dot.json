@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "page-dot",
  "name": "_Page dot",
- "version": "21f7c959c41d",
+ "version": "4885930a3c39",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -276,6 +276,13 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "accessibility"
+  ],
+  "none": null
+ }
 }

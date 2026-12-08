@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "tooltip",
  "name": "Tooltip",
- "version": "b621ad76978c",
+ "version": "5aeba2980ab5",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -428,6 +428,16 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "floating-layer",
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

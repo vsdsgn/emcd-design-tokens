@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "os-status-bar",
  "name": "OS status bar",
- "version": "a360a5bcc460",
+ "version": "834e3d7f84a9",
  "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
@@ -181,6 +181,11 @@
  "todo": [],
  "sources": [
   "docs/ds-manifest.json",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [],
+  "none": "системный элемент ОС: показываем на макетах, поведение задаёт платформа"
+ }
 }

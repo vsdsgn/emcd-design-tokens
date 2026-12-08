@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Checkbox`. Status: beta. Level: atom.
 - Figma: Components, страница «Checkbox» (`320:11`), набор `320:700`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Множественный выбор, согласие с условиями, выбор строк таблицы. Основа — legacy `baseCheckbox` (коробочка 20, r 6, подпись через 12).

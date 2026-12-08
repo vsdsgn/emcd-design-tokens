@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "modal",
  "name": "Modal",
- "version": "bf75ae4aecb5",
+ "version": "3e9cdb17ca9e",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -630,6 +630,17 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "overlay",
+   "action-placement",
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

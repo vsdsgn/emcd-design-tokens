@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "profile-block",
  "name": "Profile block",
- "version": "7b670bbd4942",
+ "version": "6fd7ba250d00",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -630,6 +630,15 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "data-presentation",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

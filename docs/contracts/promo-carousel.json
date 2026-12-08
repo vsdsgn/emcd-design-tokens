@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "promo-carousel",
  "name": "Promo carousel",
- "version": "d40003e8ab39",
+ "version": "bf22351bc906",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -348,6 +348,15 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

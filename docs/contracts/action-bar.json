@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "action-bar",
  "name": "Action bar",
- "version": "550d2a0d5de1",
+ "version": "4c30775e99ca",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -380,6 +380,16 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "floating-layer",
+   "action-placement",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

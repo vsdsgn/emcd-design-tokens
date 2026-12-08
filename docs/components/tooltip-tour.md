@@ -7,6 +7,7 @@
 - Набор: `Tooltip tour`. Status: beta. Level: molecule.
 - Figma: Components, страница «Tooltip tour» (`1662:1177`), набор `1662:1318`. Платформы: Web, Mobile web, iOS, Android.
 - Вне базы (решение Стефана 2026-11-06): расширение Tooltip вместе с тултипами графиков; набор собран, не развивать.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Action placement (`action-placement.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Подсказка онбординга с шагами: номер шага, заголовок, пояснение и кнопки «Пропустить» и «Далее», стрелка на элемент. Для обучающих туров по экрану.

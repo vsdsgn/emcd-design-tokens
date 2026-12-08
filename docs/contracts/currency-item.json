@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "currency-item",
  "name": "Currency item",
- "version": "8caa70b3c27e",
+ "version": "28d3b4857973",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -558,6 +558,17 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "data-presentation",
+   "adaptivity",
+   "financial-operations",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

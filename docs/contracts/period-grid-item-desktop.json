@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "period-grid-item-desktop",
  "name": "Period grid item · Desktop",
- "version": "4acbb43b19ee",
+ "version": "94700b00c735",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -322,6 +322,16 @@
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
   "docs/when-figma.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "adaptivity",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

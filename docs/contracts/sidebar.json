@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "sidebar",
  "name": "Sidebar",
- "version": "906b1b506638",
+ "version": "e5091dade854",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -710,6 +710,15 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "data-presentation",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

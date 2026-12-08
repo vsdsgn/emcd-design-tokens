@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "radio",
  "name": "Radio",
- "version": "1e0ab190f91e",
+ "version": "127f5a83bc58",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -412,6 +412,16 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

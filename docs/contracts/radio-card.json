@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "radio-card",
  "name": "Radio card",
- "version": "78f73bf36614",
+ "version": "79af1c0c49ed",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -492,6 +492,16 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

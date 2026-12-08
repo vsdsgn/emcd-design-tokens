@@ -7,6 +7,7 @@
 - Набор: `Table row`. Status: beta. Level: molecule.
 - Figma: Components, страница «Table row» (`2093:1271`), набор `63:291`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Table». Часть Table: отдельно от таблицы не используется.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Строка таблицы: экземпляры Table cell со слотом Content в колонках фиксированной ширины и разделитель снизу (`border/subtle`).

@@ -7,6 +7,7 @@
 - Набор: `Date cell`. Status: beta. Level: atom.
 - Figma: Components, страница «Date cell» (`1012:7`), набор `169:1370`. Платформы: Web, Mobile web, iOS, Android.
 - Атом сетки Calendar; вне Calendar не используется.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Ячейка одного дня в сетке Calendar: число и одно смысловое состояние (сегодня, выбран, край или середина диапазона, соседний месяц, недоступен).

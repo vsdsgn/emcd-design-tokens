@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "menu-item",
  "name": "Menu item",
- "version": "a7df06eac52c",
+ "version": "d456a331d02c",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -403,6 +403,16 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "action-placement",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

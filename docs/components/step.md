@@ -7,6 +7,7 @@
 - Набор: `Step`. Status: beta. Level: molecule.
 - Figma: Components, страница «Step» (`367:349`), набор `108:1450`. Платформы: Web, Mobile web, iOS, Android.
 - Лежит на странице Stepper. Отдельно от Stepper не используется.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Один шаг в Stepper: символ (Step symbol) + подпись и необязательное описание.

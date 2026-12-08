@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "empty-state",
  "name": "Empty state",
- "version": "3ece50126751",
+ "version": "6a28d131b792",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -577,6 +577,17 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "data-presentation",
+   "action-placement",
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

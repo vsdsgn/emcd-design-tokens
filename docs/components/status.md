@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Status`. Status: beta. Level: atom.
 - Figma: Components, страница «Status» (`366:101`), набор `47:401`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Точка + подпись: состояние объекта (воркер, устройство, сервис, выплата) в строке таблицы, списке, шапке.

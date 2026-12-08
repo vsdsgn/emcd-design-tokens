@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Segment`. Status: beta. Level: atom.
 - Figma: Components, страница «Segment» (`1012:9`), набор `46:336`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Элемент Segmented. Отдельно не используется.

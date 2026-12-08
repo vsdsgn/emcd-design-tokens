@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "scrollbar",
  "name": "Scrollbar",
- "version": "74d9cfaa4157",
+ "version": "799a77e7eda3",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -343,6 +343,14 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

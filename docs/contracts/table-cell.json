@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "table-cell",
  "name": "Table cell",
- "version": "fb79d0e09dcc",
+ "version": "b6fc1c43a984",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -413,6 +413,16 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "data-presentation",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

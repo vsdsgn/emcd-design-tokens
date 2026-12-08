@@ -7,6 +7,7 @@
 - Набор: `Action bar`. Status: beta. Level: organism.
 - Figma: Components, страница «Action bar» (`2311:2`), набор `2311:70`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Action bar», конструкция (`docs/patterns.md`, разделы 0.2 и 1.5). Вложены Button M (1–2) и Badge S (Badge=On). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Нижняя панель действий Compact: 1–2 Button M на всю ширину, подложка `surface/level-0`, прилипает к низу экрана.

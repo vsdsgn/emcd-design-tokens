@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "page-indicator",
  "name": "Page indicator",
- "version": "66e3e895e5a2",
+ "version": "ed1521d90d9c",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -406,6 +406,14 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

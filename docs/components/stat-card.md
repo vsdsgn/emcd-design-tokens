@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Stat card`. Status: beta. Level: molecule.
 - Figma: Components, страница «Stat card» (`367:1131`), набор `60:57`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Один показатель с подписью: хешрейт, баланс, начислено за 24 ч, активные воркеры. Основа дашборда.

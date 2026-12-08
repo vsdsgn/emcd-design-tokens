@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-metric",
  "name": "Chart metric",
- "version": "25c8e6f02d00",
+ "version": "0200adeb97a8",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -487,6 +487,17 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "data-presentation",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

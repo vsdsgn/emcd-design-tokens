@@ -7,6 +7,7 @@
 - Набор: `List item`. Status: beta. Level: molecule.
 - Figma: Components, страница «List item» (`367:6`), набор `82:891`. Платформы: Web, Mobile web, iOS, Android.
 - Надстройка над `_List row` (замена на месте 13.11): в каждом варианте раскрытый экземпляр базы (слой `_List row`, Type=List); оси Size, Content, State — на корне, свойства — на базе. Оси Style нет с 2026-11-15: карточный список — List item внутри Card.
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), Action placement (`action-placement.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Строка списка данных: монета, кошелёк, воркер, транзакция, настройка. Слот Leading слева, тексты по Content, слот Trailing справа.

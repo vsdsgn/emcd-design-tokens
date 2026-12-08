@@ -8,6 +8,7 @@
 - Figma: Components, страница «Textarea» (`353:1003`), набор `168:1324`. Платформы: Web, Mobile web, iOS, Android.
 - Level в описании набора: molecule. Набор `Textarea` заменён на месте 2026-11-13: каждый вариант — раскрытый экземпляр `_Field base` с Lines=Multi (слой `Field`). `Textarea · пилот` (draft) остаётся образцом сборки.
 - Всё, что не названо здесь (рамка, токены, зоны), — в `docs/components/field-base.md`.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Многострочное поле: комментарий, описание, обращение в поддержку. Надстройка над `_Field base` (Lines=Multi).

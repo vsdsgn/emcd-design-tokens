@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Period grid · Mobile`. Status: draft. Level: organism.
 - Figma: Components, страница «Period grid» (`2731:2657`), набор `2731:2801`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Сетка периода (месяцы / кварталы / годы) для Compact — 1:1 из legacy DS Web (01.12).

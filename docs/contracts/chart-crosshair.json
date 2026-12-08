@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-crosshair",
  "name": "Chart crosshair",
- "version": "3e2cff5ddeb3",
+ "version": "3ac711de10b5",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -326,6 +326,16 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "floating-layer",
+   "data-presentation",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

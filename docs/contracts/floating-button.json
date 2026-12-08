@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "floating-button",
  "name": "Floating button",
- "version": "7a3a1eb6b466",
+ "version": "a7878932b6e5",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -655,6 +655,18 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "floating-layer",
+   "action-placement",
+   "adaptivity",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

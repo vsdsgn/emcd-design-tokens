@@ -7,6 +7,7 @@
 - Набор: `Chart gauge`. Status: draft. Level: organism.
 - Figma: Components, страница «Chart gauge» (`2617:2`), набор `2617:113`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Chart gauge» (раздел ОРГАНИЗМЫ), draft с 28.11; Type Value — 01.12 (как legacy bar widget circle). Вложены Legend item (Marker Bar Size M) и Badge.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Полукольцо: распределение одного множества по 2–5 статусам с итогом в центре (Segments) или одно значение на шкале с порогами (Value).

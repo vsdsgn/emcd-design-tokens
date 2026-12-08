@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Amount · deprecated`. Status: deprecated. Level: atom.
 - Figma: Components, страница «Amount» (`364:4398`), набор `167:78`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), State management (`state-management.md`), Financial operations (`financial-operations.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Денежная сумма: число, тикер и необязательный фиатный эквивалент. Единый способ показать сумму в продукте.

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Step progress`. Status: beta. Level: molecule.
 - Figma: Components, страница «Step progress» (`367:994`), набор `149:1939`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Полоска из 3–7 равных сегментов: сколько шагов пройдено в линейной последовательности без названий. Источник — legacy «slider counter» (DS Web и DS App); в Tooltip tour шаги считает Page indicator, Step progress никуда не вложен.

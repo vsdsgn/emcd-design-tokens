@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "accordion",
  "name": "Accordion",
- "version": "9c4680e97c1a",
+ "version": "e1abe8040225",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -539,6 +539,15 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

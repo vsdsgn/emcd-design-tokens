@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Promo card`. Status: beta. Level: molecule.
 - Figma: Components, страница «Promo card» (`1662:1097`), набор `1662:1174`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Промо-карточка: заголовок, необязательные описание и действие, необязательная картинка справа.

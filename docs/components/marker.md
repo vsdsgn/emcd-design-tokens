@@ -7,6 +7,7 @@
 - Набор: `Marker`. Status: beta. Level: atom.
 - Figma: Components, страница «Marker» (`1012:16`), набор `84:595`. Платформы: Web, Mobile web, iOS, Android.
 - Вложен в Legend item (exposed).
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Метка — цветная точка или отрезок линии: серия графика (легенда, тултип) или статус (точка у Status, Chip, Tab). 22.11: Legend swatch и _Dot слиты в Marker.

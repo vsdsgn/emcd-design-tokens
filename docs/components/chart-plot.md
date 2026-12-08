@@ -7,6 +7,7 @@
 - Набор: `Chart plot`. Status: beta. Level: molecule.
 - Figma: Components, страница «Chart plot» (`2093:1266`), набор `97:921`. Платформы: Web, Mobile web, iOS, Android.
 - Молекула (docs/levels.md, 02.12); область графика внутри Chart card. Матрица 28 из 40: Empty и Disabled — у базовых типов Bars, Line, Area и Empty у Range bars; Skeleton — у базовых, Line + Bars и Range bars. Вложены Chart crosshair и Chart tooltip (в Hover).
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Область графика: серии данных, сетка и состояния. В коде — библиотека графиков с теми же токенами (`data/1…8`, `border/subtle` для сетки, `text/tertiary` для подписей).

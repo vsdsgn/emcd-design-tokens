@@ -7,6 +7,7 @@
 - Набор: `_Page dot`. Status: service. Level: atom.
 - Figma: Components, страница «Page dot» (`1012:14`), набор `149:1695`. Платформы: Web, Mobile web, iOS, Android.
 - Служебный набор (имя с «_», Status: service, с 2026-11-15): не публикуется, в макетах напрямую не используется — только внутри Page indicator.
+- Системные контракты (`docs/contracts-system/`): Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Точка индикатора страниц. Часть Page indicator.

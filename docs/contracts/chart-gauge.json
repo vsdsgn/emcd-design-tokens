@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-gauge",
  "name": "Chart gauge",
- "version": "4e6bc641ad98",
+ "version": "28683b1cf7b0",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -500,6 +500,18 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "data-presentation",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

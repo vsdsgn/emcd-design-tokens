@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "skeleton",
  "name": "Skeleton",
- "version": "51ca14e49760",
+ "version": "64c4d10bee43",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -332,6 +332,15 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "data-presentation",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

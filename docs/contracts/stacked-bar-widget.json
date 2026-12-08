@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stacked-bar-widget",
  "name": "Stacked bar widget",
- "version": "fdce7b28c74b",
+ "version": "0f4adda146a1",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -490,6 +490,16 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "data-presentation",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

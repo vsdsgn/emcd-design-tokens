@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Progress`. Status: beta. Level: atom.
 - Figma: Components, страница «Progress» (`366:3115`), набор `56:376`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Линейный прогресс: доля выполненного, когда длительность или объём известны (лимит вывода, заполненность, шаг загрузки файла, срок до выплаты).

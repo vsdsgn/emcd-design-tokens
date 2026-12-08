@@ -7,6 +7,7 @@
 - Набор: `Chart axis`. Status: draft. Level: molecule.
 - Figma: Components, страница «Chart axis» (`2616:3105`), набор `2616:3122`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Chart axis» (раздел ОРГАНИЗМЫ), draft с 28.11 (по Monitoring: хешрейт TH/s слева, реджекты % справа).
+- Системные контракты (`docs/contracts-system/`): Data presentation (`data-presentation.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Подписи осей графика рядом с Chart plot: Y слева и справа, X снизу.

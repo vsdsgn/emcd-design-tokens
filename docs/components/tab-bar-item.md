@@ -7,6 +7,7 @@
 - Набор: `Tab bar item`. Status: beta. Level: atom.
 - Figma: Components, страница «Tab bar item» (`2093:1272`), набор `65:105`. Платформы: iOS, Android, Mobile web.
 - Страница «Tab bar» (уровень организма); сам пункт — атом, вне Tab bar не используется.
+- Системные контракты (`docs/contracts-system/`): Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Пункт нижней навигации: иконка 24 + подпись. App и мобильный веб — одна схема.

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Pagination item`. Status: beta. Level: atom.
 - Figma: Components, страница «Pagination item» (`1012:13`), набор `148:1633`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Номер страницы в Pagination. Отдельно не используется.

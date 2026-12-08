@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Button`. Status: beta. Level: atom.
 - Figma: Components, страница «Button» (`259:2`), набор `218:16966`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Кнопка действия. Основа — legacy `baseButton` (DS Web + App), доведена до правил 2.0.

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "dropdown-panel",
  "name": "Dropdown panel",
- "version": "ef53088d3052",
+ "version": "698b0af15106",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -435,6 +435,17 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "floating-layer",
+   "action-placement",
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

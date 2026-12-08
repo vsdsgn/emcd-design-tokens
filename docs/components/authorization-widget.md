@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Authorization widget`. Status: draft. Level: widget.
 - Figma: Components, страница «Authorization widget» (`2764:2`), набор `2764:2339`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Вход, регистрация, активация, сброс пароля и код 2FA / SMS во всех продуктах EMCD (кроме прошивки). Оси Container (Card 480 · Panel 585 · Screen 375 · Bare 400) × Step (Welcome · Sign in · Registration · Activation · Reset request · New password · Code) × Switch (Tabs · Link · None) × State (Default · Error); только пары из продуктов (03.12).

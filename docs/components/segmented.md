@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Segmented`. Status: beta. Level: molecule.
 - Figma: Components, страница «Segmented» (`355:33993`), набор `46:549`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Выбор одного значения из 2–4 взаимоисключающих; результат применяется сразу (период графика, Купить / Продать, вид список / сетка).

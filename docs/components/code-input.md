@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Code input`. Status: beta. Level: molecule.
 - Figma: Components, страница «Code input» (`353:2852`), набор `111:1379`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Financial operations (`financial-operations.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Ввод одноразового кода: ряд из 4 или 6 ячеек Code cell и строка сообщения под ним. Подтверждение — автоматически, когда введена последняя цифра.

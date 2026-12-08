@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "tab",
  "name": "Tab",
- "version": "6ce357232e23",
+ "version": "c684caca038f",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -658,6 +658,15 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

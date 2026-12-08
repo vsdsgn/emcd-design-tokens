@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Status bar`. Status: draft. Level: molecule.
 - Figma: Components, страница «Status bar» (`2385:2`), компонент `2385:3`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Полоса статусов парка: подпись, дорожка из сегментов по статусам (Danger → Warning → Success → Neutral, ширина — доля, минимум 8; дорожка — слот Track, ширины задаются на экземпляре) и легенда «Status + число». Новый набор 21.11 (Мониторинг «Главная», B2B Analytics «Workers»).

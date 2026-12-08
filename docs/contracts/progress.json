@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "progress",
  "name": "Progress",
- "version": "9d381b5c110b",
+ "version": "a2444d4d4222",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -475,6 +475,16 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "semantic-indicator",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

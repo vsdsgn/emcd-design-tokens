@@ -7,6 +7,7 @@
 - Набор: `Dropdown panel`. Status: beta. Level: organism.
 - Figma: Components, страница «Dropdown panel» (`1661:2`), набор `1661:300`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Dropdown panel», организм. Собран из вложенных _Overlay surface (Kind=Popover), Tabs, Button («Сбросить всё»), Input (поиск) и Multiselect option; служебных слоёв у корня нет.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Панель выпадающего списка выбора: вкладки-категории, «Сбросить всё», поиск и список пунктов Multiselect option; при пустом результате поиска — «Ничего не нашли» с подсказкой.

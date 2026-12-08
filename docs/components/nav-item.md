@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Nav item`. Status: beta. Level: molecule.
 - Figma: Components, страница «Nav item» (`1012:23`), набор `65:82`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Пункт основной навигации в сайдбаре Web: иконка и подпись; в свёрнутом сайдбаре — только иконка.

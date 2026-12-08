@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "avatar-group",
  "name": "Avatar group",
- "version": "45e2a0e43d09",
+ "version": "f568f76b45e6",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -512,6 +512,13 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "accessibility"
+  ],
+  "none": null
+ }
 }

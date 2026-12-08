@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Chip`. Status: beta. Level: atom.
 - Figma: Components, страница «Chip» (`355:34251`), набор `47:364`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Фильтр или выбор варианта из набора, который видно целиком (сроки «90 / 180 / 360 дней», монеты, статусы в фильтре).

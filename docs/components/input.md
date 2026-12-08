@@ -8,6 +8,7 @@
 - Figma: Components, страница «Input» (`349:2`), набор `393:14122`. Платформы: Web, Mobile web, iOS, Android.
 - Level в описании набора: molecule. Набор `Input` заменён на месте 2026-11-13: каждый вариант — раскрытый экземпляр `_Field base` (слой `Field`). `Input · пилот` (draft, страница `_Field base`) остаётся образцом сборки, в макетах не используется.
 - Всё, что не названо здесь (рамка, слоты, токены, зоны), — в `docs/components/field-base.md`.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Текстовое поле в одну строку: подпись, рамка со слотами Leading / Inline / Trailing, подсказка и счётчик под полем. Надстройка над `_Field base` (Lines=Single).

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Page indicator`. Status: beta. Level: molecule.
 - Figma: Components, страница «Page indicator» (`367:894`), набор `149:1764`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Индикатор страниц карусели: ряд точек, текущая — вытянутая.

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Badge`. Status: beta. Level: atom.
 - Figma: Components, страница «Badge» (`366:6`), набор `44:255`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Неинтерактивная метка статуса или свойства («Активен», «Новое», «−5 %», монета). Нажать нельзя.

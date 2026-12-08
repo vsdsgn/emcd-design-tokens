@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "account-widget",
  "name": "Account widget",
- "version": "b168afbe3797",
+ "version": "b7b22c858a24",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -742,6 +742,18 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "data-presentation",
+   "action-placement",
+   "adaptivity",
+   "financial-operations",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

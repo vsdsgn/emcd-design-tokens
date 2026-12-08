@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "calendar",
  "name": "Calendar",
- "version": "5d377fc3631a",
+ "version": "255568b6060e",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -481,6 +481,16 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

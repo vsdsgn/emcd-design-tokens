@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "suggest",
  "name": "Suggest",
- "version": "2e228854bad1",
+ "version": "79d6e15fcdc2",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -633,6 +633,17 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "action-placement",
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

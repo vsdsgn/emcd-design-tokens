@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step-symbol",
  "name": "Step symbol",
- "version": "5b67c6d956ac",
+ "version": "cb895dfb74e5",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -376,6 +376,15 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

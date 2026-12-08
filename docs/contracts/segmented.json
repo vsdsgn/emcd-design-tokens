@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "segmented",
  "name": "Segmented",
- "version": "8da40f36dd34",
+ "version": "46308180919b",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -437,6 +437,15 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "adaptivity",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

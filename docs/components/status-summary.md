@@ -7,6 +7,7 @@
 - Набор: `Status summary`. Status: beta. Level: organism.
 - Figma: Components, страница «Status summary» (`2309:3033`), набор `2309:3299`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Status summary», конструкция (`docs/patterns.md`, раздел 0.2). Вложены Stat card (3 на вариант) и Button Link «Все воркеры» (Layout=Row). Beta 20.11 по репо: Status в описании набора в Figma меняется отдельно.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Semantic indicator (`semantic-indicator.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Сводка воркеров по статусам: три плитки Stat card Align=Center — Отключённые · Нестабильные · Активные; плитка ведёт в «Воркеры» с фильтром.

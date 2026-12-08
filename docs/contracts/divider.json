@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "divider",
  "name": "Divider",
- "version": "6e995bc0ecfb",
+ "version": "b82ccc3f4899",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -388,6 +388,13 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "accessibility"
+  ],
+  "none": null
+ }
 }

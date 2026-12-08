@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "segment",
  "name": "Segment",
- "version": "3a2c1d08bd82",
+ "version": "7ec66a508f8d",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -626,6 +626,15 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

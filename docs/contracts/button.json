@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "button",
  "name": "Button",
- "version": "ca06c0941fc4",
+ "version": "b61549b81dac",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -944,6 +944,17 @@
   "packages/react/index.d.ts",
   "packages/vue/src",
   "claude-ds/status.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "action-placement",
+   "adaptivity",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

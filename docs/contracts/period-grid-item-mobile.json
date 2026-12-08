@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "period-grid-item-mobile",
  "name": "Period grid item · Mobile",
- "version": "3124ee4ff3ab",
+ "version": "52eaf841f06a",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -319,6 +319,16 @@
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
   "docs/when-figma.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "adaptivity",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

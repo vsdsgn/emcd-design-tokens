@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "ios-permission-alert",
  "name": "iOS Permission alert",
- "version": "1f01e1cb6a62",
+ "version": "0b9da3ae2745",
  "revised": "2026-12-08",
  "kind": "platform",
  "identity": {
@@ -208,6 +208,11 @@
  "sources": [
   "docs/ds-manifest.json",
   "docs/when-figma.json",
-  "docs/migration/legacy-inventory.csv"
- ]
+  "docs/migration/legacy-inventory.csv",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [],
+  "none": "системный элемент ОС: показываем на макетах, поведение задаёт платформа"
+ }
 }

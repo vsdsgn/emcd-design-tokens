@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Scrollbar`. Status: beta. Level: atom.
 - Figma: Components, страница «Scrollbar» (`367:1043`), набор `149:1690`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Полоса прокрутки для своих скролл-контейнеров: выпадающие списки, панели, таблицы. Источник — legacy DS Web «Scrollbar» и сырой «Scroll» 4 px в продуктах.

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "file-upload",
  "name": "File upload",
- "version": "5f3021f7eb78",
+ "version": "727064491017",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -421,6 +421,16 @@
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
   "docs/when-figma.json",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "action-placement",
+   "state-management",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

@@ -7,6 +7,7 @@
 - Набор: `Calendar`. Status: beta. Level: organism.
 - Figma: Components, страница «Calendar» (`355:2079`), набор `169:1713`. Платформы: Web, Mobile web, iOS, Android.
 - Organism; источник — сетка периода Monitoring (PeriodGrid). Собран из Icon button (листание месяцев) и Date cell (дни).
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Календарь выбора даты или периода (Datepicker): шапка с месяцем и стрелками, строка дней недели, сетка дней из Date cell.

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step-progress",
  "name": "Step progress",
- "version": "1e16ec7d2b78",
+ "version": "ac3484fdc432",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -386,6 +386,15 @@
   "scripts/contract-data.mjs",
   "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "semantic-indicator",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

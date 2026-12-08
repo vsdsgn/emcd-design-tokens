@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "side-panel",
  "name": "Side panel",
- "version": "673b496b7db8",
+ "version": "eab7d046a869",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -416,6 +416,16 @@
   "docs/ds-manifest.json",
   "scripts/contract-draft-data.txt",
   "scripts/draft-findings.mjs",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "overlay",
+   "action-placement",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

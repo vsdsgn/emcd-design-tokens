@@ -7,6 +7,7 @@
 - Набор: `Multiselect option`. Status: beta. Level: atom.
 - Figma: Components, страница «Multiselect option» (`355:3674`), набор `170:1565`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Multiselect». Надстройка над `_List row` (вложенный раскрытый экземпляр): ось State — на корне; Label, Description, слот Leading, Selected, Focus ring и зоны — во вложенном экземпляре.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Строка списка выбора (Select, Multiselect, Menu): слева необязательный слот под монету, аватар или иконку, затем подпись с необязательным описанием, справа галочка выбранного. Это строка, а не чекбокс: нажимается вся строка.

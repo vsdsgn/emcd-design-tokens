@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Table summary bar`. Status: draft. Level: widget.
 - Figma: Components, страница «Table summary bar» (`2770:12`), компонент `2770:13`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Итог под таблицей устройств / площадок в админках (Мониторинг): слева подпись и число, справа статусы — Legend item с маркером Bar и значением (1:1 Мониторинг «Устройства», 02.12).

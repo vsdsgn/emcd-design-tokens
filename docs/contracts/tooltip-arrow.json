@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "tooltip-arrow",
  "name": "_Tooltip arrow",
- "version": "c42cf1c226ab",
+ "version": "4330fc543d16",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -282,6 +282,15 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/when-figma.json"
- ]
+  "docs/when-figma.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "floating-layer",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-strip",
  "name": "Stat strip",
- "version": "6fdf7c482773",
+ "version": "3f08e7848b4a",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -534,6 +534,16 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json"
- ]
+  "claude-ds/status.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "metric",
+   "data-presentation",
+   "adaptivity",
+   "accessibility"
+  ],
+  "none": null
+ }
 }

@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Floating button`. Status: beta. Level: molecule.
 - Figma: Components, страница «Floating button» (`366:6658`), набор `179:1295`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Плавающая кнопка главного действия экрана на Compact (App, мобильный веб): «Добавить воркер», «Пополнить».

@@ -7,6 +7,7 @@
 - Набор: `Key-value row`. Status: beta. Level: molecule.
 - Figma: Components, страница «Key-value row» (`364:4625`), набор `199:227`. Платформы: Web, Mobile web, iOS, Android.
 - Лежит на странице Payout summary.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Строка «название — значение» в сводке: название в начале строки, значение в конце.

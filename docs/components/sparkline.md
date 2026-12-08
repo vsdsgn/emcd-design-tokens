@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Sparkline`. Status: draft. Level: molecule.
 - Figma: Components, страница «Sparkline» (`2480:2976`), набор `2480:3080`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Мини-график тренда без осей и сетки — в строке таблицы, плитке, List item. Типы — все виды Chart plot (Line, Area, Bars, Line + Bars, Multi-line, Dual area, Stacked bars), цвета серий те же. 80 × 24, растягивается.

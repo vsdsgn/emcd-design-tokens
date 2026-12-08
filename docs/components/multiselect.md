@@ -7,6 +7,7 @@
 - Набор: `Multiselect`. Status: beta. Level: molecule.
 - Figma: Components, страница «Multiselect» (`1516:175`), набор `1516:1052`. Платформы: Web, Mobile web, iOS, Android.
 - Страница «Multiselect (контейнер)», молекула. Собран из вложенных Select (поле), Menu со строками Multiselect option и Chip; своих свойств и служебных слоёв нет.
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Floating layer (`floating-layer.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Поле множественного выбора: Select + список Multiselect option в Menu. Выбранное показывается строкой «Выбрано: N» в поле (Count) или чипами под полем (Chips).

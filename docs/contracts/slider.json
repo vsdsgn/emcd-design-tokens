@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "slider",
  "name": "Slider",
- "version": "b0b83dfb56ed",
+ "version": "93359a04f38d",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -801,6 +801,16 @@
   "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
-  "docs/migration/next-major.json"
- ]
+  "docs/migration/next-major.json",
+  "scripts/system-contracts.mjs"
+ ],
+ "system": {
+  "contracts": [
+   "field",
+   "state-management",
+   "accessibility",
+   "motion-interaction"
+  ],
+  "none": null
+ }
 }

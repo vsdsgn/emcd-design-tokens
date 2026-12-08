@@ -7,6 +7,7 @@
 ## 1. Identity
 - Набор: `Bulk action bar`. Status: draft. Level: organism.
 - Figma: Components, страница «Bulk action bar» (`2398:15`), компонент `2398:16`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): Floating layer (`floating-layer.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
 - Полоса массовых действий над выбранными строками таблицы: «Выбрано N из M», до двух действий (Button Tertiary M), «⋯» — остальные (удаление — там, с подтверждением Modal sm), «Снять выбор» (Icon button Link). Новый набор 22.11 (Мониторинг «Устройства», B2B Users).

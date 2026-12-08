@@ -6,6 +6,7 @@
 ## 1. Identity
 - Набор: `Tab`. Status: beta. Level: atom.
 - Figma: Components, страница «Tab» (`1012:8`), набор `45:155`. Платформы: Web, Mobile web, iOS, Android.
+- Системные контракты (`docs/contracts-system/`): State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Переключение разделов одного экрана (История: Начисления / Выплаты / Воркеры). Выбранный — подчёркивание.
