@@ -125,6 +125,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 Ещё не вынесены (кандидаты, по мере повторения на втором продукте): сводка с полосой фактов (Card + Amount L + факты), панель фильтров над таблицей (Select + Date range + Button), блок фактов монеты на Compact (List item M).
 
 ## 0.3 Чеклист вёрстки экрана (20.11, после «почти все экраны с косяками»)
+- (08.12) SQUASH (layout-audit): ничто не ниже своего содержимого, слоты не схлопнуты (≥ 2 px).
 
 Перед сдачей экрана — `scripts/figma/layout-audit.plugin.js` (use_figma, `ARGS = { page, filter }`) → 0 замечаний, потом глазами в полном размере.
 1. **Высоты — по содержимому.** Свои фреймы и экземпляры в слотах — Hug; Fixed только у кадра экрана и листа. Найдено: колонки строк Watcher-link высотой 10, поля калькулятора 18.
@@ -232,6 +233,7 @@ Compact (App, 375, Viewport=Compact) — «Воркеры · Compact (App) · Da
 - Detail объекта (устройство, площадка, пользователь) — отдельная страница с Tabs (Web), экран Inner (Compact; Sheet — только быстрый просмотр, E-398); широкий Modal не используем (раздел 6.3).
 
 ### 1.7 Каркасы-компоненты (P4, 04.12)
+- (08.12, L-090) Content в `Layout / Compact` прокручивается сам (overflow VERTICAL в каркасе). Образец длиннее 812 — это прокрутка, а не растянутый кадр.
 
 - (07.12) `Layout / Web` Page=Section (все вьюпорты): Page header Content=Tabs only, 80 (D2) — вкладки раздела + действие справа, как в проде; Page=Table и Page=Details — Content=Title. Вкладок у раздела нет — в экземпляре Content=Title (E-387).
 - Матрица `Layout / Web` разреженная (07.12, E-402): Page=Section — Large / XLarge / Expanded / Medium; Details, Table, Auth, Status — только Large. Другой вьюпорт для них — режим Viewport на экземпляре Large (сетка и поля из токенов), отдельного варианта нет.
@@ -380,6 +382,7 @@ Components → «📐 Лейауты»: компоненты `Layout / Web` (Pag
 - **Образец:** Components → 📐 Конструкции, §3.3 (3061:627); Web + Compact, Light (P3, 04.12).
 
 ### 3.4 Сводка воркеров по статусам
+- (08.12, E-410) Status summary Column — плитки по содержимому (HUG), одной высоты. В ряду с графиком Status summary — HUG, Chart card — FILL по высоте, а не наоборот.
 
 - **Где:** Web App и Продукт — колонка справа от графика (Отключённые / Нестабильные / Активные + «Все воркеры»); App — список с `Counter` (в DS — `Badge` Content=Number, E-399); B2B — полоса долей + легенда.
 - **Состав:** Web: 3 плитки `surface/next` с тонированным фоном по статусу, число крупно, шеврон; App: `List item` × 3 с `Badge` Content=Number (тон по статусу) + `Button` «Все воркеры». B2B: `Progress` (сегменты) + `Legend item`.
@@ -931,6 +934,7 @@ Components → «📐 Лейауты»: компоненты `Layout / Web` (Pag
 - **Образец:** Components → 📐 Конструкции, §7.2 (3093:8321); Web + Compact, Light (P3, 04.12).
 
 ### 7.3 Статусы воркеров — один способ (`Fleet summary`)
+- (08.12, E-410) В ряду с графиком: Status summary — HUG, Chart card — FILL по высоте.
 
 - **Где:** Мониторинг — `Fleet summary` на главной (Statuses — полоса долей + легенда; Capacity — мощность; 18311:254861), «Площадки» — Gauge + Capacity + плитки (21005:35130); WL B2C — 4 тонированные плитки справа от графика (14021:117979); Geometria Web — плитки на дашборде (2587:75991), Compact — строки с `Counter` (в DS — `Badge` Content=Number, E-399) (3450:189489), `Tabs` с `Counter` — только в списке «Воркеры» (1983:130223); Geometria App — строки на главной (1545:10171), `Tabs` в «Воркерах» (1871:58053); WL B2B — полоса (7479:120012), `Stat card` с точками (8616:27756), фильтр-кнопки (7479:76050); Mining US — плитки на Web (637:8846), строки на App.
 - **Решение:** обзор парка — `Fleet summary` (Statuses / Capacity, внутри `Status bar`); быстрый переход к списку — `Status summary` (на Web плитки `Stat card` Tone внутри, 3.4; E-334); внутри списка воркеров — на Web `Tabs` с `Badge` Content=Number, на Compact — ряд `Chip` (§3.5; исключение из «Tabs — не фильтр» записано в контрактах Tabs / Tab, E-335). Три места, три задачи, не три способа одной.
