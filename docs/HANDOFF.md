@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 08.12 — GOAL-7 Q1: разбор аудита GPT (181 запись)
+- База: код `0711da5`, манифест Figma 08.12, Claude DS версия 153. Реестр — `docs/review/audit-2026-12-08-register.md` / `.json` (без внутренних идентификаторов), проверка — `npm run audit-register` (`scripts/audit-register-check.mjs`; в `contracts:check` не включена — параллельная итерация). Полное соответствие с источниками — в `docs/private/` (не в git).
+- Итог: confirmed 25 · risk 108 · design-decision 19 · duplicate 20 · already-fixed 7 · not-reproduced 1 · blocked 1. Новые строки лога E-484…E-500 (17).
+- Воспроизведено на текущем коде (jsdom, React; Vue — модель графика и чтение): график — отрицательные и пропуски на нуле (E-484); Fleet 120 / 100 → 100 %, 20 / 0 → 0 % (E-485); пресет периода обходит min (E-486); Toast без умолчания и паузы по фокусу (E-487); строка таблицы + вложенная кнопка (E-493); Tooltip (E-492); Progress (E-491); имена Status и Modal (E-489, E-490).
+- Порядок исправлений — раздел «Критические подтверждённые дефекты» реестра: сначала падающий тест, потом правка. Решения Стефана — OPEN-QUESTIONS «GOAL-7 Q1 — продуктовые решения» (13 пунктов).
+- Не проверено: макеты конструкций и миграций на свежих экземплярах (чтение плагином не достаёт вложенные экраны; после Accept updates, E-473) — в реестре `risk`; Vue-компоненты в DOM (кроме модели графика) — чтением кода.
+
 ## 08.12 — GOAL-6 итерация 2: правки по независимой проверке (E-465…E-473)
 - **Figma (единственный писатель):** Promo card Align=Start — `close` абсолютно в углу, `media reserve` в `side` с местом крестика 32: текст до края картинки (S 84 · M 99 · L 221; E-471, своя E-476); `_Top bar trigger` — `amount` / `label` HUG без многоточия, у `account` в Top bar — FILL + «…» (E-472); deprecated `space/2xs|xs|sm` → `space/4|8|12` в Table row, Stat card, Nav item, Chart plot, Tab (значения равны, повторный скан 0; E-422); описание Top bar — высота / поля (E-475); Foundations: code syntax `radius/2xs`, `radius/control-xs` с brand (E-414). Манифест — дельта 7 страниц (`manifest-delta`), контракты пересобраны.
 - **Не сделано плагином:** Accept updates в трёх файлах-потребителях (E-473) — `importComponentByKeyAsync` отдаёт принятую в файле версию. Ждёт Стефана: Publish Foundations + Components → Accept updates → «проверь экраны».
