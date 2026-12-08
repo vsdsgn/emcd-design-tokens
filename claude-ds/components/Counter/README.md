@@ -1,8 +1,10 @@
 # Counter
 
+> 22.11: в Figma Counter слит в Badge — Content=Number (Size XS · S, Tone Neutral · Accent · Danger). В коде — `Counter`; в макетах и спецификации переноса — «Badge Content=Number (код Counter)». Миграция: `docs/migration/next-major.md`.
+
 Число рядом с табом, пунктом меню или иконкой (уведомления). Не статус.
 
-**Оси (как в Figma «🟡 Counter»):** Size S 16 · M 20 × Tone Neutral · Accent · Danger; свойство Value.
+**Оси кода (в Figma — Badge Content=Number):** Size S 16 · M 20 × Tone Neutral · Accent · Danger; свойство Value.
 
 **Когда какой:** Neutral (`status-neutral-subtle`) — количество в табах и фильтрах; Accent (`control-checked`) — новое, требует внимания; Danger (`status-danger-solid`) — ошибки и проблемы (неактивные воркеры). S — в табах M и на иконках; M — в табах L и пунктах меню.
 

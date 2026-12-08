@@ -822,3 +822,10 @@
 - **Правило:** правка вида / умолчаний кода за Figma — новое поведение под `:where(.emcd-fit)` + строка NM в `docs/migration/next-major.md` / `.json` + CHANGELOG; прежнее поведение без класса не трогать. Слой страницы (z-index ≥ 10) без перехода `:where(.emcd-fit) … { z-index: var(--layer-*) }` — ошибка `LAYERS` в `chain-check`.
 - **Проверка:** `npm run chain` (LAYERS — ошибка), `tests/code/dom.mjs` (правила под `emcd-fit` для Top bar, Status summary, 9 слоёв); снимки Chromium с `emcd-fit` и без. Статус: `скрипт`.
 - **Источник:** E-418, E-452, E-453.
+
+### L-112 · Claude DS отставал от системы: реестр, разделы и проза не сверялись с Figma и репо
+- **Симптом:** 08.12 (E9) в опубликованном Claude DS не было 27 наборов Figma beta и причины (E-456); README Counter / Spinner ссылались на снятые наборы (E-457); проза README — на deprecated-токены (E-458); не было каркасов, конструкций, паттернов, движения, брендов, иконок (E-459) и режимов Concept / Production-ready (E-460).
+- **Причина:** синхронизация везла только tokens.json и папки `claude-ds/components`; карточка появлялась, только когда переносили код; остальное жило руками в артефакте.
+- **Правило:** каждый набор Figma beta / stable — карточка Claude DS, карточка-спецификация из контракта (`registry.json` spec), «в чужой карточке» (covered) или исключение с причиной (excluded) — в `claude-ds/registry.json`. Разделы (каркасы, конструкции, паттерны, движение, платформы, бренды, иконки, спецификация переноса) и блоки README (режимы, реестр, слияния) собираются из репо `scripts/claude-ds-sections.mjs`; руками в артефакте — только проза README, и при правке токенов / решений её сверять. Концепт без спецификации переноса не закончен.
+- **Проверка:** `node scripts/cds-registry.mjs --check` в `contracts:check` (мутации: убрать строку covered / excluded; набор beta без карточки; README spec, правленный руками — ошибка); `npm run chain` CDS по снимку `claude-ds/live-snapshot.json`. Статус: `скрипт`.
+- **Источник:** E-456…E-460.

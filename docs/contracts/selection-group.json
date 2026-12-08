@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "selection-group",
  "name": "Selection group",
- "version": "acef6c47e2f5",
+ "version": "5aec8da6ab1a",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -428,7 +428,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/SelectionGroup",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -517,6 +519,7 @@
   "scripts/contract-data.mjs",
   "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
+  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

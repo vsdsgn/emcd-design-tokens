@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step",
  "name": "Step",
- "version": "daac6ea7ce3a",
+ "version": "0884a435a833",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -304,7 +304,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/Step",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -393,6 +395,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
+  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadContracts, cdsContractBlock, cdsFolder } from './contract-json.mjs';
+import { buildSections } from './claude-ds-sections.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
@@ -171,6 +172,14 @@ const codeMd = ['<!-- claude-ds:code -->', '## Код: React и Vue', '',
   '<!-- /claude-ds:code -->'].join('\n');
 const CODE_MARK = /<!-- claude-ds:code -->[\s\S]*?<!-- \/claude-ds:code -->/;
 if (CODE.size) readme = CODE_MARK.test(readme) ? readme.replace(CODE_MARK, codeMd) : readme.replace(MARK, (m) => `${codeMd}\n\n${m}`);
+// E9 (08.12): разделы *.md (каркасы, конструкции, паттерны, движение, платформы, бренды, иконки, спецификация переноса) и блоки README
+// режимы Concept / Production-ready, реестр, список разделов — scripts/claude-ds-sections.mjs. См. docs/LESSONS.md#l-112
+const sec = buildSections({ CODE, status });
+for (const [k, block] of sec.blocks) {
+  const M = new RegExp(`<!-- claude-ds:${k} -->[\\s\\S]*?<!-- /claude-ds:${k} -->`);
+  readme = M.test(readme) ? readme.replace(M, block) : readme.replace(MARK, (m) => `${block}\n\n${m}`);
+}
+for (const [f, txt] of sec.files) files.set(f, txt);
 files.set('README.md', readme);
 
 // ---- проверка var() без значения ----

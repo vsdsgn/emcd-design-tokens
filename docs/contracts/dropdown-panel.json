@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "dropdown-panel",
  "name": "Dropdown panel",
- "version": "bd83e94d68e7",
+ "version": "ef53088d3052",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -344,7 +344,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/DropdownPanel",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -432,6 +434,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
+  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

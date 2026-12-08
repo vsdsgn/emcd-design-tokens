@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "scrollbar",
  "name": "Scrollbar",
- "version": "942f94cf4230",
+ "version": "74d9cfaa4157",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -252,7 +252,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/Scrollbar",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -340,6 +342,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
+  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

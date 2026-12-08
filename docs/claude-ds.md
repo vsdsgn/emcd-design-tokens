@@ -26,6 +26,12 @@
 - Пачка 2 (2026-11-16): Tabs / Tab, Segmented / Segment, Card, StatCard, Amount, Toast, Tooltip, Suggest, Status, Counter, Avatar, Divider, Spinner, Progress, ListItem, Transaction, Select, Menu / MenuItem, PasswordField. `preview.html` пачки 2 сняты с React SSR — разметка совпадает с кодом. Отличия API от Figma: массивы `items` / `options` вместо булевых Tab 3 – 6 и оси Items; `counter` у Tab — число, а не булево; у Divider во Vue `variant` вместо `style`.
 - Новый компонент в коде: разметка и CSS — `claude-ds/components/<Comp>/`, React — в `packages/react/src/index.js`, Vue — `packages/vue/src/Ds<Comp>.vue`, типы — `index.d.ts`; затем `npm run code` и «обнови Claude DS». Проверка: SSR React и Vue + скриншоты Light / Dark.
 
+## Реестр, разделы, режимы (E9, 08.12)
+
+- **Реестр:** каждый набор Figma beta / stable — карточка, карточка-спецификация (README из контракта, `node scripts/cds-registry.mjs --write`, руками не править), «в чужой карточке» или исключение — `claude-ds/registry.json`. Проверка — `npm run cds-registry` (в `contracts:check`). L-112.
+- **Разделы** `project/*.md` — из репо (`scripts/claude-ds-sections.mjs`): layouts, constructions, patterns (docs/patterns.md), motion, platforms (+ levels), brands-themes (build/json), icons (icons/), transfer-spec (`claude-ds/sections/transfer-spec.md`). Блоки README: режимы Concept / Production-ready (по `implementations` контрактов), реестр и слияния, список разделов.
+- **Ассеты:** SVG из `icons/svg`, `icons/nav`, `icons/symbols/{coin,logo}` — группы Icons, Navigation, Coins, Logos (index `assetGroups`); новый файл — загрузить (`asset: true`) и дописать запись в index последним вызовом.
+
 ## Статусы
 
 🟢 stable и 🟡 beta — брать в макеты; 🟠 draft — карточка в группе «Draft — в макеты не брать», README компонента говорит то же; 🔴 deprecated — карточка в своей группе (удалить файлы из артефакта — только с ок Стефана). Статус меняем в `status.json` вместе с эмодзи страницы в Figma.
@@ -40,7 +46,7 @@
 1. Репо — с main (`git pull` на Mac или clone в контейнере).
 2. Artifact `read` артефакта → папка `…/artifacts/<id>/project`.
 3. `node scripts/claude-ds.mjs --base <та папка>` → в `claude-ds/out/project` только изменившиеся файлы, список — в выводе и `claude-ds/out/changed.json`. Проверить предупреждения (`var()` без значения, токены без пары в репо).
-4. Скопировать их в папку артефакта и опубликовать в тот же url, по 16 файлов за вызов; `project/design-system.json` — последним: прочитать заново и поменять только `lastChange` = `{by: "Stephane", at: <сейчас>, via: "GitHub · vsdsgn/emcd-design-tokens@<sha>", note: "<что изменилось>"}`.
+4. Скопировать их в папку артефакта и опубликовать в тот же url (Claude Code: `root` + `files`, до 255 путей за вызов; `components/index.d.ts` — `contentType: text/plain`, иначе publish отклонён, E-462); `project/design-system.json` — последним: прочитать заново и поменять только `lastChange` = `{by: "Stephane", at: <сейчас>, via: "GitHub · vsdsgn/emcd-design-tokens@<sha>", note: "<что изменилось>"}`.
 5. Записать дату и sha синхронизации в HANDOFF; переснять `claude-ds/live-snapshot.json` (Artifact list scope files: папки `project/components/*`, sha256 `bundle.js` / `index.d.ts`, версия) — иначе `npm run chain` падает (CDS).
 
 Повторный запуск без изменений в репо даёт 0 файлов — скрипт идемпотентен.

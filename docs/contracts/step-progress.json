@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "step-progress",
  "name": "Step progress",
- "version": "71a171f9e449",
+ "version": "1e16ec7d2b78",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -302,7 +302,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/StepProgress",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -383,6 +385,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/contracts/sources/figma-variants.json",
-  "docs/when-figma.json"
+  "docs/when-figma.json",
+  "claude-ds/status.json"
  ]
 }

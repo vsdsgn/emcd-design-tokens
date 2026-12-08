@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "accordion",
  "name": "Accordion",
- "version": "8daca043134f",
+ "version": "9c4680e97c1a",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -442,7 +442,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/Accordion",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -536,6 +538,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
+  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

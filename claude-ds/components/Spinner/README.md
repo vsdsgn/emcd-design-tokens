@@ -1,10 +1,10 @@
 # Spinner
 
-> 22.11: в Figma — Progress circle · Mode=Indeterminate (Spinner, Progress circle и Circle timer слиты); размеры XS 16 · S 20 · M 24. В коде — `Spinner`.
+> 22.11: в Figma — Progress circle · Mode=Indeterminate (Spinner, Progress circle и Circle timer слиты); размеры XS 16 · S 20 · M 24. В коде — `Spinner`; Determinate и Timer — кода нет (карточка-реестр: Progress circle → эта карточка). В спецификации переноса — «Progress circle Mode=Indeterminate (код Spinner)».
 
 Индикатор загрузки: действие идёт, длительность неизвестна.
 
-**Оси (как в Figma «🟡 Spinner»):** Size S · M · L.
+**Оси кода (в Figma — Progress circle Mode=Indeterminate):** Size S · M · L.
 
 **Когда какой:** размер — по соседней иконке или тексту: S `icon-size-sm`, M `icon-size-control` (как иконка в контроле), L `icon-size-lg`. В кнопке — свойство Loading у Button, ширина кнопки не меняется.
 

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "code-input",
  "name": "Code input",
- "version": "bb74330c4f83",
+ "version": "f2aa2f1617f8",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -338,7 +338,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/CodeInput",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -418,6 +420,7 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/when-figma.json"
+  "docs/when-figma.json",
+  "claude-ds/status.json"
  ]
 }

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "input-amount",
  "name": "Input amount",
- "version": "9999ae44a6f5",
+ "version": "7a562d2e7408",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -547,7 +547,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/InputAmount",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -649,6 +651,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
+  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

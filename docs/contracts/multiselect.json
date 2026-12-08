@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "multiselect",
  "name": "Multiselect",
- "version": "772173d79549",
+ "version": "b6e09bafa2f3",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -345,7 +345,9 @@
    "status": "absent"
   },
   "claudeDs": {
-   "status": "absent"
+   "status": "beta",
+   "folder": "claude-ds/components/Multiselect",
+   "readme": true
   },
   "dspVue": {
    "status": "unknown",
@@ -433,6 +435,7 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
+  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

@@ -53,6 +53,14 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 08.12 — GOAL-6 E9: Claude DS (тот же артефакт, версия 148+)
+- **Claude DS синхронизирован 08.12** (версия 148 — файлы, затем index с ассетами): бандл / типы / bundle.css = репо (E-455 закрыт), Status summary / Top bar README и превью; карточка Alert удалена (E-416 закрыт); проза README — surface-level-*, табличные цифры (E-458).
+- Реестр: `claude-ds/registry.json` + `scripts/cds-registry.mjs` (`--write` — README карточек-спецификаций из контрактов, `--check` — в `contracts:check`): 87 наборов beta = 60 карточек + 11 спецификаций (Accordion, Address, Code input, Dropdown panel, Input amount, Multiselect, Radio card, Selection group, Step, Step progress, Scrollbar) + 12 в чужой карточке + 4 платформенных исключения (E-456, L-112).
+- Слияния: Counter = Badge Content=Number, Spinner = Progress circle Indeterminate, Legend swatch = Marker, Coin / Coin stack = Avatar / Avatar group Type=Coin — в README карточек и системы (E-457).
+- Разделы из репо (`scripts/claude-ds-sections.mjs`): layouts, constructions, patterns, motion, platforms, brands-themes, icons, transfer-spec (`claude-ds/sections/transfer-spec.md`: шаблон + пример дашборда Mining US). Ассеты: Icons 167, Navigation 12, Coins 29, Logos 5.
+- Режимы в README: Concept (beta, спецификации без кода, draft по просьбе; эксперименты — тег «Эксперимент» + строка в спецификации переноса) и Production-ready (Web — 62 набора с React и Vue `implemented` + 5 слитых; DSP Vue 0, Flutter 0 — нет данных).
+- Открыто: Icon в коде 67 / 167 (E-463); иллюстраций в репо нет; превью у 11 спецификаций нет (кода нет); манифест DSP / Flutter.
+
 ## 08.12 — GOAL-6 итерация 2: код после Figma (L-092)
 - Top bar (E-452 / NM-22): под `emcd-fit` высота `size/top-bar/height` (Mobile web 52 · iOS / Android 64 · Web 48 по `data-platform`) и поля `space/4`; без класса — прежние 56.
 - Status summary Column (E-453 / NM-23): под `emcd-fit` плитки HUG, рядом тянется Chart card; превью Claude DS без фиксированной высоты 384. Контракт: «Все воркеры» в Row и Column (E-454).
