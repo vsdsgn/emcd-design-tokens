@@ -1598,6 +1598,11 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-promo__text { display: flex; flex-direction: column; gap: var(--tgap); min-width: 0; max-width: 100%; }
 /* Media — фон под текстом (как слой media в Figma): колонку не сужает; текст — ширины контракта (124 · 230 · 340), в узкой карточке — по колонке, описание не режется сверх 3 строк */
 .emcd-promo--media .emcd-promo__text { width: var(--text-w); max-width: 100%; }
+/* 08.12 (E-471, NM-25): текст не заходит под картинку = Figma (side / media reserve): колонка до левого края картинки (видимая часть картинки — 0.92 × media,
+   зазор space/8), крестик — в конце ряда, над зоной картинки. Сейчас — под .emcd-fit; без него картинка остаётся фоном под текстом ширины --text-w. */
+:where(.emcd-fit) .emcd-promo--media .emcd-promo__text { width: auto; }
+:where(.emcd-fit) .emcd-promo--media .emcd-promo__column { max-width: calc(100% - var(--media) * 0.92 - var(--space-8, 8px) + var(--pad)); }
+:where(.emcd-fit) .emcd-promo--media .emcd-promo__close { margin-inline-start: auto; }
 .emcd-promo__title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4, 4px) var(--space-8, 8px); min-width: 0; }
 .emcd-promo__title { margin: 0; min-width: 0; font: 500 var(--tfs)/var(--tlh) var(--tff); color: var(--text-primary); overflow-wrap: anywhere;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

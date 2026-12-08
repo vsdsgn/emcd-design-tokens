@@ -1,8 +1,11 @@
 {
   "_comment": "Известные расхождения для scripts/chain-check.mjs (E4). accepted — { match: начало строки ошибки, reason, until: ГГГГ-ММ-ДД, e: E-NNN }; строка без расхождения или с прошедшим сроком валит проверку.",
   "accepted": [
-    { "match": "SYNTAX B:radius/2xs:", "e": "E-414", "until": "2026-12-15", "reason": "code syntax в Figma без префикса brand (WEB var(--radius-2xs), iOS radius2xs); исправить в Foundations: WEB var(--brand-radius-2xs), iOS / ANDROID brandRadius2xs — следующий писатель Figma, затем Publish" },
-    { "match": "SYNTAX B:radius/control-xs:", "e": "E-414", "until": "2026-12-15", "reason": "то же: WEB var(--brand-radius-control-xs), iOS / ANDROID brandRadiusControlXs" },
+    { "match": "DEPREF avatar:", "e": "E-474", "until": "2026-12-15", "reason": "шкала размеров называет Select compact (deprecated) местом XS 20 — заменить на Button S / строки таблиц" },
+    { "match": "DEPREF table-cell:", "e": "E-474", "until": "2026-12-15", "reason": "ячейка суммы — «Amount» (deprecated): сумма — текст по patterns §0.4" },
+    { "match": "DEPREF table-row:", "e": "E-474", "until": "2026-12-15", "reason": "cell · Сумма — «Amount» (deprecated): текст по §0.4, сверить nested манифеста" },
+    { "match": "DEPREF top-bar:", "e": "E-474", "until": "2026-12-15", "reason": "App · Root — Select compact аккаунта и монеты (deprecated): в Figma — Button Secondary M, переписать по nested манифеста" },
+    { "match": "DEPREF transaction:", "e": "E-474", "until": "2026-12-15", "reason": "Trailing — «Amount» (deprecated): по §0.4 сумма — текст; сверить с Figma" },
     { "match": "BUILD SC:surface/", "e": "E-415", "until": "2026-12-31", "reason": "Surface context (L0–L3) — контекстная переменная: во Flutter уровень задаёт вложенность (InheritedWidget), значения — ключи surfaceLevel0…3 в build/json; плоский JSON её не несёт. Решение координатора 08.12 — осознанное платформенное различие; пересмотреть, когда появится Flutter-манифест (E10)" }
   ]
 }

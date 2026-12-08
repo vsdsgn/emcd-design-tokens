@@ -75,7 +75,7 @@
 - `icon`: высота `icon/size/md`, `icon/size/sm`, `icon/size/xs`; ширина `icon/size/md`, `icon/size/sm`, `icon/size/xs`.
 - `status dot`: высота `size/dot/sm`; ширина `size/dot/sm`.
 - `label`: заливка / цвет `text/disabled`, `text/primary`, `text/secondary`; типографика `font-weight/medium`, `font/family/display`, `font/family/text`, `type/heading/md`, `type/label/lg`, `type/label/md`.
-- `counter`: заливка / цвет `status/neutral/subtle`; maxw `size/counter/max`; minh `size/counter-height/md`, `size/counter-height/sm`; мин. ширина `size/counter-height/md`, `size/counter-height/sm`; отступы `space/2xs`, `space/6`; радиус `radius/full`; обводка `border/subtle`; толщина обводки `border/width/default`.
+- `counter`: заливка / цвет `status/neutral/subtle`; maxw `size/counter/max`; minh `size/counter-height/md`, `size/counter-height/sm`; мин. ширина `size/counter-height/md`, `size/counter-height/sm`; отступы `space/4`, `space/6`; радиус `radius/full`; обводка `border/subtle`; толщина обводки `border/width/default`.
 - `indicator`: заливка / цвет `border/accent`, `border/default`, `border/strong`, `control/border/disabled`; высота `size/tab-indicator/lg`, `size/tab-indicator/sm`; радиус `radius/full`, `radius/none`.
 - `skeleton`: заливка / цвет `skeleton/base`; радиус `radius/chip`, `radius/control-xs`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: радиус `radius/focus-ring-inner`; обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin`.

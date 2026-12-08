@@ -14,10 +14,7 @@
   },
   "codeSyntax": {
     "primitivesNative": "empty",
-    "exceptions": {
-      "B:radius/2xs": { "WEB": "var(--radius-2xs)", "iOS": "radius2xs", "ANDROID": "radius2xs" },
-      "B:radius/control-xs": { "WEB": "var(--radius-control-xs)", "iOS": "radiusControlXs", "ANDROID": "radiusControlXs" }
-    }
+    "exceptions": {}
   },
   "deprecated": [
     "B:accent/focus-on-light", "B:accent/focus-on-dark", "B:accent/focus-ring-on-light", "B:accent/focus-ring-on-dark",

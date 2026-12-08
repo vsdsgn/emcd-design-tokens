@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-plot",
  "name": "Chart plot",
- "version": "f7dc07566f31",
+ "version": "dc0c6a435ca8",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -320,7 +320,6 @@
     "maxw:size/tooltip/max",
     "minw:size/chart-tooltip/min",
     "p:space/12",
-    "p:space/sm",
     "r:radius/sm",
     "s:border/default",
     "sw:border/width/default"
@@ -433,7 +432,6 @@
    "skeleton/base",
    "space/12",
    "space/4",
-   "space/sm",
    "surface/current",
    "text/tertiary",
    "type/body/md/line-height",

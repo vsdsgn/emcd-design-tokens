@@ -127,6 +127,27 @@ const cssOfToken = new Map([...allTokens].map((t) => [`--${kebabPath(t)}`, t]));
 for (const [cssVar, t] of cssOfToken) if (!buildCss.has(cssVar)) err('BUILD', `${t}: в build/css нет ${cssVar} — npm run build`);
 for (const [cssVar, files] of buildCss) if (!cssOfToken.has(cssVar) && !BUILD_ONLY[cssVar]) err('BUILD', `${cssVar} (${[...files][0]}): в build/css есть, токена / переменной Figma нет`);
 for (const k of Object.keys(BUILD_ONLY)) if (!buildCss.has(k)) err('BUILD', `BUILD_ONLY ${k}: в build/css больше нет — убрать из scripts/chain-check.mjs`);
+// По режиму (E-465): объединение файлов прячет переменную, пропавшую в одном режиме (тема dark, бренд). См. docs/LESSONS.md#l-113
+// tokens/<коллекция>/<режим>.json ↔ build/css/<коллекция>-<режим>.css — те же переменные; сводные файлы (primitives.css,
+// surface-context.css, viewport.css) — каждая переменная коллекции определена столько раз, сколько режимов.
+const cssDefCount = (f) => { const m = new Map(); for (const x of rd(`build/css/${f}`).matchAll(/(?<![\w-])(--[\w-]+)\s*:/g)) m.set(x[1], (m.get(x[1]) || 0) + 1); return m; };
+const AGG = { primitives: ['primitives.css', 'once'], surface: ['surface-context.css', 'modes'], viewport: ['viewport.css', 'modes'] };
+const byDir = new Map(); // коллекция → [[режим, Set(путь)]]
+for (const [f, leaves] of tokenLeaves) { const [d, m] = f.split('/'); if (!byDir.has(d)) byDir.set(d, []); byDir.get(d).push([m.replace(/\.json$/, ''), leaves]); }
+for (const [d, modes] of byDir) {
+  for (const [m, leaves] of modes) {
+    const f = `${d}-${m}.css`;
+    if (!ex(`build/css/${f}`)) { if (!AGG[d]) err('BUILD', `tokens/${d}/${m}.json: файла build/css/${f} нет — npm run build`); continue; }
+    const have = cssDefCount(f);
+    for (const t of leaves) if (!have.has(`--${kebabPath(t)}`)) err('BUILD', `${d}/${m}: в build/css/${f} нет --${kebabPath(t)} (в tokens/${d}/${m}.json есть) — npm run build`);
+    const want = new Set([...leaves].map((t) => `--${kebabPath(t)}`));
+    for (const v of have.keys()) if (!want.has(v) && !BUILD_ONLY[v]) err('BUILD', `${d}/${m}: в build/css/${f} лишняя ${v} (в tokens/${d}/${m}.json нет)`);
+  }
+  if (!AGG[d] || !ex(`build/css/${AGG[d][0]}`)) continue;
+  const [f, kind] = AGG[d]; const have = cssDefCount(f);
+  const need = new Map(); for (const [, leaves] of modes) for (const t of leaves) need.set(`--${kebabPath(t)}`, (need.get(`--${kebabPath(t)}`) || 0) + 1);
+  for (const [v, n] of need) { const want = kind === 'once' ? 1 : n; const got = have.get(v) || 0; if (got < want) err('BUILD', `${d}: в build/css/${f} ${v} определена ${got} раз из ${want} (режимов ${modes.length}) — npm run build`); }
+}
 const jsonFiles = ls('build/json').filter((f) => f.endsWith('.json') && f !== 'perf-tiers.json');
 if (!jsonFiles.length) err('MISSING', 'build/json: Flutter JSON нет — npm run build');
 const nativeVars = vars.filter((v) => v.coll !== 'PC' && v.coll !== 'PS');
@@ -292,6 +313,7 @@ const contractOfPascal = new Map([...contracts.values()].map((c) => [pascal(c.na
 for (const [n, st] of Object.entries(status)) {
   if (ARCHIVED[n]) { if (st !== 'deprecated') err('CDS', `${n}: набор в архиве Figma — в status.json только deprecated`); continue; }
   const c = contractOfPascal.get(n) || contractOfPascal.get(MERGED[n]);
+  if (!c && NO_SET[n]) { if (!['beta', 'stable'].includes(st)) err('CDS', `${n}: карточка без набора Figma (${NO_SET[n]}) — статус beta / stable, иначе агент не берёт её в концепт (E-469)`); continue; }
   if (!c) { err('CDS', `${n}: в claude-ds/status.json есть, контракта нет`); continue; }
   const want = c.identity.status === 'template' ? 'draft' : c.identity.status;
   if (st !== want) err('CDS', `${n}: status.json «${st}» ≠ контракт ${c.id} «${c.identity.status}»${MERGED[n] ? ` (слит с ${MERGED[n]})` : ''}`);
@@ -331,6 +353,25 @@ for (const s of [...sets, ...(manifest.bases || []).flatMap((p) => p.sets.map((x
   const dep = new Set();
   for (const list of Object.values(s.tokens || {})) for (const t of list) { const name = t.slice(t.indexOf(':') + 1); if (deprecatedName.has(name)) dep.add(name); }
   if (dep.size) report.deprecated.push(`Figma ${s.name}: привязаны deprecated ${[...dep].join(', ')}`);
+}
+
+// ── 9a. DEPREF: живой контракт называет deprecated-набор своей частью (E-468: Input amount «Select compact»). См. docs/LESSONS.md#l-113
+// Смотрим анатомию, назначение, состояния, события, контент, поведение, a11y; упоминание как история (deprecated, снят, было, вместо, E-NNN) — не правило;
+// имя собственного свойства контракта (Menu Search=On, Account widget Amount) — не набор.
+{
+  const depSets = [...contracts.values()].filter((c) => c.identity?.status === 'deprecated').map((c) => c.name);
+  const leaves = (o, out = []) => { if (typeof o === 'string') out.push(o); else if (o && typeof o === 'object') for (const v of Object.values(o)) leaves(v, out); return out; };
+  const HIST = /deprecated|снят|был|бывш|вместо|E-\d+|Archive|не (?:брать|использ)/i;
+  for (const c of new Set(contracts.values())) {
+    if (!c.identity || c.identity.status === 'deprecated') continue;
+    const own = new Set(leaves(c.properties || []).filter((s) => s.length < 40));
+    const hits = new Set();
+    for (const s of leaves([c.anatomy, c.intent, c.states, c.events, c.content, c.behavior, c.a11y])) for (const d of depSets) {
+      if (own.has(d)) continue;
+      for (let i = s.indexOf(d); i >= 0; i = s.indexOf(d, i + 1)) { if (!HIST.test(s.slice(Math.max(0, i - 80), i + d.length + 60))) hits.add(d); }
+    }
+    for (const d of hits) err('DEPREF', `${c.id}: контракт называет deprecated «${d}» частью набора (анатомия / поведение) — заменить по Figma (nested манифеста)`);
+  }
 }
 
 // ── 10. DOCREF: упоминания токенов в документации и агентном слое

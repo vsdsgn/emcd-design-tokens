@@ -1,7 +1,7 @@
 <!-- generated: scripts/cds-registry.mjs из контракта; руками не править -->
 # Input amount
 
-Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (Select compact). Ошибка — рамка `control/border/error` и сообщение снизу.
+Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (вложенный `Button` Secondary M: монета слева, chevron-down справа → `Menu`; 08.12, E-468 — было Select compact, deprecated). Ошибка — рамка `control/border/error` и сообщение снизу.
 
 **Статус: —**
 
@@ -17,7 +17,7 @@
 **Анатомия:**
 - Корень: подложка `control/surface/default`, рамка `control/border/*`, `radius/control`, отступы `space/20`, зазор `space/16`; min-width `size/field/min` (160).
 - `header` (`space/12`): `label` (`label text` + иконка info, Info icon) и `balance` (`balance value` + `max` — вложенный Button Type=Link Size=S «Макс»; Show balance — оба вместе).
-- `input row`: `amount` (`value` — `type/heading/lg`, `font/family/display`; под ним `description` — `type/label/sm`) и `currency` — Select compact (Show currency).
+- `input row`: `amount` (`value` — `type/heading/lg`, `font/family/display`; под ним `description` — `type/label/sm`) и `currency` — вложенный `Button` Type=Secondary Size=M: Icon left — монета (`Coin`), Label — тикер, Icon right — chevron-down; открывает `Menu` монет (Compact — `Sheet`) (Show currency; по Figma 106:1358, 08.12, E-468).
 - `message` — текст ошибки (`text/danger`), виден в State=Error.
 - Служебные слои: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`.
 
@@ -25,7 +25,7 @@
 - Default — рамка `control/border/default`, сумма цветом плейсхолдера; Filled — та же рамка, сумма основным цветом.
 - Focus — рамка `control/border/focus`.
 - Error — рамка `control/border/error` толщиной `border/width/default`, как у семьи полей (было 2 px, исправлено 15.11); описание красным (`text/danger`), снизу сообщение; поле выше на строку.
-- Disabled — заливка `control/surface/disabled`, рамка `control/border/disabled`; подпись, баланс, «Макс», сумма и описание — `text/disabled`, иконка info — `icon/disabled`, Select compact — в Disabled.
+- Disabled — заливка `control/surface/disabled`, рамка `control/border/disabled`; подпись, баланс, «Макс», сумма и описание — `text/disabled`, иконка info — `icon/disabled`, кнопка монеты `currency` — Button State=Disabled.
 - Hover — слой `state/layer` × `state/hover` поверх поля.
 - Skeleton — плашка `skeleton/base` вместо поля.
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).

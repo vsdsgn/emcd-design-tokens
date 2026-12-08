@@ -1103,7 +1103,7 @@ export const DATA = [
   },
   {
     name: 'Input amount',
-    what: 'Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (Select compact). Ошибка — рамка `control/border/error` и сообщение снизу.',
+    what: 'Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (вложенный `Button` Secondary M: монета слева, chevron-down справа → `Menu`; 08.12, E-468 — было Select compact, deprecated). Ошибка — рамка `control/border/error` и сообщение снизу.',
     use: 'суммы вывода и перевода с монетой и «Макс».',
     dont: 'обычное число — Input.',
     rule: [
@@ -1114,7 +1114,7 @@ export const DATA = [
     anatomy: [
       'Корень: подложка `control/surface/default`, рамка `control/border/*`, `radius/control`, отступы `space/20`, зазор `space/16`; min-width `size/field/min` (160).',
       '`header` (`space/12`): `label` (`label text` + иконка info, Info icon) и `balance` (`balance value` + `max` — вложенный Button Type=Link Size=S «Макс»; Show balance — оба вместе).',
-      '`input row`: `amount` (`value` — `type/heading/lg`, `font/family/display`; под ним `description` — `type/label/sm`) и `currency` — Select compact (Show currency).',
+      '`input row`: `amount` (`value` — `type/heading/lg`, `font/family/display`; под ним `description` — `type/label/sm`) и `currency` — вложенный `Button` Type=Secondary Size=M: Icon left — монета (`Coin`), Label — тикер, Icon right — chevron-down; открывает `Menu` монет (Compact — `Sheet`) (Show currency; по Figma 106:1358, 08.12, E-468).',
       '`message` — текст ошибки (`text/danger`), виден в State=Error.',
       'Служебные слои: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`.',
     ],
@@ -1123,7 +1123,7 @@ export const DATA = [
       'Default — рамка `control/border/default`, сумма цветом плейсхолдера; Filled — та же рамка, сумма основным цветом.',
       'Focus — рамка `control/border/focus`.',
       'Error — рамка `control/border/error` толщиной `border/width/default`, как у семьи полей (было 2 px, исправлено 15.11); описание красным (`text/danger`), снизу сообщение; поле выше на строку.',
-      'Disabled — заливка `control/surface/disabled`, рамка `control/border/disabled`; подпись, баланс, «Макс», сумма и описание — `text/disabled`, иконка info — `icon/disabled`, Select compact — в Disabled.',
+      'Disabled — заливка `control/surface/disabled`, рамка `control/border/disabled`; подпись, баланс, «Макс», сумма и описание — `text/disabled`, иконка info — `icon/disabled`, кнопка монеты `currency` — Button State=Disabled.',
       'Hover — слой `state/layer` × `state/hover` поверх поля.',
       'Skeleton — плашка `skeleton/base` вместо поля.',
       FOCUS,
@@ -1133,12 +1133,12 @@ export const DATA = [
       'Label — что делает сумма («Пополняю»); Value — число с разделителем тысяч пробелом; Description — лимит («От 1000 USDT»); Balance — доступная сумма; Message — причина ошибки («Недостаточно средств на балансе»).',
       'Длинный текст: подпись — одна строка ≤ 180, многоточие; Balance — одна строка до 160 с многоточием, «Макс» не сжимается; Value и Description — одна строка с многоточием (15.11).',
       'Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись ≤ 180 и Balance ≤ 160 в одну строку, «…». RTL: цифры суммы и тикер не зеркалятся.',
-      'Текст 200 %: сумма, описание и Select compact помещаются; подпись усекается; Message в Error — до 2 строк (`maxLines` 2), дальше «…» (03.12).',
+      'Текст 200 %: сумма, описание и кнопка монеты помещаются; подпись усекается; Message в Error — до 2 строк (`maxLines` 2), дальше «…» (03.12).',
     ],
     events: [
       '`input` / `change` — ввод суммы; `focus` / `blur`.',
       '`click` по «Макс» — подставляет доступную сумму с учётом комиссии.',
-      'Выбор монеты — события вложенного Select compact.',
+      'Выбор монеты — `click` вложенной кнопки `currency` открывает `Menu` монет (Compact — `Sheet`); `change` — выбрана монета.',
     ],
     behavior: [MOTION, 'Проверка суммы — State=Error: рамка, красное описание, сообщение снизу.', 'Хаптик: `haptic/error` при ошибке суммы.', ZONES],
     a11y: [
@@ -1817,7 +1817,7 @@ export const DATA = [
     never: 'больше одной промо-карточки на экран; два действия; картинка, несущая смысл без текста; возврат закрытой карточки в той же сессии.',
     anatomy: [
       'Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `surface/padding/md`, M / L `surface/padding/lg` (по платформе: Web 16 / 24, Mobile 12 / 16; 07.12, E-169 — было «space/16 · 24 · 24 / 32»); высота — по содержимому: без картинки HUG без min-height (решение 2.0, 07.12, E-022; legacy DS Web `Sidebar banner` — фиксированный 216 × 120 всегда с картинкой, E-169); с Show media — по картинке через `media reserve`: S 120 (= legacy 120) · M 178 · L 204 (было до 07.12: min-height 120 / 178 / 204 у всех — без картинки пустой низ).',
-      '`body` — ряд `column` + `close`; `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12); при Show media = On справа от колонки — `media reserve` (S 26 · M 25 · L 125 + зазор `space/8`; виден только с Show media), в карточке по умолчанию текст прежний S 124 · M 230 · L 340 (было 19.11: `text` фиксированной ширины всегда — без картинки справа пусто, E-096).',
+      '`body` — ряд `column` + `side`, `close` — абсолютно в правом верхнем углу `body` (08.12, E-471); `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12). `side` (зазор `space/8` от колонки) — по большему из двух: место крестика `close space` (ширина `control/height/sm` 32) или, при Show media = On, `media reserve` до левого края картинки (S 84 · M 99 · L 221 = отступ + ширина `body` − x картинки): текст никогда не заходит под картинку и под крестик. Колонка текста: без картинки S 158 · M 263 · L 473, с картинкой S 106 · M 196 · L 284 (было 08.12: резерв S 26 · M 96 · L 125 после колонки и крестика — двухстрочный заголовок S и L заходил под картинку, E-471; 19.11: `text` фиксированной ширины всегда, E-096).',
       '`text` — `title row` (`title` + `badge`, зазор `space/8`; заголовок — до 2 строк по ширине `text` (S — до 3), дальше «…»; бейдж — следующим рядом) и `description` (`text/secondary`), зазор S `space/4`, M / L `space/8`; S — `type/label/sm` (12); M / L — заголовок `type/heading/md` (20, Medium), описание `type/body/md` (14).',
       '`action` — вложенный Button S (`control/height/sm`).',
       '`media` — абсолютный слой под содержимым: `glow` (эллипс: Accent — `action/primary/default`, Neutral — `surface/level-3`; размытие слоя 80 / 160) и `image` (плейсхолдер `surface/level-2`, в макете — заливка картинкой) — S 104 · M 172 · L 272.',
@@ -3659,7 +3659,7 @@ export const DATA = [
       'Inner: Title — текст; Show action — по умолчанию Off. App · Root: текстовых свойств нет — подписи во вложенных Select compact.',
     ],
     content: [
-      'Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.',
+      'Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12; 08.12, E-472: в Figma у `amount` и `label` HUG без многоточия, ширина растёт с суммой; многоточие — только у экземпляра `account`, `label` FILL): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.',
       'Баланс не переносится, цифры табличные (`tabular-nums`); копейки — отдельным текстом Cents.',
       RTL + ' «Назад» (`chevron-left`) отражается.',
     ],

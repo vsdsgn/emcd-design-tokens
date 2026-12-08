@@ -63,7 +63,7 @@
 - Inner: Title — текст; Show action — по умолчанию Off. App · Root: текстовых свойств нет — подписи во вложенных Select compact.
 
 ## 6. Content / slots
-- Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.
+- Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12; 08.12, E-472: в Figma у `amount` и `label` HUG без многоточия, ширина растёт с суммой; многоточие — только у экземпляра `account`, `label` FILL): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.
 - Баланс не переносится, цифры табличные (`tabular-nums`); копейки — отдельным текстом Cents.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. «Назад» (`chevron-left`) отражается.
 
@@ -102,7 +102,7 @@
 ## 12. Figma projection
 - Набор `Top bar`, вариантов 4 из 4; оси: Platform, Level.
 - Борда: «Top bar — борда · шаблон v3», разделов 11.
-- Описание: 2229 знаков, разделы: Status: Level: Под ней — Platform: Правила: Поиск: Level (20. Когда использовать: Когда нет: A11y: Beta (21. Mobile web:
+- Описание: 2353 знаков, разделы: Status: Level: Под ней — Platform: Правила: Поиск: Level (20. Когда использовать: Когда нет: A11y: Beta (21. Mobile web:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`TopBar`), Vue `packages/vue/src/DsTopBar.vue`, CSS `claude-ds/components/TopBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

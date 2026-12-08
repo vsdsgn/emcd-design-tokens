@@ -27,7 +27,7 @@
 
 ## 3. Anatomy
 - Корень (17.11, по баннерам Web App): заливка `surface/level-1`, обводка `border/width/default` — Neutral `border/subtle`, Accent — линейный градиент `border/accent` → `border/subtle`; радиус S `radius/container`, M / L `radius/surface`; обрезка по краю; отступы S `surface/padding/md`, M / L `surface/padding/lg` (по платформе: Web 16 / 24, Mobile 12 / 16; 07.12, E-169 — было «space/16 · 24 · 24 / 32»); высота — по содержимому: без картинки HUG без min-height (решение 2.0, 07.12, E-022; legacy DS Web `Sidebar banner` — фиксированный 216 × 120 всегда с картинкой, E-169); с Show media — по картинке через `media reserve`: S 120 (= legacy 120) · M 178 · L 204 (было до 07.12: min-height 120 / 178 / 204 у всех — без картинки пустой низ).
-- `body` — ряд `column` + `close`; `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12); при Show media = On справа от колонки — `media reserve` (S 26 · M 25 · L 125 + зазор `space/8`; виден только с Show media), в карточке по умолчанию текст прежний S 124 · M 230 · L 340 (было 19.11: `text` фиксированной ширины всегда — без картинки справа пусто, E-096).
+- `body` — ряд `column` + `side`, `close` — абсолютно в правом верхнем углу `body` (08.12, E-471); `column` — `text` и `action` (зазор S `space/8`, M `space/16`, L `space/24`); `text` — на всю ширину колонки (FILL, 06.12). `side` (зазор `space/8` от колонки) — по большему из двух: место крестика `close space` (ширина `control/height/sm` 32) или, при Show media = On, `media reserve` до левого края картинки (S 84 · M 99 · L 221 = отступ + ширина `body` − x картинки): текст никогда не заходит под картинку и под крестик. Колонка текста: без картинки S 158 · M 263 · L 473, с картинкой S 106 · M 196 · L 284 (было 08.12: резерв S 26 · M 96 · L 125 после колонки и крестика — двухстрочный заголовок S и L заходил под картинку, E-471; 19.11: `text` фиксированной ширины всегда, E-096).
 - `text` — `title row` (`title` + `badge`, зазор `space/8`; заголовок — до 2 строк по ширине `text` (S — до 3), дальше «…»; бейдж — следующим рядом) и `description` (`text/secondary`), зазор S `space/4`, M / L `space/8`; S — `type/label/sm` (12); M / L — заголовок `type/heading/md` (20, Medium), описание `type/body/md` (14).
 - `action` — вложенный Button S (`control/height/sm`).
 - `media` — абсолютный слой под содержимым: `glow` (эллипс: Accent — `action/primary/default`, Neutral — `surface/level-3`; размытие слоя 80 / 160) и `image` (плейсхолдер `surface/level-2`, в макете — заливка картинкой) — S 104 · M 172 · L 272.
@@ -95,6 +95,7 @@
 - `badge`: заливка / цвет `accent/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
 - `description`: заливка / цвет `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/body/md`, `type/label/sm`.
 - `action`: заливка / цвет `action/primary/default`, `action/secondary/default`; интервал `space/4`; высота `control/height/sm`; мин. ширина `size/button/min`; отступы `space/6`; радиус `radius/sm`, `radius/xs`.
+- `close space`: ширина `control/height/sm`.
 - `close`: интервал `space/6`; высота `control/height/sm`; радиус `radius/sm`; ширина `control/height/sm`.
 - Значений без переменной: 12 (напр. `(root):w=222`, `(root):w=335`, `(root):w=545`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
@@ -105,7 +106,7 @@
 ## 12. Figma projection
 - Набор `Promo card`, вариантов 12 из 12; оси: Size, Tone, Align.
 - Борда: «Promo card — борда · шаблон v3», разделов 12.
-- Описание: 1508 знаков, разделы: Status: Level: Промо-карточка: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Действие —
+- Описание: 1726 знаков, разделы: Status: Level: Промо-карточка: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Действие —
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`PromoCard`), Vue `packages/vue/src/DsPromoCard.vue`, CSS `claude-ds/components/PromoCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

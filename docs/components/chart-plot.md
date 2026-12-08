@@ -84,7 +84,7 @@
 - `segment 2`: заливка / цвет `data/2`; радиус `radius/2xs`.
 - `segment 3`: заливка / цвет `data/3`; радиус `radius/2xs`.
 - `segment 4`: заливка / цвет `data/4`; радиус `radius/2xs`.
-- `Chart tooltip`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/12`; maxw `size/tooltip/max`; мин. ширина `size/chart-tooltip/min`; отступы `space/12`, `space/sm`; радиус `radius/sm`; обводка `border/default`; толщина обводки `border/width/default`.
+- `Chart tooltip`: эффект `material/thick/blur`, `shadow/ambient`, `shadow/key`; заливка / цвет `material/thick/fill`; интервал `space/12`; maxw `size/tooltip/max`; мин. ширина `size/chart-tooltip/min`; отступы `space/12`; радиус `radius/sm`; обводка `border/default`; толщина обводки `border/width/default`.
 - `halo`: заливка / цвет `border/accent`; высота `chart/halo`; прозрачность `chart/opacity/halo`; ширина `chart/halo`.
 - `point`: заливка / цвет `border/accent`; высота `size/dot/md`; обводка `surface/current`; толщина обводки `border/width/focus`; ширина `size/dot/md`.
 - `Нет данных за период`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.

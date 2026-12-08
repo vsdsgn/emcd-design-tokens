@@ -2894,7 +2894,6 @@
        "maxw:size/tooltip/max",
        "minw:size/chart-tooltip/min",
        "p:space/12",
-       "p:space/sm",
        "r:radius/sm",
        "s:border/default",
        "sw:border/width/default"
@@ -7421,7 +7420,7 @@
        "maxw:size/counter/max",
        "minh:size/counter-height/sm",
        "minw:size/counter-height/sm",
-       "p:space/2xs",
+       "p:space/4",
        "r:radius/full"
       ],
       "focus ring": [
@@ -9081,7 +9080,7 @@
      "id": "1662:1174",
      "type": "SET",
      "status": "beta",
-     "descLen": 1508,
+     "descLen": 1726,
      "descHeads": [
       "Status:",
       "Level:",
@@ -9250,6 +9249,9 @@
        "p:space/6",
        "r:radius/sm",
        "r:radius/xs"
+      ],
+      "close space": [
+       "w:control/height/sm"
       ],
       "close": [
        "gap:space/6",
@@ -11961,7 +11963,7 @@
        "gap:space/4",
        "h:size/badge-height/sm",
        "maxw:size/badge/max",
-       "p:space/xs",
+       "p:space/8",
        "r:radius/control-xs"
       ],
       "delta caption": [
@@ -13440,7 +13442,7 @@
        "minh:size/counter-height/sm",
        "minw:size/counter-height/md",
        "minw:size/counter-height/sm",
-       "p:space/2xs",
+       "p:space/4",
        "p:space/6",
        "r:radius/full",
        "s:border/subtle",
@@ -14255,23 +14257,23 @@
       "cell · Дата": [
        "gap:space/8",
        "minw:size/table-cell/min",
-       "p:space/sm"
+       "p:space/12"
       ],
       "cell · Монета": [
-       "gap:space/sm",
-       "gap:space/xs",
+       "gap:space/12",
+       "gap:space/8",
        "minw:size/table-cell/min",
-       "p:space/sm"
+       "p:space/12"
       ],
       "cell · Сумма": [
-       "gap:space/2xs",
+       "gap:space/4",
        "minw:size/table-cell/min",
-       "p:space/sm"
+       "p:space/12"
       ],
       "cell · Адрес": [
        "gap:space/8",
        "minw:size/table-cell/min",
-       "p:space/sm"
+       "p:space/12"
       ],
       "cell · Статус": [
        "gap:space/8",
@@ -14281,7 +14283,7 @@
       "cell · ⋯": [
        "gap:space/8",
        "minw:size/table-cell/min",
-       "p:space/xs"
+       "p:space/8"
       ],
       "focus ring": [
        "s:border/focus-ring",
@@ -15378,7 +15380,7 @@
      "id": "2312:35",
      "type": "SET",
      "status": "beta",
-     "descLen": 2229,
+     "descLen": 2353,
      "descHeads": [
       "Status:",
       "Level:",
@@ -15527,7 +15529,7 @@
      "id": "2653:64852",
      "type": "SET",
      "status": null,
-     "descLen": 413,
+     "descLen": 657,
      "descHeads": [
       "Служебный:",
       "State:",

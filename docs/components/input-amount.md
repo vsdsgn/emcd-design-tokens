@@ -8,7 +8,7 @@
 - Figma: Components, страница «Input amount» (`353:1785`), набор `106:1358`. Платформы: Web, Mobile web, iOS, Android.
 
 ## 2. Intent
-- Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (Select compact). Ошибка — рамка `control/border/error` и сообщение снизу.
+- Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (вложенный `Button` Secondary M: монета слева, chevron-down справа → `Menu`; 08.12, E-468 — было Select compact, deprecated). Ошибка — рамка `control/border/error` и сообщение снизу.
 - Когда использовать: суммы вывода и перевода с монетой и «Макс».
 - Когда нет: обычное число — Input.
 - Правило выбора варианта:
@@ -19,7 +19,7 @@
 ## 3. Anatomy
 - Корень: подложка `control/surface/default`, рамка `control/border/*`, `radius/control`, отступы `space/20`, зазор `space/16`; min-width `size/field/min` (160).
 - `header` (`space/12`): `label` (`label text` + иконка info, Info icon) и `balance` (`balance value` + `max` — вложенный Button Type=Link Size=S «Макс»; Show balance — оба вместе).
-- `input row`: `amount` (`value` — `type/heading/lg`, `font/family/display`; под ним `description` — `type/label/sm`) и `currency` — Select compact (Show currency).
+- `input row`: `amount` (`value` — `type/heading/lg`, `font/family/display`; под ним `description` — `type/label/sm`) и `currency` — вложенный `Button` Type=Secondary Size=M: Icon left — монета (`Coin`), Label — тикер, Icon right — chevron-down; открывает `Menu` монет (Compact — `Sheet`) (Show currency; по Figma 106:1358, 08.12, E-468).
 - `message` — текст ошибки (`text/danger`), виден в State=Error.
 - Служебные слои: `state layer`, `focus ring`, `hit area · web` / `hit area · app`, `safe area · outer`.
 - Вложено: иконки ×7, `Button` ×14, `_Hit area` ×14, `_Safe margin` ×7.
@@ -30,7 +30,7 @@
 - Default — рамка `control/border/default`, сумма цветом плейсхолдера; Filled — та же рамка, сумма основным цветом.
 - Focus — рамка `control/border/focus`.
 - Error — рамка `control/border/error` толщиной `border/width/default`, как у семьи полей (было 2 px, исправлено 15.11); описание красным (`text/danger`), снизу сообщение; поле выше на строку.
-- Disabled — заливка `control/surface/disabled`, рамка `control/border/disabled`; подпись, баланс, «Макс», сумма и описание — `text/disabled`, иконка info — `icon/disabled`, Select compact — в Disabled.
+- Disabled — заливка `control/surface/disabled`, рамка `control/border/disabled`; подпись, баланс, «Макс», сумма и описание — `text/disabled`, иконка info — `icon/disabled`, кнопка монеты `currency` — Button State=Disabled.
 - Hover — слой `state/layer` × `state/hover` поверх поля.
 - Skeleton — плашка `skeleton/base` вместо поля.
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
@@ -65,12 +65,12 @@
 - Label — что делает сумма («Пополняю»); Value — число с разделителем тысяч пробелом; Description — лимит («От 1000 USDT»); Balance — доступная сумма; Message — причина ошибки («Недостаточно средств на балансе»).
 - Длинный текст: подпись — одна строка ≤ 180, многоточие; Balance — одна строка до 160 с многоточием, «Макс» не сжимается; Value и Description — одна строка с многоточием (15.11).
 - Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: подпись ≤ 180 и Balance ≤ 160 в одну строку, «…». RTL: цифры суммы и тикер не зеркалятся.
-- Текст 200 %: сумма, описание и Select compact помещаются; подпись усекается; Message в Error — до 2 строк (`maxLines` 2), дальше «…» (03.12).
+- Текст 200 %: сумма, описание и кнопка монеты помещаются; подпись усекается; Message в Error — до 2 строк (`maxLines` 2), дальше «…» (03.12).
 
 ## 7. Events
 - `input` / `change` — ввод суммы; `focus` / `blur`.
 - `click` по «Макс» — подставляет доступную сумму с учётом комиссии.
-- Выбор монеты — события вложенного Select compact.
+- Выбор монеты — `click` вложенной кнопки `currency` открывает `Menu` монет (Compact — `Sheet`); `change` — выбрана монета.
 
 ## 8. Behavior
 - Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.

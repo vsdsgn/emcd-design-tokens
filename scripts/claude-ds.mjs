@@ -156,7 +156,9 @@ for (const c of fs.readdirSync(repoComp)) {
 if (css) files.set('components/bundle.css', css);
 
 // README: проза сохраняется, блок статусов — генерируется
-const order = Object.keys(STATUS).filter((k) => k !== 'deprecated');
+const DEP_REPLACE = { Amount: 'текст с табличными цифрами (patterns §0.4)', SelectCompact: 'Select (выбор монеты в поле суммы — Button Tertiary S + Menu, как в InputAmount)', Search: 'Input с иконкой поиска в Leading и Clear (patterns §6.5)', TabBarDeprecated: 'TabBar' };
+// deprecated — тоже строкой таблицы: иначе deprecated-наборы из бандла выглядят как обычные (E-467)
+const order = Object.keys(STATUS);
 const rows = order.map((k) => [k, [...names].sort().filter((c) => (status[c] || 'draft') === k)]).filter(([, l]) => l.length);
 const blockMd = ['<!-- claude-ds:status -->', '## Статусы компонентов', '',
   'Статус совпадает с эмодзи страницы в Figma Components. Собирая экраны, бери 🟢 stable и 🟡 beta; 🟠 draft — только если об этом прямо попросили (компонент ещё поменяется).', '',
@@ -167,8 +169,9 @@ let readme = read(path.join(BASE, 'README.md'));
 const MARK = /<!-- claude-ds:status -->[\s\S]*?<!-- \/claude-ds:status -->/;
 readme = MARK.test(readme) ? readme.replace(MARK, blockMd) : `${readme.trimEnd()}\n\n${blockMd}\n`;
 const codeMd = ['<!-- claude-ds:code -->', '## Код: React и Vue', '',
-  `Компоненты с кодом (${[...CODE].join(', ')}) — React 18: \`window.EMCD.<Имя>\` (бандл \`components/bundle.js\`, props — карточки API); Vue 3: \`<Ds<Имя>>\` из \`packages/vue\` репозитория. Разметка, классы \`emcd-*\` (\`components/bundle.css\`) и токены — одни на HTML, React и Vue.`, '',
-  'Собирая экран, бери компонент из бандла, если он есть; остальные — по README компонента (HTML и классы). Своих стилей поверх компонентов не пиши.',
+  `Компоненты с кодом (${[...CODE].filter((c) => status[c] !== 'deprecated').join(', ')}) — React 18: \`window.EMCD.<Имя>\` (бандл \`components/bundle.js\`, props — карточки API); Vue 3: \`<Ds<Имя>>\` из \`packages/vue\` репозитория. Разметка, классы \`emcd-*\` (\`components/bundle.css\`) и токены — одни на HTML, React и Vue.`, '',
+  'Собирая экран, бери компонент из бандла, если он есть и не 🔴 deprecated; остальные — по README компонента (HTML и классы). Своих стилей поверх компонентов не пиши.', '',
+  `🔴 Deprecated в бандле — только для старых экранов, в новых не брать: ${[...CODE].filter((c) => status[c] === 'deprecated').map((c) => `${c} → ${DEP_REPLACE[c] || 'см. README карточки'}`).join('; ')}.`,
   '<!-- /claude-ds:code -->'].join('\n');
 const CODE_MARK = /<!-- claude-ds:code -->[\s\S]*?<!-- \/claude-ds:code -->/;
 if (CODE.size) readme = CODE_MARK.test(readme) ? readme.replace(CODE_MARK, codeMd) : readme.replace(MARK, (m) => `${codeMd}\n\n${m}`);
@@ -180,6 +183,12 @@ for (const [k, block] of sec.blocks) {
   readme = M.test(readme) ? readme.replace(M, block) : readme.replace(MARK, (m) => `${block}\n\n${m}`);
 }
 for (const [f, txt] of sec.files) files.set(f, txt);
+// E-467: проза README (живёт в артефакте) не называет deprecated-компонент способом. Известные формулировки — заменой, остальные — стоп.
+readme = readme.replace('Крипто-суммы — компонент Amount: тикер через неразрывный пробел', 'Крипто-суммы — текстом по правилу (компонент Amount снят, patterns §0.4): тикер через неразрывный пробел');
+const depNames = Object.entries(status).filter(([, s]) => s === 'deprecated').map(([n]) => n);
+const depProse = readme.replace(/<!-- claude-ds:(\w+) -->[\s\S]*?<!-- \/claude-ds:\1 -->/g, '').split('\n')
+  .filter((l) => depNames.some((d) => new RegExp(`(компонент|бери|набор)\\s+\\**\`?${d}\\b`).test(l)) && !/deprecated|снят|не брать/i.test(l));
+if (depProse.length) { console.error(`claude-ds: проза README называет deprecated-компонент способом (E-467) — исправить формулировку:\n${depProse.map((l) => '  ' + l.slice(0, 160)).join('\n')}`); process.exit(1); }
 files.set('README.md', readme);
 
 // ---- проверка var() без значения ----

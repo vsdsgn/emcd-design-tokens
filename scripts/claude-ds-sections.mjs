@@ -94,13 +94,20 @@ export function buildSections({ CODE, status }) {
   const absent = contracts.filter((c) => ['beta', 'stable'].includes(c.identity.status) && c.implementations.react?.status === 'absent').map((c) => c.name).sort();
   const draftCode = contracts.filter((c) => c.identity.status === 'draft' && c.implementations.react?.status === 'implemented').map((c) => c.name).sort();
   const dsp = contracts.filter((c) => c.implementations.dspVue?.status === 'implemented').length;
+  // Карточки с кодом без контракта (наборов Figma нет: Icon — библиотека Icons, Table — паттерн из Table header cell + Table row): статус — claude-ds/status.json (E-469)
+  const withContract = new Set(contracts.map((c) => cdsFolder(c.name)));
+  const MERGED_CODE = new Set(['Coin', 'CoinStack', 'Counter', 'LegendSwatch', 'Spinner']); // уже в строке «Слитые наборы»
+  const noContract = (st) => Object.entries(status).filter(([n, s]) => s === st || (Array.isArray(st) && st.includes(s))).map(([n]) => n).filter((n) => CODE.has(n) && !withContract.has(n) && !MERGED_CODE.has(n)).sort();
+  const NOTE = { Icon: 'Icon (иконки реестра кода — список в icons.md; иконка вне реестра — Concept)', Table: 'Table (паттерн: Table header cell + Table row)' };
+  const prodExtra = noContract(['beta', 'stable']).map((n) => NOTE[n] || n);
+  draftCode.push(...noContract('draft')); draftCode.sort();
   const fl = contracts.filter((c) => c.implementations.flutter?.status === 'implemented').length;
   const modes = ['<!-- claude-ds:modes -->', '## Режимы: Concept и Production-ready', '',
     'Перед сборкой назови режим. Не назван — **Concept**.', '',
     '**Concept** — быстрый интерактивный концепт. Можно: 🟢 stable и 🟡 beta, карточки-спецификации без кода (собирать по README на токенах), 🟠 draft — только по прямой просьбе. Каждый эксперимент (свой блок, компонент вне системы, draft, иконка вне реестра кода, отступ вне шкалы) помечается на экране тегом «Эксперимент» (Badge S Neutral) и строкой в спецификации переноса. Концепт без спецификации переноса не закончен (раздел «Спецификация переноса»).', '',
     '**Production-ready** — только наборы с проверенной реализацией на целевой платформе по статусам контрактов (`docs/contracts/*.json` → `implementations`): Figma beta / stable и реализация `implemented` (проверка — `npm run test:code`, SSR React и Vue). Экспериментов, draft, deprecated и карточек без кода нет; любое отклонение — стоп и вопрос, не самодеятельность.', '',
     '| Целевая платформа | Наборов с проверенной реализацией | Что можно |', '|---|---|---|',
-    `| Web — пакеты репо React / Vue (\`window.EMCD\`, \`packages/vue\`) | ${prod.length} | ${prod.join(', ')} |`,
+    `| Web — пакеты репо React / Vue (\`window.EMCD\`, \`packages/vue\`) | ${prod.length + prodExtra.length} | ${prod.join(', ')}; без контракта: ${prodExtra.join(', ')} |`,
     `| DSP Vue (production Web) | ${dsp} | нет данных о реализации (манифеста кода DSP нет) — Production-ready под DSP не собирать, только Concept + спецификация переноса |`,
     `| Flutter (App) | ${fl} | нет данных — Production-ready под App не собирать, только Concept + спецификация переноса |`, '',
     'Слитые наборы с кодом под старым именем — тоже Production-ready на Web: Counter (= Badge Content=Number), Spinner (= Progress circle Mode=Indeterminate), LegendSwatch (= Marker), Coin (= Avatar Type=Coin), CoinStack (= Avatar group Type=Coin).', '',

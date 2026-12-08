@@ -10,6 +10,8 @@ One version covers all libraries released together. In the Figma *Publish* dialo
 
 ## [Unreleased]
 
+- **Components + Code (08.12, GOAL-6 ит. 2):** Promo card с картинкой — текст не заходит под картинку: в Figma колонка + `side` (резерв до края картинки S 84 · M 99 · L 221 или место крестика 32), крестик абсолютно в углу (E-471); в коде — под `emcd-fit` (NM-25). `_Top bar trigger` — сумма не усекается, растёт с числом; многоточие только у имени аккаунта (E-472). Привязки Table row / Stat card / Nav item / Chart plot / Tab — `space/N` вместо deprecated `space/xs|sm|2xs` (E-422, значения те же). Foundations: code syntax `radius/2xs`, `radius/control-xs` с префиксом brand (E-414).
+
 - **Code (03.12, L-081) — ломающих изменений в этой версии нет:** правки кода 03.12 (Spinner — имена размеров, LegendSwatch и Icon / Floating button — умолчания, размер по умолчанию M, Button XL, текст без переноса) возвращены к прежнему поведению и стоят в очереди следующего major — `docs/migration/next-major.md` (NM-01…NM-08) с путём миграции; в разработке без свойства — предупреждение `[EMCD DS next-major]`. Button `size="xl"` — deprecated (рисуется 56). Spinner `xs` — синоним `s` (MINOR). «Всё умещается» — по согласию, класс `emcd-fit`. Проверка API — `npm run api-diff`.
 
 - **Code (MINOR, 03.12):** Avatar — до 2 инициалов (имя и фамилия; 2xs / xs — 1), «…» внутри круга; Modal — `header="illustration"` (слот `illustration`, описание до 3 строк); Table summary bar — без переноса, лишние статусы — «+N» (`maxStatuses`, `showMore`, `more`).

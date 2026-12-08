@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-card",
  "name": "Stat card",
- "version": "e87551c88d0d",
+ "version": "9c42fcfa23e2",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -374,7 +374,7 @@
     "gap:space/4",
     "h:size/badge-height/sm",
     "maxw:size/badge/max",
-    "p:space/xs",
+    "p:space/8",
     "r:radius/control-xs"
    ],
    "delta caption": [
@@ -421,7 +421,6 @@
    "space/4",
    "space/6",
    "space/8",
-   "space/xs",
    "status/danger/subtle",
    "status/success/subtle",
    "status/warning/subtle",

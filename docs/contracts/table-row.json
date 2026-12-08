@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "table-row",
  "name": "Table row",
- "version": "5880393d1415",
+ "version": "fb5276aa8389",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -204,23 +204,23 @@
    "cell · Дата": [
     "gap:space/8",
     "minw:size/table-cell/min",
-    "p:space/sm"
+    "p:space/12"
    ],
    "cell · Монета": [
-    "gap:space/sm",
-    "gap:space/xs",
+    "gap:space/12",
+    "gap:space/8",
     "minw:size/table-cell/min",
-    "p:space/sm"
+    "p:space/12"
    ],
    "cell · Сумма": [
-    "gap:space/2xs",
+    "gap:space/4",
     "minw:size/table-cell/min",
-    "p:space/sm"
+    "p:space/12"
    ],
    "cell · Адрес": [
     "gap:space/8",
     "minw:size/table-cell/min",
-    "p:space/sm"
+    "p:space/12"
    ],
    "cell · Статус": [
     "gap:space/8",
@@ -230,7 +230,7 @@
    "cell · ⋯": [
     "gap:space/8",
     "minw:size/table-cell/min",
-    "p:space/xs"
+    "p:space/8"
    ],
    "focus ring": [
     "s:border/focus-ring",
@@ -266,10 +266,8 @@
    "size/table-cell/min",
    "size/table/row-sm",
    "space/12",
-   "space/2xs",
+   "space/4",
    "space/8",
-   "space/sm",
-   "space/xs",
    "state/hover",
    "state/layer",
    "state/pressed",

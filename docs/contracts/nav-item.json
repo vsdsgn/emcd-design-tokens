@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "nav-item",
  "name": "Nav item",
- "version": "1c1d130cf5a8",
+ "version": "664021d29dfd",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -250,7 +250,7 @@
     "maxw:size/counter/max",
     "minh:size/counter-height/sm",
     "minw:size/counter-height/sm",
-    "p:space/2xs",
+    "p:space/4",
     "r:radius/full"
    ],
    "focus ring": [
@@ -317,7 +317,6 @@
    "size/row/compact",
    "size/tab-indicator/sm",
    "space/12",
-   "space/2xs",
    "space/4",
    "space/6",
    "space/8",

@@ -255,6 +255,7 @@ const ZERO = [{ tone: 'danger', label: 'Сбой', count: 3 }, { tone: 'success'
   check('CSS Status summary Column под emcd-fit: плитки по содержимому, Row не тронут (NM-23)', /flex:\s*none/.test(rule(':where(.emcd-fit) .emcd-status-summary:not(.emcd-status-summary--row) .emcd-status-summary__tile')) && /flex:\s*1 1 0/.test(rule('.emcd-status-summary__tile')));
   for (const [sel, l] of [['.emcd-action-bar', 'sticky'], ['.emcd-tab-bar', 'sticky'], ['.emcd-select-compact__menu', 'dropdown'], ['.emcd-select .emcd-select__menu', 'dropdown'], ['.emcd-breadcrumbs__menu', 'dropdown'], ['.emcd-date-range__popover', 'dropdown'], ['.emcd-sheet-scrim', 'modal'], ['.emcd-toast-stack', 'toast'], ['.emcd-tooltip-anchor > .emcd-tooltip', 'tooltip']])
     check(`CSS ${sel} под emcd-fit: z-index layer/${l} (NM-24)`, new RegExp(`z-index:\\s*var\\(--layer-${l}`).test(rule(`:where(.emcd-fit) ${sel}`)));
+  check('CSS Promo card с картинкой под emcd-fit: колонка до края картинки, крестик в конце (NM-25, E-471)', /max-width:\s*calc\(100% - var\(--media\)/.test(rule(':where(.emcd-fit) .emcd-promo--media .emcd-promo__column')) && /margin-inline-start:\s*auto/.test(rule(':where(.emcd-fit) .emcd-promo--media .emcd-promo__close')));
   check('CSS Page header Tabs only: высота 80 и линия border/subtle', /min-height:\s*80px/.test(rule('.emcd-page-header--tabs-only')) && /--border-subtle/.test(rule('.emcd-page-header--tabs-only')));
 }
 document.body.innerHTML = ''; document.body.removeAttribute('style');

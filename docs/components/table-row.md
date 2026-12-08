@@ -82,12 +82,12 @@
 
 ## 10. Tokens
 - `корень`: заливка / цвет `accent/subtle`; высота `size/row/lg`, `size/table/row-sm`; обводка `border/subtle`; толщина обводки `border/width/default`.
-- `cell · Дата`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/sm`.
-- `cell · Монета`: интервал `space/sm`, `space/xs`; мин. ширина `size/table-cell/min`; отступы `space/sm`.
-- `cell · Сумма`: интервал `space/2xs`; мин. ширина `size/table-cell/min`; отступы `space/sm`.
-- `cell · Адрес`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/sm`.
+- `cell · Дата`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/12`.
+- `cell · Монета`: интервал `space/12`, `space/8`; мин. ширина `size/table-cell/min`; отступы `space/12`.
+- `cell · Сумма`: интервал `space/4`; мин. ширина `size/table-cell/min`; отступы `space/12`.
+- `cell · Адрес`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/12`.
 - `cell · Статус`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/12`.
-- `cell · ⋯`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/xs`.
+- `cell · ⋯`: интервал `space/8`; мин. ширина `size/table-cell/min`; отступы `space/8`.
 - Служебные слои (общие правила — `service-layers.md`): `focus ring`: обводка `border/focus-ring`; толщина обводки `border/width/focus-ring` · `hit area · web`: видимость `touch/is-fine` · `hit area · overlay`: заливка / цвет `status/danger/solid` · `hit area · app`: видимость `touch/is-coarse` · `safe area · outer`: обводка `status/success/solid`; толщина обводки `control/safe-margin` · `state layer`: заливка / цвет `state/layer`; прозрачность `state/hover`, `state/pressed`.
 - Значений без переменной: 36 (напр. `(root):w=840`, `hit area · web:w=840`, `hit area · web:h=48`, `hit area · web:h=64`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
