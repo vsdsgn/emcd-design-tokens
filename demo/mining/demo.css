@@ -1,7 +1,7 @@
 /* Демо K4 — только раскладка экранов (flex / grid) и тексты на токенах. Компоненты — packages/styles/components.css.
    Лестница отступов Web (patterns.md 0.0): 40 — край / сайдбар / шапка → контент; 32 — меню экрана → контент; 24 — между блоками; 16 — внутри блока.
    Мобильный веб: 16 — поля экрана; 12 — между блоками. */
-html, body { margin: 0; background: var(--bg-base, var(--surface-level-0)); color: var(--text-primary); font-family: var(--font-sans); }
+html, body { margin: 0; background: var(--surface-level-0); color: var(--text-primary); font-family: var(--font-sans); }
 * { box-sizing: border-box; }
 
 /* тексты */

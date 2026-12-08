@@ -1,0 +1,28 @@
+{
+  "$comment": "Снимок Foundations (только чтение плагином, use_figma). Источник для scripts/chain-check.mjs: свежесть figma/export-*.json (хеши имён и значений по коллекциям) и code syntax переменных. Правило code syntax: WEB = var(--<путь через «-»>) (Brand — с префиксом brand-), iOS = ANDROID = camelCase того же пути (Brand — brand…), у примитивов iOS / ANDROID пусты (во Flutter JSON не выходят). exceptions — переменные, где code syntax в Figma отличается от правила; deprecated — описание переменной начинается с Deprecated. Обновлять после каждого Publish Foundations тем же чтением (docs/HOW-IT-WORKS.md, «Цепочка»). Хеш — djb2 (hex) по отсортированным строкам: имена — по одному на строку; значения — JSON [имя, тип, значение | [значения по режимам]] в формате export-*.json, числа округлены до 0.001.",
+  "snapshot": "2026-12-08",
+  "file": "Foundations (ключ — docs/private/LINKS.md)",
+  "collections": {
+    "PC": { "name": "Primitives · Color", "count": 378, "names": "59fa75b7", "values": "11c397e" },
+    "PS": { "name": "Primitives · Scale", "count": 127, "names": "c53df8e1", "values": "2f712423" },
+    "B": { "name": "Brand", "count": 61, "names": "4398e8e9", "values": "9f506659" },
+    "T": { "name": "Theme", "count": 161, "names": "42bcf273", "values": "da7ca8ac" },
+    "PL": { "name": "Platform", "count": 205, "names": "36a00779", "values": "5ea005e7" },
+    "VP": { "name": "Viewport", "count": 40, "names": "8db6b3e3", "values": "747a9169" },
+    "ST": { "name": "Style", "count": 27, "names": "5ce61cd2", "values": "8b34cdef" },
+    "SC": { "name": "Surface context", "count": 2, "names": "b2a85c1", "values": "cedf9036" }
+  },
+  "codeSyntax": {
+    "primitivesNative": "empty",
+    "exceptions": {
+      "B:radius/2xs": { "WEB": "var(--radius-2xs)", "iOS": "radius2xs", "ANDROID": "radius2xs" },
+      "B:radius/control-xs": { "WEB": "var(--radius-control-xs)", "iOS": "radiusControlXs", "ANDROID": "radiusControlXs" }
+    }
+  },
+  "deprecated": [
+    "B:accent/focus-on-light", "B:accent/focus-on-dark", "B:accent/focus-ring-on-light", "B:accent/focus-ring-on-dark",
+    "T:bg/base", "T:surface/default", "T:surface/hover", "T:surface/active", "T:action/secondary/hover", "T:action/tertiary/hover",
+    "T:action/tertiary/pressed", "T:surface/nested", "T:control/segment-hover",
+    "PL:space/3xs", "PL:space/2xs", "PL:space/xs", "PL:space/sm", "PL:space/md", "PL:space/lg", "PL:space/xl", "PL:space/2xl", "PL:space/3xl"
+  ]
+}

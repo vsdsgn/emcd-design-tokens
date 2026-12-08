@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "tab",
  "name": "Tab",
- "version": "0ae3b6e25d1f",
+ "version": "7675689dfc11",
  "revised": "2026-12-07",
  "kind": "full",
  "identity": {
@@ -565,9 +565,7 @@
    ]
   },
   "claudeDs": {
-   "status": "beta",
-   "folder": "claude-ds/components/Tab",
-   "readme": false
+   "status": "absent"
   },
   "dspVue": {
    "status": "unknown",
@@ -660,7 +658,6 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

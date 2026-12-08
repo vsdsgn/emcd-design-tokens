@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "date-cell",
  "name": "Date cell",
- "version": "e08355b123f5",
+ "version": "c696a2519289",
  "revised": "2026-12-07",
  "kind": "full",
  "identity": {
@@ -382,9 +382,7 @@
    ]
   },
   "claudeDs": {
-   "status": "beta",
-   "folder": "claude-ds/components/DateCell",
-   "readme": false
+   "status": "absent"
   },
   "dspVue": {
    "status": "unknown",
@@ -467,7 +465,6 @@
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
-  "packages/vue/src",
-  "claude-ds/status.json"
+  "packages/vue/src"
  ]
 }

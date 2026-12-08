@@ -1,0 +1,9 @@
+{
+  "_comment": "Известные расхождения для scripts/chain-check.mjs (E4). accepted — { match: начало строки ошибки, reason, until: ГГГГ-ММ-ДД, e: E-NNN }; строка без расхождения или с прошедшим сроком валит проверку.",
+  "accepted": [
+    { "match": "SYNTAX B:radius/2xs:", "e": "E-414", "until": "2026-12-15", "reason": "code syntax в Figma без префикса brand (WEB var(--radius-2xs), iOS radius2xs); исправить в Foundations: WEB var(--brand-radius-2xs), iOS / ANDROID brandRadius2xs — следующий писатель Figma, затем Publish" },
+    { "match": "SYNTAX B:radius/control-xs:", "e": "E-414", "until": "2026-12-15", "reason": "то же: WEB var(--brand-radius-control-xs), iOS / ANDROID brandRadiusControlXs" },
+    { "match": "BUILD SC:surface/", "e": "E-415", "until": "2026-12-31", "reason": "Surface context (L0–L3) — контекстная переменная: во Flutter уровень задаёт вложенность (InheritedWidget), значения — ключи surfaceLevel0…3 в build/json; плоский JSON её не несёт. Решение координатора 08.12 — осознанное платформенное различие; пересмотреть, когда появится Flutter-манифест (E10)" },
+    { "match": "CDS Alert:", "e": "E-416", "until": "2026-12-15", "reason": "карточка Alert — из базы Claude DS (до репо), набора в Figma нет, Alert заменён Suggest; удалить карточку при следующем «обнови Claude DS»" }
+  ]
+}

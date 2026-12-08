@@ -71,6 +71,8 @@ Flutter: `build/json/<brand>.<theme>.<ios|android>.json` (Base) и `….expressi
 
 Figma Foundations → публикация (вручную) → экспорт переменных в `figma/export-*.json` → `npm run all` → `tokens/**` (DTCG) → `build/**` → git push → «обнови Claude DS» (артефакт для Claude Design, docs/claude-ds.md). Компоненты получают изменения после публикации Foundations и принятия обновлений в Components.
 
+Сквозная сверка цепочки (E4, 08.12) — `npm run chain` (`scripts/chain-check.mjs`, входит в `contracts:check`): Figma (снимок) → export → `tokens/` → `build/css` и Flutter JSON → code syntax → CSS-переменные кода (определены, не мёртвые, не тень токена) → манифест → контракты и md → React / Vue → `claude-ds/status.json` и опубликованный Claude DS → ссылки на токены в документах; отчёт deprecated-токенов в коде, образцах и привязках Figma, отчёт z-index вне `layer/*`. После Publish Foundations переснять `figma/foundations-snapshot.json` (чтение плагином: число, хеши имён и значений, исключения code syntax, deprecated — формат в `$comment`); после «обнови Claude DS» — `claude-ds/live-snapshot.json` (Artifact list: карточки, sha бандла). Принятые расхождения — `docs/chain-baseline.json` (срок, E-NNN).
+
 ## Где что лежит
 
 | Тема | Файл |

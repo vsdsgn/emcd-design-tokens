@@ -3,7 +3,7 @@
    01.12 — перенос 1:1 legacy Banner 2.0: подложка surface/level-2 + обводка border/subtle у всех тонов; тон — иконка. Только Expressive (Base — нейтрально, Стефан 01.12):
    обводка цвета тона status/…/solid (decor/tint) и свечение снизу light/status/<тон> с размытием light/ambient/blur (decor/light).
    Card — radius/control 12; Strip — radius/control-sm 10. */
-.emcd-suggest { --bg: var(--surface-level-2, var(--surface-raised)); --icon: var(--icon-secondary); --tone-fg: var(--text-primary); --tone-border: var(--status-neutral-solid); --light: var(--light-status-neutral);
+.emcd-suggest { --bg: var(--surface-level-2, var(--surface-raised)); --icon: var(--icon-secondary); --tone-border: var(--status-neutral-solid); --light: var(--light-status-neutral);
   position: relative; box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--space-16, 16px); width: 480px; max-width: 100%;
   padding: var(--surface-padding-md, 16px) var(--space-48, 48px) var(--surface-padding-md, 16px) var(--surface-padding-md, 16px); border-radius: var(--radius-control, 12px);
   background: var(--bg); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
@@ -37,10 +37,10 @@
 .emcd-suggest--toned.emcd-suggest--warning { --bg: var(--status-warning-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--status-warning-border); }
 .emcd-suggest--toned.emcd-suggest--danger { --bg: var(--status-danger-subtle); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--status-danger-border); }
 /* Tone */
-.emcd-suggest--accent { --icon: var(--icon-accent); --tone-fg: var(--accent-on-subtle); --tone-border: var(--border-accent); --light: var(--light-status-brand); }
-.emcd-suggest--success { --icon: var(--icon-success); --tone-fg: var(--status-success-on-subtle); --tone-border: var(--status-success-solid); --light: var(--light-status-success); }
-.emcd-suggest--warning { --icon: var(--icon-warning); --tone-fg: var(--status-warning-on-subtle); --tone-border: var(--status-warning-solid); --light: var(--light-status-attention); }
-.emcd-suggest--danger { --icon: var(--icon-danger); --tone-fg: var(--status-danger-on-subtle); --tone-border: var(--status-danger-solid); --light: var(--light-status-error); }
+.emcd-suggest--accent { --icon: var(--icon-accent); --tone-border: var(--border-accent); --light: var(--light-status-brand); }
+.emcd-suggest--success { --icon: var(--icon-success); --tone-border: var(--status-success-solid); --light: var(--light-status-success); }
+.emcd-suggest--warning { --icon: var(--icon-warning); --tone-border: var(--status-warning-solid); --light: var(--light-status-attention); }
+.emcd-suggest--danger { --icon: var(--icon-danger); --tone-border: var(--status-danger-solid); --light: var(--light-status-error); }
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */

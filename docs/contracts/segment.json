@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "segment",
  "name": "Segment",
- "version": "6f86d2eeb949",
+ "version": "321f60a6dcd0",
  "revised": "2026-12-07",
  "kind": "full",
  "identity": {
@@ -534,9 +534,7 @@
    ]
   },
   "claudeDs": {
-   "status": "beta",
-   "folder": "claude-ds/components/Segment",
-   "readme": false
+   "status": "absent"
   },
   "dspVue": {
    "status": "unknown",
@@ -628,7 +626,6 @@
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",
-  "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv"
  ]
 }

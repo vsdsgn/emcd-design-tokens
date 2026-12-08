@@ -2,7 +2,7 @@
    S — поиск в Menu / Dropdown panel, компактные фильтры: заливка control/segment-track без рамки в покое (как legacy Search).
    Классы .emcd-field* — общая база поля: её же используют Textarea, Password field, Select. */
 .emcd-field { --h: var(--control-height-lg, 48px); --px: var(--control-padding-x-lg, 16px); --r: var(--radius-control-sm, 10px); --fs: 14px; --lh: 20px; --bg: var(--control-surface-default); --bd: var(--control-border-default);
-  --layer: var(--state-layer, var(--text-primary)); --page: var(--surface-level-0, var(--bg-base));
+  --layer: var(--state-layer, var(--text-primary)); --page: var(--surface-level-0);
   position: relative; display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 160px; max-width: 480px; }
 .emcd-field--s { --h: var(--control-height-md, 40px); --px: var(--control-padding-x-sm, 10px); --bg: var(--control-segment-track); --bd: transparent; }
 .emcd-field--l { --h: var(--control-height-xl, 56px); --px: var(--control-padding-x-lg, 16px); --r: var(--radius-control); --fs: 16px; --lh: 24px; }

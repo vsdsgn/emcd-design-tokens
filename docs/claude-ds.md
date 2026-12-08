@@ -41,7 +41,7 @@
 2. Artifact `read` артефакта → папка `…/artifacts/<id>/project`.
 3. `node scripts/claude-ds.mjs --base <та папка>` → в `claude-ds/out/project` только изменившиеся файлы, список — в выводе и `claude-ds/out/changed.json`. Проверить предупреждения (`var()` без значения, токены без пары в репо).
 4. Скопировать их в папку артефакта и опубликовать в тот же url, по 16 файлов за вызов; `project/design-system.json` — последним: прочитать заново и поменять только `lastChange` = `{by: "Stephane", at: <сейчас>, via: "GitHub · vsdsgn/emcd-design-tokens@<sha>", note: "<что изменилось>"}`.
-5. Записать дату и sha синхронизации в HANDOFF.
+5. Записать дату и sha синхронизации в HANDOFF; переснять `claude-ds/live-snapshot.json` (Artifact list scope files: папки `project/components/*`, sha256 `bundle.js` / `index.d.ts`, версия) — иначе `npm run chain` падает (CDS).
 
 Повторный запуск без изменений в репо даёт 0 файлов — скрипт идемпотентен.
 

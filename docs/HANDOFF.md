@@ -53,6 +53,12 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 08.12 — GOAL-6 E4: сквозная сверка цепочки (только репо, Figma — чтение)
+- `npm run chain` (`scripts/chain-check.mjs`) — в `contracts:check`: Figma (снимок `figma/foundations-snapshot.json`) → export → tokens → build/css + Flutter JSON → code syntax → CSS-переменные кода → манифест → контракты / md → React / Vue → status.json + опубликованный Claude DS (`claude-ds/live-snapshot.json`) → ссылки на токены в доках; отчёты DEPRECATED и LAYERS. Принятое — `docs/chain-baseline.json`. Мутации: 28 / 28 пойманы. L-108.
+- После Publish 08.12: export = Foundations (1001 переменная, хеши имён и значений 8 / 8 коллекций), `dimension/18` WEB есть (E-411 подтверждён). Claude DS: бандл = репо (версия 1796665496-2e68).
+- Исправлено в репо: `--z-popover` без токена (E-417), мёртвая `--tone-fg` (E-419), запасные на deprecated `--bg-base` / `--surface-default` в 83 файлах (E-420), статусы DateCell / MenuItem / Segment / Tab без карточек (E-421).
+- Открыто: code syntax Brand radius/2xs, control-xs (E-414, Figma, до 15.12); карточка Alert в Claude DS (E-416, при «обнови Claude DS»); z-index → `layer/*` (E-418); deprecated `space/*` и `surface/hover` в 6 наборах (E-422, Figma). **Нужно «обнови Claude DS»** — изменились preview.html и style.css (E-420, E-419).
+
 ## 07.12 — GOAL-6 E3-код (код после Figma-правок, L-092)
 - Источник CSS — только `claude-ds/components/<Comp>/style.css` → `npm run code` (L-107). Восстановлен E-205 (Fleet summary / Stat strip — radius/container, surface/padding/lg, surface/gap), откатанный коммитом E3 (E-407).
 - Код = Figma: Checkbox / Radio `control/border/selection` (E-354); Chip Selected — `state/layer-inverse` (E-375); Button Link `text/link` (E-352, было); Legend swatch Dot `radius/full`, Chart tooltip фиат `space/20` (E-382); Step vertical галочки `icon/on-accent` / `icon/primary` (E-408).
