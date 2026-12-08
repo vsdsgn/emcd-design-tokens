@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "input-amount",
  "name": "Input amount",
- "version": "582386964cc3",
+ "version": "f053c4c7f44f",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -137,7 +137,7 @@
    {
     "name": "Description",
     "type": "text",
-    "default": "От 1000 USDT",
+    "default": "От 1 000 USDT",
     "boundIn": 7,
     "service": false,
     "partialReason": null
@@ -233,7 +233,7 @@
    {
     "name": "Receive",
     "type": "text",
-    "default": "К получению 1 249.00 USDT",
+    "default": "К получению 1 250.00 USDT",
     "boundIn": 7,
     "service": false,
     "partialReason": null
@@ -341,7 +341,6 @@
     "lineHeight:type/heading/lg/line-height"
    ],
    "description": [
-    "f:text/danger",
     "f:text/disabled",
     "f:text/secondary",
     "fontFamily:font/family/text",

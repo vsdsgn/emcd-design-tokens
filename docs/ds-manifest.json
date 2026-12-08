@@ -24,10 +24,10 @@
    "service": 3,
    "template": 1
   },
-  "variants": 2047,
-  "incompleteMatrix": 36,
+  "variants": 2099,
+  "incompleteMatrix": 31,
   "propsNotBoundEverywhere": 28,
-  "rawMinMax": 1,
+  "rawMinMax": 2,
   "withRawValues": 104,
   "withFocusRing": 25,
   "withHitArea": 21,
@@ -2797,7 +2797,7 @@
      "id": "97:921",
      "type": "SET",
      "status": "beta",
-     "descLen": 2345,
+     "descLen": 2947,
      "descHeads": [
       "Status:",
       "Level:",
@@ -2843,13 +2843,13 @@
       "State": "Default",
       "Values": "Positive"
      },
-     "variants": 37,
+     "variants": 54,
      "full": 144,
      "props": [],
      "nested": {
-      "Chart crosshair": 7,
-      "Chart tooltip": 8,
-      "Button": 3
+      "Chart crosshair": 8,
+      "Chart tooltip": 9,
+      "Button": 8
      },
      "minmax": [],
      "layers": {
@@ -2859,7 +2859,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 137,
+     "rawCount": 171,
      "raw": [
       "(root):w=473",
       "(root):h=140",
@@ -3042,7 +3042,8 @@
        "f:border/subtle"
       ],
       "bar · zero": [
-       "f:border/accent"
+       "f:border/accent",
+       "r:radius/2xs"
       ],
       "error": [
        "gap:space/8"
@@ -3099,7 +3100,7 @@
      "id": "101:974",
      "type": "SET",
      "status": "beta",
-     "descLen": 1213,
+     "descLen": 1327,
      "descHeads": [
       "Status:",
       "Level:",
@@ -3109,7 +3110,8 @@
       "Правила:",
       "A11y:",
       "01.",
-      "Data (08."
+      "Data (08.",
+      "Data=No data, 08."
      ],
      "inBoard": false,
      "axes": {
@@ -3128,26 +3130,26 @@
       "Rows": "1",
       "Data": "Value"
      },
-     "variants": 5,
+     "variants": 8,
      "full": 8,
      "props": [
       {
        "name": "Show date",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 5
+       "bound": 8
       },
       {
        "name": "Show more",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 5
+       "bound": 8
       },
       {
        "name": "More",
        "type": "TEXT",
        "def": "+2",
-       "bound": 5
+       "bound": 8
       },
       {
        "name": "Show fiat",
@@ -3157,7 +3159,7 @@
       }
      ],
      "nested": {
-      "Marker": 11
+      "Marker": 20
      },
      "minmax": [
       "minw=168 size/chart-tooltip/min",
@@ -4323,15 +4325,15 @@
       {
        "name": "Hint",
        "type": "TEXT",
-       "def": "Конец периода — не позже сегодня",
-       "bound": 2
+       "def": "Период — не больше 7 дней",
+       "bound": 4
       }
      ],
      "nested": {
-      "Menu item": 36,
-      "Calendar": 9,
-      "Button": 18,
-      "(icons)": 2
+      "Menu item": 48,
+      "Calendar": 12,
+      "Button": 24,
+      "(icons)": 4
      },
      "minmax": [],
      "layers": {
@@ -4341,7 +4343,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 3,
+     "rawCount": 4,
      "raw": [
       "months:gap=24"
      ],
@@ -5883,7 +5885,7 @@
       {
        "name": "Description",
        "type": "TEXT",
-       "def": "От 1000 USDT",
+       "def": "От 1 000 USDT",
        "bound": 7
       },
       {
@@ -5955,7 +5957,7 @@
       {
        "name": "Receive",
        "type": "TEXT",
-       "def": "К получению 1 249.00 USDT",
+       "def": "К получению 1 250.00 USDT",
        "bound": 7
       }
      ],
@@ -6056,7 +6058,6 @@
        "lineHeight:type/heading/lg/line-height"
       ],
       "description": [
-       "f:text/danger",
        "f:text/disabled",
        "f:text/secondary",
        "fontFamily:font/family/text",
@@ -6157,7 +6158,7 @@
      "id": "199:227",
      "type": "SET",
      "status": "beta",
-     "descLen": 1330,
+     "descLen": 1544,
      "descHeads": [
       "Status:",
       "Level:",
@@ -6195,25 +6196,25 @@
       "Leader": "Off",
       "State": "Default"
      },
-     "variants": 16,
+     "variants": 24,
      "full": 24,
      "props": [
       {
        "name": "Key",
        "type": "TEXT",
        "def": "Комиссия сети",
-       "bound": 16
+       "bound": 24
       },
       {
        "name": "Value",
        "type": "TEXT",
        "def": "0.00050000 BTC",
-       "bound": 16
+       "bound": 24
       }
      ],
      "nested": {
       "Skeleton": 6,
-      "(icons)": 2
+      "(icons)": 6
      },
      "minmax": [
       "minw=120 size/row/content-min"
@@ -6225,7 +6226,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 16,
+     "rawCount": 24,
      "raw": [
       "(root):w=360"
      ],
@@ -6271,8 +6272,11 @@
        "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/body/md/size",
+       "fontSize:type/label/md/size",
+       "fontWeight:font-weight/medium",
        "fontWeight:font-weight/regular",
-       "lineHeight:type/body/md/line-height"
+       "lineHeight:type/body/md/line-height",
+       "lineHeight:type/label/md/line-height"
       ],
       "value group": [
        "gap:space/4"
@@ -11795,7 +11799,7 @@
      "id": "2480:3080",
      "type": "SET",
      "status": "draft",
-     "descLen": 1157,
+     "descLen": 1368,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11806,7 +11810,8 @@
       "A11y:",
       "Поиск:",
       "End point (28.",
-      "Values (08."
+      "Values (08.",
+      "Values, 08."
      ],
      "inBoard": false,
      "axes": {
@@ -11829,14 +11834,14 @@
       "Type": "Line",
       "Values": "Positive"
      },
-     "variants": 11,
+     "variants": 20,
      "full": 21,
      "props": [
       {
        "name": "End point",
        "type": "BOOLEAN",
        "def": false,
-       "bound": 4
+       "bound": 6
       }
      ],
      "nested": {},
@@ -11848,7 +11853,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 29,
+     "rawCount": 55,
      "raw": [
       "(root):w=80",
       "(root):h=24",
@@ -11875,7 +11880,8 @@
       ],
       "area": [
        "f:border/accent",
-       "f:data/4"
+       "f:data/4",
+       "o:chart/opacity/area"
       ],
       "line 1": [
        "s:border/accent",
@@ -12597,9 +12603,9 @@
       "no data": [
        "f:text/tertiary",
        "fontFamily:font/family/text",
-       "fontSize:type/label/md/size",
+       "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+       "lineHeight:type/label/sm/line-height"
       ],
       "caption row": [
        "gap:space/8"
@@ -16743,7 +16749,7 @@
      "id": "2617:113",
      "type": "SET",
      "status": "draft",
-     "descLen": 1673,
+     "descLen": 1829,
      "descHeads": [
       "Status:",
       "Level:",
@@ -16753,7 +16759,8 @@
       "Когда нет:",
       "Правила:",
       "Type (01.",
-      "State=Overload (08."
+      "State=Overload (08.",
+      "Overload, 08."
      ],
      "inBoard": false,
      "axes": {
@@ -16771,31 +16778,31 @@
       "Type": "Segments",
       "State": "Default"
      },
-     "variants": 5,
+     "variants": 6,
      "full": 6,
      "props": [
       {
        "name": "Value",
        "type": "TEXT",
        "def": "20 561",
-       "bound": 3
+       "bound": 4
       },
       {
        "name": "Caption",
        "type": "TEXT",
        "def": "Всего устройств",
-       "bound": 1
+       "bound": 2
       },
       {
        "name": "Show legend",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 2
+       "bound": 3
       }
      ],
      "nested": {
-      "Legend item": 8,
-      "Badge": 2
+      "Legend item": 12,
+      "Badge": 3
      },
      "minmax": [],
      "layers": {
@@ -16805,7 +16812,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 31,
+     "rawCount": 41,
      "raw": [
       "(root):gap=16",
       "(root):w=306",
@@ -19736,7 +19743,7 @@
      "id": "3032:545",
      "type": "SET",
      "status": "draft",
-     "descLen": 2830,
+     "descLen": 3085,
      "descHeads": [
       "Status:",
       "Level:",
@@ -19748,7 +19755,8 @@
       "Отличия от источников —",
       "Когда использовать:",
       "Когда нет:",
-      "State (08."
+      "State (08.",
+      "Stale, 08."
      ],
      "inBoard": false,
      "axes": {
@@ -19774,7 +19782,7 @@
        "name": "Show captions",
        "type": "BOOLEAN",
        "def": true,
-       "bound": 4
+       "bound": 6
       },
       {
        "name": "Show divider",
@@ -19819,9 +19827,9 @@
       }
      ],
      "nested": {
-      "Button": 5,
-      "Divider": 10,
-      "(icons)": 6
+      "Button": 9,
+      "Divider": 18,
+      "(icons)": 12
      },
      "minmax": [
       "minw=280 size/card/min"
@@ -19926,7 +19934,8 @@
        "gap:space/8"
       ],
       "label row": [
-       "gap:space/4"
+       "gap:space/4",
+       "gap:space/8"
       ],
       "info": [
        "h:icon/size/sm",
@@ -19937,6 +19946,9 @@
        "gap:space/4",
        "gap:space/8"
       ],
+      "stats row": [
+       "gap:space/20"
+      ],
       "stale": [
        "gap:space/4"
       ],
@@ -19944,8 +19956,10 @@
        "f:text/tertiary",
        "fontFamily:font/family/text",
        "fontSize:type/label/md/size",
+       "fontSize:type/label/sm/size",
        "fontWeight:font-weight/medium",
-       "lineHeight:type/label/md/line-height"
+       "lineHeight:type/label/md/line-height",
+       "lineHeight:type/label/sm/line-height"
       ]
      },
      "statusFirstLine": true
@@ -19966,7 +19980,7 @@
       "01 · Когда применять",
       "02 · Превью и анатомия",
       "03 · Свойства и варианты",
-      "04 · Варианты облика",
+      "04 · Состояния",
       "06 · На поверхностях",
       "08 · Движение",
       "09 · Правила",
@@ -19987,7 +20001,7 @@
      "id": "2774:1053",
      "type": "SET",
      "status": "draft",
-     "descLen": 2116,
+     "descLen": 2378,
      "descHeads": [
       "Status:",
       "Level:",
@@ -19995,7 +20009,8 @@
       "Правила:",
       "Когда использовать:",
       "Когда нет:",
-      "State (08."
+      "State (08.",
+      "Состояния, 08."
      ],
      "inBoard": false,
      "axes": {
@@ -20020,17 +20035,18 @@
       "Layout": "Row",
       "State": "Default"
      },
-     "variants": 14,
+     "variants": 20,
      "full": 24,
      "props": [],
      "nested": {
-      "Status bar": 6,
-      "Marker": 10,
-      "(icons)": 11,
+      "Status bar": 12,
+      "Marker": 12,
+      "(icons)": 14,
       "Badge": 2
      },
      "minmax": [
-      "minw=280 size/card/min"
+      "minw=280 size/card/min",
+      "minh=342 RAW"
      ],
      "layers": {
       "ring": 0,
@@ -20039,7 +20055,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 18,
+     "rawCount": 28,
      "raw": [
       "(root):w=540",
       "track:h=16",

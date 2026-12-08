@@ -52,7 +52,7 @@
 |---|---|---|---|
 | Label | текст | «Пополняю» | 7 из 7 |
 | Value | текст | «1 250.00» | 7 из 7 |
-| Description | текст | «От 1000 USDT» | 7 из 7 |
+| Description | текст | «От 1 000 USDT» | 7 из 7 |
 | Balance | текст | «0.40004192» | 7 из 7 |
 | Info icon | булево | выкл | 7 из 7 |
 | Show balance | булево | вкл | 7 из 7 |
@@ -64,7 +64,7 @@
 | Info focus ring | булево | выкл | 7 из 7 |
 | Show fee | булево | выкл | 7 из 7 |
 | Fee | текст | «Комиссия сети 1 USDT» | 7 из 7 |
-| Receive | текст | «К получению 1 249.00 USDT» | 7 из 7 |
+| Receive | текст | «К получению 1 250.00 USDT» | 7 из 7 |
 
 ## 6. Content / slots
 - Label — что делает сумма («Пополняю»); Value — число с разделителем тысяч пробелом; Description — лимит («От 1000 USDT»); Balance — доступная сумма; Message — причина ошибки («Недостаточно средств на балансе»).
@@ -100,7 +100,7 @@
 - `input row`: интервал `space/8`.
 - `amount`: интервал `space/4`.
 - `value`: заливка / цвет `text/disabled`, `text/primary`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/heading/lg`.
-- `description`: заливка / цвет `text/danger`, `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
+- `description`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
 - `currency`: заливка / цвет `action/disabled`, `action/secondary/default`; интервал `space/4`; высота `control/height/md`; мин. ширина `size/button/min`; отступы `space/12`; радиус `radius/control`.
 - `fee row`: интервал `space/8`.
 - `fee`: заливка / цвет `text/disabled`, `text/secondary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.

@@ -23,7 +23,7 @@
 - Серии: `line`, `area`, `bar`, `line N`, `segment N` — цвета серий Chart plot (серия 1 — `border/accent`, далее `data/2…8`), толщина линии — `chart/stroke`.
 - End point: `point` 8 + `halo` 16 (24 %) на последнем значении.
 - Слои с токенами: `line`, `halo`, `point`, `bar`, `area`, `line 1`, `line 2`, `line 3`, `line 4`, `segment 1`, `segment 2`, `segment 3`, `segment 4`, `zero line`, `gap`, `bar · zero`.
-- Служебные слои (вариантов из 11): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Служебные слои (вариантов из 20): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Оси State нет.
@@ -36,13 +36,13 @@
 | Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars | Line |
 | Values | Positive · Negative · Gaps | Positive |
 
-Матрица: 11 из 21.
+Матрица: 20 из 21.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| End point | булево | выкл | 4 из 11 · так задумано: только линейные типы (Line, Area): у столбиков и составных типов точки конца нет |
+| End point | булево | выкл | 6 из 20 · так задумано: только линейные типы (Line, Area): у столбиков и составных типов точки конца нет |
 
 ## 6. Content / slots
 - Текста внутри нет: значение и подпись — рядом, текстом родителя.
@@ -62,7 +62,7 @@
 - `halo`: заливка / цвет `border/accent`.
 - `point`: заливка / цвет `border/accent`; обводка `surface/current`; толщина обводки `border/width/focus`.
 - `bar`: заливка / цвет `border/accent`, `data/4`; радиус `radius/2xs`.
-- `area`: заливка / цвет `border/accent`, `data/4`.
+- `area`: заливка / цвет `border/accent`, `data/4`; прозрачность `chart/opacity/area`.
 - `line 1`: обводка `border/accent`; толщина обводки `chart/stroke`.
 - `line 2`: обводка `data/2`, `data/4`; толщина обводки `chart/stroke`.
 - `line 3`: обводка `data/3`; толщина обводки `chart/stroke`.
@@ -74,15 +74,15 @@
 - `zero line`: заливка / цвет `border/strong`.
 - `gap`: заливка / цвет `border/subtle`.
 - `bar · zero`: заливка / цвет `border/accent`.
-- Значений без переменной: 29 (напр. `(root):w=80`, `(root):h=24`, `halo:o=0.24`, `area:o=0.45`).
+- Значений без переменной: 55 (напр. `(root):w=80`, `(root):h=24`, `halo:o=0.24`, `area:o=0.45`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Sparkline`, вариантов 11 из 21; оси: Type, Values.
+- Набор `Sparkline`, вариантов 20 из 21; оси: Type, Values.
 - Борда: «Sparkline — борда · шаблон v3», разделов 11.
-- Описание: 1157 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: Когда нет: A11y: Поиск: End point (28. Values (08.
+- Описание: 1368 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: Когда нет: A11y: Поиск: End point (28. Values (08. Values, 08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Sparkline`), Vue `packages/vue/src/DsSparkline.vue`, CSS `claude-ds/components/Sparkline/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -94,7 +94,7 @@
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:
-  - MATRIX: 11 из 21
+  - MATRIX: 20 из 21
   - RAW: `halo:o=0.24`, `area:o=0.45`
 
 ## 15. Migration

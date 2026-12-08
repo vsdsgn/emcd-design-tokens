@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-gauge",
  "name": "Chart gauge",
- "version": "bf8d93b43c8b",
+ "version": "aee7732b2932",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -51,8 +51,8 @@
    "Value: `track` и `value` — дуги толщиной 14.5 (`control/track`, `status/success/solid`), `value` Display/MD `text/success`, `status` Badge S, `min` / `max` / `t1` / `t2` — Body/SM `text/tertiary`."
   ],
   "nested": {
-   "Legend item": 8,
-   "Badge": 2
+   "Legend item": 12,
+   "Badge": 3
   },
   "serviceLayers": {
    "ring": 0,
@@ -72,27 +72,13 @@
    "Overload"
   ],
   "combinations": {
-   "complete": false,
-   "variants": 5,
+   "complete": true,
+   "variants": 6,
    "full": 6,
-   "allowed": [
-    "Type=Segments, State=Default",
-    "Type=Segments, State=Empty",
-    "Type=Value, State=Default",
-    "Type=Value, State=Empty",
-    "Type=Value, State=Overload"
-   ],
-   "forbidden": [
-    "Type=Segments, State=Overload"
-   ],
-   "forbiddenPairs": [
-    {
-     "Type": "Segments",
-     "State": "Overload"
-    }
-   ],
-   "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
   }
  },
  "properties": {
@@ -117,14 +103,14 @@
     "figmaDefault": "Default"
    }
   ],
-  "variants": 5,
+  "variants": 6,
   "full": 6,
   "props": [
    {
     "name": "Value",
     "type": "text",
     "default": "20 561",
-    "boundIn": 3,
+    "boundIn": 4,
     "service": false,
     "partialReason": null
    },
@@ -132,7 +118,7 @@
     "name": "Caption",
     "type": "text",
     "default": "Всего устройств",
-    "boundIn": 1,
+    "boundIn": 2,
     "service": false,
     "partialReason": null
    },
@@ -140,7 +126,7 @@
     "name": "Show legend",
     "type": "boolean",
     "default": true,
-    "boundIn": 2,
+    "boundIn": 3,
     "service": false,
     "partialReason": null
    }
@@ -284,7 +270,7 @@
    "type/heading/xl/size"
   ],
   "minmax": [],
-  "rawCount": 31,
+  "rawCount": 41,
   "raw": [
    "(root):gap=16",
    "(root):w=306",
@@ -306,11 +292,11 @@
   "nested": [
    {
     "name": "Legend item",
-    "count": 8
+    "count": 12
    },
    {
     "name": "Badge",
-    "count": 2
+    "count": 3
    }
   ],
   "base": null,
@@ -339,7 +325,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1673,
+  "descriptionLength": 1829,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -349,7 +335,8 @@
    "Когда нет:",
    "Правила:",
    "Type (01.",
-   "State=Overload (08."
+   "State=Overload (08.",
+   "Overload, 08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -500,7 +487,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+    "evidence": "docs/ds-manifest.json"
    }
   ]
  },
@@ -526,7 +513,6 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

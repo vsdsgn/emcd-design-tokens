@@ -387,9 +387,17 @@
     "Bars · Error · Positive",
     "Bars · Hover · Positive",
     "Bars · Skeleton · Positive",
+    "Dual area · Default · Gaps",
+    "Dual area · Default · Negative",
     "Dual area · Default · Positive",
+    "Dual area · Empty · Positive",
+    "Dual area · Error · Positive",
     "Dual area · Hover · Positive",
+    "Line + Bars · Default · Gaps",
+    "Line + Bars · Default · Negative",
     "Line + Bars · Default · Positive",
+    "Line + Bars · Empty · Positive",
+    "Line + Bars · Error · Positive",
     "Line + Bars · Hover · Positive",
     "Line + Bars · Skeleton · Positive",
     "Line · Default · Gaps",
@@ -398,15 +406,24 @@
     "Line · Disabled · Positive",
     "Line · Empty · Positive",
     "Line · Error · Positive",
+    "Line · Hover · Gaps",
     "Line · Hover · Positive",
     "Line · Skeleton · Positive",
+    "Multi-line · Default · Gaps",
+    "Multi-line · Default · Negative",
     "Multi-line · Default · Positive",
+    "Multi-line · Empty · Positive",
+    "Multi-line · Error · Positive",
     "Multi-line · Hover · Positive",
     "Range bars · Default · Positive",
     "Range bars · Empty · Positive",
+    "Range bars · Error · Positive",
     "Range bars · Hover · Positive",
     "Range bars · Skeleton · Positive",
+    "Stacked bars · Default · Gaps",
     "Stacked bars · Default · Positive",
+    "Stacked bars · Empty · Positive",
+    "Stacked bars · Error · Positive",
     "Stacked bars · Hover · Positive"
    ]
   },
@@ -1266,32 +1283,6 @@
     "Screen · Welcome · None · Default"
    ]
   },
-  "Key-value row": {
-   "id": "199:227",
-   "axes": [
-    "Emphasis",
-    "Leader",
-    "State"
-   ],
-   "variants": [
-    "Default · Off · Default",
-    "Default · Off · No data",
-    "Default · Off · Skeleton",
-    "Default · Off · Stale",
-    "Default · On · Default",
-    "Default · On · No data",
-    "Default · On · Skeleton",
-    "Default · On · Stale",
-    "Muted · Off · Default",
-    "Muted · Off · Skeleton",
-    "Muted · On · Default",
-    "Muted · On · Skeleton",
-    "Total · Off · Default",
-    "Total · Off · Skeleton",
-    "Total · On · Default",
-    "Total · On · Skeleton"
-   ]
-  },
   "Sparkline": {
    "id": "2480:3080",
    "axes": [
@@ -1299,31 +1290,26 @@
     "Values"
    ],
    "variants": [
+    "Area · Gaps",
+    "Area · Negative",
     "Area · Positive",
     "Bars · Gaps",
     "Bars · Negative",
     "Bars · Positive",
+    "Dual area · Gaps",
+    "Dual area · Negative",
     "Dual area · Positive",
+    "Line + Bars · Gaps",
+    "Line + Bars · Negative",
     "Line + Bars · Positive",
     "Line · Gaps",
     "Line · Negative",
     "Line · Positive",
+    "Multi-line · Gaps",
+    "Multi-line · Negative",
     "Multi-line · Positive",
+    "Stacked bars · Gaps",
     "Stacked bars · Positive"
-   ]
-  },
-  "Chart tooltip": {
-   "id": "101:974",
-   "axes": [
-    "Rows",
-    "Data"
-   ],
-   "variants": [
-    "1 · No data",
-    "1 · Value",
-    "2 · Value",
-    "3 · Value",
-    "4 · Value"
    ]
   },
   "Fleet summary": {
@@ -1339,29 +1325,21 @@
     "Capacity · Row · Overload",
     "Capacity · Row · Stale",
     "Capacity · Stack · Default",
+    "Capacity · Stack · No data",
     "Capacity · Stack · Overload",
+    "Capacity · Stack · Stale",
     "Hashrate · Row · Default",
+    "Hashrate · Row · No data",
+    "Hashrate · Row · Stale",
     "Hashrate · Stack · Default",
+    "Hashrate · Stack · No data",
+    "Hashrate · Stack · Stale",
     "Statuses · Row · Default",
     "Statuses · Row · No data",
     "Statuses · Row · Stale",
     "Statuses · Stack · Default",
     "Statuses · Stack · No data",
     "Statuses · Stack · Stale"
-   ]
-  },
-  "Chart gauge": {
-   "id": "2617:113",
-   "axes": [
-    "Type",
-    "State"
-   ],
-   "variants": [
-    "Segments · Default",
-    "Segments · Empty",
-    "Value · Default",
-    "Value · Empty",
-    "Value · Overload"
    ]
   }
  }

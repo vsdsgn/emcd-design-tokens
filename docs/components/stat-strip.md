@@ -26,8 +26,8 @@
 - hero (label · value; только Hero)
 - hero divider (Divider Horizontal; только Hero)
 - stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption; у stat 3 — label row: label · info ⓘ)
-- Слои с токенами: `header`, `title`, `Button`, `hero`, `label`, `value`, `stats`, `stat 1`, `caption`, `stat 2`, `stat 3`, `label row`, `info`, `stat 4`, `stale`, `updated`.
-- Вложено: `Button` ×5, `Divider` ×10, иконки ×6.
+- Слои с токенами: `header`, `title`, `Button`, `hero`, `label`, `value`, `stats`, `stat 1`, `caption`, `stat 2`, `stat 3`, `label row`, `info`, `stat 4`, `stats row`, `stale`, `updated`.
+- Вложено: `Button` ×9, `Divider` ×18, иконки ×12.
 - Служебные слои (вариантов из 9): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
@@ -47,7 +47,7 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Show captions | булево | вкл | 4 из 9 · так задумано: Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack |
+| Show captions | булево | вкл | 6 из 9 · так задумано: Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack |
 | Show divider | булево | вкл | 9 из 9 |
 | Show stat 4 | булево | вкл | 9 из 9 |
 | Show stat 3 | булево | вкл | 9 из 9 |
@@ -83,11 +83,12 @@
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
 - `stat 2`: интервал `space/12`, `space/4`, `space/8`.
 - `stat 3`: интервал `space/12`, `space/4`, `space/8`.
-- `label row`: интервал `space/4`.
+- `label row`: интервал `space/4`, `space/8`.
 - `info`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `stat 4`: интервал `space/12`, `space/4`, `space/8`.
+- `stats row`: интервал `space/20`.
 - `stale`: интервал `space/4`.
-- `updated`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `updated`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
 - Min / max корня: minWidth 280 size/card/min.
 - Значений без переменной: 9 (напр. `(root):w=1096`, `(root):w=343`).
 
@@ -97,7 +98,7 @@
 ## 12. Figma projection
 - Набор `Stat strip`, вариантов 9 из 9; оси: Layout, State.
 - Борда: «Stat strip — борда · шаблон v3», разделов 10.
-- Описание: 2830 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет: State (08.
+- Описание: 3085 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет: State (08. Stale, 08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatStrip`), Vue `packages/vue/src/DsStatStrip.vue`, CSS `claude-ds/components/StatStrip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

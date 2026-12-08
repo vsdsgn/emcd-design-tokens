@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-bar",
  "name": "Status bar",
- "version": "fd5ad41b12fb",
+ "version": "99d1700970a8",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -327,9 +327,9 @@
    "no data": [
     "f:text/tertiary",
     "fontFamily:font/family/text",
-    "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
     "fontWeight:font-weight/medium",
-    "lineHeight:type/label/md/line-height"
+    "lineHeight:type/label/sm/line-height"
    ],
    "caption row": [
     "gap:space/8"

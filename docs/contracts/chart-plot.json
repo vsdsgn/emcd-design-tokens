@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-plot",
  "name": "Chart plot",
- "version": "2563eac224e1",
+ "version": "6e9a7929aba2",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -57,9 +57,9 @@
    "Hover — Chart crosshair (точка `border/accent`, кольцо `surface/current` × `border/width/focus`, ореол 0.24) + Chart tooltip."
   ],
   "nested": {
-   "Chart crosshair": 7,
-   "Chart tooltip": 8,
-   "Button": 3
+   "Chart crosshair": 8,
+   "Chart tooltip": 9,
+   "Button": 8
   },
   "serviceLayers": {
    "ring": 0,
@@ -87,7 +87,7 @@
   ],
   "combinations": {
    "complete": false,
-   "variants": 37,
+   "variants": 54,
    "full": 144,
    "allowed": [
     "Type=Area, State=Default, Values=Gaps",
@@ -106,9 +106,17 @@
     "Type=Bars, State=Error, Values=Positive",
     "Type=Bars, State=Hover, Values=Positive",
     "Type=Bars, State=Skeleton, Values=Positive",
+    "Type=Dual area, State=Default, Values=Gaps",
+    "Type=Dual area, State=Default, Values=Negative",
     "Type=Dual area, State=Default, Values=Positive",
+    "Type=Dual area, State=Empty, Values=Positive",
+    "Type=Dual area, State=Error, Values=Positive",
     "Type=Dual area, State=Hover, Values=Positive",
+    "Type=Line + Bars, State=Default, Values=Gaps",
+    "Type=Line + Bars, State=Default, Values=Negative",
     "Type=Line + Bars, State=Default, Values=Positive",
+    "Type=Line + Bars, State=Empty, Values=Positive",
+    "Type=Line + Bars, State=Error, Values=Positive",
     "Type=Line + Bars, State=Hover, Values=Positive",
     "Type=Line + Bars, State=Skeleton, Values=Positive",
     "Type=Line, State=Default, Values=Gaps",
@@ -117,15 +125,24 @@
     "Type=Line, State=Disabled, Values=Positive",
     "Type=Line, State=Empty, Values=Positive",
     "Type=Line, State=Error, Values=Positive",
+    "Type=Line, State=Hover, Values=Gaps",
     "Type=Line, State=Hover, Values=Positive",
     "Type=Line, State=Skeleton, Values=Positive",
+    "Type=Multi-line, State=Default, Values=Gaps",
+    "Type=Multi-line, State=Default, Values=Negative",
     "Type=Multi-line, State=Default, Values=Positive",
+    "Type=Multi-line, State=Empty, Values=Positive",
+    "Type=Multi-line, State=Error, Values=Positive",
     "Type=Multi-line, State=Hover, Values=Positive",
     "Type=Range bars, State=Default, Values=Positive",
     "Type=Range bars, State=Empty, Values=Positive",
+    "Type=Range bars, State=Error, Values=Positive",
     "Type=Range bars, State=Hover, Values=Positive",
     "Type=Range bars, State=Skeleton, Values=Positive",
+    "Type=Stacked bars, State=Default, Values=Gaps",
     "Type=Stacked bars, State=Default, Values=Positive",
+    "Type=Stacked bars, State=Empty, Values=Positive",
+    "Type=Stacked bars, State=Error, Values=Positive",
     "Type=Stacked bars, State=Hover, Values=Positive"
    ],
    "forbidden": [
@@ -140,7 +157,6 @@
     "Type=Bars, State=Error, Values=Negative",
     "Type=Bars, State=Error, Values=Gaps",
     "Type=Line, State=Hover, Values=Negative",
-    "Type=Line, State=Hover, Values=Gaps",
     "Type=Line, State=Skeleton, Values=Negative",
     "Type=Line, State=Skeleton, Values=Gaps",
     "Type=Line, State=Empty, Values=Negative",
@@ -159,67 +175,52 @@
     "Type=Area, State=Disabled, Values=Gaps",
     "Type=Area, State=Error, Values=Negative",
     "Type=Area, State=Error, Values=Gaps",
-    "Type=Line + Bars, State=Default, Values=Negative",
-    "Type=Line + Bars, State=Default, Values=Gaps",
     "Type=Line + Bars, State=Hover, Values=Negative",
     "Type=Line + Bars, State=Hover, Values=Gaps",
     "Type=Line + Bars, State=Skeleton, Values=Negative",
     "Type=Line + Bars, State=Skeleton, Values=Gaps",
-    "Type=Line + Bars, State=Empty, Values=Positive",
     "Type=Line + Bars, State=Empty, Values=Negative",
     "Type=Line + Bars, State=Empty, Values=Gaps",
     "Type=Line + Bars, State=Disabled, Values=Positive",
     "Type=Line + Bars, State=Disabled, Values=Negative",
     "Type=Line + Bars, State=Disabled, Values=Gaps",
-    "Type=Line + Bars, State=Error, Values=Positive",
     "Type=Line + Bars, State=Error, Values=Negative",
     "Type=Line + Bars, State=Error, Values=Gaps",
-    "Type=Multi-line, State=Default, Values=Negative",
-    "Type=Multi-line, State=Default, Values=Gaps",
     "Type=Multi-line, State=Hover, Values=Negative",
     "Type=Multi-line, State=Hover, Values=Gaps",
     "Type=Multi-line, State=Skeleton, Values=Positive",
     "Type=Multi-line, State=Skeleton, Values=Negative",
     "Type=Multi-line, State=Skeleton, Values=Gaps",
-    "Type=Multi-line, State=Empty, Values=Positive",
     "Type=Multi-line, State=Empty, Values=Negative",
     "Type=Multi-line, State=Empty, Values=Gaps",
     "Type=Multi-line, State=Disabled, Values=Positive",
     "Type=Multi-line, State=Disabled, Values=Negative",
     "Type=Multi-line, State=Disabled, Values=Gaps",
-    "Type=Multi-line, State=Error, Values=Positive",
     "Type=Multi-line, State=Error, Values=Negative",
     "Type=Multi-line, State=Error, Values=Gaps",
-    "Type=Dual area, State=Default, Values=Negative",
-    "Type=Dual area, State=Default, Values=Gaps",
     "Type=Dual area, State=Hover, Values=Negative",
     "Type=Dual area, State=Hover, Values=Gaps",
     "Type=Dual area, State=Skeleton, Values=Positive",
     "Type=Dual area, State=Skeleton, Values=Negative",
     "Type=Dual area, State=Skeleton, Values=Gaps",
-    "Type=Dual area, State=Empty, Values=Positive",
     "Type=Dual area, State=Empty, Values=Negative",
     "Type=Dual area, State=Empty, Values=Gaps",
     "Type=Dual area, State=Disabled, Values=Positive",
     "Type=Dual area, State=Disabled, Values=Negative",
     "Type=Dual area, State=Disabled, Values=Gaps",
-    "Type=Dual area, State=Error, Values=Positive",
     "Type=Dual area, State=Error, Values=Negative",
     "Type=Dual area, State=Error, Values=Gaps",
     "Type=Stacked bars, State=Default, Values=Negative",
-    "Type=Stacked bars, State=Default, Values=Gaps",
     "Type=Stacked bars, State=Hover, Values=Negative",
     "Type=Stacked bars, State=Hover, Values=Gaps",
     "Type=Stacked bars, State=Skeleton, Values=Positive",
     "Type=Stacked bars, State=Skeleton, Values=Negative",
     "Type=Stacked bars, State=Skeleton, Values=Gaps",
-    "Type=Stacked bars, State=Empty, Values=Positive",
     "Type=Stacked bars, State=Empty, Values=Negative",
     "Type=Stacked bars, State=Empty, Values=Gaps",
     "Type=Stacked bars, State=Disabled, Values=Positive",
     "Type=Stacked bars, State=Disabled, Values=Negative",
     "Type=Stacked bars, State=Disabled, Values=Gaps",
-    "Type=Stacked bars, State=Error, Values=Positive",
     "Type=Stacked bars, State=Error, Values=Negative",
     "Type=Stacked bars, State=Error, Values=Gaps",
     "Type=Range bars, State=Default, Values=Negative",
@@ -233,22 +234,13 @@
     "Type=Range bars, State=Disabled, Values=Positive",
     "Type=Range bars, State=Disabled, Values=Negative",
     "Type=Range bars, State=Disabled, Values=Gaps",
-    "Type=Range bars, State=Error, Values=Positive",
     "Type=Range bars, State=Error, Values=Negative",
     "Type=Range bars, State=Error, Values=Gaps"
    ],
    "forbiddenPairs": [
     {
      "Type": "Line + Bars",
-     "State": "Empty"
-    },
-    {
-     "Type": "Line + Bars",
      "State": "Disabled"
-    },
-    {
-     "Type": "Line + Bars",
-     "State": "Error"
     },
     {
      "Type": "Multi-line",
@@ -256,15 +248,7 @@
     },
     {
      "Type": "Multi-line",
-     "State": "Empty"
-    },
-    {
-     "Type": "Multi-line",
      "State": "Disabled"
-    },
-    {
-     "Type": "Multi-line",
-     "State": "Error"
     },
     {
      "Type": "Dual area",
@@ -272,15 +256,7 @@
     },
     {
      "Type": "Dual area",
-     "State": "Empty"
-    },
-    {
-     "Type": "Dual area",
      "State": "Disabled"
-    },
-    {
-     "Type": "Dual area",
-     "State": "Error"
     },
     {
      "Type": "Stacked bars",
@@ -288,55 +264,15 @@
     },
     {
      "Type": "Stacked bars",
-     "State": "Empty"
-    },
-    {
-     "Type": "Stacked bars",
      "State": "Disabled"
-    },
-    {
-     "Type": "Stacked bars",
-     "State": "Error"
     },
     {
      "Type": "Range bars",
      "State": "Disabled"
     },
     {
-     "Type": "Range bars",
-     "State": "Error"
-    },
-    {
-     "Type": "Line + Bars",
-     "Values": "Negative"
-    },
-    {
-     "Type": "Line + Bars",
-     "Values": "Gaps"
-    },
-    {
-     "Type": "Multi-line",
-     "Values": "Negative"
-    },
-    {
-     "Type": "Multi-line",
-     "Values": "Gaps"
-    },
-    {
-     "Type": "Dual area",
-     "Values": "Negative"
-    },
-    {
-     "Type": "Dual area",
-     "Values": "Gaps"
-    },
-    {
      "Type": "Stacked bars",
      "Values": "Negative"
-    },
-    {
-     "Type": "Stacked bars",
-     "Values": "Gaps"
     },
     {
      "Type": "Range bars",
@@ -349,10 +285,6 @@
     {
      "State": "Hover",
      "Values": "Negative"
-    },
-    {
-     "State": "Hover",
-     "Values": "Gaps"
     },
     {
      "State": "Skeleton",
@@ -387,7 +319,14 @@
      "Values": "Gaps"
     }
    ],
-   "forbiddenOther": [],
+   "forbiddenOther": [
+    "Type=Bars, State=Hover, Values=Gaps",
+    "Type=Area, State=Hover, Values=Gaps",
+    "Type=Line + Bars, State=Hover, Values=Gaps",
+    "Type=Multi-line, State=Hover, Values=Gaps",
+    "Type=Dual area, State=Hover, Values=Gaps",
+    "Type=Stacked bars, State=Hover, Values=Gaps"
+   ],
    "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
@@ -432,7 +371,7 @@
     "figmaDefault": "Positive"
    }
   ],
-  "variants": 37,
+  "variants": 54,
   "full": 144,
   "props": [],
   "notes": [
@@ -627,7 +566,8 @@
     "f:border/subtle"
    ],
    "bar · zero": [
-    "f:border/accent"
+    "f:border/accent",
+    "r:radius/2xs"
    ],
    "error": [
     "gap:space/8"
@@ -686,7 +626,7 @@
    "type/body/md/size"
   ],
   "minmax": [],
-  "rawCount": 137,
+  "rawCount": 171,
   "raw": [
    "(root):w=473",
    "(root):h=140",
@@ -713,15 +653,15 @@
   "nested": [
    {
     "name": "Chart crosshair",
-    "count": 7
-   },
-   {
-    "name": "Chart tooltip",
     "count": 8
    },
    {
+    "name": "Chart tooltip",
+    "count": 9
+   },
+   {
     "name": "Button",
-    "count": 3
+    "count": 8
    }
   ],
   "base": null,
@@ -754,7 +694,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 2345,
+  "descriptionLength": 2947,
   "descriptionHeads": [
    "Status:",
    "Level:",

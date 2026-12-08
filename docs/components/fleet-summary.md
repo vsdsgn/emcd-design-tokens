@@ -23,8 +23,8 @@
 - metrics (metric ×3: label · value — value · unit)
 - status bar (Status bar) или capacity bar (caption · track — used · legend)
 - Слои с токенами: `metrics`, `metric`, `label`, `value`, `status bar`, `unit`, `capacity bar`, `caption`, `track`, `used`, `legend`, `item · Используемая`, `marker`, `icon/info-tooltip`, `item · Остаток`, `title`, `no data`, `caption row`, `stale`, `updated`, `overload`, `over`, `item · Превышение`.
-- Вложено: `Status bar` ×6, `Marker` ×10, иконки ×11, `Badge` ×2.
-- Служебные слои (вариантов из 14): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Status bar` ×12, `Marker` ×12, иконки ×14, `Badge` ×2.
+- Служебные слои (вариантов из 20): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Ось State: Default · No data · Stale · Overload. Группа модели состояний (`docs/components.md`) — определить при переводе в beta.
@@ -38,7 +38,7 @@
 | Layout | Row · Stack | Row |
 | State | Default · No data · Stale · Overload | Default |
 
-Матрица: 14 из 24.
+Матрица: 20 из 24.
 
 ## 6. Content / slots
 - Title, Label и Caption — одна строка, «…» (03.12)
@@ -79,16 +79,16 @@
 - `overload`: заливка / цвет `status/danger/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
 - `over`: заливка / цвет `status/danger/solid`; радиус `radius/xs`.
 - `item · Превышение`: интервал `space/6`; maxw `size/legend-item/max`.
-- Min / max корня: minWidth 280 size/card/min.
-- Значений без переменной: 18 (напр. `(root):w=540`, `track:h=16`, `(root):w=343`).
+- Min / max корня: minWidth 280 size/card/min, minHeight 342 числом.
+- Значений без переменной: 28 (напр. `(root):w=540`, `track:h=16`, `(root):w=343`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Fleet summary`, вариантов 14 из 24; оси: Type, Layout, State.
+- Набор `Fleet summary`, вариантов 20 из 24; оси: Type, Layout, State.
 - Борда: «Fleet summary — борда · шаблон v3», разделов 11.
-- Описание: 2116 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет: State (08.
+- Описание: 2378 знаков, разделы: Status: Level: Источник: Правила: Когда использовать: Когда нет: State (08. Состояния, 08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`FleetSummary`), Vue `packages/vue/src/DsFleetSummary.vue`, CSS `claude-ds/components/FleetSummary/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -101,7 +101,8 @@
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: A11y:
-  - MATRIX: 14 из 24
+  - MATRIX: 20 из 24
+  - MINMAX: minh=342
   - RAW: `track:h=16`
 
 ## 15. Migration

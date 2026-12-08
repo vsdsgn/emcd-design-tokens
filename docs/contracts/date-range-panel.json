@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "date-range-panel",
  "name": "Date range panel",
- "version": "4da4ef335caf",
+ "version": "975d7a892b33",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -55,10 +55,10 @@
    "Своих служебных слоёв нет: кольцо фокуса и зоны нажатия — у Menu item, Date cell, Button."
   ],
   "nested": {
-   "Menu item": 36,
-   "Calendar": 9,
-   "Button": 18,
-   "(icons)": 2
+   "Menu item": 48,
+   "Calendar": 12,
+   "Button": 24,
+   "(icons)": 4
   },
   "serviceLayers": {
    "ring": 0,
@@ -138,8 +138,8 @@
    {
     "name": "Hint",
     "type": "text",
-    "default": "Конец периода — не позже сегодня",
-    "boundIn": 2,
+    "default": "Период — не больше 7 дней",
+    "boundIn": 4,
     "service": false,
     "partialReason": null
    }
@@ -275,7 +275,7 @@
    "type/label/md/size"
   ],
   "minmax": [],
-  "rawCount": 3,
+  "rawCount": 4,
   "raw": [
    "months:gap=24"
   ]
@@ -284,19 +284,19 @@
   "nested": [
    {
     "name": "Menu item",
-    "count": 36
+    "count": 48
    },
    {
     "name": "Calendar",
-    "count": 9
+    "count": 12
    },
    {
     "name": "Button",
-    "count": 18
+    "count": 24
    },
    {
     "name": "icons",
-    "count": 2
+    "count": 4
    }
   ],
   "base": null,

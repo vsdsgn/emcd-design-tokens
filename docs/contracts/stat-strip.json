@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-strip",
  "name": "Stat strip",
- "version": "328fd91ba0b0",
+ "version": "384351e99630",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -53,9 +53,9 @@
    "stats (stat 1 · stat 2 · stat 3 · divider · stat 4; stat: label · value — value · caption; у stat 3 — label row: label · info ⓘ)"
   ],
   "nested": {
-   "Button": 5,
-   "Divider": 10,
-   "(icons)": 6
+   "Button": 9,
+   "Divider": 18,
+   "(icons)": 12
   },
   "serviceLayers": {
    "ring": 0,
@@ -112,7 +112,7 @@
     "name": "Show captions",
     "type": "boolean",
     "default": true,
-    "boundIn": 4,
+    "boundIn": 6,
     "service": false,
     "partialReason": "Hero (03.12, 1:1 App 112802:82270): подписей под значениями нет — caption скрыт вариантом; свойство действует в Row и Stack"
    },
@@ -285,7 +285,8 @@
     "gap:space/8"
    ],
    "label row": [
-    "gap:space/4"
+    "gap:space/4",
+    "gap:space/8"
    ],
    "info": [
     "h:icon/size/sm",
@@ -296,6 +297,9 @@
     "gap:space/4",
     "gap:space/8"
    ],
+   "stats row": [
+    "gap:space/20"
+   ],
    "stale": [
     "gap:space/4"
    ],
@@ -303,8 +307,10 @@
     "f:text/tertiary",
     "fontFamily:font/family/text",
     "fontSize:type/label/md/size",
+    "fontSize:type/label/sm/size",
     "fontWeight:font-weight/medium",
-    "lineHeight:type/label/md/line-height"
+    "lineHeight:type/label/md/line-height",
+    "lineHeight:type/label/sm/line-height"
    ]
   },
   "all": [
@@ -361,15 +367,15 @@
   "nested": [
    {
     "name": "Button",
-    "count": 5
+    "count": 9
    },
    {
     "name": "Divider",
-    "count": 10
+    "count": 18
    },
    {
     "name": "icons",
-    "count": 6
+    "count": 12
    }
   ],
   "base": null,
@@ -395,7 +401,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 2830,
+  "descriptionLength": 3085,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -407,7 +413,8 @@
    "Отличия от источников —",
    "Когда использовать:",
    "Когда нет:",
-   "State (08."
+   "State (08.",
+   "Stale, 08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",

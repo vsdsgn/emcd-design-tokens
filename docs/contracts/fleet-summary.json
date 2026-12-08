@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "fleet-summary",
  "name": "Fleet summary",
- "version": "a541d67d740f",
+ "version": "8b38ebc3c77e",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -35,7 +35,8 @@
   "never": "Gauge; второй способ показать хешрейт с воркерами (в основном майнинге — Stat card Tone / строки App)",
   "limits": {
    "figma": [
-    "minw=280 size/card/min"
+    "minw=280 size/card/min",
+    "minh=342 RAW"
    ],
    "text": [
     "Value и Unit — число Heading/LG (07.12, E-140: как legacy Мониторинг 24 на Web; было Heading/XL — 32 на Large не умещалось в ячейку 156), одна строка, HUG с minWidth, не усекаются: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать",
@@ -51,9 +52,9 @@
    "status bar (Status bar) или capacity bar (caption · track — used · legend)"
   ],
   "nested": {
-   "Status bar": 6,
-   "Marker": 10,
-   "(icons)": 11,
+   "Status bar": 12,
+   "Marker": 12,
+   "(icons)": 14,
    "Badge": 2
   },
   "serviceLayers": {
@@ -74,7 +75,7 @@
   ],
   "combinations": {
    "complete": false,
-   "variants": 14,
+   "variants": 20,
    "full": 24,
    "allowed": [
     "Type=Capacity, Layout=Row, State=Default",
@@ -82,9 +83,15 @@
     "Type=Capacity, Layout=Row, State=Overload",
     "Type=Capacity, Layout=Row, State=Stale",
     "Type=Capacity, Layout=Stack, State=Default",
+    "Type=Capacity, Layout=Stack, State=No data",
     "Type=Capacity, Layout=Stack, State=Overload",
+    "Type=Capacity, Layout=Stack, State=Stale",
     "Type=Hashrate, Layout=Row, State=Default",
+    "Type=Hashrate, Layout=Row, State=No data",
+    "Type=Hashrate, Layout=Row, State=Stale",
     "Type=Hashrate, Layout=Stack, State=Default",
+    "Type=Hashrate, Layout=Stack, State=No data",
+    "Type=Hashrate, Layout=Stack, State=Stale",
     "Type=Statuses, Layout=Row, State=Default",
     "Type=Statuses, Layout=Row, State=No data",
     "Type=Statuses, Layout=Row, State=Stale",
@@ -95,13 +102,7 @@
    "forbidden": [
     "Type=Statuses, Layout=Row, State=Overload",
     "Type=Statuses, Layout=Stack, State=Overload",
-    "Type=Capacity, Layout=Stack, State=No data",
-    "Type=Capacity, Layout=Stack, State=Stale",
-    "Type=Hashrate, Layout=Row, State=No data",
-    "Type=Hashrate, Layout=Row, State=Stale",
     "Type=Hashrate, Layout=Row, State=Overload",
-    "Type=Hashrate, Layout=Stack, State=No data",
-    "Type=Hashrate, Layout=Stack, State=Stale",
     "Type=Hashrate, Layout=Stack, State=Overload"
    ],
    "forbiddenPairs": [
@@ -111,21 +112,10 @@
     },
     {
      "Type": "Hashrate",
-     "State": "No data"
-    },
-    {
-     "Type": "Hashrate",
-     "State": "Stale"
-    },
-    {
-     "Type": "Hashrate",
      "State": "Overload"
     }
    ],
-   "forbiddenOther": [
-    "Type=Capacity, Layout=Stack, State=No data",
-    "Type=Capacity, Layout=Stack, State=Stale"
-   ],
+   "forbiddenOther": [],
    "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
   }
  },
@@ -162,7 +152,7 @@
     "figmaDefault": "Default"
    }
   ],
-  "variants": 14,
+  "variants": 20,
   "full": 24,
   "props": [],
   "notes": []
@@ -359,9 +349,10 @@
    "type/label/sm/size"
   ],
   "minmax": [
-   "minw=280 size/card/min"
+   "minw=280 size/card/min",
+   "minh=342 RAW"
   ],
-  "rawCount": 18,
+  "rawCount": 28,
   "raw": [
    "(root):w=540",
    "track:h=16",
@@ -372,15 +363,15 @@
   "nested": [
    {
     "name": "Status bar",
-    "count": 6
+    "count": 12
    },
    {
     "name": "Marker",
-    "count": 10
+    "count": 12
    },
    {
     "name": "icons",
-    "count": 11
+    "count": 14
    },
    {
     "name": "Badge",
@@ -401,7 +392,7 @@
     "01 · Когда применять",
     "02 · Превью и анатомия",
     "03 · Свойства и варианты",
-    "04 · Варианты облика",
+    "04 · Состояния",
     "06 · На поверхностях",
     "08 · Движение",
     "09 · Правила",
@@ -411,7 +402,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 2116,
+  "descriptionLength": 2378,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -419,7 +410,8 @@
    "Правила:",
    "Когда использовать:",
    "Когда нет:",
-   "State (08."
+   "State (08.",
+   "Состояния, 08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -531,7 +523,11 @@
    },
    {
     "code": "MATRIX",
-    "text": "14 из 24"
+    "text": "20 из 24"
+   },
+   {
+    "code": "MINMAX",
+    "text": "minh=342"
    },
    {
     "code": "RAW",
@@ -547,7 +543,7 @@
    {
     "id": "manifest-findings",
     "status": "issues",
-    "evidence": "3 замечаний npm run draft-audit"
+    "evidence": "4 замечаний npm run draft-audit"
    },
    {
     "id": "stand",

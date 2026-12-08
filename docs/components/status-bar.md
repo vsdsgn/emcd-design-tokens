@@ -91,7 +91,7 @@
 - `item · Success`: интервал `space/6`.
 - `item · Neutral`: интервал `space/6`.
 - `segment · empty`: заливка / цвет `status/neutral/subtle`; радиус `radius/xs`.
-- `no data`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
+- `no data`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/sm`.
 - `caption row`: интервал `space/8`.
 - `stale`: интервал `space/4`.
 - `updated`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.

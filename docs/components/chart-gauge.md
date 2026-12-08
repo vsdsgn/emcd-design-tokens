@@ -23,8 +23,8 @@
 ## 3. Anatomy
 - Segments: `gauge` — сегменты (векторы с обводкой 16, `status/danger|warning|success|neutral/solid`) и `center` (`value` Heading/XL `text/primary`, `caption` Body/MD `text/secondary`, зазор 4) → `legend` (зазор 24 между колонками, 8 между строками; отступ от дуги 16).
 - Value: `track` и `value` — дуги толщиной 14.5 (`control/track`, `status/success/solid`), `value` Display/MD `text/success`, `status` Badge S, `min` / `max` / `t1` / `t2` — Body/SM `text/tertiary`.
-- Вложено: `Legend item` ×8, `Badge` ×2.
-- Служебные слои (вариантов из 5): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Вложено: `Legend item` ×12, `Badge` ×3.
+- Служебные слои (вариантов из 6): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Группа модели состояний (`docs/components.md`): нет у самого набора: данные, не контрол; пункты легенды — Legend item со своими состояниями.
@@ -38,15 +38,15 @@
 | Type | Segments · Value | Segments |
 | State | Default · Empty · Overload | Default |
 
-Матрица: 5 из 6.
+Матрица полная: 6 вариантов.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Value | текст | «20 561» | 3 из 5 |
-| Caption | текст | «Всего устройств» | 1 из 5 |
-| Show legend | булево | вкл | 2 из 5 |
+| Value | текст | «20 561» | 4 из 6 |
+| Caption | текст | «Всего устройств» | 2 из 6 |
+| Show legend | булево | вкл | 3 из 6 |
 
 ## 6. Content / slots
 - Value — итог числом с разделителем тысяч («20 561»); Caption — что считаем («Всего устройств»).
@@ -77,15 +77,15 @@
 - `max`: заливка / цвет `text/danger`, `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `t1`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `t2`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
-- Значений без переменной: 31 (напр. `(root):gap=16`, `(root):w=306`, `segment · Сбой:sw=16`, `segment · Риск:sw=16`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- Значений без переменной: 41 (напр. `(root):gap=16`, `(root):w=306`, `segment · Сбой:sw=16`, `segment · Риск:sw=16`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
 
 ## 12. Figma projection
-- Набор `Chart gauge`, вариантов 5 из 6; оси: Type, State.
+- Набор `Chart gauge`, вариантов 6 из 6; оси: Type, State.
 - Борда: «Chart gauge — борда · шаблон v3», разделов 11.
-- Описание: 1673 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Когда нет: Правила: Type (01. State=Overload (08.
+- Описание: 1829 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Когда нет: Правила: Type (01. State=Overload (08. Overload, 08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartGauge`), Vue `packages/vue/src/DsChartGauge.vue`, CSS `claude-ds/components/ChartGauge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

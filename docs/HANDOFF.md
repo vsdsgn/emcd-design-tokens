@@ -53,6 +53,13 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 08.12 — GOAL-7 Q2 / Q3, итерация 2: Figma (единственный писатель)
+- **Наборы (E-543, E-544):** Fleet summary 20 вариантов (No data / Stale у всех Type и Layout, сетка), Stat strip Stale — одна отметка, высота = Default, Key-value row 24, Chart tooltip 8, Chart gauge 6, Chart plot 54, Sparkline 20. Нет и не будет без решения: Negative у Stacked bars и Range bars, Gaps у Range bars; Hover у Negative / Gaps — только Line Gaps.
+- **Борды** 16 наборов Q2 пересобраны (`board-v3-patch` из узла). **Манифест** переснят по 18 страницам (E-568 закрыт), `figma-variants.json` — Chart plot, Sparkline, Fleet summary.
+- **Конструкции:** §7.7.1 API-ключ (3098:9973) и §7.7.2 ссылка наблюдателя (3100:10385) пересобраны, Web + Compact, одно состояние на кадр; §Q2-2 (3408:43761) — новые варианты в Compact, Dark, Geometria, WL; стенд §Q2 — E-569, чекбокс в Table row, поле оси. Секции страницы переставлены без наложений (E-600).
+- **Ворота:** lint-lite 7 страниц — остаток в E-609; layout-audit `screens` 92 кадра — находки только §3.11a (E-608); `npm run contracts` — 0 ошибок; `contracts:check` — 2 ошибки CDS (bundle после коммита кода 044eff4a, не от Figma) — нужна синхронизация Claude DS.
+- **Не сделано:** бэклог Q3 F3-01, F3-02, F3-03, F3-08, F3-09, F3-12, F3-13, F3-14, F3-15 (закрыт только F3-06); каркас без сайдбара (E-604); Toggle FILL (E-601); усечения на шрифтах брендов (E-602, E-603); код новых вариантов (L-092) — по этому отчёту. Publish Components — за Стефаном.
+
 ## 08.12 — GOAL-7 Q2 / Q8, итерация 2: код (без Figma; наборы Stat strip, Fleet summary, Chart plot, Sparkline, Chart tooltip, Chart gauge, Key-value row не трогались)
 - **Вложенные действия** — List item, Card, Transaction (React = Vue), как у Table row: помощник `nestedActionGuard` в ядре `@data-core`; `as="div"` + действие — Tab и Enter; строка-ссылка не уходит по `href` от вложенной кнопки (E-572). Notification в коде нет — не проверено (E-574).
 - **Повтор и офлайн** — `createRetry`, `retryDelay`, `isOnline`, `watchOnline` (состояния `idle → loading → ready | error | offline`, последние данные с давностью, один запрос за раз); вёрстка — по `docs/patterns.md` §6.1 (рецепт там же), у Empty state и Status screen состояний не добавлял — пробел макета в OPEN-QUESTIONS.

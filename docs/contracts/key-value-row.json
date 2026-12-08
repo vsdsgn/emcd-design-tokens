@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "key-value-row",
  "name": "Key-value row",
- "version": "f42598213dc4",
+ "version": "005ef9cac7c5",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -59,7 +59,7 @@
   ],
   "nested": {
    "Skeleton": 6,
-   "(icons)": 2
+   "(icons)": 6
   },
   "serviceLayers": {
    "ring": 0,
@@ -80,57 +80,13 @@
    "Stale"
   ],
   "combinations": {
-   "complete": false,
-   "variants": 16,
+   "complete": true,
+   "variants": 24,
    "full": 24,
-   "allowed": [
-    "Emphasis=Default, Leader=Off, State=Default",
-    "Emphasis=Default, Leader=Off, State=No data",
-    "Emphasis=Default, Leader=Off, State=Skeleton",
-    "Emphasis=Default, Leader=Off, State=Stale",
-    "Emphasis=Default, Leader=On, State=Default",
-    "Emphasis=Default, Leader=On, State=No data",
-    "Emphasis=Default, Leader=On, State=Skeleton",
-    "Emphasis=Default, Leader=On, State=Stale",
-    "Emphasis=Muted, Leader=Off, State=Default",
-    "Emphasis=Muted, Leader=Off, State=Skeleton",
-    "Emphasis=Muted, Leader=On, State=Default",
-    "Emphasis=Muted, Leader=On, State=Skeleton",
-    "Emphasis=Total, Leader=Off, State=Default",
-    "Emphasis=Total, Leader=Off, State=Skeleton",
-    "Emphasis=Total, Leader=On, State=Default",
-    "Emphasis=Total, Leader=On, State=Skeleton"
-   ],
-   "forbidden": [
-    "Emphasis=Total, Leader=Off, State=No data",
-    "Emphasis=Total, Leader=Off, State=Stale",
-    "Emphasis=Total, Leader=On, State=No data",
-    "Emphasis=Total, Leader=On, State=Stale",
-    "Emphasis=Muted, Leader=Off, State=No data",
-    "Emphasis=Muted, Leader=Off, State=Stale",
-    "Emphasis=Muted, Leader=On, State=No data",
-    "Emphasis=Muted, Leader=On, State=Stale"
-   ],
-   "forbiddenPairs": [
-    {
-     "Emphasis": "Total",
-     "State": "No data"
-    },
-    {
-     "Emphasis": "Total",
-     "State": "Stale"
-    },
-    {
-     "Emphasis": "Muted",
-     "State": "No data"
-    },
-    {
-     "Emphasis": "Muted",
-     "State": "Stale"
-    }
-   ],
-   "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
   }
  },
  "properties": {
@@ -166,14 +122,14 @@
     "figmaDefault": "Default"
    }
   ],
-  "variants": 16,
+  "variants": 24,
   "full": 24,
   "props": [
    {
     "name": "Key",
     "type": "text",
     "default": "Комиссия сети",
-    "boundIn": 16,
+    "boundIn": 24,
     "service": false,
     "partialReason": null
    },
@@ -181,7 +137,7 @@
     "name": "Value",
     "type": "text",
     "default": "0.00050000 BTC",
-    "boundIn": 16,
+    "boundIn": 24,
     "service": false,
     "partialReason": null
    }
@@ -252,8 +208,11 @@
     "f:text/tertiary",
     "fontFamily:font/family/text",
     "fontSize:type/body/md/size",
+    "fontSize:type/label/md/size",
+    "fontWeight:font-weight/medium",
     "fontWeight:font-weight/regular",
-    "lineHeight:type/body/md/line-height"
+    "lineHeight:type/body/md/line-height",
+    "lineHeight:type/label/md/line-height"
    ],
    "value group": [
     "gap:space/4"
@@ -284,7 +243,7 @@
   "minmax": [
    "minw=120 size/row/content-min"
   ],
-  "rawCount": 16,
+  "rawCount": 24,
   "raw": [
    "(root):w=360"
   ]
@@ -297,7 +256,7 @@
    },
    {
     "name": "icons",
-    "count": 2
+    "count": 6
    }
   ],
   "base": null,
@@ -328,7 +287,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1330,
+  "descriptionLength": 1544,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -479,7 +438,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+    "evidence": "docs/ds-manifest.json"
    }
   ]
  },
@@ -511,7 +470,6 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

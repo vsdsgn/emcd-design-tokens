@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-tooltip",
  "name": "Chart tooltip",
- "version": "2522ccaedd4c",
+ "version": "1bd81bf74c79",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -55,7 +55,7 @@
    "`row 1`…`row 4` (по краям): `label` (Marker Shape=Bar `size/legend-swatch` + `series` `text/secondary`, зазор `space/8`, отступ справа `space/16`) и `value` (`text/primary`); оба текста `type/label/sm`, medium."
   ],
   "nested": {
-   "Marker": 11
+   "Marker": 20
   },
   "serviceLayers": {
    "ring": 0,
@@ -71,37 +71,13 @@
   ],
   "axis": null,
   "combinations": {
-   "complete": false,
-   "variants": 5,
+   "complete": true,
+   "variants": 8,
    "full": 8,
-   "allowed": [
-    "Rows=1, Data=No data",
-    "Rows=1, Data=Value",
-    "Rows=2, Data=Value",
-    "Rows=3, Data=Value",
-    "Rows=4, Data=Value"
-   ],
-   "forbidden": [
-    "Rows=2, Data=No data",
-    "Rows=3, Data=No data",
-    "Rows=4, Data=No data"
-   ],
-   "forbiddenPairs": [
-    {
-     "Rows": "2",
-     "Data": "No data"
-    },
-    {
-     "Rows": "3",
-     "Data": "No data"
-    },
-    {
-     "Rows": "4",
-     "Data": "No data"
-    }
-   ],
-   "forbiddenOther": [],
-   "source": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+   "allowed": "all",
+   "forbidden": [],
+   "forbiddenPairs": [],
+   "source": "docs/ds-manifest.json"
   }
  },
  "properties": {
@@ -127,14 +103,14 @@
     "figmaDefault": "Value"
    }
   ],
-  "variants": 5,
+  "variants": 8,
   "full": 8,
   "props": [
    {
     "name": "Show date",
     "type": "boolean",
     "default": true,
-    "boundIn": 5,
+    "boundIn": 8,
     "service": false,
     "partialReason": null
    },
@@ -142,7 +118,7 @@
     "name": "Show more",
     "type": "boolean",
     "default": false,
-    "boundIn": 5,
+    "boundIn": 8,
     "service": false,
     "partialReason": null
    },
@@ -150,7 +126,7 @@
     "name": "More",
     "type": "text",
     "default": "+2",
-    "boundIn": 5,
+    "boundIn": 8,
     "service": false,
     "partialReason": null
    },
@@ -348,7 +324,7 @@
   "nested": [
    {
     "name": "Marker",
-    "count": 11
+    "count": 20
    }
   ],
   "base": null,
@@ -380,7 +356,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1213,
+  "descriptionLength": 1327,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -390,7 +366,8 @@
    "Правила:",
    "A11y:",
    "01.",
-   "Data (08."
+   "Data (08.",
+   "Data=No data, 08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -519,7 +496,7 @@
    {
     "id": "combinations",
     "status": "known",
-    "evidence": "docs/contracts/sources/figma-variants.json (2026-12-08)"
+    "evidence": "docs/ds-manifest.json"
    }
   ]
  },
@@ -550,7 +527,6 @@
  "sources": [
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
-  "docs/contracts/sources/figma-variants.json",
   "docs/when-figma.json",
   "packages/react/index.d.ts",
   "packages/vue/src",

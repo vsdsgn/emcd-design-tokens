@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "sparkline",
  "name": "Sparkline",
- "version": "172c0b0ddf4a",
+ "version": "8ab3b458b7dd",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -58,73 +58,37 @@
   "axis": null,
   "combinations": {
    "complete": false,
-   "variants": 11,
+   "variants": 20,
    "full": 21,
    "allowed": [
+    "Type=Area, Values=Gaps",
+    "Type=Area, Values=Negative",
     "Type=Area, Values=Positive",
     "Type=Bars, Values=Gaps",
     "Type=Bars, Values=Negative",
     "Type=Bars, Values=Positive",
+    "Type=Dual area, Values=Gaps",
+    "Type=Dual area, Values=Negative",
     "Type=Dual area, Values=Positive",
+    "Type=Line + Bars, Values=Gaps",
+    "Type=Line + Bars, Values=Negative",
     "Type=Line + Bars, Values=Positive",
     "Type=Line, Values=Gaps",
     "Type=Line, Values=Negative",
     "Type=Line, Values=Positive",
+    "Type=Multi-line, Values=Gaps",
+    "Type=Multi-line, Values=Negative",
     "Type=Multi-line, Values=Positive",
+    "Type=Stacked bars, Values=Gaps",
     "Type=Stacked bars, Values=Positive"
    ],
    "forbidden": [
-    "Type=Area, Values=Negative",
-    "Type=Area, Values=Gaps",
-    "Type=Line + Bars, Values=Negative",
-    "Type=Line + Bars, Values=Gaps",
-    "Type=Multi-line, Values=Negative",
-    "Type=Multi-line, Values=Gaps",
-    "Type=Dual area, Values=Negative",
-    "Type=Dual area, Values=Gaps",
-    "Type=Stacked bars, Values=Negative",
-    "Type=Stacked bars, Values=Gaps"
+    "Type=Stacked bars, Values=Negative"
    ],
    "forbiddenPairs": [
     {
-     "Type": "Area",
-     "Values": "Negative"
-    },
-    {
-     "Type": "Area",
-     "Values": "Gaps"
-    },
-    {
-     "Type": "Line + Bars",
-     "Values": "Negative"
-    },
-    {
-     "Type": "Line + Bars",
-     "Values": "Gaps"
-    },
-    {
-     "Type": "Multi-line",
-     "Values": "Negative"
-    },
-    {
-     "Type": "Multi-line",
-     "Values": "Gaps"
-    },
-    {
-     "Type": "Dual area",
-     "Values": "Negative"
-    },
-    {
-     "Type": "Dual area",
-     "Values": "Gaps"
-    },
-    {
      "Type": "Stacked bars",
      "Values": "Negative"
-    },
-    {
-     "Type": "Stacked bars",
-     "Values": "Gaps"
     }
    ],
    "forbiddenOther": [],
@@ -158,14 +122,14 @@
     "figmaDefault": "Positive"
    }
   ],
-  "variants": 11,
+  "variants": 20,
   "full": 21,
   "props": [
    {
     "name": "End point",
     "type": "boolean",
     "default": false,
-    "boundIn": 4,
+    "boundIn": 6,
     "service": false,
     "partialReason": "только линейные типы (Line, Area): у столбиков и составных типов точки конца нет"
    }
@@ -210,7 +174,8 @@
    ],
    "area": [
     "f:border/accent",
-    "f:data/4"
+    "f:data/4",
+    "o:chart/opacity/area"
    ],
    "line 1": [
     "s:border/accent",
@@ -260,6 +225,7 @@
    "border/strong",
    "border/subtle",
    "border/width/focus",
+   "chart/opacity/area",
    "chart/stroke",
    "data/2",
    "data/3",
@@ -268,7 +234,7 @@
    "surface/current"
   ],
   "minmax": [],
-  "rawCount": 29,
+  "rawCount": 55,
   "raw": [
    "(root):w=80",
    "(root):h=24",
@@ -302,7 +268,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1157,
+  "descriptionLength": 1368,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -313,7 +279,8 @@
    "A11y:",
    "Поиск:",
    "End point (28.",
-   "Values (08."
+   "Values (08.",
+   "Values, 08."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -397,7 +364,7 @@
    },
    {
     "code": "MATRIX",
-    "text": "11 из 21"
+    "text": "20 из 21"
    },
    {
     "code": "RAW",

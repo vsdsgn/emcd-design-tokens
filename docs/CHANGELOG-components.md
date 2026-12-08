@@ -2,6 +2,15 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-08 — GOAL-7 ит. 2 (Figma): состояния данных у оставшихся вариантов, Stat strip Stale, образцы API-ключа и ссылки наблюдателя
+- **Fleet summary** (`2774:1053`, 14 → 20 вар.): No data и Stale у Capacity Stack и Hashrate Row / Stack; высота = Default; набор — сеткой State × (Type, Layout); доля `used` = 69 / 115; «Всего устройств» 30 561.
+- **Stat strip** (`3032:545`): Stale — одна отметка давности в строке подписи у дальнего края, высота = Default во всех Layout; значения Stale — `text/secondary`.
+- **Key-value row** (`199:227`, 16 → 24): No data и Stale у Total и Muted. **Chart tooltip** (`101:974`, 5 → 8): No data у Rows 2–4. **Chart gauge** (`2617:113`, 5 → 6): Segments Overload.
+- **Chart plot** (`97:921`, 37 → 54): Error и Empty у всех типов, Negative и Gaps у составных типов, Hover над пропуском (Line). **Sparkline** (`2480:3080`, 11 → 20): Negative и Gaps.
+- **Борды** 16 наборов Q2 пересобраны по живым наборам; борды и примеры отодвинуты от наборов.
+- **Конструкции:** §7.7.1 и §7.7.2 пересобраны (маска секрета, 2FA, отзыв; список ссылок, форма, публичная страница, истёкшая ссылка); §Q2-2 — новые варианты в Compact, Dark и на брендах; стенд §Q2 — значок USDT, Table row с чекбоксом, поле 8 у Chart axis.
+- Код не менялся (L-092): высоты и новые состояния в CSS / React / Vue — отдельным шагом по этому отчёту. Манифест переснят (18 страниц), `figma-variants.json` — 3 набора.
+
 ## 2026-12-08 — код после Figma итерации 2 GOAL-6 (L-092): Top bar, Status summary, слои layer/*
 - **Top bar (CSS, NM-22, E-445):** под `:where(.emcd-fit)` — `min-height: var(--size-top-bar-height)` (Mobile web 52 · iOS / Android 64 · Web 48 по `data-platform`) и поля `space/4`, как Figma 08.12; без класса — прежние 56 и `space/8`.
 - **Status summary (CSS, NM-23, E-410):** под `emcd-fit` Column — плитки и `tiles` по содержимому (`flex: none`), «Все воркеры» сразу под плитками; рядом тянется Chart card. Row не меняется. Контракт: строка про «Все воркеры» только в Row исправлена (E-198 — оба).
