@@ -53,8 +53,8 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
-## 08.12 — GOAL-6 E9: Claude DS (тот же артефакт, версия 148+)
-- **Claude DS синхронизирован 08.12** (версия 148 — файлы, затем index с ассетами): бандл / типы / bundle.css = репо (E-455 закрыт), Status summary / Top bar README и превью; карточка Alert удалена (E-416 закрыт); проза README — surface-level-*, табличные цифры (E-458).
+## 08.12 — GOAL-6 E9: Claude DS (тот же артефакт, версии 148–150)
+- **Claude DS синхронизирован 08.12** (`324ab7f`; версия 148 — файлы, 149 — index с ассетами, 150 — таблица статусов без Alert, E-464; read-back: 0 изменений, снимок `live-snapshot.json` 1796702292-1007): бандл / типы / bundle.css = репо (E-455 закрыт), Status summary / Top bar README и превью; карточка Alert удалена (E-416 закрыт); проза README — surface-level-*, табличные цифры (E-458).
 - Реестр: `claude-ds/registry.json` + `scripts/cds-registry.mjs` (`--write` — README карточек-спецификаций из контрактов, `--check` — в `contracts:check`): 87 наборов beta = 60 карточек + 11 спецификаций (Accordion, Address, Code input, Dropdown panel, Input amount, Multiselect, Radio card, Selection group, Step, Step progress, Scrollbar) + 12 в чужой карточке + 4 платформенных исключения (E-456, L-112).
 - Слияния: Counter = Badge Content=Number, Spinner = Progress circle Indeterminate, Legend swatch = Marker, Coin / Coin stack = Avatar / Avatar group Type=Coin — в README карточек и системы (E-457).
 - Разделы из репо (`scripts/claude-ds-sections.mjs`): layouts, constructions, patterns, motion, platforms, brands-themes, icons, transfer-spec (`claude-ds/sections/transfer-spec.md`: шаблон + пример дашборда Mining US). Ассеты: Icons 167, Navigation 12, Coins 29, Logos 5.
