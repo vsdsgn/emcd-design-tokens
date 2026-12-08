@@ -94,7 +94,7 @@
 
 - Vue: `<DsKeyValueRow>`; Flutter: `DsKeyValueRow`.
 - Props: `emphasis`: default | total | muted; `leader`: boolean; `label` (Key в Figma: `key` занят во Vue и React); `value`: строка или слот; `state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен); `noDataText`, `staleLabel` — тексты для читалки.
-- Состояния (Default, Skeleton, No data, Stale): Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2).
+- Состояния (Default, Skeleton, No data, Stale): Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); сочетаются с любым `emphasis` и `leader` — матрица Figma полная, 24 (ит. 2, E-543); высота строки в No data и Stale = Default (часы не задают базовую линию; проверка в Chromium — `npm run test:layout`).
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

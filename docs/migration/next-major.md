@@ -52,3 +52,5 @@
 1. Применить пункты очереди в коде (умолчания, имена, классы; `emcd-fit`-правила — без `:where(.emcd-fit)`), убрать предупреждения.
 2. `node scripts/api-diff.mjs --snapshot <тег релиза>` — новый эталон; очистить `items` в `next-major.json`, таблицу выше — в `CHANGELOG.md` раздел версии.
 3. `npm run code`, `npm run defaults`, `npm run api-diff`, `npm run test:code`, превью Light / Dark, «обнови Claude DS».
+
+Stat strip (E-635, 08.12): `emcd-fit` truncation applies to labels, not numeric values. Value and Hero value wrap within their container (R-DAT-04); no numeric content is hidden.

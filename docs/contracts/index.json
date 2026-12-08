@@ -220,7 +220,7 @@
    "kind": "full",
    "status": "draft",
    "level": "organism",
-   "version": "aee7732b2932",
+   "version": "18d75064a11c",
    "file": "chart-gauge.json",
    "md": "docs/components/chart-gauge.md"
   },
@@ -242,7 +242,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "6e9a7929aba2",
+   "version": "91321a391bc0",
    "file": "chart-plot.json",
    "md": "docs/components/chart-plot.md"
   },
@@ -253,7 +253,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "1bd81bf74c79",
+   "version": "dc7f90d561c3",
    "file": "chart-tooltip.json",
    "md": "docs/components/chart-tooltip.md"
   },
@@ -407,7 +407,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "8b38ebc3c77e",
+   "version": "aa45417ec8ff",
    "file": "fleet-summary.json",
    "md": "docs/components/fleet-summary.md"
   },
@@ -495,7 +495,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "005ef9cac7c5",
+   "version": "7b4849557199",
    "file": "key-value-row.json",
    "md": "docs/components/key-value-row.md"
   },
@@ -1001,7 +1001,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "384351e99630",
+   "version": "274b55112822",
    "file": "stat-strip.json",
    "md": "docs/components/stat-strip.md"
   },
@@ -1023,7 +1023,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "99d1700970a8",
+   "version": "e6c7f6ad9ff0",
    "file": "status-bar.json",
    "md": "docs/components/status-bar.md"
   },

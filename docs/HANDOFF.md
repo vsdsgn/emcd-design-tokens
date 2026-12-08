@@ -53,6 +53,16 @@ Legacy: DS Web FIGMA_FILE_KEY_REDACTED · DS App FIGMA_FILE_KEY_REDACTED · DS S
 
 - **Claude DS синхронизирован 24.11** (`4d90e23`): токены 20 изм. (display/sm), React 74, +36 компонентов с README / превью; версия артефакта 72. Foundations ↔ репо: 969 переменных, 0 расхождений (сверка хешами после Publish 24.11).
 
+## 08.12 — GOAL-7 Q2 / Q8, итерация 2: код после Figma-шага (L-092; Figma только читалась)
+- **Stat strip Stale** (E-544 → E-620): одна отметка давности в строке подписи у дальнего края — Row колонкой за показателями, Stack в строке первой подписи, Hero в строке подписи главного значения; в потоке, с подписью не пересекается; высота = Default. React = Vue.
+- **Chart gauge Segments Overload** (E-624): `state="overload"` или `percent > 100` — итог `text/danger`, Badge Danger под подписью, высота та же.
+- **Fleet summary / Status bar No data** (E-622, E-623): «Нет данных» Label/SM на месте легенды, легенда — невидимая подложка (высота = Default и при переносе); «—» без единицы; в Overload в легенде «Превышение» без числа. **Key-value row Stale** — высота = Default (E-621).
+- **Без правки кода, с тестами:** Key-value row 24 из 24, Chart tooltip No data Rows 1–4, Chart plot Error / Empty / Negative / Gaps у составных типов, Sparkline Negative / Gaps.
+- **Тесты:** `tests/code/q2.mjs` 327 → 473 (на `9c9d9050` падают 24 новых); новый `tests/xbrowser/state-heights.mjs` в `npm run test:layout` — 27 проверок в Chromium, до правки падают 22 (L-123).
+- **Claude DS (репо):** блок Q2 в превью 7 наборов собирается из кода — `scripts/preview-q2.mjs` (`--check` в `test:code`), превью Sparkline дополнено составными типами; README 8 наборов. **Нужна синхронизация Claude DS.**
+- **Правила:** `docs/patterns.md` — §6.1 «состояние не меняет высоту», «пропуск на графике», §7.7.1 и §7.7.2 — правила образцов.
+- **Не сделано (не «пройдено»):** бэклог F3-01…F3-15 (нет шага Figma); Negative у Stacked bars — нет решения; Stat strip Row Stale сужает показатели (E-625); Total 45 / 40 (E-626); DSP Vue и Flutter — данных нет.
+
 ## 08.12 — GOAL-7 Q2 / Q3, итерация 2: Figma (единственный писатель)
 - **Наборы (E-543, E-544):** Fleet summary 20 вариантов (No data / Stale у всех Type и Layout, сетка), Stat strip Stale — одна отметка, высота = Default, Key-value row 24, Chart tooltip 8, Chart gauge 6, Chart plot 54, Sparkline 20. Нет и не будет без решения: Negative у Stacked bars и Range bars, Gaps у Range bars; Hover у Negative / Gaps — только Line Gaps.
 - **Борды** 16 наборов Q2 пересобраны (`board-v3-patch` из узла). **Манифест** переснят по 18 страницам (E-568 закрыт), `figma-variants.json` — Chart plot, Sparkline, Fleet summary.
@@ -949,3 +959,6 @@ Button заменён: новый компонент «Button» (страниц�
 - Сделано по правилу «состав и вид — legacy, числа — ближайшие по шкале»; подробности — `docs/migration/legacy-1to1-audit-2026-12-01.md`, раздел «Группа 1».
 - Поля: M 48, L 56, новый S 40 (поиск в Menu / Dropdown panel). Chip S/M, Segment/Segmented M/L, Tab S, Toggle M — выровнены. Toggle без обводки (решение 27.11).
 - Группа 2 (поверхности) — тоже сделана: Modal 16, Sheet 12, Suggest 12 / 10. Ждёт Publish Components. Группа 3 (данные) — сделана: шапка таблицы 40, строка 80, Stat/Chart card Display/MD, Chart tooltip стекло. Дальше — группа 4 (Top bar, Page header) и 5 (недостающее из legacy).
+
+## 08.12 — Codex: восстановление после отключения Claude
+Изолированный checkpoint Q2/Q6 и исправление E-635; подробности и границы проверки: `docs/review/codex-recovery-2026-12-08.md`. Исходный рабочий каталог сохранён. Claude DS требует входа; синхронизация и Publish Figma не выполнены. GOAL-7 не закрыт.

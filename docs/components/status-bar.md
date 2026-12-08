@@ -111,7 +111,7 @@
 
 - Vue: `<DsStatusBar>`; Flutter: `DsStatusBar`.
 - Props: `caption`: строка или слот; `showCaption`: boolean = true; `showLegend`: boolean = true; `segments`: [{ tone: danger | warning | success | neutral, label, count, value }] — вместо свойств Figma «Danger label», «Danger value», «Show danger» и т. д.: сегмент дорожки — при count > 0, пункт легенды — у каждого статуса, значение `value` или count: известный ноль — «0», count не задан — «—» (08.12, E-499; E-158 пересмотрена); статуса нет в продукте — не передавать; `state`: default | no-data | stale; `updated`: давность для stale; `noDataText` = «Нет данных».
-- Состояния (Default, No data, Stale): No data, Stale — значения prop `state` (08.12, GOAL-7 Q2).
+- Состояния (Default, No data, Stale): No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); No data: «Нет данных» (Label/SM) на месте легенды, высота = Default и при переносе пунктов (ит. 2, E-543).
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

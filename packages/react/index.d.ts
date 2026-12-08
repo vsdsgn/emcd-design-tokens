@@ -1573,11 +1573,12 @@ export declare function TabBarDeprecated(props: TabBarDeprecatedProps): JSX.Elem
 // ───────────── Пачка 02.12 — структурные пункты синка 01.12 ─────────────
 export interface ChartGaugeSegment { tone: 'danger' | 'warning' | 'success' | 'neutral' | 'info'; label?: ReactNode; count: number; value?: ReactNode }
 export interface ChartGaugeProps {
-  /** 08.12: подпись Badge при перегрузке (type="value", percent > 100 или state="overload"): «Перегрузка 112 %». */
+  /** 08.12: подпись Badge при перегрузке (percent > 100 или state="overload", оба type): «Перегрузка 112 %». */
   overloadLabel?: string;
   /** segments — распределение по 2–5 статусам с итогом и легендой; value — одно значение на шкале (как legacy bar widget circle). */
   type?: 'segments' | 'value';
-  /** empty — серая дуга, «—», «Нет данных», значения 0. */
+  /** empty — серая дуга, «—», «Нет данных», в легенде «—». overload (и само при percent > 100): value — полная дуга danger + Badge «Перегрузка N %»;
+   *  segments (08.12 ит. 2) — итог text/danger и Badge Danger под подписью, сегменты и легенда как в Default, высота та же. */
   state?: 'default' | 'empty' | 'overload';
   /** От плохого к хорошему: danger → warning → success → neutral. Сегмент не меньше 8 % дуги. */
   segments?: ChartGaugeSegment[];
@@ -1587,9 +1588,9 @@ export interface ChartGaugeProps {
   showLegend?: boolean;
   /** value: статус дуги, значения и Badge. */
   tone?: 'success' | 'warning' | 'danger' | 'neutral';
-  /** value: заполнение 0–100. */
+  /** value: заполнение 0–100; больше 100 — перегрузка (и у segments: число в Badge «Перегрузка N %»). */
   percent?: number;
-  /** value: подпись Badge S статуса («Низкий риск»). */
+  /** value: подпись Badge S статуса («Низкий риск»); при перегрузке — свой текст Badge вместо «Перегрузка N %» (оба type). */
   badge?: ReactNode;
   /** value: подписи порогов [min, t1, t2, max] (Body/SM, text/tertiary). */
   scale?: ReactNode[];
@@ -1904,7 +1905,7 @@ export interface TableSummaryBarProps {
 }
 /** Stat strip (draft, виджет) — 2–4 показателя в ряд на равной ширине; Divider перед последним (итоговым). */
 export interface StatStripProps {
-  /** 08.12 (GOAL-7 Q2): no-data — значения «—», подпись «Нет данных»; stale — значения text/secondary, давность (updated) один раз под показателями. Больше 4 показателей — предупреждение разработки (E-494). */
+  /** 08.12 (GOAL-7 Q2): no-data — значения «—», подпись «Нет данных»; stale — значения text/secondary, давность (updated) — одна отметка в строке подписи у дальнего края: row — колонкой за показателями, stack — в строке первой подписи, hero — в строке подписи главного значения; высота карточки = Default (ит. 2, E-544). Больше 4 показателей — предупреждение разработки (E-494). */
   state?: 'default' | 'no-data' | 'stale';
   /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
   updated?: ReactNode;

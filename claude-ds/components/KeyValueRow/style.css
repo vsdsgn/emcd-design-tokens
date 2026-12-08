@@ -27,5 +27,7 @@
 /* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (ноль — «0», это значение); устарело — значение text/secondary, перед ним часы 16 (зазор space/4) */
 .emcd-kv--no-data .emcd-kv__value { color: var(--text-tertiary); }
 .emcd-kv--stale .emcd-kv__value { display: inline-flex; align-items: center; gap: var(--space-4, 4px); color: var(--text-secondary); }
-.emcd-kv__stale { display: inline-flex; flex: none; color: var(--icon-tertiary); }
+/* ит. 2 (E-543): часы не задают базовую линию значения — у обёртки строка нулевой ширины, значок по центру строки; высота строки Stale = Default (36 / Total — как Default) */
+.emcd-kv__stale { display: inline-flex; align-items: center; flex: none; height: var(--type-body-md-line-height, 20px); color: var(--icon-tertiary); }
+.emcd-kv__stale::before { content: "\200b"; }
 .emcd-kv__stale svg { width: 16px; height: 16px; }

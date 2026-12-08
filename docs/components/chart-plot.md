@@ -124,7 +124,7 @@
 
 - Vue: `<DsChartPlot>`; Flutter: `DsChartPlot`.
 - Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars (Range bars — только в Figma); `series`: [{ name, data, unit, format, marker }]; `labels`, `xTicks`, `yLeft`, `yRight`, `format`, `height`; `state`: default | skeleton | empty | disabled | error; `emptyText`; `errorText`, `retryLabel`, повтор — `onRetry` (React) / событие `retry` (Vue, `showRetry`); `interactive`: boolean = true; `index` (v-model:index), `dates`, `times`, `valueFormat`, `noDataText`; ось Values — не prop, а данные: отрицательное число → шкала со знаком и линия нуля; null / '' / NaN → пропуск.
-- Состояния (Default, Hover, Skeleton, Empty, Disabled, Error): Hover — из платформы, не props; Skeleton, Empty, Disabled, Error — значения prop `state`; Empty ставится и сам, когда нет ни одной конечной точки (08.12, E-484).
+- Состояния (Default, Hover, Skeleton, Empty, Disabled, Error): Hover — из платформы, не props; Skeleton, Empty, Disabled, Error — значения prop `state` у всех семи `type` (Error и Empty у составных типов в Figma — ит. 2, E-543); Empty ставится и сам, когда нет ни одной конечной точки (08.12, E-484). Отрицательные значения и пропуски — по данным у любого `type`; в Figma Negative нет у Stacked bars (в коде стопка со знаком строится — применять по решению продукта). Пропуск: полоса на слот точки, линия и область заканчиваются в последней точке перед ней (без интерполяции до края полосы), столбец с пропуском не рисуется; тултип над пропуском — «—» и «Нет данных».
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

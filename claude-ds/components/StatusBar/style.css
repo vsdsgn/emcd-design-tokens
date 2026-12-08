@@ -24,7 +24,11 @@
 
 /* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — пустая дорожка control/track и «Нет данных», легенды нет; устарело — дорожка приглушена, в строке подписи справа часы и давность */
 .emcd-status-bar--no-data .emcd-status-bar__track { border-radius: var(--radius-xs, 4px); background: var(--control-track); }
-.emcd-status-bar__no-data { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+/* ит. 2 (E-543, Figma «no data» — Label/SM Medium): высота = Default — текст стоит на месте легенды, легенда под ним невидима и держит высоту (в том числе при переносе пунктов) */
+.emcd-status-bar__no-data { margin: 0; color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-status-bar__foot { display: grid; min-width: 0; }
+.emcd-status-bar__foot > * { grid-area: 1 / 1; min-width: 0; }
+.emcd-status-bar__legend--ghost { visibility: hidden; }
 .emcd-status-bar--stale .emcd-status-bar__caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-status-bar__caption-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .emcd-status-bar--stale .emcd-status-bar__track { opacity: 0.45; }

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "key-value-row",
  "name": "Key-value row",
- "version": "005ef9cac7c5",
+ "version": "7b4849557199",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -338,7 +338,7 @@
     "`stale`",
     "`noData`"
    ],
-   "note": "Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)"
+   "note": "Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); сочетаются с любым `emphasis` и `leader` — матрица Figma полная, 24 (ит. 2, E-543); высота строки в No data и Stale = Default (часы не задают базовую линию; проверка в Chromium — `npm run test:layout`)"
   },
   "notes": []
  },

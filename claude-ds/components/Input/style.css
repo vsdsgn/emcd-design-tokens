@@ -30,12 +30,12 @@
 /* Слоты: leading (иконка, монета) · inline (суффикс, единица) · trailing (действие, спиннер) */
 .emcd-input__leading, .emcd-input__trailing { display: inline-flex; flex: none; color: var(--icon-secondary, var(--text-secondary)); }
 .emcd-input__leading svg, .emcd-input__trailing svg { width: 20px; height: 20px; }
-.emcd-input__trailing { margin-left: 2px; }
+.emcd-input__trailing { margin-inline-start: 2px; }
 .emcd-input__suffix { flex: none; font: 400 var(--fs)/var(--lh) var(--font-sans); color: var(--text-secondary); }
 /* Helper переносится, Counter прижат к концу */
 .emcd-field__row { display: flex; gap: 8px; align-items: flex-start; }
 .emcd-field__hint { font: 400 12px/16px var(--font-sans); color: var(--text-tertiary); }
-.emcd-field__counter { flex: none; margin-left: auto; font: 400 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.emcd-field__counter { flex: none; margin-inline-start: auto; font: 400 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
 /* Error */
 .emcd-field--error .emcd-input, .emcd-field--error .emcd-textarea { border-color: var(--control-border-error); }
 .emcd-field--error .emcd-field__hint { color: var(--text-danger); }

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "fleet-summary",
  "name": "Fleet summary",
- "version": "8b38ebc3c77e",
+ "version": "aa45417ec8ff",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -450,7 +450,7 @@
     "`overload`",
     "`noData`"
    ],
-   "note": "No data, Stale, Overload — значения prop `state`; Overload (capacity) ставится и сам при used > total; предел 0 или неизвестен — «Нет данных» (08.12, E-485)"
+   "note": "No data, Stale — значения prop `state` у всех `type` и `layout` (ит. 2, E-543): высота = Default — «Нет данных» стоит на месте легенды, единица у «—» не выводится; Overload (capacity) — только по данным, при used > total: в легенде «Превышение» без числа (число — метрика продукта, `title` и имя дорожки); предел 0 или неизвестен — «Нет данных» (08.12, E-485)"
   },
   "notes": []
  },

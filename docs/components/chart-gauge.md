@@ -91,8 +91,8 @@
 Код в репо: React `packages/react/src/index.js` (`ChartGauge`), Vue `packages/vue/src/DsChartGauge.vue`, CSS `claude-ds/components/ChartGauge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartGauge>`; Flutter: `DsChartGauge`.
-- Props: `type`: segments | value; `state`: default | empty | overload; `segments`: [{ tone, label, count, value }]; `value`, `caption`; `showLegend`: boolean = true; `tone`, `percent`, `badge`, `scale` — для type=value; `emptyCaption` = «Нет данных», `overloadLabel` = «Перегрузка»; `label`; выбор пункта легенды — `onSegment` (React) / `interactive` + событие `segment` (Vue).
-- Состояния (Default, Empty, Overload): Empty, Overload — значения prop `state`; Overload (type=value) ставится и сам при percent > 100 (08.12, GOAL-7 Q2); в Empty легенда «—», не «0» (E-499).
+- Props: `type`: segments | value; `state`: default | empty | overload; `segments`: [{ tone, label, count, value }]; `value`, `caption`; `showLegend`: boolean = true; `tone`, `scale` — для type=value; `percent`, `badge` — type=value и перегрузка type=segments; `emptyCaption` = «Нет данных», `overloadLabel` = «Перегрузка»; `label`; выбор пункта легенды — `onSegment` (React) / `interactive` + событие `segment` (Vue).
+- Состояния (Default, Empty, Overload): Empty, Overload — значения prop `state`; Overload ставится и сам при percent > 100 (08.12, GOAL-7 Q2): type=value — полная дуга danger и Badge «Перегрузка N %»; type=segments (ит. 2) — итог text/danger и Badge Danger под подписью (без percent — `badge` или одно слово), сегменты и легенда как в Default, высота та же; в Empty легенда «—», не «0» (E-499).
 - Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине.
 
 ## 14. Acceptance (2026-12-08)

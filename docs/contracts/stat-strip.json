@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "stat-strip",
  "name": "Stat strip",
- "version": "384351e99630",
+ "version": "274b55112822",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -436,7 +436,7 @@
    "`showDivider`: boolean = true",
    "`showHeader`: boolean = false; `title`, `headerTrailing`",
    "`state`: default | no-data | stale",
-   "`updated`: давность для stale (один раз под показателями); `noDataText`",
+   "`updated`: давность для stale — одна отметка в строке подписи у дальнего края (row — колонкой за показателями, stack — в строке первой подписи, hero — в строке подписи главного значения); `noDataText`",
    "`label`"
   ],
   "propsSource": "code",
@@ -452,7 +452,7 @@
     "`stale`",
     "`noData`"
    ],
-   "note": "No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)"
+   "note": "No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); высота карточки в No data и Stale = Default во всех `layout` (ит. 2, E-544; проверка в Chromium — `npm run test:layout`). В Row отметка занимает свою колонку: показатели уже на её ширину + space/20"
   },
   "notes": []
  },

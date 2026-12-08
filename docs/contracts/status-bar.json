@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-bar",
  "name": "Status bar",
- "version": "99d1700970a8",
+ "version": "e6c7f6ad9ff0",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -460,7 +460,7 @@
     "`stale`",
     "`noData`"
    ],
-   "note": "No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)"
+   "note": "No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); No data: «Нет данных» (Label/SM) на месте легенды, высота = Default и при переносе пунктов (ит. 2, E-543)"
   },
   "notes": []
  },

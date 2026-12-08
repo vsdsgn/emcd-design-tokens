@@ -43,3 +43,6 @@
 
 /* State=Overload (08.12, GOAL-7 Q2), Type=Value: полная дуга status/danger/solid (тон Danger) + Badge «Перегрузка N %» — число и слово, не только цвет */
 .emcd-gauge--overload { --tone: var(--status-danger-solid); --tone-text: var(--text-danger); }
+/* Type=Segments, State=Overload (08.12 ит. 2, Figma 3400:5703): итог text/danger, под подписью Badge Danger «Перегрузка N %»; сегменты и легенда — как в Default.
+   Центр прижат к низу дуги и растёт вверх — высота набора не меняется (225 при 306). */
+.emcd-gauge--overload:not(.emcd-gauge--value) .emcd-gauge__total { color: var(--text-danger); }

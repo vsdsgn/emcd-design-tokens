@@ -18,7 +18,7 @@ const msg = computed(() => props.error || props.hint);
   <label :class="['emcd-field', size !== 'm' && `emcd-field--${size}`, isError && 'emcd-field--error', state === 'disabled' && 'emcd-field--disabled', state === 'readonly' && 'emcd-field--readonly']">
     <span v-if="label" class="emcd-field__label">{{ label }}</span>
     <textarea v-model="model" v-bind="$attrs" class="emcd-textarea" :maxlength="maxlength" :disabled="state === 'disabled'" :readonly="state === 'readonly'" :aria-invalid="isError || undefined" :aria-describedby="msg ? id : undefined"></textarea>
-    <span v-if="msg || maxlength" class="emcd-field__row"><span v-if="msg" :id="id" class="emcd-field__hint">{{ msg }}</span><span v-if="maxlength" class="emcd-field__counter">{{ model.length }}/{{ maxlength }}</span></span>
+    <span v-if="msg || maxlength" class="emcd-field__row"><span v-if="msg" :id="id" class="emcd-field__hint" :role="isError ? 'alert' : undefined">{{ msg }}</span><span v-if="maxlength" class="emcd-field__counter">{{ model.length }}/{{ maxlength }}</span></span>
   </label>
 </template>
 <script>

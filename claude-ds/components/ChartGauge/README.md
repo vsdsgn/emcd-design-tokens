@@ -19,3 +19,5 @@
 Классы: `emcd-gauge [--value] [--{success|warning|danger|neutral}] [--empty]`, `__arc`, `__svg`, `__track [--round]`, `__segment --{tone}`, `__value-arc`, `__center`, `__total`, `__caption`, `__number`, `__tick --{min|max|t1|t2}`, `__legend`.
 
 **Перегрузка и пустое состояние (08.12, GOAL-7 Q2; E-499):** Type=Value при `percent > 100` или `state="overload"` — полная дуга `status/danger/solid` и Badge «Перегрузка 112 %». В `state="empty"` значения легенды — «—», не «0»: нет данных — не ноль; известный ноль (`count: 0`) показывается «0».
+
+**Перегрузка у Type=Segments (08.12, ит. 2; Figma 3400:5703):** `state="overload"` или `percent > 100` — итог `text/danger` и под подписью Badge Danger «Перегрузка 112 %» (`badge` — свой текст; без `percent` — одно слово «Перегрузка», число не выдумывается); сегменты и легенда — как в Default, высота набора та же (центр растёт вверх). Класс: `emcd-gauge--overload` (без `--value`).

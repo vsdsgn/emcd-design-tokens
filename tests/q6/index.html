@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-brand="emcd" data-platform="web" data-style="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Q6 · страница-нагрузка · EMCD DS 2.0</title>
+<link rel="stylesheet" href="/build/css/ds.min.css">
+<link rel="stylesheet" href="/packages/styles/components.css">
+<style>
+  /* Каркас страницы — продуктовая вёрстка стенда (не DS): только токены. */
+  html, body { margin: 0; }
+  body { background: var(--surface-level-0); color: var(--text-primary); font-family: var(--type-family-body, system-ui, sans-serif); }
+  .q6-shell { display: flex; min-height: 100vh; align-items: stretch; }
+  .q6-main { flex: 1; min-width: 0; padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-24); box-sizing: border-box; }
+  .q6-grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .q6-row { display: flex; gap: var(--space-12); flex-wrap: wrap; align-items: center; }
+  .q6-col { display: flex; flex-direction: column; gap: var(--space-16); }
+  .q6-mobile { display: flex; flex-direction: column; min-height: 100vh; }
+  .q6-mobile__body { flex: 1; padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-16); padding-bottom: 96px; }
+  .q6-mobile__bar { position: fixed; inset-inline: 0; bottom: 0; }
+  @media (max-width: 700px) { .q6-shell > nav, .q6-shell > aside { display: none; } .q6-main { padding: var(--space-16); } }
+</style>
+<script>
+  window.__lt = [];
+  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: 'longtask', buffered: true }); } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  for (const k of ['theme', 'brand', 'platform', 'style']) if (q.get(k)) document.documentElement.setAttribute('data-' + k, q.get(k));
+  if (q.get('fit')) document.documentElement.classList.add('emcd-fit');
+  // Закреплённый Tab bar: страница сама отводит под него поле прокрутки, иначе фокус уходит под панель (WCAG 2.4.11); sp=0 — без поля
+  if (q.get('s') === 'mobile' && q.get('sp') !== '0') document.documentElement.style.scrollPaddingBottom = '96px';
+  if (q.get('dir')) document.documentElement.setAttribute('dir', q.get('dir'));
+  if (q.get('lang')) document.documentElement.setAttribute('lang', q.get('lang'));
+</script>
+<script src="/tests/code/node_modules/react/umd/react.production.min.js"></script>
+<script src="/tests/code/node_modules/react-dom/umd/react-dom.production.min.js"></script>
+<script type="importmap">{ "imports": { "react": "/tests/q6/react-shim.js" } }</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/tests/q6/app.js"></script>
+</body>
+</html>

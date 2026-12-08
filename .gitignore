@@ -13,3 +13,4 @@ tests/code/.out-*/
 tests/code/.preview-sparkline*.mjs
 demo/mining/out/
 build/figma/
+tests/q6/out/

@@ -13,7 +13,7 @@
 .emcd-modal--sm .emcd-modal__title { font-size: var(--type-heading-lg-size, 24px); line-height: var(--type-heading-lg-line-height, 32px); letter-spacing: -0.01em; } /* Size=SM (23.11): подтверждение 400 — Heading/LG */
 .emcd-modal__desc { margin: 2px 0 0; font: 400 14px/20px var(--font-sans); color: var(--text-secondary); }
 .emcd-modal__coin { width: 32px; height: 32px; flex: none; border-radius: 50%; }
-.emcd-modal__close { margin-left: auto; flex: none; }
+.emcd-modal__close { margin-inline-start: auto; flex: none; } /* 08.12 (E-632): логическое поле — в RTL крестик у начала строки. См. docs/LESSONS.md#l-125 */
 .emcd-modal__divider { height: 1px; margin: 0; border: 0; background: var(--border-subtle); }
 .emcd-modal__body { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-8) var(--surface-padding-lg, 24px); font: 400 16px/24px var(--font-sans); color: var(--text-secondary); }
 .emcd-modal__body p { margin: 0; }
@@ -47,3 +47,7 @@
 :where(.emcd-fit) .emcd-modal__heading > div { flex: 1; min-width: 0; }
 :where(.emcd-fit) .emcd-modal__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 :where(.emcd-fit) .emcd-modal__heading :is(.emcd-modal__title, .emcd-modal__desc) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 08.12 (E-630, NM-29): окно с затемнением — слой поверх страницы, как Sheet: затемнение закреплено за окном просмотра (`layer/modal`), высокое окно прокручивается внутри затемнения.
+   Без `emcd-fit` затемнение остаётся в потоке (как было): слой даёт продукт. В следующем major — безусловно. См. docs/LESSONS.md#l-125 */
+:where(.emcd-fit) .emcd-modal-scrim { position: fixed; inset: 0; z-index: var(--layer-modal, 1200); box-sizing: border-box; overflow-y: auto; grid-template-columns: minmax(0, 1fr); }
+/* Колонка сетки не шире затемнения: окно 560 на узком экране сжимается (max-width: 100%), а не уходит за оба края. */

@@ -47,10 +47,27 @@
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
-:where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption, .emcd-stat-strip__title, .emcd-stat-strip__hero-label, .emcd-stat-strip__hero-value) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__caption, .emcd-stat-strip__title, .emcd-stat-strip__hero-label) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — значения «—» text/tertiary и подпись «Нет данных»; устарело — значения text/secondary, под показателями одна строка с часами и давностью */
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — значения «—» text/tertiary и подпись «Нет данных»; устарело — значения text/secondary и одна отметка давности (часы + «5 мин назад»)
+   в строке подписи у дальнего края — высота карточки = Default во всех Layout (ит. 2, E-544; Figma 3380:3823 · 3397:16818 · 3397:16890):
+   Row — отметка отдельной колонкой за показателями (stats row, зазор space/20), Stack — в строке первой подписи (зазор space/8), Hero — в строке подписи главного значения, подпись по центру.
+   Отметка в потоке: с подписью не пересекается при любой длине текста. */
 .emcd-stat-strip--no-data :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-tertiary); }
 .emcd-stat-strip--stale :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-secondary); }
-.emcd-stat-strip__updated { display: flex; min-width: 0; }
-.emcd-stat-strip__updated .emcd-data-age { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
+.emcd-stat-strip__age { flex: none; display: inline-flex; align-items: center; min-width: 0; max-width: 50%; }
+.emcd-stat-strip__age .emcd-data-age { min-width: 0; max-width: 100%; font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
+.emcd-stat-strip__stats-row { display: flex; align-items: flex-start; gap: var(--space-20, 20px); min-width: 0; }
+.emcd-stat-strip__stats-row > .emcd-stat-strip__stats { flex: 1 1 0; }
+.emcd-stat-strip__stats-row > .emcd-stat-strip__age { height: var(--type-label-lg-line-height, 24px); } /* по строке подписи Label/LG */
+.emcd-stat-strip__label-line { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-stat-strip__label-line > :first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat-strip__label-line > .emcd-stat-strip__label-row { overflow: visible; }
+/* Hero: боковые колонки равны, пока места хватает (подпись по центру); тесно — отметка не усекается, сжимается подпись («…») */
+.emcd-stat-strip__hero-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: var(--space-8, 8px); width: 100%; min-width: 0; }
+.emcd-stat-strip__hero-line > .emcd-stat-strip__hero-label { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat-strip__hero-line > .emcd-stat-strip__age { grid-column: 3; justify-self: end; max-width: none; }
+.emcd-stat-strip__hero-line .emcd-data-age { font-size: var(--type-label-sm-size, 12px); line-height: var(--type-label-sm-line-height, 16px); }
+
+/* E-635 / R-DAT-04: numeric values remain complete under emcd-fit. */
+:where(.emcd-fit) :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

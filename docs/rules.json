@@ -1075,7 +1075,7 @@
    "exceptions": [
     {
      "id": "X-MET-04-1",
-     "text": "Fleet summary и Chart gauge — закрыто кодом и тестом (E-485, E-553, tests/code/q2.mjs). Осталось: у Progress и Status bar поведение сверх 100 % не описано; в Figma у Chart gauge Segments нет Overload (E-543).",
+     "text": "Fleet summary и Chart gauge — закрыто кодом и тестом (E-485, E-553, tests/code/q2.mjs). Chart gauge Segments Overload — в Figma и в коде (ит. 2, 08.12; tests/code/q2.mjs, tests/xbrowser/state-heights.mjs). Осталось: у Progress и Status bar поведение сверх 100 % не описано; остаток симметрии осей — E-543.",
      "expires": "2027-03-31",
      "ref": "docs/ERRORS-LOG.md E-543"
     }

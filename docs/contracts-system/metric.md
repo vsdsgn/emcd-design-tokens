@@ -22,7 +22,7 @@
   - **EXCEPTION** `X-MET-02-1` (до 2027-03-31): Stat card, Chart metric, Stat strip, Fleet summary — State No data / Stale / Error в Figma и коде (167412ff; тест tests/code/q2.mjs). Осталось: у Status summary состояний данных нет; production DSP — значение строкой без состояний (E-483).
 - `R-MET-03` — Изменение (дельта) — знак и число; направление читается без цвета (знак или стрелка). _Источник: GOAL-7 Q5 (WCAG 1.4.1); §0.4 «Знак», 2026-12-08 (docs/patterns.md §0.4). Проверка: вручную._
 - `R-MET-04` — Перегрузка: значение сверх предела показывается числом как есть, шкала прижимается к границе, превышение отмечено тоном Danger и подписью. _Источник: GOAL-7 Q2 «перегрузка мощности», 2026-12-08 (docs/contracts-system/metric.md). Проверка: `tests/code/q2.mjs`._
-  - **EXCEPTION** `X-MET-04-1` (до 2027-03-31): Fleet summary и Chart gauge — закрыто кодом и тестом (E-485, E-553, tests/code/q2.mjs). Осталось: у Progress и Status bar поведение сверх 100 % не описано; в Figma у Chart gauge Segments нет Overload (E-543).
+  - **EXCEPTION** `X-MET-04-1` (до 2027-03-31): Fleet summary и Chart gauge — закрыто кодом и тестом (E-485, E-553, tests/code/q2.mjs). Chart gauge Segments Overload — в Figma и в коде (ит. 2, 08.12; tests/code/q2.mjs, tests/xbrowser/state-heights.mjs). Осталось: у Progress и Status bar поведение сверх 100 % не описано; остаток симметрии осей — E-543.
 - `R-MET-06` — Загрузка показателя — Skeleton той же высоты, что строка значения. _Источник: §0.4, паттерн «Состояния», 2026-11-26 (docs/patterns.md §0.4, §6.1). Проверка: вручную._
 
 **SHOULD**

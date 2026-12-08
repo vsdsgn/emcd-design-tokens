@@ -27,7 +27,7 @@
 .emcd-chip::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; height: max(100%, var(--touch-min, 24px)); }
 /* Remove — только у выбранных фильтров: чип-обёртка <span>, внутри кнопка выбора и отдельная кнопка «Убрать фильтр …» */
 .emcd-chip__action { all: unset; display: inline-flex; align-items: center; gap: 6px; min-width: 0; cursor: pointer; }
-.emcd-chip__remove { all: unset; position: relative; z-index: 2; display: inline-flex; flex: none; margin-right: -2px; border-radius: var(--radius-xs, 4px); cursor: pointer; }
+.emcd-chip__remove { all: unset; position: relative; z-index: 2; display: inline-flex; flex: none; margin-inline-end: -2px; border-radius: var(--radius-xs, 4px); cursor: pointer; }
 .emcd-chip__remove::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
 .emcd-chip__remove:focus-visible { outline: 2px solid var(--border-focus-ring); outline-offset: 2px; }
 /* Disabled */

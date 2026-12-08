@@ -26,10 +26,15 @@ const body = h('div', { style: { display: 'flex', flexDirection: 'column', gap: 
   row(cell('Отрицательные — линия нуля', h(R.Sparkline, { type: 'line', data: [4, 2, -3, -5, -1, 3, 6], width: 120, label: 'PnL за неделю: был минус, сейчас плюс' })),
     cell('Отрицательные — столбцы', h(R.Sparkline, { type: 'bars', data: [4, 2, -3, -5, -1, 3, 6], width: 120 })),
     cell('Пропуск — разрыв, не ноль', h(R.Sparkline, { type: 'line', data: [3, 5, null, null, 6, 9, 8], width: 120, label: 'Хешрейт: два дня без данных' })),
-    cell('Ноль — значение', h(R.Sparkline, { type: 'line', data: [3, 5, 0, 0, 6, 9, 8], width: 120 }))));
+    cell('Ноль — значение', h(R.Sparkline, { type: 'line', data: [3, 5, 0, 0, 6, 9, 8], width: 120 }))),
+  // ит. 2 (08.12, Figma Sparkline 20 вариантов): Negative и Gaps — у составных типов
+  row(cell('Line + Bars — отрицательные', h(R.Sparkline, { type: 'line-bars', series: [{ data: [4, 2, -3, -5, -1, 3, 6] }, { data: [40, 20, -30, -50, -10, 30, 60] }], width: 120 })),
+    cell('Dual area — отрицательные', h(R.Sparkline, { type: 'dual-area', series: [{ data: [4, 2, -3, -5, -1, 3, 6] }, { data: [-20, 10, 30, -10, -40, 20, 50] }], width: 120 })),
+    cell('Multi-line — пропуск', h(R.Sparkline, { type: 'multi-line', series: [{ data: [3, 5, null, null, 6, 9, 8] }, { data: [4, 4, null, null, 5, 7, 7] }], width: 120 })),
+    cell('Stacked bars — пропуск', h(R.Sparkline, { type: 'stacked-bars', series: [{ data: [3, 5, null, null, 6, 9, 8] }, { data: [2, 1, null, null, 2, 3, 1] }], width: 120 }))));
 // Ряд без единой точки в превью не показан: Sparkline рисует в 24 px текст пустого графика «Нет данных за период», он не помещается (запись в docs/ERRORS-LOG.md, набор правит писатель Figma и кода Sparkline).
 console.warn = warn;
-const html = `<!-- @dsCard group="🟠 Draft" subtitle="Data · Type; отрицательные значения, пропуски, ноль" height=148 -->
+const html = `<!-- @dsCard group="🟠 Draft" subtitle="Data · Type; отрицательные значения, пропуски, ноль" height=212 -->
 <div class="emcd" style="padding:20px;background:var(--surface-level-0);color:var(--text-primary);font-family:var(--font-sans)">
 ${renderToStaticMarkup(body)}
 </div>

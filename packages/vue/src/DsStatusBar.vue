@@ -27,7 +27,14 @@ const summary = computed(() => (noData.value ? props.noDataText : segs.value.map
     <div class="emcd-status-bar__track" role="img" :aria-label="(caption ? caption + ': ' : '') + summary">
       <span v-for="(x, i) in noData ? [] : segs.filter((s) => Number(s.count) > 0)" :key="i" :class="['emcd-status-bar__segment', `emcd-status-bar__segment--${x.tone}`]" :title="typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined" :style="{ flexGrow: total ? Number(x.count) / total : 1 }" />
     </div>
-    <p v-if="noData" class="emcd-status-bar__no-data" aria-hidden="true">{{ noDataText }}</p>
+    <!-- No data (ит. 2, E-543): высота = Default — «Нет данных» на месте легенды, легенда — невидимая подложка -->
+    <div v-if="noData && showLegend && segs.length" class="emcd-status-bar__foot">
+      <p class="emcd-status-bar__no-data" aria-hidden="true">{{ noDataText }}</p>
+      <ul class="emcd-status-bar__legend emcd-status-bar__legend--ghost" aria-hidden="true">
+        <li v-for="(x, i) in segs" :key="i" class="emcd-status-bar__item"><DsLegendSwatch marker="bar" :tone="x.tone" size="m" /><span class="emcd-status-bar__label">{{ x.label }}</span><span class="emcd-status-bar__value">—</span></li>
+      </ul>
+    </div>
+    <p v-else-if="noData" class="emcd-status-bar__no-data" aria-hidden="true">{{ noDataText }}</p>
     <ul v-if="showLegend && !noData" class="emcd-status-bar__legend" aria-hidden="true">
       <li v-for="(x, i) in segs" :key="i" class="emcd-status-bar__item"><DsLegendSwatch marker="bar" :tone="x.tone" size="m" /><span class="emcd-status-bar__label" :title="typeof x.label === 'string' ? x.label : undefined">{{ x.label }}</span><span class="emcd-status-bar__value">{{ shown(x) }}</span></li>
     </ul>

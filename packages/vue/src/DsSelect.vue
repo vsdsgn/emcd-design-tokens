@@ -60,6 +60,6 @@ const onKey = (e) => {
         </template>
       </DsMenu>
     </div>
-    <span v-if="msg" class="emcd-field__row"><span :id="`${id}-h`" class="emcd-field__hint">{{ msg }}</span></span>
+    <span v-if="msg" class="emcd-field__row"><span :id="`${id}-h`" class="emcd-field__hint" :role="isError ? 'alert' : undefined">{{ msg }}</span></span>
   </div>
 </template>

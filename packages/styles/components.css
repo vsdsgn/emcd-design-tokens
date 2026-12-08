@@ -154,7 +154,7 @@
 .emcd-chip::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; height: max(100%, var(--touch-min, 24px)); }
 /* Remove — только у выбранных фильтров: чип-обёртка <span>, внутри кнопка выбора и отдельная кнопка «Убрать фильтр …» */
 .emcd-chip__action { all: unset; display: inline-flex; align-items: center; gap: 6px; min-width: 0; cursor: pointer; }
-.emcd-chip__remove { all: unset; position: relative; z-index: 2; display: inline-flex; flex: none; margin-right: -2px; border-radius: var(--radius-xs, 4px); cursor: pointer; }
+.emcd-chip__remove { all: unset; position: relative; z-index: 2; display: inline-flex; flex: none; margin-inline-end: -2px; border-radius: var(--radius-xs, 4px); cursor: pointer; }
 .emcd-chip__remove::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
 .emcd-chip__remove:focus-visible { outline: 2px solid var(--border-focus-ring); outline-offset: 2px; }
 /* Disabled */
@@ -285,12 +285,12 @@
 /* Слоты: leading (иконка, монета) · inline (суффикс, единица) · trailing (действие, спиннер) */
 .emcd-input__leading, .emcd-input__trailing { display: inline-flex; flex: none; color: var(--icon-secondary, var(--text-secondary)); }
 .emcd-input__leading svg, .emcd-input__trailing svg { width: 20px; height: 20px; }
-.emcd-input__trailing { margin-left: 2px; }
+.emcd-input__trailing { margin-inline-start: 2px; }
 .emcd-input__suffix { flex: none; font: 400 var(--fs)/var(--lh) var(--font-sans); color: var(--text-secondary); }
 /* Helper переносится, Counter прижат к концу */
 .emcd-field__row { display: flex; gap: 8px; align-items: flex-start; }
 .emcd-field__hint { font: 400 12px/16px var(--font-sans); color: var(--text-tertiary); }
-.emcd-field__counter { flex: none; margin-left: auto; font: 400 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+.emcd-field__counter { flex: none; margin-inline-start: auto; font: 400 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
 /* Error */
 .emcd-field--error .emcd-input, .emcd-field--error .emcd-textarea { border-color: var(--control-border-error); }
 .emcd-field--error .emcd-field__hint { color: var(--text-danger); }
@@ -346,7 +346,7 @@
 .emcd-modal--sm .emcd-modal__title { font-size: var(--type-heading-lg-size, 24px); line-height: var(--type-heading-lg-line-height, 32px); letter-spacing: -0.01em; } /* Size=SM (23.11): подтверждение 400 — Heading/LG */
 .emcd-modal__desc { margin: 2px 0 0; font: 400 14px/20px var(--font-sans); color: var(--text-secondary); }
 .emcd-modal__coin { width: 32px; height: 32px; flex: none; border-radius: 50%; }
-.emcd-modal__close { margin-left: auto; flex: none; }
+.emcd-modal__close { margin-inline-start: auto; flex: none; } /* 08.12 (E-632): логическое поле — в RTL крестик у начала строки. См. docs/LESSONS.md#l-125 */
 .emcd-modal__divider { height: 1px; margin: 0; border: 0; background: var(--border-subtle); }
 .emcd-modal__body { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-8) var(--surface-padding-lg, 24px); font: 400 16px/24px var(--font-sans); color: var(--text-secondary); }
 .emcd-modal__body p { margin: 0; }
@@ -380,6 +380,10 @@
 :where(.emcd-fit) .emcd-modal__heading > div { flex: 1; min-width: 0; }
 :where(.emcd-fit) .emcd-modal__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 :where(.emcd-fit) .emcd-modal__heading :is(.emcd-modal__title, .emcd-modal__desc) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 08.12 (E-630, NM-29): окно с затемнением — слой поверх страницы, как Sheet: затемнение закреплено за окном просмотра (`layer/modal`), высокое окно прокручивается внутри затемнения.
+   Без `emcd-fit` затемнение остаётся в потоке (как было): слой даёт продукт. В следующем major — безусловно. См. docs/LESSONS.md#l-125 */
+:where(.emcd-fit) .emcd-modal-scrim { position: fixed; inset: 0; z-index: var(--layer-modal, 1200); box-sizing: border-box; overflow-y: auto; grid-template-columns: minmax(0, 1fr); }
+/* Колонка сетки не шире затемнения: окно 560 на узком экране сжимается (max-width: 100%), а не уходит за оба края. */
 
 /* Counter — 🟡 beta (Figma «🟡 Counter»: Size × Tone). Число у таба, пункта меню, иконки. Не статус.
    Квадрат radius/xs 4 (22.11 радиус по высоте; 17.11 — radius/sm, было капсула); Neutral — как Badge: обводка border/subtle, цифра text/secondary. */
@@ -537,7 +541,11 @@
 
 /* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — пустая дорожка control/track и «Нет данных», легенды нет; устарело — дорожка приглушена, в строке подписи справа часы и давность */
 .emcd-status-bar--no-data .emcd-status-bar__track { border-radius: var(--radius-xs, 4px); background: var(--control-track); }
-.emcd-status-bar__no-data { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+/* ит. 2 (E-543, Figma «no data» — Label/SM Medium): высота = Default — текст стоит на месте легенды, легенда под ним невидима и держит высоту (в том числе при переносе пунктов) */
+.emcd-status-bar__no-data { margin: 0; color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-status-bar__foot { display: grid; min-width: 0; }
+.emcd-status-bar__foot > * { grid-area: 1 / 1; min-width: 0; }
+.emcd-status-bar__legend--ghost { visibility: hidden; }
 .emcd-status-bar--stale .emcd-status-bar__caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); min-width: 0; }
 .emcd-status-bar__caption-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .emcd-status-bar--stale .emcd-status-bar__track { opacity: 0.45; }
@@ -1037,7 +1045,7 @@
 .emcd-list-item--flush { --px: 0px; --mh: 0px; }
 .emcd-list-item__leading, .emcd-list-item__trailing { position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--space-8, 8px); color: var(--icon-primary); }
 .emcd-list-item__leading svg { width: var(--icon-size-md, 20px); height: var(--icon-size-md, 20px); }
-.emcd-list-item__trailing { margin-left: auto; color: var(--text-secondary); text-align: end; flex-direction: column; align-items: flex-end; gap: var(--space-4, 4px); }
+.emcd-list-item__trailing { margin-inline-start: auto; color: var(--text-secondary); text-align: end; flex-direction: column; align-items: flex-end; gap: var(--space-4, 4px); }
 .emcd-list-item__content { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .emcd-list-item__label { font: 500 var(--fs)/var(--lh) var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-list-item__desc { font: 400 var(--fs2)/var(--lh2) var(--font-sans); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1181,7 +1189,7 @@
 /* Password field — 🟡 beta (Figma «🟡 Password field»: State; Show requirements). Поле Input + «глаз» + список требований.
    Требования видны до ввода и отмечаются сразу; ошибка — только после отправки или ухода из поля. Не только цветом: прочерк / галочка. */
 .emcd-password { display: flex; flex-direction: column; gap: var(--space-10, 10px); min-width: var(--size-field-min, 160px); max-width: var(--size-field-max, 480px); }
-.emcd-password .emcd-input__trailing { margin-right: calc(-1 * var(--space-8, 8px)); }
+.emcd-password .emcd-input__trailing { margin-inline-end: calc(-1 * var(--space-8, 8px)); }
 .emcd-password .emcd-input__trailing .emcd-btn { --h: 32px; color: var(--icon-secondary); }
 .emcd-password__reqs { display: flex; flex-direction: column; gap: var(--space-6, 6px); margin: 0; padding: 0; list-style: none; }
 .emcd-password__req { display: flex; align-items: flex-start; gap: var(--space-6, 6px); font: 400 var(--type-body-sm-size, 12px)/var(--icon-size-md, 20px) var(--font-sans); color: var(--text-secondary); }
@@ -1374,7 +1382,9 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (ноль — «0», это значение); устарело — значение text/secondary, перед ним часы 16 (зазор space/4) */
 .emcd-kv--no-data .emcd-kv__value { color: var(--text-tertiary); }
 .emcd-kv--stale .emcd-kv__value { display: inline-flex; align-items: center; gap: var(--space-4, 4px); color: var(--text-secondary); }
-.emcd-kv__stale { display: inline-flex; flex: none; color: var(--icon-tertiary); }
+/* ит. 2 (E-543): часы не задают базовую линию значения — у обёртки строка нулевой ширины, значок по центру строки; высота строки Stale = Default (36 / Total — как Default) */
+.emcd-kv__stale { display: inline-flex; align-items: center; flex: none; height: var(--type-body-md-line-height, 20px); color: var(--icon-tertiary); }
+.emcd-kv__stale::before { content: "\200b"; }
 .emcd-kv__stale svg { width: 16px; height: 16px; }
 
 /* Search — 🟡 beta (Figma «Search»: Size × State). Поле поиска: подложка surface/level-2, обводка border/subtle, радиус radius/control; S 32 · M 40;
@@ -1974,6 +1984,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Level = Inner (20.11): вложенный экран App / мобильного веба — Icon button Ghost M «Назад» · заголовок по центру (label-lg Medium, одна строка) · место 40 под одно действие справа (держит заголовок по центру). Tabs и баланса нет. */
 .emcd-top-bar--inner { gap: var(--space-8, 8px); }
 .emcd-top-bar__back { flex: none; }
+/* 08.12 (E-633): «Назад» в RTL смотрит в другую сторону (docs/rtl.md — chevron-left зеркалится), как стрелки Calendar. */
+[dir="rtl"] .emcd-top-bar__back svg { transform: scaleX(-1); }
 .emcd-top-bar__title { flex: 1; min-width: 0; margin: 0; text-align: center; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 20px) var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-top-bar__slot { flex: none; display: flex; justify-content: flex-end; width: var(--control-height-md, 40px); }
 /* 08.12 (E-445, NM-22): высота = Figma `size/top-bar/height` (Web 48 · Mobile web 52 · iOS / Android 64, режим Platform на [data-platform]), поля сверху / снизу `space/4` (Icon button 40 + 8 ≤ 48).
@@ -2368,6 +2380,9 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 
 /* State=Overload (08.12, GOAL-7 Q2), Type=Value: полная дуга status/danger/solid (тон Danger) + Badge «Перегрузка N %» — число и слово, не только цвет */
 .emcd-gauge--overload { --tone: var(--status-danger-solid); --tone-text: var(--text-danger); }
+/* Type=Segments, State=Overload (08.12 ит. 2, Figma 3400:5703): итог text/danger, под подписью Badge Danger «Перегрузка N %»; сегменты и легенда — как в Default.
+   Центр прижат к низу дуги и растёт вверх — высота набора не меняется (225 при 306). */
+.emcd-gauge--overload:not(.emcd-gauge--value) .emcd-gauge__total { color: var(--text-danger); }
 
 /* Currency item — 🟠 draft (виджет; Figma «Currency item», 1:1 по составу Geometria «Currency Item»). Монета Coin XL 40 (Avatar Coin L) + название Label/LG, число Heading/XL; зазор space/8. */
 .emcd-currency-item { display: inline-flex; flex-direction: column; gap: var(--space-8, 8px); min-width: 0; color: var(--text-primary); }
@@ -2492,7 +2507,11 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-fleet--overload .emcd-fleet__used { min-width: 8px; }
 .emcd-fleet--no-data .emcd-fleet__value { color: var(--text-tertiary); }
 .emcd-fleet--stale .emcd-fleet__value { color: var(--text-secondary); }
-.emcd-fleet__no-data { margin: 0; color: var(--text-tertiary); font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+/* ит. 2 (E-543, Figma «no data» — Label/SM Medium): No data и Stale — у всех Type и Layout, высота = Default: «Нет данных» на месте легенды, легенда под ним невидима и держит высоту */
+.emcd-fleet__no-data { margin: 0; color: var(--text-tertiary); font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-fleet__foot { display: grid; min-width: 0; }
+.emcd-fleet__foot > * { grid-area: 1 / 1; min-width: 0; }
+.emcd-fleet__legend--ghost { visibility: hidden; }
 
 /* Input amount — 🟡 beta (Figma «🟡 Input amount»: State; Show balance, Show currency, Info icon, Show fee, Fee, Receive, Message). Код — 08.12 (GOAL-7 Q2).
    Подложка control/surface/default, рамка control/border/*, radius/control, отступы space/20, зазор space/16; min-width size/field/min 160.
@@ -2683,13 +2702,30 @@ button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-fo
 
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
-:where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__value, .emcd-stat-strip__caption, .emcd-stat-strip__title, .emcd-stat-strip__hero-label, .emcd-stat-strip__hero-value) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.emcd-fit) :is(.emcd-stat-strip__label, .emcd-stat-strip__caption, .emcd-stat-strip__title, .emcd-stat-strip__hero-label) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — значения «—» text/tertiary и подпись «Нет данных»; устарело — значения text/secondary, под показателями одна строка с часами и давностью */
+/* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — значения «—» text/tertiary и подпись «Нет данных»; устарело — значения text/secondary и одна отметка давности (часы + «5 мин назад»)
+   в строке подписи у дальнего края — высота карточки = Default во всех Layout (ит. 2, E-544; Figma 3380:3823 · 3397:16818 · 3397:16890):
+   Row — отметка отдельной колонкой за показателями (stats row, зазор space/20), Stack — в строке первой подписи (зазор space/8), Hero — в строке подписи главного значения, подпись по центру.
+   Отметка в потоке: с подписью не пересекается при любой длине текста. */
 .emcd-stat-strip--no-data :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-tertiary); }
 .emcd-stat-strip--stale :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { color: var(--text-secondary); }
-.emcd-stat-strip__updated { display: flex; min-width: 0; }
-.emcd-stat-strip__updated .emcd-data-age { font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
+.emcd-stat-strip__age { flex: none; display: inline-flex; align-items: center; min-width: 0; max-width: 50%; }
+.emcd-stat-strip__age .emcd-data-age { min-width: 0; max-width: 100%; font-size: var(--type-label-md-size, 14px); line-height: var(--type-label-md-line-height, 20px); }
+.emcd-stat-strip__stats-row { display: flex; align-items: flex-start; gap: var(--space-20, 20px); min-width: 0; }
+.emcd-stat-strip__stats-row > .emcd-stat-strip__stats { flex: 1 1 0; }
+.emcd-stat-strip__stats-row > .emcd-stat-strip__age { height: var(--type-label-lg-line-height, 24px); } /* по строке подписи Label/LG */
+.emcd-stat-strip__label-line { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-stat-strip__label-line > :first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat-strip__label-line > .emcd-stat-strip__label-row { overflow: visible; }
+/* Hero: боковые колонки равны, пока места хватает (подпись по центру); тесно — отметка не усекается, сжимается подпись («…») */
+.emcd-stat-strip__hero-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: var(--space-8, 8px); width: 100%; min-width: 0; }
+.emcd-stat-strip__hero-line > .emcd-stat-strip__hero-label { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-stat-strip__hero-line > .emcd-stat-strip__age { grid-column: 3; justify-self: end; max-width: none; }
+.emcd-stat-strip__hero-line .emcd-data-age { font-size: var(--type-label-sm-size, 12px); line-height: var(--type-label-sm-line-height, 16px); }
+
+/* E-635 / R-DAT-04: numeric values remain complete under emcd-fit. */
+:where(.emcd-fit) :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 /* Stepper vertical + Step text vertical — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Символ 24 (круг): Default — surface/level-2 + border/subtle, text/tertiary;
    Active — surface/level-0 + border/accent, номер text/primary, подпись text/accent; Success — surface/level-0 + status/success/solid, подпись text/success.

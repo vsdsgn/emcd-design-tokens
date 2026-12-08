@@ -885,7 +885,7 @@ export const DATA = [
   },
   {
     name: 'Chart tooltip',
-    codeProps: ['`rows`: [{ label, value, unit, fiat, series, marker, tone, noData, noDataText }] — 1–4, больше — «+N»', '`date`, `time`; `showDate`: boolean = true', '`showFiat`: boolean = true', '`showMore`, `moreLabel`', '`live`: boolean = true', '`noDataText` = «Нет данных»; ось Data — не prop: строка с `noData` показывает «—» и «Нет данных»'],
+    codeProps: ['`rows`: [{ label, value, unit, fiat, series, marker, tone, noData, noDataText }] — 1–4, больше — «+N»', '`date`, `time`; `showDate`: boolean = true', '`showFiat`: boolean = true', '`showMore`, `moreLabel`', '`live`: boolean = true', '`noDataText` = «Нет данных»; ось Data — не prop: строка с `noData` показывает «—» и «Нет данных» — у любой из 1–4 строк, высота тултипа = Data=Value (ит. 2, E-543)'],
     code: ['Раскладка legacy (01.12): строка — Marker Bar + серия + значение, под ней `unit` и `fiat` строки (`showFiat`, по умолчанию true); «+N» — `showMore` (по умолчанию — когда строк больше 4) и `moreLabel`; разделитель и `date` / `time` — внизу (`showDate`).', '`rows` в коде — массив строк `{ label, value, marker?, series?, tone? }` (длина 1–4 ↔ ось Figma Rows; больше четырёх — 4 строки и «+N» через `moreLabel`); `showDate` + `date` / `time`.'],
     what: 'Тултип точки графика: дата и время, под ними строки «маркер серии — название — значение».',
     use: 'значения серий в выбранной точке графика.',
@@ -1216,7 +1216,7 @@ export const DATA = [
   {
     name: 'Key-value row',
     codeProps: ['`emphasis`: default | total | muted', '`leader`: boolean', '`label` (Key в Figma: `key` занят во Vue и React)', '`value`: строка или слот', '`state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен)', '`noDataText`, `staleLabel` — тексты для читалки'],
-    codeStates: 'Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2)',
+    codeStates: 'Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); сочетаются с любым `emphasis` и `leader` — матрица Figma полная, 24 (ит. 2, E-543); высота строки в No data и Stale = Default (часы не задают базовую линию; проверка в Chromium — `npm run test:layout`)',
     identity: ['Лежит на странице Payout summary.'],
     what: 'Строка «название — значение» в сводке: название в начале строки, значение в конце.',
     use: 'пара «название — значение» в сводке: подтверждение вывода, детали операции, параметры тарифа.',
@@ -3408,7 +3408,7 @@ export const DATA = [
   {
     name: 'Chart plot',
     codeProps: ['`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars (Range bars — только в Figma)', '`series`: [{ name, data, unit, format, marker }]; `labels`, `xTicks`, `yLeft`, `yRight`, `format`, `height`', '`state`: default | skeleton | empty | disabled | error', '`emptyText`; `errorText`, `retryLabel`, повтор — `onRetry` (React) / событие `retry` (Vue, `showRetry`)', '`interactive`: boolean = true; `index` (v-model:index), `dates`, `times`, `valueFormat`, `noDataText`', 'ось Values — не prop, а данные: отрицательное число → шкала со знаком и линия нуля; null / \'\' / NaN → пропуск'],
-    codeStates: 'Skeleton, Empty, Disabled, Error — значения prop `state`; Empty ставится и сам, когда нет ни одной конечной точки (08.12, E-484)',
+    codeStates: 'Skeleton, Empty, Disabled, Error — значения prop `state` у всех семи `type` (Error и Empty у составных типов в Figma — ит. 2, E-543); Empty ставится и сам, когда нет ни одной конечной точки (08.12, E-484). Отрицательные значения и пропуски — по данным у любого `type`; в Figma Negative нет у Stacked bars (в коде стопка со знаком строится — применять по решению продукта). Пропуск: полоса на слот точки, линия и область заканчиваются в последней точке перед ней (без интерполяции до края полосы), столбец с пропуском не рисуется; тултип над пропуском — «—» и «Нет данных»',
     identity: ['Молекула (docs/levels.md, 02.12); область графика внутри Chart card. Матрица 28 из 40: Empty и Disabled — у базовых типов Bars, Line, Area и Empty у Range bars; Skeleton — у базовых, Line + Bars и Range bars. Вложены Chart crosshair и Chart tooltip (в Hover).'],
     what: 'Область графика: серии данных, сетка и состояния. В коде — библиотека графиков с теми же токенами (`data/1…8`, `border/subtle` для сетки, `text/tertiary` для подписей).',
     use: 'график внутри Chart card.',
@@ -3948,8 +3948,8 @@ export const DATA = [
   },
   {
     name: 'Chart gauge',
-    codeProps: ['`type`: segments | value', '`state`: default | empty | overload', '`segments`: [{ tone, label, count, value }]; `value`, `caption`', '`showLegend`: boolean = true', '`tone`, `percent`, `badge`, `scale` — для type=value', '`emptyCaption` = «Нет данных», `overloadLabel` = «Перегрузка»', '`label`; выбор пункта легенды — `onSegment` (React) / `interactive` + событие `segment` (Vue)'],
-    codeStates: 'Empty, Overload — значения prop `state`; Overload (type=value) ставится и сам при percent > 100 (08.12, GOAL-7 Q2); в Empty легенда «—», не «0» (E-499)',
+    codeProps: ['`type`: segments | value', '`state`: default | empty | overload', '`segments`: [{ tone, label, count, value }]; `value`, `caption`', '`showLegend`: boolean = true', '`tone`, `scale` — для type=value; `percent`, `badge` — type=value и перегрузка type=segments', '`emptyCaption` = «Нет данных», `overloadLabel` = «Перегрузка»', '`label`; выбор пункта легенды — `onSegment` (React) / `interactive` + событие `segment` (Vue)'],
+    codeStates: 'Empty, Overload — значения prop `state`; Overload ставится и сам при percent > 100 (08.12, GOAL-7 Q2): type=value — полная дуга danger и Badge «Перегрузка N %»; type=segments (ит. 2) — итог text/danger и Badge Danger под подписью (без percent — `badge` или одно слово), сегменты и легенда как в Default, высота та же; в Empty легенда «—», не «0» (E-499)',
     code: ['Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине.'],
     identity: ['Страница «Chart gauge» (раздел ОРГАНИЗМЫ), draft с 28.11; Type Value — 01.12 (как legacy bar widget circle). Вложены Legend item (Marker Bar Size M) и Badge.'],
     what: 'Полукольцо: распределение одного множества по 2–5 статусам с итогом в центре (Segments) или одно значение на шкале с порогами (Value).',

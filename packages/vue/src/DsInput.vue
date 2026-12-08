@@ -26,7 +26,7 @@ const msg = computed(() => props.error || props.hint);
       <span v-if="state === 'loading'" class="emcd-input__trailing"><svg class="emcd-field__spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".24" stroke-width="2"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
       <span v-else-if="$slots.trailing" class="emcd-input__trailing"><slot name="trailing" /></span>
     </span>
-    <span v-if="msg || counter" class="emcd-field__row"><span v-if="msg" :id="id" class="emcd-field__hint">{{ msg }}</span><span v-if="counter" class="emcd-field__counter">{{ counter }}</span></span>
+    <span v-if="msg || counter" class="emcd-field__row"><span v-if="msg" :id="id" class="emcd-field__hint" :role="isError ? 'alert' : undefined">{{ msg }}</span><span v-if="counter" class="emcd-field__counter">{{ counter }}</span></span>
   </label>
 </template>
 <script>

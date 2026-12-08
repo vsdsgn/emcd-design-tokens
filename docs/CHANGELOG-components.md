@@ -2,6 +2,13 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-08 — GOAL-7 ит. 2 (код после Figma-шага, L-092): место отметки давности, высоты состояний, Segments Overload
+- **Stat strip** (React, Vue, CSS): `state="stale"` — отметка давности в строке подписи у дальнего края (Row — колонка `emcd-stat-strip__stats-row`, Stack — `__label-line`, Hero — `__hero-line`); строка `__updated` под показателями убрана (добавлена 08.12 в ит. 1, в релиз не входила). Высота = Default.
+- **Chart gauge**: `state="overload"` / `percent > 100` у `type="segments"` — итог `text/danger` и Badge под подписью.
+- **Fleet summary, Status bar**: No data — «Нет данных» Label/SM на месте легенды (`__foot`, `__legend--ghost`), высота = Default; у «—» нет единицы; в Overload в легенде «Превышение» без числа (число — `title`).
+- **Key-value row**: Stale — высота строки = Default.
+- Тесты: `tests/code/q2.mjs` 473, `tests/xbrowser/state-heights.mjs` (Chromium). Превью Claude DS: `scripts/preview-q2.mjs`.
+
 ## 2026-12-08 — GOAL-7 ит. 2 (Figma): состояния данных у оставшихся вариантов, Stat strip Stale, образцы API-ключа и ссылки наблюдателя
 - **Fleet summary** (`2774:1053`, 14 → 20 вар.): No data и Stale у Capacity Stack и Hashrate Row / Stack; высота = Default; набор — сеткой State × (Type, Layout); доля `used` = 69 / 115; «Всего устройств» 30 561.
 - **Stat strip** (`3032:545`): Stale — одна отметка давности в строке подписи у дальнего края, высота = Default во всех Layout; значения Stale — `text/secondary`.

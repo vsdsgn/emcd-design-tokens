@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-tooltip",
  "name": "Chart tooltip",
- "version": "1bd81bf74c79",
+ "version": "dc7f90d561c3",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -388,7 +388,7 @@
    "`showFiat`: boolean = true",
    "`showMore`, `moreLabel`",
    "`live`: boolean = true",
-   "`noDataText` = «Нет данных»; ось Data — не prop: строка с `noData` показывает «—» и «Нет данных»"
+   "`noDataText` = «Нет данных»; ось Data — не prop: строка с `noData` показывает «—» и «Нет данных» — у любой из 1–4 строк, высота тултипа = Data=Value (ит. 2, E-543)"
   ],
   "propsSource": "code",
   "states": null,

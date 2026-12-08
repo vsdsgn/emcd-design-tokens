@@ -14,7 +14,7 @@
     "test:browsers": "node tests/xbrowser/run.mjs",
     "test:compat": "node tests/xbrowser/compat.mjs",
     "test:perf": "node tests/perf/run.mjs",
-    "test:layout": "node tests/xbrowser/address-full.mjs",
+    "test:layout": "node tests/xbrowser/address-full.mjs && node tests/xbrowser/state-heights.mjs",
     "test:ios": "node tests/devices/ios.mjs",
     "test:android": "node tests/devices/android.mjs",
     "exceptions": "node scripts/exceptions-check.mjs",
@@ -37,14 +37,16 @@
     "a11y:apca": "python3 scripts/apca-check.py",
     "a11y": "python3 scripts/a11y-check.py && python3 scripts/apca-check.py",
     "code": "node scripts/icons-code.mjs && node scripts/code-build.mjs",
-    "test:code": "cd tests/code && npm ci --silent && node ssr.mjs && node dom.mjs && node q2.mjs && node ../../scripts/preview-sparkline.mjs --check",
-    "demo:mining": "node demo/mining/shots.mjs"
+    "test:code": "cd tests/code && npm ci --silent && node ssr.mjs && node dom.mjs && node q2.mjs && node ../../scripts/preview-sparkline.mjs --check && node ../../scripts/preview-q2.mjs --check",
+    "demo:mining": "node demo/mining/shots.mjs",
+    "q6": "flock /tmp/emcd-chromium.lock node tests/q6/run.mjs"
   },
   "files": [
     "tokens",
     "build"
   ],
   "devDependencies": {
+    "axe-core": "^4.10.3",
     "doiuse": "^6.0.6",
     "playwright": "^1.63.0",
     "postcss": "^8.5.28",

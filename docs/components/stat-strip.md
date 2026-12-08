@@ -104,8 +104,8 @@
 Код в репо: React `packages/react/src/index.js` (`StatStrip`), Vue `packages/vue/src/DsStatStrip.vue`, CSS `claude-ds/components/StatStrip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatStrip>`; Flutter: `DsStatStrip`.
-- Props: `stats`: [{ label, value, caption, info }] — до 4 (больше — предупреждение разработки, E-494); `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showHeader`: boolean = false; `title`, `headerTrailing`; `state`: default | no-data | stale; `updated`: давность для stale (один раз под показателями); `noDataText`; `label`.
-- Состояния (Default, No data, Stale): No data, Stale — значения prop `state` (08.12, GOAL-7 Q2).
+- Props: `stats`: [{ label, value, caption, info }] — до 4 (больше — предупреждение разработки, E-494); `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showHeader`: boolean = false; `title`, `headerTrailing`; `state`: default | no-data | stale; `updated`: давность для stale — одна отметка в строке подписи у дальнего края (row — колонкой за показателями, stack — в строке первой подписи, hero — в строке подписи главного значения); `noDataText`; `label`.
+- Состояния (Default, No data, Stale): No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); высота карточки в No data и Stale = Default во всех `layout` (ит. 2, E-544; проверка в Chromium — `npm run test:layout`). В Row отметка занимает свою колонку: показатели уже на её ширину + space/20.
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
