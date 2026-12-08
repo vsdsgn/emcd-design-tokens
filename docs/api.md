@@ -1,4 +1,4 @@
-# Ожидаемый API компонентов — beta (2026-12-07)
+# Ожидаемый API компонентов — beta (2026-12-08)
 
 Собрано `scripts/agent-docs.mjs` из `docs/ds-manifest.json` — править не здесь, а в Figma (потом манифест) или в `scripts/contract-data.mjs`.
 Это **ожидаемый** API по правилам имён `scripts/parity.mjs`: кода (DSP, Vue `ui-emcd-web`, Flutter) в доступе нет (`docs/dsp-check-2026-11-12.md`). Когда появится манифест кода — `npm run parity` сверит.
@@ -44,8 +44,9 @@
 |---|---|---|---|
 | `format` | short \| full | по правилу контракта | ось Format |
 | `showQR` | boolean | true | свойство Show QR |
+| `message` | string | — | свойство Message |
 
-Состояния в Figma: Default · Copied — ось State в код не идёт: Hover / Pressed / Focus даёт платформа.
+Состояния в Figma: Default · Copied · Warning · Error — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `error` — boolean props.
 
 ## Avatar
 
@@ -203,8 +204,9 @@
 | `icon` | boolean | false | свойство Icon |
 | `unit` | string | — | свойство Unit |
 | `showUnit` | boolean | false | свойство Show unit |
+| `updated` | string | — | свойство Updated |
 
-Состояния в Figma: Default · Skeleton — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `skeleton` — boolean props.
+Состояния в Figma: Default · Skeleton · No data · Stale — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `skeleton` — boolean props.
 
 Иконки (Icon) в коде — слот или имя иконки, а не boolean + swap.
 
@@ -217,8 +219,9 @@
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `type` | bars \| line \| area \| line-bars \| multi-line \| dual-area \| stacked-bars \| range-bars | по правилу контракта | ось Type |
+| `values` | positive \| negative \| gaps | по правилу контракта | ось Values |
 
-Состояния в Figma: Default · Hover · Skeleton · Empty · Disabled — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `skeleton` — boolean props.
+Состояния в Figma: Default · Hover · Skeleton · Empty · Disabled · Error — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error`, `skeleton` — boolean props.
 
 ## Chart tooltip
 
@@ -229,6 +232,7 @@
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
 | `rows` | 1 \| 2 \| 3 \| 4 | по правилу контракта | ось Rows |
+| `data` | value \| no-data | по правилу контракта | ось Data |
 | `showDate` | boolean | true | свойство Show date |
 | `showMore` | boolean | false | свойство Show more |
 | `more` | string | — | свойство More |
@@ -338,6 +342,9 @@
 | `months` | 1 \| 2 | по правилу контракта | ось Months |
 | `showReset` | boolean | true | свойство Show reset |
 | `showToday` | boolean | true | свойство Show today |
+| `hint` | string | — | свойство Hint |
+
+Состояния в Figma: Default · Invalid — ось State в код не идёт: Hover / Pressed / Focus даёт платформа.
 
 ## Divider
 
@@ -469,7 +476,7 @@
 
 молекула · beta · Vue `<DsInputAmount>` · Flutter `DsInputAmount` · контракт `docs/components/input-amount.md`
 
-Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (Select compact). Ошибка — рамка `control/border/error` и сообщение снизу.
+Поле суммы для пополнения, вывода, обмена и депозита: подпись с иконкой info, баланс и «Макс», сумма крупно, описание лимитов, выбор монеты (вложенный `Button` Secondary M: монета слева, chevron-down справа → `Menu`; 08.12, E-468 — было Select compact, deprecated). Ошибка — рамка `control/border/error` и сообщение снизу.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|
@@ -482,6 +489,9 @@
 | `message` | string | — | свойство Message |
 | `showCurrency` | boolean | true | свойство Show currency |
 | `infoFocusRing` | boolean | false | свойство Info focus ring |
+| `showFee` | boolean | false | свойство Show fee |
+| `fee` | string | — | свойство Fee |
+| `receive` | string | — | свойство Receive |
 
 Состояния в Figma: Default · Focus · Error · Disabled · Hover · Skeleton · Filled — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error`, `skeleton` — boolean props.
 
@@ -498,7 +508,7 @@
 | `key` | string | — | свойство Key |
 | `value` | string | — | свойство Value |
 
-Состояния в Figma: Default · Skeleton — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `skeleton` — boolean props.
+Состояния в Figma: Default · Skeleton · No data · Stale — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `skeleton` — boolean props.
 
 ## Legend item
 
@@ -989,8 +999,9 @@
 | `footer` | slot | — | свойство Footer |
 | `ambientLight` | boolean | false | свойство Ambient light |
 | `link` | boolean | false | свойство Link |
+| `updated` | string | — | свойство Updated |
 
-Состояния в Figma: Default · Skeleton — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `skeleton` — boolean props.
+Состояния в Figma: Default · Skeleton · No data · Stale · Error — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `error`, `skeleton` — boolean props.
 
 ## Status
 
@@ -1144,7 +1155,7 @@ Props нет.
 | `align` | start \| end | по правилу контракта | ось Align |
 | `content` | slot | — | свойство Content |
 
-Состояния в Figma: Default · Skeleton · Disabled — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `skeleton` — boolean props.
+Состояния в Figma: Default · Skeleton · Disabled · No data · Stale — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `skeleton` — boolean props.
 
 ## Table header cell
 
@@ -1291,7 +1302,7 @@ Props нет.
 
 организм · beta · Vue `<DsTopBar>` · Flutter `DsTopBar` · контракт `docs/components/top-bar.md`
 
-Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота 56, подложка `surface/level-0`.
+Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота `size/top-bar/height` (Mobile web 52 · iOS / Android 64; без режима Platform — 48), подложка `surface/level-0`.
 
 | Prop | Тип / значения | По умолчанию | В Figma |
 |---|---|---|---|

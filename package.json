@@ -14,6 +14,7 @@
     "test:browsers": "node tests/xbrowser/run.mjs",
     "test:compat": "node tests/xbrowser/compat.mjs",
     "test:perf": "node tests/perf/run.mjs",
+    "test:layout": "node tests/xbrowser/address-full.mjs",
     "test:ios": "node tests/devices/ios.mjs",
     "test:android": "node tests/devices/android.mjs",
     "exceptions": "node scripts/exceptions-check.mjs",
@@ -21,7 +22,7 @@
     "contracts": "node scripts/contract-build.mjs",
     "contracts:schema": "node scripts/contract-schema.mjs",
     "defaults": "node scripts/defaults-check.mjs",
-    "contracts:check": "node scripts/code-build.mjs --check && node scripts/contract-build.mjs --check && node scripts/contract-schema.mjs && node scripts/rules-build.mjs --check && node scripts/defaults-check.mjs && node scripts/api-diff.mjs && node scripts/agent-tree.mjs --check && node scripts/when-check.mjs && node scripts/legacy-inventory.mjs --check && node scripts/chain-check.mjs && node scripts/patterns-check.mjs && node scripts/cds-registry.mjs --check && node scripts/parity.mjs",
+    "contracts:check": "node scripts/code-build.mjs --check && node scripts/contract-build.mjs --check && node scripts/contract-schema.mjs && node scripts/rules-build.mjs --check && node scripts/defaults-check.mjs && node scripts/api-diff.mjs && node scripts/agent-tree.mjs --check && node scripts/when-check.mjs && node scripts/legacy-inventory.mjs --check && node scripts/chain-check.mjs && node scripts/patterns-check.mjs && node scripts/cds-registry.mjs --check && node scripts/parity.mjs && node scripts/agent-docs.mjs --check",
     "patterns": "node scripts/patterns-check.mjs",
     "rules": "node scripts/rules-build.mjs",
     "cds-registry": "node scripts/cds-registry.mjs --check",
@@ -36,7 +37,7 @@
     "a11y:apca": "python3 scripts/apca-check.py",
     "a11y": "python3 scripts/a11y-check.py && python3 scripts/apca-check.py",
     "code": "node scripts/icons-code.mjs && node scripts/code-build.mjs",
-    "test:code": "cd tests/code && npm ci --silent && node ssr.mjs && node dom.mjs && node q2.mjs",
+    "test:code": "cd tests/code && npm ci --silent && node ssr.mjs && node dom.mjs && node q2.mjs && node ../../scripts/preview-sparkline.mjs --check",
     "demo:mining": "node demo/mining/shots.mjs"
   },
   "files": [

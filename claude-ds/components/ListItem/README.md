@@ -17,3 +17,5 @@
 **Доступность:** интерактивная строка — `<a>` или `<button>` целиком; Disabled — `disabled` / `aria-disabled`. Кольцо фокуса — внутри строки.
 
 Классы: `emcd-list-item [emcd-list-item--m] [emcd-list-item--{description-first|big-value|description-only}] [emcd-list-item--interactive] [emcd-list-item--divider] [emcd-list-item--flush] [emcd-list-item--disabled]`; внутри `emcd-list-item__leading`, `emcd-list-item__content` (`__label`, `__desc`, `__value-row` → `__value`, `__subvalue`), `emcd-list-item__trailing`. Список — `emcd-list`.
+
+**Вложенные действия (08.12, ит. 2):** кнопка, ссылка, Toggle или узел с `data-row-action` внутри строки — своя зона: клик и Enter на них строку не открывают. Строка с такими действиями — контейнер `as="div"` (внутри `<button>` и `<a>` кнопки невалидны): с `onClick` (Vue — `interactive`) она в порядке Tab, Enter открывает. У строки-ссылки клик по вложенной кнопке не ведёт по `href` строки.

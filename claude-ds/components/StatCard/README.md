@@ -17,3 +17,5 @@
 Классы: `emcd-stat [emcd-stat--{danger|warning|success}] [emcd-stat--center] [emcd-stat--ambient] [emcd-stat--skeleton]`, ссылка `emcd-stat__link`; строки `emcd-stat__label-row` (`emcd-stat__label`, `emcd-stat__info`), `emcd-stat__value-row` (`emcd-stat__value`, `emcd-stat__unit`), `emcd-stat__delta-row` (Badge S, `emcd-stat__caption`), `emcd-stat__footer`; скелетон — `emcd-stat__bone`.
 
 **Состояния данных (08.12, GOAL-7 Q2):** `state`: `no-data` — «—» и «Нет данных» на месте дельты, единица остаётся; `stale` — значение `text/secondary`, часы и давность (`updated`); `error` — «Ошибка загрузки» на месте значения и Link «Повторить» (`onRetry`), высота плитки не меняется. В этих состояниях плитка Neutral: тон — только у подтверждённого значения. Ноль — обычное значение «0». Классы: `emcd-stat--no-data`, `emcd-stat--stale`, `emcd-stat--error`, `emcd-stat__error`, `emcd-data-age`.
+
+**Дельта (08.12, E-500):** у `deltaValue` — знак («+4,2 %», «−1,3 %»): рост и падение различаются не только цветом Badge (без знака при `deltaTone` success / danger — предупреждение разработки).

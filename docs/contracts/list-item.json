@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "list-item",
  "name": "List item",
- "version": "42712ab3b5af",
+ "version": "104a1b41f032",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -277,7 +277,8 @@
    "note": null
   },
   "notes": [
-   "`inset` (boolean = true; в Figma — поля `_List row`): `false` — без боковых полей и мин. высоты, список внутри Card (19.11)."
+   "`inset` (boolean = true; в Figma — поля `_List row`): `false` — без боковых полей и мин. высоты, список внутри Card (19.11).",
+   "Вложенные действия (08.12, ит. 2, E-572): кнопка, ссылка, Toggle или узел с `data-row-action` внутри строки — своя зона, клик и Enter на них строку не открывают (`nestedActionGuard`); строка с такими действиями — контейнер `as=\"div\"`: с действием строки она в порядке Tab, Enter открывает; у строки-ссылки клик по вложенной кнопке не ведёт по `href`. Тест — `tests/code/q2.mjs`."
   ]
  },
  "implementations": {
@@ -304,7 +305,8 @@
     "disabled",
     "href",
     "onClick",
-    "children"
+    "children",
+    "as"
    ]
   },
   "vue": {
@@ -323,7 +325,8 @@
     "inset",
     "disabled",
     "href",
-    "interactive"
+    "interactive",
+    "as"
    ]
   },
   "claudeDs": {

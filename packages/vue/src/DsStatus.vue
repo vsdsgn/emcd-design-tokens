@@ -15,7 +15,7 @@ const mute = computed(() => !props.showLabel && !props.label && attrs['aria-labe
 if (mute.value) devWarn('Status.label', 'showLabel=false без строки label (или aria-label): у статуса нет доступного имени — точка скрыта от читалки.');
 </script>
 <template>
-  <span :class="['emcd-status', size === 'm' && 'emcd-status--m', tone !== 'success' && `emcd-status--${tone}`]" :role="showLabel || mute ? undefined : 'img'" :aria-label="showLabel ? undefined : label" :aria-hidden="mute ? 'true' : undefined">
+  <span :class="['emcd-status', size === 'm' && 'emcd-status--m', tone !== 'success' && `emcd-status--${tone}`]" :role="showLabel || mute ? undefined : 'img'" :aria-label="showLabel ? undefined : label" :title="showLabel ? undefined : label" :aria-hidden="mute ? 'true' : undefined">
     <span class="emcd-status__dot" aria-hidden="true" />
     <span v-if="showLabel" class="emcd-status__label"><slot>{{ label }}</slot></span>
   </span>

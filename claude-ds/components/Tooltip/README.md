@@ -19,3 +19,5 @@
 Классы: `emcd-tooltip emcd-tooltip--{top|bottom|start|end} [emcd-tooltip--accent] [emcd-tooltip--arrow-{start|end}]`, уголок `emcd-tooltip__arrow`; обёртка триггера `emcd-tooltip-anchor [data-open]`.
 
 **aria-describedby (08.12, E-492):** прежнее значение у триггера сохраняется, id подсказки добавляется; при `open=false` ссылки на подсказку нет.
+
+**Задержка показа (08.12, E-502):** одно число — в контракте Tooltip: по наведению 500 мс, с соседнего триггера в пределах 300 мс — сразу (`data-warm`), по фокусу — сразу. В коде задержка действует под классом `emcd-fit` (без него показ мгновенный, как раньше; NM-26); своё число — `--emcd-tooltip-delay` на контейнере.

@@ -49,6 +49,19 @@ const DATA_NBSP = ' ';
 function dataNum(v) { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
 // Занятость шкалы (Fleet summary Capacity, Chart gauge Value): pct — фактический процент (может быть больше 100), share — ширина заливки 0…1,
 // over — превышение: шкала = факт, limit — где на шкале стоит предел, excess — на сколько больше. Предел 0 или неизвестен — known=false («—», не «0 %»).
+// Тексты ядра (08.12, E-570): нейтральные, без обращения («ты» / «вы») — обращение задаёт продукт своим словарём `texts` (пресет продукта).
+// Значение словаря — строка с подстановками {value}, {total}, {digits}, {from}, {to}, {date}, {days} или функция (vars) → строка. Ключа нет — нейтральный текст ядра.
+const DATA_TEXTS = {
+  amount: { precision: 'Не больше {digits} знаков после запятой', format: 'Сумма — только число', rules: 'Не удалось проверить сумму', zero: 'Сумма должна быть больше нуля', min: 'Минимум — {value}', max: 'Максимум за операцию — {value}',
+    fee: 'Сумма меньше комиссии {value}', balanceWithFee: 'Недостаточно средств: нужно {value} с комиссией', balance: 'Недостаточно средств: доступно {value}', feeBalance: 'Для комиссии нужно {value}' },
+  address: { format: 'Формат адреса не распознан', network: 'Адрес из другой сети: {from}, выбрана {to}', checksum: 'Адрес введён с ошибкой: контрольная сумма не сошлась' },
+  dateRange: { inverted: 'Дата начала позже даты окончания', 'before-min': 'Начало периода — не раньше {date}', 'after-max': 'Конец периода — не позже {date}', 'too-long': 'Период — не длиннее {days} дн.', invalid: 'Такой даты нет', rules: 'Не удалось проверить период' },
+};
+function dataText(group, key, vars, texts) {
+  const own = texts && texts[key] != null ? texts[key] : null; const t = own != null ? own : (DATA_TEXTS[group] || {})[key];
+  if (t == null) return '';
+  return typeof t === 'function' ? String(t(vars || {})) : String(t).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? String(vars[k]) : m));
+}
 function capacityState(used, total) {
   const u = dataNum(used); const t = dataNum(total);
   if (u == null || t == null || t <= 0 || u < 0) return { known: false, pct: null, over: false, share: 0, limit: 1, excess: 0 };
@@ -111,27 +124,29 @@ function amountMax(o) {
 }
 // Проверка суммы. feeMode: 'on-top' (по умолчанию) — комиссия сверх суммы: списывается сумма + комиссия, получатель получает сумму;
 // 'inside' — комиссия из суммы: списывается сумма, получатель получает сумму − комиссия. Ошибка называет число (минимум, максимум, сколько нужно).
+// o.texts — словарь текстов продукта (ключи DATA_TEXTS.amount); без него — нейтральные тексты ядра (E-570).
 function amountCheck(value, o = {}) {
   const d = o.decimals == null ? 8 : o.decimals; const tk = o.ticker ? DATA_NBSP + o.ticker : ''; const ftk = o.feeTicker ? DATA_NBSP + o.feeTicker : tk;
   const fmt = (u) => amountFormat(amountFromUnits(u, d, o.trim !== false));
   const bad = (code, message) => ({ ok: false, code, message, value: null, total: null, receive: null });
+  const T = (key, vars) => dataText('amount', key, vars, o.texts);
   const p = amountParse(value, d);
-  if (!p.ok) return bad(p.code, p.code === 'precision' ? `Не больше ${d} знаков после запятой` : p.code === 'format' ? 'Введите сумму числом' : '');
+  if (!p.ok) return bad(p.code, p.code === 'precision' ? T('precision', { digits: d }) : p.code === 'format' ? T('format') : '');
   const u = amountUnits(p.value, d); const same = o.feeSameAsset !== false; const inside = o.feeMode === 'inside';
   // Пределы от продукта: не разобрался хоть один — ошибка 'rules' (операцию не пропускаем) и предупреждение разработки (E-547)
   const lim = { fee: amountLimit(o.fee, d), reserve: amountLimit(o.reserve, d), min: amountLimit(o.min, d), max: amountLimit(o.max, d), balance: amountLimit(o.balance, d), feeBalance: amountLimit(o.feeBalance, d) };
   const wrong = Object.keys(lim).filter((k) => lim[k] === undefined);
-  if (wrong.length) { devWarn('amountCheck.rules', `не разобраны как число: ${wrong.join(', ')} — проверка суммы не выполнена, результат ok: false.`); return bad('rules', 'Не удалось проверить сумму. Повторите позже'); }
+  if (wrong.length) { devWarn('amountCheck.rules', `не разобраны как число: ${wrong.join(', ')} — проверка суммы не выполнена, результат ok: false.`); return bad('rules', T('rules')); }
   const fee = lim.fee || 0n; const res = lim.reserve || 0n;
-  if (u === 0n) return bad('zero', 'Введите сумму больше нуля');
+  if (u === 0n) return bad('zero', T('zero'));
   const min = lim.min; const max = lim.max;
-  if (min != null && u < min) return bad('min', `Минимум — ${fmt(min)}${tk}`);
-  if (max != null && u > max) return bad('max', `Максимум за операцию — ${fmt(max)}${tk}`);
-  if (same && inside && u <= fee) return bad('fee', `Сумма меньше комиссии ${fmt(fee)}${tk}`);
+  if (min != null && u < min) return bad('min', T('min', { value: fmt(min) + tk }));
+  if (max != null && u > max) return bad('max', T('max', { value: fmt(max) + tk }));
+  if (same && inside && u <= fee) return bad('fee', T('fee', { value: fmt(fee) + tk }));
   const total = u + (same && !inside ? fee : 0n) + res;
   const bal = lim.balance;
-  if (bal != null && total > bal) return bad('balance', same && !inside && fee > 0n ? `Недостаточно средств: нужно ${fmt(total)}${tk} с комиссией` : `Недостаточно средств: доступно ${fmt(bal)}${tk}`);
-  if (!same && lim.feeBalance != null) { const fb = lim.feeBalance; if (fee > fb) return bad('fee-balance', `Для комиссии нужно ${fmt(fee)}${ftk}`); }
+  if (bal != null && total > bal) return bad('balance', same && !inside && fee > 0n ? T('balanceWithFee', { value: fmt(total) + tk }) : T('balance', { value: fmt(bal) + tk }));
+  if (!same && lim.feeBalance != null) { const fb = lim.feeBalance; if (fee > fb) return bad('fee-balance', T('feeBalance', { value: fmt(fee) + ftk })); }
   return { ok: true, code: null, message: '', value: p.value, total: amountFromUnits(total, d), receive: amountFromUnits(same && inside ? u - fee : u, d) };
 }
 
@@ -163,9 +178,10 @@ function addressCheck(address, o = {}) {
   const fam = addressFamily(a); const map = { ...ADDRESS_NETWORK, ...(o.families || {}) };
   const want = o.network == null ? null : map[String(o.network).toLowerCase()] || null;
   const label = (f) => { const x = ADDRESS_FAMILY.find((y) => y[0] === f); return x ? x[2] : f; };
-  if (/\s/.test(a) || (want && !fam)) return out('error', 'format', 'Проверьте адрес: формат не распознан', fam);
-  if (want && fam && fam !== want) return out('warning', 'network', `Адрес из другой сети: ${o.addressLabel || label(fam)}, выбрана ${o.networkLabel || o.network}`, fam);
-  if (typeof o.verify === 'function') { const v = o.verify(a, fam); if (v === false) return out('error', 'checksum', 'Адрес введён с ошибкой: контрольная сумма не сошлась', fam, 'failed'); if (v === true) return out('default', null, '', fam, 'ok'); }
+  const T = (key, vars) => dataText('address', key, vars, o.texts); // o.texts — словарь продукта (ключи DATA_TEXTS.address), E-570
+  if (/\s/.test(a) || (want && !fam)) return out('error', 'format', T('format'), fam);
+  if (want && fam && fam !== want) return out('warning', 'network', T('network', { from: o.addressLabel || label(fam), to: o.networkLabel || o.network }), fam);
+  if (typeof o.verify === 'function') { const v = o.verify(a, fam); if (v === false) return out('error', 'checksum', T('checksum'), fam, 'failed'); if (v === true) return out('default', null, '', fam, 'ok'); }
   return out('default', null, '', fam);
 }
 
@@ -194,15 +210,127 @@ function dateRangeCheck(range, o = {}) {
 }
 function dateRangeMessage(code, o = {}) {
   const f = o.format || ((s) => String(s).slice(0, 10).split('-').reverse().join('.'));
-  return code === 'inverted' ? 'Дата начала позже даты окончания' : code === 'before-min' ? `Начало периода — не раньше ${f(o.min)}` : code === 'after-max' ? `Конец периода — не позже ${f(o.max)}`
-    : code === 'too-long' ? `Период — не длиннее ${o.maxDays} дн.` : code === 'invalid' ? 'Такой даты нет' : code === 'rules' ? 'Не удалось проверить период' : '';
+  // o.texts — словарь продукта (ключи DATA_TEXTS.dateRange), E-570
+  if (!Object.prototype.hasOwnProperty.call(DATA_TEXTS.dateRange, code)) return '';
+  return dataText('dateRange', code, { date: code === 'before-min' ? f(o.min) : code === 'after-max' ? f(o.max) : '', days: o.maxDays }, o.texts);
 }
 // Вложенное действие в нажимаемой строке (Table row; 08.12, E-493): клик и Enter на интерактивном внутри строки строку не открывают.
 // Своя зона — ссылка, кнопка, поле, роль действия, tabindex или data-row-action на любом узле.
 const NESTED_ACTION = 'a[href], button, input, select, textarea, summary, label, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="menuitem"], [role="tab"], [role="option"], [tabindex]:not([tabindex="-1"]), [data-row-action]';
 function nestedAction(target, row) { const hit = target && target.closest ? target.closest(NESTED_ACTION) : null; return !!hit && hit !== row && !!row && row.contains(hit); }
+// То же для List item, Transaction, Card (08.12, ит. 2; E-572, см. docs/LESSONS.md#l-121): строка — ссылка или кнопка на всю площадь. Возвращает true, когда событие принадлежит вложенному действию и строку открывать нельзя.
+// Строка-ссылка: клик по вложенной кнопке не должен вести по href строки — переход отменяется (вложенная ссылка со своим href работает как обычно).
+// Кнопка внутри <button> / <a> — невалидная разметка: в разработке подсказка рендерить строку контейнером (as="div"), цель деталей — название.
+function nestedActionGuard(e, name) {
+  const row = e && e.currentTarget; const target = e && e.target;
+  if (!nestedAction(target, row)) return false;
+  const link = target.closest('a[href]'); const hit = target.closest(NESTED_ACTION);
+  if (row.tagName === 'A' && (!link || link === row) && e.preventDefault) e.preventDefault();
+  if ((row.tagName === 'A' || row.tagName === 'BUTTON') && /^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL)$/.test(hit.tagName)) devWarn((name || 'Row') + '.nested', 'интерактивный элемент внутри строки-кнопки или строки-ссылки — невалидная разметка: задайте as="div" (строка — контейнер, клавиатура — Tab и Enter), вложенные действия останутся своими зонами.');
+  return true;
+}
+
+// ── Повтор запроса и офлайн (08.12, GOAL-7 Q2 ит. 2; docs/patterns.md §6.1): помощники без своей вёрстки — что показать, решает паттерн (Suggest над блоком, последние данные с давностью).
+// Пауза перед повтором: base × factor^(attempt − 1), не больше max; jitter 0…1 — доля случайного разброса (по умолчанию 0: число предсказуемо).
+function retryDelay(attempt, o = {}) {
+  const base = o.base == null ? 1000 : o.base; const factor = o.factor == null ? 2 : o.factor; const max = o.max == null ? 30000 : o.max;
+  const n = Math.max(1, Math.floor(Number(attempt) || 1)); const d = Math.min(max, base * factor ** (n - 1));
+  const j = Math.min(1, Math.max(0, Number(o.jitter) || 0)); return Math.round(j ? d * (1 - j + (o.random || Math.random)() * j) : d);
+}
+// Сеть устройства: navigator.onLine === false — офлайн; нет navigator (сервер) или значение неизвестно — считаем «в сети» (ошибку покажет сам запрос).
+function isOnline() { return !(typeof navigator !== 'undefined' && navigator && navigator.onLine === false); }
+function watchOnline(fn, target) {
+  const t = target || (typeof window !== 'undefined' ? window : null); if (!t || !t.addEventListener) return () => {};
+  const on = () => fn(true); const off = () => fn(false); t.addEventListener('online', on); t.addEventListener('offline', off);
+  return () => { t.removeEventListener('online', on); t.removeEventListener('offline', off); };
+}
+// Загрузка блока с повтором. state: idle | loading | ready | error | offline. Последние данные не теряются при ошибке и офлайне: data + updated (время успеха) + stale=true —
+// «последние известные с пометкой времени», а не «—». Один запрос за раз (повторный run во время загрузки возвращает тот же Promise). Офлайн — запрос не уходит,
+// при возврате сети повторяется сам один раз; при ошибке сам не повторяется (кнопка «Повторить» → retry), если не задано autoRetry (число попыток с паузой retryDelay).
+// o: { load(ctx) → Promise<data>, autoRetry, delay, online() → boolean, watch(fn) → отписка, now() }. ctx: { attempt }.
+function createRetry(o) {
+  let st = { state: 'idle', data: undefined, error: null, updated: null, stale: false, attempt: 0 };
+  let cur = null; let timer = null; let auto = 0; let stopWatch = null; const subs = new Set();
+  const online = o.online || isOnline; const watch = o.watch || watchOnline; const now = o.now || (() => Date.now());
+  const set = (patch) => { st = { ...st, ...patch }; subs.forEach((f) => f(st)); };
+  const unwatch = () => { if (stopWatch) { stopWatch(); stopWatch = null; } };
+  const wait = () => { if (!stopWatch) stopWatch = watch((ok) => { if (ok && st.state === 'offline') { unwatch(); run(); } }); };
+  function run() {
+    if (cur) return cur;
+    clearTimeout(timer); timer = null;
+    if (!online()) { set({ state: 'offline', stale: st.updated != null }); wait(); return Promise.resolve(st); }
+    unwatch();
+    const attempt = st.attempt + 1; set({ state: 'loading', attempt });
+    let p; try { p = Promise.resolve(o.load({ attempt })); } catch (e) { p = Promise.reject(e); }
+    cur = p.then((data) => { cur = null; auto = 0; set({ state: 'ready', data, error: null, updated: now(), stale: false, attempt: 0 }); return st; },
+      (error) => { cur = null;
+        if (!online()) { set({ state: 'offline', error, stale: st.updated != null }); wait(); return st; }
+        set({ state: 'error', error, stale: st.updated != null });
+        if (auto < (Number(o.autoRetry) || 0)) { auto++; timer = setTimeout(() => { timer = null; run(); }, retryDelay(auto, o.delay)); }
+        return st; });
+    return cur;
+  }
+  return { get state() { return st.state; }, snapshot: () => st, subscribe: (f) => { subs.add(f); return () => subs.delete(f); }, run, retry: () => { auto = 0; return run(); },
+    // запись при офлайне и во время загрузки недоступна (действия записи — Disabled, причина — в сообщении страницы)
+    canWrite: () => online() && st.state !== 'offline', stop: () => { clearTimeout(timer); timer = null; unwatch(); subs.clear(); } };
+}
+
+// ── Безопасность финансовой операции (08.12, GOAL-7 Q2 ит. 2; контракт financial-operations): помощники без вёрстки.
+// Повторное нажатие: пока вызов идёт, fn второй раз не вызывается — все нажатия получают один и тот же Promise. run.busy() — идёт ли вызов (кнопка в Loading).
+function submitGuard(fn) {
+  let cur = null;
+  const run = (...a) => { if (cur) return cur; let p; try { p = Promise.resolve(fn(...a)); } catch (e) { p = Promise.reject(e); } cur = p.then((v) => { cur = null; return v; }, (e) => { cur = null; throw e; }); return cur; };
+  run.busy = () => !!cur; return run;
+}
+// Ключ идемпотентности: один на намерение пользователя (операцию), не на попытку — повтор уходит с тем же ключом, сервер не проведёт операцию дважды.
+function operationKey() {
+  const c = typeof crypto !== 'undefined' ? crypto : null;
+  if (c && c.randomUUID) return c.randomUUID();
+  const hex = (n) => Array.from({ length: n }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+  return `${hex(8)}-${hex(4)}-4${hex(3)}-${'89ab'[Math.floor(Math.random() * 4)]}${hex(3)}-${hex(12)}`;
+}
+// Состояния операции: idle → submitting → success | pending | failed | unknown. «Принято в обработку» (pending) — не успех: экран «В обработке», итог придёт позже (settle).
+// unknown — ответ не пришёл (сеть, таймаут): операция могла пройти — не «ошибка» и не новая отправка; проверка статуса (check) или повтор с тем же ключом.
+// Таблица переходов — чистая функция: недопустимое событие состояние не меняет.
+const OPERATION_NEXT = {
+  idle: { submit: 'submitting' },
+  submitting: { success: 'success', pending: 'pending', failed: 'failed', lost: 'unknown' },
+  pending: { success: 'success', failed: 'failed' },
+  unknown: { retry: 'submitting', success: 'success', pending: 'pending', failed: 'failed' },
+  failed: { retry: 'submitting', reset: 'idle' },
+  success: { reset: 'idle' },
+};
+function operationNext(state, event) { const row = OPERATION_NEXT[state]; return row && row[event] ? row[event] : state; }
+// Ответ сервера → событие: успех — только явный 'success' / 'completed'; явный отказ — 'failed' / 'rejected'; всё остальное (в том числе пустой ответ и 'accepted') — pending.
+function operationResult(r) { const s = r && typeof r === 'object' ? r.status : r; return s === 'success' || s === 'completed' ? 'success' : s === 'failed' || s === 'rejected' ? 'failed' : 'pending'; }
+// Контроллер операции. o: { submit(payload, { idempotencyKey, attempt }) → Promise<{ status }>, check(idempotencyKey) → Promise<{ status }>, key — свой ключ (строка или функция),
+// classify(error) → 'failed' | 'unknown' (по умолчанию 'unknown': исключение — ответа нет; отказ сервера с признаком error.rejected === true — 'failed') }.
+// submit во время отправки, в pending, success и unknown ничего не отправляет (возвращает текущее состояние); после failed submit и retry уходят с тем же ключом; новый ключ — только после reset().
+function createOperation(o) {
+  let st = { state: 'idle', key: null, attempt: 0, result: null, error: null }; let cur = null; let payload0; const subs = new Set();
+  const set = (patch) => { st = { ...st, ...patch }; subs.forEach((f) => f(st)); return st; };
+  const classify = o.classify || ((e) => (e && e.rejected === true ? 'failed' : 'unknown'));
+  const send = (payload) => {
+    const key = st.key || (typeof o.key === 'function' ? o.key() : o.key) || operationKey(); const attempt = st.attempt + 1;
+    payload0 = payload; set({ state: 'submitting', key, attempt, error: null });
+    let p; try { p = Promise.resolve(o.submit(payload, { idempotencyKey: key, attempt })); } catch (e) { p = Promise.reject(e); }
+    cur = p.then((r) => { cur = null; return set({ state: operationNext('submitting', operationResult(r)), result: r == null ? null : r }); },
+      (e) => { cur = null; return set({ state: operationNext('submitting', classify(e) === 'failed' ? 'failed' : 'lost'), error: e }); });
+    return cur;
+  };
+  const submit = (payload) => { if (cur) return cur; if (st.state === 'idle') return send(payload); if (st.state === 'failed') return send(payload === undefined ? payload0 : payload); return Promise.resolve(st); };
+  const retry = () => { if (cur) return cur; return st.state === 'failed' || st.state === 'unknown' ? send(payload0) : Promise.resolve(st); };
+  const settle = (status, result) => { const ev = operationResult(status); const next = st.state === 'pending' || st.state === 'unknown' ? operationNext(st.state, ev) : st.state; return next === st.state ? st : set({ state: next, result: result === undefined ? st.result : result }); };
+  const check = () => { if (cur || !o.check || !(st.state === 'pending' || st.state === 'unknown')) return Promise.resolve(st);
+    let p; try { p = Promise.resolve(o.check(st.key)); } catch (e) { p = Promise.reject(e); }
+    return p.then((r) => settle(r, r), () => st); };
+  return { get state() { return st.state; }, get key() { return st.key; }, snapshot: () => st, subscribe: (f) => { subs.add(f); return () => subs.delete(f); },
+    busy: () => st.state === 'submitting', done: () => st.state === 'success', submit, retry, check, settle,
+    reset: () => { if (cur || st.state === 'pending' || st.state === 'unknown') return st; payload0 = undefined; return set({ state: 'idle', key: null, attempt: 0, result: null, error: null }); } };
+}
 // @data-core:end
-export { dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction };
+export { dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction,
+  DATA_TEXTS, dataText, nestedActionGuard, retryDelay, isOnline, watchOnline, createRetry, submitGuard, operationKey, operationNext, operationResult, createOperation };
 
 // Точка статуса _Dot S (Status dot у Tab и Chip): success | warning | danger | neutral
 const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone), 'aria-hidden': true });
@@ -557,7 +685,8 @@ export function Status({ size = 's', tone = 'success', label, children, showLabe
   const mute = !showLabel && !named && !ext;
   if (mute) devWarn('Status.label', 'showLabel=false без строки label (или aria-label): у статуса нет доступного имени — точка скрыта от читалки.');
   return h('span', { className: cx('emcd-status', size === 'm' && 'emcd-status--m', tone !== 'success' && 'emcd-status--' + tone, className),
-    role: showLabel || mute ? undefined : 'img', 'aria-label': showLabel ? undefined : named, 'aria-hidden': mute ? true : undefined, ...rest },
+    // 08.12 (E-500): точка без подписи различается только цветом — название статуса ещё и в title (подсказка при наведении)
+    role: showLabel || mute ? undefined : 'img', 'aria-label': showLabel ? undefined : named, title: showLabel ? undefined : named, 'aria-hidden': mute ? true : undefined, ...rest },
   h('span', { className: 'emcd-status__dot', 'aria-hidden': true }), showLabel && h('span', { className: 'emcd-status__label' }, text));
 }
 
@@ -637,7 +766,7 @@ export function StatusBar({ caption, showCaption = true, showLegend = true, segm
   return h('div', { className: cx('emcd-status-bar', noData && 'emcd-status-bar--no-data', stale && 'emcd-status-bar--stale', className), ...rest },
     showCaption && caption != null && h('p', { className: 'emcd-status-bar__caption' }, stale && updated ? h('span', { className: 'emcd-status-bar__caption-text' }, caption) : caption, stale && dataAge(updated)),
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
-      !noData && segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), style: { flexGrow: total ? Number(x.count) / total : 1 } }))),
+      !noData && segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), title: typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined, style: { flexGrow: total ? Number(x.count) / total : 1 } }))), // title — 08.12 (E-500): сегмент различается не только цветом
     noData && h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText),
     showLegend && !noData && h('ul', { className: 'emcd-status-bar__legend', 'aria-hidden': true },
       segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label', title: typeof x.label === 'string' ? x.label : undefined }, x.label), h('span', { className: 'emcd-status-bar__value' }, shown(x))))));
@@ -680,7 +809,12 @@ export function Amount({ size = 's', sign = 'none', tone = 'default', value, tic
  *  ambientLight (19.11) — фоновое пятно light/ambient справа сверху, обрезано радиусом карточки; в стиле Base прозрачное (видно в Expressive). Одна герой-карточка на экран. */
 export function Card({ level = 1, radius = 'container', padding = 's', border = true, ambientLight = false, as, href, onClick, children, className, ...rest }) {
   const tag = as ?? (href ? 'a' : onClick ? 'button' : 'div');
-  return h(tag, { href, onClick, type: tag === 'button' ? 'button' : undefined,
+  // 08.12 (ит. 2, как Table row E-493): вложенное действие — своя зона; карточка-ссылка ловит клик и без onClick (переход по href от вложенной кнопки отменяется).
+  // Карточка-контейнер (as="div") с onClick — в порядке Tab, Enter открывает (только с самой карточки).
+  const box = typeof tag === 'string' && tag !== 'a' && tag !== 'button';
+  const click = onClick || href ? (e) => { if (!nestedActionGuard(e, 'Card') && onClick) onClick(e); } : undefined;
+  return h(tag, { href, onClick: click, type: tag === 'button' ? 'button' : undefined, tabIndex: box && onClick ? 0 : undefined,
+    onKeyDown: box && onClick ? (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onClick(e); } : undefined,
     className: cx('emcd-card', Number(level) !== 1 && 'emcd-card--level-' + level, radius !== 'container' && 'emcd-card--radius-' + radius, padding !== 's' && 'emcd-card--padding-' + padding, border && 'emcd-card--border', ambientLight && 'emcd-card--ambient', (href || onClick) && 'emcd-card--interactive', className), ...rest }, children);
 }
 
@@ -787,6 +921,8 @@ export function StatCard({ tone: toneProp = 'neutral', align = 'start', size = '
   const st = skeleton ? 'skeleton' : ['no-data', 'stale', 'error'].includes(state) ? state : 'default';
   if (st !== 'default' && st !== 'skeleton') tone = 'neutral';
   if (arguments[0] && arguments[0].info === undefined && infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
+  // 08.12 (E-500): рост и падение различаются не только цветом Badge — у значения дельты знак («+4,2 %», «−1,3 %») или стрелка
+  if (delta && deltaValue != null && typeof deltaValue === 'string' && (deltaTone === 'success' || deltaTone === 'danger') && !/[+\-−–↑↓▲▼]/.test(deltaValue)) devWarn('StatCard.deltaValue', `deltaTone="${deltaTone}" без знака в deltaValue («${deltaValue}»): рост и падение различаются только цветом — добавьте «+» / «−».`);
   const cls = cx('emcd-stat', tone !== 'neutral' && 'emcd-stat--' + tone, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', ambientLight && 'emcd-stat--ambient', skeleton && 'emcd-stat--skeleton', st !== 'default' && st !== 'skeleton' && 'emcd-stat--' + st, className);
   if (skeleton) {
     const bones = size === 's' ? [72, 100, 16, 56] : [100, 140, 20, 80]; // 07.12 E-150: полосы как в Figma (S 72 · 100 · 56, M 100 · 140 · 80)
@@ -816,17 +952,23 @@ export function StatCard({ tone: toneProp = 'neutral', align = 'start', size = '
 const TIP_ARROW = h('svg', { className: 'emcd-tooltip__arrow', viewBox: '0 0 26 9', 'aria-hidden': true },
   h('path', { className: 'emcd-tooltip__arrow-fill', d: 'M0 -1.5V.5L10.6 7.9Q13 9.6 15.4 7.9L26 .5V-1.5Z' }),
   h('path', { className: 'emcd-tooltip__arrow-edge', d: 'M0 .5L10.6 7.9Q13 9.6 15.4 7.9L26 .5' }));
+const TOOLTIP_WARM = 300; // мс: окно «между соседними — сразу» (контракт Tooltip)
+let tooltipLeft = 0; // когда курсор ушёл с последнего триггера (общее на страницу)
 /** Tooltip — подсказка к элементу на Web. С children — оборачивает триггер (наведение, фокус, Escape скрывает); без children — сам пузырь (макет). */
 export function Tooltip({ placement = 'top', tone = 'neutral', arrow = 'center', text, children, open, className, ...rest }) {
   const id = useId();
   const [hidden, setHidden] = React.useState(false);
+  // 08.12 (E-502): задержка показа по наведению — одно число, в контракте Tooltip: 500 мс; с соседнего триггера в пределах 300 мс — сразу (data-warm); фокус — сразу.
+  // Задержка действует под классом emcd-fit (NM-26); без него показ мгновенный, как раньше.
+  const [warm, setWarm] = React.useState(false);
   const bubble = h('span', { role: 'tooltip', id, className: cx('emcd-tooltip', 'emcd-tooltip--' + placement, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && 'emcd-tooltip--arrow-' + arrow, className), ...rest }, h('span', { className: 'emcd-tooltip__text' }, text), TIP_ARROW);
   if (children == null) return bubble;
   // 08.12 (E-492): прежний aria-describedby триггера сохраняется, id подсказки добавляется; open=false — подсказки в DOM нет, ссылки на неё тоже
   const own = React.isValidElement(children) ? children.props['aria-describedby'] : undefined;
   const trigger = React.isValidElement(children) ? React.cloneElement(children, { 'aria-describedby': open === false ? own : [own, id].filter(Boolean).join(' ') }) : children;
-  return h('span', { className: 'emcd-tooltip-anchor', 'data-open': open ? '' : undefined, 'data-hidden': hidden ? '' : undefined,
-    onKeyDown: (e) => { if (e.key === 'Escape') setHidden(true); }, onMouseLeave: () => setHidden(false), onBlur: () => setHidden(false) }, trigger, open === false ? null : bubble);
+  return h('span', { className: 'emcd-tooltip-anchor', 'data-open': open ? '' : undefined, 'data-hidden': hidden ? '' : undefined, 'data-warm': warm ? '' : undefined,
+    onMouseEnter: () => setWarm(Date.now() - tooltipLeft < TOOLTIP_WARM), onKeyDown: (e) => { if (e.key === 'Escape') setHidden(true); },
+    onMouseLeave: () => { tooltipLeft = Date.now(); setHidden(false); }, onBlur: () => setHidden(false) }, trigger, open === false ? null : bubble);
 }
 
 const TOAST_GLYPH = { info: 'M12 11v5M12 7.8h.01', success: 'M8 12.3l2.8 2.8 5.2-5.6', warning: 'M12 7.5v5M12 16.2h.01', danger: 'M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6' };
@@ -971,7 +1113,13 @@ export function ListItem({ size = 'l', content = 'text-first', label, descriptio
   const body = content === 'description-first' ? [D, L]
     : content === 'big-value' ? [D, h('span', { key: 'v', className: 'emcd-list-item__value-row' }, h('span', { className: 'emcd-list-item__value' }, value ?? label), subvalue != null && h('span', { className: 'emcd-list-item__subvalue' }, subvalue))]
       : content === 'description-only' ? [h('span', { key: 'l', className: 'emcd-list-item__label' }, label ?? description)] : [L, D];
-  return h(tag, { href: disabled ? undefined : href, onClick: disabled ? undefined : onClick, type: tag === 'button' ? 'button' : undefined, disabled: tag === 'button' ? disabled : undefined,
+  // 08.12 (ит. 2, как Table row E-493): вложенное действие (кнопка, ссылка, Toggle в trailing, data-row-action) — своя зона: клик и Enter на нём строку не открывают.
+  // Строка-контейнер (as="div" / "li") с onClick — в порядке Tab, Enter открывает (только с самой строки): так строка с вложенными действиями остаётся валидной разметкой.
+  const box = typeof tag === 'string' && tag !== 'a' && tag !== 'button';
+  const live = !disabled && (onClick || href);
+  const click = live ? (e) => { if (!nestedActionGuard(e, 'ListItem') && onClick) onClick(e); } : undefined;
+  return h(tag, { href: disabled ? undefined : href, onClick: click, type: tag === 'button' ? 'button' : undefined, disabled: tag === 'button' ? disabled : undefined,
+    tabIndex: box && onClick && !disabled ? 0 : undefined, onKeyDown: box && onClick && !disabled ? (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onClick(e); } : undefined,
     'aria-disabled': tag !== 'button' && disabled ? true : undefined,
     className: cx('emcd-list-item', size === 'm' && 'emcd-list-item--m', content !== 'text-first' && 'emcd-list-item--' + content, interactive && 'emcd-list-item--interactive', divider && 'emcd-list-item--divider', !inset && 'emcd-list-item--flush', disabled && 'emcd-list-item--disabled', className), ...rest },
   leading != null && h('span', { className: 'emcd-list-item__leading' }, leading),
@@ -994,7 +1142,8 @@ export function Transaction({ layout = 'row', content, type = 'withdrawal', stat
   // Layout=Card (01.12, legacy App txn-card-history): сверху дата + Badge S статуса, посередине монета (Coin M 24) + название + сумма, снизу название операции
   if (layout === 'card') {
     const tag = href ? 'a' : 'button';
-    return h(tag, { href, type: tag === 'button' ? 'button' : undefined, onClick, className: cx('emcd-tx-card', 'emcd-tx--' + type, 'emcd-tx--' + status, className), ...rest },
+    // 08.12 (ит. 2): вложенное действие в карточке операции — своя зона (nestedActionGuard)
+    return h(tag, { href, type: tag === 'button' ? 'button' : undefined, onClick: (e) => { if (!nestedActionGuard(e, 'Transaction') && onClick) onClick(e); }, className: cx('emcd-tx-card', 'emcd-tx--' + type, 'emcd-tx--' + status, className), ...rest },
       h('span', { className: 'emcd-tx-card__top' }, h('span', { className: 'emcd-tx-card__date' }, date ?? description), h(Badge, { size: 's', tone, label: statusLabel ?? stWord })),
       h('span', { className: 'emcd-tx-card__main' }, h(Coin, { coin, size: 'm' }), h('span', { className: 'emcd-tx-card__asset' }, asset ?? ticker),
         h('span', { className: 'emcd-tx-card__amount' }, h('span', { className: 'emcd-tx-card__value' }, (sign === 'negative' ? MINUS + ' ' : sign === 'positive' ? '+ ' : '') + (value ?? '')),
@@ -1666,6 +1815,8 @@ export function ChartMetric({ tone = 'default', label, value, unit, showUnit = t
       h('span', { className: 'emcd-chart-metric__value-row', 'aria-hidden': true }, h('span', { className: 'emcd-chart-metric__bone' })));
   }
   // 08.12 (GOAL-7 Q2): no-data — «—» text/tertiary (единица остаётся), тон и иконка не применяются; stale — значение text/secondary, рядом часы и давность (updated), тон не применяется
+  // 08.12 (E-503): tone="neutral" — то же, что "default" (одно имя «без оценки» с Stat card); "default" останется синонимом до следующего major (NM-27)
+  if (tone === 'neutral') tone = 'default';
   const noData = state === 'no-data'; const stale = state === 'stale';
   const iconNode = noData ? null : ic === true ? h(Icon, { name: 'lightning' }) : icon(ic || null);
   const unitText = showUnit && unit ? ' ' + unit : '';
@@ -2405,6 +2556,8 @@ export function TooltipTour({ placement = 'top', tone = 'neutral', title, descri
   showClose = true, onClose, closeLabel = 'Закрыть', showMedia = true, media, showProgress = true, nextLabel = 'Далее', doneLabel = 'Готово', onNext, className, ...rest }) {
   const id = useId();
   const last = Number(step) >= Number(total);
+  // 08.12 (E-497): с шага, кроме последнего, должен быть выход — крестик (showClose, по умолчанию) или «Пропустить» (showSkip); оба выключены — предупреждение разработки
+  if (!last && !showClose && !showSkip) devWarn('TooltipTour.exit', 'showClose=false и showSkip=false не на последнем шаге: из тура нет выхода — включите крестик или «Пропустить».');
   return h('div', { role: 'dialog', 'aria-labelledby': id + '-t', className: cx('emcd-tour', 'emcd-tour--' + placement, tone === 'accent' && 'emcd-tour--accent', className),
     onKeyDown: (e) => { if (e.key === 'Escape') { const f = onSkip ?? onClose; if (f) { e.stopPropagation(); f(e); } } }, ...rest },
   showStep && h('span', { className: 'emcd-tour__step' }, stepLabel ?? `Шаг ${step} из ${total}`),
@@ -2842,12 +2995,12 @@ export function FleetSummary({ type = 'statuses', layout = 'row', title, metrics
  *  network (+ networkLabel) — выбранная сеть: адрес другой сети — Warning, текст называет обе; verify(address, family) → false — Error «контрольная сумма не сошлась» (продолжить нельзя).
  *  message — свой текст; onCopy(address) — своё копирование (иначе буфер обмена); showQR + onQR — «Показать QR-код». Проверка — addressCheck (DS не подтверждает адрес сам: контрольную сумму считает продукт). */
 export function Address({ format = 'short', state, address, label, showQR = true, onCopy, onQR, copyLabel = 'Копировать адрес', qrLabel = 'Показать QR-код', copiedText = 'Адрес скопирован', copyFailedText = 'Не удалось скопировать',
-  message, network, networkLabel, verify, className, ...rest }) {
+  message, network, networkLabel, verify, texts, className, ...rest }) {
   const [copied, setCopied] = React.useState(false); // false | true | 'failed'
   const tm = React.useRef(null);
   React.useEffect(() => () => clearTimeout(tm.current), []);
   const full = String(address ?? '');
-  const chk = network != null || verify ? addressCheck(full, { network, networkLabel, verify }) : null;
+  const chk = network != null || verify ? addressCheck(full, { network, networkLabel, verify, texts }) : null; // texts — словарь продукта (E-570)
   const alert = state === 'warning' || state === 'error' ? state : state == null && chk && chk.state !== 'default' ? chk.state : null;
   const msg = message ?? (chk ? chk.message : '');
   const isCopied = state === 'copied' || (state == null && copied === true);

@@ -17,3 +17,5 @@ Ambient light — фоновое пятно `light-ambient-color` / `light-ambie
 **Доступность:** некликабельная — `div`; кликабельная — `<a>` или `<button>` целиком, внутри без других интерактивных элементов.
 
 Классы: `emcd-card [emcd-card--level-{0|2|3}] [emcd-card--radius-{surface|inner}] [emcd-card--padding-{m|l}] [emcd-card--border] [emcd-card--ambient] [emcd-card--interactive]`.
+
+**Вложенные действия (08.12, ит. 2):** карточка с действием и своими кнопками внутри — `as="div"` + `onClick` (Vue — `interactive`): карточка в порядке Tab, Enter открывает, клик по вложенной кнопке, ссылке или узлу с `data-row-action` карточку не открывает. Карточка-ссылка: клик по вложенной кнопке не ведёт по `href`.

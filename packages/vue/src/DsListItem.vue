@@ -2,6 +2,7 @@
 <script setup>
 import { pendingDefault } from './nextMajor.js';
 import { computed } from 'vue';
+import { nestedActionGuard } from './data.js';
 const props = defineProps({
   size: { type: String, default: 'l' },               // l — Web | m — Compact
   content: { type: String, default: 'text-first' },
@@ -15,16 +16,21 @@ const props = defineProps({
   disabled: Boolean,
   href: String,
   interactive: Boolean,
+  as: String,                                         // 08.12 (ит. 2): 'div' | 'li' — строка-контейнер: внутри допустимы свои кнопки и ссылки; с interactive — Tab и Enter открывают строку
 });
 pendingDefault('ListItem', 'size', 'l', 'm');
-defineEmits(['click']);
-const tag = computed(() => (props.href ? 'a' : props.interactive ? 'button' : 'div'));
+const emit = defineEmits(['click']);
+const tag = computed(() => props.as || (props.href ? 'a' : props.interactive ? 'button' : 'div'));
+// 08.12 (ит. 2, как Table row E-493): вложенное действие (кнопка, ссылка, Toggle в trailing, data-row-action) — своя зона: клик и Enter на нём строку не открывают
+const box = computed(() => tag.value !== 'a' && tag.value !== 'button' && props.interactive && !props.disabled);
+const onClick = (e) => { if (props.disabled) return; if (!nestedActionGuard(e, 'DsListItem')) emit('click', e); };
+const onEnter = (e) => { if (box.value && e.target === e.currentTarget) emit('click', e); };
 </script>
 <template>
   <component :is="tag" :href="disabled ? undefined : href" :type="tag === 'button' ? 'button' : undefined" :disabled="tag === 'button' ? disabled : undefined"
-    :aria-disabled="tag !== 'button' && disabled ? true : undefined"
+    :aria-disabled="tag !== 'button' && disabled ? true : undefined" :tabindex="box ? 0 : undefined"
     :class="['emcd-list-item', size === 'm' && 'emcd-list-item--m', content !== 'text-first' && `emcd-list-item--${content}`, (href || interactive) && 'emcd-list-item--interactive', divider && 'emcd-list-item--divider', !inset && 'emcd-list-item--flush', disabled && 'emcd-list-item--disabled']"
-    @click="!disabled && $emit('click', $event)">
+    @click="onClick" @keydown.enter="onEnter">
     <span v-if="$slots.leading" class="emcd-list-item__leading"><slot name="leading" /></span>
     <span class="emcd-list-item__content">
       <template v-if="content === 'description-first'">

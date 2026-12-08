@@ -25,7 +25,7 @@ const summary = computed(() => (noData.value ? props.noDataText : segs.value.map
   <div :class="['emcd-status-bar', noData && 'emcd-status-bar--no-data', stale && 'emcd-status-bar--stale']">
     <p v-if="showCaption && caption" class="emcd-status-bar__caption"><span v-if="stale && updated" class="emcd-status-bar__caption-text">{{ caption }}</span><template v-else>{{ caption }}</template><span v-if="stale && updated" class="emcd-data-age"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span class="emcd-sr-only">Данные устарели, обновлено </span><span class="emcd-data-age__text">{{ updated }}</span></span></p>
     <div class="emcd-status-bar__track" role="img" :aria-label="(caption ? caption + ': ' : '') + summary">
-      <span v-for="(x, i) in noData ? [] : segs.filter((s) => Number(s.count) > 0)" :key="i" :class="['emcd-status-bar__segment', `emcd-status-bar__segment--${x.tone}`]" :style="{ flexGrow: total ? Number(x.count) / total : 1 }" />
+      <span v-for="(x, i) in noData ? [] : segs.filter((s) => Number(s.count) > 0)" :key="i" :class="['emcd-status-bar__segment', `emcd-status-bar__segment--${x.tone}`]" :title="typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined" :style="{ flexGrow: total ? Number(x.count) / total : 1 }" />
     </div>
     <p v-if="noData" class="emcd-status-bar__no-data" aria-hidden="true">{{ noDataText }}</p>
     <ul v-if="showLegend && !noData" class="emcd-status-bar__legend" aria-hidden="true">

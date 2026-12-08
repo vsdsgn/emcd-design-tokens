@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
-const OUT = path.join(HERE, '.out');
+const OUT = path.join(HERE, '.out-' + process.pid); // свой каталог на процесс (E-577)
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -327,7 +327,7 @@ RC.ChartGauge = [{ segments: [{ tone: 'danger', label: 'Сбой', count: 1000, 
   { type: 'value', percent: 50, value: '20 561', badge: 'Низкий риск', scale: ['<50%', '>80%', '>90%', '>95%'] }, ...['warning', 'danger', 'neutral'].map((tone) => ({ type: 'value', tone, percent: 100, value: '1' })), { type: 'value', state: 'empty', scale: ['<50%', '>80%', '>90%', '>95%'] }];
 RC.ChartAxis = [{ labels: ['20 TH/s', '15 TH/s', '10 TH/s', '0 TH/s'] }, { position: 'right', labels: ['2.0%', '1.5%', '1.0%', '0%'], height: 200 }, { position: 'bottom', labels: ['00:00', '06:00', '12:00', '18:00', '24:00'] }, { labels: ['x'] }];
 RC.TooltipTour = [{ title: 'Подключи Watcher link', description: 'Дай доступ на просмотр статистики.', onNext: () => {}, onClose: () => {} }, { tone: 'accent', placement: 'bottom', title: 'x', step: 4, total: 4, showStep: true, showSkip: true, onSkip: () => {} },
-  { title: 'x', showClose: false, showMedia: false, showProgress: false, media: h('img', { src: 'a.png', alt: '' }) }, { title: 'x', step: 2, total: 3, showSkip: true, media: h('img', { src: 'a.png', alt: '' }) }];
+  { title: 'x', step: 4, total: 4, showClose: false, showMedia: false, showProgress: false, media: h('img', { src: 'a.png', alt: '' }) }, { title: 'x', step: 2, total: 3, showSkip: true, media: h('img', { src: 'a.png', alt: '' }) }];
 RC.Suggest.push({ tone: 'success', title: 'x', description: 'y' }, { layout: 'strip', tone: 'danger', title: 'x' });
 RC.TableHeaderCell.push({ label: 'Сумма', showInfo: true, onInfo: () => {} }, { label: 'ID', sort: 'ascending', selectAll: true, showInfo: true }, { label: 'x', sortable: false, showInfo: true });
 
@@ -367,9 +367,12 @@ RC.InputAmount = [{ label: 'Пополняю', description: 'От 1000 USDT', ba
   { state: 'error', label: 'x', value: '1', message: 'Недостаточно средств на балансе', onChange: () => {}, infoIcon: true, infoText: 'x', showCurrency: false }, { label: 'x', value: '1250', onChange: () => {}, showFee: true, fee: 'Комиссия сети 1 USDT', receive: 'К получению 1 249.00 USDT' },
   { label: 'x', value: '20000', onChange: () => {}, rules: { decimals: 2, max: '10000', ticker: 'USDT' }, showBalance: false }, { label: 'x', value: '100', onChange: () => {}, showFee: true, fee: 'Комиссия сети 1 USDT', rules: { decimals: 2, fee: 1, balance: 500, ticker: 'USDT' }, balance: '500' }];
 // Помощники (экспорт списком) — функции, не компоненты
-const HELPERS = ['dataNum', 'capacityState', 'amountParse', 'amountUnits', 'amountFromUnits', 'amountFormat', 'amountMax', 'amountCheck', 'addressShort', 'addressFamily', 'addressCheck', 'dateRangeCheck', 'dateRangeMessage', 'nestedAction'];
+const HELPERS = ['dataNum', 'capacityState', 'amountParse', 'amountUnits', 'amountFromUnits', 'amountFormat', 'amountMax', 'amountCheck', 'addressShort', 'addressFamily', 'addressCheck', 'dateRangeCheck', 'dateRangeMessage', 'nestedAction',
+  // 08.12 (ит. 2): тексты ядра, вложенные действия, повтор и офлайн, безопасность операции
+  'dataText', 'nestedActionGuard', 'retryDelay', 'isOnline', 'watchOnline', 'createRetry', 'submitGuard', 'operationKey', 'operationNext', 'operationResult', 'createOperation'];
 for (const k of HELPERS) if (typeof R[k] !== 'function') failures.push(`React: помощник ${k} не экспортирован`);
-const exported = Object.keys(R).filter((k) => k !== 'components' && !HELPERS.includes(k));
+if (!R.DATA_TEXTS || typeof R.DATA_TEXTS !== 'object') failures.push('React: словарь DATA_TEXTS не экспортирован');
+const exported = Object.keys(R).filter((k) => k !== 'components' && k !== 'DATA_TEXTS' && !HELPERS.includes(k));
 for (const name of exported) {
   const cases = RC[name];
   if (!cases) { failures.push(`React ${name}: нет представительных props в tests/code/ssr.mjs`); continue; }
@@ -576,7 +579,7 @@ VC.DsFleetSummary.push([{ layout: 'stack', metrics: [{ label: 'Всего', valu
 VC.DsAccountWidget.push([{ label: 'x', amount: '$ 0', actions: ['Пополнить', 'Обменять', 'Перевести', 'Вывести'].map((label) => ({ label })) }]); // E-133
 VC.DsChartGauge = [[{ segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }], value: '20 561', caption: 'Всего устройств' }], [{ state: 'empty', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] }], [{ segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }], interactive: true }], [{ type: 'value', percent: 50, value: '20 561', badge: 'Низкий риск', scale: ['<50%', '>80%', '>90%', '>95%'] }], [{ type: 'value', state: 'empty', tone: 'danger' }]];
 VC.DsChartAxis = [[{ labels: ['20 TH/s', '0 TH/s'] }], [{ position: 'right', labels: ['2.0%', '0%'], height: '200px' }], [{ position: 'bottom', labels: ['00:00', '24:00'] }]];
-VC.DsTooltipTour = [[{ title: 'Подключи Watcher link', description: 'x' }, { media: () => vh('img', { src: 'a.png', alt: '' }) }], [{ tone: 'accent', placement: 'bottom', title: 'x', step: 4, total: 4, showStep: true, showSkip: true }], [{ title: 'x', showClose: false, showMedia: false, showProgress: false }]];
+VC.DsTooltipTour = [[{ title: 'Подключи Watcher link', description: 'x' }, { media: () => vh('img', { src: 'a.png', alt: '' }) }], [{ tone: 'accent', placement: 'bottom', title: 'x', step: 4, total: 4, showStep: true, showSkip: true }], [{ title: 'x', step: 4, total: 4, showClose: false, showMedia: false, showProgress: false }]]; // 08.12 (E-497): без крестика и «Пропустить» — только последний шаг
 VC.DsTableHeaderCell.push([{ label: 'Сумма', showInfo: true }], [{ label: 'ID', sort: 'ascending', selectAll: true, showInfo: true }]);
 
 // 08.12 (GOAL-7 Q2): те же состояния на Vue

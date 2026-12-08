@@ -9,5 +9,7 @@ claude-ds/out/
 docs/private/
 tests/code/.out/
 tests/code/.out-dom/
+tests/code/.out-*/
+tests/code/.preview-sparkline*.mjs
 demo/mining/out/
 build/figma/

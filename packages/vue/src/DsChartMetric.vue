@@ -3,7 +3,7 @@
 import { computed } from 'vue';
 import DsIcon from './DsIcon.vue';
 const props = defineProps({
-  tone: { type: String, default: 'default' },
+  tone: { type: String, default: 'default' },      // default (= neutral) | danger | warning | success
   label: String,
   value: [String, Number],
   unit: String,
@@ -14,6 +14,8 @@ const props = defineProps({
   updated: String,
   noDataText: { type: String, default: 'Нет данных' },
 });
+// 08.12 (E-503): tone="neutral" — то же, что "default" (одно имя «без оценки» с Stat card); "default" — синоним до следующего major (NM-27)
+const tn = computed(() => (props.tone === 'neutral' ? 'default' : props.tone));
 const noData = computed(() => props.state === 'no-data');
 const stale = computed(() => props.state === 'stale');
 const aria = computed(() => (!props.label ? undefined : noData.value ? `${props.label}: ${props.noDataText.toLowerCase()}`
@@ -24,7 +26,7 @@ const aria = computed(() => (!props.label ? undefined : noData.value ? `${props.
     <span class="emcd-chart-metric__label" :title="label"><slot name="label">{{ label }}</slot></span>
     <span class="emcd-chart-metric__value-row" aria-hidden="true"><span class="emcd-chart-metric__bone" /></span>
   </div>
-  <div v-else role="group" :aria-label="aria" :class="['emcd-chart-metric', !noData && !stale && tone !== 'default' && `emcd-chart-metric--${tone}`, noData && 'emcd-chart-metric--no-data', stale && 'emcd-chart-metric--stale']">
+  <div v-else role="group" :aria-label="aria" :class="['emcd-chart-metric', !noData && !stale && tn !== 'default' && `emcd-chart-metric--${tn}`, noData && 'emcd-chart-metric--no-data', stale && 'emcd-chart-metric--stale']">
     <span class="emcd-chart-metric__label" :title="label"><slot name="label">{{ label }}</slot></span>
     <span class="emcd-chart-metric__value-row" :aria-hidden="aria ? 'true' : undefined">
       <span v-if="!noData && (icon || $slots.icon)" class="emcd-chart-metric__icon"><slot name="icon"><DsIcon :name="icon === true ? 'lightning' : icon" /></slot></span>

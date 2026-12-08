@@ -8,6 +8,7 @@ import DsBadge from './DsBadge.vue';
 import DsCoin from './DsCoin.vue';
 import DsIcon from './DsIcon.vue';
 import { nextMajor } from './nextMajor.js';
+import { nestedActionGuard } from './data.js';
 const props = defineProps({
   layout: { type: String, default: 'row' },      // row | card (01.12)
   content: String,                               // 03.12: accrual | payout | wallet (Figma Content); без content — прежний вид (wallet), умолчание accrual — следующий major (NM-12)
@@ -28,6 +29,8 @@ const props = defineProps({
   href: String,
 });
 const emit = defineEmits(['click', 'explorer']);
+// 08.12 (ит. 2): вложенное действие в карточке операции — своя зона (строка — через DsListItem)
+const onCard = (e) => { if (!nestedActionGuard(e, 'DsTransaction')) emit('click', e); };
 if (props.content === undefined) nextMajor('DsTransaction.content', 'без content сейчас «wallet», в следующем major будет «accrual» — задайте content явно.');
 const mining = computed(() => props.content === 'accrual' || props.content === 'payout');
 const raw = getCurrentInstance()?.vnode.props || {};
@@ -52,7 +55,7 @@ const signed = computed(() => (sign.value === 'negative' ? MINUS + ' ' : sign.va
 const sign = computed(() => (props.status === 'failed' || props.type === 'exchange' ? 'none' : props.type === 'withdrawal' ? 'negative' : 'positive'));
 </script>
 <template>
-  <component :is="href ? 'a' : 'button'" v-if="layout === 'card'" :href="href" :type="href ? undefined : 'button'" :class="['emcd-tx-card', `emcd-tx--${type}`, `emcd-tx--${status}`]" @click="$emit('click', $event)">
+  <component :is="href ? 'a' : 'button'" v-if="layout === 'card'" :href="href" :type="href ? undefined : 'button'" :class="['emcd-tx-card', `emcd-tx--${type}`, `emcd-tx--${status}`]" @click="onCard">
     <span class="emcd-tx-card__top"><span class="emcd-tx-card__date">{{ date ?? description }}</span><DsBadge size="s" :tone="st[0]" :label="statusLabel ?? st[1]" /></span>
     <span class="emcd-tx-card__main"><DsCoin :coin="coin" size="m" /><span class="emcd-tx-card__asset">{{ asset ?? ticker }}</span>
       <span class="emcd-tx-card__amount"><span class="emcd-tx-card__value">{{ signed }}</span><span v-if="ticker != null" class="emcd-tx-card__ticker">{{ ticker }}</span></span></span>

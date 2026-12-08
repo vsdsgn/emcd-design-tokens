@@ -11,3 +11,5 @@
 Классы: `emcd-chart-metric [emcd-chart-metric--{danger|warning|success}]`, `__label`, `__value-row`, `__icon`, `__value`, `__unit`.
 
 **Состояния данных (08.12, GOAL-7 Q2):** ноль — «0» с единицей (это значение); `state="no-data"` — «—» `text/tertiary`, единица остаётся, тон и иконка не применяются; `state="stale"` — значение `text/secondary`, после него часы и давность (`updated`: «5 мин назад»). Классы: `emcd-chart-metric--no-data`, `emcd-chart-metric--stale`, `emcd-data-age`.
+
+**Тон «без оценки» (08.12, E-503):** `tone="neutral"` — то же, что `default` (одно имя с Stat card); пиши `neutral` — `default` уйдёт в следующем major (NM-27).

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "card",
  "name": "Card",
- "version": "d19080dbe8e7",
+ "version": "2b65b62b0af3",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -274,7 +274,9 @@
   ],
   "propsSource": "figma-naming-rules",
   "states": null,
-  "notes": []
+  "notes": [
+   "Вложенные действия (08.12, ит. 2, E-572): карточка с действием и своими кнопками внутри — `as=\"div\"` + `onClick` (Vue — `interactive`): в порядке Tab, Enter открывает; клик по вложенной кнопке, ссылке или узлу с `data-row-action` карточку не открывает (`nestedActionGuard`); у карточки-ссылки клик по вложенной кнопке не ведёт по `href`. Тест — `tests/code/q2.mjs`."
+  ]
  },
  "implementations": {
   "figma": {

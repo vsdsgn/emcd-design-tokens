@@ -113,7 +113,7 @@
 
 <!-- rules:start (собрано scripts/rules-build.mjs из docs/rules.json — не править руками) -->
 
-Реестр: `docs/rules.json` — 146 правил (MUST 110 · MUST NOT 20 · SHOULD 15 · MAY 1), исключений 26. Ниже — правила построения без системного контракта (20); правила контрактов — `docs/contracts-system/`.
+Реестр: `docs/rules.json` — 147 правил (MUST 111 · MUST NOT 20 · SHOULD 15 · MAY 1), исключений 27. Ниже — правила построения без системного контракта (20); правила контрактов — `docs/contracts-system/`.
 
 **MUST**
 
@@ -162,7 +162,7 @@
 | Action placement | 29 | 13 | `docs/contracts-system/action-placement.md` |
 | Adaptivity | 49 | 10 | `docs/contracts-system/adaptivity.md` |
 | State management | 61 | 9 | `docs/contracts-system/state-management.md` |
-| Financial operations | 10 | 12 | `docs/contracts-system/financial-operations.md` |
+| Financial operations | 10 | 13 | `docs/contracts-system/financial-operations.md` |
 | Accessibility | 116 | 8 | `docs/contracts-system/accessibility.md` |
 | Motion & interaction | 59 | 10 | `docs/contracts-system/motion-interaction.md` |
 

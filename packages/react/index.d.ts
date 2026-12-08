@@ -637,6 +637,8 @@ export interface ListItemProps {
   href?: string;
   onClick?: () => void;
   children?: ReactNode;
+  /** 08.12 (ит. 2): 'div' | 'li' — строка-контейнер: внутри допустимы свои кнопки и ссылки (вложенные действия строку не открывают); с onClick — Tab и Enter открывают строку. */
+  as?: string;
 }
 
 export interface TransactionProps {
@@ -1080,7 +1082,8 @@ export interface ChartMetricProps {
   updated?: ReactNode;
   noDataText?: string;
   /** Смысл значения, не оценка. */
-  tone?: 'default' | 'danger' | 'warning' | 'success';
+  /** neutral — синоним default (08.12, E-503: одно имя «без оценки» с Stat card; default → neutral — NM-27). */
+  tone?: 'default' | 'neutral' | 'danger' | 'warning' | 'success';
   label: ReactNode;
   value?: ReactNode;
   unit?: ReactNode;
@@ -1981,6 +1984,8 @@ export interface AddressProps {
   networkLabel?: string;
   /** Контрольную сумму считает продукт: false — Error «контрольная сумма не сошлась». */
   verify?: (address: string, family: string | null) => boolean | undefined;
+  /** Словарь текстов проверки от продукта (E-570): format, network, checksum. Без него — нейтральные тексты ядра. */
+  texts?: DataTexts;
   className?: string;
 }
 /** Пределы (min, max, balance, fee, feeBalance, reserve) — строка «1250.5» или число ≥ 0. Не разобралось (текст, минус, NaN, ≥ 1e21) — amountCheck отвечает ok: false, code 'rules' (проверка не снимается молча, E-547). */
@@ -2002,7 +2007,11 @@ export interface AmountRules {
   feeTicker?: string;
   /** false — числа в текстах без обрезки нулей («1 251.00»). */
   trim?: boolean;
+  /** Словарь текстов продукта (E-570): ключи DATA_TEXTS.amount; строка с {value} / {digits} или функция. Без него — нейтральные тексты ядра. */
+  texts?: DataTexts;
 }
+/** Тексты ядра нейтральные (без «ты» / «вы»); обращение задаёт словарь продукта. Значение — строка с подстановками {value}, {digits}, {from}, {to}, {date}, {days} или функция. */
+export type DataTexts = Record<string, string | ((vars: Record<string, string | number | undefined>) => string)>;
 export interface AmountCheck { ok: boolean; code: null | 'empty' | 'format' | 'precision' | 'zero' | 'min' | 'max' | 'fee' | 'balance' | 'fee-balance' | 'rules'; message: string; value: string | null; total: string | null; receive: string | null }
 export interface InputAmountProps {
   state?: 'default' | 'focus' | 'hover' | 'filled' | 'error' | 'disabled' | 'skeleton';
@@ -2059,3 +2068,30 @@ export declare function dateRangeCheck(range: { from?: string | Date | null; to?
 export declare function dateRangeMessage(code: string | null, options?: { min?: string | null; max?: string | null; maxDays?: number; format?: (iso: string) => string }): string;
 /** Вложенное действие в нажимаемой строке: true — цель внутри интерактивного элемента строки (строку не открывать). */
 export declare function nestedAction(target: EventTarget | null, row: Element | null): boolean;
+
+// ── 08.12 (GOAL-7 Q2, итерация 2): тексты ядра, вложенные действия строк, повтор и офлайн, безопасность операции. Те же функции — в @emcd/vue (packages/vue/src/data.js).
+/** Нейтральные тексты ядра по группам: amount, address, dateRange. */
+export declare const DATA_TEXTS: { amount: Record<string, string>; address: Record<string, string>; dateRange: Record<string, string> };
+export declare function dataText(group: 'amount' | 'address' | 'dateRange', key: string, vars?: Record<string, string | number | undefined>, texts?: DataTexts): string;
+/** Обработчик клика строки (List item, Transaction, Card): true — событие принадлежит вложенному действию, строку не открывать; у строки-ссылки переход от вложенной кнопки отменяется. */
+export declare function nestedActionGuard(event: { target: EventTarget | null; currentTarget: EventTarget | null; preventDefault?: () => void }, name?: string): boolean;
+/** Пауза перед повтором: base × factor^(attempt − 1), не больше max (1 с, 2 с, 4 с … 30 с). */
+export declare function retryDelay(attempt: number, options?: { base?: number; factor?: number; max?: number; jitter?: number; random?: () => number }): number;
+export declare function isOnline(): boolean;
+export declare function watchOnline(listener: (online: boolean) => void, target?: EventTarget): () => void;
+export interface RetrySnapshot<T> { state: 'idle' | 'loading' | 'ready' | 'error' | 'offline'; data: T | undefined; error: unknown; /** время последнего успеха */ updated: number | null; /** data — последние известные, не свежие */ stale: boolean; attempt: number }
+export interface RetryController<T> { readonly state: RetrySnapshot<T>['state']; snapshot(): RetrySnapshot<T>; subscribe(listener: (s: RetrySnapshot<T>) => void): () => void; run(): Promise<RetrySnapshot<T>>; retry(): Promise<RetrySnapshot<T>>; /** false при офлайне: действия записи — Disabled */ canWrite(): boolean; stop(): void }
+/** Загрузка блока с повтором и офлайном (docs/patterns.md §6.1): последние данные не теряются; один запрос за раз; сеть вернулась — повтор сам. */
+export declare function createRetry<T>(options: { load: (ctx: { attempt: number }) => Promise<T> | T; autoRetry?: number; delay?: Parameters<typeof retryDelay>[1]; online?: () => boolean; watch?: (listener: (online: boolean) => void) => () => void; now?: () => number }): RetryController<T>;
+/** Защита от повторной отправки: пока вызов идёт, повторные вызовы получают тот же Promise. */
+export declare function submitGuard<A extends unknown[], R>(fn: (...args: A) => Promise<R> | R): ((...args: A) => Promise<R>) & { busy(): boolean };
+export declare function operationKey(): string;
+export type OperationState = 'idle' | 'submitting' | 'pending' | 'success' | 'failed' | 'unknown';
+export declare function operationNext(state: OperationState, event: 'submit' | 'success' | 'pending' | 'failed' | 'lost' | 'retry' | 'reset'): OperationState;
+/** Ответ сервера → событие: успех — только явный success / completed; failed / rejected — отказ; остальное — pending. */
+export declare function operationResult(response: unknown): 'success' | 'pending' | 'failed';
+export interface OperationSnapshot<R> { state: OperationState; key: string | null; attempt: number; result: R | null; error: unknown }
+export interface OperationController<P, R> { readonly state: OperationState; readonly key: string | null; snapshot(): OperationSnapshot<R>; subscribe(listener: (s: OperationSnapshot<R>) => void): () => void; busy(): boolean; done(): boolean;
+  submit(payload?: P): Promise<OperationSnapshot<R>>; retry(): Promise<OperationSnapshot<R>>; check(): Promise<OperationSnapshot<R>>; settle(status: unknown, result?: R): OperationSnapshot<R>; reset(): OperationSnapshot<R> }
+/** Финансовая операция (контракт financial-operations, R-FIN-13): один ключ идемпотентности на намерение, pending ≠ success, ответ не пришёл — unknown (проверка статуса или повтор с тем же ключом). */
+export declare function createOperation<P = unknown, R = unknown>(options: { submit: (payload: P, meta: { idempotencyKey: string; attempt: number }) => Promise<R> | R; check?: (idempotencyKey: string) => Promise<unknown>; key?: string | (() => string); classify?: (error: unknown) => 'failed' | 'unknown' }): OperationController<P, R>;

@@ -17,3 +17,5 @@
 Классы: `emcd-status [emcd-status--m] [emcd-status--{warning|danger|info|neutral}]`; внутри `emcd-status__dot` (6 у S и M), `emcd-status__label` (Medium). Точка статуса для Tab и Chip — `emcd-dot [emcd-dot--{warning|danger|info|neutral}]`.
 
 **Доступное имя (08.12, E-489):** `showLabel=false` — только со строкой `label` или `aria-label`; без имени точка скрыта от читалки (`aria-hidden`), в разработке — предупреждение. Общие классы семантики данных: `emcd-sr-only` (текст только для читалки), `emcd-data-age` (часы и давность у состояния Stale).
+
+**Без подписи (08.12, E-500):** `showLabel={false}` — название статуса уходит в `aria-label` и в `title`: точка различается не только цветом.

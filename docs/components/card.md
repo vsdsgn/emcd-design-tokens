@@ -82,6 +82,7 @@
 
 - Vue: `<DsCard>`; Flutter: `DsCard`.
 - Props: `level`: 1 | 2 | 3 | 0; `radius`: container | surface | inner; `padding`: s | m | l; `border`: boolean; `content`: string или слот; `ambientLight`: boolean = false.
+- Вложенные действия (08.12, ит. 2, E-572): карточка с действием и своими кнопками внутри — `as="div"` + `onClick` (Vue — `interactive`): в порядке Tab, Enter открывает; клик по вложенной кнопке, ссылке или узлу с `data-row-action` карточку не открывает (`nestedActionGuard`); у карточки-ссылки клик по вложенной кнопке не ведёт по `href`. Тест — `tests/code/q2.mjs`.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

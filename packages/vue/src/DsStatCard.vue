@@ -6,7 +6,7 @@ import DsIconButton from './DsIconButton.vue';
 import { computed } from 'vue';
 import DsIcon from './DsIcon.vue';
 import DsButton from './DsButton.vue';
-import { nextMajor, isPassed } from './nextMajor.js';
+import { nextMajor, isPassed, devWarn } from './nextMajor.js';
 const props = defineProps({
   tone: { type: String, default: 'neutral' },        // neutral | danger | warning | success (плитки статусной сводки)
   align: { type: String, default: 'start' },         // start | center (плитки-счётчики статусов)
@@ -34,6 +34,8 @@ const props = defineProps({
   skeleton: Boolean,                                 // загрузка: полосы подписи, числа и дельты (дельта — при delta), высота как у Default; тон — neutral (решает родитель)
 });
 defineEmits(['link']);
+// 08.12 (E-500): рост и падение различаются не только цветом Badge — у значения дельты знак («+4,2 %», «−1,3 %») или стрелка
+if (props.delta && props.deltaValue && (props.deltaTone === 'success' || props.deltaTone === 'danger') && !/[+\-−–↑↓▲▼]/.test(props.deltaValue)) devWarn('StatCard.deltaValue', `deltaTone="${props.deltaTone}" без знака в deltaValue («${props.deltaValue}»): рост и падение различаются только цветом — добавьте «+» / «−».`);
 const sk = computed(() => props.skeleton || props.state === 'skeleton');
 const st = computed(() => (sk.value ? 'skeleton' : ['no-data', 'stale', 'error'].includes(props.state) ? props.state : 'default'));
 const tn = computed(() => (st.value === 'default' || st.value === 'skeleton' ? props.tone : 'neutral')); // тон — только у подтверждённого значения

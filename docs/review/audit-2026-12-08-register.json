@@ -5,26 +5,26 @@
  "claude_ds_version": 153,
  "audit_checked_sha": "5424e59485db252a19fbc671958b5889added1b1",
  "records_total": 181,
- "note": "Публичный реестр разбора аудита 08.12 (GOAL-7 Q1). Формулировки свои; внутренние идентификаторы макетов и исходники production не приводятся. Проверка: npm run audit-register.",
+ "note": "Публичный реестр разбора аудита 08.12 (GOAL-7 Q1). Формулировки свои; внутренние идентификаторы макетов и исходники production не приводятся. Проверка: npm run audit-register. Обновлено 08.12 после итераций 1–2: закрытые записи переведены в already-fixed с основанием (тест или коммит).",
  "summary": {
   "by_disposition": {
-   "risk": 108,
-   "confirmed": 25,
+   "risk": 106,
+   "already-fixed": 26,
    "duplicate": 20,
    "design-decision": 19,
-   "already-fixed": 7,
+   "confirmed": 8,
    "not-reproduced": 1,
    "blocked": 1
   },
   "by_class": {
    "UX": 85,
-   "архитектурный риск": 23,
+   "уже исправлено": 29,
+   "архитектурный риск": 21,
    "нужно продуктовое решение": 17,
-   "дефект": 16,
    "известное исключение": 13,
-   "противоречие правил": 12,
-   "уже исправлено": 10,
-   "отставание реализации": 4,
+   "противоречие правил": 9,
+   "отставание реализации": 3,
+   "дефект": 3,
    "—": 1
   },
   "by_priority": {
@@ -34,8 +34,8 @@
    "—": 1
   },
   "by_status": {
-   "open": 161,
-   "closed": 20
+   "open": 142,
+   "closed": 39
   },
   "by_owner": {
    "figma": 72,
@@ -45,35 +45,6 @@
   }
  },
  "fix_order": [
-  {
-   "error_id": "E-484",
-   "audit_ids": [
-    "A-062",
-    "A-063"
-   ],
-   "where": "Chart plot: packages/react/src/index.js (ChartPlot), packages/vue/src/chart.js (chartModel)",
-   "test": "dom-тест React + Vue: шкала со знаком, точка −5 ниже нуля; ряд из отрицательных не плоский; подсказка = геометрия",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-485",
-   "audit_ids": [
-    "A-115",
-    "A-116"
-   ],
-   "where": "Fleet summary Capacity: packages/react/src/index.js (FleetSummary), packages/vue/src/DsFleetSummary.vue",
-   "test": "dom-тест React + Vue: текст и имя сообщают 120 % и превышение; полоса ограничена 100 %",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-486",
-   "audit_ids": [
-    "A-131"
-   ],
-   "where": "Date range panel: packages/react/src/index.js (DateRangePanel), packages/vue/src/DsDateRangePanel.vue",
-   "test": "dom-тест React + Vue: пресет обрезается по min / max (или недоступен); «Применить» не отдаёт даты вне границ",
-   "owner": "code"
-  },
   {
    "error_id": "E-496",
    "audit_ids": [
@@ -95,89 +66,6 @@
    "owner": "rules"
   },
   {
-   "error_id": "E-487",
-   "audit_ids": [
-    "A-064",
-    "A-066"
-   ],
-   "where": "Toast: packages/react/src/index.js (Toast), packages/vue/src/DsToast.vue ↔ docs/components/toast.md",
-   "test": "dom-тест с ложными таймерами: info / success / warning без duration скрывается через 5 с (с действием — 8 с); Vue то же",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-493",
-   "audit_ids": [
-    "A-163"
-   ],
-   "where": "Table row: packages/react/src/index.js (TableRow), packages/vue/src/DsTableRow.vue",
-   "test": "dom-тест React + Vue: клик и Enter на вложенном интерактивном не вызывают действие строки",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-492",
-   "audit_ids": [
-    "A-161",
-    "A-162"
-   ],
-   "where": "Tooltip: packages/react/src/index.js (Tooltip), packages/vue/src/DsTooltip.vue",
-   "test": "dom-тест: исходные id сохранены, id подсказки добавлен",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-491",
-   "audit_ids": [
-    "A-160"
-   ],
-   "where": "Progress: packages/react/src/index.js (Progress), packages/vue/src/DsProgress.vue",
-   "test": "dom-тест React + Vue: aria-label / aria-labelledby попадают на progressbar; без имени — предупреждение",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-489",
-   "audit_ids": [
-    "A-069"
-   ],
-   "where": "Status: packages/react/src/index.js (Status), packages/vue/src/DsStatus.vue",
-   "test": "dom-тест React + Vue: role=img только с именем; без имени — aria-hidden и предупреждение разработки",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-490",
-   "audit_ids": [
-    "A-018"
-   ],
-   "where": "Modal: packages/react/src/index.js (Modal), packages/vue/src/DsModal.vue",
-   "test": "dom-тест React и Vue: у dialog всегда есть имя (label / title), без имени — предупреждение разработки",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-499",
-   "audit_ids": [
-    "A-174"
-   ],
-   "where": "Chart gauge: packages/react/src/index.js (ChartGauge), packages/vue/src/DsChartGauge.vue, docs/components/chart-gauge.md ↔ Status bar (E-158)",
-   "test": "Одна семантика: нет данных — «—», известный ноль — «0»; dom-тест React + Vue для Gauge и Status bar",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-494",
-   "audit_ids": [
-    "A-117"
-   ],
-   "where": "Stat strip: packages/react/src/index.js (StatStrip), packages/vue/src/DsStatStrip.vue",
-   "test": "dom-тест: пятый показатель — предупреждение разработки; предел 4 записан в контракте",
-   "owner": "code"
-  },
-  {
-   "error_id": "E-497",
-   "audit_ids": [
-    "A-154"
-   ],
-   "where": "Components · Tooltip tour, свойство Show skip ↔ docs/components/tooltip-tour.md",
-   "test": "Умолчание и правило согласованы (On по умолчанию либо правило снято); defaults-check",
-   "owner": "figma"
-  },
-  {
    "error_id": "E-498",
    "audit_ids": [
     "A-056",
@@ -186,15 +74,6 @@
    "where": "Components · наборы Status и Toast (тексты вариантов)",
    "test": "Подписи вариантов по тону (Активен / Ожидает / Ошибка / …); повторное чтение набора",
    "owner": "figma"
-  },
-  {
-   "error_id": "E-488",
-   "audit_ids": [
-    "A-083"
-   ],
-   "where": "docs/motion.md ↔ docs/components/toast.md",
-   "test": "Одно значение во всех документах и коде; patterns-check ловит расхождение",
-   "owner": "rules"
   },
   {
    "error_id": "E-500",
@@ -468,14 +347,14 @@
    "priority": "P1",
    "evidence_type": "STATIC",
    "finding": "Modal без шапки может остаться без доступного имени",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-490",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: Modal header=empty без title → role=dialog без aria-label и aria-labelledby; то же в Vue (чтение)",
+   "evidence": "jsdom на 0711da5: Modal header=empty без title → role=dialog без aria-label и aria-labelledby; то же в Vue (чтение). Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-490 Modal»: имя окна без заголовка — prop label, без имени — предупреждение разработки — React и Vue; до правки тест падал",
    "acceptance": "dom-тест React и Vue: у dialog всегда есть имя (label / title), без имени — предупреждение разработки",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1043,7 +922,7 @@
    "linked_error_id": "E-498",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "Чтение Figma 08.12: набор Status — «Активен» ×10 во всех тонах; манифест: Label по умолчанию «Активен»",
+   "evidence": "Чтение Figma 08.12: набор Status — «Активен» ×10 во всех тонах; манифест: Label по умолчанию «Активен». Итерация 2 (08.12): образец Status в Claude DS — подписи по тону (tests/code/q2.mjs «E-498»); набор Figma не менялся (писатель Figma)",
    "acceptance": "Подписи вариантов по тону (Активен / Ожидает / Ошибка / …); повторное чтение набора",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1103,7 +982,7 @@
    "linked_error_id": "E-498",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "Чтение Figma 08.12: набор Toast — «Вывод создан» ×15; E-373 (умолчание Danger с текстом успеха) закрыта, тексты вариантов остались",
+   "evidence": "Чтение Figma 08.12: набор Toast — «Вывод создан» ×15; E-373 (умолчание Danger с текстом успеха) закрыта, тексты вариантов остались. Итерация 2 (08.12): образец Toast в Claude DS — Danger без текста успеха (tests/code/q2.mjs «E-498»); набор Figma не менялся (писатель Figma)",
    "acceptance": "Текст варианта по тону (успех / ожидание / отказ / предупреждение); повторное чтение набора",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1128,14 +1007,14 @@
    "priority": "P0",
    "evidence_type": "TEST",
    "finding": "График: отрицательное значение рисуется на нуле",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-484",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5, React и Vue-модель: [5,−5,0,5] → путь «M125 75 L375 200 L625 200 L875 75», в подсказке «−5»; [−5,−10] → плоская линия по низу",
+   "evidence": "jsdom на 0711da5, React и Vue-модель: [5,−5,0,5] → путь «M125 75 L375 200 L625 200 L875 75», в подсказке «−5»; [−5,−10] → плоская линия по низу. Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-484 Chart plot»: шкала со знаком, точка −5 ниже нуля, ряд из отрицательных не плоский, подсказка = геометрия — React и Vue; до правки тест падал",
    "acceptance": "dom-тест React + Vue: шкала со знаком, точка −5 ниже нуля; ряд из отрицательных не плоский; подсказка = геометрия",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1143,14 +1022,14 @@
    "priority": "P0",
    "evidence_type": "TEST",
    "finding": "График: пропуск (null) рисуется как ноль",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-484",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: [5,null,0,5] даёт тот же путь, что и с нулём; подсказка «—»",
+   "evidence": "jsdom на 0711da5: [5,null,0,5] даёт тот же путь, что и с нулём; подсказка «—». Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-484 Chart plot»: линия рвётся на пропуске, полоса пропуска, подсказка «—» и «Нет данных» — React и Vue; до правки тест падал",
    "acceptance": "dom-тест: null — разрыв линии / нет столбца; подсказка «—»; ноль остаётся нулём",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1158,14 +1037,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Toast без duration не скрывается сам",
-   "disposition": "confirmed",
-   "class": "отставание реализации",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-487",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: success без duration виден через 5,3 с; контракт toast.md: «5 с, с кнопкой — 8 с»",
+   "evidence": "jsdom на 0711da5: success без duration виден через 5,3 с; контракт toast.md: «5 с, с кнопкой — 8 с». Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-487 Toast»: без duration — 5 с, с действием — 8 с, Danger не закрывается (ложные таймеры) — React и Vue; до правки тест падал",
    "acceptance": "dom-тест с ложными таймерами: info / success / warning без duration скрывается через 5 с (с действием — 8 с); Vue то же",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1188,14 +1067,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Toast скрывается, пока фокус на его действии",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-487",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: фокус на кнопке действия не останавливает таймер; в коде пауза только по наведению; контракт: «пауза при наведении и фокусе»",
+   "evidence": "jsdom на 0711da5: фокус на кнопке действия не останавливает таймер; в коде пауза только по наведению; контракт: «пауза при наведении и фокусе». Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-487 Toast»: пауза по наведению и фокусу внутри — React и Vue; до правки тест падал",
    "acceptance": "dom-тест React + Vue: focusin останавливает, focusout вне Toast продолжает таймер",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1233,14 +1112,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Status без видимой подписи может остаться без имени",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-489",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: showLabel=false без строки label → role=img без aria-label",
+   "evidence": "jsdom на 0711da5: showLabel=false без строки label → role=img без aria-label. Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-489 Status»: role=img только с именем, без имени — aria-hidden и предупреждение разработки — React и Vue; до правки тест падал",
    "acceptance": "dom-тест React + Vue: role=img только с именем; без имени — aria-hidden и предупреждение разработки",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1443,14 +1322,14 @@
    "priority": "P2",
    "evidence_type": "DECISION",
    "finding": "Длительность Toast: 4 с в одном документе и 5 с в другом",
-   "disposition": "confirmed",
-   "class": "противоречие правил",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-488",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "docs/motion.md: «Тост — 4 с»; docs/components/toast.md: «5 с, с кнопкой — 8 с»",
+   "evidence": "docs/motion.md: «Тост — 4 с»; docs/components/toast.md: «5 с, с кнопкой — 8 с». Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — docs/motion.md и контракт Toast называют одно значение (5 с, с действием 8 с), как код; строка лога E-488 закрыта",
    "acceptance": "Одно значение во всех документах и коде; patterns-check ловит расхождение",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1488,14 +1367,14 @@
    "priority": "P2",
    "evidence_type": "RISK",
    "finding": "Прерывание и повтор анимации окон не проверены",
-   "disposition": "risk",
-   "class": "архитектурный риск",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-126, E-127",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "Есть dom-тесты ухода Sheet (E-126, E-127); быстрые повторные открытия не покрыты",
+   "evidence": "Есть dom-тесты ухода Sheet (E-126, E-127); быстрые повторные открытия не покрыты. Закрыто: исправлено 08.12, итерация 2 — tests/code/dom.mjs: уход Sheet, повторное открытие во время ухода — один слой и верное конечное состояние, без анимации — снимается сразу; React (E-126, E-127) и с итерации 2 — Vue (E-573; мутации ловятся)",
    "acceptance": "dom-тест: быстрый open / close / open — один слой, верное конечное состояние",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1923,14 +1802,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Fleet summary: 120 из 100 показывается как 100 %",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-485",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: used=120, total=100 → aria-label «Используемая 100 %», ширина 100 %; Vue — то же ограничение (чтение)",
+   "evidence": "jsdom на 0711da5: used=120, total=100 → aria-label «Используемая 100 %», ширина 100 %; Vue — то же ограничение (чтение). Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-485 Fleet summary»: 120 из 100 — «120 %» и превышение — React и Vue; до правки тест падал",
    "acceptance": "dom-тест React + Vue: текст и имя сообщают 120 % и превышение; полоса ограничена 100 %",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1938,14 +1817,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Fleet summary: 20 из 0 показывается как 0 %",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-485",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: used=20, total=0 → «Используемая 0 %», ширина 0",
+   "evidence": "jsdom на 0711da5: used=20, total=0 → «Используемая 0 %», ширина 0. Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-485 Fleet summary»: предел 0 — «Нет данных», не «0 %» — React и Vue; до правки тест падал",
    "acceptance": "dom-тест: при total ≤ 0 или не числе — состояние «нет данных» («—»), не 0 %",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1953,14 +1832,14 @@
    "priority": "P1",
    "evidence_type": "STATIC",
    "finding": "Stat strip молча отбрасывает показатели после четвёртого",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-494",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: 6 показателей → в разметке 4; предупреждения нет; Vue — тот же срез",
+   "evidence": "jsdom на 0711da5: 6 показателей → в разметке 4; предупреждения нет; Vue — тот же срез. Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-494 Stat strip»: пятый показатель — предупреждение разработки, предел 4 записан в контракте — React и Vue; до правки тест падал",
    "acceptance": "dom-тест: пятый показатель — предупреждение разработки; предел 4 записан в контракте",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2018,7 +1897,7 @@
    "linked_error_id": "E-496",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "docs/components/address.md: Full — до 3 строк, на ширине 280 — до 69 знаков; длиннее (адреса 95–106 знаков) — «…»",
+   "evidence": "docs/components/address.md: Full — до 3 строк, на ширине 280 — до 69 знаков; длиннее (адреса 95–106 знаков) — «…». Итерация 2 (08.12): в коде и контракте предела строк нет; адрес 106 знаков на ширине 280 виден целиком (tests/xbrowser/address-full.mjs, tests/code/q2.mjs «E-496»). Открыто: предел строк текстового слоя Full в Figma не сверен",
    "acceptance": "Full не усекается (строк столько, сколько нужно) либо предел снят на шаге подтверждения; тест адреса 106 знаков на 280",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -2163,14 +2042,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Date range panel: пресет обходит min / max",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-486",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: today 31.10, min 28.10, пресет «7 дней» → выбрано и применено 25.10–31.10; Vue choose() — та же логика (чтение)",
+   "evidence": "jsdom на 0711da5: today 31.10, min 28.10, пресет «7 дней» → выбрано и применено 25.10–31.10; Vue choose() — та же логика (чтение). Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-486 Date range panel»: пресет и «Применить» не обходят min / max / maxDays — React и Vue; до правки тест падал",
    "acceptance": "dom-тест React + Vue: пресет обрезается по min / max (или недоступен); «Применить» не отдаёт даты вне границ",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2283,14 +2162,14 @@
    "priority": "P1",
    "evidence_type": "RISK",
    "finding": "Мало негативных финансовых тестов",
-   "disposition": "risk",
-   "class": "архитектурный риск",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "В dom.mjs нет тестов суммы, сети, двойной отправки",
+   "evidence": "В dom.mjs нет тестов суммы, сети, двойной отправки. Закрыто: исправлено 08.12, итерация 2 — негативные финансовые тесты есть: неверная сеть и контрольная сумма адреса, точность и вставка длиннее точности, пределы суммы (итерация 1, tests/code/q2.mjs «Input amount и Address», «Помощники»); двойная отправка, «принято» ≠ успех, отказ, потерянный ответ и повтор с тем же ключом (итерация 2, tests/code/q2.mjs «ит. 2 · помощники»: submitGuard, createOperation) — React и Vue",
    "acceptance": "Q8: неверная сеть, точность, двойная отправка, отказ / ожидание",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2378,7 +2257,7 @@
    "linked_error_id": "E-500",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "a11y-check на 0711da5: statusDangerSolid ↔ statusSuccessSolid — ΔE 2,9 («путаются»)",
+   "evidence": "a11y-check на 0711da5: statusDangerSolid ↔ statusSuccessSolid — ΔE 2,9 («путаются»). Итерация 2 (08.12), код: Status без подписи — название в title, сегмент Status bar — title «подпись значение», дельта Stat card без знака — предупреждение разработки (tests/code/q2.mjs «ит. 2 · E-500»). Открыто: заливки статуса в Figma",
    "acceptance": "Каждый статус несёт подпись или разный значок; проверка компонентов, где статус — только заливка",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -2393,7 +2272,7 @@
    "linked_error_id": "E-500",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "a11y-check на 0711da5: data1 ↔ data6 — 3,8 / 4,5; data3 ↔ data4 — 2,8 (тританопия)",
+   "evidence": "a11y-check на 0711da5: data1 ↔ data6 — 3,8 / 4,5; data3 ↔ data4 — 2,8 (тританопия). Итерация 2 (08.12): в коде серий не касались (Chart plot правит другой исполнитель); линии серий 5–8 — пунктир, пара 3 ↔ 4 и столбцы различаются только цветом — открыто",
    "acceptance": "Вторая кодировка серий: маркер, пунктир, подпись в легенде и подсказке",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -2468,7 +2347,7 @@
    "linked_error_id": "E-483",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "E-483: состояния «данные устарели» и офлайн нет и в DSP; в patterns — нет",
+   "evidence": "E-483: состояния «данные устарели» и офлайн нет и в DSP; в patterns — нет. Итерация 2 (08.12): потеря сети — помощник createRetry (офлайн: запрос не уходит, последние данные с давностью, запись недоступна, при возврате сети — один повтор) и рецепт в patterns §6.1 (tests/code/q2.mjs «ит. 2 · помощники»). Открыто: возврат из фона, образец в Figma",
    "acceptance": "Контракт состояний «устарело / нет сети» + тест восстановления",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -2508,14 +2387,14 @@
    "priority": "P2",
    "evidence_type": "VISUAL",
    "finding": "Tooltip tour: «Пропустить» выключено по умолчанию",
-   "disposition": "confirmed",
-   "class": "противоречие правил",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-497",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "Манифест 08.12: Show skip = false; контракт: «Не делаем: Show skip = Off не на последнем шаге»",
+   "evidence": "Манифест 08.12: Show skip = false; контракт: «Не делаем: Show skip = Off не на последнем шаге». Закрыто: исправлено 08.12, итерация 2 — контракт Tooltip tour: запрещён шаг без выхода (выключены и крестик, и «Пропустить»), умолчание правилу не противоречит; код — предупреждение разработки; tests/code/q2.mjs «ит. 2 · E-497 Tooltip tour — выход» — React и Vue; на коде до правки (bd471267) тест падает",
    "acceptance": "Умолчание и правило согласованы (On по умолчанию либо правило снято); defaults-check",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2598,14 +2477,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Progress: имя уходит на обёртку, а не на progressbar",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-491",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: aria-label=\"Upload\" → на внешнем div, у role=progressbar имени нет (имя берётся только из строки label)",
+   "evidence": "jsdom на 0711da5: aria-label=\"Upload\" → на внешнем div, у role=progressbar имени нет (имя берётся только из строки label). Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-491 Progress»: aria-label / aria-labelledby — на элементе progressbar — React и Vue; до правки тест падал",
    "acceptance": "dom-тест React + Vue: aria-label / aria-labelledby попадают на progressbar; без имени — предупреждение",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2613,14 +2492,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Tooltip затирает aria-describedby триггера",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-492",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: у кнопки был aria-describedby=\"hint\" → остался только id подсказки",
+   "evidence": "jsdom на 0711da5: у кнопки был aria-describedby=\"hint\" → остался только id подсказки. Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-492 Tooltip»: прежний aria-describedby триггера сохраняется, id подсказки добавляется — React и Vue; до правки тест падал",
    "acceptance": "dom-тест: исходные id сохранены, id подсказки добавлен",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2628,14 +2507,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Tooltip open=false оставляет ссылку на несуществующий id",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-492",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: open=false → aria-describedby указывает на id, элемента нет",
+   "evidence": "jsdom на 0711da5: open=false → aria-describedby указывает на id, элемента нет. Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-492 Tooltip»: open=false — ссылки на несуществующий id нет — React и Vue; до правки тест падал",
    "acceptance": "dom-тест React + Vue: при open=false ссылки нет",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2643,14 +2522,14 @@
    "priority": "P1",
    "evidence_type": "TEST",
    "finding": "Нажатие кнопки в строке таблицы вызывает и действие строки",
-   "disposition": "confirmed",
-   "class": "дефект",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-493",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: клик по кнопке в ячейке → действие 1, строка 1; Vue — то же (чтение)",
+   "evidence": "jsdom на 0711da5: клик по кнопке в ячейке → действие 1, строка 1; Vue — то же (чтение). Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-493 Table row»: клик и Enter на вложенной кнопке строку не открывают — React и Vue; итерация 2 — то же у List item, Card, Transaction («ит. 2 · … — вложенные действия», E-572)",
    "acceptance": "dom-тест React + Vue: клик и Enter на вложенном интерактивном не вызывают действие строки",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2808,14 +2687,14 @@
    "priority": "P1",
    "evidence_type": "STATIC",
    "finding": "Пустой Chart gauge пишет 0 в легенде при неизвестных данных",
-   "disposition": "confirmed",
-   "class": "противоречие правил",
+   "disposition": "already-fixed",
+   "class": "уже исправлено",
    "linked_error_id": "E-499",
    "duplicate_of": "",
    "owner": "code",
-   "evidence": "jsdom на 0711da5: state=empty → «—», «Нет данных», в легенде «0» у каждого статуса; так и в контракте — а Status bar для известного нуля пишет «—»",
+   "evidence": "jsdom на 0711da5: state=empty → «—», «Нет данных», в легенде «0» у каждого статуса; так и в контракте — а Status bar для известного нуля пишет «—». Закрыто: исправлено 08.12, итерация 1 (коммит 167412ff) — tests/code/q2.mjs «E-499»: известный ноль — «0», нет данных — «—» у Chart gauge и Status bar — React и Vue; до правки тест падал",
    "acceptance": "Одна семантика: нет данных — «—», известный ноль — «0»; dom-тест React + Vue для Gauge и Status bar",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {

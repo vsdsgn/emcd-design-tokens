@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-metric",
  "name": "Chart metric",
- "version": "8340747b1787",
+ "version": "683205eb835d",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -407,7 +407,7 @@
   "flutter": "DsChartMetric",
   "service": false,
   "props": [
-   "`tone`: default | danger | warning | success",
+   "`tone`: default | danger | warning | success; `neutral` — синоним `default` (08.12, E-503: одно имя «без оценки» с Stat card; `default` → `neutral` — next-major NM-27)",
    "`label`, `value`, `unit`: строка или слот",
    "`showUnit`: boolean = true (Figma Show unit = Off)",
    "`icon`: boolean или имя иконки",

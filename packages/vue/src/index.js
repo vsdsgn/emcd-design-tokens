@@ -101,4 +101,5 @@ export { default as DsFleetSummary } from './DsFleetSummary.vue';
 // 08.12 (GOAL-7 Q2): первый код наборов Address и Input amount; помощники семантики данных и проверок (те же, что в @emcd/react)
 export { default as DsAddress } from './DsAddress.vue';
 export { default as DsInputAmount } from './DsInputAmount.vue';
-export { dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction } from './data.js';
+export { dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction,
+  DATA_TEXTS, dataText, nestedActionGuard, retryDelay, isOnline, watchOnline, createRetry, submitGuard, operationKey, operationNext, operationResult, createOperation } from './data.js';

@@ -8,6 +8,7 @@
 //          свайп, после которого onClose шторку не закрыл, — transform сброшен (E-127).
 //   06.12: Page header content=tabs-only (E-132), Account widget — до 4 действий по порядку §3.1 (E-133), CSS Fleet summary Stack (E-131).
 //   07.12: Status bar — статус с нулём «—» в легенде (E-158); CSS Fleet summary пункт легенды ≤ 160 «…» (E-161).
+//   08.12 (ит. 2): Vue = React по составу проверок — фокус под окном, фокус в верхнем слое, протяжка по Body, уход Sheet по open=false, повторное открытие, без анимации, Account widget > 4.
 //   Контроллер слоёв: блок @overlay-core в packages/react/src/index.js совпадает с packages/vue/src/overlay.js.
 // Запуск: npm run test:code (после ssr.mjs) или node dom.mjs [--root <копия репо>] — --root для доказательства «тест падает без исправления».
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ import { JSDOM } from 'jsdom';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ai = process.argv.indexOf('--root');
 const ROOT = ai > 0 ? path.resolve(process.argv[ai + 1]) : path.resolve(HERE, '../..');
-const OUT = path.join(HERE, '.out-dom');
+const OUT = path.join(HERE, '.out-dom-' + process.pid); // свой каталог на процесс (E-577)
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -295,6 +296,9 @@ async function vueSuite(name, Comp, slots, openProp) {
   check(`Vue ${name}: Tab с последнего — на первый (фокус заперт)`, dlg.contains(document.activeElement) && document.activeElement !== last, `фокус: ${label(document.activeElement)}`);
   key('Tab', { shiftKey: true });
   check(`Vue ${name}: Shift+Tab с первого — на последний`, document.activeElement === last, `фокус: ${label(document.activeElement)}`);
+  // 08.12 (ит. 2): паритет с React — фокус, ушедший под окно, возвращается
+  trigger.focus();
+  check(`Vue ${name}: фокус под окном возвращается в окно`, dlg.contains(document.activeElement), `фокус: ${label(document.activeElement)}`);
   key('Escape');
   check(`Vue ${name}: Escape закрывает (dismissible по умолчанию)`, n === 1, `close ×${n}`);
   open.value = false; await tick();
@@ -325,6 +329,7 @@ await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
   check('Vue стек: Escape закрывает только верхний слой', calls.join() === 'sheet', `вызваны: ${calls.join() || '—'}`);
   click(document.querySelector('.emcd-modal-scrim'));
   check('Vue стек: клик по фону нижнего слоя не закрывает его, пока сверху другой', calls.join() === 'sheet', `вызваны: ${calls.join()}`);
+  check('Vue стек: фокус — в верхнем слое', document.querySelector('.emcd-sheet').contains(document.activeElement), `фокус: ${label(document.activeElement)}`);
   top.value = false; await tick();
   key('Escape');
   check('Vue стек: после закрытия верхнего Escape закрывает нижний', calls.join() === 'sheet,modal', `вызваны: ${calls.join()}`);
@@ -337,6 +342,8 @@ await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
   const g = document.querySelector('.emcd-sheet__grabber');
   ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200);
   check('Vue DsSheet: свайп вниз за грабер закрывает', n === 1, `close ×${n}`);
+  { const b = document.querySelector('.emcd-sheet__body'); ptr(b, 'pointerdown', 0); ptr(b, 'pointermove', 200); ptr(b, 'pointerup', 200); }
+  check('Vue DsSheet: протяжка по Body не закрывает (прокрутка Body)', n === 1, `close ×${n}`);
   dismissible.value = false; await tick();
   ptr(g, 'pointerdown', 0); ptr(g, 'pointermove', 200); ptr(g, 'pointerup', 200);
   check('Vue DsSheet: dismissible=false — свайп не закрывает', n === 1, `close ×${n}`);
@@ -369,6 +376,28 @@ await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
   const again = document.querySelector('.emcd-sheet');
   check('Vue DsSheet: открыли снова — без остаточного сдвига и класса ухода', !!again && again.style.transform === '' && !again.classList.contains('emcd-sheet--exit') && stack() === 1, again ? `${again.className} ${again.style.transform}` : 'нет');
   off(); m.unmount(); trigger.remove();
+}
+{
+  // 08.12 (ит. 2): паритет с React 4b — уход по open=false (не свайпом), повторное открытие во время ухода, без анимации
+  const off = exitStyle(); const open = vue.ref(true);
+  const trigger = document.createElement('button'); document.body.appendChild(trigger); trigger.focus();
+  const m = await vueMount(() => vh(DsSheet, { title: 'x', open: open.value, onClose: () => {} }, { default: () => vh('button', null, 'a') }));
+  open.value = false; await tick();
+  const el = document.querySelector('.emcd-sheet');
+  check('Vue DsSheet: open=false — во время ухода шторка в DOM с классом ухода', !!el && el.classList.contains('emcd-sheet--exit') && document.querySelector('.emcd-sheet-scrim--exit') != null, el ? el.className : 'нет');
+  check('Vue DsSheet: во время ухода слой снят (стек, фокус на триггере, прокрутка)', stack() === 0 && document.activeElement === trigger && document.body.style.overflow === '', `стек ${stack()}, фокус ${label(document.activeElement)}`);
+  await sleep(150); await tick();
+  check('Vue DsSheet: open=false — после анимации ухода шторка снята', !document.querySelector('.emcd-sheet'));
+  open.value = true; await tick(); open.value = false; await tick(); open.value = true; await tick();
+  await sleep(150); await tick();
+  const again = document.querySelector('.emcd-sheet');
+  check('Vue DsSheet: открыли снова во время ухода — шторка остаётся, без класса ухода, слой в стеке', !!again && !again.classList.contains('emcd-sheet--exit') && stack() === 1, again ? again.className : 'нет');
+  off(); m.unmount(); trigger.remove();
+  const open2 = vue.ref(true);
+  const m2 = await vueMount(() => vh(DsSheet, { title: 'x', open: open2.value }, { default: () => 'b' }));
+  open2.value = false; await tick(); await sleep(20); await tick();
+  check('Vue DsSheet: без анимации (reduced motion) — снимается сразу', !document.querySelector('.emcd-sheet'));
+  m2.unmount();
 }
 {
   // Vue DsModal: open / scrim — паритет с React
@@ -419,6 +448,9 @@ await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
   m.unmount();
   m = await vueMount(() => vh(DsAccountWidget, { label: 'x', amount: '$ 0', actions: [{ label: 'Пополнить' }, { label: 'Обменять' }, { label: 'Вывести' }] }));
   check('Vue DsAccountWidget compact: 3 действия — прежний вид (без --four)', labels('.emcd-account__action-label').length === 3 && !document.querySelector('.emcd-account__action-group--four'));
+  m.unmount();
+  m = await vueMount(() => vh(DsAccountWidget, { label: 'x', amount: '$ 0', actions: [...ORDER, 'Лишнее'].map((label) => ({ label })) }));
+  check('Vue DsAccountWidget compact: больше 4 — первые 4', labels('.emcd-account__action-label').join(' · ') === ORDER.join(' · '), labels('.emcd-account__action-label').join(' · '));
   m.unmount();
   m = await vueMount(() => vh(DsStatusBar, { caption: 'Статусы', segments: ZERO }));
   check('Vue DsStatusBar: count 0 — сегмента нет, в легенде «0» (как React; 08.12, E-499)', document.querySelectorAll('.emcd-status-bar__segment').length === 2 && labels('.emcd-status-bar__value').join(' · ') === '3 · 7 · 0', labels('.emcd-status-bar__value').join(' · '));

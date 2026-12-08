@@ -3,6 +3,7 @@
      placement: top | bottom; tone: neutral | accent. role=dialog; Esc — skip (или close). Контракт: docs/components/tooltip-tour.md -->
 <script setup>
 import { computed, useId } from 'vue';
+import { devWarn } from './nextMajor.js';
 import DsIconButton from './DsIconButton.vue';
 import DsButton from './DsButton.vue';
 import DsPageIndicator from './DsPageIndicator.vue';
@@ -27,6 +28,8 @@ const props = defineProps({
 const emit = defineEmits(['next', 'skip', 'close']);
 const id = useId();
 const last = computed(() => props.step >= props.total);
+// 08.12 (E-497): с шага, кроме последнего, должен быть выход — крестик (showClose, по умолчанию) или «Пропустить» (showSkip); оба выключены — предупреждение разработки
+if (!last.value && !props.showClose && !props.showSkip) devWarn('TooltipTour.exit', 'showClose=false и showSkip=false не на последнем шаге: из тура нет выхода — включите крестик или «Пропустить».');
 const onEsc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); emit(props.showSkip ? 'skip' : 'close', e); } };
 </script>
 <template>

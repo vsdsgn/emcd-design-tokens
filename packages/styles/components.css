@@ -772,6 +772,10 @@
 :where(.emcd-fit) .emcd-tooltip__text { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 /* 08.12 (E-418, NM-24): слой страницы — токен `layer/tooltip` (1400) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
 :where(.emcd-fit) .emcd-tooltip-anchor > .emcd-tooltip { z-index: var(--layer-tooltip, 1400); }
+/* 08.12 (E-502, NM-26): задержка показа по наведению — 500 мс (контракт Tooltip, одно число); с соседнего триггера в пределах 300 мс (data-warm), по фокусу и при open — сразу.
+   Новое — под классом emcd-fit; без него показ мгновенный, как раньше. Своё число — переменная --emcd-tooltip-delay на контейнере. */
+:where(.emcd-fit) { --emcd-tooltip-delay: 500ms; }
+:where(.emcd-fit) .emcd-tooltip-anchor:hover:not(:focus-within):not([data-open]):not([data-warm]) > .emcd-tooltip { transition-delay: var(--emcd-tooltip-delay, 500ms); }
 
 /* Toast — 🟡 beta (Figma «🟡 Toast»: Layout Card · Informer × Tone). Отклик на действие; исчезает сам.
    Card — Web, справа сверху: overlay surface (тень Elevation/2: r2 y1 + r24 y8 s-4, цвета shadow-key / shadow-ambient), иконка тона, заголовок, описание, кнопки, таймер, крестик.

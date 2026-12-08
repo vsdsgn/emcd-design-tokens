@@ -5,6 +5,7 @@
 //   E-487 Toast: 5 с / 8 с, Danger не закрывается, пауза по фокусу; E-489 Status, E-490 Modal, E-491 Progress — доступное имя;
 //   E-492 Tooltip — aria-describedby; E-493 Table row — вложенное действие; E-494 Stat strip — пятый показатель; E-499 ноль «0» ≠ нет данных «—»;
 //   QA кода 08.12: E-546 / E-547 суммы, E-548 Address, E-549…E-551 график, E-552 / E-553 перегрузка, E-554 «Повторить», E-555 даты, E-556 «Макс», E-558 Table cell;
+//   ит. 2 (08.12): вложенные действия List item / Transaction / Card; E-496, E-497, E-498, E-500, E-502, E-503, E-532, E-570; повтор и офлайн (createRetry), безопасность операции (submitGuard, createOperation);
 //   состояния No data / Stale / Error, Chart plot Error + «Повторить», суммы, адреса, диапазон дат; ядра @data-core и @chart-core одинаковы в React и Vue.
 // Запуск: npm run test:code или node q2.mjs [--root <копия репо>] — --root доказывает «тест падает на коде до исправления» (наличие теста ≠ прохождение).
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ import { JSDOM } from 'jsdom';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ai = process.argv.indexOf('--root');
 const ROOT = ai > 0 ? path.resolve(process.argv[ai + 1]) : path.resolve(HERE, '../..');
-const OUT = path.join(HERE, '.out-q2');
+const OUT = path.join(HERE, '.out-q2-' + process.pid); // свой каталог на процесс: параллельные прогоны (в том числе --root) не подменяют друг другу собранные компоненты (E-577)
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -92,6 +93,8 @@ async function vMount(render) {
   const app = vue.createApp({ render });
   app.config.warnHandler = (msg) => failures.push(`Vue предупреждение: ${msg}`);
   app.mount(host); await tick();
+  // Vue не вызывает слушатель родителя, если событие создано в ту же миллисекунду, что и слушатель (защита от «клика, который смонтировал»): в тесте клик идёт позже монтирования, как у человека
+  await new Promise((r) => realST(r, 2));
   return { host, unmount: () => { app.unmount(); host.remove(); } };
 }
 const inTable = (row) => vh('table', null, [vh('tbody', null, [row])]);
@@ -479,6 +482,180 @@ both('E-558 Table cell Stale: класс состояния', async (side, mount
   await m.unmount();
 });
 
+// ═════════════ GOAL-7 Q2 / Q8, итерация 2 (08.12) ═════════════
+// Вложенные действия у List item, Transaction, Card (как Table row E-493); E-496 Address Full 106 знаков; E-497 выход из тура; E-498 подписи образцов по тону;
+// E-500 не только цвет; E-502 задержка Tooltip; E-503 tone="neutral" у Chart metric; E-532 превью Sparkline; E-570 нейтральные тексты ядра и словарь продукта.
+// Notification в пакетах кода нет (ни React, ни Vue) — вложенные действия у него не проверены: нет реализации ≠ пройдено.
+const press2 = async (side, el, ev) => { const e = ev || new window.MouseEvent('click', { bubbles: true, cancelable: true }); if (side === 'React') await act(async () => { el.dispatchEvent(e); }); else { el.dispatchEvent(e); await tick(); } return e; };
+const enter2 = async (side, el) => press2(side, el, new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+
+both('ит. 2 · List item — вложенные действия', async (side, mount) => {
+  let row = 0; let inner = 0; let m;
+  const nestedR = [h('button', { key: 'b', type: 'button', id: 'li-btn', onClick: () => { inner++; } }, 'Изменить'), h('a', { key: 'a', href: '#own', id: 'li-link' }, 'Договор'), h('span', { key: 'z', 'data-row-action': '', id: 'li-zone' }, 'зона')];
+  const nestedV = () => [vh('button', { type: 'button', id: 'li-btn', onClick: () => { inner++; } }, 'Изменить'), vh('a', { href: '#own', id: 'li-link' }, 'Договор'), vh('span', { 'data-row-action': '', id: 'li-zone' }, 'зона')];
+  // строка-контейнер: валидная разметка для вложенных действий
+  if (side === 'React') m = await rMount(h(R.ListItem, { as: 'div', size: 'm', label: 'Воркер', onClick: () => { row++; }, trailing: nestedR }));
+  else { const C = await V('DsListItem'); m = await vMount(() => vh(C, { as: 'div', size: 'm', label: 'Воркер', interactive: true, onClick: () => { row++; } }, { trailing: nestedV })); }
+  const el = q('.emcd-list-item');
+  check(`${side} ListItem as="div" + действие строки: контейнер div в порядке Tab (tabindex=0), вложенная кнопка — не внутри <button>`, !!el && el.tagName === 'DIV' && el.getAttribute('tabindex') === '0' && !q('button button, a button'), el ? `${el.tagName} tabindex=${el.getAttribute('tabindex')}` : 'нет строки');
+  await press2(side, q('#li-btn'));
+  check(`${side} ListItem: клик по вложенной кнопке — кнопка сработала, строка не открылась`, inner === 1 && row === 0, `кнопка ×${inner}, строка ×${row}`);
+  await press2(side, q('#li-zone')); await press2(side, q('#li-link'));
+  check(`${side} ListItem: своя зона (data-row-action) и вложенная ссылка строку не открывают`, row === 0, `строка ×${row}`);
+  await press2(side, q('.emcd-list-item__label'));
+  check(`${side} ListItem: клик по названию открывает строку`, row === 1, `строка ×${row}`);
+  await enter2(side, q('#li-btn'));
+  check(`${side} ListItem: Enter на вложенной кнопке строку не открывает`, row === 1, `строка ×${row}`);
+  await enter2(side, el);
+  check(`${side} ListItem as="div": Enter на самой строке открывает`, row === 2, `строка ×${row}`);
+  await m.unmount();
+  // строка-ссылка: клик по зоне действия не ведёт по href строки; вложенная ссылка со своим href не отменяется
+  row = 0;
+  if (side === 'React') m = await rMount(h(R.ListItem, { size: 'm', label: 'Воркер', href: '#row', onClick: () => { row++; }, trailing: [h('span', { key: 'z', 'data-row-action': '', id: 'li-zone' }, 'зона')] }));
+  else { const C = await V('DsListItem'); m = await vMount(() => vh(C, { size: 'm', label: 'Воркер', href: '#row', onClick: () => { row++; } }, { trailing: () => vh('span', { 'data-row-action': '', id: 'li-zone' }, 'зона') })); }
+  const e1 = await press2(side, q('#li-zone'));
+  check(`${side} ListItem href: клик по зоне действия — переход по ссылке строки отменён, действие строки не вызвано`, e1.defaultPrevented === true && row === 0, `defaultPrevented=${e1.defaultPrevented}, строка ×${row}`);
+  const e2 = await press2(side, q('.emcd-list-item__label'));
+  check(`${side} ListItem href: клик по названию — переход не отменён, действие строки вызвано`, e2.defaultPrevented === false && row === 1, `defaultPrevented=${e2.defaultPrevented}, строка ×${row}`);
+  await m.unmount();
+  // строка-кнопка без вложенных — как было; disabled не открывает
+  row = 0;
+  if (side === 'React') m = await rMount(h(R.ListItem, { size: 'm', label: 'Воркер', disabled: true, onClick: () => { row++; } }));
+  else { const C = await V('DsListItem'); m = await vMount(() => vh(C, { size: 'm', label: 'Воркер', interactive: true, disabled: true, onClick: () => { row++; } })); }
+  await press2(side, q('.emcd-list-item__label'));
+  check(`${side} ListItem disabled: строка не открывается, кнопка без tabindex (как было)`, row === 0 && q('.emcd-list-item').tagName === 'BUTTON' && !q('.emcd-list-item').hasAttribute('tabindex'), `строка ×${row}`);
+  await m.unmount();
+});
+
+both('ит. 2 · Card — вложенные действия', async (side, mount) => {
+  let card = 0; let inner = 0; let m;
+  if (side === 'React') m = await rMount(h(R.Card, { as: 'div', onClick: () => { card++; } }, h('p', { id: 'c-text' }, 'Отчёт за май'), h('button', { type: 'button', id: 'c-btn', onClick: () => { inner++; } }, 'Скачать')));
+  else { const C = await V('DsCard'); m = await vMount(() => vh(C, { as: 'div', interactive: true, onClick: () => { card++; } }, { default: () => [vh('p', { id: 'c-text' }, 'Отчёт за май'), vh('button', { type: 'button', id: 'c-btn', onClick: () => { inner++; } }, 'Скачать')] })); }
+  const el = q('.emcd-card');
+  check(`${side} Card as="div" + действие карточки: контейнер в порядке Tab (tabindex=0), класс interactive`, !!el && el.tagName === 'DIV' && el.getAttribute('tabindex') === '0' && el.classList.contains('emcd-card--interactive'), el ? el.outerHTML.slice(0, 120) : 'нет');
+  await press2(side, q('#c-btn'));
+  check(`${side} Card: клик по вложенной кнопке — кнопка сработала, карточка не открылась`, inner === 1 && card === 0, `кнопка ×${inner}, карточка ×${card}`);
+  await press2(side, q('#c-text'));
+  check(`${side} Card: клик по содержимому открывает карточку (ровно один раз)`, card === 1, `карточка ×${card}`);
+  await enter2(side, q('#c-btn')); await enter2(side, el);
+  check(`${side} Card as="div": Enter на вложенной кнопке не открывает, Enter на карточке открывает`, card === 2, `карточка ×${card}`);
+  await m.unmount();
+  card = 0;
+  if (side === 'React') m = await rMount(h(R.Card, { href: '#card', onClick: () => { card++; } }, h('span', { 'data-row-action': '', id: 'c-zone' }, 'зона'), h('p', { id: 'c-text' }, 'текст')));
+  else { const C = await V('DsCard'); m = await vMount(() => vh(C, { href: '#card', onClick: () => { card++; } }, { default: () => [vh('span', { 'data-row-action': '', id: 'c-zone' }, 'зона'), vh('p', { id: 'c-text' }, 'текст')] })); }
+  const e1 = await press2(side, q('#c-zone')); const e2 = await press2(side, q('#c-text'));
+  check(`${side} Card href: зона действия — переход отменён и карточка не открыта; содержимое — переход идёт, карточка открыта один раз`, e1.defaultPrevented === true && e2.defaultPrevented === false && card === 1, `зона prevented=${e1.defaultPrevented}, текст prevented=${e2.defaultPrevented}, карточка ×${card}`);
+  await m.unmount();
+  if (side === 'React') m = await rMount(h(R.Card, null, 'x')); else { const C = await V('DsCard'); m = await vMount(() => vh(C, null, { default: () => 'x' })); }
+  check(`${side} Card без действия: div без tabindex и без класса interactive (как было)`, q('.emcd-card').tagName === 'DIV' && !q('.emcd-card').hasAttribute('tabindex') && !q('.emcd-card--interactive'));
+  await m.unmount();
+});
+
+both('ит. 2 · Transaction — вложенные действия', async (side, mount) => {
+  // У Transaction нет слота для своих кнопок: вложенное действие — узел, который продукт добавил в строку (меню «⋯», ссылка). Проверяется защита строки и карточки.
+  for (const [layout, sel] of [['row', '.emcd-tx'], ['card', '.emcd-tx-card']]) {
+    let n = 0;
+    const m = await mount('Transaction', { layout, content: 'wallet', type: 'deposit', status: 'pending', label: 'Пополнение BTC', description: '12 мая', date: '12 мая', asset: 'Bitcoin', value: '0.012', ticker: 'BTC', onClick: () => { n++; } });
+    const el = q(sel); const zone = document.createElement('span'); zone.setAttribute('data-row-action', ''); zone.textContent = '⋯'; el.appendChild(zone);
+    await press2(side, zone);
+    check(`${side} Transaction ${layout}: клик по вложенной зоне действия операцию не открывает`, n === 0, `открыта ×${n}`);
+    await press2(side, el.querySelector('.emcd-list-item__label, .emcd-tx-card__title'));
+    check(`${side} Transaction ${layout}: клик по названию открывает операцию один раз`, n === 1, `открыта ×${n}`);
+    zone.remove(); await m.unmount();
+  }
+});
+
+both('ит. 2 · E-503 Chart metric tone', async (side, mount) => {
+  let m = await mount('ChartMetric', { tone: 'neutral', label: 'Хешрейт', value: '120', unit: 'TH/s' });
+  const a = q('.emcd-chart-metric').className; await m.unmount();
+  m = await mount('ChartMetric', { tone: 'default', label: 'Хешрейт', value: '120', unit: 'TH/s' });
+  const b = q('.emcd-chart-metric').className; await m.unmount();
+  m = await mount('ChartMetric', { tone: 'danger', label: 'Хешрейт', value: '120', unit: 'TH/s' });
+  const c = q('.emcd-chart-metric').className; await m.unmount();
+  check(`${side} ChartMetric tone="neutral" = tone="default" (одно имя «без оценки» с Stat card), класса --neutral нет; danger — как было`, a === b && !/--neutral|--default/.test(a) && /emcd-chart-metric--danger/.test(c), `neutral «${a}» · default «${b}» · danger «${c}»`);
+});
+
+both('ит. 2 · E-497 Tooltip tour — выход', async (side, mount) => {
+  warns.length = 0;
+  let closed = 0;
+  let m = await mount('TooltipTour', { title: 'Шаг', description: 'x', step: 1, total: 3, onClose: () => { closed++; } });
+  const x = q('.emcd-tour__close');
+  check(`${side} TooltipTour по умолчанию: «Пропустить» нет, выход — крестик; предупреждения нет`, !!x && !qa('.emcd-tour__footer button').some((b) => /Пропустить/.test(b.textContent)) && !warned('TooltipTour.exit'));
+  await press2(side, x);
+  check(`${side} TooltipTour: крестик закрывает тур на первом шаге`, closed === 1, `close ×${closed}`);
+  await m.unmount();
+  m = await mount('TooltipTour', { title: 'Шаг', step: 1, total: 3, showClose: false, showSkip: false });
+  check(`${side} TooltipTour без крестика и без «Пропустить» не на последнем шаге — предупреждение разработки (выхода нет)`, warned('TooltipTour.exit'), warns.join(' | ').slice(0, 160));
+  await m.unmount();
+});
+
+const hover2 = async (side, anchor, into) => {
+  // React собирает mouseenter / mouseleave из mouseover / mouseout; Vue слушает сами события
+  const ev = side === 'React' ? new window.MouseEvent(into ? 'mouseover' : 'mouseout', { bubbles: true, relatedTarget: document.body }) : new window.MouseEvent(into ? 'mouseenter' : 'mouseleave', { bubbles: false });
+  const t = side === 'React' ? anchor.firstElementChild : anchor;
+  if (side === 'React') await act(async () => { t.dispatchEvent(ev); }); else { t.dispatchEvent(ev); await tick(); }
+};
+both('ит. 2 · E-502 Tooltip — задержка', async (side) => {
+  let m;
+  if (side === 'React') m = await rMount(h('div', null, h(R.Tooltip, { text: 'Первая' }, h('button', { type: 'button' }, 'a')), h(R.Tooltip, { text: 'Вторая' }, h('button', { type: 'button' }, 'b'))));
+  else { const T = await V('DsTooltip'); m = await vMount(() => vh('div', null, [vh(T, { text: 'Первая' }, { default: () => vh('button', { type: 'button' }, 'a') }), vh(T, { text: 'Вторая' }, { default: () => vh('button', { type: 'button' }, 'b') })])); }
+  const [a, b] = qa('.emcd-tooltip-anchor');
+  await new Promise((r) => realST(r, 320)); // прошлые тесты могли только что уйти с подсказки
+  await hover2(side, a, true);
+  const cold = a.hasAttribute('data-warm');
+  await hover2(side, a, false); await hover2(side, b, true);
+  const warm = b.hasAttribute('data-warm');
+  await hover2(side, b, false);
+  await new Promise((r) => realST(r, 340));
+  await hover2(side, a, true);
+  const coldAgain = a.hasAttribute('data-warm');
+  check(`${side} Tooltip: первое наведение — с задержкой (без data-warm); с соседнего триггера в пределах 300 мс — сразу (data-warm); позже 300 мс — снова с задержкой`, cold === false && warm === true && coldAgain === false, `первое ${cold} · соседнее ${warm} · через 340 мс ${coldAgain}`);
+  await m.unmount();
+});
+
+both('ит. 2 · E-500 не только цвет', async (side, mount) => {
+  let m = await mount('Status', { tone: 'danger', label: 'Сбой', showLabel: false });
+  check(`${side} Status без подписи: название статуса — в aria-label и в title (точка различается не только цветом)`, q('.emcd-status').getAttribute('title') === 'Сбой' && q('.emcd-status').getAttribute('aria-label') === 'Сбой', q('.emcd-status').outerHTML.slice(0, 160));
+  await m.unmount();
+  m = await mount('Status', { tone: 'danger', label: 'Сбой' });
+  check(`${side} Status с подписью: title нет (подпись видна)`, !q('.emcd-status').hasAttribute('title') && /Сбой/.test(q('.emcd-status__label').textContent));
+  await m.unmount();
+  m = await mount('StatusBar', { caption: 'Статусы', segments: [{ tone: 'danger', label: 'Сбой', count: 3 }, { tone: 'success', label: 'Норма', count: 7 }] });
+  const titles = qa('.emcd-status-bar__segment').map((s) => s.getAttribute('title'));
+  check(`${side} StatusBar: у каждого сегмента title «подпись значение» (сегмент различается не только цветом)`, titles.join(' | ') === 'Сбой 3 | Норма 7', titles.join(' | '));
+  await m.unmount();
+  warns.length = 0;
+  m = await mount('StatCard', { label: 'Доход', value: '1', info: false, deltaValue: '+4,2 %', deltaTone: 'success' }); await m.unmount();
+  m = await mount('StatCard', { label: 'Доход', value: '1', info: false, deltaValue: '−1,3 %', deltaTone: 'danger' }); await m.unmount();
+  const quiet = !warned('StatCard.deltaValue');
+  m = await mount('StatCard', { label: 'Доход', value: '1', info: false, deltaValue: '4,2 %', deltaTone: 'danger' }); await m.unmount();
+  check(`${side} StatCard: дельта со знаком — тихо; «4,2 %» с deltaTone danger (только цвет) — предупреждение разработки`, quiet && warned('StatCard.deltaValue'), warns.join(' | ').slice(0, 200));
+});
+
+both('ит. 2 · E-570 словарь текстов продукта в компонентах', async (side, mount) => {
+  let m = await mount('Address', { format: 'full', label: 'Адрес', address: 'abc def', network: 'TRC20', showQR: false });
+  const neutral = (q('.emcd-address__message-text') || { textContent: '' }).textContent; await m.unmount();
+  m = await mount('Address', { format: 'full', label: 'Адрес', address: 'abc def', network: 'TRC20', showQR: false, texts: { format: 'Проверь адрес: формат не распознан' } });
+  const own = (q('.emcd-address__message-text') || { textContent: '' }).textContent; await m.unmount();
+  check(`${side} Address: текст ошибки по умолчанию нейтральный («Формат адреса не распознан»), словарь texts продукта его заменяет`, neutral === 'Формат адреса не распознан' && own === 'Проверь адрес: формат не распознан', `«${neutral}» · «${own}»`);
+  const model = side === 'React' ? { defaultValue: '' } : {};
+  m = await mount('InputAmount', { label: 'Вывожу', currency: 'USDT', rules: { decimals: 2, min: 10, ticker: 'USDT', texts: { zero: 'Введи сумму больше нуля', min: 'Не меньше {value}' } }, ...model });
+  const input = q('.emcd-input-amount__value');
+  const type = async (v) => { Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, v); const e = new window.InputEvent('input', { bubbles: true, inputType: 'insertText' }); if (side === 'React') await act(async () => { input.dispatchEvent(e); }); else { input.dispatchEvent(e); await tick(); } };
+  await type('0'); const zero = (q('.emcd-input-amount__message') || { textContent: '' }).textContent;
+  await type('5'); const min = (q('.emcd-input-amount__message') || { textContent: '' }).textContent;
+  check(`${side} InputAmount rules.texts: тексты продукта вместо текстов ядра, число подставляется в {value}`, zero === 'Введи сумму больше нуля' && /^Не меньше 10(\.00)?\sUSDT$/.test(min), `«${zero}» · «${min}»`);
+  await m.unmount();
+});
+
+both('ит. 2 · E-496 Address Full 106 знаков', async (side, mount) => {
+  const LONG = 'addr1' + 'q9x8c7v6b5n4m3l2k1j0h9g8f7d6s5a4p3o2i1u0y9t8r7e6w5q4z3x2c1v0b9n8m7l6k5j4h3g2f1d0s9a8p7o6i5u4y3t2r1e0w9q8z'.slice(0, 101);
+  const m = await mount('Address', { format: 'full', label: 'Адрес получателя', address: LONG, showQR: false });
+  const v = q('.emcd-address--full .emcd-address__value');
+  check(`${side} Address Full, адрес 106 знаков: текст — адрес целиком, без «…» и без усечения серединой`, LONG.length === 106 && !!v && v.textContent === LONG && !/…|•••/.test(v.textContent), v ? `${v.textContent.length} знаков` : 'нет узла');
+  await m.unmount();
+});
+
 for (const [side, name, fn] of sides) {
   await block(`${side} · ${name}`, () => fn(side, side === 'React' ? mountR : mountV));
   document.body.innerHTML = '';
@@ -557,6 +734,156 @@ await block('Помощники · QA 08.12', async () => {
       && X.dateRangeCheck({ from: new Date(NaN), to: '2026-03-01' }).code === 'invalid' && X.dateRangeCheck({ from: '2026-03-01', to: '2026-03-02' }, { min: 'zzz' }).code === 'rules', JSON.stringify([d1, d2, d3, d4]));
   }
   check('E-547 пределы не разобрались — предупреждение разработки', warned('amountCheck.rules'));
+});
+
+// ───────────── ит. 2: файлы (CSS, контракты, превью) ─────────────
+await block('ит. 2 · файлы', async () => {
+  const rdf = (p) => { const f = path.join(ROOT, p); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; };
+  const css = rdf('packages/styles/components.css');
+  const rule = (sel) => { const i = css.indexOf(sel + ' {'); return i < 0 ? '' : css.slice(i, css.indexOf('}', i)); };
+  // E-496: у Full нет предела строк ни в CSS, ни в контракте
+  const full = rule('.emcd-address--full .emcd-address__value');
+  check('E-496 CSS Address Full: перенос по символам, без line-clamp, max-height и «…»', /overflow-wrap:\s*anywhere/.test(full) && /white-space:\s*normal/.test(full) && /overflow:\s*visible/.test(full) && !/line-clamp|max-height|text-overflow/.test(full), full.slice(0, 200));
+  const addrDoc = rdf('docs/components/address.md') + rdf('docs/contracts/address.json');
+  check('E-496 контракт Address: у Full нет «до 3 строк» и maxLines 3; сказано «без предела строк»', addrDoc !== '' && !/Full[^\n"]{0,200}до 3 строк/.test(addrDoc) && !/`maxLines` 3/.test(addrDoc) && /без предела строк/.test(addrDoc));
+  // E-502: одно число задержки — в контракте Tooltip; motion.md его не повторяет другим
+  const delay = rule(':where(.emcd-fit) .emcd-tooltip-anchor:hover:not(:focus-within):not([data-open]):not([data-warm]) > .emcd-tooltip');
+  check('E-502 CSS Tooltip под emcd-fit: задержка показа по наведению 500 мс; без emcd-fit — сразу (как было)', /transition-delay:\s*var\(--emcd-tooltip-delay, 500ms\)/.test(delay) && /transition-delay:\s*0s/.test(css.slice(css.indexOf('.emcd-tooltip-anchor:hover > .emcd-tooltip'), css.indexOf('.emcd-tooltip-anchor:hover > .emcd-tooltip') + 400)), delay.slice(0, 200));
+  const motion = rdf('docs/motion.md'); const tipDoc = rdf('docs/components/tooltip.md');
+  check('E-502 документы: контракт Tooltip — 500 мс, docs/motion.md не называет для тултипа другое число', /через 500 мс/.test(tipDoc) && !/тултип — через 300 мс/i.test(motion) && /docs\/components\/tooltip\.md/.test(motion));
+  // E-497: правило и умолчание согласованы
+  const tourDoc = rdf('docs/components/tooltip-tour.md');
+  check('E-497 контракт Tooltip tour: запрет — шаг без выхода (крестик или «Пропустить»), а не «Show skip = Off»', tourDoc !== '' && !/Show skip = Off не на последнем шаге/.test(tourDoc) && /без выхода/.test(tourDoc));
+  // E-498: образцы Claude DS — подпись по тону
+  const stat = rdf('claude-ds/components/Status/preview.html');
+  const sl = [...stat.matchAll(/class="emcd-status(?: emcd-status--m)?(?: emcd-status--(\w+))?"><span class="emcd-status__dot"[^>]*><\/span><span class="emcd-status__label">([^<]*)</g)].map((x) => [x[1] || 'success', x[2]]);
+  const byTone = {}; for (const [t, l] of sl) (byTone[t] = byTone[t] || new Set()).add(l);
+  const clash = Object.entries(byTone).flatMap(([t, set]) => Object.entries(byTone).filter(([t2, s2]) => t2 > t && [...set].some((l) => s2.has(l))).map(([t2]) => `${t} = ${t2}`));
+  check('E-498 образец Status (Claude DS): у разных тонов разные подписи', sl.length >= 5 && Object.keys(byTone).length >= 5 && clash.length === 0, clash.join(', ') || `подписей ${sl.length}`);
+  const toast = rdf('claude-ds/components/Toast/preview.html');
+  const tl = [...toast.matchAll(/class="emcd-toast((?: emcd-toast--[\w-]+)*)"[\s\S]*?emcd-toast__title">([^<]*)</g)].map((x) => [(x[1].match(/--(success|warning|danger|neutral)/) || [0, 'info'])[1], x[2]]);
+  const dangerOk = tl.filter(([t]) => t === 'danger').every(([, l]) => !/создан|сохранен|добавлен|скопирован/i.test(l)) && tl.some(([t]) => t === 'danger');
+  const succOk = tl.filter(([t]) => t === 'success').every(([, l]) => !/не удалось|отклон|ошибк/i.test(l));
+  check('E-498 образец Toast (Claude DS): Danger — не текст успеха, Success — не текст отказа', tl.length >= 4 && dangerOk && succOk, tl.map((x) => x.join(':')).join(' | ').slice(0, 300));
+  // E-532: превью Sparkline в репо — отрицательные значения и пропуск
+  const sp = rdf('claude-ds/components/Sparkline/preview.html');
+  check('E-532 превью Sparkline в репо: карточка @dsCard, есть ряд с отрицательными (линия нуля) и ряд с пропуском', /^<!-- @dsCard /.test(sp) && /emcd-sparkline/.test(sp) && /emcd-chart-plot__zero/.test(sp) && /emcd-chart-plot__gap/.test(sp), sp ? `длина ${sp.length}` : 'файла нет');
+  // E-503: очередь следующего major
+  check('E-503 очередь next-major: запись про имя тона Chart metric (default → neutral)', /Chart metric[^\n]*neutral/i.test(rdf('docs/migration/next-major.md')));
+});
+
+// ───────────── ит. 2: помощники — тексты, повтор и офлайн, безопасность операции ─────────────
+await block('ит. 2 · помощники', async () => {
+  const vd = await VJ('data.js');
+  const wait = (ms = 0) => new Promise((r) => realST(r, ms));
+  for (const [side, X] of [['React', R], ['Vue', vd]]) {
+    const need = ['dataText', 'nestedActionGuard', 'retryDelay', 'isOnline', 'watchOnline', 'createRetry', 'submitGuard', 'operationKey', 'operationNext', 'operationResult', 'createOperation'];
+    const miss = need.filter((k) => typeof X[k] !== 'function');
+    check(`${side} ит. 2: помощники экспортированы`, miss.length === 0 && !!X.DATA_TEXTS, miss.join(', '));
+    if (miss.length) continue;
+    // E-570: тексты ядра нейтральные — ни «вы», ни «ты»
+    const msgs = [X.amountCheck('1.5.5').message, X.amountCheck('0').message, X.amountCheck('1', { balance: 'abc' }).message, X.amountCheck('0.123', { decimals: 2 }).message, X.amountCheck('1', { min: 5 }).message, X.amountCheck('9', { max: 5 }).message,
+      X.amountCheck('1', { fee: 2, feeMode: 'inside' }).message, X.amountCheck('1', { balance: 1, fee: 1 }).message, X.amountCheck('2', { balance: 1 }).message, X.amountCheck('1', { fee: 2, feeSameAsset: false, feeBalance: 1 }).message,
+      X.addressCheck('abc def').message, X.addressCheck('TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t', { network: 'ERC20' }).message, X.addressCheck('0x52908400098527886E0F7030069857D2E4169EE7', { verify: () => false }).message,
+      ...['inverted', 'before-min', 'after-max', 'too-long', 'invalid', 'rules'].map((c) => X.dateRangeMessage(c, { min: '2026-01-01', max: '2026-12-31', maxDays: 90 }))];
+    const ADDRESS = /(^|[\s«(])(Введи(те)?|Провер(ь|ьте)|Повтор(и|ите)|Попробу(й|йте)|Укаж(и|ите)|Выбер(и|ите)|Вы|Вам|Ваш\S*|ты|тебе|тво\S+)(?=$|[\s,.:!»)])/;
+    const withForm = msgs.filter((t) => ADDRESS.test(t));
+    check(`${side} E-570 тексты ядра (суммы, адреса, даты — ${msgs.length} сообщений): все непустые и без обращения «ты» / «вы»`, msgs.every((t) => typeof t === 'string' && t.length > 3) && withForm.length === 0, withForm.join(' | ') || msgs.filter((t) => !t).length + ' пустых');
+    check(`${side} E-570 словарь продукта: строка с {value}, функция, и только заданные ключи заменяются`, /^Не меньше 5\sUSDT$/.test(X.amountCheck('1', { min: 5, ticker: 'USDT', texts: { min: 'Не меньше {value}' } }).message)
+      && X.amountCheck('0', { texts: { zero: () => 'Введи сумму больше нуля' } }).message === 'Введи сумму больше нуля' && X.amountCheck('9', { max: 5, texts: { zero: 'x' } }).message === 'Максимум за операцию — 5'
+      && X.addressCheck('abc def', { texts: { format: 'Проверь адрес' } }).message === 'Проверь адрес' && X.dateRangeMessage('invalid', { texts: { invalid: 'Такой даты не бывает' } }) === 'Такой даты не бывает' && X.dateRangeMessage('нет-такого') === '',
+      X.amountCheck('1', { min: 5, ticker: 'USDT', texts: { min: 'Не меньше {value}' } }).message);
+
+    // Повтор и офлайн
+    check(`${side} retryDelay: 1 с → 2 с → 4 с, потолок 30 с; свои base / factor / max`, X.retryDelay(1) === 1000 && X.retryDelay(2) === 2000 && X.retryDelay(3) === 4000 && X.retryDelay(20) === 30000 && X.retryDelay(3, { base: 100, factor: 3, max: 500 }) === 500 && X.retryDelay(0) === 1000,
+      [1, 2, 3, 20].map((n) => X.retryDelay(n)).join(' '));
+    { // ошибка → повтор вручную → успех; данные и время не теряются при следующей ошибке
+      let n = 0; let net = true; let goOnline = null; let t = 1000;
+      const r = X.createRetry({ load: () => { n++; return n === 1 ? Promise.reject(new Error('500')) : n === 3 ? Promise.reject(new Error('сеть')) : Promise.resolve({ v: n }); }, online: () => net, watch: (fn) => { goOnline = fn; return () => { goOnline = null; }; }, now: () => t });
+      const seen = []; r.subscribe((s) => seen.push(s.state));
+      const p1 = r.run(); const p2 = r.run();
+      check(`${side} createRetry: повторный run во время загрузки — тот же запрос (load вызван один раз)`, p1 === p2 && n === 1 && r.state === 'loading', `load ×${n}`);
+      await p1;
+      check(`${side} createRetry: запрос упал — state error, сам не повторяется; данных нет — stale=false`, r.state === 'error' && n === 1 && r.snapshot().stale === false && r.snapshot().data === undefined, `${r.state}, load ×${n}`);
+      await r.retry();
+      check(`${side} createRetry: «Повторить» → ready, данные и время успеха`, r.state === 'ready' && r.snapshot().data.v === 2 && r.snapshot().updated === 1000 && r.snapshot().error === null, JSON.stringify(r.snapshot()));
+      t = 5000; net = false; await r.run();
+      check(`${side} createRetry офлайн: запрос не уходит, state offline, последние данные и их время остаются (stale=true), запись недоступна`, r.state === 'offline' && n === 2 && r.snapshot().data.v === 2 && r.snapshot().updated === 1000 && r.snapshot().stale === true && r.canWrite() === false && typeof goOnline === 'function', `${r.state}, load ×${n}`);
+      net = true; goOnline(true); await wait(5);
+      check(`${side} createRetry: сеть вернулась — один повтор сам; он упал — error, прежние данные остаются с пометкой stale`, n === 3 && r.state === 'error' && r.snapshot().data.v === 2 && r.snapshot().stale === true && goOnline === null, `${r.state}, load ×${n}`);
+      await r.retry();
+      check(`${side} createRetry: после успеха — ready, stale снят, время обновлено, запись доступна`, r.state === 'ready' && r.snapshot().stale === false && r.snapshot().updated === 5000 && r.canWrite() === true && seen.includes('offline') && seen.includes('loading'));
+      r.stop();
+    }
+    { // запрос упал, потому что сеть пропала во время него → offline, не error
+      let net = true; const r = X.createRetry({ load: () => { net = false; return Promise.reject(new Error('сеть')); }, online: () => net, watch: () => () => {} });
+      await r.run();
+      check(`${side} createRetry: сеть пропала во время запроса — offline, а не «ошибка сервера»`, r.state === 'offline');
+      r.stop();
+    }
+    { // autoRetry: повтор сам с паузой retryDelay
+      fake(); let n = 0;
+      const r = X.createRetry({ load: () => { n++; return n < 3 ? Promise.reject(new Error('x')) : Promise.resolve(1); }, autoRetry: 2, online: () => true, watch: () => () => {} });
+      await r.run(); const gap1 = pending();
+      advance(1000); await wait(5); const gap2 = pending();
+      advance(2000); await wait(5);
+      unfake();
+      check(`${side} createRetry autoRetry=2: паузы 1 с и 2 с, третья попытка успешна`, gap1.join() === '1000' && gap2.join() === '2000' && n === 3 && r.state === 'ready', `паузы ${gap1} / ${gap2}, load ×${n}, ${r.state}`);
+      r.stop();
+    }
+    { const t = new window.EventTarget(); const got = []; const off = X.watchOnline((ok) => got.push(ok), t);
+      t.dispatchEvent(new window.Event('offline')); t.dispatchEvent(new window.Event('online')); off(); t.dispatchEvent(new window.Event('offline'));
+      check(`${side} watchOnline: события offline / online → false / true; после отписки — тишина`, got.join() === 'false,true', got.join()); }
+
+    // Безопасность финансовой операции
+    { let n = 0; let done; const g = X.submitGuard((x) => { n++; return new Promise((r) => { done = () => r(x); }); });
+      const a = g(1); const b = g(2); const busy = g.busy(); done(); const va = await a; const vb = await b; const c = g(3); done(); await c;
+      check(`${side} submitGuard: двойное нажатие — один вызов и один результат; после завершения — снова можно`, n === 2 && a === b && va === 1 && vb === 1 && busy === true && g.busy() === false, `вызовов ${n}, a=${va}, b=${vb}`);
+      const g2 = X.submitGuard(() => { throw new Error('отказ'); }); let err = null; try { await g2(); } catch (e) { err = e; }
+      check(`${side} submitGuard: исключение — отклонённый Promise, защита снята (не «вечная загрузка»)`, !!err && g2.busy() === false); }
+    check(`${side} operationNext: «принято» — pending, а не success; из pending — только итог; недопустимое событие состояние не меняет`,
+      X.operationNext('idle', 'submit') === 'submitting' && X.operationNext('submitting', 'pending') === 'pending' && X.operationNext('pending', 'success') === 'success' && X.operationNext('pending', 'submit') === 'pending'
+      && X.operationNext('success', 'submit') === 'success' && X.operationNext('submitting', 'lost') === 'unknown' && X.operationNext('unknown', 'submit') === 'unknown' && X.operationNext('unknown', 'retry') === 'submitting' && X.operationNext('failed', 'retry') === 'submitting'
+      && X.operationNext('pending', 'reset') === 'pending' && X.operationNext('нет', 'submit') === 'нет');
+    check(`${side} operationResult: успех — только явный success / completed; accepted, пустой ответ и неизвестное — pending; failed / rejected — отказ`,
+      X.operationResult({ status: 'success' }) === 'success' && X.operationResult('completed') === 'success' && X.operationResult({ status: 'accepted' }) === 'pending' && X.operationResult(undefined) === 'pending'
+      && X.operationResult({}) === 'pending' && X.operationResult({ status: 'ok' }) === 'pending' && X.operationResult({ status: 'failed' }) === 'failed' && X.operationResult('rejected') === 'failed');
+    { const keys = new Set(Array.from({ length: 50 }, () => X.operationKey()));
+      check(`${side} operationKey: непустые и разные (50 из 50)`, keys.size === 50 && [...keys].every((k) => typeof k === 'string' && k.length >= 16)); }
+    { // двойное нажатие + pending ≠ success + итог приходит позже
+      const calls = []; let answer;
+      const op = X.createOperation({ submit: (payload, meta) => { calls.push({ payload, ...meta }); return new Promise((res, rej) => { answer = { res, rej }; }); } });
+      const seen = []; op.subscribe((s) => seen.push(s.state));
+      const a = op.submit({ amount: '1250' }); const b = op.submit({ amount: '1250' });
+      check(`${side} createOperation: двойное нажатие «Подтвердить» — одна отправка, состояние submitting (кнопка в Loading)`, a === b && calls.length === 1 && op.state === 'submitting' && op.busy() === true, `отправок ${calls.length}, ${op.state}`);
+      answer.res({ status: 'accepted', id: 7 }); await a;
+      check(`${side} createOperation: сервер принял — pending («в обработке»), не success; done() = false`, op.state === 'pending' && op.done() === false && op.snapshot().result.id === 7, op.state);
+      await op.submit({ amount: '1250' }); await op.retry();
+      check(`${side} createOperation: в pending повторная отправка и retry ничего не отправляют; reset недоступен`, calls.length === 1 && op.reset().state === 'pending', `отправок ${calls.length}`);
+      op.settle('success');
+      check(`${side} createOperation: итог пришёл позже (settle) — success; ключ идемпотентности один на операцию`, op.state === 'success' && op.done() === true && typeof calls[0].idempotencyKey === 'string' && calls[0].idempotencyKey === op.key && calls[0].attempt === 1 && seen.join() === 'submitting,pending,success', seen.join());
+      await op.submit({ amount: '1250' });
+      check(`${side} createOperation: после success повторная отправка невозможна без reset; после reset — новый ключ`, calls.length === 1 && (() => { const k = op.key; op.reset(); return op.state === 'idle' && op.key === null && k !== null; })());
+      const c = op.submit({ amount: '5' }); answer.res({ status: 'success' }); await c;
+      check(`${side} createOperation: новая операция после reset — другой ключ`, calls.length === 2 && calls[1].idempotencyKey !== calls[0].idempotencyKey && op.state === 'success');
+    }
+    { // ответ не пришёл → unknown: не ошибка и не новая отправка; повтор — с тем же ключом; проверка статуса
+      const calls = []; let mode = 'lost'; const checks = [];
+      const op = X.createOperation({ submit: (p, meta) => { calls.push(meta); return mode === 'lost' ? Promise.reject(new Error('таймаут')) : mode === 'rejected' ? Promise.reject(Object.assign(new Error('лимит'), { rejected: true })) : Promise.resolve({ status: 'success' }); },
+        check: (key) => { checks.push(key); return Promise.resolve({ status: 'pending' }); } });
+      await op.submit({ amount: '1' });
+      check(`${side} createOperation: ответ не пришёл — unknown (не failed и не success)`, op.state === 'unknown' && calls.length === 1, op.state);
+      await op.submit({ amount: '1' });
+      check(`${side} createOperation: в unknown новое нажатие «Подтвердить» ничего не отправляет`, calls.length === 1 && op.state === 'unknown', `отправок ${calls.length}`);
+      await op.check();
+      check(`${side} createOperation: check(ключ) — сервер знает операцию: pending`, checks.length === 1 && checks[0] === calls[0].idempotencyKey && op.state === 'pending', `${op.state}, check ×${checks.length}`);
+      const op2 = X.createOperation({ key: 'intent-42', submit: (p, meta) => { calls.push(meta); return mode === 'lost' ? Promise.reject(new Error('таймаут')) : mode === 'rejected' ? Promise.reject(Object.assign(new Error('лимит'), { rejected: true })) : Promise.resolve({ status: 'success' }); } });
+      calls.length = 0; await op2.submit({ amount: '1' }); mode = 'rejected'; await op2.retry();
+      check(`${side} createOperation: повтор после потерянного ответа — тот же ключ идемпотентности, attempt 2; явный отказ сервера — failed`, calls.length === 2 && calls[0].idempotencyKey === 'intent-42' && calls[1].idempotencyKey === 'intent-42' && calls[1].attempt === 2 && op2.state === 'failed', JSON.stringify(calls));
+      mode = 'ok'; await op2.submit();
+      check(`${side} createOperation: после failed повторная отправка — тот же ключ (не новая операция), итог success`, calls.length === 3 && calls[2].idempotencyKey === 'intent-42' && calls[2].attempt === 3 && op2.state === 'success', JSON.stringify(calls[2]));
+    }
+  }
 });
 
 console.warn = origWarn;

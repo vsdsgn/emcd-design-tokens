@@ -92,6 +92,7 @@
 - Props: `size`: s | m | l; `content`: text-first | description-first | big-value | description-only; `disabled`: boolean.
 - Состояния (Default, Hover, Pressed, Disabled): Focus, Hover, Pressed — из платформы, не props; `disabled` — props.
 - `inset` (boolean = true; в Figma — поля `_List row`): `false` — без боковых полей и мин. высоты, список внутри Card (19.11).
+- Вложенные действия (08.12, ит. 2, E-572): кнопка, ссылка, Toggle или узел с `data-row-action` внутри строки — своя зона, клик и Enter на них строку не открывают (`nestedActionGuard`); строка с такими действиями — контейнер `as="div"`: с действием строки она в порядке Tab, Enter открывает; у строки-ссылки клик по вложенной кнопке не ведёт по `href`. Тест — `tests/code/q2.mjs`.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 по набору после замены на месте 13.11; после снятия Style=Card (15.11) не перезапускался.

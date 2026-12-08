@@ -21,6 +21,7 @@ const props = defineProps({
   network: String,
   networkLabel: String,
   verify: Function,
+  texts: Object, // 08.12 (E-570): словарь текстов проверки от продукта (ключи DATA_TEXTS.address); без него — нейтральные тексты ядра
   copyToClipboard: { type: Boolean, default: true }, // false — копирует продукт по событию copy
   onCopy: Function, // слушатель @copy(address, event): его результат (false / отклонённый Promise) — неудача копирования, когда copyToClipboard=false
 });
@@ -29,7 +30,7 @@ const copied = ref(false); // false | true | 'failed'
 let tm = null;
 onBeforeUnmount(() => clearTimeout(tm));
 const full = computed(() => String(props.address ?? ''));
-const chk = computed(() => (props.network != null || props.verify ? addressCheck(full.value, { network: props.network, networkLabel: props.networkLabel, verify: props.verify }) : null));
+const chk = computed(() => (props.network != null || props.verify ? addressCheck(full.value, { network: props.network, networkLabel: props.networkLabel, verify: props.verify, texts: props.texts }) : null));
 const alert = computed(() => (props.state === 'warning' || props.state === 'error' ? props.state : props.state == null && chk.value && chk.value.state !== 'default' ? chk.value.state : null));
 const msg = computed(() => props.message ?? (chk.value ? chk.value.message : ''));
 const isCopied = computed(() => props.state === 'copied' || (props.state == null && copied.value === true));

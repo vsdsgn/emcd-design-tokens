@@ -1202,7 +1202,7 @@
    "exceptions": [
     {
      "id": "X-SEM-02-1",
-     "text": "Имена оси расходятся: Chart metric — Default вместо Neutral (E-503); Status screen — три разные оси Result / Color / Status (E-394); Info против Accent у Toast и Status (вопрос Стефану, OPEN-QUESTIONS). Переименование — ломающее, через next-major.",
+     "text": "Имена оси расходятся: Chart metric — Default вместо Neutral (E-503: в коде `neutral` принят синонимом, переименование — NM-27; в Figma ось ещё Default); Status screen — три разные оси Result / Color / Status (E-394); Info против Accent у Toast и Status (вопрос Стефану, OPEN-QUESTIONS). Переименование — ломающее, через next-major.",
      "expires": "2027-06-30",
      "ref": "docs/ERRORS-LOG.md E-503, E-394"
     }
@@ -2335,7 +2335,7 @@
    "exceptions": [
     {
      "id": "X-FIN-05-1",
-     "text": "Address Format=Full усекает адрес длиннее 3 строк (E-496); в окне кода patterns §6.13 называет «адрес Short».",
+     "text": "Address Format=Full: в коде и в контракте предел строк снят, адрес 106 знаков на ширине 280 виден целиком (`tests/code/q2.mjs`, `tests/xbrowser/address-full.mjs`); в Figma предел строк текстового слоя Full не сверен (E-496).",
      "expires": "2027-01-31",
      "ref": "docs/ERRORS-LOG.md E-496"
     }
@@ -2483,6 +2483,31 @@
    },
    "check": "вручную",
    "exceptions": []
+  },
+  {
+   "id": "R-FIN-13",
+   "level": "MUST",
+   "contract": "financial-operations",
+   "layer": "universal",
+   "scope": [
+    "flow",
+    "code"
+   ],
+   "text": "У операции один ключ идемпотентности на намерение пользователя: повтор после сбоя уходит с тем же ключом. Ответ «принято в обработку» показывается как ожидание, а не как успех. Ответ не пришёл — операция в состоянии «статус неизвестен»: проверка статуса или повтор с тем же ключом, а не сообщение об ошибке и не новая отправка.",
+   "source": {
+    "decision": "GOAL-7 Q2 «безопасность финансовых операций», итерация 2; целевой сценарий «ответ не пришёл»",
+    "date": "2026-12-08",
+    "ref": "docs/review/ux-tobe-2026-12-08.md; docs/patterns.md §6.13"
+   },
+   "check": "tests/code/q2.mjs",
+   "exceptions": [
+    {
+     "id": "X-FIN-13-1",
+     "text": "Проверены помощники кода (`submitGuard`, `createOperation`); экрана «Статус неизвестен» в Figma нет — чем он отличается от «В обработке», не решено (OPEN-QUESTIONS, GOAL-7 Q2 ит. 2).",
+     "expires": "2027-03-31",
+     "ref": "docs/OPEN-QUESTIONS.md"
+    }
+   ]
   },
   {
    "id": "R-A11Y-01",
@@ -2804,7 +2829,7 @@
    "exceptions": [
     {
      "id": "X-MOT-09-1",
-     "text": "Toast 5 / 8 с — закрыто (E-487 код и тест, E-488 docs/motion.md). Осталось: docs/patterns.md §6.7 ещё пишет 4–6 с (E-501); задержка Tooltip — копии не сведены (E-502).",
+     "text": "Toast 5 / 8 с — закрыто (E-487 код и тест, E-488 docs/motion.md). Задержка Tooltip — одно число в контракте Tooltip, код под `emcd-fit` (E-502, NM-26). Осталось: docs/patterns.md §6.7 ещё пишет 4–6 с (E-501).",
      "expires": "2027-01-31",
      "ref": "docs/ERRORS-LOG.md E-501"
     }
