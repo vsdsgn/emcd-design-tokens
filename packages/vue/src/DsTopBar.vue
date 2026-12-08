@@ -1,4 +1,4 @@
-<!-- Top bar (draft) — верхняя панель корневых экранов. platform: mobile-web — логотип (слот logo), аккаунт + шеврон (событие account), баланс с копейками text-tertiary (событие balance), «Меню» (событие menu);
+<!-- Top bar (draft) — верхняя панель корневых экранов. Высота size/top-bar/height + поля space/4 — под emcd-fit до major (NM-22), без него 56. platform: mobile-web — логотип (слот logo), аккаунт + шеврон (событие account), баланс с копейками text-tertiary (событие balance), «Меню» (событие menu);
      app (19.11) — Select compact аккаунта в начале (без leading), в конце Select compact монеты (Coin stack из coins) + Icon button Tertiary M «+» (событие add, addLabel «Подключить»; addIcon — другая иконка действия экрана: на дашборде майнинга «settings», 22.11).
      app: accountOptions + v-model:accountValue / coinOptions + v-model:coinValue — списки; без списка — события account / coin (свой Sheet). Контракт: docs/components/top-bar.md -->
 <script setup>

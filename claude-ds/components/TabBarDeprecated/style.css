@@ -8,3 +8,5 @@
 .emcd-tab-bar-deprecated--no-safe-area { padding-bottom: 0; }
 .emcd-tab-bar-deprecated__items { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-8, 8px); }
 @media (prefers-reduced-transparency: reduce) { .emcd-tab-bar-deprecated { background: var(--surface-raised); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/sticky` (100) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-tab-bar-deprecated { z-index: var(--layer-sticky, 100); }

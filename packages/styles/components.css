@@ -624,6 +624,8 @@
 .emcd-breadcrumbs__item--current { font-family: var(--font-sans); font-weight: var(--font-weight-medium, 500); line-height: var(--type-label-md-line-height, 20px); color: var(--text-primary); cursor: default; }
 .emcd-breadcrumbs__menu { position: absolute; z-index: 40; top: calc(100% + var(--space-4, 4px)); left: 0; }
 @media (prefers-reduced-motion: reduce) { .emcd-breadcrumbs__item { transition: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/dropdown` (1000) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-breadcrumbs__menu { z-index: var(--layer-dropdown, 1000); }
 
 /* Page header — 🟡 beta (Figma «Page header»: Size Large · Compact). Шапка страницы: Breadcrumbs (только вложенные страницы Web), title row — текст (Title h1 + Subtitle) и слот Actions, слот Tabs последним.
    Large — Web: Heading/XL, зазоры 16, действия справа (до двух: Secondary M + Primary M), табы через 16 (по Figma 19.11: один зазор корня). Compact — под Top bar на корневых экранах App / мобильного веба:
@@ -744,6 +746,8 @@
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-tooltip__text { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/tooltip` (1400) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-tooltip-anchor > .emcd-tooltip { z-index: var(--layer-tooltip, 1400); }
 
 /* Toast — 🟡 beta (Figma «🟡 Toast»: Layout Card · Informer × Tone). Отклик на действие; исчезает сам.
    Card — Web, справа сверху: overlay surface (тень Elevation/2: r2 y1 + r24 y8 s-4, цвета shadow-key / shadow-ambient), иконка тона, заголовок, описание, кнопки, таймер, крестик.
@@ -807,6 +811,8 @@
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-toast__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where(.emcd-fit) .emcd-toast__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/toast` (1300) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-toast-stack { z-index: var(--layer-toast, 1300); }
 
 /* Suggest — 🟡 beta (Figma «🟡 Suggest»: Layout Card · Strip × Tone). Сообщение внутри страницы; заменяет Alert и Banner.
    Тона Info нет: Info = цвет бренда → Accent. Действие — Secondary S у всех тонов (26.11; Primary внутри Suggest не используем).
@@ -1141,6 +1147,8 @@
 .emcd-field--disabled :is(.emcd-select__value, .emcd-select__chevron) { color: var(--text-disabled); }
 .emcd-field--skeleton .emcd-select__trigger { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .emcd-select__chevron { transition: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/dropdown` (1000) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-select .emcd-select__menu { z-index: var(--layer-dropdown, 1000); }
 
 /* Password field — 🟡 beta (Figma «🟡 Password field»: State; Show requirements). Поле Input + «глаз» + список требований.
    Требования видны до ввода и отмечаются сразу; ошибка — только после отправки или ухода из поля. Не только цветом: прочерк / галочка. */
@@ -1386,6 +1394,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-select-compact__trigger:disabled .emcd-select-compact__leading { opacity: 0.4; filter: grayscale(1); }
 .emcd-select-compact__menu { position: absolute; z-index: 40; top: calc(100% + var(--space-4, 4px)); inset-inline-end: 0; min-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .emcd-select-compact__trigger::before, .emcd-select-compact__chevron { transition: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/dropdown` (1000) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-select-compact__menu { z-index: var(--layer-dropdown, 1000); }
 
 /* Date range field — 🟡 beta (Figma «🟡 Date range field»: State). Поле периода на базе Input M с подписью на рамке: «ДД.ММ.ГГ → ДД.ММ.ГГ» + icon/calendar справа;
    min-width size/field/min 160. Состояния — из Input (.emcd-field*). Панель с Calendar (Range) и пресетами — у продукта (onOpen). */
@@ -1401,6 +1411,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-date-range__popover { position: absolute; z-index: 30; top: calc(100% + var(--space-8, 8px)); inset-inline-start: 0; }
 .emcd-date-range__popover--end { inset-inline-start: auto; inset-inline-end: 0; }
 .emcd-date-range--open .emcd-input__trailing { color: var(--icon-primary); }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/dropdown` (1000) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-date-range__popover { z-index: var(--layer-dropdown, 1000); }
 
 /* Calendar — 🟡 beta (Figma «🟡 Calendar»: Mode Single · Range) + Date cell — 🟡 beta (State × 10). Карточка surface/raised, radius/container, поле space/16, зазор space/12,
    тень Elevation/2 (shadow/ambient + shadow/key); --plain — без подложки (внутри Date range panel — одна поверхность). Шапка: Icon button S «‹ ›» + «Месяц ГГГГ» (display, heading-md Bold);
@@ -1865,7 +1877,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
   font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; min-width: max-content; overflow: visible; text-overflow: clip; }
 :where(.emcd-fit) :is(.emcd-chart-card__title, .emcd-chart-card__caption) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Top bar — 🟡 beta (Figma «Top bar»: Platform Mobile web · App; Level Root · Inner; Logo, Account, Balance, Cents, Show balance). Шапка мобильного веба: surface/level-0, поля space/8 / space/16, зазор space/12;
+/* Top bar — 🟡 beta (Figma «Top bar»: Platform Mobile web · App; Level Root · Inner; Logo, Account, Balance, Cents, Show balance). Шапка мобильного веба: surface/level-0, высота size/top-bar/height и поля space/4 / space/16 (под emcd-fit, NM-22; без него — 56, space/8), зазор space/12;
    логотип heading-lg Bold display; аккаунт и баланс — label-lg text-primary + шеврон 16 (копейки text-tertiary); «Меню» — Icon button Ghost M справа. */
 .emcd-top-bar { display: flex; align-items: center; gap: var(--space-12, 12px); box-sizing: border-box; width: 100%; min-height: calc(var(--control-height-md, 40px) + 2 * var(--space-8, 8px));
   padding: var(--space-8, 8px) var(--space-16, 16px); background: var(--surface-level-0); color: var(--text-primary); }
@@ -1881,7 +1893,7 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-top-bar__cents { color: var(--text-tertiary); }
 .emcd-top-bar__menu { margin-inline-start: auto; }
 /* Platform = App (19.11): в начале Select compact аккаунта (без leading), в конце Select compact монеты (Coin stack) + Icon button Tertiary M «+»; без логотипа, баланса и меню.
-   Высота 56, поля space/8 / space/16, зазор space/8, surface/level-0 — как у Mobile web. */
+   Высота и поля — как у Mobile web (56 / space/8; под emcd-fit — size/top-bar/height / space/4, NM-22), зазор space/8, surface/level-0. */
 .emcd-top-bar--app { gap: var(--space-8, 8px); }
 .emcd-top-bar__select { min-width: 0; }
 .emcd-top-bar__end { display: flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; margin-inline-start: auto; }
@@ -1891,15 +1903,22 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-top-bar__back { flex: none; }
 .emcd-top-bar__title { flex: 1; min-width: 0; margin: 0; text-align: center; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 20px) var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-top-bar__slot { flex: none; display: flex; justify-content: flex-end; width: var(--control-height-md, 40px); }
+/* 08.12 (E-445, NM-22): высота = Figma `size/top-bar/height` (Web 48 · Mobile web 52 · iOS / Android 64, режим Platform на [data-platform]), поля сверху / снизу `space/4` (Icon button 40 + 8 ≤ 48).
+   Сейчас — под `emcd-fit` (прежняя высота 56 = 40 + 2 × space/8 без него); в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-top-bar { min-height: var(--size-top-bar-height, 52px); padding-block: var(--space-4, 4px); }
 
 /* Status summary — 🟡 beta (Figma «Status summary»: Layout Column · Row; Show all link). Сводка воркеров: 3 × Stat card Align=Center (Danger → Warning → Neutral) со стрелкой-ссылкой;
-   плитки — radius/container, зазор space/8. Column (Web) — колонка у графика, плитки делят высоту; Row (Compact) — три равные колонки + Button Text «Все воркеры» (зазор space/12). */
+   плитки — radius/container, зазор space/8. Column (Web) — колонка у графика, плитки по содержимому (HUG, E-410; под emcd-fit до major — NM-23); Row (Compact) — три равные колонки + Button Text «Все воркеры» (зазор space/12). */
 .emcd-status-summary { display: flex; flex-direction: column; gap: var(--space-12, 12px); min-width: 0; }
 .emcd-status-summary__tiles { display: flex; flex-direction: column; gap: var(--space-8, 8px); flex: 1; min-width: 0; }
 .emcd-status-summary__tile { flex: 1 1 0; }
 .emcd-status-summary--row .emcd-status-summary__tiles { flex-direction: row; }
 .emcd-status-summary--row .emcd-status-summary__tile { min-width: 0; }
 .emcd-status-summary__all { align-self: flex-start; margin-inline-start: var(--space-4, 4px); }
+/* 08.12 (E-410, NM-23): Column — плитки по содержимому (HUG, одной высоты), «Все воркеры» сразу под плитками; в ряду с графиком тянется Chart card, а не плитки.
+   Сейчас — под `emcd-fit` (без него плитки делят высоту колонки, как раньше); в следующем major — безусловно. Row не меняется (три равные колонки). */
+:where(.emcd-fit) .emcd-status-summary:not(.emcd-status-summary--row) > .emcd-status-summary__tiles,
+:where(.emcd-fit) .emcd-status-summary:not(.emcd-status-summary--row) .emcd-status-summary__tile { flex: none; }
 
 /* Promo carousel — 🟡 beta (Figma «Promo carousel»: слот Slides). Промо внизу мобильного дашборда: дорожка с прокруткой scroll-snap, слайд — Promo card M шириной 311 (следующая подглядывает),
    зазор space/8; под дорожкой Page indicator (отступ space/12), синхронный с прокруткой. */
@@ -1921,6 +1940,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-action-bar__slot { position: relative; display: flex; }
 .emcd-action-bar__slot > .emcd-btn { flex: 1 1 auto; min-width: 0; max-width: none; }
 .emcd-action-bar__badge { position: absolute; z-index: 2; top: calc(var(--size-badge-height-sm, 20px) / -2); inset-inline-end: -4px; pointer-events: none; }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/sticky` (100) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-action-bar { z-index: var(--layer-sticky, 100); }
 
 /* Sheet — 🟡 beta (Figma «🟡 Sheet»: Title, Show grabber, Show close, Show header actions, Show footer; слоты Body, Footer). Шторка Compact (App и мобильный веб).
    Поверхность — _Overlay surface: material/thick (fill + blur), Elevation; скругление сверху radius/control 12 (01.12, как legacy bottom sheet App); поля space/8 сверху, modal/padding по бокам и снизу; зазор space/16.
@@ -1955,6 +1976,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-sheet__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/modal` (1200) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-sheet-scrim { z-index: var(--layer-modal, 1200); }
 
 /* Floating button — 🟡 beta (Figma «🟡 Floating button»: Layout × Size × Type × Loading × State). Плавающая кнопка главного действия Compact; одна на экран.
    Скругление как у Button — radius-control 12 (22.11, Стефан: не капсула), тень Elevation/3. Icon — квадрат 56, только Primary. Extended (19.11): Size L 56 (поля 20, зазор 8, label-md) · M 40 (поля 16, зазор 6);
@@ -2059,6 +2082,8 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-tab-bar__home-indicator { display: block; width: 134px; height: 5px; margin: 0 auto; border-radius: 100px; background: var(--text-primary); }
 .emcd-tab-bar--indicator::after { content: ""; display: block; height: 29px; } /* 56 + 5 + 29 = 90, как Figma (полоса сразу под рядом) */
 @media (prefers-reduced-motion: reduce) { .emcd-tab-bar__item::before { transition: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/sticky` (100) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-tab-bar { z-index: var(--layer-sticky, 100); }
 
 /* Account widget — 🟠 draft (виджет; Figma «Account widget» Type Main · Trading · Mining; 1:1 по составу legacy «Account» Web App). Карточка surface/level-1 + border/subtle, radius/md 12, поля 20, зазор 20.
    Шапка: подпись Label/MD text/tertiary + «i» 16; сумма Display/MD + дробная часть Heading/MD text/tertiary (зазор 4). Main: панель surface/level-2, radius/md, поля сверху 20, зазор 32 —
@@ -2556,6 +2581,8 @@ button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-fo
 .emcd-tab-bar-deprecated--no-safe-area { padding-bottom: 0; }
 .emcd-tab-bar-deprecated__items { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-8, 8px); }
 @media (prefers-reduced-transparency: reduce) { .emcd-tab-bar-deprecated { background: var(--surface-raised); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/sticky` (100) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-tab-bar-deprecated { z-index: var(--layer-sticky, 100); }
 
 /* Table summary bar — 🟠 draft (виджет; Figma «Table summary bar», Мониторинг «Главная», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md, поля space/16 · 20;
    слева подпись Label/MD text/tertiary + число Label/MD text/primary (зазор space/8), справа Legend item с маркером Bar статусного цвета и значением (зазор space/20). */

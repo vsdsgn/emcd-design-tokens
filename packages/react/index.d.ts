@@ -1305,7 +1305,8 @@ export interface ChartCardProps {
   className?: string;
 }
 export interface TopBarProps {
-  /** mobile-web — логотип, аккаунт, баланс, «Меню»; app (19.11) — Select compact аккаунта в начале, Select compact монеты (Coin stack) + Icon button Tertiary M «+» в конце; без логотипа, баланса и меню. */
+  /** Высота — `size/top-bar/height` по `data-platform` (52 / 64 / 48) и поля space/4 под `emcd-fit` (NM-22); без него — 56.
+   *  mobile-web — логотип, аккаунт, баланс, «Меню»; app (19.11) — Select compact аккаунта в начале, Select compact монеты (Coin stack) + Icon button Tertiary M «+» в конце; без логотипа, баланса и меню. */
   platform?: 'mobile-web' | 'app';
   /** root — корневой экран раздела (по умолчанию); inner (20.11) — вложенный: «Назад» · заголовок по центру · одно действие справа. */
   level?: 'root' | 'inner';
@@ -1353,7 +1354,7 @@ export interface TopBarProps {
 }
 export interface StatusSummaryItem { tone: 'danger' | 'warning' | 'neutral' | 'success'; label: string; value?: ReactNode }
 export interface StatusSummaryProps {
-  /** column — Web (колонка у графика); row — Compact (ряд + «Все воркеры»). */
+  /** column — Web (колонка у графика; плитки по содержимому под `emcd-fit`, NM-23); row — Compact (ряд + «Все воркеры»). */
   layout?: 'column' | 'row';
   offline?: ReactNode;
   unstable?: ReactNode;

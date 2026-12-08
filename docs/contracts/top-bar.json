@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "top-bar",
  "name": "Top bar",
- "version": "1396882686dd",
+ "version": "9772ee7443ae",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -26,11 +26,11 @@
   ]
  },
  "intent": {
-  "purpose": "Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота 56, подложка `surface/level-0`.",
+  "purpose": "Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота `size/top-bar/height` (Mobile web 52 · iOS / Android 64; без режима Platform — 48), подложка `surface/level-0`.",
   "when": "корневые экраны мобильного веба и App (над Tabs M раздела или листом Card L1); вложенные экраны (Калькулятор, детали, вывод) — Level=Inner.",
   "whenNot": "Web — Sidebar + Page header (глобального Top bar на Web нет, `docs/patterns.md` 0); заголовок раздела с действиями и табами — Page header Compact под Top bar; модальный поток — шапка Sheet.",
   "choice": [
-   "Platform: Mobile web — мобильный веб пула; App — приложение (iOS / Android). Размеры одинаковые: высота 56, поля `space/8` / `space/16`.",
+   "Platform: Mobile web — мобильный веб пула; App — приложение (iOS / Android). Высота — `size/top-bar/height` по режиму Platform (Mobile web 52 · iOS / Android 64), поля `space/4` / `space/16` (08.12, E-445: `space/8` + Icon button 40 не помещались в 48 / 52).",
    "Level: Root — корневой экран раздела; Inner — вложенный экран, куда пришли из раздела.",
    "Mobile web · Root: слот Logo (по умолчанию Brand logo · Brand=EMCD, Type=Mark, 24) → аккаунт (имя + шеврон) → баланс (Show balance, копейки `text/tertiary`) → Icon button Link M «Меню» в конце; зазор `space/12`.",
    "App · Root: Select compact аккаунта (без leading) в начале → в конце Select compact монеты (leading — Coin stack) и Icon button Tertiary M «+» («Подключить»); без логотипа, баланса и меню; зазор `space/8`.",
@@ -49,7 +49,7 @@
  },
  "anatomy": {
   "parts": [
-   "Корень — ряд, выравнивание по центру, отступы `space/8` (верх / низ) / `space/16` (бока), зазор `space/12` (Mobile web · Root) / `space/8` (App, Inner), подложка `surface/level-0`; ширина 375 и высота 56 — числом (образец).",
+   "Корень — ряд, выравнивание по центру, высота `size/top-bar/height`, отступы `space/4` (верх / низ) / `space/16` (бока), зазор `space/12` (Mobile web · Root) / `space/8` (App, Inner), подложка `surface/level-0`; ширина 375 — числом (образец).",
    "Слот `Logo` (Mobile web · Root) — Logo EMCD Mono 24.",
    "`account` — Mobile web: кнопка-текст, `account name` (`type/label/lg`, Medium, `text/primary`) + шеврон 16, зазор `space/4`; App: Select compact (`size/row/compact`, `action/secondary/default`, `radius/control-sm`, max-width `size/select-compact/max`, отступ `space/8`).",
    "`balance` — сумма `type/label/lg`, `text/primary` + `cents` (`text/tertiary`) + шеврон, зазор `space/4`.",
@@ -360,6 +360,7 @@
    "`platform`: mobile-web (по умолчанию) | app; `level`: root (по умолчанию) | inner.",
    "Inner: `title`, `onBack`, `backLabel` (по умолчанию «Назад»), `action` — слот одного действия (Show action в Figma = наличие `action`).",
    "Mobile web: `logo` (по умолчанию знак EMCD, 24), `account`, `balance`, `cents`, `showBalance`, `onMenu`, `menuLabel` (по умолчанию «Меню»).",
+   "Высота `size/top-bar/height` и поля `space/4` — под классом `emcd-fit` до следующего major (NM-22, 08.12); без него — прежние 56 и `space/8`. Режим Platform — `data-platform` на корне страницы.",
    "App: `account` + `accountOptions` / `accountValue` / `onAccountChange`; `coin` + `coins` (тикеры Coin stack, по умолчанию `[coin]`) + `coinOptions` / `coinValue` / `onCoinChange`; `onAdd`, `addLabel` (по умолчанию «Подключить»)."
   ]
  },
@@ -443,7 +444,7 @@
  "acceptance": {
   "date": "2026-12-08",
   "audit": "не прогонялся: перевод в beta 21.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma",
-  "variablesCheck": "не прогонялся (ширина 375 и высота 56 корня — числом, образец)",
+  "variablesCheck": "не прогонялся (ширина 375 корня — числом, образец; высота — `size/top-bar/height`)",
   "auditParity": "не прогонялся: перевод в beta 21.11 по репо",
   "notChecked": "стенд (Light / Dark × бренды × платформы, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS, демо майнинга App и мобильный веб), манифеста кода нет — parity props пропущена",
   "findings": [],
@@ -456,7 +457,7 @@
    {
     "id": "figma-variables-check",
     "status": "not-run",
-    "evidence": "не прогонялся (ширина 375 и высота 56 корня — числом, образец)"
+    "evidence": "не прогонялся (ширина 375 корня — числом, образец; высота — `size/top-bar/height`)"
    },
    {
     "id": "figma-audit-parity",
@@ -499,7 +500,7 @@
  },
  "migration": {
   "notes": [
-   "Мобильный веб пула: шапка с логотипом, аккаунтом ▾, балансом ▾ и бургером (52 в проде) → Top bar Mobile web · Root (56).",
+   "Мобильный веб пула: шапка с логотипом, аккаунтом ▾, балансом ▾ и бургером (52 в проде) → Top bar Mobile web · Root (`size/top-bar/height`: 52 на Mobile web, как прод; в коде — под `emcd-fit` до major, NM-22).",
    "DS App шапка (`navigation bar`, ≈44 в проде: аккаунт ▾, монета ▾, настройки) → Top bar App · Root; «назад» + заголовок на вложенных экранах (и `Page header` Compact вместо него) → Top bar Level=Inner."
   ],
   "legacy": [

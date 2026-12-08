@@ -9,11 +9,11 @@
 - Страница «Top bar», конструкция (`docs/patterns.md`, разделы 0.2, 1.4, 1.5). Вложены Logo (Mobile web · Root), Icon button M («Меню», «+», «Назад», действие) и Select compact (App · Root: аккаунт, монета с Coin stack). Platform App — 19.11, Level Inner — 20.11 (Publish 21.11). Beta 21.11 по репо: Status в описании набора в Figma меняется отдельно.
 
 ## 2. Intent
-- Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота 56, подложка `surface/level-0`.
+- Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота `size/top-bar/height` (Mobile web 52 · iOS / Android 64; без режима Platform — 48), подложка `surface/level-0`.
 - Когда использовать: корневые экраны мобильного веба и App (над Tabs M раздела или листом Card L1); вложенные экраны (Калькулятор, детали, вывод) — Level=Inner.
 - Когда нет: Web — Sidebar + Page header (глобального Top bar на Web нет, `docs/patterns.md` 0); заголовок раздела с действиями и табами — Page header Compact под Top bar; модальный поток — шапка Sheet.
 - Правило выбора варианта:
-  - Platform: Mobile web — мобильный веб пула; App — приложение (iOS / Android). Размеры одинаковые: высота 56, поля `space/8` / `space/16`.
+  - Platform: Mobile web — мобильный веб пула; App — приложение (iOS / Android). Высота — `size/top-bar/height` по режиму Platform (Mobile web 52 · iOS / Android 64), поля `space/4` / `space/16` (08.12, E-445: `space/8` + Icon button 40 не помещались в 48 / 52).
   - Level: Root — корневой экран раздела; Inner — вложенный экран, куда пришли из раздела.
   - Mobile web · Root: слот Logo (по умолчанию Brand logo · Brand=EMCD, Type=Mark, 24) → аккаунт (имя + шеврон) → баланс (Show balance, копейки `text/tertiary`) → Icon button Link M «Меню» в конце; зазор `space/12`.
   - App · Root: Select compact аккаунта (без leading) в начале → в конце Select compact монеты (leading — Coin stack) и Icon button Tertiary M «+» («Подключить»); без логотипа, баланса и меню; зазор `space/8`.
@@ -23,7 +23,7 @@
 - Не делаем: Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; заголовок в две строки; логотип, баланс или «Меню» на App; «Назад» на корневом экране.
 
 ## 3. Anatomy
-- Корень — ряд, выравнивание по центру, отступы `space/8` (верх / низ) / `space/16` (бока), зазор `space/12` (Mobile web · Root) / `space/8` (App, Inner), подложка `surface/level-0`; ширина 375 и высота 56 — числом (образец).
+- Корень — ряд, выравнивание по центру, высота `size/top-bar/height`, отступы `space/4` (верх / низ) / `space/16` (бока), зазор `space/12` (Mobile web · Root) / `space/8` (App, Inner), подложка `surface/level-0`; ширина 375 — числом (образец).
 - Слот `Logo` (Mobile web · Root) — Logo EMCD Mono 24.
 - `account` — Mobile web: кнопка-текст, `account name` (`type/label/lg`, Medium, `text/primary`) + шеврон 16, зазор `space/4`; App: Select compact (`size/row/compact`, `action/secondary/default`, `radius/control-sm`, max-width `size/select-compact/max`, отступ `space/8`).
 - `balance` — сумма `type/label/lg`, `text/primary` + `cents` (`text/tertiary`) + шеврон, зазор `space/4`.
@@ -112,17 +112,18 @@
 - `platform`: mobile-web (по умолчанию) | app; `level`: root (по умолчанию) | inner.
 - Inner: `title`, `onBack`, `backLabel` (по умолчанию «Назад»), `action` — слот одного действия (Show action в Figma = наличие `action`).
 - Mobile web: `logo` (по умолчанию знак EMCD, 24), `account`, `balance`, `cents`, `showBalance`, `onMenu`, `menuLabel` (по умолчанию «Меню»).
+- Высота `size/top-bar/height` и поля `space/4` — под классом `emcd-fit` до следующего major (NM-22, 08.12); без него — прежние 56 и `space/8`. Режим Platform — `data-platform` на корне страницы.
 - App: `account` + `accountOptions` / `accountValue` / `onAccountChange`; `coin` + `coins` (тикеры Coin stack, по умолчанию `[coin]`) + `coinOptions` / `coinValue` / `onCoinChange`; `onAdd`, `addLabel` (по умолчанию «Подключить»).
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — не прогонялся: перевод в beta 21.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.
-- `variables-check.plugin.js` — не прогонялся (ширина 375 и высота 56 корня — числом, образец).
+- `variables-check.plugin.js` — не прогонялся (ширина 375 корня — числом, образец; высота — `size/top-bar/height`).
 - `audit-parity.plugin.js` — не прогонялся: перевод в beta 21.11 по репо.
 - `npm run parity` — токены набора есть в репо или ждут Publish (`docs/parity-baseline.json`); сверка props с кодом продукта — по манифесту кода, когда он будет; код в репо проверяет `npm run test:code`.
 - Не проверено: стенд (Light / Dark × бренды × платформы, длинный текст, 6 языков, 200 %, RTL); код есть (React / Vue / CSS, демо майнинга App и мобильный веб), манифеста кода нет — parity props пропущена.
 
 ## 15. Migration
-- Мобильный веб пула: шапка с логотипом, аккаунтом ▾, балансом ▾ и бургером (52 в проде) → Top bar Mobile web · Root (56).
+- Мобильный веб пула: шапка с логотипом, аккаунтом ▾, балансом ▾ и бургером (52 в проде) → Top bar Mobile web · Root (`size/top-bar/height`: 52 на Mobile web, как прод; в коде — под `emcd-fit` до major, NM-22).
 - DS App шапка (`navigation bar`, ≈44 в проде: аккаунт ▾, монета ▾, настройки) → Top bar App · Root; «назад» + заголовок на вложенных экранах (и `Page header` Compact вместо него) → Top bar Level=Inner.
 
 Осталось доделать (после пакета правок beta 2026-11-13):

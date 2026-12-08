@@ -1889,7 +1889,8 @@ function TopBar({ platform = 'mobile-web', level = 'root', title, onBack, backLa
 const SUMMARY = [{ tone: 'danger', label: 'Отключённые' }, { tone: 'warning', label: 'Нестабильные' }, { tone: 'neutral', label: 'Активные' }];
 /** Status summary (draft) — сводка воркеров: 3 × Stat card Align=Center (Отключённые → Нестабильные → Активные) со стрелкой-ссылкой. layout: column (Web, колонка у графика) | row (Compact, ряд + «Все воркеры»).
  *  offline / unstable / active — числа (или items: [{ tone, label, value }]); onItem(item) — переход в «Воркеры» с фильтром; showAllLink + onAllLink — ссылка «Все воркеры» (row и column; column — с 07.12, E-198, как в Figma).
- *  skeleton — загрузка: плитки Stat card Skeleton, тон neutral (до данных неизвестен), та же высота; «Все воркеры» остаётся. */
+ *  skeleton — загрузка: плитки Stat card Skeleton, тон neutral (до данных неизвестен), та же высота; «Все воркеры» остаётся.
+ *  Высота column — по содержимому (плитки HUG, Figma 08.12, E-410): под `emcd-fit` до major (NM-23), без него плитки делят высоту колонки. */
 function StatusSummary({ layout = 'column', offline, unstable, active, items, onItem, showAllLink = true, allLinkLabel = 'Все воркеры', onAllLink, skeleton = false, className, ...rest }) {
   const list = items ?? SUMMARY.map((d, i) => ({ ...d, value: [offline, unstable, active][i] }));
   return h('div', { className: cx('emcd-status-summary', layout === 'row' && 'emcd-status-summary--row', className), 'aria-busy': skeleton || undefined, ...rest },

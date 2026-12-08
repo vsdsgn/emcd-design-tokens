@@ -195,8 +195,13 @@ for (const [v, files] of used) if (deprecatedCss.has(v)) report.deprecated.push(
 // отчёт для перевода шкалы одним пакетом (E-418); локальные 1–2 внутри компонента — не слои страницы, не считаются.
 for (const d of ls('claude-ds/components')) {
   const f = `claude-ds/components/${d}/style.css`; if (!ex(f)) continue;
-  const raw = [...rd(f).matchAll(/z-index:\s*(\d+)/g)].map((m) => +m[1]).filter((n) => n >= 10);
-  if (raw.length) report.layers.push(`${d}: z-index ${[...new Set(raw)].join(', ')}`);
+  const css = rd(f);
+  const raw = [...css.matchAll(/z-index:\s*(\d+)/g)].map((m) => +m[1]).filter((n) => n >= 10);
+  if (!raw.length) continue;
+  // NM-24 (08.12): число допустимо до major, только если рядом есть путь на токен — `:where(.emcd-fit) … { z-index: var(--layer-*) }`. См. docs/LESSONS.md#l-111
+  const optIn = /:where\(\.emcd-fit\)[^{]*\{[^}]*z-index:\s*var\(--layer-[a-z]+/.test(css);
+  if (!optIn) err('LAYERS', `${d}: z-index ${[...new Set(raw)].join(', ')} числом без перехода на layer/* под emcd-fit (NM-24, E-418)`);
+  report.layers.push(`${d}: z-index ${[...new Set(raw)].join(', ')}${optIn ? ' → layer/* под emcd-fit' : ''}`);
 }
 
 // ── 6. SETS: манифест ↔ контракты ↔ md

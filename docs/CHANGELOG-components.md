@@ -2,6 +2,12 @@
 
 Формат: дата · что · где. Пишется после каждой группы правок.
 
+## 2026-12-08 — код после Figma итерации 2 GOAL-6 (L-092): Top bar, Status summary, слои layer/*
+- **Top bar (CSS, NM-22, E-445):** под `:where(.emcd-fit)` — `min-height: var(--size-top-bar-height)` (Mobile web 52 · iOS / Android 64 · Web 48 по `data-platform`) и поля `space/4`, как Figma 08.12; без класса — прежние 56 и `space/8`.
+- **Status summary (CSS, NM-23, E-410):** под `emcd-fit` Column — плитки и `tiles` по содержимому (`flex: none`), «Все воркеры» сразу под плитками; рядом тянется Chart card. Row не меняется. Контракт: строка про «Все воркеры» только в Row исправлена (E-198 — оба).
+- **Слои (CSS, NM-24, E-418):** под `emcd-fit` z-index на `--layer-*`: Action bar / Tab bar / Tab bar · deprecated — sticky, меню Select / Select compact / Breadcrumbs и панель Date range field — dropdown, Sheet — modal, Toast — toast, Tooltip — tooltip. `chain-check` LAYERS: число без такого перехода — ошибка.
+- React / Vue API без изменений (только JSDoc / комментарии); очередь — `docs/migration/next-major.md` NM-22…NM-24.
+
 ## 2026-12-06 — находки адаптации: Button FILL, Promo card без медиа, Date range field Label position, Page header Tabs only, Fleet summary Stack, Account widget 4 действия
 - **Figma · Button** (`218:16966`, 112 вар.): `label` HUG (WIDTH_AND_HEIGHT) + `maxWidth` 288, ENDING / 1 строка — в кнопке на всю ширину иконка и подпись парой по центру (legacy `baseButton`); умолчания свойств не менялись. Код — без изменений (уже `justify-content: center`).
 - **Figma · Promo card** (`1662:1174`): `text` FILL, `title` без `maxWidth`; новый слой `media reserve` в `body` (видимость = Show media; S 26 · M 25 · L 125, Center 0.01) — без медиа текст на всю ширину. Код — уже так (`--text-w` только с `--media`).
@@ -62,6 +68,7 @@
 - NM-05 **Размер по умолчанию `m`:** Chip, Status, Progress, Segmented, Promo card, Avatar, Avatar group, List item, Empty state.
 - NM-06 **Slider:** `labels=true`. NM-07 **Button:** `xl` удалён → `l`, виджеты — L 48.
 - NM-08 **Всё умещается** без `emcd-fit`: подписи 1 строка «…», описания line-clamp, Key-value row название 1, пресеты Date range panel 1, Table summary bar без переноса (зазор 12, подпись ≤ 96), Chart card итог без предела 200.
+- NM-22 **Top bar:** высота `size/top-bar/height` и поля `space/4` без `emcd-fit`. NM-23 **Status summary Column:** плитки по содержимому. NM-24 **Слои:** z-index на `layer/*`.
 
 ## 2026-12-03 — код после волны 8: Avatar, Modal, Table summary bar, проверка умолчаний
 - **Avatar (код):** до 2 инициалов — `initials` или первые буквы имени и фамилии; `2xs` / `xs` — 1; CSS — `max-width` круг − 2 × `space/4`, «…» внутри круга. Превью — «ST», «АС».

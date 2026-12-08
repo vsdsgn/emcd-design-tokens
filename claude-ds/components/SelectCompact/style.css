@@ -23,3 +23,5 @@
 .emcd-select-compact__trigger:disabled .emcd-select-compact__leading { opacity: 0.4; filter: grayscale(1); }
 .emcd-select-compact__menu { position: absolute; z-index: 40; top: calc(100% + var(--space-4, 4px)); inset-inline-end: 0; min-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .emcd-select-compact__trigger::before, .emcd-select-compact__chevron { transition: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/dropdown` (1000) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-select-compact__menu { z-index: var(--layer-dropdown, 1000); }

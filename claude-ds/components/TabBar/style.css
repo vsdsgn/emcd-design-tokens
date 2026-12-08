@@ -31,3 +31,5 @@
 .emcd-tab-bar__home-indicator { display: block; width: 134px; height: 5px; margin: 0 auto; border-radius: 100px; background: var(--text-primary); }
 .emcd-tab-bar--indicator::after { content: ""; display: block; height: 29px; } /* 56 + 5 + 29 = 90, как Figma (полоса сразу под рядом) */
 @media (prefers-reduced-motion: reduce) { .emcd-tab-bar__item::before { transition: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/sticky` (100) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-tab-bar { z-index: var(--layer-sticky, 100); }

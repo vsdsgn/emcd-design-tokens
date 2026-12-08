@@ -15,3 +15,5 @@
 .emcd-breadcrumbs__item--current { font-family: var(--font-sans); font-weight: var(--font-weight-medium, 500); line-height: var(--type-label-md-line-height, 20px); color: var(--text-primary); cursor: default; }
 .emcd-breadcrumbs__menu { position: absolute; z-index: 40; top: calc(100% + var(--space-4, 4px)); left: 0; }
 @media (prefers-reduced-motion: reduce) { .emcd-breadcrumbs__item { transition: none; } }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/dropdown` (1000) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-breadcrumbs__menu { z-index: var(--layer-dropdown, 1000); }

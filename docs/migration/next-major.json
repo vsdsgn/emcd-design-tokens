@@ -64,6 +64,15 @@
       "api": [] },
     { "id": "NM-21", "title": "Date range field: размер Input по умолчанию l 56 = Figma / legacy DateRange.Field (E-138, 07.12); сейчас без size — m 48",
       "contract": [],
+      "api": [] },
+    { "id": "NM-22", "title": "Top bar: высота size/top-bar/height (Web 48 · Mobile web 52 · iOS / Android 64) и поля space/4 = Figma 08.12 (E-445); сейчас под .emcd-fit, без него — 56 и space/8",
+      "contract": [],
+      "api": [] },
+    { "id": "NM-23", "title": "Status summary Column: плитки по содержимому (HUG), рядом тянется Chart card = Figma 08.12 (E-410); сейчас под .emcd-fit, без него плитки делят высоту колонки",
+      "contract": [],
+      "api": [] },
+    { "id": "NM-24", "title": "Слои страницы на токенах layer/* (sticky 100 · dropdown 1000 · modal 1200 · toast 1300 · tooltip 1400) вместо чисел 10–60 (E-418); сейчас под .emcd-fit",
+      "contract": [],
       "api": [] }
   ]
 }

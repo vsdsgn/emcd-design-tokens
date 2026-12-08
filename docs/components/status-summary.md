@@ -92,7 +92,8 @@
 
 - Vue: `<DsStatusSummary>`; Flutter: `DsStatusSummary`.
 - Props: `layout`: column | row; `showAllLink`: boolean = true.
-- `offline` / `unstable` / `active` — числа или `items: [{ tone, label, value }]`; `skeleton` — загрузка; `allLinkLabel` — по умолчанию «Все воркеры»; «Все воркеры» рисуется только при `layout="row"`.
+- `offline` / `unstable` / `active` — числа или `items: [{ tone, label, value }]`; `skeleton` — загрузка; `showAllLink` (по умолчанию `true`, Row и Column — E-198) + `allLinkLabel` (по умолчанию «Все воркеры») + `onAllLink`.
+- Column — плитки по содержимому (HUG), рядом тянется Chart card: под классом `emcd-fit` до следующего major (NM-23, 08.12); без него плитки делят высоту колонки.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — не прогонялся: перевод в beta 20.11 по репо (код, README, `docs/patterns.md`); плагины — вместе с правкой описания набора в Figma.

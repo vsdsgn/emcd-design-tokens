@@ -1,4 +1,4 @@
-<!-- Status summary (draft) — сводка воркеров: 3 × Stat card Align=Center (Отключённые → Нестабильные → Активные) со стрелкой (событие item(item)). layout: column (Web) | row; «Все воркеры» (событие all) — в обоих (07.12, E-198). Контракт: docs/components/status-summary.md -->
+<!-- Status summary (draft) — сводка воркеров: 3 × Stat card Align=Center (Отключённые → Нестабильные → Активные) со стрелкой (событие item(item)). layout: column (Web; плитки по содержимому под emcd-fit до major, NM-23) | row; «Все воркеры» (событие all) — в обоих (07.12, E-198). Контракт: docs/components/status-summary.md -->
 <script setup>
 import { computed } from 'vue';
 import DsStatCard from './DsStatCard.vue';

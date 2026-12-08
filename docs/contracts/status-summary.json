@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-summary",
  "name": "Status summary",
- "version": "bf8cbe9cfd5d",
+ "version": "bc846f03a4ee",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -274,7 +274,8 @@
   "propsSource": "figma-naming-rules",
   "states": null,
   "notes": [
-   "`offline` / `unstable` / `active` — числа или `items: [{ tone, label, value }]`; `skeleton` — загрузка; `allLinkLabel` — по умолчанию «Все воркеры»; «Все воркеры» рисуется только при `layout=\"row\"`."
+   "`offline` / `unstable` / `active` — числа или `items: [{ tone, label, value }]`; `skeleton` — загрузка; `showAllLink` (по умолчанию `true`, Row и Column — E-198) + `allLinkLabel` (по умолчанию «Все воркеры») + `onAllLink`.",
+   "Column — плитки по содержимому (HUG), рядом тянется Chart card: под классом `emcd-fit` до следующего major (NM-23, 08.12); без него плитки делят высоту колонки."
   ]
  },
  "implementations": {

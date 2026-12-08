@@ -8,3 +8,5 @@
 .emcd-action-bar__slot { position: relative; display: flex; }
 .emcd-action-bar__slot > .emcd-btn { flex: 1 1 auto; min-width: 0; max-width: none; }
 .emcd-action-bar__badge { position: absolute; z-index: 2; top: calc(var(--size-badge-height-sm, 20px) / -2); inset-inline-end: -4px; pointer-events: none; }
+/* 08.12 (E-418, NM-24): слой страницы — токен `layer/sticky` (100) вместо числа; сейчас под `emcd-fit`, в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-action-bar { z-index: var(--layer-sticky, 100); }

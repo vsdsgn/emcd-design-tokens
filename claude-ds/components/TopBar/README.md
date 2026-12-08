@@ -2,7 +2,7 @@
 
 🟡 Beta (21.11) — можно брать в макеты и код. Верхняя панель экранов Compact (App и мобильный веб): Root — аккаунт и контекст раздела над Tabs M, Inner — «Назад» и заголовок по центру. Контракт — `docs/components/top-bar.md`.
 
-**Оси (как в Figma «Top bar»):** Platform Mobile web · App (19.11) × Level Root · Inner (20.11); Logo, Account, Balance, Cents, Show balance, Title, Show action. Подложка `surface/level-0`, высота 56, поля 8 / 16.
+**Оси (как в Figma «Top bar»):** Platform Mobile web · App (19.11) × Level Root · Inner (20.11); Logo, Account, Balance, Cents, Show balance, Title, Show action. Подложка `surface/level-0`, высота 56, поля 8 / 16; под `emcd-fit` (NM-22, до major) — `size/top-bar/height` (Mobile web 52 · iOS / Android 64 · Web 48) и поля 4 / 16, как Figma 08.12.
 - **Mobile web** (`platform="mobile-web"`, по умолчанию) — логотип, аккаунт и баланс (label-lg + шеврон 16, копейки `text-tertiary`), «Меню» — Icon button Ghost M; зазор 12.
 - **App** (`platform="app"`) — в начале Select compact аккаунта (без leading), в конце Select compact монеты (leading — Coin stack) + Icon button Tertiary M «+» («Подключить»); без логотипа, баланса и меню; зазор 8.
 - **Level Inner** (`level="inner"`, обе платформы) — Icon button Ghost M «Назад» (`chevron-left`, `onBack`, `backLabel`) · заголовок по центру (`title`, label-lg Medium, одна строка, `h1`) · место 40 под одно действие (`action`, Icon button Ghost M) — держит заголовок по центру; зазор 8.
