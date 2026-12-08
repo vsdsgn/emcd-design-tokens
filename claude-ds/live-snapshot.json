@@ -1,8 +1,8 @@
 {
   "$comment": "Снимок опубликованного Claude DS (Artifact list scope files, только чтение). Источник для scripts/chain-check.mjs: какие карточки компонентов есть в артефакте (в том числе базовые, которых нет в claude-ds/components) и совпадает ли бандл с репо. Переснимать после каждого «обнови Claude DS» (docs/claude-ds.md, шаг 5). sha256 — первые 32 символа.",
   "snapshot": "2026-12-08",
-  "version": "1796710493-e4ac",
-  "bundleJs": "eae631d3282b199f8c5f1aac11829f51",
-  "indexDts": "240d748c9c57d1ffd592cb604df9ddb8",
+  "version": "1796712814-bee7",
+  "bundleJs": "112f3602096f6c01a1adca38a9da13ad",
+  "indexDts": "0e7104c46fd18188fde3653a753c2fff",
   "components": ["Accordion", "AccountWidget", "ActionBar", "Address", "Amount", "AuthorizationWidget", "Avatar", "AvatarGroup", "Badge", "Breadcrumbs", "BulkActionBar", "Button", "Calendar", "Card", "ChartAxis", "ChartCard", "ChartCrosshair", "ChartGauge", "ChartMetric", "ChartPlot", "ChartTooltip", "Checkbox", "Chip", "CodeInput", "Coin", "CoinStack", "Counter", "Cover", "CurrencyItem", "Cursor", "DateRangeField", "DateRangePanel", "Divider", "DropdownPanel", "EmptyState", "FileUpload", "FleetSummary", "FloatingButton", "Icon", "IconButton", "Input", "InputAmount", "KeyValueRow", "LegendItem", "LegendSwatch", "ListItem", "Menu", "Modal", "Multiselect", "NavItem", "Notification", "PageHeader", "PageIndicator", "Pagination", "PasswordField", "PeriodGrid", "ProfileBlock", "Progress", "PromoCard", "PromoCarousel", "Radio", "RadioCard", "Scrollbar", "Search", "SectionHeader", "Segmented", "Select", "SelectCompact", "SelectionGroup", "Sheet", "Sidebar", "Skeleton", "Slider", "Sparkline", "Spinner", "StackedBarWidget", "StatCard", "StatStrip", "Status", "StatusBar", "StatusScreen", "StatusSummary", "Step", "StepProgress", "StepperVertical", "Suggest", "TabBar", "TabBarDeprecated", "TabBarItem", "Table", "TableCell", "TableHeaderCell", "TableRow", "TableSummaryBar", "Tabs", "TextBlock", "Textarea", "Toast", "Toggle", "Tooltip", "TooltipTour", "TopBar", "Transaction"]
 }
