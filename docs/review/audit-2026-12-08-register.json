@@ -5,15 +5,15 @@
  "claude_ds_version": 153,
  "audit_checked_sha": "5424e59485db252a19fbc671958b5889added1b1",
  "records_total": 181,
- "note": "Публичный реестр разбора аудита 08.12 (GOAL-7 Q1). Формулировки свои; внутренние идентификаторы макетов и исходники production не приводятся. Проверка: npm run audit-register. Обновлено 08.12 после итераций 1–2: закрытые записи переведены в already-fixed с основанием (тест или коммит).",
+ "note": "Публичный реестр разбора аудита 08.12 (GOAL-7 Q1). Формулировки свои; внутренние идентификаторы макетов и исходники production не приводятся. Проверка: npm run audit-register. Обновлено 08.12 после итераций 1–2: закрытые записи переведены в already-fixed с основанием (тест или коммит). Визуальная перепроверка 08.12 (ит. 2): записи VISUAL сверены со снимками главных компонентов и образцов — отчёт docs/review/visual-recheck-2026-12-08.md.",
  "summary": {
   "by_disposition": {
-   "risk": 106,
+   "risk": 77,
+   "confirmed": 32,
    "already-fixed": 26,
-   "duplicate": 20,
+   "duplicate": 19,
    "design-decision": 19,
-   "confirmed": 8,
-   "not-reproduced": 1,
+   "not-reproduced": 7,
    "blocked": 1
   },
   "by_class": {
@@ -34,8 +34,8 @@
    "—": 1
   },
   "by_status": {
-   "open": 142,
-   "closed": 39
+   "open": 136,
+   "closed": 45
   },
   "by_owner": {
    "figma": 72,
@@ -84,6 +84,158 @@
    "where": "Foundations: status/*/solid, data/1…8 (docs/a11y-report.md)",
    "test": "Каждый статус несёт подпись или разный значок; проверка компонентов, где статус — только заливка",
    "owner": "figma"
+  },
+  {
+   "error_id": "E-581",
+   "audit_ids": [
+    "A-126"
+   ],
+   "where": "Components · Date range panel Months=2",
+   "test": "Во втором месяце сетка следующего месяца; снимок 4 вариантов",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-582",
+   "audit_ids": [
+    "A-001"
+   ],
+   "where": "Components · образец §3.7 (Web и Compact)",
+   "test": "Адрес целиком и сеть видны до кнопки; комиссия сверх суммы; снимок Web и Compact",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-583",
+   "audit_ids": [
+    "A-003",
+    "A-004"
+   ],
+   "where": "Components · образец §3.5 (Web и Compact)",
+   "test": "У статуса строки подпись или доступное имя; показатель 1ч в деталях строки Compact; снимок",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-584",
+   "audit_ids": [
+    "A-005"
+   ],
+   "where": "Components · образец §3.13 Compact",
+   "test": "На Compact видно «Шаг N из M»; снимок",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-585",
+   "audit_ids": [
+    "A-012"
+   ],
+   "where": "Components · образец §7.14 (Web и Compact)",
+   "test": "Три разных адреса с подписями; поле на Compact отличимо от фона; снимок",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-586",
+   "audit_ids": [
+    "A-022"
+   ],
+   "where": "Components · образец §3.3 (Web и Compact)",
+   "test": "У каждой оси подпись единицы; снимок Web и Compact",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-587",
+   "audit_ids": [
+    "A-025"
+   ],
+   "where": "Components · образец §7.15 (Web и Compact)",
+   "test": "Один состав действий автовыгрузки на Web и Compact; снимок",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-588",
+   "audit_ids": [
+    "A-031"
+   ],
+   "where": "Components · образец §3.1",
+   "test": "Части счёта = итог; снимок",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-589",
+   "audit_ids": [
+    "A-032",
+    "A-033"
+   ],
+   "where": "Components · Fleet summary и образец §7.3",
+   "test": "Всего = сумма групп; выключенные вне «активных» или заголовок изменён; снимок",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-590",
+   "audit_ids": [
+    "A-037"
+   ],
+   "where": "Components · образец §3.9",
+   "test": "«Москва, GMT+03:00»; чтение текста и снимок",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-591",
+   "audit_ids": [
+    "A-046"
+   ],
+   "where": "Components · образец §7.5",
+   "test": "Итоги согласованы со списком, TH/s, Badge целиком; снимок Web и Compact",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-593",
+   "audit_ids": [
+    "A-027"
+   ],
+   "where": "Components · образец §3.12",
+   "test": "Три подписанных случая: нет объектов, нет результатов, ошибка загрузки; снимок",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-596",
+   "audit_ids": [
+    "A-167"
+   ],
+   "where": "Components · Chart metric (тексты вариантов)",
+   "test": "Значение или подпись варианта объясняют тон; снимок набора",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-597",
+   "audit_ids": [
+    "A-058",
+    "A-059"
+   ],
+   "where": "docs/components/checkbox.md, docs/components/notification.md и наборы",
+   "test": "Согласие не усекается; сумма и статус уведомления в неусекаемой части; стенд длинного текста",
+   "owner": "rules"
+  },
+  {
+   "error_id": "E-598",
+   "audit_ids": [
+    "A-107",
+    "A-108"
+   ],
+   "where": "рабочий файл миграции (пересобранные экраны) и правило единиц хешрейта",
+   "test": "Ось реджектов в %; показатель и ось в одной шкале; правило форматирования единиц с тестом пересчёта",
+   "owner": "figma"
+  },
+  {
+   "error_id": "E-599",
+   "audit_ids": [
+    "A-092",
+    "A-100",
+    "A-103",
+    "A-104",
+    "A-105"
+   ],
+   "where": "рабочий файл миграции (пересобранные экраны)",
+   "test": "После Accept updates: сумма × курс = эквивалент, один набор данных Web и Compact, итог и единица подсчёта подписаны, символ монеты виден; снимки",
+   "owner": "figma"
   }
  ],
  "records": [
@@ -92,12 +244,12 @@
    "priority": "P0",
    "evidence_type": "RISK",
    "finding": "Вывод на внешний кошелёк: в образце формы не виден адрес назначения",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-582",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473); правило порядка «что → куда → сколько → комиссия и итог» есть в patterns §3.7",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — в образце §3.7 на Web и Compact нет адреса назначения и сети; комиссия в USDT при выводе BTC, итог = сумма − комиссия",
    "acceptance": "На шаге подтверждения видны полный адрес, сеть и итог; проверить на образце §3.7 Web и Compact",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -122,12 +274,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Compact-таблица воркеров теряет среднее за 1 час",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-583",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — на Compact в строке «24 ч» и реджекты, показателя за 1 час нет, деталей строки в образце нет; в шапке образца записано как отклонение",
    "acceptance": "Показатель есть в строке или в деталях строки Compact",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -137,12 +289,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Статусы в таблице различаются только цветной точкой",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-583",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473); Status в коде — точка + подпись (showLabel по умолчанию On)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — в строках таблицы и списка статус только цветной точкой, подписи нет (подписи есть лишь у вкладок и чипов фильтра)",
    "acceptance": "В образце у точки есть подпись или доступное имя; проверка 1.4.1",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -152,12 +304,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "KYC: сегменты прогресса без номера шага",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-584",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473); у Step progress есть подпись «Шаг N из M» по контракту",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на Compact — три сегмента без «Шаг N из M»; на Web номера шагов 1–2–3 видны",
    "acceptance": "В образце KYC видно «Шаг N из M» или оно есть в доступном имени",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -257,12 +409,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "В примере подключения к пулу три одинаковых адреса",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-585",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — три одинаковых адреса на Web и Compact; на Compact поля адреса сливаются с фоном",
    "acceptance": "Три разных осмысленных адреса, подписаны основной и резервные",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -407,12 +559,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "График с разными единицами без читаемых подписей оси Y",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-586",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — серии TH/s и % без подписей оси Y на Web и Compact",
    "acceptance": "У каждой оси подпись единицы; образец §3.4 проверен на Web и Compact",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -452,12 +604,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Экспорт по расписанию ведёт себя по-разному на платформах",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-587",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — Web: «Сохранить расписание» + «Выгрузить в CSV», Compact: одна «Сформировать и сохранить расписание»",
    "acceptance": "Один контракт: настройка, правка, подтверждение, отмена",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -482,12 +634,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Пустое состояние первого входа и пустой поиск смешаны",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "E-433",
+   "linked_error_id": "E-593, E-433",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473); контракт Empty state различает размеры и случаи (E-433)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — первый вход и пустой фильтр на одном экране без подписей случаев, случая ошибки загрузки нет",
    "acceptance": "Три случая в образце: нет объектов, нет результатов, ошибка загрузки",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -517,7 +669,7 @@
    "linked_error_id": "E-495",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "docs/components/table-row.md: «высота строки 48 / 64 не растёт; текст усекается» — против patterns «числа и суммы не усекаются»",
+   "evidence": "docs/components/table-row.md: «высота строки 48 / 64 не растёт; текст усекается» — против patterns «числа и суммы не усекаются» Перепроверка ит. 2: в наборе Table row знак, значение и единица суммы — HUG без усечения, остальные тексты одна строка «…»; контракт не менялся",
    "acceptance": "Правило и тест: числовая ячейка не усекается (строка растёт или колонка шире); стенд 200 %",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -532,7 +684,7 @@
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "docs/components/empty-state.md: заголовок до 2 строк, текст до 3, дальше «…»",
+   "evidence": "docs/components/empty-state.md: заголовок до 2 строк, текст до 3, дальше «…». Перепроверка ит. 2: в наборе заголовок 2 строки, текст 3 строки с «…» — как в контракте; при 200 % не проверялось",
    "acceptance": "При 200 % смысл и действие сохраняются; полный текст доступен",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -542,12 +694,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "В образце виджета баланса не сходятся фиат-эквиваленты",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-588",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — части основного счёта дают 9 000.94 при итоге 9 854.12 (Web и Compact одинаково)",
    "acceptance": "Один набор тестовых сумм и курс; пометка, что данные образца",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -557,12 +709,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Fleet summary: итог не включает часть устройств",
-   "disposition": "duplicate",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "E-190, E-229",
+   "linked_error_id": "E-589, E-190, E-229",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "E-190 закрыта 07.12, E-229 открыта (свойства Show metric); числа образца не перепроверены",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — всего 32 561 при 20 561 + 10 000; статусы активных сходятся (20 561). E-190 закрыта 07.12, E-229 открыта",
    "acceptance": "Сумма статусов = итог на образце §7.3",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -572,12 +724,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "В «активных» учтены выключенные устройства",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-589",
    "duplicate_of": "",
    "owner": "product decision",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473); определение статусов — продуктовое",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — «Выкл 61» входит в «Статусы активных устройств»; определение статусов — продуктовое",
    "acceptance": "Взаимоисключающие статусы и знаменатель метрик записаны в паттерне",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -632,12 +784,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "В образце настроек Москва указана как GMT+4",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-590",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473) (поиск текста в образце не дал строк)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — «Москва, GMT+04:00» на Web и Compact",
    "acceptance": "Пример согласован с зоной (Москва — GMT+3)",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -682,7 +834,7 @@
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): частично — в калькуляторах на экране только прогноз («≈», «Прогноз доходности»), факта рядом нет; итог подписан «Доход» цветом успеха без слова «прогноз»; в Stat strip «Прогноз на сегодня» отличается от факта только подписью. Нужен выбор вида прогноза",
    "acceptance": "Прогноз отличается от факта подписью и видом, не только цветом",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -752,14 +904,14 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Калькулятор: выручка названа прибылью",
-   "disposition": "risk",
+   "disposition": "not-reproduced",
    "class": "UX",
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473) (в заголовке образца — «Калькулятор дохода»)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): не воспроизведено — заголовки «Калькулятор дохода» / «Калькулятор доходности», итог подписан «Доход» на Web и Compact; слова «прибыль» нет",
    "acceptance": "Термин соответствует формуле; без расходов — «доход»",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -767,12 +919,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Рефералы: итог 0 при непустом списке, усечённый Badge, TH вместо TH/s",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-591",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено целиком — «Всего рефералов 0» при 6 строках, Badge «10% с их майни…», «3.26 TH» без «/s»",
    "acceptance": "Согласованные данные образца, единицы TH/s, Badge читается",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -782,14 +934,14 @@
    "priority": "P2",
    "evidence_type": "VISUAL",
    "finding": "Настройки: разное число секций на платформах (3 и 4)",
-   "disposition": "risk",
+   "disposition": "not-reproduced",
    "class": "UX",
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): не воспроизведено — в §7.6 на Web и Compact по 4 пункта меню (2 раздела + 2 документа), в §3.9 по 3 секции на обеих платформах; вопрос «документы как разделы» — в OPEN-QUESTIONS",
    "acceptance": "Обязательные и необязательные секции записаны; платформы согласованы",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -862,7 +1014,7 @@
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "Декоративный слой Expressive; статус несёт подпись и точка",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): не найдено — в Foundations нет стиля эффекта свечения статуса, образца на L0–L3 Light нет; не проверено",
    "acceptance": "Свечение не единственный сигнал; проверка на L0–L3 Light",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -922,7 +1074,7 @@
    "linked_error_id": "E-498",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "Чтение Figma 08.12: набор Status — «Активен» ×10 во всех тонах; манифест: Label по умолчанию «Активен». Итерация 2 (08.12): образец Status в Claude DS — подписи по тону (tests/code/q2.mjs «E-498»); набор Figma не менялся (писатель Figma)",
+   "evidence": "Чтение Figma 08.12: набор Status — «Активен» ×10 во всех тонах; манифест: Label по умолчанию «Активен». Итерация 2 (08.12): образец Status в Claude DS — подписи по тону (tests/code/q2.mjs «E-498»); набор Figma не менялся (писатель Figma). Перепроверка ит. 2 (снимок набора): «Активен» ×10 — без изменений",
    "acceptance": "Подписи вариантов по тону (Активен / Ожидает / Ошибка / …); повторное чтение набора",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -947,12 +1099,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Checkbox: риск усечения юридического текста",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-597",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "Не проверено на наборе; правило усечения описаний общее",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено чтением набора и контракта — подпись одна строка с «…» (предел 480), описание 2 строки; исключения для согласий нет",
    "acceptance": "Обязательное согласие не усекается; ссылка на полный текст",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -962,12 +1114,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Notification: риск усечения финансовых данных",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-597",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "Не проверено на наборе",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено чтением набора и контракта — описание 2 строки с «…», в образце в нём сумма и адрес; в образце стенда текст умещается",
    "acceptance": "Сумма и статус в уведомлении не усекаются; полная запись по нажатию",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -982,7 +1134,7 @@
    "linked_error_id": "E-498",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "Чтение Figma 08.12: набор Toast — «Вывод создан» ×15; E-373 (умолчание Danger с текстом успеха) закрыта, тексты вариантов остались. Итерация 2 (08.12): образец Toast в Claude DS — Danger без текста успеха (tests/code/q2.mjs «E-498»); набор Figma не менялся (писатель Figma)",
+   "evidence": "Чтение Figma 08.12: набор Toast — «Вывод создан» ×15; E-373 (умолчание Danger с текстом успеха) закрыта, тексты вариантов остались. Итерация 2 (08.12): образец Toast в Claude DS — Danger без текста успеха (tests/code/q2.mjs «E-498»); набор Figma не менялся (писатель Figma). Перепроверка ит. 2 (снимок набора): «Вывод создан» ×15 — без изменений",
    "acceptance": "Текст варианта по тону (успех / ожидание / отказ / предупреждение); повторное чтение набора",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1147,7 +1299,7 @@
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "UX-рекомендация аудита, не дефект; разбор в Q3",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): снимок Expressive nav 24 px на тёмном: в слое Active силуэты «дом», «профиль», «ссылка» читаются хуже, чем в Default; на 16 / 20 набор не применяется (только навигация с подписью) — правило размера не записано",
    "acceptance": "Проверка 16 / 20 px без эффектов",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1162,7 +1314,7 @@
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "UX-рекомендация аудита, не дефект; разбор в Q3",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): снимок Symbols на 16–20 px: золотые диски DOGE / LKY / JKC / DINGO почти неразличимы; нужно правило «рядом тикер»",
    "acceptance": "Рядом тикер, если монета — единственный признак",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1187,14 +1339,14 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Info и Warning различаются в основном цветом",
-   "disposition": "risk",
+   "disposition": "not-reproduced",
    "class": "UX",
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "В коде Toast: info — «i», warning — «!» в круге; в Suggest — info и треугольник; набор Icons не перепроверен",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): не воспроизведено — Info круг с «i», Warning треугольник (Snack) или ромб (Card) с «!»: силуэты разные; в Icons — info и alert-triangle. Замечание: у Toast Warning два силуэта (ромб и треугольник) в одном наборе",
    "acceptance": "Разный силуэт у Info и Warning во всех компонентах; проверка в оттенках серого",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1412,14 +1564,14 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Мобильное подключение: кнопки пересекаются с селектором",
-   "disposition": "risk",
+   "disposition": "not-reproduced",
    "class": "UX",
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): не воспроизведено — в образце §7.14 Compact и на пересобранном экране мобильного веба кнопки с селектором не пересекаются (другие находки образца — E-585)",
    "acceptance": "Нет наложения на 320–375; layout-audit",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1444,10 +1596,10 @@
    "finding": "Promo в сайдбаре: текст заходит под иллюстрацию",
    "disposition": "duplicate",
    "class": "уже исправлено",
-   "linked_error_id": "E-471, E-473",
+   "linked_error_id": "E-471, E-473, E-599",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "E-471 исправлена в Components 08.12; экраны-потребители ждут Accept updates (E-473)",
+   "evidence": "E-471 исправлена в Components 08.12; перепроверка ит. 2: в Components нет экземпляра Size=S с включённой картинкой — на свежем экземпляре не подтверждено; в рабочем файле заголовок по-прежнему под «14%» (E-599), ждёт Accept updates (E-473)",
    "acceptance": "После Accept updates — снимок экрана потребителя",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1457,12 +1609,12 @@
    "priority": "P2",
    "evidence_type": "VISUAL",
    "finding": "Селектор монеты: пропадает символ монеты",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-599",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на пересобранном экране рабочего файла — селектор «KAS + 1» без символа монеты; в образце §7.14 в Components символ и название видны. Рабочие файлы отстают до Accept updates.",
    "acceptance": "Иконка и тикер всегда видны",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1472,14 +1624,14 @@
    "priority": "P2",
    "evidence_type": "VISUAL",
    "finding": "Легенда графика рвётся при переносе",
-   "disposition": "risk",
+   "disposition": "not-reproduced",
    "class": "UX",
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): не воспроизведено — легенда в §3.3 Compact и на пересобранных экранах в одну строку, пункты целые; перенос на узкой ширине не проверялся (образца нет)",
    "acceptance": "Перенос целыми пунктами (маркер + подпись + значение)",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -1507,7 +1659,7 @@
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473); контракт Transaction: «+» успехом, «−» не красным",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): не найдено — среди пересобранных экранов истории операций нет; на стенде Q2 сумма Transaction нейтральная, статус — точка + подпись. Не проверено на экране истории",
    "acceptance": "Цвет суммы по знаку, тип операции — иконкой и подписью",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1577,12 +1729,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Неясно число проблемных площадок / устройств",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-599",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на пересобранном экране рабочего файла — «Устройства 12 000» при статусах на 20 561; единица и выборка не подписаны. Рабочие файлы отстают до Accept updates.",
    "acceptance": "Единица подсчёта и область выборки подписаны",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1622,12 +1774,12 @@
    "priority": "P1",
    "evidence_type": "RISK",
    "finding": "B2B: не виден итог пользователей",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-599",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473); Table summary bar в контракте — итог внизу",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на пересобранном экране рабочего файла — итога пользователей нет (есть «Load more» и «Selected 2»). Рабочие файлы отстают до Accept updates.",
    "acceptance": "На свежем экземпляре итог есть",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1637,12 +1789,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Демо-курс BTC не согласован с суммой",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-599",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на пересобранном экране рабочего файла — курс $102 039.92, а 0.0029123 BTC ≈ $335.56 (по курсу $297.17). Рабочие файлы отстают до Accept updates.",
    "acceptance": "Сумма × курс = эквивалент в образце",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1652,12 +1804,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Фиат-эквиваленты расходятся между платформами",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-599, E-592",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено — одна сумма ≈ $191.23 на Web и ≈ $3 172.51 на мобильном в рабочем файле; источник Web-значения — текст по умолчанию Stat strip в Components. Рабочие файлы отстают до Accept updates.",
    "acceptance": "Один набор данных на Web и Compact",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1682,13 +1834,13 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Ось доли отклонённых подписана $ вместо %",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-598",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "не перепроверено на свежем экземпляре: чтение плагином не достаёт вложенные экраны образца; сверить после Accept updates (E-473)",
-   "acceptance": "Единица оси — %",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на пересобранном экране рабочего файла — правая ось реджектов «$120 … $90». Рабочие файлы отстают до Accept updates.",
+   "acceptance": "Единица оси — %; снимок образца после правки",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
@@ -1697,12 +1849,12 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "TH/s и EH/s без ясного масштабирования",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-598",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "Общего правила форматирования единиц хешрейта в patterns нет",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на двух пересобранных экранах — показатель в TH/s, ось в EH/s; общего правила форматирования единиц хешрейта в patterns нет",
    "acceptance": "Одно правило и функция форматирования; тест пересчёта",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -1967,12 +2119,12 @@
    "priority": "P2",
    "evidence_type": "VISUAL",
    "finding": "Date range panel: в примере дублируются сетки месяца",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-581",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "Не перепроверено на наборе; код months=2 рисует два соседних месяца",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на наборе — у Months=2 второй месяц «Ноябрь 2026» с сеткой октября (4 варианта)",
    "acceptance": "На борде Months=2 — два разных месяца подряд",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -2002,7 +2154,7 @@
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "В контракте Date range panel предела периода нет; на наборе не перепроверено",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): в Components тексты предела — образцы одного свойства: панель «Период — не больше 7 дней», форма выгрузки «за 3 месяца, но в рамках года»; текста «1 месяц» в Components не найдено; рабочие файлы не сверялись",
    "acceptance": "Текст предела — из одного свойства продукта",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -2092,7 +2244,7 @@
    "linked_error_id": "E-495",
    "duplicate_of": "",
    "owner": "rules",
-   "evidence": "docs/components/key-value-row.md: «значение одна строка …, „…“; полный текст — title» — против patterns §6.16 «числа и суммы не усекаются»",
+   "evidence": "docs/components/key-value-row.md: «значение одна строка …, „…“; полный текст — title» — против patterns §6.16 «числа и суммы не усекаются» Перепроверка ит. 2: в наборе Key-value row значение HUG (усекается название), текст «одна строка „…“» у значения задан; контракт не менялся",
    "acceptance": "Числовое значение не усекается: перенос строки значения или раскладка в столбик; стенд 200 % и 280",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -2417,14 +2569,14 @@
    "priority": "P1",
    "evidence_type": "VISUAL",
    "finding": "Selection group: однострочная подпись скрывает условия",
-   "disposition": "risk",
+   "disposition": "not-reproduced",
    "class": "UX",
    "linked_error_id": "",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "Не проверено на наборе",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): не воспроизведено — у вариантов Selection group подпись одна строка, подсказка до 2 строк (28 вариантов, чтение набора и контракта) — условие приёмки выполнено",
    "acceptance": "Описание варианта — до 2–3 строк или раскрытие",
-   "status": "open",
+   "status": "closed",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
   },
   {
@@ -2582,12 +2734,12 @@
    "priority": "P2",
    "evidence_type": "VISUAL",
    "finding": "Chart metric: одинаковые значения в разных тонах без объяснения",
-   "disposition": "risk",
+   "disposition": "confirmed",
    "class": "UX",
-   "linked_error_id": "",
+   "linked_error_id": "E-596",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "На борде тона — это оси варианта (Success / Warning / Danger), пояснения нет",
+   "evidence": "Перепроверка 08.12 (ит. 2, главные компоненты и образцы в Components, снимок): воспроизведено на наборе — «89.94» в четырёх тонах без единицы и пояснения",
    "acceptance": "Подписи примеров объясняют причину тона",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
@@ -2632,7 +2784,7 @@
    "linked_error_id": "E-472, E-473",
    "duplicate_of": "",
    "owner": "figma",
-   "evidence": "E-472 исправлена в Components 08.12; потребители ждут Accept updates (E-473)",
+   "evidence": "E-472 исправлена в Components 08.12; перепроверка ит. 2: в главном подпись баланса HUG без усечения, в образцах «📐 Конструкции» «$123 456.78» целиком; потребители ждут Accept updates (E-473), длинные значения не проверены",
    "acceptance": "После Accept updates — снимок; крайние значения баланса",
    "status": "open",
    "verified_sha": "0711da50920d6a95a9503c6bc96941f4efdae0d2"
