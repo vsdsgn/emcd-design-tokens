@@ -187,6 +187,15 @@ Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, 
 | Поиск и фильтры | patterns §6.5 |
 | Формы: валидация и несохранённые изменения | patterns §6.6 |
 | Обратная связь | patterns §6.7 |
+| Иерархия и структура экрана | patterns §6.8 |
+| Композиция и адаптация Web ↔ Compact | patterns §6.9 |
+| Навигация | patterns §6.10 |
+| Выбор значения | patterns §6.11 |
+| Графики | patterns §6.12 |
+| Финансовые операции | patterns §6.13 |
+| Вход, KYC, 2FA | patterns §6.14 |
+| Многошаговые сценарии | patterns §6.15 |
+| UX writing и форматирование данных | patterns §6.16 |
 | Полоса сводки (Stat strip) | patterns §7.2 |
 | Статусы воркеров — один способ (Fleet summary) | patterns §7.3 |
 | Калькулятор дохода (WL B2C, Geometria Web / App, Mining US) | patterns §7.4 |
