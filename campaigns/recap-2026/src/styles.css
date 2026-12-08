@@ -360,3 +360,15 @@ table.spec th, table.spec td { text-align: left; vertical-align: top; padding: 6
 .coins__more { font-size: 14px !important; letter-spacing: 0 !important; margin-top: 4px; }
 .next__row { gap: 6px 20px; }
 .proofs li { font-size: calc(14px * var(--fs)); color: color-mix(in srgb, var(--ink) 85%, transparent); }
+
+/* film v2 (concept J): square art, never stretched. Portrait (mobile web / app): art on top, copy below.
+   Landscape (desktop modal, ≥5/4): art in the right part, copy on the left. Edges fade into the dark ground. */
+.film { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.film__art { position: absolute; aspect-ratio: 1; width: min(124cqw, 60cqh); left: 50%; top: 0; transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 98%); mask-image: linear-gradient(to bottom, #000 68%, transparent 98%); }
+.film__v, .film__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+@container (min-aspect-ratio: 5/4) {
+  .film__art { width: min(100cqh, 66cqw); left: auto; right: 0; top: 50%; transform: translateY(-50%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 24%); }
+}

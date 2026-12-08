@@ -124,8 +124,11 @@ export function Player(props: PlayerProps) {
     if (index >= scenes.length - 1) track('recap_completed', { recap_id: insight.recap.recap_id, stories: scenes.length });
   }, [index]);
 
-  const next = () => { if (index < scenes.length - 1) setIndex(index + 1); };
-  const prev = () => setIndex(index - 1);
+  // one navigation per 300 ms: rapid taps (or swipe + synthetic click) must not double-advance
+  const lastNav = useRef(0);
+  const nav = (d: number) => { const t = performance.now(); if (t - lastNav.current < 300) return; lastNav.current = t; setIndex(index + d); };
+  const next = () => { if (index < scenes.length - 1) nav(1); };
+  const prev = () => { if (index > 0) nav(-1); };
   const skipAnim = () => {
     const ph = phasesFor(); const end = ph[ph.length - 1].at + look.params.motion.duration + 0.5;
     if (eng.current) (eng.current as any).t = Math.max(eng.current.sceneTime, end);
@@ -165,7 +168,7 @@ export function Player(props: PlayerProps) {
   useEffect(() => { world.current?.setInsight(insight); }, [insight]);
   useEffect(() => { film.current?.show(id); world.current?.show(id); const t = look.params.motion.transition; stage.current?.show(id, { transition: (['zoom', 'light', 'liquid', 'blinds', 'fade', 'cut'].includes(t) ? t : 'auto') as any }); }, [id]);
   useEffect(() => { if (world.current) Object.assign(world.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, reduced, paused: isPaused, scrub: props.scrub ?? null });
-    if (film.current) { film.current.opts.reduced = reduced; film.current.setPaused(isPaused); }
+    if (film.current) { film.current.setReduced(reduced); film.current.setPaused(isPaused); }
     if (stage.current) Object.assign(stage.current.opts, { duration: look.params.motion.duration, speed: look.params.motion.speed, glint: look.params.shader.glow, reduced, paused: isPaused, scrub: props.scrub ?? null, moveAmount: look.params.three.rotation }); });
 
   return (

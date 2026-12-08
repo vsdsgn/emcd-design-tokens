@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "source": "film-src/handoff-v2 (Kling, motion candidate)",
+  "aspect": 1,
+  "order": [
+    "genesis",
+    "journey",
+    "rewards",
+    "scale",
+    "consistency",
+    "best",
+    "efficiency",
+    "dna",
+    "poster",
+    "next"
+  ],
+  "variants": {
+    "24": {
+      "dir": "24/",
+      "fps": 24,
+      "size": 1080
+    }
+  },
+  "reveal": {
+    "genesis": "genesis_reveal.mp4"
+  },
+  "loops": {
+    "genesis": "genesis.mp4",
+    "journey": "journey.mp4",
+    "rewards": "rewards.mp4",
+    "scale": "scale.mp4",
+    "consistency": "consistency.mp4",
+    "best": "best.mp4",
+    "efficiency": "efficiency.mp4",
+    "dna": "dna.mp4",
+    "poster": "poster.mp4",
+    "next": "next.mp4"
+  },
+  "transitions": {
+    "genesis__journey": "genesis__journey.mp4",
+    "journey__genesis": "journey__genesis.mp4",
+    "journey__rewards": "journey__rewards.mp4",
+    "rewards__journey": "rewards__journey.mp4",
+    "rewards__scale": "rewards__scale.mp4",
+    "scale__rewards": "scale__rewards.mp4",
+    "scale__consistency": "scale__consistency.mp4",
+    "consistency__scale": "consistency__scale.mp4",
+    "consistency__best": "consistency__best.mp4",
+    "best__consistency": "best__consistency.mp4",
+    "best__efficiency": "best__efficiency.mp4",
+    "efficiency__best": "efficiency__best.mp4",
+    "efficiency__dna": "efficiency__dna.mp4",
+    "dna__efficiency": "dna__efficiency.mp4",
+    "dna__poster": "dna__poster.mp4",
+    "poster__dna": "poster__dna.mp4"
+  },
+  "stills": {
+    "genesis": "stills/genesis.jpg",
+    "journey": "stills/journey.jpg",
+    "rewards": "stills/rewards.jpg",
+    "scale": "stills/scale.jpg",
+    "consistency": "stills/consistency.jpg",
+    "best": "stills/best.jpg",
+    "efficiency": "stills/efficiency.jpg",
+    "dna": "stills/dna.jpg",
+    "poster": "stills/poster.jpg",
+    "next": "stills/next.jpg"
+  },
+  "missing": [
+    "poster__next"
+  ]
+}
