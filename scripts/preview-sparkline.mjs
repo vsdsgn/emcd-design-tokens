@@ -31,10 +31,14 @@ const body = h('div', { style: { display: 'flex', flexDirection: 'column', gap: 
   row(cell('Line + Bars — отрицательные', h(R.Sparkline, { type: 'line-bars', series: [{ data: [4, 2, -3, -5, -1, 3, 6] }, { data: [40, 20, -30, -50, -10, 30, 60] }], width: 120 })),
     cell('Dual area — отрицательные', h(R.Sparkline, { type: 'dual-area', series: [{ data: [4, 2, -3, -5, -1, 3, 6] }, { data: [-20, 10, 30, -10, -40, 20, 50] }], width: 120 })),
     cell('Multi-line — пропуск', h(R.Sparkline, { type: 'multi-line', series: [{ data: [3, 5, null, null, 6, 9, 8] }, { data: [4, 4, null, null, 5, 7, 7] }], width: 120 })),
-    cell('Stacked bars — пропуск', h(R.Sparkline, { type: 'stacked-bars', series: [{ data: [3, 5, null, null, 6, 9, 8] }, { data: [2, 1, null, null, 2, 3, 1] }], width: 120 }))));
-// Ряд без единой точки в превью не показан: Sparkline рисует в 24 px текст пустого графика «Нет данных за период», он не помещается (запись в docs/ERRORS-LOG.md, набор правит писатель Figma и кода Sparkline).
+    cell('Stacked bars — пропуск', h(R.Sparkline, { type: 'stacked-bars', series: [{ data: [3, 5, null, null, 6, 9, 8] }, { data: [2, 1, null, null, 2, 3, 1] }], width: 120 }))),
+  // E-575: empty / all missing keep 24 px; zero still renders actual data.
+  row(cell('Нет данных', h(R.Sparkline, { data: [], label: 'Хешрейт за 7 дней: нет данных' })),
+    cell('Все точки пропущены', h(R.Sparkline, { data: [null, null, null], label: 'Доход за 3 дня: нет данных' })),
+    cell('Все значения — ноль', h(R.Sparkline, { type: 'bars', data: [0, 0, 0], label: 'Доход за 3 дня: ноль' })),
+    cell('Нет данных, Fill', h(R.Sparkline, { width: 'fill', data: [] }))));
 console.warn = warn;
-const html = `<!-- @dsCard group="🟠 Draft" subtitle="Data · Type; отрицательные значения, пропуски, ноль" height=212 -->
+const html = `<!-- @dsCard group="🟠 Draft" subtitle="Data · Type; отрицательные значения, пропуски, ноль, нет данных" height=272 -->
 <div class="emcd" style="padding:20px;background:var(--surface-level-0);color:var(--text-primary);font-family:var(--font-sans)">
 ${renderToStaticMarkup(body)}
 </div>

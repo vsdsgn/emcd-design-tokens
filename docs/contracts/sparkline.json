@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "sparkline",
  "name": "Sparkline",
- "version": "8ab3b458b7dd",
+ "version": "78b14b3020a2",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -58,27 +58,34 @@
   "axis": null,
   "combinations": {
    "complete": false,
-   "variants": 20,
-   "full": 21,
+   "variants": 27,
+   "full": 28,
    "allowed": [
+    "Type=Area, Values=Empty",
     "Type=Area, Values=Gaps",
     "Type=Area, Values=Negative",
     "Type=Area, Values=Positive",
+    "Type=Bars, Values=Empty",
     "Type=Bars, Values=Gaps",
     "Type=Bars, Values=Negative",
     "Type=Bars, Values=Positive",
+    "Type=Dual area, Values=Empty",
     "Type=Dual area, Values=Gaps",
     "Type=Dual area, Values=Negative",
     "Type=Dual area, Values=Positive",
+    "Type=Line + Bars, Values=Empty",
     "Type=Line + Bars, Values=Gaps",
     "Type=Line + Bars, Values=Negative",
     "Type=Line + Bars, Values=Positive",
+    "Type=Line, Values=Empty",
     "Type=Line, Values=Gaps",
     "Type=Line, Values=Negative",
     "Type=Line, Values=Positive",
+    "Type=Multi-line, Values=Empty",
     "Type=Multi-line, Values=Gaps",
     "Type=Multi-line, Values=Negative",
     "Type=Multi-line, Values=Positive",
+    "Type=Stacked bars, Values=Empty",
     "Type=Stacked bars, Values=Gaps",
     "Type=Stacked bars, Values=Positive"
    ],
@@ -116,14 +123,15 @@
     "values": [
      "Positive",
      "Negative",
-     "Gaps"
+     "Gaps",
+     "Empty"
     ],
     "default": "Positive",
     "figmaDefault": "Positive"
    }
   ],
-  "variants": 20,
-  "full": 21,
+  "variants": 27,
+  "full": 28,
   "props": [
    {
     "name": "End point",
@@ -138,7 +146,7 @@
  },
  "slots": [],
  "content": [
-  "Текста внутри нет: значение и подпись — рядом, текстом родителя.",
+  "Текста внутри нет: значение и подпись — рядом, текстом родителя. Empty (09.12, E-575): пустой ряд или ряд без конечных значений — короткий нейтральный маркер icon/tertiary, space/12 × space/2 по центру при сохранённой высоте; ноль остаётся данными. Внутренний маркер скрыт от читалки, описание отсутствия данных передаёт родитель через label или соседний текст.",
   "RTL: ось времени не зеркалится (как у Chart plot)."
  ],
  "events": [],
@@ -218,6 +226,11 @@
    ],
    "bar · zero": [
     "f:border/accent"
+   ],
+   "empty marker": [
+    "f:icon/tertiary",
+    "h:space/2",
+    "w:space/12"
    ]
   },
   "all": [
@@ -230,11 +243,14 @@
    "data/2",
    "data/3",
    "data/4",
+   "icon/tertiary",
    "radius/2xs",
+   "space/12",
+   "space/2",
    "surface/current"
   ],
   "minmax": [],
-  "rawCount": 55,
+  "rawCount": 69,
   "raw": [
    "(root):w=80",
    "(root):h=24",
@@ -268,7 +284,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1368,
+  "descriptionLength": 1711,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -280,7 +296,8 @@
    "Поиск:",
    "End point (28.",
    "Values (08.",
-   "Values, 08."
+   "Values, 08.",
+   "Empty (09."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -296,13 +313,19 @@
   "flutter": "DsSparkline",
   "service": false,
   "props": [
-   "`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars",
-   "`values`: positive | negative | gaps",
-   "`endPoint`: boolean = false"
+   "`type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars = line",
+   "`data`: массив значений одной серии",
+   "`series`: [{ data, name? }] — несколько серий; если передан, имеет приоритет над `data`",
+   "`width`: number | fill = 80",
+   "`height`: number = 24",
+   "`label`: доступное имя; без него график скрыт от читалки",
+   "`className`, `style`"
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": null,
-  "notes": []
+  "notes": [
+   "Values (Positive, Negative, Gaps, Empty) — результат данных, не prop `values`: нет ни одной конечной точки — Empty; ноль остаётся данными. Свойства Figma End point в публичном API кода нет; prop `endPoint` не поддерживается."
+  ]
  },
  "implementations": {
   "figma": {
@@ -364,7 +387,7 @@
    },
    {
     "code": "MATRIX",
-    "text": "20 из 21"
+    "text": "27 из 28"
    },
    {
     "code": "RAW",

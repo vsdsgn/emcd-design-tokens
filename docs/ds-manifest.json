@@ -24,7 +24,7 @@
    "service": 3,
    "template": 1
   },
-  "variants": 2099,
+  "variants": 2106,
   "incompleteMatrix": 31,
   "propsNotBoundEverywhere": 28,
   "rawMinMax": 2,
@@ -11799,7 +11799,7 @@
      "id": "2480:3080",
      "type": "SET",
      "status": "draft",
-     "descLen": 1368,
+     "descLen": 1711,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11811,7 +11811,8 @@
       "Поиск:",
       "End point (28.",
       "Values (08.",
-      "Values, 08."
+      "Values, 08.",
+      "Empty (09."
      ],
      "inBoard": false,
      "axes": {
@@ -11827,15 +11828,16 @@
       "Values": [
        "Positive",
        "Negative",
-       "Gaps"
+       "Gaps",
+       "Empty"
       ]
      },
      "defaultVariant": {
       "Type": "Line",
       "Values": "Positive"
      },
-     "variants": 20,
-     "full": 21,
+     "variants": 27,
+     "full": 28,
      "props": [
       {
        "name": "End point",
@@ -11853,7 +11855,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 55,
+     "rawCount": 69,
      "raw": [
       "(root):w=80",
       "(root):h=24",
@@ -11924,6 +11926,11 @@
       ],
       "bar · zero": [
        "f:border/accent"
+      ],
+      "empty marker": [
+       "f:icon/tertiary",
+       "h:space/2",
+       "w:space/12"
       ]
      },
      "statusFirstLine": true

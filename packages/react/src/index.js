@@ -2251,9 +2251,13 @@ function placeTooltip(box, tip, xPct, yPct) {
 export function Sparkline({ type = 'line', data, series, width = 80, height = 24, label, className, style, ...rest }) {
   const ss = series || [{ data: data || [] }];
   const fill = width === 'fill';
+  // E-575: a mini-chart has no room for ChartPlot's full empty-state text.
+  // Use the same missing-value normalization as chartModel; zero is data.
+  const empty = !ss.some((s) => (s.data || []).some((v) => chartNum(v) != null));
   return h('span', { className: cx('emcd-sparkline', fill && 'emcd-sparkline--fill', className), style: { ...(fill ? {} : { '--sparkline-w': width + 'px' }), ...style },
     role: label ? 'img' : undefined, 'aria-label': label, 'aria-hidden': label ? undefined : true, ...rest },
-  h(ChartPlot, { type, series: ss, height, interactive: false, xTicks: 0 }));
+  empty ? h('span', { className: 'emcd-sparkline__empty', 'aria-hidden': true, style: { height: (Number(height) || 200) + 'px' } })
+    : h(ChartPlot, { type, series: ss, height, interactive: false, xTicks: 0 }));
 }
 
 export function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', emptyText = 'Нет данных за период', label,

@@ -845,6 +845,33 @@ both('ит. 2 · варианты Figma', async (side, mount) => {
   }
 });
 
+both('E-575 Sparkline: отсутствие данных не равно нулю', async (side, mount) => {
+  const missing = [null, undefined, '', NaN, Infinity, -Infinity, false, true];
+  for (const type of ['line', 'area', 'bars', 'line-bars', 'multi-line', 'dual-area', 'stacked-bars']) {
+    const m = await mount('Sparkline', { type, series: [{ data: missing }, { data: [] }], height: 32, label: 'Доход: нет данных' });
+    const root = q('.emcd-sparkline'); const marker = q('.emcd-sparkline__empty');
+    check(`${side} E-575 ${type}: полностью пропущенный ряд — компактный marker без текста ChartPlot и без нулевых данных`,
+      !!marker && marker.style.height === '32px' && marker.getAttribute('aria-hidden') === 'true'
+      && !q('.emcd-sparkline .emcd-chart-plot') && root.textContent.trim() === ''
+      && root.getAttribute('role') === 'img' && root.getAttribute('aria-label') === 'Доход: нет данных'
+      && !root.hasAttribute('aria-hidden') && !q('.emcd-sparkline [tabindex]'));
+    await m.unmount();
+  }
+  for (const props of [{}, { data: [] }, { series: [], data: [42] }]) {
+    const m = await mount('Sparkline', { ...props, width: 'fill' });
+    check(`${side} E-575 пустой вход ${JSON.stringify(props)}: Fill, высота 24, без label скрыт от читалки`,
+      q('.emcd-sparkline__empty')?.style.height === '24px' && q('.emcd-sparkline')?.classList.contains('emcd-sparkline--fill')
+      && q('.emcd-sparkline')?.getAttribute('aria-hidden') === 'true' && !q('.emcd-sparkline')?.hasAttribute('role'));
+    await m.unmount();
+  }
+  for (const props of [{ data: [0, 0] }, { data: ['0', '2.5'] }, { data: [null, 0, null] }, { series: [{ data: missing }, { data: [-2, 0, 3] }] }]) {
+    const m = await mount('Sparkline', { type: 'bars', ...props });
+    check(`${side} E-575 конечные значения ${JSON.stringify(props)}: ноль и числовая строка остаются данными`,
+      !q('.emcd-sparkline__empty') && !!q('.emcd-sparkline .emcd-chart-plot__bar') && !q('.emcd-sparkline .emcd-chart-plot--empty'));
+    await m.unmount();
+  }
+});
+
 // ── Q6 (08.12): E-631 ошибка поля объявляется (role=alert), подсказка — нет; E-630 / E-632 / E-633 — правила CSS (вёрстка — tests/q6/run.mjs в Chromium)
 both('E-631 поле: ошибка объявляется', async (side, mount) => {
   for (const C of ['Input', 'Textarea', 'Select']) {

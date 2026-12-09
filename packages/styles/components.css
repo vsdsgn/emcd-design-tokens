@@ -1938,6 +1938,10 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-sparkline .emcd-chart-plot__area-box { grid-column: 1; }
 .emcd-sparkline :is(.emcd-chart-plot__axis, .emcd-chart-plot__x-row, .emcd-chart-plot__grid) { display: none; }
 .emcd-sparkline--fill { display: block; width: 100%; }
+/* E-575: a short neutral missing-data marker, never the chart's zero baseline.
+   Keep the requested chart height; the parent owns the readable value/label. */
+.emcd-sparkline__empty { display: flex; align-items: center; justify-content: center; width: 100%; }
+.emcd-sparkline__empty::before { content: ""; display: block; width: var(--space-12, 12px); max-width: 50%; height: var(--space-2, 2px); max-height: 100%; background: var(--icon-tertiary); }
 
 /* Chart card — 🟡 beta (Figma «🟡 Chart card»: Show bottom; слоты Top, Content, Bottom). Подложка surface/next (на уровень выше), обводка border/subtle, radius/container, поля space/28, зазор space/16;
    min-width size/card/min 280. Top — Chart metric × 1–3 (зазор 32) и период — ряд Chip S справа (Compact — Chip M на всю ширину равными долями),

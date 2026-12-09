@@ -22,8 +22,8 @@
 - Корень 80 × 24 по умолчанию, без осей, сетки и подписей; растягивается (слои Scale).
 - Серии: `line`, `area`, `bar`, `line N`, `segment N` — цвета серий Chart plot (серия 1 — `border/accent`, далее `data/2…8`), толщина линии — `chart/stroke`.
 - End point: `point` 8 + `halo` 16 (24 %) на последнем значении.
-- Слои с токенами: `line`, `halo`, `point`, `bar`, `area`, `line 1`, `line 2`, `line 3`, `line 4`, `segment 1`, `segment 2`, `segment 3`, `segment 4`, `zero line`, `gap`, `bar · zero`.
-- Служебные слои (вариантов из 20): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
+- Слои с токенами: `line`, `halo`, `point`, `bar`, `area`, `line 1`, `line 2`, `line 3`, `line 4`, `segment 1`, `segment 2`, `segment 3`, `segment 4`, `zero line`, `gap`, `bar · zero`, `empty marker`.
+- Служебные слои (вариантов из 27): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
 ## 4. States
 - Оси State нет.
@@ -34,18 +34,18 @@
 | Ось | Значения | По умолчанию |
 |---|---|---|
 | Type | Bars · Line · Area · Line + Bars · Multi-line · Dual area · Stacked bars | Line |
-| Values | Positive · Negative · Gaps | Positive |
+| Values | Positive · Negative · Gaps · Empty | Positive |
 
-Матрица: 20 из 21.
+Матрица: 27 из 28.
 
 Свойства:
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| End point | булево | выкл | 6 из 20 · так задумано: только линейные типы (Line, Area): у столбиков и составных типов точки конца нет |
+| End point | булево | выкл | 6 из 27 · так задумано: только линейные типы (Line, Area): у столбиков и составных типов точки конца нет |
 
 ## 6. Content / slots
-- Текста внутри нет: значение и подпись — рядом, текстом родителя.
+- Текста внутри нет: значение и подпись — рядом, текстом родителя. Empty (09.12, E-575): пустой ряд или ряд без конечных значений — короткий нейтральный маркер icon/tertiary, space/12 × space/2 по центру при сохранённой высоте; ноль остаётся данными. Внутренний маркер скрыт от читалки, описание отсутствия данных передаёт родитель через label или соседний текст.
 - RTL: ось времени не зеркалится (как у Chart plot).
 
 ## 7. Events
@@ -74,27 +74,29 @@
 - `zero line`: заливка / цвет `border/strong`.
 - `gap`: заливка / цвет `border/subtle`.
 - `bar · zero`: заливка / цвет `border/accent`.
-- Значений без переменной: 55 (напр. `(root):w=80`, `(root):h=24`, `halo:o=0.24`, `area:o=0.45`).
+- `empty marker`: заливка / цвет `icon/tertiary`; высота `space/2`; ширина `space/12`.
+- Значений без переменной: 69 (напр. `(root):w=80`, `(root):h=24`, `halo:o=0.24`, `area:o=0.45`).
 
 ## 11. Platforms
 - Не описано: заполнить при переводе в beta.
 
 ## 12. Figma projection
-- Набор `Sparkline`, вариантов 20 из 21; оси: Type, Values.
+- Набор `Sparkline`, вариантов 27 из 28; оси: Type, Values.
 - Борда: «Sparkline — борда · шаблон v3», разделов 11.
-- Описание: 1368 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: Когда нет: A11y: Поиск: End point (28. Values (08. Values, 08.
+- Описание: 1711 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: Когда нет: A11y: Поиск: End point (28. Values (08. Values, 08. Empty (09.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Sparkline`), Vue `packages/vue/src/DsSparkline.vue`, CSS `claude-ds/components/Sparkline/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSparkline>`; Flutter: `DsSparkline`.
-- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars; `values`: positive | negative | gaps; `endPoint`: boolean = false.
+- Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars = line; `data`: массив значений одной серии; `series`: [{ data, name? }] — несколько серий; если передан, имеет приоритет над `data`; `width`: number | fill = 80; `height`: number = 24; `label`: доступное имя; без него график скрыт от читалки; `className`, `style`.
+- Values (Positive, Negative, Gaps, Empty) — результат данных, не prop `values`: нет ни одной конечной точки — Empty; ноль остаётся данными. Свойства Figma End point в публичном API кода нет; prop `endPoint` не поддерживается.
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.
 - Замечания по манифесту (`npm run draft-audit`) — что мешает перевести в beta:
   - DESC: нет: Правила:
-  - MATRIX: 20 из 21
+  - MATRIX: 27 из 28
   - RAW: `halo:o=0.24`, `area:o=0.45`
 
 ## 15. Migration

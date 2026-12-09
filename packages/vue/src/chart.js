@@ -155,7 +155,7 @@ function observeChartLabels(root) {
 }
 // @chart-core:end
 
-export { chartScale, chartModel, observeChartLabels };
+export { chartNum, chartScale, chartModel, observeChartLabels };
 
 // Тултип у выбранной точки: справа от перекрестия, не помещается — слева, иначе прижат к краю области; если накрывает точку — в другую половину по высоте
 export function placeTooltip(box, tip, xPct, yPct) {
