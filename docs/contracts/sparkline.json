@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "sparkline",
  "name": "Sparkline",
- "version": "78b14b3020a2",
+ "version": "6ef69fb51f4f",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -225,7 +225,8 @@
     "f:border/subtle"
    ],
    "bar · zero": [
-    "f:border/accent"
+    "f:border/accent",
+    "h:space/2"
    ],
    "empty marker": [
     "f:icon/tertiary",
@@ -284,7 +285,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1711,
+  "descriptionLength": 2139,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -324,7 +325,8 @@
   "propsSource": "code",
   "states": null,
   "notes": [
-   "Values (Positive, Negative, Gaps, Empty) — результат данных, не prop `values`: нет ни одной конечной точки — Empty; ноль остаётся данными. Свойства Figma End point в публичном API кода нет; prop `endPoint` не поддерживается."
+   "Values (Positive, Negative, Gaps, Empty) — результат данных, не prop `values`: нет ни одной конечной точки — Empty; ноль остаётся данными. Свойства Figma End point в публичном API кода нет; prop `endPoint` не поддерживается.",
+   "Ноль у Bars и столбцовой части Line + Bars — столбец 2 px. Нулевые сегменты Stacked bars не рисуются: полностью нулевая стопка не Empty, но не содержит видимых столбцов. Линия и область заканчиваются в последней конечной точке перед пропуском и начинаются в первой после него, без интерполяции к краям полосы; полоса занимает полный слот пропущенной точки. В Figma образцы Gaps пока обрезаны по краям полосы — открытый остаток E-627, точное совпадение геометрии не подтверждено."
   ]
  },
  "implementations": {

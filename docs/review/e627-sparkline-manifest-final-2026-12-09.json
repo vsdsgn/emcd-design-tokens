@@ -1,0 +1,173 @@
+[
+  {
+    "page": "🟠 Sparkline",
+    "id": "2480:2976",
+    "board": [
+      {
+        "name": "Sparkline — борда · шаблон v3",
+        "id": "2843:3107",
+        "sections": [
+          "Шапка",
+          "01 · Когда применять",
+          "02 · Превью и анатомия",
+          "03 · Свойства и варианты",
+          "04 · Варианты облика",
+          "06 · На поверхностях",
+          "08 · Движение",
+          "09 · Правила",
+          "10 · Доступность",
+          "11 · Код и токены",
+          "12 · Локали и RTL",
+          "— · Не собрано в этой версии"
+        ]
+      }
+    ],
+    "top": [
+      "C:Sparkline",
+      "F:E-575 · Empty — seven types · 09.12"
+    ],
+    "sets": [
+      {
+        "name": "Sparkline",
+        "id": "2480:3080",
+        "type": "SET",
+        "status": "Status: draft",
+        "descLen": 2139,
+        "descHeads": [
+          "Status:",
+          "Level:",
+          "Sparkline:",
+          "Размер:",
+          "Когда использовать:",
+          "Когда нет:",
+          "A11y:",
+          "Поиск:",
+          "End point (28.",
+          "Values (08.",
+          "Values, 08.",
+          "Empty (09."
+        ],
+        "inBoard": false,
+        "axes": {
+          "Type": [
+            "Bars",
+            "Line",
+            "Area",
+            "Line + Bars",
+            "Multi-line",
+            "Dual area",
+            "Stacked bars"
+          ],
+          "Values": [
+            "Positive",
+            "Negative",
+            "Gaps",
+            "Empty"
+          ]
+        },
+        "defaultVariant": {
+          "Type": "Line",
+          "Values": "Positive"
+        },
+        "variants": 27,
+        "full": 28,
+        "props": [
+          {
+            "name": "End point",
+            "type": "BOOLEAN",
+            "def": false,
+            "bound": 6
+          }
+        ],
+        "nested": {},
+        "minmax": [],
+        "layers": {
+          "ring": 0,
+          "hitWeb": 0,
+          "hitApp": 0,
+          "hit": 0,
+          "safe": 0
+        },
+        "rawCount": 69,
+        "raw": [
+          "(root):w=80",
+          "(root):h=24",
+          "halo:o=0.24",
+          "area:o=0.45"
+        ],
+        "tokens": {
+          "line": [
+            "s:border/accent",
+            "sw:chart/stroke"
+          ],
+          "halo": [
+            "f:border/accent"
+          ],
+          "point": [
+            "f:border/accent",
+            "s:surface/current",
+            "sw:border/width/focus"
+          ],
+          "bar": [
+            "f:border/accent",
+            "f:data/4",
+            "r:radius/2xs"
+          ],
+          "area": [
+            "f:border/accent",
+            "f:data/4",
+            "o:chart/opacity/area"
+          ],
+          "line 1": [
+            "s:border/accent",
+            "sw:chart/stroke"
+          ],
+          "line 2": [
+            "s:data/2",
+            "s:data/4",
+            "sw:chart/stroke"
+          ],
+          "line 3": [
+            "s:data/3",
+            "sw:chart/stroke"
+          ],
+          "line 4": [
+            "s:data/4",
+            "sw:chart/stroke"
+          ],
+          "segment 1": [
+            "f:border/accent",
+            "r:radius/2xs"
+          ],
+          "segment 2": [
+            "f:data/2",
+            "r:radius/2xs"
+          ],
+          "segment 3": [
+            "f:data/3",
+            "r:radius/2xs"
+          ],
+          "segment 4": [
+            "f:data/4",
+            "r:radius/2xs"
+          ],
+          "zero line": [
+            "f:border/strong"
+          ],
+          "gap": [
+            "f:border/subtle"
+          ],
+          "bar · zero": [
+            "f:border/accent",
+            "h:space/2"
+          ],
+          "empty marker": [
+            "f:icon/tertiary",
+            "h:space/2",
+            "w:space/12"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -73,7 +73,7 @@
 - `segment 4`: заливка / цвет `data/4`; радиус `radius/2xs`.
 - `zero line`: заливка / цвет `border/strong`.
 - `gap`: заливка / цвет `border/subtle`.
-- `bar · zero`: заливка / цвет `border/accent`.
+- `bar · zero`: заливка / цвет `border/accent`; высота `space/2`.
 - `empty marker`: заливка / цвет `icon/tertiary`; высота `space/2`; ширина `space/12`.
 - Значений без переменной: 69 (напр. `(root):w=80`, `(root):h=24`, `halo:o=0.24`, `area:o=0.45`).
 
@@ -83,7 +83,7 @@
 ## 12. Figma projection
 - Набор `Sparkline`, вариантов 27 из 28; оси: Type, Values.
 - Борда: «Sparkline — борда · шаблон v3», разделов 11.
-- Описание: 1711 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: Когда нет: A11y: Поиск: End point (28. Values (08. Values, 08. Empty (09.
+- Описание: 2139 знаков, разделы: Status: Level: Sparkline: Размер: Когда использовать: Когда нет: A11y: Поиск: End point (28. Values (08. Values, 08. Empty (09.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Sparkline`), Vue `packages/vue/src/DsSparkline.vue`, CSS `claude-ds/components/Sparkline/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
@@ -91,6 +91,7 @@
 - Vue: `<DsSparkline>`; Flutter: `DsSparkline`.
 - Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars = line; `data`: массив значений одной серии; `series`: [{ data, name? }] — несколько серий; если передан, имеет приоритет над `data`; `width`: number | fill = 80; `height`: number = 24; `label`: доступное имя; без него график скрыт от читалки; `className`, `style`.
 - Values (Positive, Negative, Gaps, Empty) — результат данных, не prop `values`: нет ни одной конечной точки — Empty; ноль остаётся данными. Свойства Figma End point в публичном API кода нет; prop `endPoint` не поддерживается.
+- Ноль у Bars и столбцовой части Line + Bars — столбец 2 px. Нулевые сегменты Stacked bars не рисуются: полностью нулевая стопка не Empty, но не содержит видимых столбцов. Линия и область заканчиваются в последней конечной точке перед пропуском и начинаются в первой после него, без интерполяции к краям полосы; полоса занимает полный слот пропущенной точки. В Figma образцы Gaps пока обрезаны по краям полосы — открытый остаток E-627, точное совпадение геометрии не подтверждено.
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

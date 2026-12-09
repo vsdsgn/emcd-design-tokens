@@ -1,0 +1,214 @@
+[
+  {
+    "page": "🟡 Selection group",
+    "id": "1012:2",
+    "board": [
+      {
+        "name": "Selection group — борда · шаблон v3",
+        "id": "2914:12971",
+        "sections": [
+          "Шапка",
+          "01 · Когда применять",
+          "02 · Превью и анатомия",
+          "03 · Свойства и варианты",
+          "04 · Состояния",
+          "06 · На поверхностях",
+          "08 · Движение",
+          "09 · Правила",
+          "10 · Доступность",
+          "11 · Код и токены",
+          "12 · Локали и RTL",
+          "— · Не собрано в этой версии"
+        ]
+      }
+    ],
+    "top": [
+      "C:Selection group"
+    ],
+    "sets": [
+      {
+        "name": "Selection group",
+        "id": "631:1256",
+        "type": "SET",
+        "status": "Status: beta",
+        "descLen": 2833,
+        "descHeads": [
+          "Status:",
+          "Level:",
+          "Type:",
+          "Type=Checkbox:",
+          "• Direction:",
+          "• Error —",
+          "• M:",
+          "Когда использовать:",
+          "Когда нет:",
+          "Правила:",
+          "A11y:",
+          "Show label = Off —"
+        ],
+        "inBoard": false,
+        "axes": {
+          "Type": [
+            "Checkbox",
+            "Radio",
+            "Toggle"
+          ],
+          "Direction": [
+            "Vertical",
+            "Horizontal"
+          ],
+          "Size": [
+            "S",
+            "M"
+          ],
+          "State": [
+            "Default",
+            "Error",
+            "Disabled"
+          ]
+        },
+        "defaultVariant": {
+          "Type": "Checkbox",
+          "Direction": "Vertical",
+          "Size": "M",
+          "State": "Default"
+        },
+        "variants": 28,
+        "full": 36,
+        "props": [
+          {
+            "name": "Show label",
+            "type": "BOOLEAN",
+            "def": true,
+            "bound": 28
+          },
+          {
+            "name": "Show helper",
+            "type": "BOOLEAN",
+            "def": true,
+            "bound": 28
+          },
+          {
+            "name": "Label",
+            "type": "TEXT",
+            "def": "Уведомления",
+            "bound": 28
+          },
+          {
+            "name": "Helper",
+            "type": "TEXT",
+            "def": "Можно выбрать несколько",
+            "bound": 28
+          },
+          {
+            "name": "Show item 3",
+            "type": "BOOLEAN",
+            "def": true,
+            "bound": 28
+          },
+          {
+            "name": "Show item 4",
+            "type": "BOOLEAN",
+            "def": false,
+            "bound": 16
+          },
+          {
+            "name": "Show item 5",
+            "type": "BOOLEAN",
+            "def": false,
+            "bound": 16
+          },
+          {
+            "name": "Show item 6",
+            "type": "BOOLEAN",
+            "def": false,
+            "bound": 16
+          },
+          {
+            "name": "Show item 7",
+            "type": "BOOLEAN",
+            "def": false,
+            "bound": 16
+          }
+        ],
+        "nested": {
+          "Checkbox": 60,
+          "Radio": 60,
+          "Toggle": 28
+        },
+        "minmax": [
+          "maxw=480 size/field/max"
+        ],
+        "layers": {
+          "ring": 0,
+          "hitWeb": 0,
+          "hitApp": 0,
+          "hit": 0,
+          "safe": 0
+        },
+        "rawCount": 16,
+        "raw": [
+          "(root):w=258",
+          "(root):w=295",
+          "(root):w=149",
+          "(root):w=171",
+          "(root):w=360"
+        ],
+        "tokens": {
+          "(root)": [
+            "gap:space/12",
+            "gap:space/8",
+            "maxw:size/field/max"
+          ],
+          "label": [
+            "f:text/disabled",
+            "f:text/primary",
+            "fontFamily:font/family/text",
+            "fontSize:type/label/md/size",
+            "fontWeight:font-weight/medium",
+            "lineHeight:type/label/md/line-height"
+          ],
+          "items": [
+            "gap2:space/16",
+            "gap2:space/24",
+            "gap:space/12",
+            "gap:space/16",
+            "gap:space/24",
+            "gap:space/8",
+            "maxw:size/field/max"
+          ],
+          "Checkbox": [
+            "maxw:size/field/max"
+          ],
+          "item · 4": [
+            "maxw:size/field/max"
+          ],
+          "item · 5": [
+            "maxw:size/field/max"
+          ],
+          "item · 6": [
+            "maxw:size/field/max"
+          ],
+          "item · 7": [
+            "maxw:size/field/max"
+          ],
+          "helper": [
+            "f:text/danger",
+            "f:text/disabled",
+            "f:text/secondary",
+            "fontFamily:font/family/text",
+            "fontSize:type/label/sm/size",
+            "fontWeight:font-weight/medium",
+            "lineHeight:type/label/sm/line-height"
+          ],
+          "Radio": [
+            "maxw:size/field/max"
+          ],
+          "Toggle": [
+            "maxw:size/field/max"
+          ]
+        }
+      }
+    ]
+  }
+]

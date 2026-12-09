@@ -2797,7 +2797,7 @@
      "id": "97:921",
      "type": "SET",
      "status": "beta",
-     "descLen": 2947,
+     "descLen": 3408,
      "descHeads": [
       "Status:",
       "Level:",
@@ -10896,7 +10896,7 @@
      "id": "631:1256",
      "type": "SET",
      "status": "beta",
-     "descLen": 2336,
+     "descLen": 2833,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11841,7 +11841,7 @@
      "id": "2480:3080",
      "type": "SET",
      "status": "draft",
-     "descLen": 1711,
+     "descLen": 2139,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11967,7 +11967,8 @@
        "f:border/subtle"
       ],
       "bar · zero": [
-       "f:border/accent"
+       "f:border/accent",
+       "h:space/2"
       ],
       "empty marker": [
        "f:icon/tertiary",

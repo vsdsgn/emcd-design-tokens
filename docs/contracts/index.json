@@ -242,7 +242,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "91321a391bc0",
+   "version": "e702d025f712",
    "file": "chart-plot.json",
    "md": "docs/components/chart-plot.md"
   },
@@ -902,7 +902,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "befbe3ffde09",
+   "version": "06260851547c",
    "file": "selection-group.json",
    "md": "docs/components/selection-group.md"
   },
@@ -968,7 +968,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "78b14b3020a2",
+   "version": "6ef69fb51f4f",
    "file": "sparkline.json",
    "md": "docs/components/sparkline.md"
   },
