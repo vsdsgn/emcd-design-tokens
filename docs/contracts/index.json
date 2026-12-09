@@ -143,7 +143,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "organism",
-   "version": "16d0a879f79e",
+   "version": "469be778c9a3",
    "file": "bulk-action-bar.json",
    "md": "docs/components/bulk-action-bar.md"
   },
@@ -1199,7 +1199,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "45a6eccad31c",
+   "version": "afafbb5610c7",
    "file": "table-cell.json",
    "md": "docs/components/table-cell.md"
   },
@@ -1221,7 +1221,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "b99db3351e36",
+   "version": "06a591eb552f",
    "file": "table-row.json",
    "md": "docs/components/table-row.md"
   },

@@ -37,13 +37,14 @@
     "a11y:apca": "python3 scripts/apca-check.py",
     "a11y": "python3 scripts/a11y-check.py && python3 scripts/apca-check.py",
     "code": "node scripts/icons-code.mjs && node scripts/code-build.mjs",
-    "test:code": "cd tests/code && npm ci --silent && node ssr.mjs && node dom.mjs && node q2.mjs && node ../../scripts/preview-sparkline.mjs --check && node ../../scripts/preview-q2.mjs --check",
+    "test:code": "cd tests/code && npm ci --silent && node ssr.mjs && node dom.mjs && node q2.mjs && node bidi.mjs && node ../../scripts/preview-sparkline.mjs --check && node ../../scripts/preview-q2.mjs --check",
     "demo:mining": "node demo/mining/shots.mjs",
     "q6": "flock /tmp/emcd-chromium.lock node tests/q6/run.mjs",
     "styles:select": "node scripts/styles-select.mjs",
     "q6:defects": "flock /tmp/emcd-chromium.lock node tests/q6/defects.mjs",
     "q6:styles": "flock /tmp/emcd-chromium.lock node tests/q6/styles.mjs",
-    "q6:values": "flock /tmp/emcd-chromium.lock node tests/q6/values.mjs"
+    "q6:values": "flock /tmp/emcd-chromium.lock node tests/q6/values.mjs",
+    "q6:table-bulk": "node tests/q6/table-bulk-vue-fixture.mjs && flock /tmp/emcd-chromium.lock node tests/q6/table-bulk.mjs"
   },
   "files": [
     "tokens",

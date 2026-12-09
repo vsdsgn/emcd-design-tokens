@@ -1,0 +1,5908 @@
+{
+  "date": "2026-12-09",
+  "baseCommit": "6ae4720ed6a06af71e63219c2df2b23787944470",
+  "scope": [
+    "E-495 numeric TableCell and exact BulkActionBar counts",
+    "E-642 Vue nested Fragment bidi isolation"
+  ],
+  "beforeCss": {
+    "react": {
+      "engine": "chromium",
+      "framework": "react",
+      "baselineCss": true,
+      "version": "153.0.8010.12",
+      "checks": 48,
+      "failed": 42,
+      "results": [
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "compact",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: B",
+            "glyph outside: T",
+            "glyph outside: C",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 0",
+            "glyph outside: 0",
+            "glyph outside: U",
+            "glyph outside: S",
+            "glyph outside: D",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "compact",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "compact",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "regular",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: B",
+            "glyph outside: T",
+            "glyph outside: C",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 0",
+            "glyph outside: 0",
+            "glyph outside: U",
+            "glyph outside: S",
+            "glyph outside: D",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "regular",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "regular",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "compact",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: B",
+            "glyph outside: T",
+            "glyph outside: C",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 0",
+            "glyph outside: 0",
+            "glyph outside: U",
+            "glyph outside: S",
+            "glyph outside: D",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "compact",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "compact",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "regular",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: B",
+            "glyph outside: T",
+            "glyph outside: C",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 0",
+            "glyph outside: 0",
+            "glyph outside: U",
+            "glyph outside: S",
+            "glyph outside: D",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "regular",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "regular",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "compact",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "compact",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "compact",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "regular",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "regular",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "regular",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "compact",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "compact",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "compact",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "regular",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "regular",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "regular",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "short",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "long",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "filtered",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "short",
+          "failures": [],
+          "truncatedLabels": 0
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "long",
+          "failures": [],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "filtered",
+          "failures": [],
+          "truncatedLabels": 0
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "short",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: и",
+            "glyph outside: з",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "long",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: и",
+            "glyph outside: з",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "filtered",
+          "failures": [
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: п",
+            "glyph outside: о",
+            "glyph outside: ф",
+            "glyph outside: и",
+            "glyph outside: л",
+            "glyph outside: ь",
+            "glyph outside: т",
+            "glyph outside: р",
+            "glyph outside: у",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "short",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "long",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "filtered",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "short",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "long",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "filtered",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "short",
+          "failures": [],
+          "truncatedLabels": 0
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "long",
+          "failures": [],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "filtered",
+          "failures": [],
+          "truncatedLabels": 0
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "short",
+          "failures": [
+            "glyph outside: В",
+            "glyph outside: ы",
+            "glyph outside: б",
+            "glyph outside: р",
+            "glyph outside: а",
+            "glyph outside: н",
+            "glyph outside: о",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "long",
+          "failures": [
+            "glyph outside: В",
+            "glyph outside: ы",
+            "glyph outside: б",
+            "glyph outside: р",
+            "glyph outside: а",
+            "glyph outside: н",
+            "glyph outside: о",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "filtered",
+          "failures": [
+            "glyph outside: В",
+            "glyph outside: ы",
+            "glyph outside: б",
+            "glyph outside: р",
+            "glyph outside: а",
+            "glyph outside: н",
+            "glyph outside: ы",
+            "glyph outside: в",
+            "glyph outside: с",
+            "glyph outside: е",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "short",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "long",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "filtered",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        }
+      ]
+    },
+    "vue": {
+      "engine": "chromium",
+      "framework": "vue-ssr",
+      "baselineCss": true,
+      "version": "153.0.8010.12",
+      "checks": 48,
+      "failed": 42,
+      "results": [
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "compact",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: B",
+            "glyph outside: T",
+            "glyph outside: C",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 0",
+            "glyph outside: 0",
+            "glyph outside: U",
+            "glyph outside: S",
+            "glyph outside: D",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "compact",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "compact",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "regular",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: B",
+            "glyph outside: T",
+            "glyph outside: C",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 0",
+            "glyph outside: 0",
+            "glyph outside: U",
+            "glyph outside: S",
+            "glyph outside: D",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "regular",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 1,
+          "density": "regular",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "compact",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: B",
+            "glyph outside: T",
+            "glyph outside: C",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 0",
+            "glyph outside: 0",
+            "glyph outside: U",
+            "glyph outside: S",
+            "glyph outside: D",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "compact",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "compact",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "regular",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: B",
+            "glyph outside: T",
+            "glyph outside: C",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 0",
+            "glyph outside: 0",
+            "glyph outside: U",
+            "glyph outside: S",
+            "glyph outside: D",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "regular",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "table overflow"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "ltr",
+          "scale": 2,
+          "density": "regular",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "compact",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "compact",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "compact",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "regular",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "regular",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 1,
+          "density": "regular",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "compact",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "compact",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "compact",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "regular",
+          "mode": "primary",
+          "failures": [
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "glyph outside: 9",
+            "glyph outside: 8",
+            "glyph outside: 7",
+            "glyph outside: 6",
+            "glyph outside: 5",
+            "glyph outside: 4",
+            "glyph outside: 3",
+            "glyph outside: 2",
+            "glyph outside: 1",
+            "glyph outside: 0",
+            "numeric text truncates",
+            "numeric text truncates"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "regular",
+          "mode": "slot",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "table",
+          "dir": "rtl",
+          "scale": 2,
+          "density": "regular",
+          "mode": "columns",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "glyph outside: 0",
+            "glyph outside: .",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8"
+          ]
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "short",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "long",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "filtered",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "short",
+          "failures": [],
+          "truncatedLabels": 0
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "long",
+          "failures": [],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "filtered",
+          "failures": [],
+          "truncatedLabels": 0
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "short",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: и",
+            "glyph outside: з",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "long",
+          "failures": [
+            "glyph outside: 8",
+            "glyph outside: и",
+            "glyph outside: з",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: 9",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "filtered",
+          "failures": [
+            "glyph outside: 4",
+            "glyph outside: 5",
+            "glyph outside: 6",
+            "glyph outside: 7",
+            "glyph outside: 8",
+            "glyph outside: п",
+            "glyph outside: о",
+            "glyph outside: ф",
+            "glyph outside: и",
+            "glyph outside: л",
+            "glyph outside: ь",
+            "glyph outside: т",
+            "glyph outside: р",
+            "glyph outside: у",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "short",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "long",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "ltr",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "filtered",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "short",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "long",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 280,
+          "labelMode": "filtered",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "short",
+          "failures": [],
+          "truncatedLabels": 0
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "long",
+          "failures": [],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 1,
+          "width": 600,
+          "labelMode": "filtered",
+          "failures": [],
+          "truncatedLabels": 0
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "short",
+          "failures": [
+            "glyph outside: В",
+            "glyph outside: ы",
+            "glyph outside: б",
+            "glyph outside: р",
+            "glyph outside: а",
+            "glyph outside: н",
+            "glyph outside: о",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "long",
+          "failures": [
+            "glyph outside: В",
+            "glyph outside: ы",
+            "glyph outside: б",
+            "glyph outside: р",
+            "glyph outside: а",
+            "glyph outside: н",
+            "glyph outside: о",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "glyph outside: 4",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 280,
+          "labelMode": "filtered",
+          "failures": [
+            "glyph outside: В",
+            "glyph outside: ы",
+            "glyph outside: б",
+            "glyph outside: р",
+            "glyph outside: а",
+            "glyph outside: н",
+            "glyph outside: ы",
+            "glyph outside: в",
+            "glyph outside: с",
+            "glyph outside: е",
+            "glyph outside: 1",
+            "glyph outside: 2",
+            "glyph outside: 3",
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "short",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "long",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        },
+        {
+          "kind": "bulk",
+          "dir": "rtl",
+          "scale": 2,
+          "width": 600,
+          "labelMode": "filtered",
+          "failures": [
+            "bar overflow",
+            "action outside bar",
+            "action outside bar",
+            "action outside bar",
+            "controls/count overlap"
+          ],
+          "truncatedLabels": 2
+        }
+      ]
+    }
+  },
+  "vueAfterCssBeforeFragmentFix": {
+    "engine": "chromium",
+    "framework": "vue-ssr",
+    "baselineCss": false,
+    "version": "153.0.8010.12",
+    "checks": 48,
+    "failed": 8,
+    "results": [
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 1,
+        "density": "compact",
+        "mode": "primary",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 1,
+        "density": "compact",
+        "mode": "slot",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 1,
+        "density": "compact",
+        "mode": "columns",
+        "failures": [
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5"
+        ]
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 1,
+        "density": "regular",
+        "mode": "primary",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 1,
+        "density": "regular",
+        "mode": "slot",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 1,
+        "density": "regular",
+        "mode": "columns",
+        "failures": [
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5"
+        ]
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 2,
+        "density": "compact",
+        "mode": "primary",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 2,
+        "density": "compact",
+        "mode": "slot",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 2,
+        "density": "compact",
+        "mode": "columns",
+        "failures": [
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: .",
+          "glyph outside: 1"
+        ]
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 2,
+        "density": "regular",
+        "mode": "primary",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 2,
+        "density": "regular",
+        "mode": "slot",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "ltr",
+        "scale": 2,
+        "density": "regular",
+        "mode": "columns",
+        "failures": [
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: .",
+          "glyph outside: 1"
+        ]
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 1,
+        "density": "compact",
+        "mode": "primary",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 1,
+        "density": "compact",
+        "mode": "slot",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 1,
+        "density": "compact",
+        "mode": "columns",
+        "failures": [
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: .",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8"
+        ]
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 1,
+        "density": "regular",
+        "mode": "primary",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 1,
+        "density": "regular",
+        "mode": "slot",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 1,
+        "density": "regular",
+        "mode": "columns",
+        "failures": [
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: .",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8"
+        ]
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 2,
+        "density": "compact",
+        "mode": "primary",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 2,
+        "density": "compact",
+        "mode": "slot",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 2,
+        "density": "compact",
+        "mode": "columns",
+        "failures": [
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: .",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8"
+        ]
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 2,
+        "density": "regular",
+        "mode": "primary",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 2,
+        "density": "regular",
+        "mode": "slot",
+        "failures": []
+      },
+      {
+        "kind": "table",
+        "dir": "rtl",
+        "scale": 2,
+        "density": "regular",
+        "mode": "columns",
+        "failures": [
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8",
+          "glyph outside: 9",
+          "glyph outside: 0",
+          "glyph outside: .",
+          "glyph outside: 1",
+          "glyph outside: 2",
+          "glyph outside: 3",
+          "glyph outside: 4",
+          "glyph outside: 5",
+          "glyph outside: 6",
+          "glyph outside: 7",
+          "glyph outside: 8"
+        ]
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 1,
+        "width": 280,
+        "labelMode": "short",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 1,
+        "width": 280,
+        "labelMode": "long",
+        "failures": [],
+        "truncatedLabels": 1
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 1,
+        "width": 280,
+        "labelMode": "filtered",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 1,
+        "width": 600,
+        "labelMode": "short",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 1,
+        "width": 600,
+        "labelMode": "long",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 1,
+        "width": 600,
+        "labelMode": "filtered",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 2,
+        "width": 280,
+        "labelMode": "short",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 2,
+        "width": 280,
+        "labelMode": "long",
+        "failures": [],
+        "truncatedLabels": 2
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 2,
+        "width": 280,
+        "labelMode": "filtered",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 2,
+        "width": 600,
+        "labelMode": "short",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 2,
+        "width": 600,
+        "labelMode": "long",
+        "failures": [],
+        "truncatedLabels": 1
+      },
+      {
+        "kind": "bulk",
+        "dir": "ltr",
+        "scale": 2,
+        "width": 600,
+        "labelMode": "filtered",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 1,
+        "width": 280,
+        "labelMode": "short",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 1,
+        "width": 280,
+        "labelMode": "long",
+        "failures": [],
+        "truncatedLabels": 1
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 1,
+        "width": 280,
+        "labelMode": "filtered",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 1,
+        "width": 600,
+        "labelMode": "short",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 1,
+        "width": 600,
+        "labelMode": "long",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 1,
+        "width": 600,
+        "labelMode": "filtered",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 2,
+        "width": 280,
+        "labelMode": "short",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 2,
+        "width": 280,
+        "labelMode": "long",
+        "failures": [],
+        "truncatedLabels": 2
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 2,
+        "width": 280,
+        "labelMode": "filtered",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 2,
+        "width": 600,
+        "labelMode": "short",
+        "failures": [],
+        "truncatedLabels": 0
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 2,
+        "width": 600,
+        "labelMode": "long",
+        "failures": [],
+        "truncatedLabels": 1
+      },
+      {
+        "kind": "bulk",
+        "dir": "rtl",
+        "scale": 2,
+        "width": 600,
+        "labelMode": "filtered",
+        "failures": [],
+        "truncatedLabels": 0
+      }
+    ]
+  },
+  "finalGeometry": {
+    "chromium": {
+      "react": {
+        "engine": "chromium",
+        "framework": "react",
+        "baselineCss": false,
+        "version": "153.0.8010.12",
+        "checks": 48,
+        "failed": 0,
+        "results": [
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 2
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 2
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          }
+        ]
+      },
+      "vue": {
+        "engine": "chromium",
+        "framework": "vue-ssr",
+        "baselineCss": false,
+        "version": "153.0.8010.12",
+        "checks": 48,
+        "failed": 0,
+        "results": [
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 2
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 2
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          }
+        ]
+      }
+    },
+    "firefox": {
+      "react": {
+        "engine": "firefox",
+        "framework": "react",
+        "baselineCss": false,
+        "version": "155.0",
+        "checks": 48,
+        "failed": 0,
+        "results": [
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 2
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 2
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          }
+        ]
+      },
+      "vue": {
+        "engine": "firefox",
+        "framework": "vue-ssr",
+        "baselineCss": false,
+        "version": "155.0",
+        "checks": 48,
+        "failed": 0,
+        "results": [
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 1,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "ltr",
+            "scale": 2,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 1,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "compact",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "primary",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "slot",
+            "failures": []
+          },
+          {
+            "kind": "table",
+            "dir": "rtl",
+            "scale": 2,
+            "density": "regular",
+            "mode": "columns",
+            "failures": []
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 2
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "ltr",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 1,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 2
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 280,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "short",
+            "failures": [],
+            "truncatedLabels": 0
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "long",
+            "failures": [],
+            "truncatedLabels": 1
+          },
+          {
+            "kind": "bulk",
+            "dir": "rtl",
+            "scale": 2,
+            "width": 600,
+            "labelMode": "filtered",
+            "failures": [],
+            "truncatedLabels": 0
+          }
+        ]
+      }
+    }
+  },
+  "mountedVue": {
+    "before": {
+      "checks": 17,
+      "passed": 14,
+      "failed": 3,
+      "failures": [
+        "nested compiled slot text is isolated",
+        "slot text update reaches bdi",
+        "slotted scope applies to isolated text in DOM"
+      ],
+      "warnings": []
+    },
+    "after": {
+      "checks": 17,
+      "passed": 17,
+      "failed": 0,
+      "failures": [],
+      "warnings": []
+    }
+  },
+  "q6": {
+    "chromium": {
+      "date": "2026-12-09",
+      "engine": "chromium",
+      "keyboardMode": "platform-default",
+      "browserVersion": "153.0.8010.12",
+      "chromium": "153.0.8010.12",
+      "fit": true,
+      "checks": [
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":24,\"right\":296,\"vw\":320,\"top\":124,\"bottom\":516,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":320,\"vw\":320,\"top\":372,\"bottom\":640,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":40,\"right\":600,\"vw\":640,\"top\":29,\"bottom\":421,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":640,\"vw\":640,\"top\":182,\"bottom\":450,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "workers: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        }
+      ],
+      "reflow": [
+        {
+          "mode": "320 px",
+          "id": "b2c",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "workers",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            " «Продолжить»"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "monitoring",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-chart-card__title «Скорость вентиляторов · »"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "b2c",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "workers",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "monitoring",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        }
+      ],
+      "rtl": [
+        {
+          "id": "b2c",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1022,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "workers",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1084,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "withdraw",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": 484,
+          "dialog": 720,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "monitoring",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "mobile",
+          "vw": 375,
+          "doc": 375,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": null,
+          "close": 36,
+          "dialog": 188,
+          "back": 339,
+          "title": null,
+          "thFirst": null,
+          "checkbox": 349,
+          "chevron": "matrix(-1, 0, 0, 1, 0, 0)|none",
+          "numbersReordered": []
+        },
+        {
+          "id": "css",
+          "physical": {
+            "border-right": 1,
+            "border-left": 4,
+            "padding-right": 2,
+            "padding-left": 1,
+            "left:": 47,
+            "right:": 24
+          },
+          "logical": 31,
+          "rtlRules": 2
+        }
+      ]
+    },
+    "firefox": {
+      "date": "2026-12-09",
+      "engine": "firefox",
+      "keyboardMode": "platform-default",
+      "browserVersion": "155.0",
+      "fit": true,
+      "checks": [
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":24,\"right\":296,\"vw\":320,\"top\":124,\"bottom\":516,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":320,\"vw\":320,\"top\":372,\"bottom\":640,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":40,\"right\":600,\"vw\":640,\"top\":29,\"bottom\":421,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":640,\"vw\":640,\"top\":182,\"bottom\":450,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "workers: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        }
+      ],
+      "reflow": [
+        {
+          "mode": "320 px",
+          "id": "b2c",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "workers",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            " «Продолжить»"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "monitoring",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-chart-card__title «Скорость вентиляторов · »"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "b2c",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "workers",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "monitoring",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        }
+      ],
+      "rtl": [
+        {
+          "id": "b2c",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1022,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "workers",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1084,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "withdraw",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": 484,
+          "dialog": 720,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "monitoring",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "mobile",
+          "vw": 375,
+          "doc": 375,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": null,
+          "close": 36,
+          "dialog": 188,
+          "back": 339,
+          "title": null,
+          "thFirst": null,
+          "checkbox": 349,
+          "chevron": "matrix(-1, 0, 0, 1, 0, 0)|none",
+          "numbersReordered": []
+        },
+        {
+          "id": "css",
+          "physical": {
+            "border-right": 1,
+            "border-left": 4,
+            "padding-right": 2,
+            "padding-left": 1,
+            "left:": 47,
+            "right:": 24
+          },
+          "logical": 31,
+          "rtlRules": 2
+        }
+      ]
+    }
+  },
+  "otherChecks": {
+    "q2": {
+      "passed": 514,
+      "total": 514
+    },
+    "dom": {
+      "passed": 140,
+      "total": 140
+    },
+    "ssr": {
+      "reactComponents": 96,
+      "vueComponents": 96,
+      "reactRenders": 1508,
+      "vueRenders": 1096,
+      "phase": "before scope metadata preservation; final mounted/Q2/DOM cover subsequent change"
+    },
+    "selectedCss": {
+      "passed": 10,
+      "total": 10
+    },
+    "contractsCheck": {
+      "remainingErrors": [
+        "CDS JS hash differs from published snapshot",
+        "CDS types hash differs from published snapshot"
+      ],
+      "postChainChecks": [
+        "patterns",
+        "cds-registry",
+        "parity (4 existing advisories)",
+        "agent-docs"
+      ]
+    }
+  },
+  "reviewResolutions": [
+    "Scope direct bdi selector to End to preserve Start columns",
+    "Exercise Table columns/rows path and increase all Bulk action text",
+    "Preserve existing Button truncation; test exact accessible names and no overlap",
+    "Add real Vue SSR geometry; reject stale source hashes",
+    "Fix nested Fragment isolation; preserve scope metadata and refs",
+    "Add mounted compiled-template update/reorder/state/scoped-style regression"
+  ],
+  "limitations": [
+    "WebKit for this wave not run: automatic approval review rejected direct local execution without explicit resourcectl bypass. User clarification pending.",
+    "Vue geometry uses SSR HTML; mounted jsdom test covers live updates, not full browser hydration.",
+    "Native devices and screen readers not accepted.",
+    "Figma not changed; Claude chat Organization disabled re-confirmed through Chrome 2026-12-09.",
+    "E-495 product confirmation screens require integration acceptance."
+  ],
+  "sourceHashes": {
+    "packages/vue/src/bidi.js": "0fb327aa9a978da188222892ac20719178064bae2e49133b4d7a55277b060fb5",
+    "packages/styles/components.css": "0e86e9228312161900cfa32b319f7df21744e6f79ee154b49fceeaca3d2935ec",
+    "tests/q6/table-bulk.mjs": "6b37079cb9c4408bbfedbbf64d4c53e47ffa4f06f100c6e9eb19eababfcc9c17",
+    "tests/q6/table-bulk-vue-fixture.mjs": "29f3904127abb947685d6a29926cfae6f96733ad984c709157536058bcdb41a9",
+    "tests/code/bidi.mjs": "8dd03cce425b38aa817fef663fd5b7c79b327c3e68aff42512b6bd12824e1bc8"
+  }
+}

@@ -6,3 +6,8 @@
   box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle), 0 1px 2px var(--shadow-key), 0 8px 24px -4px var(--shadow-ambient); }
 .emcd-bulk-bar__count { flex: none; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .emcd-bulk-bar__actions { display: inline-flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
+
+/* R-DAT-04 / E-495: keep the exact selection count visible and all actions within the bar. */
+.emcd-bulk-bar { flex-wrap: wrap; }
+.emcd-bulk-bar__count { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.emcd-bulk-bar__actions { flex-wrap: wrap; }

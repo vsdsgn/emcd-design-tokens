@@ -18,3 +18,7 @@
 .emcd-td--no-data .emcd-td__primary { color: var(--text-tertiary); }
 .emcd-td--stale, .emcd-td--stale .emcd-td__primary { color: var(--text-secondary); }
 .emcd-td--stale .emcd-data-age { max-width: 100%; }
+
+/* R-DAT-04 / E-495: End is the existing numeric/amount column. Text columns retain ellipsis. */
+.emcd-td--end :is(.emcd-td__primary, .emcd-td__secondary) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.emcd-td--end .emcd-td__content > bdi { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

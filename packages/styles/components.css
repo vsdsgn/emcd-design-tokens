@@ -559,6 +559,11 @@
 .emcd-bulk-bar__count { flex: none; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .emcd-bulk-bar__actions { display: inline-flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
 
+/* R-DAT-04 / E-495: keep the exact selection count visible and all actions within the bar. */
+.emcd-bulk-bar { flex-wrap: wrap; }
+.emcd-bulk-bar__count { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.emcd-bulk-bar__actions { flex-wrap: wrap; }
+
 /* Amount — 🟡 beta (Figma «🟡 Amount»: Size × Sign × Align). Сумма, тикер через неразрывный пробел, фиат второй строкой.
    S 12 / M 14 — font/family/text Medium (22.11, по production: суммы Medium ×56, Regular — ни одной; фиат — Regular) с табличными цифрами (моно снято 17.11); L — type/heading/lg (Web 24, Compact 20; 19.11, было heading/xl = 32 на Web) Bold, тикер того же кегля Medium; XL — display Bold. Списание не красное. */
 .emcd-amount { --fs: var(--type-body-sm-size, 12px); --lh: var(--type-body-sm-line-height, 16px); --ff: var(--font-sans); --fw: var(--font-weight-medium, 500);
@@ -1609,6 +1614,10 @@ button.emcd-page-dot:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-
 .emcd-td--no-data .emcd-td__primary { color: var(--text-tertiary); }
 .emcd-td--stale, .emcd-td--stale .emcd-td__primary { color: var(--text-secondary); }
 .emcd-td--stale .emcd-data-age { max-width: 100%; }
+
+/* R-DAT-04 / E-495: End is the existing numeric/amount column. Text columns retain ellipsis. */
+.emcd-td--end :is(.emcd-td__primary, .emcd-td__secondary) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.emcd-td--end .emcd-td__content > bdi { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 
 /* Table row — 🟡 beta (Figma «🟡 Table row»: Density × Selected × State). tr из Table cell: Compact 48 (size/table/row-sm) · Regular 64 (size/row/lg); разделитель снизу border/subtle;
    без своих боковых полей. Selected — accent/subtle. Кликабельная (onClick) — Hover / Pressed слоем state/layer, фокус — внутреннее кольцо. */
