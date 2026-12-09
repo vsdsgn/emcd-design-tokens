@@ -220,7 +220,7 @@
    "kind": "full",
    "status": "draft",
    "level": "organism",
-   "version": "18d75064a11c",
+   "version": "3aeadbd4e158",
    "file": "chart-gauge.json",
    "md": "docs/components/chart-gauge.md"
   },
@@ -407,7 +407,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "widget",
-   "version": "aa45417ec8ff",
+   "version": "dc4e96c45366",
    "file": "fleet-summary.json",
    "md": "docs/components/fleet-summary.md"
   },

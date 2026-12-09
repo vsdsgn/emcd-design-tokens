@@ -20136,7 +20136,8 @@
        "r:radius/xs"
       ],
       "legend": [
-       "gap:space/24"
+       "gap:space/24",
+       "gap2:space/4"
       ],
       "item · Используемая": [
        "gap:space/6",

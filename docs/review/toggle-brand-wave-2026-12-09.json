@@ -1,0 +1,135 @@
+{
+  "phase": "sample geometry correction",
+  "mutation": {
+    "before": [
+      {
+        "id": "I3406:22607;81:451;3406:23389;1926:4304",
+        "width": 244,
+        "height": 44,
+        "layoutSizingHorizontal": "HUG",
+        "textAutoResize": null
+      },
+      {
+        "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:604",
+        "width": 196,
+        "height": 44,
+        "layoutSizingHorizontal": "HUG",
+        "textAutoResize": null
+      },
+      {
+        "id": "I3406:22607;81:451;3406:23389;1926:4304;2377:214",
+        "width": 161,
+        "height": 24,
+        "layoutSizingHorizontal": "HUG",
+        "textAutoResize": null
+      },
+      {
+        "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:606",
+        "width": 184,
+        "height": 16,
+        "layoutSizingHorizontal": "HUG",
+        "textAutoResize": "WIDTH_AND_HEIGHT"
+      },
+      {
+        "id": "I3408:45726;3400:5759;44:84",
+        "width": 95,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "textAutoResize": "HEIGHT"
+      },
+      {
+        "id": "I3408:45436;3400:1876",
+        "width": 85,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "textAutoResize": "HEIGHT"
+      },
+      {
+        "id": "I3408:45436;3400:1880",
+        "width": 48,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "textAutoResize": "HEIGHT"
+      }
+    ],
+    "after": [
+      {
+        "id": "I3406:22607;81:451;3406:23389;1926:4304",
+        "width": 480,
+        "height": 44,
+        "layoutSizingHorizontal": "FILL",
+        "characters": null,
+        "fontName": null
+      },
+      {
+        "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:604",
+        "width": 432,
+        "height": 44,
+        "layoutSizingHorizontal": "FILL",
+        "characters": null,
+        "fontName": null
+      },
+      {
+        "id": "I3406:22607;81:451;3406:23389;1926:4304;2377:214",
+        "width": 420,
+        "height": 24,
+        "layoutSizingHorizontal": "FILL",
+        "characters": null,
+        "fontName": null
+      },
+      {
+        "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:606",
+        "width": 420,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "characters": "Входит в общий лимит кабинета",
+        "fontName": {
+          "family": "Roobert PRO",
+          "style": "Medium"
+        }
+      },
+      {
+        "id": "I3408:45726;3400:5759;44:84",
+        "width": 101,
+        "height": 16,
+        "layoutSizingHorizontal": "HUG",
+        "characters": "Перегрузка 112 %",
+        "fontName": {
+          "family": "Onest",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        }
+      },
+      {
+        "id": "I3408:45436;3400:1876",
+        "width": 85,
+        "height": 16,
+        "layoutSizingHorizontal": "HUG",
+        "characters": "Используемая",
+        "fontName": {
+          "family": "Onest",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        }
+      },
+      {
+        "id": "I3408:45436;3400:1880",
+        "width": 48,
+        "height": 16,
+        "layoutSizingHorizontal": "HUG",
+        "characters": "Остаток",
+        "fontName": {
+          "family": "Onest",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        }
+      }
+    ]
+  }
+}
