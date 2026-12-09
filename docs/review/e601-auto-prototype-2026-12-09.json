@@ -1,0 +1,5920 @@
+{
+  "date": "2026-12-09",
+  "stage": "prototype-rejected-no-promotion",
+  "source": {
+    "set": "323:227",
+    "default": "323:3",
+    "defs": {
+      "Status": {
+        "type": "VARIANT",
+        "defaultValue": "Off",
+        "variantOptions": [
+          "Off",
+          "On"
+        ]
+      },
+      "Size": {
+        "type": "VARIANT",
+        "defaultValue": "M",
+        "variantOptions": [
+          "S",
+          "M"
+        ]
+      },
+      "Control position": {
+        "type": "VARIANT",
+        "defaultValue": "End",
+        "variantOptions": [
+          "End",
+          "Start"
+        ]
+      },
+      "State": {
+        "type": "VARIANT",
+        "defaultValue": "Default",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Disabled"
+        ]
+      }
+    },
+    "variants": [
+      {
+        "id": "323:3",
+        "name": "Status=Off, Size=M, Control position=End, State=Default",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:17",
+        "name": "Status=Off, Size=M, Control position=End, State=Hover",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:31",
+        "name": "Status=Off, Size=M, Control position=End, State=Pressed",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:45",
+        "name": "Status=Off, Size=M, Control position=End, State=Disabled",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:59",
+        "name": "Status=Off, Size=S, Control position=End, State=Default",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:73",
+        "name": "Status=Off, Size=S, Control position=End, State=Hover",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:87",
+        "name": "Status=Off, Size=S, Control position=End, State=Pressed",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:101",
+        "name": "Status=Off, Size=S, Control position=End, State=Disabled",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:115",
+        "name": "Status=On, Size=M, Control position=End, State=Default",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:129",
+        "name": "Status=On, Size=M, Control position=End, State=Hover",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:143",
+        "name": "Status=On, Size=M, Control position=End, State=Pressed",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:157",
+        "name": "Status=On, Size=M, Control position=End, State=Disabled",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:171",
+        "name": "Status=On, Size=S, Control position=End, State=Default",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:185",
+        "name": "Status=On, Size=S, Control position=End, State=Hover",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:199",
+        "name": "Status=On, Size=S, Control position=End, State=Pressed",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "323:213",
+        "name": "Status=On, Size=S, Control position=End, State=Disabled",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1170",
+        "name": "Status=Off, Size=M, Control position=Start, State=Default",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1184",
+        "name": "Status=Off, Size=M, Control position=Start, State=Hover",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1198",
+        "name": "Status=Off, Size=M, Control position=Start, State=Pressed",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1212",
+        "name": "Status=Off, Size=M, Control position=Start, State=Disabled",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1226",
+        "name": "Status=Off, Size=S, Control position=Start, State=Default",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1240",
+        "name": "Status=Off, Size=S, Control position=Start, State=Hover",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1254",
+        "name": "Status=Off, Size=S, Control position=Start, State=Pressed",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1268",
+        "name": "Status=Off, Size=S, Control position=Start, State=Disabled",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1282",
+        "name": "Status=On, Size=M, Control position=Start, State=Default",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1296",
+        "name": "Status=On, Size=M, Control position=Start, State=Hover",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1310",
+        "name": "Status=On, Size=M, Control position=Start, State=Pressed",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1324",
+        "name": "Status=On, Size=M, Control position=Start, State=Disabled",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1338",
+        "name": "Status=On, Size=S, Control position=Start, State=Default",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1352",
+        "name": "Status=On, Size=S, Control position=Start, State=Hover",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1366",
+        "name": "Status=On, Size=S, Control position=Start, State=Pressed",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      },
+      {
+        "id": "342:1380",
+        "name": "Status=On, Size=S, Control position=Start, State=Disabled",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG"
+      }
+    ],
+    "tree": {
+      "id": "323:3",
+      "name": "Status=Off, Size=M, Control position=End, State=Default",
+      "type": "COMPONENT",
+      "w": 144,
+      "h": 28,
+      "x": 0,
+      "y": 0,
+      "hs": "HUG",
+      "vs": "HUG",
+      "layout": "HORIZONTAL",
+      "max": 480,
+      "min": null,
+      "spacing": 0,
+      "visible": true,
+      "refs": {},
+      "children": [
+        {
+          "id": "1926:4188",
+          "name": "_Selection control",
+          "type": "INSTANCE",
+          "w": 144,
+          "h": 28,
+          "x": 0,
+          "y": 0,
+          "hs": "HUG",
+          "vs": "HUG",
+          "layout": "HORIZONTAL",
+          "max": 480,
+          "min": null,
+          "spacing": 12,
+          "visible": true,
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:532",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "refs": {},
+          "children": [
+            {
+              "id": "I1926:4188;1845:604",
+              "name": "text",
+              "type": "FRAME",
+              "w": 96,
+              "h": 26,
+              "x": 0,
+              "y": 0,
+              "hs": "HUG",
+              "vs": "HUG",
+              "layout": "VERTICAL",
+              "max": 432,
+              "min": null,
+              "spacing": 2,
+              "visible": true,
+              "refs": {
+                "visible": "Show label#1845:17"
+              },
+              "children": [
+                {
+                  "id": "I1926:4188;2377:214",
+                  "name": "label row",
+                  "type": "FRAME",
+                  "w": 84,
+                  "h": 24,
+                  "x": 0,
+                  "y": 2,
+                  "hs": "HUG",
+                  "vs": "HUG",
+                  "layout": "HORIZONTAL",
+                  "max": 420,
+                  "min": null,
+                  "spacing": 8,
+                  "visible": true,
+                  "refs": {},
+                  "children": [
+                    {
+                      "id": "I1926:4188;1845:605",
+                      "name": "label",
+                      "type": "TEXT",
+                      "w": 84,
+                      "h": 24,
+                      "x": 0,
+                      "y": 0,
+                      "hs": "FILL",
+                      "vs": "HUG",
+                      "max": 420,
+                      "min": null,
+                      "visible": true,
+                      "refs": {
+                        "characters": "Label#1845:0"
+                      },
+                      "characters": "Автовывод",
+                      "auto": "HEIGHT",
+                      "maxLines": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "I1926:4188;1845:607",
+              "name": "control",
+              "type": "FRAME",
+              "w": 48,
+              "h": 28,
+              "x": 96,
+              "y": 0,
+              "hs": "FIXED",
+              "vs": "FIXED",
+              "layout": "NONE",
+              "max": null,
+              "min": null,
+              "spacing": 0,
+              "visible": true,
+              "refs": {},
+              "children": [
+                {
+                  "id": "I1926:4188;1845:617",
+                  "name": "Control",
+                  "type": "INSTANCE",
+                  "w": 48,
+                  "h": 28,
+                  "x": 0,
+                  "y": 0,
+                  "hs": "FIXED",
+                  "vs": "FIXED",
+                  "layout": "NONE",
+                  "max": null,
+                  "min": null,
+                  "spacing": 0,
+                  "visible": true,
+                  "props": {
+                    "Focus ring#1843:17": {
+                      "type": "BOOLEAN",
+                      "value": false
+                    },
+                    "Status": {
+                      "value": "Off",
+                      "type": "VARIANT",
+                      "boundVariables": {}
+                    },
+                    "Size": {
+                      "value": "M",
+                      "type": "VARIANT",
+                      "boundVariables": {}
+                    },
+                    "State": {
+                      "value": "Default",
+                      "type": "VARIANT",
+                      "boundVariables": {}
+                    }
+                  },
+                  "refs": {
+                    "mainComponent": "Control#1845:102"
+                  },
+                  "children": [
+                    {
+                      "id": "I1926:4188;1845:617;1843:533",
+                      "name": "track",
+                      "type": "FRAME",
+                      "w": 48,
+                      "h": 28,
+                      "x": 0,
+                      "y": 0,
+                      "hs": "FIXED",
+                      "vs": "FIXED",
+                      "layout": "NONE",
+                      "max": null,
+                      "min": null,
+                      "spacing": 0,
+                      "visible": true,
+                      "refs": {},
+                      "children": [
+                        {
+                          "id": "I1926:4188;1845:617;1843:535",
+                          "name": "knob",
+                          "type": "ELLIPSE",
+                          "w": 20,
+                          "h": 20,
+                          "x": 4,
+                          "y": 4,
+                          "hs": "FIXED",
+                          "vs": "FIXED",
+                          "max": null,
+                          "min": null,
+                          "visible": true,
+                          "refs": {}
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "I1926:4188;1845:613",
+              "name": "hit area · web",
+              "type": "FRAME",
+              "w": 144,
+              "h": 28,
+              "x": 0,
+              "y": 0,
+              "hs": "FIXED",
+              "vs": "FIXED",
+              "layout": "NONE",
+              "max": null,
+              "min": null,
+              "spacing": 0,
+              "visible": true,
+              "refs": {},
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "qa": {
+    "page": "3485:1250",
+    "set": "3485:1251",
+    "pairs": [
+      {
+        "name": "Status=Off, Size=M, Control position=End, State=Default",
+        "old": "3485:1316",
+        "candidate": "3485:1332",
+        "master": "3485:1252"
+      },
+      {
+        "name": "Status=Off, Size=S, Control position=End, State=Default",
+        "old": "3485:1362",
+        "candidate": "3485:1378",
+        "master": "3485:1260"
+      },
+      {
+        "name": "Status=Off, Size=M, Control position=Start, State=Default",
+        "old": "3485:1408",
+        "candidate": "3485:1424",
+        "master": "3485:1284"
+      },
+      {
+        "name": "Status=Off, Size=S, Control position=Start, State=Default",
+        "old": "3485:1454",
+        "candidate": "3485:1470",
+        "master": "3485:1292"
+      }
+    ],
+    "variants": [
+      {
+        "id": "3485:1252",
+        "name": "Status=Off, Size=M, Control position=End, State=Default",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1254",
+        "name": "Status=Off, Size=M, Control position=End, State=Hover",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1256",
+        "name": "Status=Off, Size=M, Control position=End, State=Pressed",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1258",
+        "name": "Status=Off, Size=M, Control position=End, State=Disabled",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1260",
+        "name": "Status=Off, Size=S, Control position=End, State=Default",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1262",
+        "name": "Status=Off, Size=S, Control position=End, State=Hover",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1264",
+        "name": "Status=Off, Size=S, Control position=End, State=Pressed",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1266",
+        "name": "Status=Off, Size=S, Control position=End, State=Disabled",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1268",
+        "name": "Status=On, Size=M, Control position=End, State=Default",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1270",
+        "name": "Status=On, Size=M, Control position=End, State=Hover",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1272",
+        "name": "Status=On, Size=M, Control position=End, State=Pressed",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1274",
+        "name": "Status=On, Size=M, Control position=End, State=Disabled",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1276",
+        "name": "Status=On, Size=S, Control position=End, State=Default",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1278",
+        "name": "Status=On, Size=S, Control position=End, State=Hover",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1280",
+        "name": "Status=On, Size=S, Control position=End, State=Pressed",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1282",
+        "name": "Status=On, Size=S, Control position=End, State=Disabled",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1284",
+        "name": "Status=Off, Size=M, Control position=Start, State=Default",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1286",
+        "name": "Status=Off, Size=M, Control position=Start, State=Hover",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1288",
+        "name": "Status=Off, Size=M, Control position=Start, State=Pressed",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1290",
+        "name": "Status=Off, Size=M, Control position=Start, State=Disabled",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1292",
+        "name": "Status=Off, Size=S, Control position=Start, State=Default",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1294",
+        "name": "Status=Off, Size=S, Control position=Start, State=Hover",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1296",
+        "name": "Status=Off, Size=S, Control position=Start, State=Pressed",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1298",
+        "name": "Status=Off, Size=S, Control position=Start, State=Disabled",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1300",
+        "name": "Status=On, Size=M, Control position=Start, State=Default",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1302",
+        "name": "Status=On, Size=M, Control position=Start, State=Hover",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1304",
+        "name": "Status=On, Size=M, Control position=Start, State=Pressed",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1306",
+        "name": "Status=On, Size=M, Control position=Start, State=Disabled",
+        "w": 144,
+        "h": 28
+      },
+      {
+        "id": "3485:1308",
+        "name": "Status=On, Size=S, Control position=Start, State=Default",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1310",
+        "name": "Status=On, Size=S, Control position=Start, State=Hover",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1312",
+        "name": "Status=On, Size=S, Control position=Start, State=Pressed",
+        "w": 126,
+        "h": 24
+      },
+      {
+        "id": "3485:1314",
+        "name": "Status=On, Size=S, Control position=Start, State=Disabled",
+        "w": 126,
+        "h": 24
+      }
+    ],
+    "sample": {
+      "id": "3485:1252",
+      "name": "Status=Off, Size=M, Control position=End, State=Default",
+      "type": "COMPONENT",
+      "w": 144,
+      "h": 28,
+      "hs": "HUG",
+      "vs": "HUG",
+      "visible": true,
+      "max": 480,
+      "pad": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "id": "3485:1253",
+          "name": "_Selection control",
+          "type": "INSTANCE",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "vs": "HUG",
+          "visible": true,
+          "max": 480,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "id": "I3485:1253;1845:604",
+              "name": "text",
+              "type": "FRAME",
+              "w": 96,
+              "h": 26,
+              "hs": "HUG",
+              "vs": "HUG",
+              "visible": true,
+              "max": 432,
+              "pad": [
+                2,
+                12,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "id": "I3485:1253;2377:214",
+                  "name": "label row",
+                  "type": "FRAME",
+                  "w": 84,
+                  "h": 24,
+                  "hs": "HUG",
+                  "vs": "HUG",
+                  "visible": true,
+                  "max": 420,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "id": "I3485:1253;1845:605",
+                      "name": "label",
+                      "type": "TEXT",
+                      "w": 84,
+                      "h": 24,
+                      "hs": "FILL",
+                      "vs": "HUG",
+                      "visible": true,
+                      "max": 420,
+                      "auto": "HEIGHT",
+                      "pad": [
+                        null,
+                        null,
+                        null,
+                        null
+                      ]
+                    },
+                    {
+                      "id": "I3485:1253;2377:215",
+                      "name": "badge",
+                      "type": "INSTANCE",
+                      "w": 57,
+                      "h": 20,
+                      "hs": "HUG",
+                      "vs": "FIXED",
+                      "visible": false,
+                      "max": 160,
+                      "pad": [
+                        0,
+                        8,
+                        0,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "id": "I3485:1253;2377:215;44:24",
+                          "name": "icon",
+                          "type": "INSTANCE",
+                          "w": 12,
+                          "h": 12,
+                          "hs": "FIXED",
+                          "vs": "FIXED",
+                          "visible": false,
+                          "max": null,
+                          "pad": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "id": "I3485:1253;2377:215;44:24;99:482",
+                              "name": "glyph",
+                              "type": "VECTOR",
+                              "w": 7,
+                              "h": 7,
+                              "hs": "FIXED",
+                              "vs": "FIXED",
+                              "visible": true,
+                              "max": null,
+                              "pad": [
+                                null,
+                                null,
+                                null,
+                                null
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "I3485:1253;2377:215;44:28",
+                          "name": "label",
+                          "type": "TEXT",
+                          "w": 41,
+                          "h": 16,
+                          "hs": "FILL",
+                          "vs": "HUG",
+                          "visible": true,
+                          "max": 112,
+                          "auto": "HEIGHT",
+                          "pad": [
+                            null,
+                            null,
+                            null,
+                            null
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "I3485:1253;1845:606",
+                  "name": "description",
+                  "type": "TEXT",
+                  "w": 271,
+                  "h": 16,
+                  "hs": "FIXED",
+                  "vs": "FIXED",
+                  "visible": false,
+                  "max": 420,
+                  "auto": "WIDTH_AND_HEIGHT",
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "I3485:1253;1845:607",
+              "name": "control",
+              "type": "FRAME",
+              "w": 48,
+              "h": 28,
+              "hs": "FIXED",
+              "vs": "FIXED",
+              "visible": true,
+              "max": null,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "id": "I3485:1253;1845:617",
+                  "name": "Control",
+                  "type": "INSTANCE",
+                  "w": 48,
+                  "h": 28,
+                  "hs": "FIXED",
+                  "vs": "FIXED",
+                  "visible": true,
+                  "max": null,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "id": "I3485:1253;1845:617;1843:533",
+                      "name": "track",
+                      "type": "FRAME",
+                      "w": 48,
+                      "h": 28,
+                      "hs": "FIXED",
+                      "vs": "FIXED",
+                      "visible": true,
+                      "max": null,
+                      "pad": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "id": "I3485:1253;1845:617;1843:535",
+                          "name": "knob",
+                          "type": "ELLIPSE",
+                          "w": 20,
+                          "h": 20,
+                          "hs": "FIXED",
+                          "vs": "FIXED",
+                          "visible": true,
+                          "max": null,
+                          "pad": [
+                            null,
+                            null,
+                            null,
+                            null
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "I3485:1253;1845:617;1843:536",
+                      "name": "focus ring",
+                      "type": "INSTANCE",
+                      "w": 52,
+                      "h": 32,
+                      "hs": "FIXED",
+                      "vs": "FIXED",
+                      "visible": false,
+                      "max": null,
+                      "pad": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "I3485:1253;1845:621",
+              "name": "safe area · outer",
+              "type": "INSTANCE",
+              "w": 144,
+              "h": 28,
+              "hs": "FIXED",
+              "vs": "FIXED",
+              "visible": false,
+              "max": null,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "children": []
+            },
+            {
+              "id": "I3485:1253;1845:613",
+              "name": "hit area · web",
+              "type": "FRAME",
+              "w": 144,
+              "h": 28,
+              "hs": "FIXED",
+              "vs": "FIXED",
+              "visible": true,
+              "max": null,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "id": "I3485:1253;1845:622",
+                  "name": "hit area · overlay",
+                  "type": "INSTANCE",
+                  "w": 144,
+                  "h": 28,
+                  "hs": "FIXED",
+                  "vs": "FIXED",
+                  "visible": false,
+                  "max": null,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "I3485:1253;1845:615",
+              "name": "hit area · app",
+              "type": "FRAME",
+              "w": 144,
+              "h": 44,
+              "hs": "FIXED",
+              "vs": "FIXED",
+              "visible": false,
+              "max": null,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "id": "I3485:1253;1845:623",
+                  "name": "hit area · overlay",
+                  "type": "INSTANCE",
+                  "w": 144,
+                  "h": 44,
+                  "hs": "FIXED",
+                  "vs": "FIXED",
+                  "visible": false,
+                  "max": null,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fullFill": {
+    "changed": [
+      "3485:1253",
+      "I3485:1253;1845:604",
+      "I3485:1253;2377:214",
+      "I3485:1253;1845:606",
+      "3485:1261",
+      "I3485:1261;1845:646",
+      "I3485:1261;2377:224",
+      "I3485:1261;1845:648",
+      "3485:1285",
+      "I3485:1285;1845:693",
+      "I3485:1285;2377:234",
+      "I3485:1285;1845:695",
+      "3485:1293",
+      "I3485:1293;1845:735",
+      "I3485:1293;2377:244",
+      "I3485:1293;1845:737"
+    ],
+    "defaults": [
+      {
+        "name": "Status=Off, Size=M, Control position=End, State=Default",
+        "old": {
+          "id": "3485:1316",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "base": 144,
+          "text": 96,
+          "children": [
+            {
+              "name": "label row",
+              "w": 84,
+              "h": 24,
+              "hs": "HUG",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 271,
+              "h": 16,
+              "hs": "FIXED",
+              "auto": "WIDTH_AND_HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        },
+        "candidate": {
+          "id": "3485:1332",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "base": 144,
+          "text": 96,
+          "children": [
+            {
+              "name": "label row",
+              "w": 84,
+              "h": 24,
+              "hs": "FILL",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 32,
+              "hs": "FIXED",
+              "auto": "HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "Status=Off, Size=S, Control position=End, State=Default",
+        "old": {
+          "id": "3485:1362",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "base": 126,
+          "text": 86,
+          "children": [
+            {
+              "name": "label row",
+              "w": 74,
+              "h": 20,
+              "hs": "HUG",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 271,
+              "h": 16,
+              "hs": "FIXED",
+              "auto": "WIDTH_AND_HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        },
+        "candidate": {
+          "id": "3485:1378",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "base": 126,
+          "text": 86,
+          "children": [
+            {
+              "name": "label row",
+              "w": 74,
+              "h": 20,
+              "hs": "FILL",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 32,
+              "hs": "FIXED",
+              "auto": "HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "Status=Off, Size=M, Control position=Start, State=Default",
+        "old": {
+          "id": "3485:1408",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "base": 144,
+          "text": 84,
+          "children": [
+            {
+              "name": "label row",
+              "w": 84,
+              "h": 24,
+              "hs": "HUG",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 271,
+              "h": 16,
+              "hs": "FIXED",
+              "auto": "WIDTH_AND_HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        },
+        "candidate": {
+          "id": "3485:1424",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "base": 144,
+          "text": 84,
+          "children": [
+            {
+              "name": "label row",
+              "w": 84,
+              "h": 24,
+              "hs": "FILL",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 32,
+              "hs": "FIXED",
+              "auto": "HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "Status=Off, Size=S, Control position=Start, State=Default",
+        "old": {
+          "id": "3485:1454",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "base": 126,
+          "text": 74,
+          "children": [
+            {
+              "name": "label row",
+              "w": 74,
+              "h": 20,
+              "hs": "HUG",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 271,
+              "h": 16,
+              "hs": "FIXED",
+              "auto": "WIDTH_AND_HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        },
+        "candidate": {
+          "id": "3485:1470",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "base": 126,
+          "text": 74,
+          "children": [
+            {
+              "name": "label row",
+              "w": 74,
+              "h": 20,
+              "hs": "FILL",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 32,
+              "hs": "FIXED",
+              "auto": "HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        }
+      }
+    ],
+    "longLabel": [
+      {
+        "name": "Status=Off, Size=M, Control position=End, State=Default",
+        "old": {
+          "id": "3485:1316",
+          "w": 480,
+          "h": 28,
+          "hs": "HUG",
+          "base": 480,
+          "text": 432,
+          "children": [
+            {
+              "name": "label row",
+              "w": 420,
+              "h": 24,
+              "hs": "HUG",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 271,
+              "h": 16,
+              "hs": "FIXED",
+              "auto": "WIDTH_AND_HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        },
+        "candidate": {
+          "id": "3485:1332",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "base": 144,
+          "text": 96,
+          "children": [
+            {
+              "name": "label row",
+              "w": 84,
+              "h": 24,
+              "hs": "FILL",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 32,
+              "hs": "FIXED",
+              "auto": "HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "Status=Off, Size=S, Control position=End, State=Default",
+        "old": {
+          "id": "3485:1362",
+          "w": 480,
+          "h": 24,
+          "hs": "HUG",
+          "base": 480,
+          "text": 440,
+          "children": [
+            {
+              "name": "label row",
+              "w": 428,
+              "h": 20,
+              "hs": "HUG",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 271,
+              "h": 16,
+              "hs": "FIXED",
+              "auto": "WIDTH_AND_HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        },
+        "candidate": {
+          "id": "3485:1378",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "base": 126,
+          "text": 86,
+          "children": [
+            {
+              "name": "label row",
+              "w": 74,
+              "h": 20,
+              "hs": "FILL",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 32,
+              "hs": "FIXED",
+              "auto": "HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "Status=Off, Size=M, Control position=Start, State=Default",
+        "old": {
+          "id": "3485:1408",
+          "w": 480,
+          "h": 28,
+          "hs": "HUG",
+          "base": 480,
+          "text": 420,
+          "children": [
+            {
+              "name": "label row",
+              "w": 420,
+              "h": 24,
+              "hs": "HUG",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 271,
+              "h": 16,
+              "hs": "FIXED",
+              "auto": "WIDTH_AND_HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        },
+        "candidate": {
+          "id": "3485:1424",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "base": 144,
+          "text": 84,
+          "children": [
+            {
+              "name": "label row",
+              "w": 84,
+              "h": 24,
+              "hs": "FILL",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 32,
+              "hs": "FIXED",
+              "auto": "HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "Status=Off, Size=S, Control position=Start, State=Default",
+        "old": {
+          "id": "3485:1454",
+          "w": 480,
+          "h": 24,
+          "hs": "HUG",
+          "base": 480,
+          "text": 428,
+          "children": [
+            {
+              "name": "label row",
+              "w": 428,
+              "h": 20,
+              "hs": "HUG",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 271,
+              "h": 16,
+              "hs": "FIXED",
+              "auto": "WIDTH_AND_HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        },
+        "candidate": {
+          "id": "3485:1470",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "base": 126,
+          "text": 74,
+          "children": [
+            {
+              "name": "label row",
+              "w": 74,
+              "h": 20,
+              "hs": "FILL",
+              "visible": true
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 32,
+              "hs": "FIXED",
+              "auto": "HEIGHT",
+              "chars": "Выплата при достижении минимальной суммы",
+              "visible": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chains": [
+    {
+      "mask": 0,
+      "master": "3486:735",
+      "hug": {
+        "id": "3486:755",
+        "w": 480,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 480,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 432,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 420,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 420,
+          "h": 24
+        },
+        "control": {
+          "x": 432,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:775",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 480,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 432,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 420,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 420,
+          "h": 24
+        },
+        "control": {
+          "x": 432,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:735",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 1,
+      "master": "3486:795",
+      "hug": {
+        "id": "3486:815",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 432,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 420,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 420,
+          "h": 24
+        },
+        "control": {
+          "x": 432,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:835",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 280,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 432,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 420,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 420,
+          "h": 24
+        },
+        "control": {
+          "x": 432,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:795",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 2,
+      "master": "3486:855",
+      "hug": {
+        "id": "3486:875",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 420,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 420,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:895",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 420,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 420,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:855",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 3,
+      "master": "3486:915",
+      "hug": {
+        "id": "3486:935",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 420,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 420,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:955",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 280,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 232,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 420,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 420,
+          "h": 24
+        },
+        "control": {
+          "x": 232,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:915",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "HUG"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 4,
+      "master": "3486:975",
+      "hug": {
+        "id": "3486:995",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:1015",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:975",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 5,
+      "master": "3486:1035",
+      "hug": {
+        "id": "3486:1055",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:1075",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 280,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 232,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:1035",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "HUG"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 6,
+      "master": "3486:1095",
+      "hug": {
+        "id": "3486:1115",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:1135",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:1095",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "HUG"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 7,
+      "master": "3486:1155",
+      "hug": {
+        "id": "3486:1175",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:1195",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 280,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 232,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 220,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 220,
+          "h": 24
+        },
+        "control": {
+          "x": 232,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:1155",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 8,
+      "master": "3486:1215",
+      "hug": {
+        "id": "3486:1235",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:1255",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 280,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 232,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 220,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 220,
+          "h": 24
+        },
+        "control": {
+          "x": 232,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:1215",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    },
+    {
+      "mask": 9,
+      "master": "3486:1275",
+      "hug": {
+        "id": "3486:1295",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "fixed": {
+        "id": "3486:1315",
+        "w": 280,
+        "h": 28,
+        "hs": "FIXED",
+        "base": {
+          "w": 280,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 232,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 220,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 220,
+          "h": 24
+        },
+        "control": {
+          "x": 232,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      },
+      "default": {
+        "id": "3486:1275",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL"
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "row": {
+          "w": 84,
+          "h": 24,
+          "hs": "FILL"
+        },
+        "label": {
+          "w": 84,
+          "h": 24
+        },
+        "control": {
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28
+        }
+      }
+    }
+  ],
+  "verdict": "REJECT both full-FILL and cross-axis absolute-control candidates. No production promotion; E-601 automatic root-only sizing remains open.",
+  "crossAxis": {
+    "private": {
+      "privateSet": "3489:1388",
+      "privateBase": "3489:1493",
+      "master": "3489:1597",
+      "hug": "3489:1640",
+      "fixed": "3489:1660",
+      "default": {
+        "id": "3489:1597",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "base": {
+          "w": 144,
+          "h": 28,
+          "hs": "FILL",
+          "pad": [
+            0,
+            48
+          ]
+        },
+        "text": {
+          "w": 96,
+          "h": 26,
+          "hs": "FILL"
+        },
+        "parts": [
+          {
+            "name": "text",
+            "x": 0,
+            "y": 0,
+            "w": 96,
+            "h": 26
+          },
+          {
+            "name": "control",
+            "x": -83,
+            "y": 0,
+            "w": 48,
+            "h": 28
+          }
+        ],
+        "texts": [
+          {
+            "name": "label row",
+            "w": 84,
+            "h": 24,
+            "visible": true,
+            "hs": "FILL"
+          },
+          {
+            "name": "description",
+            "w": 203,
+            "h": 16,
+            "visible": false,
+            "hs": "FIXED",
+            "auto": "NONE"
+          }
+        ]
+      },
+      "long": [
+        {
+          "id": "3489:1640",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "base": {
+            "w": 144,
+            "h": 28,
+            "hs": "FILL",
+            "pad": [
+              0,
+              48
+            ]
+          },
+          "text": {
+            "w": 96,
+            "h": 26,
+            "hs": "FILL"
+          },
+          "parts": [
+            {
+              "name": "text",
+              "x": 0,
+              "y": 0,
+              "w": 96,
+              "h": 26
+            },
+            {
+              "name": "control",
+              "x": -83,
+              "y": 0,
+              "w": 48,
+              "h": 28
+            }
+          ],
+          "texts": [
+            {
+              "name": "label row",
+              "w": 84,
+              "h": 24,
+              "visible": true,
+              "hs": "FILL"
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 16,
+              "visible": false,
+              "hs": "FIXED",
+              "auto": "NONE"
+            }
+          ]
+        },
+        {
+          "id": "3489:1660",
+          "w": 280,
+          "h": 28,
+          "hs": "FIXED",
+          "base": {
+            "w": 280,
+            "h": 28,
+            "hs": "FILL",
+            "pad": [
+              0,
+              48
+            ]
+          },
+          "text": {
+            "w": 232,
+            "h": 26,
+            "hs": "FILL"
+          },
+          "parts": [
+            {
+              "name": "text",
+              "x": 0,
+              "y": 0,
+              "w": 232,
+              "h": 26
+            },
+            {
+              "name": "control",
+              "x": 53,
+              "y": 0,
+              "w": 48,
+              "h": 28
+            }
+          ],
+          "texts": [
+            {
+              "name": "label row",
+              "w": 220,
+              "h": 24,
+              "visible": true,
+              "hs": "FILL"
+            },
+            {
+              "name": "description",
+              "w": 203,
+              "h": 16,
+              "visible": false,
+              "hs": "FIXED",
+              "auto": "NONE"
+            }
+          ]
+        }
+      ]
+    },
+    "phases": {
+      "master": "3489:1597",
+      "phases": [
+        {
+          "text": "HUG",
+          "row": "HUG",
+          "wrap": "NO_WRAP",
+          "default": {
+            "id": "3489:1597",
+            "w": 144,
+            "h": 28,
+            "base": 144,
+            "text": 96,
+            "row": 84,
+            "label": 84,
+            "control": [
+              96,
+              0,
+              48,
+              28
+            ]
+          },
+          "hug": {
+            "id": "3489:1640",
+            "w": 480,
+            "h": 28,
+            "base": 480,
+            "text": 432,
+            "row": 420,
+            "label": 420,
+            "control": [
+              432,
+              0,
+              48,
+              28
+            ]
+          },
+          "fixed": {
+            "id": "3489:1660",
+            "w": 280,
+            "h": 28,
+            "base": 280,
+            "text": 432,
+            "row": 420,
+            "label": 420,
+            "control": [
+              232,
+              0,
+              48,
+              28
+            ]
+          }
+        },
+        {
+          "text": "HUG",
+          "row": "FILL",
+          "wrap": "NO_WRAP",
+          "default": {
+            "id": "3489:1597",
+            "w": 144,
+            "h": 28,
+            "base": 144,
+            "text": 96,
+            "row": 84,
+            "label": 84,
+            "control": [
+              96,
+              0,
+              48,
+              28
+            ]
+          },
+          "hug": {
+            "id": "3489:1640",
+            "w": 480,
+            "h": 28,
+            "base": 480,
+            "text": 432,
+            "row": 420,
+            "label": 420,
+            "control": [
+              432,
+              0,
+              48,
+              28
+            ]
+          },
+          "fixed": {
+            "id": "3489:1660",
+            "w": 280,
+            "h": 28,
+            "base": 280,
+            "text": 432,
+            "row": 420,
+            "label": 420,
+            "control": [
+              232,
+              0,
+              48,
+              28
+            ]
+          }
+        },
+        {
+          "text": "FILL",
+          "row": "HUG",
+          "wrap": "NO_WRAP",
+          "default": {
+            "id": "3489:1597",
+            "w": 144,
+            "h": 28,
+            "base": 144,
+            "text": 96,
+            "row": 84,
+            "label": 84,
+            "control": [
+              96,
+              0,
+              48,
+              28
+            ]
+          },
+          "hug": {
+            "id": "3489:1640",
+            "w": 480,
+            "h": 28,
+            "base": 480,
+            "text": 432,
+            "row": 420,
+            "label": 420,
+            "control": [
+              432,
+              0,
+              48,
+              28
+            ]
+          },
+          "fixed": {
+            "id": "3489:1660",
+            "w": 280,
+            "h": 28,
+            "base": 280,
+            "text": 232,
+            "row": 420,
+            "label": 420,
+            "control": [
+              232,
+              0,
+              48,
+              28
+            ]
+          }
+        },
+        {
+          "text": "HUG",
+          "row": "HUG",
+          "wrap": "WRAP",
+          "default": {
+            "id": "3489:1597",
+            "w": 144,
+            "h": 28,
+            "base": 144,
+            "text": 96,
+            "row": 84,
+            "label": 84,
+            "control": [
+              96,
+              0,
+              48,
+              28
+            ]
+          },
+          "hug": {
+            "id": "3489:1640",
+            "w": 480,
+            "h": 28,
+            "base": 480,
+            "text": 432,
+            "row": 420,
+            "label": 420,
+            "control": [
+              432,
+              0,
+              48,
+              28
+            ]
+          },
+          "fixed": {
+            "id": "3489:1660",
+            "w": 280,
+            "h": 28,
+            "base": 280,
+            "text": 432,
+            "row": 420,
+            "label": 420,
+            "control": [
+              232,
+              0,
+              48,
+              28
+            ]
+          }
+        }
+      ]
+    },
+    "fresh": {
+      "before": {
+        "root": "VERTICAL",
+        "base": "VERTICAL",
+        "text": "VERTICAL",
+        "row": "HORIZONTAL"
+      },
+      "master": "3489:1597",
+      "default": {
+        "id": "3489:1597",
+        "w": 144,
+        "h": 28,
+        "base": 144,
+        "axis": "VERTICAL",
+        "text": 96,
+        "row": 84,
+        "label": 84,
+        "control": [
+          96,
+          0,
+          48,
+          28
+        ]
+      },
+      "freshHug": {
+        "id": "3491:1386",
+        "w": 144,
+        "h": 28,
+        "base": 144,
+        "axis": "VERTICAL",
+        "text": 96,
+        "row": 84,
+        "label": 84,
+        "control": [
+          96,
+          0,
+          48,
+          28
+        ]
+      },
+      "freshFixed": {
+        "id": "3491:1406",
+        "w": 280,
+        "h": 28,
+        "base": 280,
+        "axis": "VERTICAL",
+        "text": 232,
+        "row": 220,
+        "label": 220,
+        "control": [
+          232,
+          0,
+          48,
+          28
+        ]
+      }
+    },
+    "restriction": {
+      "layoutPositioning": "Cannot override stack-positioning inside an instance",
+      "relativeTransform": "Cannot override relative-transform inside an instance",
+      "singleVariantClone": "Outside its set the clone loses set-level component properties; corrected by cloning the entire private set."
+    },
+    "rollbackGuard": {
+      "failedArtifacts": [],
+      "original": {
+        "id": "323:3",
+        "w": 144,
+        "h": 28,
+        "layout": "HORIZONTAL",
+        "baseLayout": "HORIZONTAL"
+      },
+      "base": {
+        "id": "1845:603",
+        "set": "1845:771",
+        "name": "Type=Toggle, Size=M, Control position=End, State=Default",
+        "bindings": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+          },
+          "maxWidth": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:bd35a471d3722da89a71efb899f3c5f69590575b/593:1389"
+          }
+        },
+        "controlBindings": {
+          "width": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8ad0439689733f06379b2c2418125a6fef5c4331/593:1493"
+          },
+          "height": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:59e9dd758d3d2a85109c165354ef6d9a84f3f132/593:1495"
+          }
+        }
+      }
+    }
+  },
+  "sourceAfter": {
+    "set": "323:227",
+    "default": "323:3",
+    "defs": {
+      "Status": {
+        "type": "VARIANT",
+        "defaultValue": "Off",
+        "variantOptions": [
+          "Off",
+          "On"
+        ]
+      },
+      "Size": {
+        "type": "VARIANT",
+        "defaultValue": "M",
+        "variantOptions": [
+          "S",
+          "M"
+        ]
+      },
+      "Control position": {
+        "type": "VARIANT",
+        "defaultValue": "End",
+        "variantOptions": [
+          "End",
+          "Start"
+        ]
+      },
+      "State": {
+        "type": "VARIANT",
+        "defaultValue": "Default",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Disabled"
+        ]
+      }
+    },
+    "variants": [
+      {
+        "id": "323:3",
+        "name": "Status=Off, Size=M, Control position=End, State=Default",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4188",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:532",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4188;1845:604",
+          "w": 96,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4188;2377:214",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4188;1845:607",
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:17",
+        "name": "Status=Off, Size=M, Control position=End, State=Hover",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4202",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:537",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4202;1845:604",
+          "w": 96,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4202;2377:214",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4202;1845:607",
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:31",
+        "name": "Status=Off, Size=M, Control position=End, State=Pressed",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4217",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:543",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4217;1845:604",
+          "w": 96,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4217;2377:214",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4217;1845:607",
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:45",
+        "name": "Status=Off, Size=M, Control position=End, State=Disabled",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4232",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:549",
+              "preferredValues": []
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Disabled",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4232;1845:625",
+          "w": 96,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4232;2377:219",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4232;1845:628",
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:59",
+        "name": "Status=Off, Size=S, Control position=End, State=Default",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4246",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:554",
+              "preferredValues": []
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4246;1845:646",
+          "w": 86,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4246;2377:224",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4246;1845:649",
+          "x": 86,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:73",
+        "name": "Status=Off, Size=S, Control position=End, State=Hover",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4260",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:559",
+              "preferredValues": []
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4260;1845:646",
+          "w": 86,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4260;2377:224",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4260;1845:649",
+          "x": 86,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:87",
+        "name": "Status=Off, Size=S, Control position=End, State=Pressed",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4275",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:565",
+              "preferredValues": []
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4275;1845:646",
+          "w": 86,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4275;2377:224",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4275;1845:649",
+          "x": 86,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:101",
+        "name": "Status=Off, Size=S, Control position=End, State=Disabled",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4290",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:571",
+              "preferredValues": []
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Disabled",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4290;1845:667",
+          "w": 86,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4290;2377:229",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4290;1845:670",
+          "x": 86,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:115",
+        "name": "Status=On, Size=M, Control position=End, State=Default",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4304",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:576",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4304;1845:604",
+          "w": 96,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4304;2377:214",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4304;1845:607",
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:129",
+        "name": "Status=On, Size=M, Control position=End, State=Hover",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4318",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:581",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4318;1845:604",
+          "w": 96,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4318;2377:214",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4318;1845:607",
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:143",
+        "name": "Status=On, Size=M, Control position=End, State=Pressed",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4333",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:587",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4333;1845:604",
+          "w": 96,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4333;2377:214",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4333;1845:607",
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:157",
+        "name": "Status=On, Size=M, Control position=End, State=Disabled",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4348",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:593",
+              "preferredValues": []
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Disabled",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4348;1845:625",
+          "w": 96,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4348;2377:219",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4348;1845:628",
+          "x": 96,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:171",
+        "name": "Status=On, Size=S, Control position=End, State=Default",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4362",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:598",
+              "preferredValues": []
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4362;1845:646",
+          "w": 86,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4362;2377:224",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4362;1845:649",
+          "x": 86,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:185",
+        "name": "Status=On, Size=S, Control position=End, State=Hover",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4376",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:603",
+              "preferredValues": []
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4376;1845:646",
+          "w": 86,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4376;2377:224",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4376;1845:649",
+          "x": 86,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:199",
+        "name": "Status=On, Size=S, Control position=End, State=Pressed",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4391",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:609",
+              "preferredValues": []
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4391;1845:646",
+          "w": 86,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4391;2377:224",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4391;1845:649",
+          "x": 86,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "323:213",
+        "name": "Status=On, Size=S, Control position=End, State=Disabled",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4406",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:615",
+              "preferredValues": []
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "End",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Disabled",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4406;1845:667",
+          "w": 86,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4406;2377:229",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4406;1845:670",
+          "x": 86,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1170",
+        "name": "Status=Off, Size=M, Control position=Start, State=Default",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4420",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:532",
+              "preferredValues": []
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4420;1845:693",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4420;2377:234",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4420;1845:688",
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1184",
+        "name": "Status=Off, Size=M, Control position=Start, State=Hover",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4434",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:537",
+              "preferredValues": []
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4434;1845:693",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4434;2377:234",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4434;1845:688",
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1198",
+        "name": "Status=Off, Size=M, Control position=Start, State=Pressed",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4449",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:543",
+              "preferredValues": []
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4449;1845:693",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4449;2377:234",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4449;1845:688",
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1212",
+        "name": "Status=Off, Size=M, Control position=Start, State=Disabled",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4464",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:549",
+              "preferredValues": []
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Disabled",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4464;1845:714",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4464;2377:239",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4464;1845:709",
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1226",
+        "name": "Status=Off, Size=S, Control position=Start, State=Default",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4478",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:554",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4478;1845:735",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4478;2377:244",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4478;1845:730",
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1240",
+        "name": "Status=Off, Size=S, Control position=Start, State=Hover",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4492",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:559",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4492;1845:735",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4492;2377:244",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4492;1845:730",
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1254",
+        "name": "Status=Off, Size=S, Control position=Start, State=Pressed",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4507",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:565",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4507;1845:735",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4507;2377:244",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4507;1845:730",
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1268",
+        "name": "Status=Off, Size=S, Control position=Start, State=Disabled",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4522",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:571",
+              "preferredValues": []
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Disabled",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4522;1845:756",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4522;2377:249",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4522;1845:751",
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1282",
+        "name": "Status=On, Size=M, Control position=Start, State=Default",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4536",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:576",
+              "preferredValues": []
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4536;1845:693",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4536;2377:234",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4536;1845:688",
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1296",
+        "name": "Status=On, Size=M, Control position=Start, State=Hover",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4550",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:581",
+              "preferredValues": []
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4550;1845:693",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4550;2377:234",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4550;1845:688",
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1310",
+        "name": "Status=On, Size=M, Control position=Start, State=Pressed",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4565",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:587",
+              "preferredValues": []
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4565;1845:693",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4565;2377:234",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4565;1845:688",
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1324",
+        "name": "Status=On, Size=M, Control position=Start, State=Disabled",
+        "w": 144,
+        "h": 28,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4580",
+          "w": 144,
+          "h": 28,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:593",
+              "preferredValues": []
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "M",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Disabled",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4580;1845:714",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4580;2377:239",
+          "w": 84,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4580;1845:709",
+          "x": 0,
+          "y": 0,
+          "w": 48,
+          "h": 28,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1338",
+        "name": "Status=On, Size=S, Control position=Start, State=Default",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4594",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:598",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4594;1845:735",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4594;2377:244",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4594;1845:730",
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1352",
+        "name": "Status=On, Size=S, Control position=Start, State=Hover",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4608",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:603",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4608;1845:735",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4608;2377:244",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4608;1845:730",
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1366",
+        "name": "Status=On, Size=S, Control position=Start, State=Pressed",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4623",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:609",
+              "preferredValues": []
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4623;1845:735",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4623;2377:244",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4623;1845:730",
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      },
+      {
+        "id": "342:1380",
+        "name": "Status=On, Size=S, Control position=Start, State=Disabled",
+        "w": 126,
+        "h": 24,
+        "hs": "HUG",
+        "layout": "HORIZONTAL",
+        "base": {
+          "id": "1926:4638",
+          "w": 126,
+          "h": 24,
+          "hs": "HUG",
+          "layout": "HORIZONTAL",
+          "props": {
+            "Show badge#2377:0": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Control#1845:102": {
+              "type": "INSTANCE_SWAP",
+              "value": "1843:615",
+              "preferredValues": []
+            },
+            "Safe margin#1845:85": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show hit area#1845:68": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Description#1845:34": {
+              "type": "TEXT",
+              "value": "Выплата при достижении минимальной суммы"
+            },
+            "Label#1845:0": {
+              "type": "TEXT",
+              "value": "Автовывод"
+            },
+            "Show description#1845:51": {
+              "type": "BOOLEAN",
+              "value": false
+            },
+            "Show label#1845:17": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Type": {
+              "value": "Toggle",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Size": {
+              "value": "S",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "Control position": {
+              "value": "Start",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Disabled",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          }
+        },
+        "text": {
+          "id": "I1926:4638;1845:756",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "row": {
+          "id": "I1926:4638;2377:249",
+          "w": 74,
+          "hs": "HUG"
+        },
+        "control": {
+          "id": "I1926:4638;1845:751",
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 24,
+          "position": "AUTO"
+        }
+      }
+    ],
+    "shared": {
+      "id": "1845:603",
+      "layout": "HORIZONTAL",
+      "control": {
+        "id": "1845:607",
+        "position": "AUTO"
+      }
+    },
+    "originalsMutated": false
+  },
+  "originalGuard": {
+    "variantCount": 32,
+    "defaultUnchanged": true,
+    "defsUnchanged": true,
+    "rootDifferences": [],
+    "nonHugOriginalChain": []
+  },
+  "limitations": [
+    "Initial short/default dimensions pass but long-label intrinsic HUG fails (original grows to480, full-FILL candidate144/126).",
+    "Cross-axis candidate with private base passed root280 compression but fresh HUG instance3491:1386 remained144 for the long label.",
+    "Cross-axis phases temporarily reported480 because the same instance had expanded in a preceding HUG phase. Fresh-instance evidence supersedes these cached widths.",
+    "Required 3font/description/state/status/old-instance/SelectionGroup exhaustive matrices were intentionally not run after mandatory intrinsic HUG gate failed.",
+    "All candidate modifications are on QA page3485:1250. No source Toggle or shared _Selection control mutations; unchanged32roots/default/definitions verified.",
+    "An explicit opt-in sizing API is a separate compatibility proposal, not an automatic root-only fix."
+  ]
+}

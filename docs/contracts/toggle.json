@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "toggle",
  "name": "Toggle",
- "version": "53120e155c4e",
+ "version": "d0e68d302618",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -233,7 +233,8 @@
   },
   "notes": [
    "Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.",
-   "Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG — ширина по содержимому до 480 (03.12)."
+   "Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG — ширина по содержимому до 480 (03.12).",
+   "Автоматическое растяжение при изменении только корня (09.12, E-601) остаётся открытым: изолированные прототипы полной цепочки Fill и поперечной раскладки с абсолютным контролом сжимались до 280, но нарушали естественный рост HUG от длинной подписи. На исходные 32 варианта правки не перенесены; существующие overrides фиксированных колонок остаются действующим способом."
   ]
  },
  "code": {

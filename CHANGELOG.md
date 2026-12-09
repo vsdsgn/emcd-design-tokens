@@ -2,6 +2,7 @@
 
 All notable changes to EMCD DS 2.0 libraries and tokens. Format: [Keep a Changelog](https://keepachangelog.com), versions: [SemVer](https://semver.org).
 
+- **Code (09.12, E-626 / NM-29):** Key-value row Total под `emcd-fit` согласован с Figma: поля12/12 и верхняя граница1, короткая строка45 при line-height20. Обычный режим40 сохранён; длинные числа и увеличение текста растят высоту. Default/Muted и публичный API без изменений.
 - **MAJOR** — something removed or renamed in a way that breaks consumers (variable/style/component deleted, mode removed).
 - **MINOR** — new tokens, styles, components, icons, illustrations, brands or modes.
 - **PATCH** — value tweaks and fixes that keep names and structure.

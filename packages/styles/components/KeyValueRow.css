@@ -23,6 +23,13 @@
 /* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-kv__key-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; -webkit-line-clamp: none; }
+/* E-626 / NM-29: Total = Figma 12 + line-height + 12 + border 1 (45 at line-height 20).
+   Opt-in only; auto height preserves wrapping and text enlargement. Legacy Total remains 40. */
+:where(.emcd-fit) .emcd-kv--total {
+  padding-block: var(--space-12, 12px);
+  border-block-start: var(--border-width-default, 1px) solid var(--border-subtle);
+  box-shadow: none;
+}
 
 /* State=No data / Stale (08.12, GOAL-7 Q2): нет данных — «—» text/tertiary (ноль — «0», это значение); устарело — значение text/secondary, перед ним часы 16 (зазор space/4) */
 .emcd-kv--no-data .emcd-kv__value { color: var(--text-tertiary); }

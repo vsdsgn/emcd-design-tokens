@@ -76,6 +76,7 @@
 - Описание: 2544 знаков, разделы: Status: Level: Переключатель: Подробно: • M — • Hover / Pressed — • Переключение — • Кликается вся строка. • В прототипе Figma: • Label — Правила: Сборка:
 - Заменён на месте 2026-11-13: набор собран от базы `_Selection control` (`selection-control.md`), ид. набора и экземпляры в продуктах сохранены.
 - Свойства Label, Description, Show label, Show description, Show hit area, Safe margin — на вложенном слое `_Selection control`; Focus ring — на глифе контрола. Растянул контрол по ширине (FILL) — слоям `_Selection control`, `text`, `label row` поставить Fill; по умолчанию все HUG — ширина по содержимому до 480 (03.12).
+- Автоматическое растяжение при изменении только корня (09.12, E-601) остаётся открытым: изолированные прототипы полной цепочки Fill и поперечной раскладки с абсолютным контролом сжимались до 280, но нарушали естественный рост HUG от длинной подписи. На исходные 32 варианта правки не перенесены; существующие overrides фиксированных колонок остаются действующим способом.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Toggle`), Vue `packages/vue/src/DsToggle.vue`, CSS `claude-ds/components/Toggle/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
