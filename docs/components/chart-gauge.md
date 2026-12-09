@@ -17,12 +17,12 @@
   - Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям.
   - State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», в легенде «—» (не «0»: нет данных — не ноль; 08.12, E-499, E-518).
   - Легенда — Legend item со значением, 2 колонки (Show legend); клик по сегменту или пункту легенды — фильтр списка ниже.
-  - Сборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom не нужен). Ширина 306 по умолчанию; дуга растягивается.
+  - Сборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom не нужен). Ширина по контейнеру, максимум 306 (как в CSS); в контейнере 343 компонент остаётся 306. Проверенная узкая ширина — 280 (09.12, E-643). Дуга адаптируется без уменьшения шрифтов.
 - Не делаем: цвета не из статусов; больше 5 сегментов; сегмент тоньше 8 % дуги; число без подписи (Caption).
 
 ## 3. Anatomy
-- Segments: `gauge` — сегменты (векторы с обводкой 16, `status/danger|warning|success|neutral/solid`) и `center` (`value` Heading/XL `text/primary`, `caption` Body/MD `text/secondary`, зазор 4) → `legend` (зазор 24 между колонками, 8 между строками; отступ от дуги 16).
-- Value: `track` и `value` — дуги толщиной 14.5 (`control/track`, `status/success/solid`), `value` Display/MD `text/success`, `status` Badge S, `min` / `max` / `t1` / `t2` — Body/SM `text/tertiary`.
+- Segments: `gauge` — `arc` с отношением 2:1 внутри отступов space/8; сегменты — векторы с обводкой 16, `status/danger|warning|success|neutral/solid`. Абсолютный `center` растягивается по ширине и выравнивает содержимое по центру: `value` Heading/XL `text/primary`, `caption` Body/MD `text/secondary`, зазор 4. Далее `legend` (зазор 24 между колонками, 8 между строками; отступ от дуги 16). При 306 высота gauge 161, при 280 — 148; обводка в Figma остаётся 16, SVG масштабируется пропорционально viewBox, точное совпадение на узкой ширине не заявляется.
+- Value: корень сохраняет отношение 306:217; `track` и `value` — дуги (`control/track`, `status/success/solid`) масштабируются пропорционально. Центральный стек содержит `value` Display/MD `text/success` и `status` Badge S с неизменной высотой size/badge-height/sm (20); `min` / `max` / `t1` / `t2` — Body/SM `text/tertiary`, шрифты и высота строк не уменьшаются. Положение HUG-центра Figma на узкой ширине может отличаться от CSS на несколько пикселей.
 - Вложено: `Legend item` ×12, `Badge` ×3.
 - Служебные слои (вариантов из 6): кольцо фокуса 0 · зона Web 0 · зона касания 0 · безопасное поле 0.
 
@@ -65,20 +65,23 @@
 - Цвет не единственный носитель: у каждого сегмента — подпись и число в легенде.
 
 ## 10. Tokens
+- `gauge`: отступы `space/8`.
+- `center`: интервал `space/8`.
+- `value`: заливка / цвет `status/danger/solid`, `status/success/solid`, `text/danger`, `text/primary`, `text/success`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`, `type/heading/xl`.
+- `caption`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `segment · Сбой`: обводка `status/danger/solid`.
 - `segment · Риск`: обводка `status/warning/solid`.
 - `segment · Норма`: обводка `status/success/solid`.
 - `segment · Выкл`: обводка `status/neutral/solid`.
-- `value`: заливка / цвет `status/danger/solid`, `status/success/solid`, `text/danger`, `text/primary`, `text/success`, `text/tertiary`; типографика `font-weight/bold`, `font/family/display`, `type/display/md`, `type/heading/xl`.
-- `caption`: заливка / цвет `text/secondary`; типографика `font-weight/regular`, `font/family/text`, `type/body/md`.
 - `Legend item`: интервал `space/6`; maxw `size/legend-item/max`.
 - `track`: заливка / цвет `control/track`; обводка `control/track`.
-- `status`: заливка / цвет `status/danger/subtle`, `status/success/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxw `size/badge/max`; отступы `space/8`; радиус `radius/control-xs`.
 - `min`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `max`: заливка / цвет `text/danger`, `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `t1`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
 - `t2`: заливка / цвет `text/tertiary`; типографика `font-weight/regular`, `font/family/text`, `type/body/sm`.
-- Значений без переменной: 41 (напр. `(root):gap=16`, `(root):w=306`, `segment · Сбой:sw=16`, `segment · Риск:sw=16`) — размеры слоёв зон и то, что перечислено в разделе 14.
+- `status`: заливка / цвет `status/danger/subtle`, `status/success/subtle`; интервал `space/4`; высота `size/badge-height/sm`; maxh `size/badge-height/sm`; maxw `size/badge/max`; minh `size/badge-height/sm`; отступы `space/8`; радиус `radius/control-xs`.
+- Min / max корня: maxWidth 306 числом.
+- Значений без переменной: 41 (напр. `(root):gap=16`, `(root):w=306`, `center:gap=4`, `segment · Сбой:sw=16`) — размеры слоёв зон и то, что перечислено в разделе 14.
 
 ## 11. Platforms
 - Размеры и плотность — из режима Platform (Web · Mobile web · iOS · Android); цвета от платформы не зависят.
@@ -86,7 +89,7 @@
 ## 12. Figma projection
 - Набор `Chart gauge`, вариантов 6 из 6; оси: Type, State.
 - Борда: «Chart gauge — борда · шаблон v3», разделов 11.
-- Описание: 1829 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Когда нет: Правила: Type (01. State=Overload (08. Overload, 08.
+- Описание: 2104 знаков, разделы: Status: Level: State: Сборка: Когда использовать: Когда нет: Правила: Type (01. State=Overload (08. Overload, 08. Адаптация (09.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartGauge`), Vue `packages/vue/src/DsChartGauge.vue`, CSS `claude-ds/components/ChartGauge/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

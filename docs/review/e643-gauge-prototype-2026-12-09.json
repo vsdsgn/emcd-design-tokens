@@ -1,0 +1,923 @@
+[
+  {
+    "id": "3450:4065",
+    "w": 280,
+    "h": 212,
+    "b": {
+      "x": 0,
+      "y": 400,
+      "width": 280,
+      "height": 212
+    },
+    "nodes": [
+      {
+        "id": "I3450:4065;3450:3996",
+        "type": "FRAME",
+        "name": "gauge",
+        "width": 280,
+        "height": 148,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 0,
+          "y": 400,
+          "width": 280,
+          "height": 148
+        },
+        "absoluteRenderBounds": {
+          "x": 0,
+          "y": 400,
+          "width": 280,
+          "height": 148
+        },
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4001",
+        "type": "FRAME",
+        "name": "center",
+        "width": 280,
+        "height": 80,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 0,
+          "y": 460,
+          "width": 280,
+          "height": 80
+        },
+        "absoluteRenderBounds": {
+          "x": 0,
+          "y": 460,
+          "width": 280,
+          "height": 80
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4002",
+        "type": "TEXT",
+        "name": "value",
+        "width": 80,
+        "height": 32,
+        "fontName": {
+          "family": "Inter",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700,
+            "slnt": 0
+          }
+        },
+        "fontSize": 24,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 32
+        },
+        "absoluteBoundingBox": {
+          "x": 100,
+          "y": 460,
+          "width": 80,
+          "height": 32
+        },
+        "absoluteRenderBounds": {
+          "x": 101.24431610107422,
+          "y": 467.30682373046875,
+          "width": 75.07202911376953,
+          "height": 18.076690673828125
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4003",
+        "type": "TEXT",
+        "name": "caption",
+        "width": 115,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 82.5,
+          "y": 496,
+          "width": 115,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 83.73295593261719,
+          "y": 500.81817626953125,
+          "width": 112.34800720214844,
+          "height": 13.04547119140625
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4004",
+        "type": "INSTANCE",
+        "name": "status",
+        "width": 121,
+        "height": 20,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 79.5,
+          "y": 520,
+          "width": 121,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 79.5,
+          "y": 520,
+          "width": 121,
+          "height": 20
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4004;44:84",
+        "type": "TEXT",
+        "name": "label",
+        "width": 105,
+        "height": 16,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "absoluteBoundingBox": {
+          "x": 87.5,
+          "y": 522,
+          "width": 105,
+          "height": 16
+        },
+        "absoluteRenderBounds": {
+          "x": 88.54829406738281,
+          "y": 525.09375,
+          "width": 102.32173156738281,
+          "height": 11.36077880859375
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4063",
+        "type": "FRAME",
+        "name": "arc",
+        "width": 264,
+        "height": 132,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 8,
+          "y": 408,
+          "width": 264,
+          "height": 132
+        },
+        "absoluteRenderBounds": {
+          "x": 0,
+          "y": 400,
+          "width": 280,
+          "height": 148
+        },
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:3997",
+        "type": "VECTOR",
+        "name": "segment · Сбой",
+        "width": 2.884882688522339,
+        "height": 27.444164276123047,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 8,
+          "y": 512.5558471679688,
+          "width": 2.884882688522339,
+          "height": 27.444164276123047
+        },
+        "absoluteRenderBounds": {
+          "x": 0,
+          "y": 504.55419921875,
+          "width": 18.886524200439453,
+          "height": 43.44580078125
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 16
+      },
+      {
+        "id": "I3450:4065;3450:3998",
+        "type": "VECTOR",
+        "name": "segment · Риск",
+        "width": 27.2757511138916,
+        "height": 42.0806884765625,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 17.611421585083008,
+          "y": 448.47119140625,
+          "width": 27.2757511138916,
+          "height": 42.0806884765625
+        },
+        "absoluteRenderBounds": {
+          "x": 9.609302520751953,
+          "y": 440.47119140625,
+          "width": 43.27787780761719,
+          "height": 58.082794189453125
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 16
+      },
+      {
+        "id": "I3450:4065;3450:3999",
+        "type": "VECTOR",
+        "name": "segment · Норма",
+        "width": 200.1620635986328,
+        "height": 82.552734375,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 62.22651290893555,
+          "y": 407.9991455078125,
+          "width": 200.1620635986328,
+          "height": 82.552734375
+        },
+        "absoluteRenderBounds": {
+          "x": 54.225955963134766,
+          "y": 400,
+          "width": 216.16473388671875,
+          "height": 98.55398559570312
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 16
+      },
+      {
+        "id": "I3450:4065;3450:4000",
+        "type": "VECTOR",
+        "name": "segment · Выкл",
+        "width": 2.884882688522339,
+        "height": 27.444164276123047,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 269.1151123046875,
+          "y": 512.5558471679688,
+          "width": 2.884882688522339,
+          "height": 27.444164276123047
+        },
+        "absoluteRenderBounds": {
+          "x": 261.11346435546875,
+          "y": 504.55419921875,
+          "width": 18.88653564453125,
+          "height": 43.44580078125
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 16
+      },
+      {
+        "id": "I3450:4065;3450:4007;84:599",
+        "type": "TEXT",
+        "name": "label",
+        "width": 36,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 14,
+          "y": 564,
+          "width": 36,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 14.790482521057129,
+          "y": 568.5198974609375,
+          "width": 33.729759216308594,
+          "height": 10.63421630859375
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4007;84:600",
+        "type": "TEXT",
+        "name": "value",
+        "width": 38,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 56,
+          "y": 564,
+          "width": 38,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 56.805397033691406,
+          "y": 568.678955078125,
+          "width": 35.84392547607422,
+          "height": 10.49005126953125
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4008;84:599",
+        "type": "TEXT",
+        "name": "label",
+        "width": 34,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 14,
+          "y": 592,
+          "width": 34,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 15.118607521057129,
+          "y": 596.8181762695312,
+          "width": 31.798297882080078,
+          "height": 10.3359375
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4008;84:600",
+        "type": "TEXT",
+        "name": "value",
+        "width": 40,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 54,
+          "y": 592,
+          "width": 40,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 54.9296875,
+          "y": 596.678955078125,
+          "width": 38.125885009765625,
+          "height": 10.49005126953125
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4010;84:599",
+        "type": "TEXT",
+        "name": "label",
+        "width": 47,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 166,
+          "y": 564,
+          "width": 47,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 167.1186065673828,
+          "y": 568.8181762695312,
+          "width": 43.92027282714844,
+          "height": 13.04547119140625
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4010;84:600",
+        "type": "TEXT",
+        "name": "value",
+        "width": 46,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 219,
+          "y": 564,
+          "width": 46,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 219.80540466308594,
+          "y": 568.678955078125,
+          "width": 44.38883972167969,
+          "height": 10.49005126953125
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4011;84:599",
+        "type": "TEXT",
+        "name": "label",
+        "width": 37,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 166,
+          "y": 592,
+          "width": 37,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 167.1186065673828,
+          "y": 596.8181762695312,
+          "width": 33.95098876953125,
+          "height": 10.18182373046875
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4065;3450:4011;84:600",
+        "type": "TEXT",
+        "name": "value",
+        "width": 24,
+        "height": 20,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "absoluteBoundingBox": {
+          "x": 209,
+          "y": 592,
+          "width": 24,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 209.8203125,
+          "y": 596.678955078125,
+          "width": 12.922409057617188,
+          "height": 10.47021484375
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      }
+    ]
+  },
+  {
+    "id": "3450:4236",
+    "w": 280,
+    "h": 198.5620880126953,
+    "b": {
+      "x": 420,
+      "y": 400,
+      "width": 280,
+      "height": 198.5620880126953
+    },
+    "nodes": [
+      {
+        "id": "I3450:4236;3450:4013",
+        "type": "ELLIPSE",
+        "name": "track",
+        "width": 265.3594665527344,
+        "height": 265.3594665527344,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 427.32025146484375,
+          "y": 440.2614440917969,
+          "width": 265.3594665527344,
+          "height": 265.3594665527344
+        },
+        "absoluteRenderBounds": {
+          "x": 427.32025146484375,
+          "y": 440.2614440917969,
+          "width": 265.35943603515625,
+          "height": 132.67977905273438
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3450:4014",
+        "type": "ELLIPSE",
+        "name": "value",
+        "width": 265.3594665527344,
+        "height": 265.3594665527344,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 427.32025146484375,
+          "y": 440.2614440917969,
+          "width": 265.3594665527344,
+          "height": 265.3594665527344
+        },
+        "absoluteRenderBounds": {
+          "x": 427.32025146484375,
+          "y": 440.2614440917969,
+          "width": 265.35943603515625,
+          "height": 132.67977905273438
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3450:4017",
+        "type": "TEXT",
+        "name": "min",
+        "width": 33,
+        "height": 16,
+        "fontName": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "absoluteBoundingBox": {
+          "x": 428,
+          "y": 580.2614135742188,
+          "width": 33,
+          "height": 16
+        },
+        "absoluteRenderBounds": {
+          "x": 429.2102355957031,
+          "y": 583.414794921875,
+          "width": 30.245025634765625,
+          "height": 8.9659423828125
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3450:4018",
+        "type": "TEXT",
+        "name": "max",
+        "width": 39,
+        "height": 16,
+        "fontName": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "absoluteBoundingBox": {
+          "x": 653,
+          "y": 580.2614135742188,
+          "width": 39,
+          "height": 16
+        },
+        "absoluteRenderBounds": {
+          "x": 654.971923828125,
+          "y": 583.414794921875,
+          "width": 36.02239990234375,
+          "height": 8.9659423828125
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3450:4019",
+        "type": "TEXT",
+        "name": "t1",
+        "width": 33,
+        "height": 16,
+        "fontName": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "absoluteBoundingBox": {
+          "x": 481.8702697753906,
+          "y": 433.9774475097656,
+          "width": 33,
+          "height": 16
+        },
+        "absoluteRenderBounds": {
+          "x": 483.30316162109375,
+          "y": 437.130859375,
+          "width": 30.3387451171875,
+          "height": 8.965911865234375
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3450:4020",
+        "type": "TEXT",
+        "name": "t2",
+        "width": 33,
+        "height": 16,
+        "fontName": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "absoluteBoundingBox": {
+          "x": 605.7637329101562,
+          "y": 433.9774475097656,
+          "width": 33,
+          "height": 16
+        },
+        "absoluteRenderBounds": {
+          "x": 607.1497192382812,
+          "y": 437.1180725097656,
+          "width": 30.43255615234375,
+          "height": 8.97869873046875
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3455:240",
+        "type": "FRAME",
+        "name": "center",
+        "width": 280,
+        "height": 64,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 420,
+          "y": 515.3202514648438,
+          "width": 280,
+          "height": 64
+        },
+        "absoluteRenderBounds": {
+          "x": 420,
+          "y": 515.3202514648438,
+          "width": 280,
+          "height": 64
+        },
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3450:4015",
+        "type": "TEXT",
+        "name": "value",
+        "width": 91,
+        "height": 36,
+        "fontName": {
+          "family": "Inter",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700,
+            "slnt": 0
+          }
+        },
+        "fontSize": 28,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 36
+        },
+        "absoluteBoundingBox": {
+          "x": 514.5,
+          "y": 515.3202514648438,
+          "width": 91,
+          "height": 36
+        },
+        "absoluteRenderBounds": {
+          "x": 516.0391845703125,
+          "y": 522.67822265625,
+          "width": 86.18402099609375,
+          "height": 21.0894775390625
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3450:4016",
+        "type": "INSTANCE",
+        "name": "status",
+        "width": 121,
+        "height": 20,
+        "fontName": null,
+        "fontSize": null,
+        "lineHeight": null,
+        "absoluteBoundingBox": {
+          "x": 499.5,
+          "y": 559.3202514648438,
+          "width": 121,
+          "height": 20
+        },
+        "absoluteRenderBounds": {
+          "x": 499.5,
+          "y": 559.3202514648438,
+          "width": 121,
+          "height": 20
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "FIXED",
+        "strokeWeight": 1
+      },
+      {
+        "id": "I3450:4236;3450:4016;44:84",
+        "type": "TEXT",
+        "name": "label",
+        "width": 105,
+        "height": 16,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        },
+        "absoluteBoundingBox": {
+          "x": 507.5,
+          "y": 561.3202514648438,
+          "width": 105,
+          "height": 16
+        },
+        "absoluteRenderBounds": {
+          "x": 508.5483093261719,
+          "y": 564.4140014648438,
+          "width": 102.32174682617188,
+          "height": 11.36077880859375
+        },
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "strokeWeight": 1
+      }
+    ]
+  }
+]

@@ -220,7 +220,7 @@
    "kind": "full",
    "status": "draft",
    "level": "organism",
-   "version": "3aeadbd4e158",
+   "version": "480c66053eff",
    "file": "chart-gauge.json",
    "md": "docs/components/chart-gauge.md"
   },
@@ -902,7 +902,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "71918f115adc",
+   "version": "befbe3ffde09",
    "file": "selection-group.json",
    "md": "docs/components/selection-group.md"
   },

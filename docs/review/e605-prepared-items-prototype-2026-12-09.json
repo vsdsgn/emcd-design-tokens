@@ -1,0 +1,7836 @@
+{
+ "date": "2026-12-09",
+ "scope": "Isolated QA clone only; original Selection group unchanged",
+ "pageId": "3450:1616",
+ "cloneId": "3456:2",
+ "defaultId": "3456:24",
+ "sourceId": "631:1256",
+ "propertyDefinitions": {
+  "Show label#631:0": {
+   "type": "BOOLEAN",
+   "defaultValue": true
+  },
+  "Show helper#631:13": {
+   "type": "BOOLEAN",
+   "defaultValue": true
+  },
+  "Label#631:26": {
+   "type": "TEXT",
+   "defaultValue": "Уведомления"
+  },
+  "Helper#631:39": {
+   "type": "TEXT",
+   "defaultValue": "Можно выбрать несколько"
+  },
+  "Show item 3#3456:0": {
+   "type": "BOOLEAN",
+   "defaultValue": true
+  },
+  "Show item 4#3456:29": {
+   "type": "BOOLEAN",
+   "defaultValue": false
+  },
+  "Show item 5#3456:58": {
+   "type": "BOOLEAN",
+   "defaultValue": false
+  },
+  "Show item 6#3456:87": {
+   "type": "BOOLEAN",
+   "defaultValue": false
+  },
+  "Show item 7#3456:116": {
+   "type": "BOOLEAN",
+   "defaultValue": false
+  },
+  "Type": {
+   "type": "VARIANT",
+   "defaultValue": "Checkbox",
+   "variantOptions": [
+    "Checkbox",
+    "Radio",
+    "Toggle"
+   ]
+  },
+  "Direction": {
+   "type": "VARIANT",
+   "defaultValue": "Vertical",
+   "variantOptions": [
+    "Vertical",
+    "Horizontal"
+   ]
+  },
+  "Size": {
+   "type": "VARIANT",
+   "defaultValue": "M",
+   "variantOptions": [
+    "S",
+    "M"
+   ]
+  },
+  "State": {
+   "type": "VARIANT",
+   "defaultValue": "Default",
+   "variantOptions": [
+    "Default",
+    "Error",
+    "Disabled"
+   ]
+  }
+ },
+ "bindingCounts": {
+  "Show item 3#3456:0": 28,
+  "Show item 4#3456:29": 16,
+  "Show item 5#3456:58": 16,
+  "Show item 6#3456:87": 16,
+  "Show item 7#3456:116": 16
+ },
+ "before": {
+  "before": [
+   {
+    "id": "3456:199",
+    "w": 295,
+    "h": 128,
+    "props": {
+     "Show helper#631:13": false,
+     "Helper#631:39": "Boolean helper 0",
+     "Label#631:26": "Boolean override 0",
+     "Show label#631:0": true,
+     "Type": "Checkbox",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Default"
+    },
+    "items": [
+     {
+      "id": "I3456:199;3456:27",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Prepared existing 0"
+      ]
+     },
+     {
+      "id": "I3456:199;3456:28",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Новости пула"
+      ]
+     },
+     {
+      "id": "I3456:199;3456:29",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Акции"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "3456:325",
+    "w": 295,
+    "h": 156,
+    "props": {
+     "Helper#631:39": "Boolean helper 1",
+     "Show helper#631:13": true,
+     "Label#631:26": "Boolean override 1",
+     "Show label#631:0": true,
+     "Type": "Checkbox",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Error"
+    },
+    "items": [
+     {
+      "id": "I3456:325;3456:34",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Prepared existing 1"
+      ]
+     },
+     {
+      "id": "I3456:325;3456:35",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Tone": "Danger",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Новости пула"
+      ]
+     },
+     {
+      "id": "I3456:325;3456:36",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Акции"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "3456:429",
+    "w": 295,
+    "h": 156,
+    "props": {
+     "Helper#631:39": "Boolean helper 2",
+     "Label#631:26": "Boolean override 2",
+     "Show helper#631:13": true,
+     "Show label#631:0": true,
+     "Type": "Checkbox",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Disabled"
+    },
+    "items": [
+     {
+      "id": "I3456:429;3456:41",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Prepared existing 2"
+      ]
+     },
+     {
+      "id": "I3456:429;3456:42",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Новости пула"
+      ]
+     },
+     {
+      "id": "I3456:429;3456:43",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Акции"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "3456:555",
+    "w": 171,
+    "h": 156,
+    "props": {
+     "Helper#631:39": "Boolean helper 3",
+     "Label#631:26": "Boolean override 3",
+     "Show helper#631:13": true,
+     "Show label#631:0": true,
+     "Type": "Radio",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Default"
+    },
+    "items": [
+     {
+      "id": "I3456:555;3456:111",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Prepared existing 3"
+      ]
+     },
+     {
+      "id": "I3456:555;3456:112",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Раз в неделю"
+      ]
+     },
+     {
+      "id": "I3456:555;3456:113",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Вручную"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "3456:675",
+    "w": 171,
+    "h": 156,
+    "props": {
+     "Helper#631:39": "Boolean helper 4",
+     "Label#631:26": "Boolean override 4",
+     "Show helper#631:13": true,
+     "Show label#631:0": true,
+     "Type": "Radio",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Error"
+    },
+    "items": [
+     {
+      "id": "I3456:675;3456:118",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Prepared existing 4"
+      ]
+     },
+     {
+      "id": "I3456:675;3456:119",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Tone": "Danger",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Раз в неделю"
+      ]
+     },
+     {
+      "id": "I3456:675;3456:120",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Вручную"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "3456:779",
+    "w": 171,
+    "h": 156,
+    "props": {
+     "Helper#631:39": "Boolean helper 5",
+     "Label#631:26": "Boolean override 5",
+     "Show helper#631:13": true,
+     "Show label#631:0": true,
+     "Type": "Radio",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Disabled"
+    },
+    "items": [
+     {
+      "id": "I3456:779;3456:125",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Prepared existing 5"
+      ]
+     },
+     {
+      "id": "I3456:779;3456:126",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Раз в неделю"
+      ]
+     },
+     {
+      "id": "I3456:779;3456:127",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Вручную"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "3456:899",
+    "w": 360,
+    "h": 168,
+    "props": {
+     "Helper#631:39": "Boolean helper 6",
+     "Show helper#631:13": true,
+     "Label#631:26": "Boolean override 6",
+     "Show label#631:0": true,
+     "Type": "Toggle",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Default"
+    },
+    "items": [
+     {
+      "id": "I3456:899;3456:188",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "M",
+       "Control position": "End",
+       "State": "Default"
+      },
+      "texts": [
+       "Prepared existing 6"
+      ]
+     },
+     {
+      "id": "I3456:899;3456:189",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Size": "M",
+       "Control position": "End",
+       "State": "Default"
+      },
+      "texts": [
+       "Уведомления"
+      ]
+     },
+     {
+      "id": "I3456:899;3456:190",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "M",
+       "Control position": "End",
+       "State": "Default"
+      },
+      "texts": [
+       "Двухфакторная защита"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "3456:1026",
+    "w": 360,
+    "h": 168,
+    "props": {
+     "Show helper#631:13": true,
+     "Helper#631:39": "Boolean helper 7",
+     "Label#631:26": "Boolean override 7",
+     "Show label#631:0": true,
+     "Type": "Toggle",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Disabled"
+    },
+    "items": [
+     {
+      "id": "I3456:1026;3456:195",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "M",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Prepared existing 7"
+      ]
+     },
+     {
+      "id": "I3456:1026;3456:196",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Size": "M",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Уведомления"
+      ]
+     },
+     {
+      "id": "I3456:1026;3456:197",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "M",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Двухфакторная защита"
+      ]
+     }
+    ]
+   }
+  ],
+  "mastersBefore": [
+   {
+    "id": "3456:3",
+    "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Default",
+    "w": 258,
+    "h": 128,
+    "items": [
+     {
+      "id": "3456:6",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:7",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:8",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:10",
+    "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Error",
+    "w": 258,
+    "h": 128,
+    "items": [
+     {
+      "id": "3456:13",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:14",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:15",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:17",
+    "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Disabled",
+    "w": 258,
+    "h": 128,
+    "items": [
+     {
+      "id": "3456:20",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:21",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:22",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:24",
+    "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Default",
+    "w": 295,
+    "h": 156,
+    "items": [
+     {
+      "id": "3456:27",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:28",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:29",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:31",
+    "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Error",
+    "w": 295,
+    "h": 156,
+    "items": [
+     {
+      "id": "3456:34",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:35",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:36",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:38",
+    "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Disabled",
+    "w": 295,
+    "h": 156,
+    "items": [
+     {
+      "id": "3456:41",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:42",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:43",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:45",
+    "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Default",
+    "w": 323,
+    "h": 72,
+    "items": [
+     {
+      "id": "3456:48",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:49",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:50",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:52",
+    "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Error",
+    "w": 323,
+    "h": 72,
+    "items": [
+     {
+      "id": "3456:55",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:56",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:57",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:59",
+    "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Disabled",
+    "w": 323,
+    "h": 72,
+    "items": [
+     {
+      "id": "3456:62",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:63",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:64",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:66",
+    "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Default",
+    "w": 365,
+    "h": 84,
+    "items": [
+     {
+      "id": "3456:69",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:70",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:71",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:73",
+    "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Error",
+    "w": 365,
+    "h": 84,
+    "items": [
+     {
+      "id": "3456:76",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:77",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:78",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:80",
+    "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Disabled",
+    "w": 365,
+    "h": 84,
+    "items": [
+     {
+      "id": "3456:83",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:84",
+      "name": "Checkbox"
+     },
+     {
+      "id": "3456:85",
+      "name": "Checkbox"
+     }
+    ]
+   },
+   {
+    "id": "3456:87",
+    "name": "Type=Radio, Direction=Vertical, Size=S, State=Default",
+    "w": 149,
+    "h": 128,
+    "items": [
+     {
+      "id": "3456:90",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:91",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:92",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:94",
+    "name": "Type=Radio, Direction=Vertical, Size=S, State=Error",
+    "w": 149,
+    "h": 128,
+    "items": [
+     {
+      "id": "3456:97",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:98",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:99",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:101",
+    "name": "Type=Radio, Direction=Vertical, Size=S, State=Disabled",
+    "w": 149,
+    "h": 128,
+    "items": [
+     {
+      "id": "3456:104",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:105",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:106",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:108",
+    "name": "Type=Radio, Direction=Vertical, Size=M, State=Default",
+    "w": 171,
+    "h": 156,
+    "items": [
+     {
+      "id": "3456:111",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:112",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:113",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:115",
+    "name": "Type=Radio, Direction=Vertical, Size=M, State=Error",
+    "w": 171,
+    "h": 156,
+    "items": [
+     {
+      "id": "3456:118",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:119",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:120",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:122",
+    "name": "Type=Radio, Direction=Vertical, Size=M, State=Disabled",
+    "w": 171,
+    "h": 156,
+    "items": [
+     {
+      "id": "3456:125",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:126",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:127",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:129",
+    "name": "Type=Radio, Direction=Horizontal, Size=S, State=Default",
+    "w": 350,
+    "h": 72,
+    "items": [
+     {
+      "id": "3456:132",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:133",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:134",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:136",
+    "name": "Type=Radio, Direction=Horizontal, Size=S, State=Error",
+    "w": 350,
+    "h": 72,
+    "items": [
+     {
+      "id": "3456:139",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:140",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:141",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:143",
+    "name": "Type=Radio, Direction=Horizontal, Size=S, State=Disabled",
+    "w": 350,
+    "h": 72,
+    "items": [
+     {
+      "id": "3456:146",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:147",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:148",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:150",
+    "name": "Type=Radio, Direction=Horizontal, Size=M, State=Default",
+    "w": 397,
+    "h": 84,
+    "items": [
+     {
+      "id": "3456:153",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:154",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:155",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:157",
+    "name": "Type=Radio, Direction=Horizontal, Size=M, State=Error",
+    "w": 397,
+    "h": 84,
+    "items": [
+     {
+      "id": "3456:160",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:161",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:162",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:164",
+    "name": "Type=Radio, Direction=Horizontal, Size=M, State=Disabled",
+    "w": 397,
+    "h": 84,
+    "items": [
+     {
+      "id": "3456:167",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:168",
+      "name": "Radio"
+     },
+     {
+      "id": "3456:169",
+      "name": "Radio"
+     }
+    ]
+   },
+   {
+    "id": "3456:171",
+    "name": "Type=Toggle, Direction=Vertical, Size=S, State=Default",
+    "w": 360,
+    "h": 140,
+    "items": [
+     {
+      "id": "3456:174",
+      "name": "Toggle"
+     },
+     {
+      "id": "3456:175",
+      "name": "Toggle"
+     },
+     {
+      "id": "3456:176",
+      "name": "Toggle"
+     }
+    ]
+   },
+   {
+    "id": "3456:178",
+    "name": "Type=Toggle, Direction=Vertical, Size=S, State=Disabled",
+    "w": 360,
+    "h": 140,
+    "items": [
+     {
+      "id": "3456:181",
+      "name": "Toggle"
+     },
+     {
+      "id": "3456:182",
+      "name": "Toggle"
+     },
+     {
+      "id": "3456:183",
+      "name": "Toggle"
+     }
+    ]
+   },
+   {
+    "id": "3456:185",
+    "name": "Type=Toggle, Direction=Vertical, Size=M, State=Default",
+    "w": 360,
+    "h": 168,
+    "items": [
+     {
+      "id": "3456:188",
+      "name": "Toggle"
+     },
+     {
+      "id": "3456:189",
+      "name": "Toggle"
+     },
+     {
+      "id": "3456:190",
+      "name": "Toggle"
+     }
+    ]
+   },
+   {
+    "id": "3456:192",
+    "name": "Type=Toggle, Direction=Vertical, Size=M, State=Disabled",
+    "w": 360,
+    "h": 168,
+    "items": [
+     {
+      "id": "3456:195",
+      "name": "Toggle"
+     },
+     {
+      "id": "3456:196",
+      "name": "Toggle"
+     },
+     {
+      "id": "3456:197",
+      "name": "Toggle"
+     }
+    ]
+   }
+  ]
+ },
+ "after": [
+  {
+   "id": "3456:199",
+   "w": 295,
+   "h": 128,
+   "props": {
+    "Show item 6#3456:87": false,
+    "Show item 4#3456:29": false,
+    "Show label#631:0": true,
+    "Show item 3#3456:0": true,
+    "Show item 5#3456:58": false,
+    "Show helper#631:13": false,
+    "Helper#631:39": "Boolean helper 0",
+    "Show item 7#3456:116": false,
+    "Label#631:26": "Boolean override 0",
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "items": [
+    {
+     "id": "I3456:199;3456:27",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Prepared existing 0"
+     ]
+    },
+    {
+     "id": "I3456:199;3456:28",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Новости пула"
+     ]
+    },
+    {
+     "id": "I3456:199;3456:29",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Акции"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3456:325",
+   "w": 295,
+   "h": 156,
+   "props": {
+    "Show item 6#3456:87": false,
+    "Show item 5#3456:58": false,
+    "Show item 4#3456:29": false,
+    "Helper#631:39": "Boolean helper 1",
+    "Show helper#631:13": true,
+    "Show item 7#3456:116": false,
+    "Show item 3#3456:0": true,
+    "Label#631:26": "Boolean override 1",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Error"
+   },
+   "items": [
+    {
+     "id": "I3456:325;3456:34",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Prepared existing 1"
+     ]
+    },
+    {
+     "id": "I3456:325;3456:35",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Новости пула"
+     ]
+    },
+    {
+     "id": "I3456:325;3456:36",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Акции"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3456:429",
+   "w": 295,
+   "h": 156,
+   "props": {
+    "Show item 6#3456:87": false,
+    "Show item 4#3456:29": false,
+    "Show helper#631:13": true,
+    "Helper#631:39": "Boolean helper 2",
+    "Label#631:26": "Boolean override 2",
+    "Show item 7#3456:116": false,
+    "Show item 3#3456:0": true,
+    "Show item 5#3456:58": false,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "items": [
+    {
+     "id": "I3456:429;3456:41",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Prepared existing 2"
+     ]
+    },
+    {
+     "id": "I3456:429;3456:42",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Новости пула"
+     ]
+    },
+    {
+     "id": "I3456:429;3456:43",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Акции"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3456:555",
+   "w": 171,
+   "h": 156,
+   "props": {
+    "Show item 3#3456:0": true,
+    "Show item 4#3456:29": false,
+    "Helper#631:39": "Boolean helper 3",
+    "Show item 6#3456:87": false,
+    "Show item 5#3456:58": false,
+    "Label#631:26": "Boolean override 3",
+    "Show item 7#3456:116": false,
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "items": [
+    {
+     "id": "I3456:555;3456:111",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Prepared existing 3"
+     ]
+    },
+    {
+     "id": "I3456:555;3456:112",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Раз в неделю"
+     ]
+    },
+    {
+     "id": "I3456:555;3456:113",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Вручную"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3456:675",
+   "w": 171,
+   "h": 156,
+   "props": {
+    "Show item 6#3456:87": false,
+    "Show item 5#3456:58": false,
+    "Show item 4#3456:29": false,
+    "Show item 3#3456:0": true,
+    "Show item 7#3456:116": false,
+    "Helper#631:39": "Boolean helper 4",
+    "Label#631:26": "Boolean override 4",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Error"
+   },
+   "items": [
+    {
+     "id": "I3456:675;3456:118",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Prepared existing 4"
+     ]
+    },
+    {
+     "id": "I3456:675;3456:119",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Раз в неделю"
+     ]
+    },
+    {
+     "id": "I3456:675;3456:120",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Вручную"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3456:779",
+   "w": 171,
+   "h": 156,
+   "props": {
+    "Show item 7#3456:116": false,
+    "Show item 6#3456:87": false,
+    "Show item 5#3456:58": false,
+    "Helper#631:39": "Boolean helper 5",
+    "Show item 3#3456:0": true,
+    "Label#631:26": "Boolean override 5",
+    "Show helper#631:13": true,
+    "Show item 4#3456:29": false,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "items": [
+    {
+     "id": "I3456:779;3456:125",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Prepared existing 5"
+     ]
+    },
+    {
+     "id": "I3456:779;3456:126",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Раз в неделю"
+     ]
+    },
+    {
+     "id": "I3456:779;3456:127",
+     "name": "Radio",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Вручную"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3456:899",
+   "w": 360,
+   "h": 168,
+   "props": {
+    "Show item 6#3456:87": false,
+    "Show item 7#3456:116": false,
+    "Show item 5#3456:58": false,
+    "Show item 4#3456:29": false,
+    "Show item 3#3456:0": true,
+    "Helper#631:39": "Boolean helper 6",
+    "Show helper#631:13": true,
+    "Label#631:26": "Boolean override 6",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "items": [
+    {
+     "id": "I3456:899;3456:188",
+     "name": "Toggle",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     },
+     "texts": [
+      "Prepared existing 6"
+     ]
+    },
+    {
+     "id": "I3456:899;3456:189",
+     "name": "Toggle",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     },
+     "texts": [
+      "Уведомления"
+     ]
+    },
+    {
+     "id": "I3456:899;3456:190",
+     "name": "Toggle",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     },
+     "texts": [
+      "Двухфакторная защита"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3456:1026",
+   "w": 360,
+   "h": 168,
+   "props": {
+    "Show item 5#3456:58": false,
+    "Show item 3#3456:0": true,
+    "Show item 4#3456:29": false,
+    "Show helper#631:13": true,
+    "Show item 7#3456:116": false,
+    "Show item 6#3456:87": false,
+    "Helper#631:39": "Boolean helper 7",
+    "Label#631:26": "Boolean override 7",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "items": [
+    {
+     "id": "I3456:1026;3456:195",
+     "name": "Toggle",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Prepared existing 7"
+     ]
+    },
+    {
+     "id": "I3456:1026;3456:196",
+     "name": "Toggle",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Уведомления"
+     ]
+    },
+    {
+     "id": "I3456:1026;3456:197",
+     "name": "Toggle",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     },
+     "texts": [
+      "Двухфакторная защита"
+     ]
+    }
+   ]
+  }
+ ],
+ "mastersAfter": [
+  {
+   "id": "3456:3",
+   "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Default",
+   "w": 258,
+   "h": 128,
+   "items": [
+    {
+     "id": "3456:6",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:7",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:8",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2781",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2796",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2811",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2826",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:10",
+   "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Error",
+   "w": 258,
+   "h": 128,
+   "items": [
+    {
+     "id": "3456:13",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:14",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:15",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2841",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2856",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2871",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2886",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:17",
+   "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Disabled",
+   "w": 258,
+   "h": 128,
+   "items": [
+    {
+     "id": "3456:20",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:21",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:22",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:2901",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:2916",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:2931",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:2946",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:24",
+   "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Default",
+   "w": 295,
+   "h": 156,
+   "items": [
+    {
+     "id": "3456:27",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:28",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:29",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2961",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2976",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:2991",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3006",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:31",
+   "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Error",
+   "w": 295,
+   "h": 156,
+   "items": [
+    {
+     "id": "3456:34",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:35",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:36",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3021",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3036",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3051",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3066",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:38",
+   "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Disabled",
+   "w": 295,
+   "h": 156,
+   "items": [
+    {
+     "id": "3456:41",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:42",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:43",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3081",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3096",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3111",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3126",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:45",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Default",
+   "w": 323,
+   "h": 72,
+   "items": [
+    {
+     "id": "3456:48",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:49",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:50",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:52",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Error",
+   "w": 323,
+   "h": 72,
+   "items": [
+    {
+     "id": "3456:55",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:56",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:57",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:59",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Disabled",
+   "w": 323,
+   "h": 72,
+   "items": [
+    {
+     "id": "3456:62",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:63",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:64",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:66",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Default",
+   "w": 365,
+   "h": 84,
+   "items": [
+    {
+     "id": "3456:69",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:70",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:71",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:73",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Error",
+   "w": 365,
+   "h": 84,
+   "items": [
+    {
+     "id": "3456:76",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:77",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:78",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:80",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Disabled",
+   "w": 365,
+   "h": 84,
+   "items": [
+    {
+     "id": "3456:83",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:84",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:85",
+     "name": "Checkbox",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:87",
+   "name": "Type=Radio, Direction=Vertical, Size=S, State=Default",
+   "w": 149,
+   "h": 128,
+   "items": [
+    {
+     "id": "3456:90",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:91",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:92",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3141",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3156",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3171",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3186",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:94",
+   "name": "Type=Radio, Direction=Vertical, Size=S, State=Error",
+   "w": 149,
+   "h": 128,
+   "items": [
+    {
+     "id": "3456:97",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:98",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:99",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3201",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3216",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3231",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3246",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:101",
+   "name": "Type=Radio, Direction=Vertical, Size=S, State=Disabled",
+   "w": 149,
+   "h": 128,
+   "items": [
+    {
+     "id": "3456:104",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:105",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:106",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3261",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3276",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3291",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3306",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:108",
+   "name": "Type=Radio, Direction=Vertical, Size=M, State=Default",
+   "w": 171,
+   "h": 156,
+   "items": [
+    {
+     "id": "3456:111",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:112",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:113",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3321",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3336",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3351",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3366",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:115",
+   "name": "Type=Radio, Direction=Vertical, Size=M, State=Error",
+   "w": 171,
+   "h": 156,
+   "items": [
+    {
+     "id": "3456:118",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:119",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:120",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3381",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3396",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3411",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3426",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:122",
+   "name": "Type=Radio, Direction=Vertical, Size=M, State=Disabled",
+   "w": 171,
+   "h": 156,
+   "items": [
+    {
+     "id": "3456:125",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:126",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:127",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3441",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3456",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3471",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3486",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:129",
+   "name": "Type=Radio, Direction=Horizontal, Size=S, State=Default",
+   "w": 350,
+   "h": 72,
+   "items": [
+    {
+     "id": "3456:132",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:133",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:134",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:136",
+   "name": "Type=Radio, Direction=Horizontal, Size=S, State=Error",
+   "w": 350,
+   "h": 72,
+   "items": [
+    {
+     "id": "3456:139",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:140",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:141",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:143",
+   "name": "Type=Radio, Direction=Horizontal, Size=S, State=Disabled",
+   "w": 350,
+   "h": 72,
+   "items": [
+    {
+     "id": "3456:146",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:147",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:148",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "S",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:150",
+   "name": "Type=Radio, Direction=Horizontal, Size=M, State=Default",
+   "w": 397,
+   "h": 84,
+   "items": [
+    {
+     "id": "3456:153",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:154",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:155",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:157",
+   "name": "Type=Radio, Direction=Horizontal, Size=M, State=Error",
+   "w": 397,
+   "h": 84,
+   "items": [
+    {
+     "id": "3456:160",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:161",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:162",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Danger",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:164",
+   "name": "Type=Radio, Direction=Horizontal, Size=M, State=Disabled",
+   "w": 397,
+   "h": 84,
+   "items": [
+    {
+     "id": "3456:167",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:168",
+     "name": "Radio",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:169",
+     "name": "Radio",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:171",
+   "name": "Type=Toggle, Direction=Vertical, Size=S, State=Default",
+   "w": 360,
+   "h": 140,
+   "items": [
+    {
+     "id": "3456:174",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:175",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:176",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3501",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3517",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3533",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3549",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:178",
+   "name": "Type=Toggle, Direction=Vertical, Size=S, State=Disabled",
+   "w": 360,
+   "h": 140,
+   "items": [
+    {
+     "id": "3456:181",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:182",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:183",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3565",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3581",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3597",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3613",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "S",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:185",
+   "name": "Type=Toggle, Direction=Vertical, Size=M, State=Default",
+   "w": 360,
+   "h": 168,
+   "items": [
+    {
+     "id": "3456:188",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:189",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:190",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3629",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3645",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3661",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
+    },
+    {
+     "id": "3456:3677",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Default"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3456:192",
+   "name": "Type=Toggle, Direction=Vertical, Size=M, State=Disabled",
+   "w": 360,
+   "h": 168,
+   "items": [
+    {
+     "id": "3456:195",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "On",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:196",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {},
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:197",
+     "name": "Toggle",
+     "visible": true,
+     "refs": {
+      "visible": "Show item 3#3456:0"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3693",
+     "name": "item · 4",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 4#3456:29"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3709",
+     "name": "item · 5",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 5#3456:58"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3725",
+     "name": "item · 6",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 6#3456:87"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    },
+    {
+     "id": "3456:3741",
+     "name": "item · 7",
+     "visible": false,
+     "refs": {
+      "visible": "Show item 7#3456:116"
+     },
+     "props": {
+      "Status": "Off",
+      "Size": "M",
+      "Control position": "End",
+      "State": "Disabled"
+     }
+    }
+   ]
+  }
+ ],
+ "existingPreservation": [
+  {
+   "id": "3456:199",
+   "size": true,
+   "root": true,
+   "first3": true
+  },
+  {
+   "id": "3456:325",
+   "size": true,
+   "root": true,
+   "first3": true
+  },
+  {
+   "id": "3456:429",
+   "size": true,
+   "root": true,
+   "first3": true
+  },
+  {
+   "id": "3456:555",
+   "size": true,
+   "root": true,
+   "first3": true
+  },
+  {
+   "id": "3456:675",
+   "size": true,
+   "root": true,
+   "first3": true
+  },
+  {
+   "id": "3456:779",
+   "size": true,
+   "root": true,
+   "first3": true
+  },
+  {
+   "id": "3456:899",
+   "size": true,
+   "root": true,
+   "first3": true
+  },
+  {
+   "id": "3456:1026",
+   "size": true,
+   "root": true,
+   "first3": true
+  }
+ ],
+ "masterPreservation": [
+  {
+   "id": "3456:3",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:10",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:17",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:24",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:31",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:38",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:45",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:52",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:59",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:66",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:73",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:80",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:87",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:94",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:101",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:108",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:115",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:122",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:129",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:136",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:143",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:150",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:157",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:164",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 3
+  },
+  {
+   "id": "3456:171",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:178",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:185",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  },
+  {
+   "id": "3456:192",
+   "size": true,
+   "first3": true,
+   "visible": 3,
+   "total": 7
+  }
+ ],
+ "initialFourAndSeven": [
+  {
+   "id": "3456:4957",
+   "w": 295,
+   "h": 192,
+   "props": {
+    "Show item 6#3456:87": false,
+    "Show item 4#3456:29": true,
+    "Show label#631:0": true,
+    "Show item 3#3456:0": true,
+    "Show item 5#3456:58": false,
+    "Show helper#631:13": true,
+    "Helper#631:39": "Можно выбрать несколько",
+    "Show item 7#3456:116": false,
+    "Label#631:26": "Уведомления",
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "items": [
+    {
+     "id": "I3456:4957;3456:27",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Выплаты"
+     ]
+    },
+    {
+     "id": "I3456:4957;3456:28",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Новости пула"
+     ]
+    },
+    {
+     "id": "I3456:4957;3456:29",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Акции"
+     ]
+    },
+    {
+     "id": "I3456:4957;3456:2961",
+     "name": "item · 4",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Fourth retained"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3456:5012",
+   "w": 295,
+   "h": 300,
+   "props": {
+    "Show item 6#3456:87": true,
+    "Show item 4#3456:29": true,
+    "Show label#631:0": true,
+    "Show item 3#3456:0": true,
+    "Show item 5#3456:58": true,
+    "Show helper#631:13": true,
+    "Helper#631:39": "Можно выбрать несколько",
+    "Show item 7#3456:116": true,
+    "Label#631:26": "Уведомления",
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "items": [
+    {
+     "id": "I3456:5012;3456:27",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "On",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Выплаты"
+     ]
+    },
+    {
+     "id": "I3456:5012;3456:28",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Новости пула"
+     ]
+    },
+    {
+     "id": "I3456:5012;3456:29",
+     "name": "Checkbox",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Акции"
+     ]
+    },
+    {
+     "id": "I3456:5012;3456:2961",
+     "name": "item · 4",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Fourth retained"
+     ]
+    },
+    {
+     "id": "I3456:5012;3456:2976",
+     "name": "item · 5",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Акции"
+     ]
+    },
+    {
+     "id": "I3456:5012;3456:2991",
+     "name": "item · 6",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Акции"
+     ]
+    },
+    {
+     "id": "I3456:5012;3456:3006",
+     "name": "item · 7",
+     "visible": true,
+     "props": {
+      "Status": "Off",
+      "Tone": "Default",
+      "Size": "M",
+      "Control position": "Start",
+      "State": "Default"
+     },
+     "texts": [
+      "Акции"
+     ]
+    }
+   ]
+  }
+ ],
+ "switches": [
+  {
+   "requested": {
+    "Direction": "Horizontal"
+   },
+   "cases": [
+    {
+     "id": "3456:4957",
+     "w": 365,
+     "h": 84,
+     "props": {
+      "Show item 6#3456:87": false,
+      "Show item 5#3456:58": false,
+      "Show item 4#3456:29": true,
+      "Show item 3#3456:0": true,
+      "Label#631:26": "Уведомления",
+      "Show helper#631:13": true,
+      "Show item 7#3456:116": false,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Horizontal",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3456:4957;3456:69",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:70",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:71",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3456:5012",
+     "w": 365,
+     "h": 84,
+     "props": {
+      "Show item 4#3456:29": true,
+      "Show item 6#3456:87": true,
+      "Show item 5#3456:58": true,
+      "Show item 3#3456:0": true,
+      "Label#631:26": "Уведомления",
+      "Show helper#631:13": true,
+      "Show item 7#3456:116": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Horizontal",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3456:5012;3456:69",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:70",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:71",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Direction": "Vertical"
+   },
+   "cases": [
+    {
+     "id": "3456:4957",
+     "w": 295,
+     "h": 192,
+     "props": {
+      "Show item 6#3456:87": false,
+      "Show item 4#3456:29": true,
+      "Show label#631:0": true,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": false,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 7#3456:116": false,
+      "Label#631:26": "Уведомления",
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3456:4957;3456:27",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:28",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:29",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:2961",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3456:5012",
+     "w": 295,
+     "h": 300,
+     "props": {
+      "Show item 6#3456:87": true,
+      "Show item 4#3456:29": true,
+      "Show label#631:0": true,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 7#3456:116": true,
+      "Label#631:26": "Уведомления",
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3456:5012;3456:27",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:28",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:29",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2961",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2976",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2991",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3006",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "State": "Disabled"
+   },
+   "cases": [
+    {
+     "id": "3456:4957",
+     "w": 295,
+     "h": 192,
+     "props": {
+      "Show item 6#3456:87": false,
+      "Show item 4#3456:29": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show item 7#3456:116": false,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": false,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Disabled"
+     },
+     "items": [
+      {
+       "id": "I3456:4957;3456:41",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:42",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:43",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:3081",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3456:5012",
+     "w": 295,
+     "h": 300,
+     "props": {
+      "Show item 6#3456:87": true,
+      "Show item 4#3456:29": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show item 7#3456:116": true,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Disabled"
+     },
+     "items": [
+      {
+       "id": "I3456:5012;3456:41",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:42",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:43",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3081",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3096",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3111",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3126",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Size": "S"
+   },
+   "cases": [
+    {
+     "id": "3456:4957",
+     "w": 258,
+     "h": 156,
+     "props": {
+      "Show item 7#3456:116": false,
+      "Show item 6#3456:87": false,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 4#3456:29": true,
+      "Label#631:26": "Уведомления",
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": false,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "items": [
+      {
+       "id": "I3456:4957;3456:20",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:21",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:22",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:2901",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3456:5012",
+     "w": 258,
+     "h": 240,
+     "props": {
+      "Show item 7#3456:116": true,
+      "Show item 6#3456:87": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 4#3456:29": true,
+      "Label#631:26": "Уведомления",
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "items": [
+      {
+       "id": "I3456:5012;3456:20",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:21",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:22",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2901",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2916",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2931",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2946",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "State": "Error"
+   },
+   "cases": [
+    {
+     "id": "3456:4957",
+     "w": 258,
+     "h": 156,
+     "props": {
+      "Show item 7#3456:116": false,
+      "Show item 5#3456:58": false,
+      "Show item 6#3456:87": false,
+      "Show item 4#3456:29": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show item 3#3456:0": true,
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Error"
+     },
+     "items": [
+      {
+       "id": "I3456:4957;3456:13",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:14",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:15",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:2841",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3456:5012",
+     "w": 258,
+     "h": 240,
+     "props": {
+      "Show item 7#3456:116": true,
+      "Show item 5#3456:58": true,
+      "Show item 6#3456:87": true,
+      "Show item 4#3456:29": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show item 3#3456:0": true,
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Error"
+     },
+     "items": [
+      {
+       "id": "I3456:5012;3456:13",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:14",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:15",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2841",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2856",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2871",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2886",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Type": "Radio"
+   },
+   "cases": [
+    {
+     "id": "3456:4957",
+     "w": 149,
+     "h": 172,
+     "props": {
+      "Show item 7#3456:116": false,
+      "Show item 4#3456:29": true,
+      "Show item 5#3456:58": false,
+      "Label#631:26": "Уведомления",
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show helper#631:13": true,
+      "Show item 3#3456:0": true,
+      "Show item 6#3456:87": false,
+      "Show label#631:0": true,
+      "Type": "Radio",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Error"
+     },
+     "items": [
+      {
+       "id": "I3456:4957;3456:97",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Раз в сутки"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:98",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Раз в неделю"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:99",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вручную"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:3201",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3456:5012",
+     "w": 149,
+     "h": 256,
+     "props": {
+      "Show item 7#3456:116": true,
+      "Show item 4#3456:29": true,
+      "Show item 5#3456:58": true,
+      "Label#631:26": "Уведомления",
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show helper#631:13": true,
+      "Show item 3#3456:0": true,
+      "Show item 6#3456:87": true,
+      "Show label#631:0": true,
+      "Type": "Radio",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Error"
+     },
+     "items": [
+      {
+       "id": "I3456:5012;3456:97",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Раз в сутки"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:98",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Раз в неделю"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:99",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вручную"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3201",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3216",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вручную"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3231",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вручную"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3246",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вручную"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Type": "Toggle",
+    "State": "Disabled"
+   },
+   "cases": [
+    {
+     "id": "3456:4957",
+     "w": 360,
+     "h": 172,
+     "props": {
+      "Show item 7#3456:116": false,
+      "Show item 6#3456:87": false,
+      "Show item 3#3456:0": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show helper#631:13": true,
+      "Show item 4#3456:29": true,
+      "Label#631:26": "Уведомления",
+      "Show item 5#3456:58": false,
+      "Show label#631:0": true,
+      "Type": "Toggle",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "items": [
+      {
+       "id": "I3456:4957;3456:181",
+       "name": "Toggle",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Автовывод"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:182",
+       "name": "Toggle",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Уведомления"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:183",
+       "name": "Toggle",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Двухфакторная защита"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:3565",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3456:5012",
+     "w": 360,
+     "h": 268,
+     "props": {
+      "Show item 7#3456:116": true,
+      "Show item 6#3456:87": true,
+      "Show item 3#3456:0": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show helper#631:13": true,
+      "Show item 4#3456:29": true,
+      "Label#631:26": "Уведомления",
+      "Show item 5#3456:58": true,
+      "Show label#631:0": true,
+      "Type": "Toggle",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "items": [
+      {
+       "id": "I3456:5012;3456:181",
+       "name": "Toggle",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Автовывод"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:182",
+       "name": "Toggle",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Уведомления"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:183",
+       "name": "Toggle",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Двухфакторная защита"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3565",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3581",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Двухфакторная защита"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3597",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Двухфакторная защита"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3613",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Size": "S",
+        "Control position": "End",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Двухфакторная защита"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Type": "Checkbox",
+    "Size": "M",
+    "State": "Default"
+   },
+   "cases": [
+    {
+     "id": "3456:4957",
+     "w": 295,
+     "h": 192,
+     "props": {
+      "Show item 6#3456:87": false,
+      "Show item 4#3456:29": true,
+      "Show label#631:0": true,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": false,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 7#3456:116": false,
+      "Label#631:26": "Уведомления",
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3456:4957;3456:27",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:28",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:29",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:4957;3456:2961",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3456:5012",
+     "w": 295,
+     "h": 300,
+     "props": {
+      "Show item 6#3456:87": true,
+      "Show item 4#3456:29": true,
+      "Show label#631:0": true,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 7#3456:116": true,
+      "Label#631:26": "Уведомления",
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3456:5012;3456:27",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:28",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:29",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2961",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Fourth retained"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2976",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:2991",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3456:5012;3456:3006",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "actualComponentTypeProof": [
+  {
+   "requested": {
+    "Type": "Radio",
+    "Size": "S",
+    "State": "Error"
+   },
+   "snapshot": {
+    "id": "3456:5012",
+    "w": 149,
+    "h": 256,
+    "props": {
+     "Show item 7#3456:116": true,
+     "Show item 4#3456:29": true,
+     "Show item 5#3456:58": true,
+     "Label#631:26": "Уведомления",
+     "Helper#631:39": "Можно выбрать несколько",
+     "Show helper#631:13": true,
+     "Show item 3#3456:0": true,
+     "Show item 6#3456:87": true,
+     "Show label#631:0": true,
+     "Type": "Radio",
+     "Direction": "Vertical",
+     "Size": "S",
+     "State": "Error"
+    },
+    "items": [
+     {
+      "id": "I3456:5012;3456:97",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "S",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Раз в сутки"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:98",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "S",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Раз в неделю"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:99",
+      "name": "Radio",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "S",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Вручную"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3201",
+      "name": "item · 4",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "S",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Fourth retained"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3216",
+      "name": "item · 5",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "S",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Вручную"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3231",
+      "name": "item · 6",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "S",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Вручную"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3246",
+      "name": "item · 7",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Danger",
+       "Size": "S",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Вручную"
+      ]
+     }
+    ]
+   },
+   "family": [
+    {
+     "id": "I3456:5012;3456:97",
+     "componentId": "322:159",
+     "family": "Radio",
+     "variant": "Status=Off, Tone=Danger, Size=S, Control position=Start, State=Default"
+    },
+    {
+     "id": "I3456:5012;3456:98",
+     "componentId": "322:159",
+     "family": "Radio",
+     "variant": "Status=Off, Tone=Danger, Size=S, Control position=Start, State=Default"
+    },
+    {
+     "id": "I3456:5012;3456:99",
+     "componentId": "322:159",
+     "family": "Radio",
+     "variant": "Status=Off, Tone=Danger, Size=S, Control position=Start, State=Default"
+    },
+    {
+     "id": "I3456:5012;3456:3201",
+     "componentId": "322:159",
+     "family": "Radio",
+     "variant": "Status=Off, Tone=Danger, Size=S, Control position=Start, State=Default"
+    },
+    {
+     "id": "I3456:5012;3456:3216",
+     "componentId": "322:159",
+     "family": "Radio",
+     "variant": "Status=Off, Tone=Danger, Size=S, Control position=Start, State=Default"
+    },
+    {
+     "id": "I3456:5012;3456:3231",
+     "componentId": "322:159",
+     "family": "Radio",
+     "variant": "Status=Off, Tone=Danger, Size=S, Control position=Start, State=Default"
+    },
+    {
+     "id": "I3456:5012;3456:3246",
+     "componentId": "322:159",
+     "family": "Radio",
+     "variant": "Status=Off, Tone=Danger, Size=S, Control position=Start, State=Default"
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Type": "Toggle",
+    "State": "Disabled"
+   },
+   "snapshot": {
+    "id": "3456:5012",
+    "w": 360,
+    "h": 268,
+    "props": {
+     "Show item 7#3456:116": true,
+     "Show item 6#3456:87": true,
+     "Show item 3#3456:0": true,
+     "Helper#631:39": "Можно выбрать несколько",
+     "Show helper#631:13": true,
+     "Show item 4#3456:29": true,
+     "Label#631:26": "Уведомления",
+     "Show item 5#3456:58": true,
+     "Show label#631:0": true,
+     "Type": "Toggle",
+     "Direction": "Vertical",
+     "Size": "S",
+     "State": "Disabled"
+    },
+    "items": [
+     {
+      "id": "I3456:5012;3456:181",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Size": "S",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Автовывод"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:182",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "S",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Уведомления"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:183",
+      "name": "Toggle",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "S",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Двухфакторная защита"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3565",
+      "name": "item · 4",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "S",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Fourth retained"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3581",
+      "name": "item · 5",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "S",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Двухфакторная защита"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3597",
+      "name": "item · 6",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "S",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Двухфакторная защита"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3613",
+      "name": "item · 7",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Size": "S",
+       "Control position": "End",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Двухфакторная защита"
+      ]
+     }
+    ]
+   },
+   "family": [
+    {
+     "id": "I3456:5012;3456:181",
+     "componentId": "323:213",
+     "family": "Toggle",
+     "variant": "Status=On, Size=S, Control position=End, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:182",
+     "componentId": "323:101",
+     "family": "Toggle",
+     "variant": "Status=Off, Size=S, Control position=End, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:183",
+     "componentId": "323:101",
+     "family": "Toggle",
+     "variant": "Status=Off, Size=S, Control position=End, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:3565",
+     "componentId": "323:101",
+     "family": "Toggle",
+     "variant": "Status=Off, Size=S, Control position=End, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:3581",
+     "componentId": "323:101",
+     "family": "Toggle",
+     "variant": "Status=Off, Size=S, Control position=End, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:3597",
+     "componentId": "323:101",
+     "family": "Toggle",
+     "variant": "Status=Off, Size=S, Control position=End, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:3613",
+     "componentId": "323:101",
+     "family": "Toggle",
+     "variant": "Status=Off, Size=S, Control position=End, State=Disabled"
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Type": "Checkbox",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "snapshot": {
+    "id": "3456:5012",
+    "w": 295,
+    "h": 300,
+    "props": {
+     "Show item 6#3456:87": true,
+     "Show item 4#3456:29": true,
+     "Show helper#631:13": true,
+     "Helper#631:39": "Можно выбрать несколько",
+     "Label#631:26": "Уведомления",
+     "Show item 7#3456:116": true,
+     "Show item 3#3456:0": true,
+     "Show item 5#3456:58": true,
+     "Show label#631:0": true,
+     "Type": "Checkbox",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Disabled"
+    },
+    "items": [
+     {
+      "id": "I3456:5012;3456:41",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Выплаты"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:42",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Новости пула"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:43",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Акции"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3081",
+      "name": "item · 4",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Fourth retained"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3096",
+      "name": "item · 5",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Акции"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3111",
+      "name": "item · 6",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Акции"
+      ]
+     },
+     {
+      "id": "I3456:5012;3456:3126",
+      "name": "item · 7",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Disabled"
+      },
+      "texts": [
+       "Акции"
+      ]
+     }
+    ]
+   },
+   "family": [
+    {
+     "id": "I3456:5012;3456:41",
+     "componentId": "320:265",
+     "family": "Checkbox",
+     "variant": "Status=On, Tone=Default, Size=M, Control position=Start, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:42",
+     "componentId": "320:51",
+     "family": "Checkbox",
+     "variant": "Status=Off, Tone=Default, Size=M, Control position=Start, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:43",
+     "componentId": "320:51",
+     "family": "Checkbox",
+     "variant": "Status=Off, Tone=Default, Size=M, Control position=Start, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:3081",
+     "componentId": "320:51",
+     "family": "Checkbox",
+     "variant": "Status=Off, Tone=Default, Size=M, Control position=Start, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:3096",
+     "componentId": "320:51",
+     "family": "Checkbox",
+     "variant": "Status=Off, Tone=Default, Size=M, Control position=Start, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:3111",
+     "componentId": "320:51",
+     "family": "Checkbox",
+     "variant": "Status=Off, Tone=Default, Size=M, Control position=Start, State=Disabled"
+    },
+    {
+     "id": "I3456:5012;3456:3126",
+     "componentId": "320:51",
+     "family": "Checkbox",
+     "variant": "Status=Off, Tone=Default, Size=M, Control position=Start, State=Disabled"
+    }
+   ]
+  }
+ ],
+ "twoItems": {
+  "id": "3456:4957",
+  "w": 295,
+  "h": 120,
+  "props": {
+   "Show item 6#3456:87": false,
+   "Show item 4#3456:29": false,
+   "Show label#631:0": true,
+   "Show item 3#3456:0": false,
+   "Show item 5#3456:58": false,
+   "Show helper#631:13": true,
+   "Helper#631:39": "Можно выбрать несколько",
+   "Show item 7#3456:116": false,
+   "Label#631:26": "Уведомления",
+   "Type": "Checkbox",
+   "Direction": "Vertical",
+   "Size": "M",
+   "State": "Default"
+  },
+  "items": [
+   {
+    "id": "I3456:4957;3456:27",
+    "name": "Checkbox",
+    "visible": true,
+    "props": {
+     "Status": "On",
+     "Tone": "Default",
+     "Size": "M",
+     "Control position": "Start",
+     "State": "Default"
+    },
+    "texts": [
+     "Выплаты"
+    ]
+   },
+   {
+    "id": "I3456:4957;3456:28",
+    "name": "Checkbox",
+    "visible": true,
+    "props": {
+     "Status": "Off",
+     "Tone": "Default",
+     "Size": "M",
+     "Control position": "Start",
+     "State": "Default"
+    },
+    "texts": [
+     "Новости пула"
+    ]
+   }
+  ]
+ },
+ "originalAfter": {
+  "id": "631:1256",
+  "defaultId": "631:716",
+  "variants": 28,
+  "propertyKeys": [
+   "Show label#631:0",
+   "Show helper#631:13",
+   "Label#631:26",
+   "Helper#631:39",
+   "Type",
+   "Direction",
+   "Size",
+   "State"
+  ],
+  "items": [
+   {
+    "variant": "631:851",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:896",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:941",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:716",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:761",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:806",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1121",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1166",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1211",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:986",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1031",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1076",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1899",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1943",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1987",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1767",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1811",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:1855",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:2163",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:2207",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:2251",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:2031",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:2075",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:2119",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:3012",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:3058",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:2920",
+    "children": 3,
+    "type": "FRAME"
+   },
+   {
+    "variant": "631:2966",
+    "children": 3,
+    "type": "FRAME"
+   }
+  ]
+ },
+ "verdict": {
+  "structural": "PASS_PROTOTYPE_PENDING_INDEPENDENT_REVIEW",
+  "existingPreservation": true,
+  "masterPreservation": true,
+  "direction": "Horizontal remains three controls even when Show item 4..7 are true; return to Vertical restores four/seven and fourth-item override.",
+  "propagation": "Customized fourth-item text survives State/Size/Type and Direction cycles; prepared controls correctly follow Disabled, Error/Danger, S size, Radio and Toggle main component families.",
+  "visual": "Readable opaque QA board 3461:2 inspected: seven controls with fourth selected and seventh text visible; adjacent Disabled seven controls consistently subdued. No clipping observed.",
+  "limits": "Only clone changed; no production promotion, no runtime tests, no publish. Properties Show item4..7 intentionally bound only16Vertical variants; Show item3 bound28.",
+  "selectedItemRegression": "PASS: fourth Status=On and seventh label survive Disabled, S, Error, Radio, Checkbox/M/Default and Horizontal(3)/Vertical(7). First remains Off; Radio has exactly one On."
+ },
+ "selectedItemRegression": {
+  "setup": {
+   "boardId": "3461:2",
+   "instanceId": "3461:3",
+   "disabledId": "3461:133",
+   "before": {
+    "id": "3461:3",
+    "w": 295,
+    "h": 300,
+    "props": {
+     "Show item 6#3456:87": true,
+     "Show item 4#3456:29": true,
+     "Show label#631:0": true,
+     "Show item 3#3456:0": true,
+     "Show item 5#3456:58": true,
+     "Show helper#631:13": true,
+     "Helper#631:39": "Можно выбрать несколько",
+     "Show item 7#3456:116": true,
+     "Label#631:26": "Уведомления",
+     "Type": "Checkbox",
+     "Direction": "Vertical",
+     "Size": "M",
+     "State": "Default"
+    },
+    "items": [
+     {
+      "id": "I3461:3;3456:27",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Выплаты"
+      ]
+     },
+     {
+      "id": "I3461:3;3456:28",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Новости пула"
+      ]
+     },
+     {
+      "id": "I3461:3;3456:29",
+      "name": "Checkbox",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Акции"
+      ]
+     },
+     {
+      "id": "I3461:3;3456:2961",
+      "name": "item · 4",
+      "visible": true,
+      "props": {
+       "Status": "On",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Акции"
+      ]
+     },
+     {
+      "id": "I3461:3;3456:2976",
+      "name": "item · 5",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Акции"
+      ]
+     },
+     {
+      "id": "I3461:3;3456:2991",
+      "name": "item · 6",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Акции"
+      ]
+     },
+     {
+      "id": "I3461:3;3456:3006",
+      "name": "item · 7",
+      "visible": true,
+      "props": {
+       "Status": "Off",
+       "Tone": "Default",
+       "Size": "M",
+       "Control position": "Start",
+       "State": "Default"
+      },
+      "texts": [
+       "Seventh retained"
+      ]
+     }
+    ]
+   }
+  },
+  "rounds": [
+   {
+    "requested": {
+     "State": "Disabled"
+    },
+    "snapshot": {
+     "id": "3461:3",
+     "w": 295,
+     "h": 300,
+     "props": {
+      "Show item 6#3456:87": true,
+      "Show item 4#3456:29": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show item 7#3456:116": true,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Disabled"
+     },
+     "items": [
+      {
+       "id": "I3461:3;3456:41",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Получать уведомления о выплатах"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:42",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:43",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3081",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Получать уведомления о выплатах"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3096",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3111",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3126",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Seventh retained"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "requested": {
+     "Size": "S"
+    },
+    "snapshot": {
+     "id": "3461:3",
+     "w": 258,
+     "h": 240,
+     "props": {
+      "Show item 7#3456:116": true,
+      "Show item 6#3456:87": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 4#3456:29": true,
+      "Label#631:26": "Уведомления",
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "items": [
+      {
+       "id": "I3461:3;3456:20",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Получать уведомления о выплатах"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:21",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:22",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2901",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Получать уведомления о выплатах"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2916",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2931",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2946",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Disabled"
+       },
+       "texts": [
+        "Seventh retained"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "requested": {
+     "State": "Error"
+    },
+    "snapshot": {
+     "id": "3461:3",
+     "w": 258,
+     "h": 240,
+     "props": {
+      "Show item 7#3456:116": true,
+      "Show item 5#3456:58": true,
+      "Show item 6#3456:87": true,
+      "Show item 4#3456:29": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show item 3#3456:0": true,
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Error"
+     },
+     "items": [
+      {
+       "id": "I3461:3;3456:13",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:14",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:15",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2841",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Получать уведомления о выплатах"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2856",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2871",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2886",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Seventh retained"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "requested": {
+     "Type": "Radio"
+    },
+    "snapshot": {
+     "id": "3461:3",
+     "w": 149,
+     "h": 256,
+     "props": {
+      "Show item 7#3456:116": true,
+      "Show item 4#3456:29": true,
+      "Show item 5#3456:58": true,
+      "Label#631:26": "Уведомления",
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show helper#631:13": true,
+      "Show item 3#3456:0": true,
+      "Show item 6#3456:87": true,
+      "Show label#631:0": true,
+      "Type": "Radio",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Error"
+     },
+     "items": [
+      {
+       "id": "I3461:3;3456:97",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Раз в сутки"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:98",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Раз в неделю"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:99",
+       "name": "Radio",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вручную"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3201",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вывод раз в сутки"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3216",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вручную"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3231",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Вручную"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3246",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Danger",
+        "Size": "S",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Seventh retained"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "requested": {
+     "Type": "Checkbox",
+     "Size": "M",
+     "State": "Default"
+    },
+    "snapshot": {
+     "id": "3461:3",
+     "w": 295,
+     "h": 300,
+     "props": {
+      "Show item 6#3456:87": true,
+      "Show item 4#3456:29": true,
+      "Show label#631:0": true,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 7#3456:116": true,
+      "Label#631:26": "Уведомления",
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3461:3;3456:27",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:28",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:29",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2961",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2976",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2991",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3006",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Seventh retained"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "requested": {
+     "Direction": "Horizontal"
+    },
+    "snapshot": {
+     "id": "3461:3",
+     "w": 365,
+     "h": 84,
+     "props": {
+      "Show item 4#3456:29": true,
+      "Show item 6#3456:87": true,
+      "Show item 5#3456:58": true,
+      "Show item 3#3456:0": true,
+      "Label#631:26": "Уведомления",
+      "Show helper#631:13": true,
+      "Show item 7#3456:116": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Horizontal",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3461:3;3456:69",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:70",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:71",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "requested": {
+     "Direction": "Vertical"
+    },
+    "snapshot": {
+     "id": "3461:3",
+     "w": 295,
+     "h": 300,
+     "props": {
+      "Show item 6#3456:87": true,
+      "Show item 4#3456:29": true,
+      "Show label#631:0": true,
+      "Show item 3#3456:0": true,
+      "Show item 5#3456:58": true,
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show item 7#3456:116": true,
+      "Label#631:26": "Уведомления",
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "items": [
+      {
+       "id": "I3461:3;3456:27",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Выплаты"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:28",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Новости пула"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:29",
+       "name": "Checkbox",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2961",
+       "name": "item · 4",
+       "visible": true,
+       "props": {
+        "Status": "On",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2976",
+       "name": "item · 5",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:2991",
+       "name": "item · 6",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Акции"
+       ]
+      },
+      {
+       "id": "I3461:3;3456:3006",
+       "name": "item · 7",
+       "visible": true,
+       "props": {
+        "Status": "Off",
+        "Tone": "Default",
+        "Size": "M",
+        "Control position": "Start",
+        "State": "Default"
+       },
+       "texts": [
+        "Seventh retained"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
