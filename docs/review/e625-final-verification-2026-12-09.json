@@ -1,0 +1,56 @@
+{
+  "reports": [
+    {
+      "path": "docs/review/e625-after-chromium-react-2026-12-09.json",
+      "sha256": "1aeae93f8d67e5b815c6ce6fead95642d308b78502144a84d634bb6f03dfcf89",
+      "checks": 496,
+      "newOrScopedFailed": 0,
+      "knownBaselineFailed": 4,
+      "legacyCompared": 378
+    },
+    {
+      "path": "docs/review/e625-after-chromium-vue-2026-12-09.json",
+      "sha256": "8506660d6740c662eddb4b3889927f818bb297a6de802af1855e08fb7ce3613d",
+      "checks": 496,
+      "newOrScopedFailed": 0,
+      "knownBaselineFailed": 4,
+      "legacyCompared": 378
+    },
+    {
+      "path": "docs/review/e625-after-firefox-react-2026-12-09.json",
+      "sha256": "c3660e91ed48dcafb3d21bdc6b9297b68c80969d7098d8409481b62c9ccafdfa",
+      "checks": 496,
+      "newOrScopedFailed": 0,
+      "knownBaselineFailed": 4,
+      "legacyCompared": 378
+    },
+    {
+      "path": "docs/review/e625-after-firefox-vue-2026-12-09.json",
+      "sha256": "6a583911301af9904ac156061f1cbb63cf012215c86a53b6a9e908ca3f9574ba",
+      "checks": 496,
+      "newOrScopedFailed": 0,
+      "knownBaselineFailed": 4,
+      "legacyCompared": 378
+    },
+    {
+      "path": "docs/review/e625-after-webkit-react-2026-12-09.json",
+      "sha256": "fd9b8dd6c0887610a5407116eb7c3de19e2eb79adf7da9ee6fc81dac1cdf88fb",
+      "checks": 496,
+      "newOrScopedFailed": 0,
+      "knownBaselineFailed": 4,
+      "legacyCompared": 378
+    },
+    {
+      "path": "docs/review/e625-after-webkit-vue-2026-12-09.json",
+      "sha256": "9e9b0b160870faf4208d0a979f1ebfbd3ee032fcf9619ecefe9e26c30367bbae",
+      "checks": 496,
+      "newOrScopedFailed": 0,
+      "knownBaselineFailed": 4,
+      "legacyCompared": 378
+    }
+  ],
+  "checks": 2976,
+  "newOrScopedFailures": 0,
+  "runtimeUnchangedFrom": "140f1a471acc49368f5c21361ea84610a7cd694e",
+  "scope": "CSS-only StatStrip Row emcd-fit; timestamp at logical start matches Figma, wrap and bidi; source hashes verified; unchanged legacy overflows retained"
+}

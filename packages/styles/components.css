@@ -2753,6 +2753,16 @@ button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-fo
 /* E-635 / R-DAT-04: numeric values remain complete under emcd-fit. */
 :where(.emcd-fit) :is(.emcd-stat-strip__value, .emcd-stat-strip__hero-value) { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 
+/* E-625 / NM-30: one full-width metadata row above the metrics, in flow.
+   This opt-in trades extra height for stable Default/Stale cell widths and
+   readable timestamps. Normal mode, Stack and Hero retain their layout. */
+:where(.emcd-fit) .emcd-stat-strip__stats-row { flex-direction: column; align-items: stretch; gap: var(--space-8, 8px); }
+:where(.emcd-fit) .emcd-stat-strip__stats-row > .emcd-stat-strip__age { order: -1; align-self: flex-start; max-width: 100%; height: auto; }
+:where(.emcd-fit) .emcd-stat-strip__stats-row > .emcd-stat-strip__age .emcd-data-age { white-space: normal; }
+:where(.emcd-fit) .emcd-stat-strip__stats-row > .emcd-stat-strip__age .emcd-data-age__text { overflow: visible; text-overflow: clip; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+/* Default without a header uses the root's surface gap, not space/20. */
+:where(.emcd-fit) .emcd-stat-strip--row.emcd-stat-strip--stale:not(.emcd-stat-strip--header) .emcd-stat-strip__stats { gap: var(--surface-gap, 16px); }
+
 /* Stepper vertical + Step text vertical — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Символ 24 (круг): Default — surface/level-2 + border/subtle, text/tertiary;
    Active — surface/level-0 + border/accent, номер text/primary, подпись text/accent; Success — surface/level-0 + status/success/solid, подпись text/success.
    Checked — заливка: Default surface/level-3 (галочка icon/primary), Active action/primary/default, Success status/success/solid (галочка icon/on-accent; E-382, Figma 07.12 — вместо сырых #ffffff / #fafafa). Bullet — точка 8. Подпись Label/MD, зазор 10.
