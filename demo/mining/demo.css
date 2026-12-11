@@ -55,6 +55,8 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-tabs-row { display: flex; align-items: center; gap: var(--space-24); box-shadow: inset 0 calc(-1 * var(--border-width-default, 1px)) 0 var(--border-subtle); }
 .demo-tabs-row > .emcd-tabs { box-shadow: none; }
 .demo-row-actions { display: inline-flex; gap: var(--space-4); }
+.demo-workers-bulk { position: sticky; inset-block-end: var(--space-24); align-self: center; z-index: var(--layer-sticky); }
+.demo-workers-notice { position: fixed; inset-block-start: var(--space-24); inset-inline-end: var(--space-24); z-index: var(--layer-toast); }
 
 /* история */
 .demo-seg-wide { width: 284px; }

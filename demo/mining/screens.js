@@ -197,6 +197,27 @@
 
   function WebWorkers() {
     var summary = useWorkerSummary();
+    var selectionDemo = new URLSearchParams(location.search).get('selection') === '1';
+    var selectionTable = React.useRef(null);
+    var [selected, setSelected] = React.useState([]);
+    var [copyNotice, setCopyNotice] = React.useState(null);
+    var allSelected = selected.length === WORKERS.length;
+
+    function clearSelection(restoreFocus) {
+      setSelected([]);
+      if (restoreFocus) selectionTable.current.querySelector('thead input[type="checkbox"]').focus();
+    }
+
+    async function copySelection() {
+      var names = WORKERS.filter(function (row) { return selected.includes(row.id); }).map(function (row) { return row.name; });
+      var tone = 'success';
+      try {
+        await navigator.clipboard.writeText(names.join('\n'));
+      } catch {
+        tone = 'danger';
+      }
+      setCopyNotice(function (previous) { return { tone: tone, count: names.length, version: (previous?.version || 0) + 1 }; });
+    }
     var cols = [
       { key: 'name', label: 'Имя и статус', sortable: true, width: '19%', render: function (r) { return h(E.Status, { size: 'm', tone: r.tone, label: r.name }); } },
       { key: 'cur', label: 'Текущий хешрейт', sortable: true, width: '17%', render: function (r) { return amt(r.cur, 'TH/s'); } },
@@ -207,6 +228,27 @@
         return div('demo-row-actions',
           h(E.IconButton, { type: 'tertiary', size: 's', label: 'Действия', icon: h(E.Icon, { name: 'more-horizontal' }), disabled: summary.offline }),
           h(E.IconButton, { type: 'tertiary', size: 's', label: 'График', icon: h(E.Icon, { name: 'chart-bar' }) })); } }];
+    var rows = WORKERS;
+    if (selectionDemo) {
+      rows = WORKERS.map(function (row) { return { ...row, selected: selected.includes(row.id) }; });
+      cols = cols.map(function (col) { return col.width ? { ...col, width: (parseInt(col.width, 10) * 0.85) + '%' } : col; });
+      cols.unshift({
+        key: 'selection', width: 148,
+        th: { selectAll: true, selectLabel: 'Вся страница',
+          selectStatus: allSelected ? 'on' : selected.length ? 'indeterminate' : 'off',
+          onSelectAll: function () { setSelected(allSelected ? [] : rows.map(function (row) { return row.id; })); } },
+        render: function (row) {
+          return h(E.Checkbox, {
+            status: row.selected, showLabel: false, label: 'Выбрать ' + row.name,
+            onChange: function (checked) {
+              setSelected(function (current) {
+                return checked ? [...current, row.id] : current.filter(function (id) { return id !== row.id; });
+              });
+            }
+          });
+        }
+      });
+    }
     return h(WebShell, { tab: 'Воркеры', connectDisabled: summary.offline },
       summary.offlineBanner,
       div('demo-menu demo-menu--split', coinSelect(['btc', 'eth'], 'Bitcoin +1'),
@@ -220,7 +262,13 @@
               h(E.ChartMetric, { label: 'Средний за 24 часа', value: summary.metrics[1], unit: 'TH/s', state: summary.metricState }), h(E.Divider, { orientation: 'vertical' }),
               h(E.ChartMetric, { label: 'Реджекты за 24 часа', value: summary.metrics[2], unit: '%', state: summary.metricState }),
               h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить отчёт', iconLeft: h(E.Icon, { name: 'file-excel' }), className: 'demo-push' })))),
-        h(E.Card, { padding: 'l', className: 'demo-list-card' },
+        h(E.Card, { padding: 'l', className: 'demo-list-card',
+          onKeyDown: selectionDemo ? function (e) {
+            if (e.key === 'Escape' && e.target.matches('input[type="checkbox"]') && selected.length) {
+              e.preventDefault();
+              clearSelection(false);
+            }
+          } : undefined },
           div('demo-tabs-row',
             h(E.Tabs, { size: 'l', label: 'Статус воркеров', className: 'demo-grow', items: [
               { value: 'all', label: 'Все воркеры', counter: 4 },
@@ -229,7 +277,15 @@
               { value: 'off', label: 'Отключённые', counter: 1, statusDot: true, statusTone: 'danger' }] }),
             h(E.Button, { type: 'link', size: 'l', label: 'Создать группу', iconLeft: h(E.Icon, { name: 'folder-add' }), disabled: summary.offline })),
           h(E.Search, { size: 'm', text: 'Поиск воркеров' }),
-          h(E.Table, { label: 'Воркеры', density: 'regular', columns: cols, rows: WORKERS, defaultSort: { key: 'name', dir: 'descending' } }))));
+          h('div', { ref: selectionTable },
+            h(E.Table, { label: 'Воркеры', density: 'regular', columns: cols, rows: rows, defaultSort: { key: 'name', dir: 'descending' } }))),
+        selected.length > 0 && h(E.BulkActionBar, {
+          className: 'demo-workers-bulk', label: 'Выбрано ' + selected.length + ' из ' + rows.length + ' на странице',
+          actions: [{ label: 'Скопировать имена', onClick: copySelection }],
+          onClear: function () { clearSelection(true); }
+        }),
+        copyNotice && h(E.Toast, { key: copyNotice.version, tone: copyNotice.tone, className: 'demo-workers-notice',
+          title: copyNotice.tone === 'success' ? 'Скопировано имён: ' + copyNotice.count : 'Не удалось скопировать имена' })));
   }
 
   var HISTORY = [
