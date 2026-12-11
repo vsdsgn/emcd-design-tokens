@@ -691,6 +691,31 @@ both('ит. 2 · E-496 Address Full 106 знаков', async (side, mount) => {
   await m.unmount();
 });
 
+// E-670: диапазоны из минимальных единиц BTC по-прежнему дают конечную геометрию и различимые деления.
+both('деления шкалы на восьмом дробном знаке', async (side, mount) => {
+  const left = '.emcd-chart-plot__axis--left .emcd-chart-plot__tick';
+  const right = '.emcd-chart-plot__axis--right .emcd-chart-plot__tick';
+  const zeroTop = selector => qa(selector).find(node => node.textContent.trim() === '0')?.style.top;
+  const bars = () => svgY('.emcd-chart-plot__bar');
+  let m = await mount('ChartPlot', { type: 'bars', series: [{ data: [0, 1e-8, 4e-8] }], label: 'BTC' });
+  check(`${side} ChartPlot: каждая минимальная единица BTC получает своё деление`,
+    txt(left).join('|') === '0|0.00000001|0.00000002|0.00000003|0.00000004' &&
+    bars().every(bar => Number.isFinite(num(bar, 'y')) && num(bar, 'height') > 0) && num(bars()[2], 'height') > num(bars()[1], 'height'), txt(left).join('|'));
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'line-bars', series: [{ data: [-2e-8, 1e-8, 2e-8] }, { data: [2e-7, 0, 4e-7] }], label: 'BTC' });
+  const zero = zeroTop(left);
+  check(`${side} ChartPlot: ноль совпадает на двух осях разной точности`, Boolean(zero) && zero === zeroTop(right) &&
+    txt(left).includes('−0.00000002') && txt(right).includes('0.0000004') &&
+    svgY('.emcd-chart-plot__line').every(path => !/NaN|Infinity/.test(path.getAttribute('d'))), `L=${txt(left)} R=${txt(right)}`);
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'bars', yLeft: { ticks: [0, 1e-8, 2e-8] }, series: [{ data: [1e-8, 2e-8] }], label: 'BTC' });
+  check(`${side} ChartPlot: явно заданные деления в сатоши сохраняют десятичную подпись`,
+    txt(left).join('|') === '0|0.00000001|0.00000002', txt(left).join('|'));
+  await m.unmount();
+});
+
 // ── ит. 2 после Figma-шага (08.12): новые варианты наборов — Stat strip Stale (место отметки по Layout, E-544), Chart gauge Segments Overload,
 //    Fleet summary No data / Stale у Capacity Stack и Hashrate, Key-value row Total / Muted × No data / Stale, Chart tooltip No data у Rows 2–4,
 //    Chart plot Error / Empty / Negative / Gaps у составных типов, Sparkline Negative / Gaps (E-543)
@@ -827,7 +852,14 @@ both('ит. 2 · варианты Figma', async (side, mount) => {
     const barsIn = svgY('.emcd-chart-plot__bar').filter((b) => inGap(num(b, 'x') + num(b, 'width') / 2)).length;
     const xsOf = (d) => [...d.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map((mm) => Number(mm[1]));
     const through = svgY('.emcd-chart-plot__line, .emcd-chart-plot__area').some((p) => { const xs = xsOf(p.getAttribute('d')); return xs.some((x) => inGap(x)) || (Math.min(...xs) < 2 * slot && Math.max(...xs) > 4 * slot); });
-    check(`${side} ChartPlot ${type} Gaps: пропуск — полоса на оба слота, данные обрываются у её краёв (линия через пропуск не идёт), столбцов в пропуске нет`, gaps.length === 2 && barsIn === 0 && !through && marksN() > 0, `полос ${gaps.length}, столбцов в пропуске ${barsIn}, через пропуск ${through}`);
+    check(`${side} ChartPlot ${type} Gaps: полоса на оба слота, линии и столбцы не пересекают пропуск`, gaps.length === 2 && barsIn === 0 && !through && marksN() > 0, `полос ${gaps.length}, столбцов в пропуске ${barsIn}, через пропуск ${through}`);
+    if (type !== 'stacked-bars') {
+      const lines = svgY('.emcd-chart-plot__line').map(path => xsOf(path.getAttribute('d')));
+      const left = lines.filter(xs => xs.at(-1) < 2 * slot);
+      const right = lines.filter(xs => xs[0] > 4 * slot);
+      check(`${side} ChartPlot ${type} Gaps: концы линий совпадают с точками данных за полслота до полосы`,
+        left.length > 0 && right.length > 0 && left.every(xs => xs.at(-1) === 250) && right.every(xs => xs[0] === 750));
+    }
     check(`${side} ChartPlot ${type} Gaps: тултип над пропуском — «—» и «Нет данных» у обеих серий`, txt('.emcd-chart-tooltip__value').join('') === '——' && txt('.emcd-chart-tooltip__nodata').length === 2, txt('.emcd-chart-tooltip__value').join('|'));
     await m.unmount();
   }

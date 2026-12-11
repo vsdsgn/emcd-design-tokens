@@ -2077,29 +2077,35 @@ function SidebarPanel({ collapsed = false, onCollapsedChange, collapseLabel = '�
 const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
+// Number uses exponential notation for small ticks, including satoshi-sized BTC values (E-670).
+const chartDecimalPlaces = (value) => {
+  const [mantissa, exponent = '0'] = String(value).split('e');
+  return Math.max(0, (mantissa.split('.')[1] || '').length - Number(exponent));
+};
+const chartTickValue = (step, index) => Number((step * index).toPrecision(14));
 function chartScale(max, ticks = 4, fixed, min = 0) {
   // Своя шкала (ticks): деления — как заданы, но поле охватывает и данные вне шкалы — значение не прижимается к краю, тултип = геометрия (E-550)
-  if (fixed && fixed.length) { const m = Math.max(Number(max) || 0, ...fixed); const lo = Math.min(0, Number(min) || 0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, fixed: true, outside: Number(max) > Math.max(...fixed) || Number(min) < Math.min(0, ...fixed), digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
+  if (fixed && fixed.length) { const m = Math.max(Number(max) || 0, ...fixed); const lo = Math.min(0, Number(min) || 0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, fixed: true, outside: Number(max) > Math.max(...fixed) || Number(min) < Math.min(0, ...fixed), digits: Math.max(0, ...fixed.map(chartDecimalPlaces)) }; }
   const hi = Number(max) > 0 ? Number(max) : 0; const lo = Number(min) < 0 ? Number(min) : 0;
-  const raw = (hi - lo > 0 ? hi - lo : 1) / ticks; // нет данных — шкала 0…1
-  const p = Math.pow(10, Math.floor(Math.log10(raw)));
-  const digitsOf = (step) => (step >= 1 && Number.isInteger(+step.toFixed(6)) ? 0 : (String(+step.toFixed(6)).split('.')[1] || '').length);
+  const raw = Math.max(Number.MIN_VALUE, (hi - lo > 0 ? hi - lo : 1) / ticks); // нет данных — шкала 0…1
+  const p = Math.max(Number.MIN_VALUE, Math.pow(10, Math.floor(Math.log10(raw))));
+  const digitsOf = (step) => chartDecimalPlaces(chartTickValue(step, 1));
   if (!lo) {
-    const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= raw - 1e-12) || 10 * p;
-    return { min: 0, max: step * ticks, ticks: Array.from({ length: ticks + 1 }, (_, i) => +(i * step).toFixed(6)), digits: digitsOf(step) }; // шаг 2.5 — один знак («2.5», не «3»)
+    const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s / raw >= 1 - 1e-12) || 10 * p;
+    return { min: 0, max: chartTickValue(step, ticks), ticks: Array.from({ length: ticks + 1 }, (_, i) => chartTickValue(step, i)), digits: digitsOf(step) };
   }
   // со знаком: шаг — «круглый», делений вверх и вниз вместе не больше ticks; ноль — всегда деление
   let step = 100 * p; let up = 0; let down = 0;
   for (const s of [1, 2, 2.5, 5, 10, 20, 25, 50, 100].map((k) => k * p)) { up = Math.ceil(hi / s - 1e-9); down = Math.ceil(-lo / s - 1e-9); if (up + down <= ticks) { step = s; break; } }
   up = Math.ceil(hi / step - 1e-9); down = Math.ceil(-lo / step - 1e-9);
-  return { min: +(-down * step).toFixed(6), max: +(up * step).toFixed(6), ticks: Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * step).toFixed(6)), digits: digitsOf(step) };
+  return { min: chartTickValue(step, -down), max: chartTickValue(step, up), ticks: Array.from({ length: up + down + 1 }, (_, i) => chartTickValue(step, i - down)), digits: digitsOf(step) };
 }
 // Две оси со знаком: ноль левой и правой — на одной высоте (делений вверх и вниз поровну у обеих шкал), иначе столбцы «растут из середины» без линии нуля (E-551).
 function chartAlignZero(a, b) {
   if (!b || a.fixed || b.fixed || (a.min >= 0 && b.min >= 0)) return;
   const parts = (sc) => { const step = sc.ticks.length > 1 ? sc.ticks[1] - sc.ticks[0] : sc.max - sc.min || 1; return { step, up: Math.round(sc.max / step), down: Math.round(-sc.min / step) }; };
   const pa = parts(a); const pb = parts(b); const up = Math.max(pa.up, pb.up, 1); const down = Math.max(pa.down, pb.down);
-  for (const [sc, p] of [[a, pa], [b, pb]]) { sc.min = +(-down * p.step).toFixed(6); sc.max = +(up * p.step).toFixed(6); sc.ticks = Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * p.step).toFixed(6)); }
+  for (const [sc, p] of [[a, pa], [b, pb]]) { sc.min = chartTickValue(p.step, -down); sc.max = chartTickValue(p.step, up); sc.ticks = Array.from({ length: up + down + 1 }, (_, i) => chartTickValue(p.step, i - down)); }
 }
 // → { W, H, n, L, R, grid: [y], zero: y | null, gaps: [{ key, x, width }], marks: [{ tag, key, cls, attrs }], xl: [{ key, left, text }], left: [{ t, top, text }], right: [...], skeleton, empty, error, hoverAt(k) }
 function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', dates, times, valueFormat, noDataText = 'Нет данных' }) {
@@ -2122,7 +2128,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   chartAlignZero(L, R);
   if (L.outside || (R && R.outside)) devWarn('ChartPlot.ticks', 'данные выходят за свою шкалу (yLeft.ticks / yRight.ticks): поле расширено до данных, деления остались прежними — задайте шкалу, которая охватывает значения.');
   if (R && (L.fixed || R.fixed) && (L.min < 0 || R.min < 0) && Math.abs(L.max / (L.max - L.min) - R.max / (R.max - R.min)) > 1e-6) devWarn('ChartPlot.zero', 'ноль левой и правой оси на разной высоте: при своей шкале (ticks) и отрицательных значениях задайте обе шкалы с нулём на одной доле высоты.');
-  const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(v.toFixed(sc.digits)));
+  const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(sc.digits <= 100 ? v.toFixed(sc.digits) : v.toExponential()));
   const y = (v, sc) => Math.min(H, Math.max(0, ((sc.max - v) / (sc.max - sc.min)) * H));
   const x = (k) => (k + 0.5) * slot;
   const skeleton = state === 'skeleton';
