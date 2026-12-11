@@ -550,12 +550,15 @@
         })));
   }
 
-  function InstantNotifySetting() {
-    var [enabled, setEnabled] = React.useState(false);
+  function InstantNotifySetting({
+    initial = false, label = 'Уведомлять об изменении статуса майнинга', title = 'Мгновенная настройка',
+    compact = false, onSaved, shouldFail
+  }) {
+    var [enabled, setEnabled] = React.useState(initial);
     var [pending, setPending] = React.useState(false);
     var [retryValue, setRetryValue] = React.useState(null);
     var [notice, setNotice] = React.useState('');
-    var saved = React.useRef(false);
+    var saved = React.useRef(initial);
     var failFirst = React.useRef(true);
     var request = React.useRef(null);
     var switchHost = React.useRef(null);
@@ -579,34 +582,35 @@
       request.current = setTimeout(function () {
         request.current = null;
         setPending(false);
-        if (failFirst.current) {
+        if (shouldFail ? shouldFail() : failFirst.current) {
           failFirst.current = false;
           setEnabled(saved.current);
           setRetryValue(next);
         } else {
           saved.current = next;
+          onSaved?.(next);
           setNotice('Настройка сохранена.');
         }
       }, 350);
     }
 
-    return h(F, null,
-      h(E.Card, { padding: 'l', className: 'demo-notify-pilot__card' },
-        h(E.SectionHeader, { title: 'Мгновенная настройка', level: 2 }),
-        h('div', { ref: switchHost }, h(E.Toggle, {
-          label: 'Уведомлять об изменении статуса майнинга', status: enabled, onChange: apply,
-          inputProps: { 'aria-disabled': pending || undefined, 'aria-busy': pending || undefined }
-        })),
-        h('span', { className: 'emcd-sr', role: 'status' }, notice)),
-      h('div', { ref: toastHost }, retryValue !== null && h(E.Toast, {
-        title: 'Не удалось сохранить настройку', description: 'Вернули предыдущее значение.',
-        tone: 'danger', layout: 'card', actions: true, actionLabel: 'Повторить',
-        className: 'demo-notify-pilot__toast', onAction: function () { apply(retryValue); }, onClose: dismissError
-      })));
+    var control = h(F, null, h('div', { ref: switchHost }, h(E.Toggle, {
+      label: label, status: enabled, onChange: apply,
+      inputProps: { 'aria-disabled': pending || undefined, 'aria-busy': pending || undefined }
+    })), h('span', { className: 'emcd-sr', role: 'status' }, notice));
+    var error = retryValue !== null && h('div', { ref: toastHost }, h(E.Toast, {
+      title: compact ? 'Сохранение не удалось' : 'Не удалось сохранить настройку', description: 'Вернули предыдущее значение.',
+      tone: 'danger', layout: 'card', actions: true, actionLabel: 'Повторить',
+      className: compact ? 'demo-notify-mobile__toast' : 'demo-notify-pilot__toast',
+      onAction: function () { apply(retryValue); }, onClose: dismissError
+    }));
+    if (compact) return h(F, null, error, control);
+    return h(F, null, h(E.Card, { padding: 'l', className: 'demo-notify-pilot__card' },
+      h(E.SectionHeader, { title: title, level: 2 }), control), error);
   }
 
-  function NotifyThreshold() {
-    var [saved, setSaved] = React.useState('30');
+  function NotifyThreshold({ initial = '30', compact = false, onSaved, onDirty } = {}) {
+    var [saved, setSaved] = React.useState(initial);
     var [draft, setDraft] = React.useState(saved);
     var [notice, setNotice] = React.useState('');
     var dirty = saved !== draft;
@@ -616,22 +620,44 @@
       e.preventDefault();
       if (!dirty || !valid) return;
       setSaved(draft);
+      onSaved?.(draft);
+      onDirty?.(false);
       setNotice('Порог сохранён.');
     }
 
+    var reset = h(E.Button, { type: 'tertiary', label: 'Сбросить', disabled: !dirty, onClick: function () {
+      setDraft(saved);
+      onDirty?.(false);
+      setNotice('');
+    } });
+    var submit = { htmlType: 'submit', label: 'Сохранить', disabled: !dirty || !valid };
+    var field = h(E.Input, { label: 'Снижение, %', labelPosition: 'above', type: 'number', min: 1, max: 100, step: 1,
+      hint: 'Процент ниже среднего хешрейта за последние 24 ч.', value: draft,
+      onChange: function (e) {
+        setDraft(e.target.value);
+        onDirty?.(e.target.value !== saved);
+        setNotice('');
+      } });
+    var status = h('span', { className: 'emcd-sr', role: 'status' }, notice);
+    if (compact) return h('form', { className: 'demo-notify-mobile__form', onSubmit: save },
+      h(E.Card, { padding: 'l', className: 'demo-notify-pilot__card demo-notify-mobile__card' }, field, reset, status),
+      h(E.ActionBar, { actions: [submit], className: 'demo-notify-mobile__bar' }));
     return h(E.Card, { padding: 'l', className: 'demo-notify-pilot__card' },
       h(E.SectionHeader, { title: 'Снижение хешрейта', level: 2 }),
       h('form', { className: 'demo-notify-pilot__form', onSubmit: save },
-        h(E.Input, { label: 'Снижение, %', labelPosition: 'above', type: 'number', min: 1, max: 100, step: 1,
-          hint: 'Процент ниже среднего хешрейта за последние 24 ч.', value: draft,
-          onChange: function (e) { setDraft(e.target.value); setNotice(''); } }),
-        div('demo-notify-pilot__actions',
-          h(E.Button, { type: 'tertiary', label: 'Сбросить', disabled: !dirty, onClick: function () {
-            setDraft(saved);
-            setNotice('');
-          } }),
-          h(E.Button, { htmlType: 'submit', label: 'Сохранить', disabled: !dirty || !valid })),
-        h('span', { className: 'emcd-sr', role: 'status' }, notice)));
+        field, div('demo-notify-pilot__actions', reset, h(E.Button, submit)), status));
+  }
+
+  function NotifyTelegramPrompt({ compact, open, onClose, onConnect }) {
+    var title = 'Подключить Telegram?';
+    var actions = [
+      h(E.Button, { key: 'cancel', type: 'secondary', label: 'Отмена', onClick: onClose }),
+      h(E.Button, { key: 'connect', label: 'Подключить в демо', onClick: onConnect })
+    ];
+    var message = 'В пилоте подключение имитируется.';
+    return compact
+      ? h(E.Sheet, { title: title, open: open, onClose: onClose, footer: actions }, message)
+      : h(E.Modal, { title: title, width: 'sm', footer: 'horizontal', open: open, onClose: onClose, actions: actions }, message);
   }
 
   function NotifyChannelMatrix() {
@@ -683,17 +709,12 @@
               h('th', { scope: 'row', id: 'demo-notify-row-' + row.id }, row.label),
               cell(row, 'mail'), cell(row, 'tg'));
           })))),
-      h(E.Modal, { title: 'Подключить Telegram?', width: 'sm', footer: 'horizontal', open: connecting,
-        onClose: function () { setConnecting(false); },
-        actions: [
-          h(E.Button, { key: 'cancel', type: 'secondary', label: 'Отмена', onClick: function () { setConnecting(false); } }),
-          h(E.Button, { key: 'connect', label: 'Подключить в демо', onClick: function () {
-            needsFocus.current = true;
-            setConnecting(false);
-            setConnected(true);
-          } })
-        ]
-      }, 'В пилоте подключение имитируется.'));
+      h(NotifyTelegramPrompt, { open: connecting, onClose: function () { setConnecting(false); },
+        onConnect: function () {
+          needsFocus.current = true;
+          setConnecting(false);
+          setConnected(true);
+        } }));
   }
 
   function NotifySettingsDemo() {
@@ -862,6 +883,108 @@
             return h(E.ListItem, { key: r.id, size: 'm', inset: false, href: '#', divider: i < NOTIFY.length - 1, label: r.label, description: r.desc, showDescription: !!r.desc,
               trailing: h(E.Icon, { name: 'chevron-right' }) });
           })))));
+  }
+
+  function NotifyMobileDemo() {
+    var [events, setEvents] = React.useState(function () {
+      return NOTIFY.map(function (item) { return { ...item, tg: false }; });
+    });
+    var [selected, setSelected] = React.useState(null);
+    var [connected, setConnected] = React.useState(false);
+    var [connecting, setConnecting] = React.useState(false);
+    var [showThreshold, setShowThreshold] = React.useState(false);
+    var [threshold, setThreshold] = React.useState('30');
+    var [dirty, setDirty] = React.useState(false);
+    var [confirmExit, setConfirmExit] = React.useState(false);
+    var failedEmail = React.useRef(new Set());
+    var focusNext = React.useRef(null);
+    var host = React.useRef(null);
+    var event = events.find(function (item) { return item.id === selected; });
+
+    React.useLayoutEffect(function () {
+      if (focusNext.current) {
+        host.current?.querySelector(focusNext.current)?.focus();
+        focusNext.current = null;
+      }
+    }, [selected, connected, showThreshold]);
+
+    function updateChannel(channel, value) {
+      setEvents(function (rows) {
+        return rows.map(function (item) {
+          return item.id === selected ? { ...item, [channel]: value } : item;
+        });
+      });
+    }
+
+    function firstEmailFailure() {
+      var first = !failedEmail.current.has(selected);
+      failedEmail.current.add(selected);
+      return first;
+    }
+
+    function closeThreshold() {
+      focusNext.current = '#demo-notify-threshold-link';
+      setDirty(false);
+      setConfirmExit(false);
+      setShowThreshold(false);
+    }
+
+    function back() {
+      if (showThreshold) {
+        if (dirty) setConfirmExit(true);
+        else closeThreshold();
+      } else {
+        focusNext.current = '#demo-notify-event-' + selected;
+        setSelected(null);
+      }
+    }
+
+    var header = showThreshold ? 'Порог снижения' : event ? event.label : 'Настройки уведомлений';
+
+    return h('main', { ref: host, className: 'demo-notify-mobile' + (showThreshold ? ' demo-notify-mobile--form' : '') },
+      event && h(E.TopBar, { level: 'inner', title: 'Уведомления', onBack: back }),
+      h('h1', { id: 'demo-notify-mobile-title', tabIndex: -1, className: 'emcd-page-header__title' }, header),
+      !event ? h(E.Card, { padding: 'l', className: 'demo-notify-mobile__card' },
+        div('emcd-list', events.map(function (item, i) {
+          return h(E.ListItem, { key: item.id, id: 'demo-notify-event-' + item.id, size: 'm', inset: false,
+            label: item.label, divider: i < events.length - 1, trailing: h(E.Icon, { name: 'chevron-right' }),
+            onClick: function () {
+              focusNext.current = '#demo-notify-mobile-title';
+              setSelected(item.id);
+            } });
+        }))) :
+        showThreshold ? h(NotifyThreshold, { compact: true, initial: threshold, onSaved: setThreshold, onDirty: setDirty }) :
+          h(F, null,
+            h(E.Card, { padding: 'l', className: 'demo-notify-mobile__card demo-notify-pilot__card' },
+              h(E.SectionHeader, { title: 'Каналы уведомлений', level: 2 }),
+              h(InstantNotifySetting, { key: selected, compact: true, label: 'Эл. почта',
+                initial: event.mail, shouldFail: firstEmailFailure, onSaved: function (value) { updateChannel('mail', value); } }),
+              h(E.Divider),
+              h('div', { id: 'demo-notify-mobile-telegram', tabIndex: -1, className: 'demo-notify-mobile__channel' },
+                h(E.Toggle, { label: 'Telegram', status: event.tg, disabled: !connected,
+                  inputProps: { 'aria-describedby': connected ? undefined : 'demo-notify-mobile-reason' },
+                  onChange: function (value) { if (connected) updateChannel('tg', value); } }),
+                !connected && h(F, null,
+                  h('p', { className: 'demo-caption', id: 'demo-notify-mobile-reason' }, 'Канал не подключён'),
+                  h(E.Button, { type: 'tertiary', size: 's', label: 'Подключить', onClick: function () { setConnecting(true); } })))),
+            event.id === 'drop' && h(E.Card, { padding: 'l', className: 'demo-notify-mobile__card' },
+              h(E.ListItem, { id: 'demo-notify-threshold-link', label: 'Порог снижения',
+                description: threshold + ' % ниже среднего за последние 24 ч', size: 'm', inset: false,
+                trailing: h(E.Icon, { name: 'chevron-right' }), onClick: function () {
+                  focusNext.current = '#demo-notify-mobile-title';
+                  setShowThreshold(true);
+                } }))),
+      h(NotifyTelegramPrompt, { compact: true, open: connecting, onClose: function () { setConnecting(false); },
+        onConnect: function () {
+          focusNext.current = '#demo-notify-mobile-telegram input';
+          setConnecting(false);
+          setConnected(true);
+        } }),
+      h(E.Sheet, { title: 'Выйти без сохранения?', open: confirmExit, onClose: function () { setConfirmExit(false); },
+        footer: [
+          h(E.Button, { key: 'stay', type: 'secondary', label: 'Остаться', onClick: function () { setConfirmExit(false); } }),
+          h(E.Button, { key: 'leave', type: 'secondary', tone: 'danger', label: 'Выйти', onClick: closeThreshold })
+        ] }, 'Изменение порога будет потеряно.'));
   }
 
   function MwSettingsWithdraw() {
@@ -2067,6 +2190,7 @@
   var entry = h(SCREENS[screen] || WebDashboard);
   if (useSettingsGuard) entry = h(UnsavedSettings, { compact: screen === 'mw-settings-notify' });
   if (params.get('notify') === 'pilot' && screen === 'web-settings') entry = h(NotifySettingsDemo);
+  if (params.get('notify') === 'pilot' && screen === 'mw-settings-notify') entry = h(NotifyMobileDemo);
   if (params.get('kyc') === '1' && (screen === 'web-settings' || screen === 'mw-settings-notify')) {
     var reviewScenario = params.get('review');
     entry = h(KycDemo, { compact: screen === 'mw-settings-notify',
