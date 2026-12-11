@@ -342,3 +342,12 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-fleet__legend a, .demo-fleet__link { display: inline-flex; align-items: center; min-block-size: var(--touch-min); color: var(--text-accent); }
 .demo-fleet__legend a { text-decoration: none; }
 .demo-fleet__legend a:hover { text-decoration: underline; }
+
+.demo-fleet-compact { min-inline-size: 0; }
+.demo-fleet-compact__content { display: flex; flex-direction: column; gap: var(--layout-gutter); padding: var(--layout-margin); }
+.demo-fleet-compact .demo-fleet__title { gap: var(--space-4) var(--space-12); }
+.demo-fleet-compact .demo-fleet__segments a::before { inset-block: 0; margin-block: auto; block-size: var(--size-track-md); }
+.demo-fleet-compact .demo-fleet__devices { margin: 0; padding: 0; list-style: none; }
+.demo-fleet-compact .demo-fleet__devices .emcd-list-item__label { white-space: normal; overflow-wrap: anywhere; }
+.demo-fleet-compact #fleet-devices { inline-size: fit-content; }
+.demo-fleet-compact #fleet-devices:focus-visible { outline: var(--border-width-focus-ring) solid var(--border-focus-ring); outline-offset: var(--space-2); }

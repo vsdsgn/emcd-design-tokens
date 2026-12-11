@@ -1324,16 +1324,16 @@
         })),
       h('ul', { className: 'emcd-legend demo-fleet__legend', 'aria-label': 'Легенда статусов' },
         snapshot.segments.map(function (part) {
-          return h('li', { key: part.key }, h('a', { href: linkTo(part.key), 'aria-label': labelFor(part) },
+          return h('li', { key: part.key }, h('a', { href: linkTo(part.key), 'aria-label': labelFor(part), id: 'fleet-legend-' + part.key },
             h(E.LegendItem, { label: part.label, tone: part.tone, value: fleetNumber.format(part.count), showValue: true })));
         })));
   }
 
-  function FleetPower({ snapshot, stale }) {
+  function FleetPower({ snapshot, stale, compact }) {
     var used = snapshot.used;
     var limit = snapshot.limit;
     var over = used > limit;
-    return h(E.FleetSummary, { type: 'capacity', title: 'Мощность парка', state: stale ? 'stale' : 'default',
+    return h(E.FleetSummary, { type: 'capacity', layout: compact ? 'stack' : 'row', title: 'Мощность парка', state: stale ? 'stale' : 'default',
       metrics: [
         { label: 'Лимит', value: fleetNumber.format(limit), unit: 'kW' },
         { label: 'Используемая', value: fleetNumber.format(used), unit: 'kW' },
@@ -1341,7 +1341,7 @@
       ], capacity: { total: limit, used: used, unit: 'kW' } });
   }
 
-  function FleetHistory() {
+  function FleetHistory({ compact }) {
     var periods = ['1 час', '24 часа', '7 дней'];
     var [period, setPeriod] = React.useState(0);
     var points = MON_H.filter(function (_, index) { return index % (period + 1) === 0; });
@@ -1357,11 +1357,11 @@
       })),
       h(E.ChartPlot, { type: 'area', label: 'Хешрейт площадок, ' + periods[period],
         labels: points.map(function (_, i) { return times[Math.min(5, Math.floor(i / points.length * 6))]; }),
-        xTicks: 6, yLeft: { ticks: [0, 30, 60, 90, 120] }, height: 160,
+        xTicks: compact ? 3 : 6, yLeft: { ticks: [0, 30, 60, 90, 120] }, height: 160,
         series: [{ name: 'Хешрейт', data: points, unit: 'TH/s' }] }));
   }
 
-  function FleetDevices({ snapshot, status, page, linkTo }) {
+  function FleetDevices({ snapshot, status, page, linkTo, compact }) {
     var total = status?.count ?? snapshot.total;
     var shownPage = Math.min(page, Math.max(1, Math.ceil(total / FLEET_LIST_SIZE)));
     var rows = fleetRows(snapshot.sites, status?.key, shownPage);
@@ -1373,56 +1373,88 @@
       } }
     ];
     return h(E.Card, { padding: 'l', className: 'demo-fleet__card' },
-      h('h2', { id: 'fleet-devices', tabIndex: -1, className: 'demo-fleet__heading' }, 'Устройства'),
+      h(compact ? 'h1' : 'h2', { id: 'fleet-devices', tabIndex: -1, className: 'demo-fleet__heading' }, 'Устройства'),
       h('div', { className: 'demo-fleet__list-tools' }, h('p', { className: 'demo-caption' },
         status ? 'Фильтр: ' + status.label + ' · ' + fleetNumber.format(total) : 'Всего: ' + fleetNumber.format(total)),
         status && h('a', { href: linkTo(''), className: 'demo-fleet__link' }, 'Сбросить фильтр')),
-      rows.length ? h(E.Table, { label: 'Устройства парка', rows: rows, columns: columns }) :
-        h(E.EmptyState, { title: 'Устройств с таким статусом нет', showIllustration: false }),
+      !rows.length ? h(E.EmptyState, { title: 'Устройств с таким статусом нет', showIllustration: false })
+        : compact ? h('ul', { className: 'emcd-list demo-fleet__devices', 'aria-label': 'Устройства парка' },
+          rows.map(function (row, i) {
+            return h(E.ListItem, { as: 'li', key: row.id, size: 'm', inset: false, divider: i < rows.length - 1,
+              label: h('bdi', null, row.id), description: row.site,
+              trailing: h(E.Status, { label: row.status.label, tone: row.status.tone, size: 's' }) });
+          })) : h(E.Table, { label: 'Устройства парка', rows: rows, columns: columns }),
       total > FLEET_LIST_SIZE && h('nav', { className: 'demo-fleet__list-tools', 'aria-label': 'Страницы устройств' },
         shownPage > 1 && h('a', { href: linkTo(status?.key, shownPage - 1), className: 'demo-fleet__link' }, 'Предыдущая страница'),
         text('demo-caption', 'Страница ' + shownPage + ' из ' + Math.ceil(total / FLEET_LIST_SIZE)),
         shownPage * FLEET_LIST_SIZE < total && h('a', { href: linkTo(status?.key, shownPage + 1), className: 'demo-fleet__link' }, 'Следующая страница')));
   }
 
-  function FleetDemo({ scenario, statusKey, page }) {
+  function FleetDemo({ scenario, statusKey, page, compact }) {
     var snapshot = fleetSnapshot(scenario);
     var status = snapshot.segments.find(function (part) { return part.key === statusKey; });
     var stale = scenario === 'offline';
     var unavailable = scenario === 'unavailable';
     var time = stale ? '14:02' : '14:06';
     var partial = scenario === 'partial';
+    var hasSnapshot = !unavailable && scenario !== 'empty';
+    var showList = location.hash === '#fleet-devices' && hasSnapshot;
+    var noticeLayout = compact ? 'card' : 'strip';
+
+    function snapshotSearch() {
+      var search = new URLSearchParams(location.search);
+      ['status', 'page', 'focus'].forEach(function (key) { search.delete(key); });
+      return search;
+    }
 
     function linkTo(key, pageNumber) {
-      var search = new URLSearchParams(location.search);
-      search.delete('status');
-      search.delete('page');
+      var search = snapshotSearch();
       if (key) search.set('status', key);
       if (pageNumber > 1) search.set('page', pageNumber);
       return '?' + search.toString() + '#fleet-devices';
     }
 
-    React.useLayoutEffect(function () {
-      if (location.hash === '#fleet-devices') document.getElementById('fleet-devices')?.focus();
-    }, []);
+    function backToSnapshot() {
+      var search = snapshotSearch();
+      if (status) search.set('focus', status.key);
+      location.assign('?' + search.toString());
+    }
 
-    return h(ProductShell, { title: 'Данные организации', items: MON_ITEMS, footer: monFoot() },
+    React.useLayoutEffect(function () {
+      if (showList) document.getElementById('fleet-devices')?.focus();
+      else if (compact) {
+        var focusKey = new URLSearchParams(location.search).get('focus');
+        if (FLEET_STATUSES.some(function (part) { return part.key === focusKey; })) {
+          document.getElementById('fleet-legend-' + focusKey)?.focus();
+        }
+      }
+    }, [compact, showList]);
+
+    var devices = hasSnapshot && h(FleetDevices, { snapshot: snapshot, status: status, page: page, linkTo: linkTo, compact: compact });
+    if (compact && showList) return h('main', { className: 'demo-fleet-compact' },
+      h(E.TopBar, { level: 'inner', title: 'Мониторинг', backLabel: 'К сводке парка', onBack: backToSnapshot }),
+      h('div', { className: 'demo-fleet-compact__content' }, devices));
+
+    var overview = h(F, null,
       h('section', { className: 'demo-fleet', 'aria-labelledby': 'fleet-snapshot' },
-        h('div', { className: 'demo-fleet__title' }, h('h2', { id: 'fleet-snapshot', className: 'demo-fleet__heading' }, 'Сводка парка'),
+        h('div', { className: 'demo-fleet__title' }, h(compact ? 'h1' : 'h2', { id: 'fleet-snapshot', className: 'demo-fleet__heading' }, 'Сводка парка'),
           !unavailable && scenario !== 'empty' && h('p', { className: 'demo-caption' }, stale ? 'Последний снимок: ' : 'Обновлено: ',
-            h('time', { dateTime: '2026-12-11T' + time + ':00Z' }, time + ' UTC'))),
+            h('time', { dateTime: '2026-12-11T' + time + ':00Z', dir: 'ltr' }, time + ' UTC'))),
         partial && h(E.Suggest, { title: 'Частичные данные', description: 'Ответили 3 из 5 площадок. Сводка без 2 площадок.',
-          tone: 'warning', layout: 'strip', primaryAction: false, close: false }),
-        stale && h(E.Suggest, { title: 'Нет связи с площадкой «Кодинск» с 14:02 UTC',
-          description: 'Показаны последние доступные данные этой площадки.', tone: 'warning', layout: 'strip', primaryAction: false, close: false }),
+          tone: 'warning', layout: noticeLayout, primaryAction: false, close: false }),
+        stale && h(E.Suggest, { title: compact ? 'Нет связи с Кодинском' : 'Нет связи с площадкой «Кодинск» с 14:02 UTC',
+          description: compact ? 'Снимок площадки на 14:02 UTC.' : 'Показаны последние доступные данные этой площадки.',
+          tone: 'warning', layout: noticeLayout, primaryAction: false, close: false }),
         unavailable ? h(F, null,
-          h(E.Suggest, { title: 'Не удалось загрузить сводку', layout: 'strip', tone: 'danger', primaryAction: false, close: false }),
+          h(E.Suggest, { title: 'Не удалось загрузить сводку', layout: noticeLayout, tone: 'danger', primaryAction: false, close: false }),
           h(E.Card, { padding: 'l', className: 'demo-fleet__card' }, h(E.ChartMetric, { label: 'Всего устройств', value: '—', showUnit: false }))) :
           scenario === 'empty' ? h(E.Card, { padding: 'l' }, h(E.EmptyState, { title: 'Устройств пока нет', showIllustration: false })) :
           h('div', { className: 'demo-fleet__summary' }, h(FleetDistribution, { snapshot: snapshot, linkTo: linkTo, stale: stale }),
-            h(FleetPower, { snapshot: snapshot, stale: stale }))),
-      !unavailable && scenario !== 'empty' && h(F, null, h(FleetHistory),
-        h(FleetDevices, { snapshot: snapshot, status: status, page: page, linkTo: linkTo })));
+            h(FleetPower, { snapshot: snapshot, stale: stale, compact: compact }))),
+      hasSnapshot && h(F, null, h(FleetHistory, { compact: compact }), compact
+        ? h('a', { href: linkTo(''), className: 'demo-fleet__link' }, 'К списку устройств') : devices));
+    if (compact) return h('main', { className: 'demo-fleet-compact demo-fleet-compact__content' }, overview);
+    return h(ProductShell, { title: 'Данные организации', items: MON_ITEMS, footer: monFoot() }, overview);
   }
 
   var LOOKUP_USERS = [
@@ -2358,11 +2390,11 @@
   var useToastPlacement = params.get('toast') === '1' && (screen === 'app-dashboard' || screen === 'mw-dashboard');
   var useDeposit = params.get('deposit') === '1' && (screen === 'web-dashboard' || screen === 'mw-dashboard');
   var entry = h(SCREENS[screen] || WebDashboard);
-  if (params.get('fleet') === '1' && screen === 'mon-main') {
+  if (screen === 'mw-monitoring' || (params.get('fleet') === '1' && screen === 'mon-main')) {
     var fleetState = params.get('state');
     var fleetPage = Number(params.get('page'));
     entry = h(FleetDemo, {
-      scenario: ['partial', 'offline', 'overload', 'unavailable', 'empty'].includes(fleetState) ? fleetState : 'default',
+      compact: screen === 'mw-monitoring', scenario: ['partial', 'offline', 'overload', 'unavailable', 'empty'].includes(fleetState) ? fleetState : 'default',
       statusKey: params.get('status'), page: Number.isSafeInteger(fleetPage) && fleetPage > 0 ? fleetPage : 1
     });
   }
