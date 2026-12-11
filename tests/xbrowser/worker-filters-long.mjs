@@ -107,7 +107,9 @@ try {
     const worker = page.getByRole('link', { name: 'worker-1', exact: true });
     await worker.press('Enter');
     await fits(page.locator('.emcd-kv-list').locator(siteName), north);
-    await page.getByRole('link', { name: 'К списку воркеров' }).press('Enter');
+    const returnLink = compact ? page.getByRole('link', { name: 'К списку воркеров' })
+      : page.getByRole('navigation', { name: 'Хлебные крошки' }).getByRole('link', { name: 'Воркеры', exact: true });
+    await returnLink.press('Enter');
     await page.reload();
     await page.getByText('Показано 5 из 8', { exact: true }).waitFor();
     assert.equal(new URL(page.url()).searchParams.get('site'), 'north');

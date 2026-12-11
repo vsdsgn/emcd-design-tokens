@@ -33,6 +33,7 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-web--reference :is(.demo-web__header, .demo-web__content) { max-inline-size: var(--layout-content-max); margin-inline: auto; }
 .demo-web--reference .demo-web__header { min-block-size: var(--dimension-80); padding-block-start: 0; gap: var(--layout-gutter); }
 .demo-web--reference .demo-web__action { flex: none; }
+.demo-web--reference .demo-web-details__header { max-inline-size: var(--layout-content-max); margin-inline: auto; }
 .demo-layout-reference { display: grid; gap: var(--layout-gutter); grid-template-columns: minmax(0, 1fr); }
 .demo-layout-reference__cards { display: grid; gap: var(--layout-gutter); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-card-min)), 1fr)); }
 .demo-formats { max-inline-size: var(--layout-content-max); margin-inline: auto; padding: var(--layout-margin); }

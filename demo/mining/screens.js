@@ -63,7 +63,7 @@
         promo: h(E.PromoCard, { size: 's', title: '14% ты получил бы, если бы открыл Coinhold год назад', showMedia: true, showClose: false }),
         account: { name: 'Alexandrewang', link: 'Профиль' } }),
       h('main', { className: 'demo-web__main' },
-        div('demo-web__header',
+        props.header || div('demo-web__header',
           h(E.Tabs, { size: 'page', label: 'Разделы майнинга', defaultValue: tab, className: 'demo-web__tabs',
             items: ['Дашборд', 'Воркеры', 'История', 'Настройки', 'Калькулятор', 'Watcher-link'].map(function (l) { return { value: l, label: l }; }) }),
           h(E.Button, { type: 'link', size: 'l', label: 'Подключить', disabled: props.connectDisabled, onClick: props.onConnect,
@@ -2281,6 +2281,41 @@
     retired: ['مركز عمليات التعدين في المنطقة الغربية', 'West Processing Campus 72-B']
   };
 
+  function WebWorkerDetails({ worker, site, listUrl }) {
+    var expanded = React.useSyncExternalStore(subscribeDashboardViewport, dashboardIsExpanded);
+    var [tab, setTab] = React.useState(function () {
+      return new URLSearchParams(location.search).get('detailTab') === 'rejects' ? 'rejects' : 'overview';
+    });
+    var id = React.useId();
+    var tabs = [{ value: 'overview', label: 'Обзор' }, { value: 'rejects', label: 'Реджекты' }];
+
+    function changeTab(value) {
+      var url = new URL(location.href);
+      if (value === 'rejects') url.searchParams.set('detailTab', value);
+      else url.searchParams.delete('detailTab');
+      history.replaceState(history.state, '', url);
+      setTab(value);
+    }
+
+    var header = h(E.PageHeader, { className: 'demo-web-details__header', content: 'title', title: worker.name,
+      breadcrumbs: [{ label: 'Майнинг', href: 'web-dashboard.html' }, { label: 'Воркеры', href: listUrl }, { label: worker.name }],
+      actions: h(E.Status, { size: 'm', tone: worker.rejects == null ? 'neutral' : 'success',
+        label: worker.rejects == null ? 'Нет данных' : 'Есть данные' }) });
+    return h(WebShell, { header: header, reference: true, collapsed: !expanded },
+      h(E.Card, { padding: 'l', className: 'demo-worker-state' },
+        h(E.SectionHeader, { title: 'Сводка', level: 2 }),
+        h('dl', { className: 'emcd-kv-list' }, h(E.KeyValueRow, { label: 'Площадка', value: site }))),
+      h(E.Tabs, { size: 'l', label: 'Разделы воркера', value: tab, onChange: changeTab,
+        items: tabs.map(function (item) { return { ...item, id: id + '-' + item.value, 'aria-controls': id + '-' + item.value + '-panel' }; }) }),
+      tabs.map(function (item) {
+        return h('section', { key: item.value, role: 'tabpanel', id: id + '-' + item.value + '-panel',
+          'aria-labelledby': id + '-' + item.value, tabIndex: 0, hidden: tab !== item.value },
+          h(E.Card, { padding: 'l' }, h('dl', { className: 'emcd-kv-list' }, item.value === 'overview'
+            ? h(E.KeyValueRow, { label: 'Имя воркера', value: worker.name })
+            : h(E.KeyValueRow, { label: 'Реджекты · 24 ч', value: workerRejects(worker) }))));
+      }));
+  }
+
   function WorkerFiltersDemo({ compact = true, withFilters = false, floating = false, longValues = false }) {
     var [applied, setApplied] = React.useState(function () {
       var saved = new URL(location.href).searchParams;
@@ -2317,6 +2352,7 @@
 
     function detailUrl(row) {
       var next = new URL(location.href);
+      next.searchParams.delete('detailTab');
       if (row) next.searchParams.set('worker', row.name);
       else next.searchParams.delete('worker');
       return next.href;
@@ -2367,6 +2403,7 @@
 
     var worker = new URL(location.href).searchParams.get('worker');
     var details = withFilters && BULK_WORKERS.find(function (row) { return row.name === worker; });
+    if (details && !compact) return h(WebWorkerDetails, { worker: details, site: siteName(details.siteKey), listUrl: detailUrl(null) });
     if (details) return h(Shell, { tab: 'Воркеры' },
       h('section', { 'aria-label': details.name, className: 'demo-worker-state' },
         h(E.SectionHeader, { title: details.name, level: 2 }),
