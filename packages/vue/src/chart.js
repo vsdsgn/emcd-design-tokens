@@ -170,21 +170,67 @@ function observeChartLabels(root) {
   fonts?.addEventListener?.('loadingdone', layout);
   return () => { observer?.disconnect(); fonts?.removeEventListener?.('loadingdone', layout); };
 }
+
+// Keep the selected point and its tooltip together when the plot meets a viewport edge.
+function trackChartTooltip(box, tip, xPct, yPct) {
+  const doc = box?.ownerDocument;
+  const view = doc?.defaultView;
+  if (!tip || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const gap = 12;
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const place = () => {
+    const rect = box.getBoundingClientRect();
+    const bw = box.clientWidth;
+    const bh = box.clientHeight;
+    const vw = doc.documentElement.clientWidth;
+    const vh = doc.documentElement.clientHeight;
+    if (!bw || !bh || rect.right <= 0 || rect.left >= vw || rect.bottom <= 0 || rect.top >= vh) {
+      tip.style.visibility = 'hidden';
+      return;
+    }
+    const scaleX = rect.width / bw;
+    const scaleY = rect.height / bh;
+    const leftEdge = (inset - rect.left) / scaleX;
+    const rightEdge = (vw - inset - rect.left) / scaleX;
+    const topEdge = (inset - rect.top) / scaleY;
+    const bottomEdge = (vh - inset - rect.top) / scaleY;
+    tip.style.maxWidth = `min(var(--size-tooltip-max, 320px), ${rightEdge - leftEdge}px)`;
+
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    const plotLeft = Math.max(0, leftEdge);
+    const plotRight = Math.min(bw, rightEdge);
+    const minLeft = plotRight - plotLeft >= tw ? plotLeft : leftEdge;
+    const maxLeft = (plotRight - plotLeft >= tw ? plotRight : rightEdge) - tw;
+    const point = xPct * bw / 100;
+    const right = point + gap;
+    const left = point - gap - tw;
+    const x = right >= minLeft && right <= maxLeft ? right
+      : left >= minLeft && left <= maxLeft ? left
+      : clamp(point - tw / 2, minLeft, maxLeft);
+
+    const covers = x < point + gap && x + tw > point - gap;
+    const preferredTop = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${clamp(preferredTop, topEdge, bottomEdge - th)}px`;
+    tip.style.visibility = 'visible';
+  };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(box);
+  observer?.observe(tip);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', place, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', place, true);
+  };
+}
 // @chart-core:end
 
-export { CHART_FILL_TEXTURES, CHART_SERIES_4_DASH, chartNum, chartScale, chartModel, observeChartLabels };
-
-// Тултип у выбранной точки: справа от перекрестия, не помещается — слева, иначе прижат к краю области; если накрывает точку — в другую половину по высоте
-export function placeTooltip(box, tip, xPct, yPct) {
-  if (!box || !tip) return;
-  const bw = box.clientWidth; const bh = box.clientHeight; const tw = tip.offsetWidth; const th = tip.offsetHeight; const gap = 12;
-  const px = (xPct / 100) * bw;
-  let left = px + gap;
-  if (left + tw > bw) left = px - gap - tw >= 0 ? px - gap - tw : Math.max(0, Math.min(bw - tw, px - tw / 2));
-  const covers = left < px + gap && left + tw > px - gap;
-  const top = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
-  tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.visibility = 'visible';
-}
+export { CHART_FILL_TEXTURES, CHART_SERIES_4_DASH, chartNum, chartScale, chartModel, observeChartLabels, trackChartTooltip };
 
 // Chart gauge (02.12) — та же геометрия, что ChartGauge в packages/react/src/index.js: доли дуги (≥ 8 %), дуга через верх (f: 0 — слева, 1 — справа)
 export function gaugeShares(counts, min = 0.08) {

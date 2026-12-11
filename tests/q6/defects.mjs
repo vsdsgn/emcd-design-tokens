@@ -115,5 +115,33 @@ try {
     await panel.count() === 0 && await field.evaluate(node => document.activeElement === node));
   }
  }
+ await page.setViewportSize({ width: 360, height: 400 });
+ for (const dir of ['ltr', 'rtl']) {
+  await page.evaluate((dir) => {
+   document.documentElement.dir = dir;
+   const h = React.createElement;
+   const series = Array.from({ length: 4 }, (_, i) => ({
+    name: `Длинное название линии измерений ${i}`, data: [i + 1, i + 4], unit: 'TH/s',
+   }));
+   const style = { position: 'fixed', right: 0, bottom: -80, width: 280 };
+   ReactDOM.flushSync(() => testRoot.render(h('div', { key: dir, style },
+    h(DS.ChartPlot, { label: 'График нагрузки', labels: ['10:00', '11:00'], series, height: 180 }))));
+  }, dir);
+  const chart = page.getByRole('group', { name: 'График нагрузки' });
+  for (const key of ['Home', 'End']) {
+   await chart.press(key);
+   const tip = chart.locator('.emcd-chart-plot__tooltip');
+   const bounds = await tip.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, series: node.querySelectorAll('.emcd-chart-tooltip__row').length };
+   });
+   check(`${dir} chart tooltip ${key} fits at the bottom and side of the viewport`,
+    bounds.left >= 7 && bounds.right <= 353 && bounds.top >= 7 && bounds.bottom <= 393 && bounds.series === 4,
+    JSON.stringify(bounds));
+  }
+  await chart.press('Escape');
+  check(`${dir} chart tooltip clears after Escape`,
+   await chart.locator('.emcd-chart-plot__tooltip').count() === 0 && await chart.evaluate(node => document.activeElement === node));
+ }
 } finally {await browser.close();server.close();}
 process.exitCode=failed?1:0;

@@ -13,7 +13,7 @@ if (!browserType) throw new Error(`Unknown browser: ${engine}`);
 const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}`;
 
-function fixture(framework, dir) {
+function fixture(framework, dir, inModal) {
   const loader = framework === 'vue' ? `
     <script type="importmap">{"imports":{"vue":"/tests/code/node_modules/vue/dist/vue.esm-browser.prod.js"}}</script>
     <script type="module">
@@ -21,13 +21,13 @@ function fixture(framework, dir) {
       import Modal from '/packages/vue/src/DsModal.vue';
       import Select from '/packages/vue/src/DsSelect.vue';
       const open = ref(false);
-      createApp({ render: () => [
+      createApp({ render: () => ${inModal ? `[
         h('button', { onClick: () => { open.value = true; } }, 'Настройки'),
         h(Modal, { open: open.value, title: 'Параметры', onClose: () => { open.value = false; } }, {
           default: () => [spacer(h, 184), h(Select, { label: 'Монета', options }), spacer(h, 126)],
           footer: () => h('button', 'Сохранить'),
         }),
-      ] }).mount('main');
+      ]` : "h(Select, { label: 'Монета', options })"} }).mount('main');
     </script>` : `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
@@ -37,25 +37,25 @@ function fixture(framework, dir) {
       const h = React.createElement;
       function Fixture() {
         const [open, setOpen] = React.useState(false);
-        return h(React.Fragment, null,
+        return ${inModal ? `h(React.Fragment, null,
           h('button', { onClick: () => setOpen(true) }, 'Настройки'),
           h(Modal, { open, title: 'Параметры', onClose: () => setOpen(false), actions: h('button', null, 'Сохранить') },
-            spacer(h, 184), h(Select, { label: 'Монета', options }), spacer(h, 126)));
+            spacer(h, 184), h(Select, { label: 'Монета', options }), spacer(h, 126)))` : "h(Select, { label: 'Монета', options })"};
       }
       ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>`;
   return `<!doctype html><html class="emcd-fit" dir="${dir}" lang="ru">
     <head><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css"></head>
-    <body><main></main>
+    <body><main${inModal ? '' : ' style="position:fixed;right:4px;bottom:4px;width:240px"'}></main>
     <script>
       const options = Array.from({length: 8}, (_, i) => ({value: i + 1, label: 'Монета ' + (i + 1)}));
       const spacer = (h, height) => h('div', { style: { height: height + 'px', flex: 'none' } });
     </script>${loader}</body></html>`;
 }
 
-async function check(page, framework, dir) {
-  await page.route('**/select-modal-fixture.html', route => route.fulfill({ contentType: 'text/html', body: fixture(framework, dir) }));
+async function load(page, framework, dir, inModal) {
+  await page.route('**/select-modal-fixture.html', route => route.fulfill({ contentType: 'text/html', body: fixture(framework, dir, inModal) }));
   await page.route('**/packages/vue/src/*.vue', route => {
     const path = new URL(route.request().url()).pathname.slice(1);
     if (!vueModules.has(path)) {
@@ -66,6 +66,10 @@ async function check(page, framework, dir) {
     return route.fulfill({ contentType: 'text/javascript', body: vueModules.get(path) });
   });
   await page.goto(`${base}/select-modal-fixture.html`);
+}
+
+async function check(page, framework, dir) {
+  await load(page, framework, dir, true);
   const opener = page.getByRole('button', { name: 'Настройки' });
   const dialog = page.getByRole('dialog');
   const select = dialog.getByRole('combobox');
@@ -114,6 +118,31 @@ async function check(page, framework, dir) {
   assert.ok(await focused(opener));
 }
 
+async function checkOnPage(page, framework, dir) {
+  await load(page, framework, dir, false);
+  const field = page.getByRole('combobox');
+  const list = page.getByRole('listbox');
+  const menu = page.locator('.emcd-select__menu');
+  await field.press('Enter');
+  const anchor = await field.boundingBox();
+  const bounds = await menu.boundingBox();
+  assert.ok(anchor && bounds && bounds.x >= 7 && bounds.x + bounds.width <= 613 &&
+    bounds.y >= 7 && bounds.y + bounds.height < anchor.y, `list at the lower edge: ${JSON.stringify(bounds)}`);
+  await list.getByRole('option', { name: 'Монета 2' }).click();
+  assert.match(await field.innerText(), /Монета 2/);
+  assert.ok(await field.evaluate(node => node === document.activeElement));
+  await field.press('Enter');
+  await page.setViewportSize({ width: 420, height: 300 });
+  await field.press('End');
+  assert.ok(await list.evaluate(node => node.scrollTop > 0));
+  await field.press('Enter');
+  assert.match(await field.innerText(), /Монета 8/);
+  await field.press('Enter');
+  await field.press('Escape');
+  await list.waitFor({ state: 'hidden' });
+  assert.ok(await field.evaluate(node => node === document.activeElement));
+}
+
 let browser;
 try {
   browser = await browserType.launch(engine === 'chromium' && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
@@ -128,6 +157,14 @@ try {
       console.log(engine, framework, dir, 'Select внутри Modal — OK');
     } finally {
       await page.close();
+    }
+    const standalone = await browser.newPage({ viewport: { width: 620, height: 480 }, reducedMotion: 'reduce' });
+    standalone.setDefaultTimeout(5000);
+    try {
+      await checkOnPage(standalone, framework, dir);
+      console.log(engine, framework, dir, 'Select у края страницы — OK');
+    } finally {
+      await standalone.close();
     }
   }
 } finally {

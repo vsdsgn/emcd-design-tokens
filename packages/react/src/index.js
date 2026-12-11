@@ -661,24 +661,24 @@ function trackDatePopover(anchor, popover) {
   };
 }
 
-function trackModalSelect(trigger, menu) {
+function trackSelectMenu(trigger, menu) {
   const body = trigger.closest('.emcd-modal__body');
   const modal = body?.parentElement;
   const list = menu.querySelector('[role="listbox"]');
   const doc = trigger.ownerDocument;
   const view = doc.defaultView;
-  if (!modal || !list || !view || !doc.documentElement.clientWidth) return () => {};
+  if (!list || !view || !doc.documentElement.clientWidth) return () => {};
 
   const inset = 8;
   const gap = Math.max(0, parseFloat(view.getComputedStyle(menu).top) - trigger.parentElement.clientHeight) || 4;
   const place = () => {
     const field = trigger.getBoundingClientRect();
-    const bodyBounds = body.getBoundingClientRect();
+    const bodyBounds = body?.getBoundingClientRect();
     const viewportWidth = doc.documentElement.clientWidth;
     const viewportHeight = doc.documentElement.clientHeight;
     // Fixed positioning escapes the body's overflow but stays in the dialog's stacking context.
     // Measure its origin so the dialog's opening scale animation also positions the list correctly.
-    Object.assign(menu.style, { position: 'fixed', left: '0px', top: '0px', right: 'auto', width: `${trigger.offsetWidth}px` });
+    Object.assign(menu.style, { position: modal ? 'fixed' : 'absolute', left: '0px', top: '0px', right: 'auto', width: `${trigger.offsetWidth}px` });
     const origin = menu.getBoundingClientRect();
     const scale = origin.width / trigger.offsetWidth || 1;
     const width = Math.min(field.width, Math.max(0, viewportWidth - 2 * inset));
@@ -699,28 +699,28 @@ function trackModalSelect(trigger, menu) {
     const top = flip ? field.top - gap - menu.getBoundingClientRect().height : field.bottom + gap;
     menu.style.left = `${(x - origin.left) / scale}px`;
     menu.style.top = `${(top - origin.top) / scale}px`;
-    menu.style.visibility = field.bottom <= bodyBounds.top || field.top >= bodyBounds.bottom ? 'hidden' : '';
+    menu.style.visibility = bodyBounds && (field.bottom <= bodyBounds.top || field.top >= bodyBounds.bottom) ? 'hidden' : '';
   };
 
   const onScroll = (event) => { if (event.target !== list) place(); };
   const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
   place();
   observer?.observe(trigger);
-  observer?.observe(body);
+  if (body) observer?.observe(body);
   observer?.observe(list);
   view.addEventListener('resize', place);
   view.addEventListener('scroll', onScroll, true);
-  modal.addEventListener('animationend', place);
+  modal?.addEventListener('animationend', place);
   return () => {
     observer?.disconnect();
     view.removeEventListener('resize', place);
     view.removeEventListener('scroll', onScroll, true);
-    modal.removeEventListener('animationend', place);
+    modal?.removeEventListener('animationend', place);
   };
 }
 
 function revealSelectOption(trigger) {
-  if (!trigger?.closest('.emcd-modal__body')) return;
+  if (!trigger) return;
   const doc = trigger.ownerDocument;
   const list = doc.getElementById(trigger.getAttribute('aria-controls'));
   const option = doc.getElementById(trigger.getAttribute('aria-activedescendant'));
@@ -1532,7 +1532,7 @@ export function Select({ size = 'm', labelPosition = 'above', label, hint, error
   }, [isOpen, setOpen]);
   useIsoLayoutEffect(() => {
     if (!isOpen || !btn.current || !menu.current) return undefined;
-    return trackModalSelect(btn.current, menu.current);
+    return trackSelectMenu(btn.current, menu.current);
   }, [isOpen, blocked]);
   useIsoLayoutEffect(() => { if (isOpen) revealSelectOption(btn.current); }, [isOpen, active]);
   const openMenu = () => { setOpen(true); const i = options.indexOf(sel); setActive(i >= 0 ? i : enabled[0] ?? -1); };
@@ -2497,6 +2497,64 @@ function observeChartLabels(root) {
   fonts?.addEventListener?.('loadingdone', layout);
   return () => { observer?.disconnect(); fonts?.removeEventListener?.('loadingdone', layout); };
 }
+
+// Keep the selected point and its tooltip together when the plot meets a viewport edge.
+function trackChartTooltip(box, tip, xPct, yPct) {
+  const doc = box?.ownerDocument;
+  const view = doc?.defaultView;
+  if (!tip || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const gap = 12;
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const place = () => {
+    const rect = box.getBoundingClientRect();
+    const bw = box.clientWidth;
+    const bh = box.clientHeight;
+    const vw = doc.documentElement.clientWidth;
+    const vh = doc.documentElement.clientHeight;
+    if (!bw || !bh || rect.right <= 0 || rect.left >= vw || rect.bottom <= 0 || rect.top >= vh) {
+      tip.style.visibility = 'hidden';
+      return;
+    }
+    const scaleX = rect.width / bw;
+    const scaleY = rect.height / bh;
+    const leftEdge = (inset - rect.left) / scaleX;
+    const rightEdge = (vw - inset - rect.left) / scaleX;
+    const topEdge = (inset - rect.top) / scaleY;
+    const bottomEdge = (vh - inset - rect.top) / scaleY;
+    tip.style.maxWidth = `min(var(--size-tooltip-max, 320px), ${rightEdge - leftEdge}px)`;
+
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    const plotLeft = Math.max(0, leftEdge);
+    const plotRight = Math.min(bw, rightEdge);
+    const minLeft = plotRight - plotLeft >= tw ? plotLeft : leftEdge;
+    const maxLeft = (plotRight - plotLeft >= tw ? plotRight : rightEdge) - tw;
+    const point = xPct * bw / 100;
+    const right = point + gap;
+    const left = point - gap - tw;
+    const x = right >= minLeft && right <= maxLeft ? right
+      : left >= minLeft && left <= maxLeft ? left
+      : clamp(point - tw / 2, minLeft, maxLeft);
+
+    const covers = x < point + gap && x + tw > point - gap;
+    const preferredTop = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${clamp(preferredTop, topEdge, bottomEdge - th)}px`;
+    tip.style.visibility = 'visible';
+  };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(box);
+  observer?.observe(tip);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', place, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', place, true);
+  };
+}
 // @chart-core:end
 /** Chart crosshair — перекрестие выбранной точки графика: target line — вертикальная линия `border/default` + точки серий (`point` цвета серии, обводка `surface/current`, ореол 0.24);
  *  bar — полоса на ширину столбца (`status/neutral/subtle`). x — положение по X в % ширины области; points: [{ y (%), series (цвет 1–8) }]; band — ширина полосы, %.
@@ -2534,17 +2592,6 @@ export const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], 
 
 // Layout-эффект в браузере, обычный — при SSR (без предупреждения React)
 const useIsoLayoutEffect = typeof document !== 'undefined' ? React.useLayoutEffect : React.useEffect;
-// Тултип у выбранной точки: справа от перекрестия, не помещается — слева, иначе прижат к краю области; если накрывает точку — в другую половину по высоте
-function placeTooltip(box, tip, xPct, yPct) {
-  if (!box || !tip) return;
-  const bw = box.clientWidth; const bh = box.clientHeight; const tw = tip.offsetWidth; const th = tip.offsetHeight; const gap = 12;
-  const px = (xPct / 100) * bw;
-  let left = px + gap;
-  if (left + tw > bw) left = px - gap - tw >= 0 ? px - gap - tw : Math.max(0, Math.min(bw - tw, px - tw / 2));
-  const covers = left < px + gap && left + tw > px - gap;
-  const top = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
-  tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.visibility = 'visible';
-}
 
 /** Chart plot — область графика (SVG): серии, сетка пунктиром, подписи осей (моно, text-tertiary). type: bars | line | area | line-bars | multi-line | dual-area | stacked-bars.
  *  series: [{ name, data: number[], unit, format, marker }] — серия 1 — `border/accent` (бренд), остальные — `data/2…8` (вторая ось Line + Bars и Dual area — `data/4`); line-bars и dual-area: серия 2 — по правой оси.
@@ -2591,7 +2638,9 @@ export function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6,
   const hv = k == null ? null : m.hoverAt(k);
   const pick = (e) => { const r = box.current && box.current.getBoundingClientRect(); return r && r.width ? Math.min(n - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * n))) : null; };
   const show = (j, speak) => { if (j !== cur) setCur(j); if (speak) setSay(j == null ? '' : m.hoverAt(j).summary); };
-  useIsoLayoutEffect(() => { if (hv) placeTooltip(box.current, tip.current, hv.x, hv.points.length ? Math.min(...hv.points.map((p) => p.y)) : null); });
+  useIsoLayoutEffect(() => (
+    hv ? trackChartTooltip(box.current, tip.current, hv.x, hv.points.length ? Math.min(...hv.points.map((p) => p.y)) : null) : undefined
+  ));
   // касание: перекрестие остаётся до тапа вне графика; закреплённое (Enter) — до клика вне
   React.useEffect(() => {
     if (k == null) return undefined;

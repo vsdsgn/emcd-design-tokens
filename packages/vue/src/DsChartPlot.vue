@@ -3,8 +3,8 @@
      Hover (interactive, по умолчанию вкл.): указатель / касание → ближайшая точка — DsChartCrosshair + DsChartTooltip (dates / times — шапка, иначе labels); ← / → — по точкам, Home / End, Enter — закрепить, Esc — скрыть;
      aria-live озвучивает точку. v-model:index — выбранная точка (null — нет). Геометрия — chart.js. Контракт: docs/components/chart-plot.md -->
 <script setup>
-import { computed, ref, watch, nextTick, onBeforeUnmount, onMounted, useId } from 'vue';
-import { chartModel, placeTooltip, observeChartLabels } from './chart.js';
+import { computed, ref, watch, onBeforeUnmount, onMounted, useId } from 'vue';
+import { chartModel, trackChartTooltip, observeChartLabels } from './chart.js';
 import DsChartCrosshair from './DsChartCrosshair.vue';
 import DsChartTooltip from './DsChartTooltip.vue';
 import DsChartFillPattern from './DsChartFillPattern.vue';
@@ -68,8 +68,10 @@ watch(k, (v, old) => {
   if (typeof document === 'undefined') return;
   if (v != null && old == null) document.addEventListener('pointerdown', out);
   if (v == null && old != null) document.removeEventListener('pointerdown', out);
-  if (v != null) nextTick(() => { const h = hv.value; if (h) placeTooltip(box.value, tip.value && tip.value.$el, h.x, h.points.length ? Math.min(...h.points.map((p) => p.y)) : null); });
 });
+watch([hv, box, tip], ([h, area, tooltip], _, onCleanup) => {
+  if (h && area && tooltip) onCleanup(trackChartTooltip(area, tooltip.$el, h.x, h.points.length ? Math.min(...h.points.map((p) => p.y)) : null));
+}, { flush: 'post' });
 onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEventListener('pointerdown', out); });
 </script>
 <template>

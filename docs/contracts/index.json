@@ -253,7 +253,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "dc7f90d561c3",
+   "version": "2fe5207de3a8",
    "file": "chart-tooltip.json",
    "md": "docs/components/chart-tooltip.md"
   },
@@ -880,7 +880,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "5521e68d9abd",
+   "version": "e42ae54d2374",
    "file": "select.json",
    "md": "docs/components/select.md"
   },

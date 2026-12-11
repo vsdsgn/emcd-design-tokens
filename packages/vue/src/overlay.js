@@ -206,24 +206,24 @@ function trackDatePopover(anchor, popover) {
   };
 }
 
-function trackModalSelect(trigger, menu) {
+function trackSelectMenu(trigger, menu) {
   const body = trigger.closest('.emcd-modal__body');
   const modal = body?.parentElement;
   const list = menu.querySelector('[role="listbox"]');
   const doc = trigger.ownerDocument;
   const view = doc.defaultView;
-  if (!modal || !list || !view || !doc.documentElement.clientWidth) return () => {};
+  if (!list || !view || !doc.documentElement.clientWidth) return () => {};
 
   const inset = 8;
   const gap = Math.max(0, parseFloat(view.getComputedStyle(menu).top) - trigger.parentElement.clientHeight) || 4;
   const place = () => {
     const field = trigger.getBoundingClientRect();
-    const bodyBounds = body.getBoundingClientRect();
+    const bodyBounds = body?.getBoundingClientRect();
     const viewportWidth = doc.documentElement.clientWidth;
     const viewportHeight = doc.documentElement.clientHeight;
     // Fixed positioning escapes the body's overflow but stays in the dialog's stacking context.
     // Measure its origin so the dialog's opening scale animation also positions the list correctly.
-    Object.assign(menu.style, { position: 'fixed', left: '0px', top: '0px', right: 'auto', width: `${trigger.offsetWidth}px` });
+    Object.assign(menu.style, { position: modal ? 'fixed' : 'absolute', left: '0px', top: '0px', right: 'auto', width: `${trigger.offsetWidth}px` });
     const origin = menu.getBoundingClientRect();
     const scale = origin.width / trigger.offsetWidth || 1;
     const width = Math.min(field.width, Math.max(0, viewportWidth - 2 * inset));
@@ -244,28 +244,28 @@ function trackModalSelect(trigger, menu) {
     const top = flip ? field.top - gap - menu.getBoundingClientRect().height : field.bottom + gap;
     menu.style.left = `${(x - origin.left) / scale}px`;
     menu.style.top = `${(top - origin.top) / scale}px`;
-    menu.style.visibility = field.bottom <= bodyBounds.top || field.top >= bodyBounds.bottom ? 'hidden' : '';
+    menu.style.visibility = bodyBounds && (field.bottom <= bodyBounds.top || field.top >= bodyBounds.bottom) ? 'hidden' : '';
   };
 
   const onScroll = (event) => { if (event.target !== list) place(); };
   const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
   place();
   observer?.observe(trigger);
-  observer?.observe(body);
+  if (body) observer?.observe(body);
   observer?.observe(list);
   view.addEventListener('resize', place);
   view.addEventListener('scroll', onScroll, true);
-  modal.addEventListener('animationend', place);
+  modal?.addEventListener('animationend', place);
   return () => {
     observer?.disconnect();
     view.removeEventListener('resize', place);
     view.removeEventListener('scroll', onScroll, true);
-    modal.removeEventListener('animationend', place);
+    modal?.removeEventListener('animationend', place);
   };
 }
 
 function revealSelectOption(trigger) {
-  if (!trigger?.closest('.emcd-modal__body')) return;
+  if (!trigger) return;
   const doc = trigger.ownerDocument;
   const list = doc.getElementById(trigger.getAttribute('aria-controls'));
   const option = doc.getElementById(trigger.getAttribute('aria-activedescendant'));
@@ -362,4 +362,4 @@ function trackTooltip(anchor, bubble, placement, arrow) {
 }
 // @overlay-core:end
 
-export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover, trackModalSelect, revealSelectOption, trackTooltip };
+export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover, trackSelectMenu, revealSelectOption, trackTooltip };
