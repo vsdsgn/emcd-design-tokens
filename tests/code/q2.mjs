@@ -800,9 +800,13 @@ both('ит. 2 · варианты Figma', async (side, mount) => {
     const ghost = q('.emcd-fleet__foot .emcd-fleet__legend--ghost');
     check(`${side} FleetSummary Capacity ${layout} No data: числа «—» без единицы, пустая дорожка, «Нет данных» на месте легенды (легенда — скрытая подложка)`, txt('.emcd-fleet__value').join('|') === '—|—|—' && !q('.emcd-fleet__unit') && !q('.emcd-fleet__used')
       && txt('.emcd-fleet__foot .emcd-fleet__no-data')[0] === 'Нет данных' && !!ghost && ghost.getAttribute('aria-hidden') === 'true' && !q('.emcd-fleet__legend:not(.emcd-fleet__legend--ghost)') && !!q(layout === 'stack' ? '.emcd-fleet--stack.emcd-fleet--no-data' : '.emcd-fleet--no-data'), txt('.emcd-fleet__value').join('|'));
+    check(`${side} FleetSummary Capacity ${layout}: скрытая легенда использует зазор соответствующей раскладки`,
+      (ghost?.getAttribute('style') || '').includes('--space-4') === (layout === 'stack'));
     await m.unmount();
     m = await mount('FleetSummary', { type: 'capacity', layout, state: 'stale', updated: '5 мин назад', metrics, capacity: { used: 69, total: 115, unit: 'kW' } });
     check(`${side} FleetSummary Capacity ${layout} Stale: одна отметка — в строке подписи полосы, числа и легенда на месте`, qa('.emcd-data-age').length === 1 && !!q('.emcd-fleet__caption--row .emcd-data-age') && txt('.emcd-fleet__value')[0].startsWith('115') && qa('.emcd-fleet__legend .emcd-fleet__item').length === 2 && !!q('.emcd-fleet--stale'), `отметок ${qa('.emcd-data-age').length}`);
+    check(`${side} FleetSummary Capacity ${layout}: видимая легенда использует тот же зазор`,
+      (q('.emcd-fleet__legend')?.getAttribute('style') || '').includes('--space-4') === (layout === 'stack'));
     await m.unmount();
     m = await mount('FleetSummary', { type: 'hashrate', layout, title: 'Хешрейт', state: 'no-data', metrics, caption: 'Воркеры', segments: seg3 });
     const sg = q('.emcd-status-bar__foot .emcd-status-bar__legend--ghost');

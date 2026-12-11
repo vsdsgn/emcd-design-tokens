@@ -3085,6 +3085,7 @@ export function FleetSummary({ type = 'statuses', layout = 'row', title, metrics
   const pctText = `${cap.pct}${DATA_NBSP}%`;
   const excess = c.excessValue ?? (over ? `+${amountFormat(String(+cap.excess.toFixed(6)))}${c.unit ? DATA_NBSP + c.unit : ''}` : null);
   const trackName = !known ? `${c.caption ?? c.usedLabel}: ${String(noDataText).toLowerCase()}` : over ? `${c.usedLabel} ${pctText}, ${String(c.overLabel).toLowerCase()}: ${String(c.excessLabel).toLowerCase()} ${excess}` : `${c.usedLabel} ${pctText}`;
+  const legendStyle = layout === 'stack' ? { columnGap: 'var(--space-4, 4px)' } : undefined;
   const info = (text, k) => h('span', { key: k, className: 'emcd-fleet__info', role: 'img', 'aria-label': text || 'Пояснение', title: text || undefined }, h(Icon, { name: 'info', size: 'sm' }));
   return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-fleet', layout === 'stack' && 'emcd-fleet--stack', noData && 'emcd-fleet--no-data', stale && 'emcd-fleet--stale', over && 'emcd-fleet--overload', className), 'data-type': type, ...rest },
     title != null && h('p', { className: 'emcd-fleet__title' }, title),
@@ -3101,10 +3102,10 @@ export function FleetSummary({ type = 'statuses', layout = 'row', title, metrics
           over && h('span', { className: 'emcd-fleet__over' })),
         // No data (ит. 2, E-543): «Нет данных» — на месте легенды, легенда — невидимая подложка: высота = Default и при переносе пунктов
         !known ? h('div', { className: 'emcd-fleet__foot' }, h('p', { className: 'emcd-fleet__no-data' }, noDataText),
-          h('ul', { className: 'emcd-fleet__legend emcd-fleet__legend--ghost', 'aria-hidden': true },
+          h('ul', { className: 'emcd-fleet__legend emcd-fleet__legend--ghost', 'aria-hidden': true, style: legendStyle },
             h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.usedLabel), h('span', { className: 'emcd-fleet__info' }, h(Icon, { name: 'info', size: 'sm' }))),
             h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.restLabel), h('span', { className: 'emcd-fleet__info' }, h(Icon, { name: 'info', size: 'sm' })))))
-          : h('ul', { className: 'emcd-fleet__legend' },
+          : h('ul', { className: 'emcd-fleet__legend', style: legendStyle },
             h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.usedLabel === 'string' ? c.usedLabel : undefined }, c.usedLabel), info(c.usedInfo)),
             over ? h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'danger', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: [c.excessLabel, excess].filter((x) => typeof x === 'string').join(' ') || undefined }, c.excessLabel), info(c.excessInfo)) // ит. 2 (Figma 2774:1053 Overload): в легенде — только «Превышение»; число — метрика продукта, имя дорожки и title
               : h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.restLabel === 'string' ? c.restLabel : undefined }, c.restLabel), info(c.restInfo))))

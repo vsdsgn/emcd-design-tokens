@@ -34,6 +34,7 @@ const known = computed(() => cap.value.known && !noData.value);
 const over = computed(() => known.value && cap.value.over);
 const pctText = computed(() => `${cap.value.pct}\u00a0%`);
 const excess = computed(() => c.value.excessValue ?? (over.value ? `+${amountFormat(String(+cap.value.excess.toFixed(6)))}${c.value.unit ? '\u00a0' + c.value.unit : ''}` : null));
+const legendStyle = computed(() => props.layout === 'stack' ? { columnGap: 'var(--space-4, 4px)' } : undefined);
 const trackName = computed(() => (!known.value ? `${c.value.caption ?? c.value.usedLabel}: ${props.noDataText.toLowerCase()}`
   : over.value ? `${c.value.usedLabel} ${pctText.value}, ${String(c.value.overLabel).toLowerCase()}: ${String(c.value.excessLabel).toLowerCase()} ${excess.value}` : `${c.value.usedLabel} ${pctText.value}`));
 </script>
@@ -53,12 +54,12 @@ const trackName = computed(() => (!known.value ? `${c.value.caption ?? c.value.u
       <!-- No data (ит. 2, E-543): «Нет данных» — на месте легенды, легенда — невидимая подложка: высота = Default -->
       <div v-if="!known" class="emcd-fleet__foot">
         <p class="emcd-fleet__no-data">{{ noDataText }}</p>
-        <ul class="emcd-fleet__legend emcd-fleet__legend--ghost" aria-hidden="true">
+        <ul class="emcd-fleet__legend emcd-fleet__legend--ghost" aria-hidden="true" :style="legendStyle">
           <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" :series="5" size="l" /><span class="emcd-fleet__item-label">{{ c.usedLabel }}</span><span class="emcd-fleet__info"><DsIcon name="info" size="sm" /></span></li>
           <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" tone="neutral" size="l" /><span class="emcd-fleet__item-label">{{ c.restLabel }}</span><span class="emcd-fleet__info"><DsIcon name="info" size="sm" /></span></li>
         </ul>
       </div>
-      <ul v-else class="emcd-fleet__legend">
+      <ul v-else class="emcd-fleet__legend" :style="legendStyle">
         <li class="emcd-fleet__item"><DsLegendSwatch marker="bar" :series="5" size="l" /><span class="emcd-fleet__item-label" :title="typeof c.usedLabel === 'string' ? c.usedLabel : undefined">{{ c.usedLabel }}</span>
           <span class="emcd-fleet__info" role="img" :aria-label="c.usedInfo || 'Пояснение'" :title="c.usedInfo"><DsIcon name="info" size="sm" /></span></li>
         <li v-if="over" class="emcd-fleet__item"><DsLegendSwatch marker="bar" tone="danger" size="l" /><span class="emcd-fleet__item-label" :title="`${c.excessLabel} ${excess}`">{{ c.excessLabel }}</span>
