@@ -1945,16 +1945,29 @@
   var WITHDRAW_ADDRESS = 'DEMObc1qA' + '9z8x7c6v5b4n3m2k1j0hG'.repeat(5).slice(0, 97);
   var WITHDRAW_RECEIVE = E.amountUnits('1234567.12345678');
   var WITHDRAW_FEE = E.amountUnits('0.00001234');
+  var WITHDRAW_NETWORKS = DEMO_DEPOSIT.USDT.map(function (item) { return { value: item.value, label: item.label }; });
+  var WITHDRAW_DEMO_RULES = { decimals: 6, min: '2', balance: '20', fee: '1.25', ticker: 'USDT' };
+  var WITHDRAW_DEMO_ADDRESSES = { ethereum: '0x' + '12ab34cd'.repeat(5), tron: 'T' + 'Ab9'.repeat(11) };
 
-  function WithdrawReviewDemo({ compact }) {
+  function WithdrawReviewDemo({ compact, editable = false }) {
     var [detailsOpen, setDetailsOpen] = React.useState(false);
     var [reviewOpen, setReviewOpen] = React.useState(false);
     var [code, setCode] = React.useState('');
     var [complete, setComplete] = React.useState(false);
+    var [network, setNetwork] = React.useState('');
+    var [address, setAddress] = React.useState('');
+    var [addressTouched, setAddressTouched] = React.useState(false);
+    var [amount, setAmount] = React.useState('');
     var formId = React.useId();
+    var requestId = React.useId();
+    var selected = WITHDRAW_NETWORKS.find(function (item) { return item.value === network; });
+    var addressResult = selected && address.trim() && E.addressCheck(address, { network: network, networkLabel: selected.label });
+    var addressError = addressResult?.code ? addressResult.message : '';
+    var amountResult = editable ? E.amountCheck(amount, WITHDRAW_DEMO_RULES) : null;
+    var canReview = !editable || (!!addressResult && !addressResult.code && amountResult.ok);
 
-    function money(units) {
-      return h(E.Amount, { size: 's', dir: 'ltr', value: E.amountFormat(E.amountFromUnits(units, 8, false)), ticker: 'BTC', showFiat: false });
+    function money(value) {
+      return h(E.Amount, { size: 's', dir: 'ltr', value: E.amountFormat(value), ticker: editable ? 'USDT' : 'BTC', showFiat: false });
     }
 
     function closeReview() {
@@ -1969,14 +1982,36 @@
       setComplete(true);
     }
 
-    var summary = div('demo-withdraw__summary',
-      h('dl', { className: 'emcd-kv-list' }, h(E.KeyValueRow, { label: 'Сеть', value: h('bdi', { dir: 'ltr' }, 'Bitcoin') })),
-      h(E.Address, { format: 'full', label: 'Адрес получателя', address: WITHDRAW_ADDRESS, showQR: false }),
-      h('dl', { className: 'emcd-kv-list' },
-        h(E.KeyValueRow, { label: 'Комиссия сети', value: money(WITHDRAW_FEE) }),
-        h(E.KeyValueRow, { label: 'Будет списано', value: money(WITHDRAW_RECEIVE + WITHDRAW_FEE) }),
-        h(E.KeyValueRow, { label: 'Будет зачислено', value: money(WITHDRAW_RECEIVE), emphasis: 'total' })));
+    var totals = h('dl', { className: 'emcd-kv-list' },
+      h(E.KeyValueRow, { label: 'Комиссия сети', value: money(editable ? WITHDRAW_DEMO_RULES.fee : E.amountFromUnits(WITHDRAW_FEE, 8, false)) }),
+      (!editable || amountResult.ok) && h(F, null,
+        h(E.KeyValueRow, { label: 'Будет списано', value: money(editable ? amountResult.total : E.amountFromUnits(WITHDRAW_RECEIVE + WITHDRAW_FEE, 8, false)) }),
+        h(E.KeyValueRow, { label: 'Будет зачислено', value: money(editable ? amountResult.receive : E.amountFromUnits(WITHDRAW_RECEIVE, 8, false)), emphasis: 'total' })));
+    var summary = canReview && div('demo-withdraw__summary',
+      h('dl', { className: 'emcd-kv-list' }, h(E.KeyValueRow, { label: 'Сеть', value: h('bdi', { dir: 'ltr' }, editable ? selected.label : 'Bitcoin') })),
+      h(E.Address, { format: 'full', label: 'Адрес получателя', address: editable ? address.trim() : WITHDRAW_ADDRESS, showQR: false }),
+      totals);
     var reviewAction = { label: 'Проверить вывод', onClick: function () { setComplete(false); setReviewOpen(true); } };
+    var draftAction = { label: 'Проверить вывод', htmlType: 'submit', form: requestId, disabled: !canReview };
+    var fields = editable && h('form', { id: requestId, className: 'demo-withdraw__summary', onSubmit: function (event) {
+      event.preventDefault();
+      if (canReview && !reviewOpen) reviewAction.onClick();
+    } },
+    h(E.Select, { label: 'Сеть USDT', labelPosition: 'above', placeholder: 'Выбрать сеть', value: network, options: WITHDRAW_NETWORKS,
+      onChange: function (value) { setNetwork(value); setComplete(false); } }),
+    h(E.Input, { label: 'Адрес получателя', 'aria-label': 'Адрес получателя', labelPosition: 'above', dir: 'ltr', value: address, autoComplete: 'off',
+      state: addressTouched && addressError ? 'error' : 'default', error: addressTouched ? addressError : undefined,
+      hint: 'Для проверки формата вставь тестовый адрес.',
+      onBlur: function () { setAddressTouched(true); },
+      onChange: function (event) { setAddress(event.target.value); setComplete(false); } }),
+    selected && h(E.Button, { type: 'link', size: 's', label: 'Подставить тестовый адрес', onClick: function () {
+      setAddress(WITHDRAW_DEMO_ADDRESSES[network]);
+      setAddressTouched(true);
+      setComplete(false);
+    } }),
+    h(E.InputAmount, { label: 'Сумма к зачислению', balance: '20 USDT', description: 'Минимум 2 USDT', showCurrency: false,
+      rules: WITHDRAW_DEMO_RULES, value: amount, onChange: function (value) { setAmount(value); setComplete(false); } }),
+    totals);
     var confirmButton = h(E.Button, { label: 'Подтвердить', htmlType: 'submit', form: formId, disabled: code.length !== 6, fullWidth: true });
     var reviewBody = h('form', { id: formId, className: 'demo-withdraw__summary', onSubmit: confirm },
       h('section', { 'aria-label': 'Реквизиты вывода', 'data-autofocus': '', tabIndex: -1 }, summary),
@@ -1991,9 +2026,9 @@
     return h('main', { className: 'demo-deposit demo-withdraw' + (compact ? ' demo-deposit--compact' : '') },
       compact
         ? h(F, null, h(E.TopBar, { level: 'inner', title: 'Вывод на внешний адрес', onBack: function () { location.href = location.pathname; } }),
-          h(E.Card, { padding: 'm', className: 'demo-deposit__card demo-withdraw__summary' },
-            h('p', { className: 'demo-caption' }, 'Демо. Адрес и суммы тестовые.'), summary, notice),
-          h(E.ActionBar, { actions: [reviewAction], className: 'demo-withdraw__actionbar' }))
+          h(E.Card, { padding: editable ? 'l' : 'm', className: 'demo-deposit__card demo-withdraw__summary' },
+            h('p', { className: 'demo-caption' }, editable ? 'Учебный вывод USDT. Отправки средств нет.' : 'Демо. Адрес и суммы тестовые.'), editable ? fields : summary, notice),
+          h(E.ActionBar, { actions: [editable ? draftAction : reviewAction], className: 'demo-withdraw__actionbar' }))
         : h(F, null, h(E.PageHeader, { size: 'large', title: 'Кошелёк',
           actions: h(E.Button, { label: 'Вывести', onClick: function () { setComplete(false); setDetailsOpen(true); } }) }),
           h(E.Modal, { open: detailsOpen, width: 'md', title: 'Вывод на внешний адрес',
@@ -2836,6 +2871,10 @@
     if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
     document.documentElement.classList.add('emcd-fit');
     entry = h(WithdrawReviewDemo, { compact: screen === 'mw-dashboard' });
+  }
+  if (params.get('withdraw') === 'form' && screen === 'mw-dashboard' && !useDeposit && !useToastPlacement) {
+    document.documentElement.classList.add('emcd-fit');
+    entry = h(WithdrawReviewDemo, { compact: true, editable: true });
   }
   if (params.get('connect') === 'long' && (screen === 'web-dashboard' || screen === 'mw-dashboard') && !useDeposit && !useToastPlacement) {
     if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
