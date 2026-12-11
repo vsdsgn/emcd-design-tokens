@@ -417,16 +417,98 @@
         h(E.PromoCard, { key: 3, size: 'm', title: 'Калькулятор доходности', showMedia: true, showClose: false, showDescription: false })] }));
   }
 
+  function useGroupCreation(app) {
+    var [open, setOpen] = React.useState(false);
+    var [groups, setGroups] = React.useState([]);
+    var [notice, setNotice] = React.useState(null);
+    var trigger = React.useRef(null);
+    var restoreFocus = React.useRef(false);
+    React.useLayoutEffect(function () {
+      if (!open && restoreFocus.current) {
+        restoreFocus.current = false;
+        trigger.current?.focus();
+      }
+    }, [open]);
+    function close() {
+      restoreFocus.current = true;
+      setOpen(false);
+    }
+    var available = WORKERS.filter(function (worker) {
+      return !groups.some(function (group) { return group.workers.includes(worker.id); });
+    });
+    return {
+      action: { ref: trigger, label: 'Создать группу', iconLeft: 'folder-add', onClick: function () { setNotice(null); setOpen(true); } },
+      flow: open && h(CompactGroupForm, { app: app, available: available, onClose: close,
+        onCreate: function (name, workers) {
+          setGroups(function (previous) { return previous.concat({ name: name, workers: workers }); });
+          setNotice('Группа «' + name + '» создана');
+          close();
+        } }),
+      results: groups.length > 0 && h('section', { 'aria-label': 'Созданные группы', className: 'demo-worker-groups' },
+        groups.map(function (group, i) {
+          return h(E.Card, { key: i, padding: 'l' }, h(E.SectionHeader, { title: group.name, level: 2 }),
+            WORKERS.filter(function (worker) { return group.workers.includes(worker.id); }).map(function (worker) {
+              return h(E.ListItem, { key: worker.id, size: 'm', label: worker.name, description: worker.cur + ' TH/s' });
+            }));
+        })),
+      toast: notice && h(E.Toast, { layout: app ? 'informer' : 'card', tone: 'success', title: notice,
+        className: 'demo-platform-toast' + (app ? ' demo-platform-toast--app' : ''), onClose: function () { setNotice(null); } })
+    };
+  }
+
+  function CompactGroupForm({ app, available, onClose, onCreate }) {
+    var [name, setName] = React.useState('');
+    var [workers, setWorkers] = React.useState([]);
+    var [showWorkers, setShowWorkers] = React.useState(false);
+    var [confirm, setConfirm] = React.useState(false);
+    var heading = React.useRef(null);
+    var formId = React.useId();
+    var workersId = React.useId();
+    React.useLayoutEffect(function () { heading.current?.focus(); }, []);
+    function back() {
+      if (name.trim() || workers.length) setConfirm(true);
+      else onClose();
+    }
+    function submit(event) {
+      event.preventDefault();
+      if (name.trim() && !confirm) onCreate(name.trim(), workers);
+    }
+    var body = h('form', { id: formId, onSubmit: submit, className: 'demo-worker-group__form' },
+      h('p', { className: 'demo-caption demo-caption--md' }, 'Воркер может находиться только в одной группе одновременно'),
+      h(E.Input, { size: 'm', label: 'Название группы', labelPosition: 'above', value: name, maxLength: 60, required: true,
+        placeholder: 'Например, «Дачный посёлок»', onChange: function (event) { setName(event.target.value); } }),
+      h(E.Button, { type: 'secondary', size: 'l', label: 'Добавить воркеры', iconLeft: h(E.Icon, { name: 'plus' }),
+        'aria-expanded': showWorkers, 'aria-controls': workersId, onClick: function () { setShowWorkers(!showWorkers); } }),
+      h('div', { id: workersId, hidden: !showWorkers }, available.length ? h('fieldset', { className: 'demo-worker-group__workers' },
+        h('legend', null, 'Доступные воркеры'), available.map(function (worker) {
+          var selected = workers.includes(worker.id);
+          return h(E.Checkbox, { key: worker.id, label: worker.name, status: selected ? 'on' : 'off',
+            onChange: function () { setWorkers(function (previous) {
+              return selected ? previous.filter(function (id) { return id !== worker.id; }) : previous.concat(worker.id);
+            }); } });
+        })) : h('p', { className: 'demo-caption demo-caption--md' }, 'Все воркеры уже в группах')));
+    var bar = h(E.ActionBar, { actions: [{ label: 'Создать группу', htmlType: 'submit', form: formId, disabled: !name.trim(), size: app ? 'l' : 'm' }] });
+    var title = h('span', { ref: heading, tabIndex: -1 }, 'Новая группа');
+    return h(F, null, app ? h(AppInner, { title: title, onBack: back, bar: bar }, body)
+      : h('main', { className: 'demo-worker-group' }, h(E.TopBar, { level: 'inner', title: title, onBack: back }), body, bar),
+      h(E.Sheet, { open: confirm, title: 'Выйти без сохранения?', onClose: function () { setConfirm(false); }, footer: [
+        h(E.Button, { key: 'stay', type: 'secondary', label: 'Остаться', onClick: function () { setConfirm(false); } }),
+        h(E.Button, { key: 'leave', type: 'secondary', tone: 'danger', label: 'Выйти', onClick: onClose })
+      ] }, 'Название и выбранные воркеры будут сброшены.'));
+  }
+
   function MwWorkers() {
     var summary = useWorkerSummary();
+    var creation = useGroupCreation(false);
     var cols = [
       { key: 'name', label: 'Воркер', sortable: true, width: '27%', render: function (r) { return h(E.Status, { size: 'm', tone: r.tone, label: r.name }); } },
       { key: 'cur', label: 'Хешрейт', sortable: true, width: '27%', render: function (r) { return h(E.Amount, { size: 'm', value: r.cur, ticker: 'TH/s' }); } },
       { key: 'h24', label: '24ч', sortable: true, width: '24%', render: function (r) { return h(E.Amount, { size: 'm', value: r.h24, ticker: 'TH/s' }); } },
       { key: 'rej', label: 'Реджекты', sortable: true, render: function (r) { return h(E.Amount, { size: 'm', value: r.rej, ticker: '%' }); } }];
-    return h(MwShell, { tab: 'Воркеры', bar: h(E.ActionBar, { actions: [
+    if (creation.flow) return creation.flow;
+    return h(F, null, h(MwShell, { tab: 'Воркеры', bar: h(E.ActionBar, { actions: [
       { label: 'Подключить', iconLeft: 'plus', disabled: summary.offline },
-      { label: 'Создать группу', disabled: summary.offline }
+      { ...creation.action, disabled: summary.offline }
     ] }) },
       summary.offlineBanner,
       div('demo-mw-row demo-mw-row--labelled', h(E.Select, { size: 'l', labelPosition: 'on-border', label: 'Монета', defaultValue: 'btc', className: 'demo-grow',
@@ -447,7 +529,8 @@
         h(E.Chip, { size: 's', label: 'Активные', metaText: '14', statusDot: true, statusTone: 'success' }),
         h(E.Chip, { size: 's', label: 'Нестабильные', metaText: '5', statusDot: true, statusTone: 'warning' }),
         h(E.Chip, { size: 's', label: 'Отключённые', metaText: '1', statusDot: true, statusTone: 'danger' })),
-      h(E.Table, { label: 'Воркеры', density: 'compact', columns: cols, rows: WORKERS, className: 'demo-mw-table', defaultSort: { key: 'name', dir: 'descending' } }));
+      creation.results,
+      h(E.Table, { label: 'Воркеры', density: 'compact', columns: cols, rows: WORKERS, className: 'demo-mw-table', defaultSort: { key: 'name', dir: 'descending' } })), creation.toast);
   }
 
   function MwHistory() {
@@ -1096,15 +1179,19 @@
         h(E.PromoCard, { size: 'm', title: 'Забусти свой майнинг с нашей прошивкой', actionLabel: 'Подробнее', showMedia: true, showClose: false, showDescription: false })));
   }
   function AppWorkers() {
+    var creation = useGroupCreation(true);
     var num = function (v, u) { return h(E.Amount, { size: 's', align: 'end', value: v, ticker: u }); };
     var cols = [
       { key: 'name', label: 'Воркер', sortable: true, render: function (r) { return h(E.Status, { size: 's', tone: 'success', label: r.name }); } },
       { key: 'cur', label: 'Хешрейт', sortable: true, align: 'end', render: function (r) { return num(r.cur, 'TH/s'); } },
       { key: 'h24', label: 'За 24 ч', sortable: true, align: 'end', render: function (r) { return num(r.h24, 'TH/s'); } },
       { key: 'rej', label: 'Реджекты', sortable: true, align: 'end', render: function (r) { return num(r.rej, '%'); } }];
-    var rows = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return { id: i, name: 'worker', cur: '105.28', h24: '118.28', rej: i ? '1.05' : '0' }; });
-    return h(AppShell, { tabs: true, over: h(E.FloatingButton, { layout: 'extended', size: 'm', type: 'secondary', label: 'Выгрузить', icon: 'file-excel', className: 'demo-app__fab' }) },
-      h(E.Tabs, { size: 'm', fill: true, label: 'Разделы майнинга', defaultValue: 'Воркеры', items: ['Дашборд', 'Воркеры', 'История'].map(function (l) { return { value: l, label: l }; }) }),
+    if (creation.flow) return creation.flow;
+    return h(F, null, h(AppShell, { tabs: true, className: 'demo-app--worker-groups', over: h(E.FloatingButton, { ref: creation.action.ref, layout: 'extended', size: 'm',
+        label: creation.action.label, onClick: creation.action.onClick, icon: 'folder-add', className: 'demo-app-worker-groups__create' }) },
+      div('demo-app-workers__header',
+        h(E.Tabs, { size: 'm', fill: true, label: 'Разделы майнинга', defaultValue: 'Воркеры', items: ['Дашборд', 'Воркеры', 'История'].map(function (l) { return { value: l, label: l }; }) }),
+        h(E.IconButton, { type: 'tertiary', size: 'm', label: 'Выгрузить', icon: h(E.Icon, { name: 'file-excel' }) })),
       div('demo-chips',
         h(E.Chip, { size: 's', label: 'Все', metaText: '100', selected: true }),
         h(E.Chip, { size: 's', label: 'Активные', metaText: '75', statusDot: true, statusTone: 'success' }),
@@ -1114,7 +1201,8 @@
         h(E.Segmented, { size: 'm', label: 'Вид', items: [
           { value: 'list', label: 'Список', showLabel: false, icon: h(E.Icon, { name: 'list' }) },
           { value: 'groups', label: 'Группы', showLabel: false, icon: h(E.Icon, { name: 'folder' }) }] })),
-      h(E.Table, { label: 'Воркеры', density: 'compact', columns: cols, rows: rows, className: 'demo-mw-table' }));
+      creation.results,
+      h(E.Table, { label: 'Воркеры', density: 'compact', columns: cols, rows: WORKERS, className: 'demo-mw-table' })), creation.toast);
   }
   function AppHistoryFrame({ payouts, rows, children }) {
     var [open, setOpen] = React.useState(false);
