@@ -50,8 +50,13 @@ npm run demo:mining -- mw-workers web-history   # выборочно
 |---|---|---|---|
 | Ошибка запроса сводки | [Web](web-workers.html?state=error) | [Compact](mw-workers.html?state=error) | Один Suggest Danger над сводкой, «—» у недоступных показателей, рабочая сортировка таблицы. «Повторить» запускает загрузку и возвращает значения. |
 | Офлайн после успешной загрузки | [Web](web-workers.html?state=offline) | [Compact](mw-workers.html?state=offline) | Один Suggest Danger над контентом, время среза 14:02 UTC, последние значения помечены как устаревшие. Кнопки подключения и создания группы отключены. |
+| Измеренный ноль | [Web](web-workers.html?state=zero) | [Compact](mw-workers.html?state=zero) | Текущий хешрейт равен 0.00 TH/s. |
+| Данные ещё не поступили | [Web](web-workers.html?state=no-data) | [Compact](mw-workers.html?state=no-data) | У значений прочерки, сводка поясняет отсутствие показаний. |
+| Устаревший снимок | [Web](web-workers.html?state=stale) | [Compact](mw-workers.html?state=stale) | Значения сохранены, время среза показано в сводке. |
 
 Сценарии используют тестовые данные и `createRetry` из сборки DS. Формулировка офлайн-сообщения и размещение времени предложены для этого экрана. Образцы Figma в Components → «📐 Конструкции»: §3.11b (3528:25794) и §3.11c (3528:26992), Web + Compact, Light. Сравнение с Claude Design отложено.
+
+Четыре состояния Compact сведены в §3.11e (3660:43621). Браузерная проверка — `node tests/xbrowser/worker-summary-states.mjs`.
 
 ## Воркеры · выбор строк на Web (T2, patterns §6.4)
 

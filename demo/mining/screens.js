@@ -199,7 +199,13 @@
 
   function useWorkerSummary() {
     var scenario = new URLSearchParams(location.search).get('state');
-    var [summary, setSummary] = React.useState({ state: 'ready', data: WORKER_METRICS });
+    var [summary, setSummary] = React.useState(function () {
+      if (scenario === 'zero') return { state: 'ready', data: ['0.00', WORKER_METRICS[1], WORKER_METRICS[2]] };
+      if (scenario === 'no-data') return { state: 'ready', data: null };
+      if (scenario === 'stale') return { state: 'ready', data: WORKER_METRICS, stale: true, updated: WORKER_SNAPSHOT };
+      if (scenario === 'error' || scenario === 'offline') return { state: 'loading', data: null };
+      return { state: 'ready', data: WORKER_METRICS };
+    });
     var controller = React.useRef(null);
     var summaryRegion = React.useRef(null);
     React.useEffect(function () {
@@ -257,6 +263,8 @@
       region: summaryRegion,
       metricState: loading ? 'skeleton' : error || !summary.data ? 'no-data' : summary.stale ? 'stale' : 'default',
       metrics: summary.data || [],
+      note: scenario === 'no-data' ? 'Показатели ещё не поступили.'
+        : scenario === 'stale' ? 'Последние данные на ' + workerSummaryTime.format(summary.updated) + ' UTC.' : null,
       errorBanner: error && h(E.Suggest, {
         layout: 'strip', tone: 'danger', role: 'alert', close: false,
         title: 'Не удалось загрузить сводку по воркерам', actionType: 'tertiary', primaryLabel: 'Повторить', onPrimary: retrySummary
@@ -332,6 +340,7 @@
         summary.errorBanner,
         h('section', { ref: summary.region, tabIndex: -1, 'aria-label': 'Сводка по воркерам', 'aria-busy': summary.loading },
           h(E.Card, { padding: 'l', className: 'demo-hashbar' },
+            summary.note && text('demo-caption', summary.note),
             div('demo-hashbar__row',
               h(E.ChartMetric, { label: 'Текущий хешрейт', value: summary.metrics[0], unit: 'TH/s', state: summary.metricState }), h(E.Divider, { orientation: 'vertical' }),
               h(E.ChartMetric, { label: 'Средний за 24 часа', value: summary.metrics[1], unit: 'TH/s', state: summary.metricState }), h(E.Divider, { orientation: 'vertical' }),
@@ -565,12 +574,14 @@
         h(E.IconButton, { type: 'tertiary', size: 'l', label: 'Выгрузить отчёт', icon: h(E.Icon, { name: 'file-excel' }) })),
       summary.errorBanner,
       h('section', { ref: summary.region, tabIndex: -1, 'aria-label': 'Сводка по воркерам', 'aria-busy': summary.loading },
-        h(E.Card, { padding: 'l', border: false }, h('dl', { className: 'emcd-kv-list' },
+        h(E.Card, { padding: 'l', border: false },
+          summary.note && text('demo-caption', summary.note),
+          h('dl', { className: 'emcd-kv-list' },
           h(E.KeyValueRow, { leader: true, label: 'Текущий хешрейт', value: summary.metrics[0] + ' TH/s', state: summary.metricState }),
           h(E.KeyValueRow, { leader: true, label: 'Хешрейт за 24 часа', value: summary.metrics[1] + ' TH/s', state: summary.metricState }),
           h(E.KeyValueRow, { leader: true, label: 'Реджекты за 1 ч', value: summary.metrics[2] + ' %', state: summary.metricState })))),
-      div('demo-mw-row', h(E.Search, { size: 'm', text: 'Поиск воркеров', className: 'demo-grow' }),
-        h(E.Segmented, { size: 'm', label: 'Вид', className: 'demo-grow', items: [
+      div('demo-mw-row', h(E.Search, { size: 'm', label: 'Поиск воркеров', text: 'Поиск воркеров', className: 'demo-grow' }),
+        h(E.Segmented, { size: 'm', label: 'Вид', items: [
           { value: 'list', label: 'Список', showLabel: false, icon: h(E.Icon, { name: 'list' }) },
           { value: 'groups', label: 'Группы', showLabel: false, icon: h(E.Icon, { name: 'folder' }) }] })),
       div('demo-chips',
