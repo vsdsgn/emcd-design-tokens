@@ -1229,7 +1229,7 @@
       footer: h(E.Button, { type: 'tertiary', size: 'm', label: 'Расширить подписку', className: 'demo-block' }) },
       div('demo-pm__section',
         div('demo-pm__grid2',
-          h(E.Card, { padding: 'l', className: 'demo-pm__card' }, div('demo-pm__metrics', h(E.ChartMetric, { label: 'Всего устройств', value: '32 561', showUnit: false }), h(E.ChartMetric, { label: 'Активные', value: '20 561', showUnit: false }), h(E.ChartMetric, { label: 'Ожидание', value: '10 000', showUnit: false })),
+          h(E.Card, { padding: 'l', className: 'demo-pm__card' }, div('demo-pm__metrics', h(E.ChartMetric, { label: 'Всего устройств', value: fleetNumber.format(fleetSnapshot('default').total), showUnit: false }), h(E.ChartMetric, { label: 'Активные', value: '20 561', showUnit: false }), h(E.ChartMetric, { label: 'Ожидание', value: '10 000', showUnit: false })),
             h(E.StatusBar, { caption: 'Статусы активных устройств', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] })),
           h(E.Card, { padding: 'l', className: 'demo-pm__card' }, div('demo-pm__metrics', h(E.ChartMetric, { label: 'Общая', value: '115', unit: 'kW' }), h(E.ChartMetric, { label: 'Используемая', value: '69', unit: 'kW' }), h(E.ChartMetric, { label: 'Остаток', value: '46', unit: 'kW' })),
             div('demo-pm__bar', text('demo-caption', 'Мощность'), h(E.Progress, { size: 'm', percent: 60, showLabel: false, 'aria-label': 'Мощность: 69 из 115 kW' }),
@@ -1255,6 +1255,176 @@
             { key: 'st', label: 'Статус', render: function (o) { return h(E.Status, { size: 'm', tone: o.r[3], label: o.r[4] }); } },
             { key: 'h', label: 'Хешрейт', align: 'end', render: dv(5, 'TH/s') }, { key: 'p', label: 'Мощность', align: 'end', render: dv(6, 'kW') }, { key: 't', label: 'Градус', align: 'end', render: dv(7, '°C') }, { key: 'pg', label: 'Пинг', align: 'end', render: dv(8, 'мс') }], rows: DEV }))));
   }
+  var FLEET_STATUSES = [
+    { key: 'fault', label: 'Сбой', tone: 'danger' },
+    { key: 'risk', label: 'Риск', tone: 'warning' },
+    { key: 'normal', label: 'Норма', tone: 'success' },
+    { key: 'off', label: 'Выключено', tone: 'neutral' },
+    { key: 'waiting', label: 'Ожидание', tone: 'info' }
+  ];
+  var FLEET_SITES = [
+    { key: 'kodinsk', label: 'Кодинск', counts: [400, 1200, 6500, 25, 4200], limit: 30, used: 18 },
+    { key: 'sosnovoborsk', label: 'Сосновоборск', counts: [300, 900, 5000, 16, 2600], limit: 25, used: 15 },
+    { key: 'kiysk', label: 'Кийск', counts: [200, 600, 3000, 12, 1900], limit: 25, used: 15 },
+    { key: 'almetyevsk', label: 'Альметьевск', counts: [75, 250, 1500, 6, 1000], limit: 20, used: 12 },
+    { key: 'kriviy', label: 'Кривийск', counts: [25, 50, 500, 2, 300], limit: 15, used: 9 }
+  ];
+  var fleetNumber = new Intl.NumberFormat('ru-RU');
+  var FLEET_LIST_SIZE = 8;
+
+  function fleetSnapshot(scenario) {
+    var sites = scenario === 'partial' ? FLEET_SITES.slice(0, 3)
+      : scenario === 'offline' ? FLEET_SITES.slice(0, 1)
+      : scenario === 'unavailable' || scenario === 'empty' ? [] : FLEET_SITES;
+    var segments = FLEET_STATUSES.map(function (status, index) {
+      return { ...status, count: sites.reduce(function (sum, site) { return sum + site.counts[index]; }, 0) };
+    });
+    return {
+      sites: sites, segments: segments,
+      total: segments.reduce(function (sum, part) { return sum + part.count; }, 0),
+      used: sites.reduce(function (sum, site) { return sum + site.used; }, scenario === 'overload' ? 60 : 0),
+      limit: sites.reduce(function (sum, site) { return sum + site.limit; }, 0)
+    };
+  }
+
+  function fleetRows(sites, statusKey, page) {
+    var offset = (page - 1) * FLEET_LIST_SIZE;
+    var rows = [];
+    for (var site of sites) {
+      for (var [index, status] of FLEET_STATUSES.entries()) {
+        if (statusKey && status.key !== statusKey) continue;
+        var count = site.counts[index];
+        if (offset >= count) {
+          offset -= count;
+          continue;
+        }
+        while (offset < count && rows.length < FLEET_LIST_SIZE) {
+          var id = site.key + '-' + status.key + '-' + (offset + 1);
+          rows.push({ id: id, site: site.label, status: status });
+          offset++;
+        }
+        if (rows.length === FLEET_LIST_SIZE) return rows;
+        offset = 0;
+      }
+    }
+    return rows;
+  }
+
+  function FleetDistribution({ snapshot, linkTo, stale }) {
+    var className = 'demo-fleet__segments' + (stale ? ' demo-fleet__segments--stale' : '');
+    var labelFor = function (part) { return part.label + ': ' + fleetNumber.format(part.count); };
+
+    return h(E.Card, { padding: 'l', className: 'demo-fleet__card' },
+      h(E.SectionHeader, { level: 2, title: 'Устройства по статусам' }),
+      h(E.ChartMetric, { label: 'Всего устройств', value: fleetNumber.format(snapshot.total), showUnit: false }),
+      h('div', { className: className, role: 'group', 'aria-label': 'Сегменты статусов' },
+        snapshot.segments.filter(function (part) { return part.count > 0; }).map(function (part) {
+          return h('a', { key: part.key, className: 'emcd-status-bar__segment emcd-status-bar__segment--' + part.tone,
+            href: linkTo(part.key), 'aria-label': labelFor(part), title: labelFor(part), style: { flexGrow: part.count } });
+        })),
+      h('ul', { className: 'emcd-legend demo-fleet__legend', 'aria-label': 'Легенда статусов' },
+        snapshot.segments.map(function (part) {
+          return h('li', { key: part.key }, h('a', { href: linkTo(part.key), 'aria-label': labelFor(part) },
+            h(E.LegendItem, { label: part.label, tone: part.tone, value: fleetNumber.format(part.count), showValue: true })));
+        })));
+  }
+
+  function FleetPower({ snapshot, stale }) {
+    var used = snapshot.used;
+    var limit = snapshot.limit;
+    var over = used > limit;
+    return h(E.FleetSummary, { type: 'capacity', title: 'Мощность парка', state: stale ? 'stale' : 'default',
+      metrics: [
+        { label: 'Лимит', value: fleetNumber.format(limit), unit: 'kW' },
+        { label: 'Используемая', value: fleetNumber.format(used), unit: 'kW' },
+        { label: over ? 'Превышение' : 'Остаток', value: fleetNumber.format(Math.abs(limit - used)), unit: 'kW' }
+      ], capacity: { total: limit, used: used, unit: 'kW' } });
+  }
+
+  function FleetHistory() {
+    var periods = ['1 час', '24 часа', '7 дней'];
+    var [period, setPeriod] = React.useState(0);
+    var points = MON_H.filter(function (_, index) { return index % (period + 1) === 0; });
+    var times = [
+      ['13:06', '13:18', '13:30', '13:42', '13:54', '14:06'],
+      ['14:06', '18:54', '23:42', '04:30', '09:18', '14:06'],
+      ['04.12', '05.12', '07.12', '08.12', '10.12', '11.12']
+    ][period];
+    return h(E.Card, { padding: 'l', className: 'demo-fleet__card' },
+      h(E.SectionHeader, { level: 2, title: 'Хешрейт площадок' }),
+      h('div', { className: 'demo-chips', role: 'group', 'aria-label': 'Период графика' }, periods.map(function (label, i) {
+        return h(E.Chip, { key: label, label: label, selected: period === i, onClick: function () { setPeriod(i); } });
+      })),
+      h(E.ChartPlot, { type: 'area', label: 'Хешрейт площадок, ' + periods[period],
+        labels: points.map(function (_, i) { return times[Math.min(5, Math.floor(i / points.length * 6))]; }),
+        xTicks: 6, yLeft: { ticks: [0, 30, 60, 90, 120] }, height: 160,
+        series: [{ name: 'Хешрейт', data: points, unit: 'TH/s' }] }));
+  }
+
+  function FleetDevices({ snapshot, status, page, linkTo }) {
+    var total = status?.count ?? snapshot.total;
+    var shownPage = Math.min(page, Math.max(1, Math.ceil(total / FLEET_LIST_SIZE)));
+    var rows = fleetRows(snapshot.sites, status?.key, shownPage);
+    var columns = [
+      { key: 'id', label: 'Устройство', render: function (row) { return row.id; } },
+      { key: 'site', label: 'Площадка', render: function (row) { return row.site; } },
+      { key: 'status', label: 'Статус', render: function (row) {
+        return h(E.Status, { label: row.status.label, tone: row.status.tone, size: 's' });
+      } }
+    ];
+    return h(E.Card, { padding: 'l', className: 'demo-fleet__card' },
+      h('h2', { id: 'fleet-devices', tabIndex: -1, className: 'demo-fleet__heading' }, 'Устройства'),
+      h('div', { className: 'demo-fleet__list-tools' }, h('p', { className: 'demo-caption' },
+        status ? 'Фильтр: ' + status.label + ' · ' + fleetNumber.format(total) : 'Всего: ' + fleetNumber.format(total)),
+        status && h('a', { href: linkTo(''), className: 'demo-fleet__link' }, 'Сбросить фильтр')),
+      rows.length ? h(E.Table, { label: 'Устройства парка', rows: rows, columns: columns }) :
+        h(E.EmptyState, { title: 'Устройств с таким статусом нет', showIllustration: false }),
+      total > FLEET_LIST_SIZE && h('nav', { className: 'demo-fleet__list-tools', 'aria-label': 'Страницы устройств' },
+        shownPage > 1 && h('a', { href: linkTo(status?.key, shownPage - 1), className: 'demo-fleet__link' }, 'Предыдущая страница'),
+        text('demo-caption', 'Страница ' + shownPage + ' из ' + Math.ceil(total / FLEET_LIST_SIZE)),
+        shownPage * FLEET_LIST_SIZE < total && h('a', { href: linkTo(status?.key, shownPage + 1), className: 'demo-fleet__link' }, 'Следующая страница')));
+  }
+
+  function FleetDemo({ scenario, statusKey, page }) {
+    var snapshot = fleetSnapshot(scenario);
+    var status = snapshot.segments.find(function (part) { return part.key === statusKey; });
+    var stale = scenario === 'offline';
+    var unavailable = scenario === 'unavailable';
+    var time = stale ? '14:02' : '14:06';
+    var partial = scenario === 'partial';
+
+    function linkTo(key, pageNumber) {
+      var search = new URLSearchParams(location.search);
+      search.delete('status');
+      search.delete('page');
+      if (key) search.set('status', key);
+      if (pageNumber > 1) search.set('page', pageNumber);
+      return '?' + search.toString() + '#fleet-devices';
+    }
+
+    React.useLayoutEffect(function () {
+      if (location.hash === '#fleet-devices') document.getElementById('fleet-devices')?.focus();
+    }, []);
+
+    return h(ProductShell, { title: 'Данные организации', items: MON_ITEMS, footer: monFoot() },
+      h('section', { className: 'demo-fleet', 'aria-labelledby': 'fleet-snapshot' },
+        h('div', { className: 'demo-fleet__title' }, h('h2', { id: 'fleet-snapshot', className: 'demo-fleet__heading' }, 'Сводка парка'),
+          !unavailable && scenario !== 'empty' && h('p', { className: 'demo-caption' }, stale ? 'Последний снимок: ' : 'Обновлено: ',
+            h('time', { dateTime: '2026-12-11T' + time + ':00Z' }, time + ' UTC'))),
+        partial && h(E.Suggest, { title: 'Частичные данные', description: 'Ответили 3 из 5 площадок. Сводка без 2 площадок.',
+          tone: 'warning', layout: 'strip', primaryAction: false, close: false }),
+        stale && h(E.Suggest, { title: 'Нет связи с площадкой «Кодинск» с 14:02 UTC',
+          description: 'Показаны последние доступные данные этой площадки.', tone: 'warning', layout: 'strip', primaryAction: false, close: false }),
+        unavailable ? h(F, null,
+          h(E.Suggest, { title: 'Не удалось загрузить сводку', layout: 'strip', tone: 'danger', primaryAction: false, close: false }),
+          h(E.Card, { padding: 'l', className: 'demo-fleet__card' }, h(E.ChartMetric, { label: 'Всего устройств', value: '—', showUnit: false }))) :
+          scenario === 'empty' ? h(E.Card, { padding: 'l' }, h(E.EmptyState, { title: 'Устройств пока нет', showIllustration: false })) :
+          h('div', { className: 'demo-fleet__summary' }, h(FleetDistribution, { snapshot: snapshot, linkTo: linkTo, stale: stale }),
+            h(FleetPower, { snapshot: snapshot, stale: stale }))),
+      !unavailable && scenario !== 'empty' && h(F, null, h(FleetHistory),
+        h(FleetDevices, { snapshot: snapshot, status: status, page: page, linkTo: linkTo })));
+  }
+
   var LOOKUP_USERS = [
     { id: 'U-1042', name: 'Alex Kim', email: 'alex.kim@example.test' },
     { id: 'U-1068', name: 'Alex Rivera', email: 'alex.rivera@example.test' },
@@ -1396,7 +1566,7 @@
     return h(ProductShell, { title: 'Площадки', items: monItems('Площадки'), actions: h(E.Button, { type: 'primary', size: 'm', label: 'Добавить площадку' }), footer: monFoot() },
       div('demo-pm__section',
         div('demo-pm__grid3',
-          h(E.Card, { padding: 'l', className: 'demo-pm__card' }, div('demo-pm__metrics', h(E.ChartMetric, { label: 'Всего устройств', value: '32 561', showUnit: false }), h(E.ChartMetric, { label: 'Активные', value: '20 561', showUnit: false }), h(E.ChartMetric, { label: 'Ожидание', value: '10 000', showUnit: false })),
+          h(E.Card, { padding: 'l', className: 'demo-pm__card' }, div('demo-pm__metrics', h(E.ChartMetric, { label: 'Всего устройств', value: fleetNumber.format(fleetSnapshot('default').total), showUnit: false }), h(E.ChartMetric, { label: 'Активные', value: '20 561', showUnit: false }), h(E.ChartMetric, { label: 'Ожидание', value: '10 000', showUnit: false })),
             h(E.StatusBar, { caption: 'Статусы активных устройств', segments: [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61 }] })),
           h(E.Card, { padding: 'l', className: 'demo-pm__card' }, div('demo-pm__metrics', h(E.ChartMetric, { label: 'Общая', value: '115', unit: 'kW' }), h(E.ChartMetric, { label: 'Используемая', value: '69', unit: 'kW' }), h(E.ChartMetric, { label: 'Остаток', value: '46', unit: 'kW' })),
             div('demo-pm__bar', text('demo-caption', 'Мощность'), h(E.Progress, { size: 'm', percent: 60, showLabel: false, 'aria-label': 'Мощность: 69 из 115 kW' }),
@@ -2188,6 +2358,15 @@
   var useToastPlacement = params.get('toast') === '1' && (screen === 'app-dashboard' || screen === 'mw-dashboard');
   var useDeposit = params.get('deposit') === '1' && (screen === 'web-dashboard' || screen === 'mw-dashboard');
   var entry = h(SCREENS[screen] || WebDashboard);
+  if (params.get('fleet') === '1' && screen === 'mon-main') {
+    var fleetState = params.get('state');
+    var fleetPage = Number(params.get('page'));
+    entry = h(FleetDemo, {
+      scenario: ['partial', 'offline', 'overload', 'unavailable', 'empty'].includes(fleetState) ? fleetState : 'default',
+      statusKey: params.get('status'), page: Number.isSafeInteger(fleetPage) && fleetPage > 0 ? fleetPage : 1
+    });
+  }
+
   if (useSettingsGuard) entry = h(UnsavedSettings, { compact: screen === 'mw-settings-notify' });
   if (params.get('notify') === 'pilot' && screen === 'web-settings') entry = h(NotifySettingsDemo);
   if (params.get('notify') === 'pilot' && screen === 'mw-settings-notify') entry = h(NotifyMobileDemo);

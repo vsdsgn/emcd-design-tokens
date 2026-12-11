@@ -323,3 +323,22 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-notify-mobile__form { display: flex; flex: 1; min-block-size: 0; flex-direction: column; gap: var(--space-12); }
 .demo-notify-mobile__bar { position: sticky; inset-block-end: 0; margin-block-start: auto; }
 .demo-notify-mobile__toast { inline-size: 100%; min-inline-size: 0; }
+
+/* T22 · сводка парка */
+.demo-fleet, .demo-fleet__card { display: flex; flex-direction: column; gap: var(--space-16); min-inline-size: 0; }
+.demo-fleet__summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--layout-gutter); align-items: start; }
+.demo-fleet__title, .demo-fleet__list-tools { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-16); }
+.demo-fleet__title { justify-content: space-between; }
+.demo-fleet__heading, .demo-fleet__title p, .demo-fleet__list-tools p { margin: 0; }
+.demo-fleet__heading { font: 700 var(--type-heading-lg-size)/var(--type-heading-lg-line-height) var(--font-display); }
+.demo-fleet__segments { display: flex; min-block-size: var(--touch-min); gap: var(--space-4); align-items: center; }
+.demo-fleet__segments a { display: block; block-size: var(--touch-min); position: relative; background: transparent; }
+.demo-fleet__segments a::before { content: ""; position: absolute; inset-inline: 0; inset-block: var(--space-8); background: var(--fleet-segment, var(--status-neutral-solid)); border-radius: inherit; }
+.demo-fleet__segments .emcd-status-bar__segment--danger { --fleet-segment: var(--status-danger-solid); }
+.demo-fleet__segments .emcd-status-bar__segment--warning { --fleet-segment: var(--status-warning-solid); }
+.demo-fleet__segments .emcd-status-bar__segment--success { --fleet-segment: var(--status-success-solid); }
+.demo-fleet__segments .emcd-status-bar__segment--info { --fleet-segment: var(--status-info-solid); }
+.demo-fleet__segments--stale a::before { opacity: .65; }
+.demo-fleet__legend a, .demo-fleet__link { display: inline-flex; align-items: center; min-block-size: var(--touch-min); color: var(--text-accent); }
+.demo-fleet__legend a { text-decoration: none; }
+.demo-fleet__legend a:hover { text-decoration: underline; }
