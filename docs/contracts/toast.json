@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "toast",
  "name": "Toast",
- "version": "3efa06231650",
+ "version": "8d048c32dae7",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -122,7 +122,7 @@
    {
     "name": "Title",
     "type": "text",
-    "default": "Вывод создан",
+    "default": "Уведомление",
     "boundIn": 15,
     "service": false,
     "partialReason": null
@@ -138,7 +138,7 @@
    {
     "name": "Description",
     "type": "text",
-    "default": "Средства поступят в течение 30 минут. Статус — в истории выплат.",
+    "default": "Описание уведомления",
     "boundIn": 5,
     "service": false,
     "partialReason": null
@@ -424,7 +424,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 2620,
+  "descriptionLength": 2776,
   "descriptionHeads": [
    "Status:",
    "Level:",

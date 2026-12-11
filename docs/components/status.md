@@ -41,7 +41,7 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Активен» | 10 из 10 |
+| Label | текст | «Статус» | 10 из 10 |
 | Show label | булево | вкл | 10 из 10 |
 
 ## 6. Content / slots
@@ -69,7 +69,7 @@
 ## 12. Figma projection
 - Набор `Status`, вариантов 10 из 10; оси: Size, Tone.
 - Борда: «Status — борда · шаблон v3», разделов 12.
-- Описание: 874 знаков, разделы: Status: Level: Статус: Когда использовать: Когда нет: Правила тона: S — A11y: Поиск: Legacy:
+- Описание: 997 знаков, разделы: Status: Level: Статус: Когда использовать: Когда нет: Правила тона: S — A11y: Поиск: Legacy:
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Status`), Vue `packages/vue/src/DsStatus.vue`, CSS `claude-ds/components/Status/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

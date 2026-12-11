@@ -46,7 +46,7 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Label | текст | «Текущий хешрейт» | 7 из 7 |
+| Label | текст | «Показатель» | 7 из 7 |
 | Value | текст | «89.94» | 7 из 7 |
 | Icon | булево | выкл | 7 из 7 |
 | Icon · swap | замена экземпляра | `icon/lightning` | 7 из 7 |
@@ -90,7 +90,7 @@
 ## 12. Figma projection
 - Набор `Chart metric`, вариантов 7 из 16; оси: Tone, State.
 - Борда: «Chart metric — борда · шаблон v3», разделов 11.
-- Описание: 1255 знаков, разделы: Status: Level: Показатель: Когда использовать: Когда нет: Правила: A11y: Подпись и единица — Данные (08.
+- Описание: 1357 знаков, разделы: Status: Level: Показатель: Когда использовать: Когда нет: Правила: A11y: Подпись и единица — Данные (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartMetric`), Vue `packages/vue/src/DsChartMetric.vue`, CSS `claude-ds/components/ChartMetric/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

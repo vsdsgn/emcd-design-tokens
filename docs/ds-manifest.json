@@ -2606,7 +2606,7 @@
      "id": "101:1011",
      "type": "SET",
      "status": "beta",
-     "descLen": 1255,
+     "descLen": 1357,
      "descHeads": [
       "Status:",
       "Level:",
@@ -2643,7 +2643,7 @@
       {
        "name": "Label",
        "type": "TEXT",
-       "def": "Текущий хешрейт",
+       "def": "Показатель",
        "bound": 7
       },
       {
@@ -12316,7 +12316,7 @@
      "id": "47:401",
      "type": "SET",
      "status": "beta",
-     "descLen": 874,
+     "descLen": 997,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12353,7 +12353,7 @@
       {
        "name": "Label",
        "type": "TEXT",
-       "def": "Активен",
+       "def": "Статус",
        "bound": 10
       },
       {
@@ -14968,7 +14968,7 @@
      "id": "1576:2",
      "type": "SET",
      "status": "beta",
-     "descLen": 2620,
+     "descLen": 2776,
      "descHeads": [
       "Status:",
       "Level:",
@@ -15008,7 +15008,7 @@
       {
        "name": "Title",
        "type": "TEXT",
-       "def": "Вывод создан",
+       "def": "Уведомление",
        "bound": 15
       },
       {
@@ -15020,7 +15020,7 @@
       {
        "name": "Description",
        "type": "TEXT",
-       "def": "Средства поступят в течение 30 минут. Статус — в истории выплат.",
+       "def": "Описание уведомления",
        "bound": 5
       },
       {

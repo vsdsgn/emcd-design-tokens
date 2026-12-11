@@ -50,9 +50,9 @@
 
 | Свойство | Тип | По умолчанию | Привязано в вариантах |
 |---|---|---|---|
-| Title | текст | «Вывод создан» | 15 из 15 |
+| Title | текст | «Уведомление» | 15 из 15 |
 | Show title | булево | вкл | 5 из 15 |
-| Description | текст | «Средства поступят в течение 30 минут. Статус — в истории выплат.» | 5 из 15 |
+| Description | текст | «Описание уведомления» | 5 из 15 |
 | Actions | булево | выкл | 10 из 15 |
 | Close | булево | вкл | 10 из 15 |
 | Icon | булево | вкл | 9 из 15 |
@@ -105,7 +105,7 @@
 ## 12. Figma projection
 - Набор `Toast`, вариантов 15 из 15; оси: Layout, Tone.
 - Борда: «Toast — борда · шаблон v3», разделов 11.
-- Описание: 2620 знаков, разделы: Status: Level: Layout: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Поверхность — Snack (26. Informer (26.
+- Описание: 2776 знаков, разделы: Status: Level: Layout: Когда использовать: Когда нет: Правила: A11y: Legacy: Токены: Поверхность — Snack (26. Informer (26.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`Toast`), Vue `packages/vue/src/DsToast.vue`, CSS `claude-ds/components/Toast/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

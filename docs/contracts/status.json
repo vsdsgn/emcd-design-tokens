@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status",
  "name": "Status",
- "version": "7a8fe87e9ee1",
+ "version": "2acd562df60e",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -102,7 +102,7 @@
    {
     "name": "Label",
     "type": "text",
-    "default": "Активен",
+    "default": "Статус",
     "boundIn": 10,
     "service": false,
     "partialReason": null
@@ -211,7 +211,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 874,
+  "descriptionLength": 997,
   "descriptionHeads": [
    "Status:",
    "Level:",

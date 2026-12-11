@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-metric",
  "name": "Chart metric",
- "version": "683205eb835d",
+ "version": "1cbbf608b653",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -175,7 +175,7 @@
    {
     "name": "Label",
     "type": "text",
-    "default": "Текущий хешрейт",
+    "default": "Показатель",
     "boundIn": 7,
     "service": false,
     "partialReason": null
@@ -381,7 +381,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1255,
+  "descriptionLength": 1357,
   "descriptionHeads": [
    "Status:",
    "Level:",
