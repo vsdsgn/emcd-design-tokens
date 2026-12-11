@@ -1844,7 +1844,7 @@ export function PageIndicator({ count = 2, selected = 1, onSelect, label = 'Сл
 const SERIES_DASH = { 5: '4 2', 6: '2 2', 7: '6 2 2 2', 8: '1 2' };
 const seriesN = (s) => Math.min(8, Math.max(1, Number(s) || 1));
 /** Legend swatch (Figma Marker) — маркер серии или статуса. Умолчание = Figma Marker (03.12): Dot · Success · M — `<LegendSwatch />` = точка 8 цвета `status/success/solid`.
- *  marker: dot — точка (статусы, столбцы, области) · bar — вертикальная полоска (легенда и тултип, как legacy) · line (линии; серии 5–8 пунктиром).
+ *  marker: dot — точка (статусы, столбцы, области) · bar — вертикальная полоска (легенда и тултип, как legacy) · line (линии; серии 4–8 пунктиром).
  *  series 1 — `border/accent` (основная, бренд), 2–8 — `data/2…8`; tone (success | warning | danger | info | neutral) — `status/<tone>/solid`; без series и tone — success.
  *  size = Figma Size: s 6 · m 8 (по умолчанию) · l 12 (легенда и тултип графика: точка 8 в поле 12). Декоративен. */
 export function LegendSwatch({ marker = 'bar', series = 1, tone, size, className, ...rest }) {
@@ -1854,7 +1854,7 @@ export function LegendSwatch({ marker = 'bar', series = 1, tone, size, className
   if (p && p.size === undefined && !tone) nextMajor('LegendSwatch.size', 'без size сейчас поле 12 (как l), в следующем major будет «m» (8) — задайте size явно.');
   const s = seriesN(series);
   return h('span', { className: cx('emcd-legend-swatch', size && 'emcd-legend-swatch--size-' + size, marker === 'line' && 'emcd-legend-swatch--line', marker === 'bar' && 'emcd-legend-swatch--bar', tone ? 'emcd-legend-swatch--' + tone : 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
-    marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: SERIES_DASH[s] })) : h('span', { className: 'emcd-legend-swatch__dot' }));
+    marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: s === 4 ? CHART_SERIES_4_DASH : SERIES_DASH[s] })) : h('span', { className: 'emcd-legend-swatch__dot' }));
 }
 
 /** Legend item — маркер серии + подпись (+ значение при showValue). selected — серия выбрана / закреплена; onClick — кнопка «скрыть / показать серию» (aria-pressed). skeleton — полоса. */
@@ -2075,6 +2075,7 @@ function SidebarPanel({ collapsed = false, onCollapsedChange, collapseLabel = '�
 // шкала со знаком (линия нуля, столбцы и области — от нуля), пропуск (null / '' / NaN / ±Infinity) — не ноль: линия рвётся с точками на концах, под пропуском полоса,
 // ноль — столбец 2 px, минус — «−» U+2212; Empty — только когда нет ни одной конечной точки. См. docs/LESSONS.md#l-116
 const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
+const CHART_SERIES_4_DASH = '6 3';
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
 // Number uses exponential notation for small ticks, including satoshi-sized BTC values (E-670).
@@ -2147,7 +2148,8 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
     const up = new Array(n).fill(0); const down = new Array(n).fill(0);
     nums.forEach((d, i) => {
       const kind = kindOf(i); const sc = axisOf(i) === 'right' ? R : L; const y0 = y(0, sc);
-      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${colorOf(i)}`;
+      const seriesNumber = colorOf(i);
+      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${seriesNumber}`;
       d.forEach((v, k) => { if (v == null) gapAt.add(k); });
       if (kind === 'bar') {
         const j = bars.indexOf(i);
@@ -2171,7 +2173,11 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
           const pts = ks.map((k) => `${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}`);
           const a = ks[0]; const b = ks[ks.length - 1];
           if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
-          if (ks.length > 1) marks.push({ tag: 'path', key: `l${i}-${ri}`, z: 1, cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''), attrs: { d: 'M' + pts.join(' L') } });
+          if (ks.length > 1) marks.push({
+            tag: 'path', key: `l${i}-${ri}`, z: 1,
+            cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''),
+            attrs: { d: 'M' + pts.join(' L'), ...(seriesNumber === 4 ? { style: { strokeDasharray: CHART_SERIES_4_DASH } } : {}) }
+          });
           // точки на концах участка у пропуска; одиночная точка между пропусками — только точка
           // ряд из одной точки — тоже точка: данные есть, поле не пустое (E-549)
           const ends = ks.length === 1 ? [a] : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);

@@ -1,14 +1,15 @@
-<!-- Legend swatch (Figma Marker) — умолчание текущей версии: Bar · серия 1 · поле 12 (как legacy); следующий major — Dot · Success · M (docs/migration/next-major.md). marker: dot · bar (полоска, легенда и тултип) · line (серии 5–8 пунктиром). series 1 — border/accent, 2–8 — data/2…8; tone — status/<tone>/solid; без series и tone — success. size: s 6 · m 8 · l 12. Декоративен. Контракт: docs/components/marker.md (22.11) -->
+<!-- Legend swatch (Figma Marker) — умолчание текущей версии: Bar · серия 1 · поле 12 (как legacy); следующий major — Dot · Success · M (docs/migration/next-major.md). marker: dot · bar (полоска, легенда и тултип) · line (серии 4–8 пунктиром). series 1 — border/accent, 2–8 — data/2…8; tone — status/<tone>/solid; без series и tone — success. size: s 6 · m 8 · l 12. Декоративен. Контракт: docs/components/marker.md (22.11) -->
 <script setup>
 import { computed } from 'vue';
 import { pendingDefault, nextMajor, isPassed } from './nextMajor.js';
+import { CHART_SERIES_4_DASH } from './chart.js';
 const props = defineProps({
   marker: { type: String, default: 'bar' },     // bar | dot | line
   tone: String,                                 // success | warning | danger | info | neutral — статусный цвет; без series и tone — success
   series: { type: [Number, String], default: 1 }, // 1–8
   size: String,                                 // s 6 | m 8 | l 12; без size — как раньше (поле 12, с tone — 8)
 });
-const DASH = { 5: '4 2', 6: '2 2', 7: '6 2 2 2', 8: '1 2' };
+const DASH = { 4: CHART_SERIES_4_DASH, 5: '4 2', 6: '2 2', 7: '6 2 2 2', 8: '1 2' };
 const s = computed(() => Math.min(8, Math.max(1, Number(props.series) || 1)));
 pendingDefault('LegendSwatch', 'marker', 'bar', 'dot');
 if (!isPassed('series') && !isPassed('tone')) nextMajor('LegendSwatch.series', 'без series и tone сейчас серия 1 (border/accent), в следующем major будет tone «success» — задайте series явно.');

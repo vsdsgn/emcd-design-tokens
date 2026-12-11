@@ -667,6 +667,36 @@ both('ит. 2 · E-500 не только цвет', async (side, mount) => {
   check(`${side} StatCard: дельта со знаком — тихо; «4,2 %» с deltaTone danger (только цвет) — предупреждение разработки`, quiet && warned('StatCard.deltaValue'), warns.join(' | ').slice(0, 200));
 });
 
+both('E-500 · линии и маркеры серий 3 и 4', async (side, mount) => {
+  const data = [
+    { data: [1, 2, null, 3, 4] },
+    { data: [2, 1, null, 4, 3] },
+    { data: [3, 4, null, 2, 1] },
+    { data: [4, 3, null, 1, 2] }
+  ];
+  let m = await mount('ChartPlot', { type: 'multi-line', series: data });
+  const line = number => qa(`.emcd-chart-plot__line.emcd-chart-plot__series--${number}`);
+  check(`${side} Chart plot: серия 3 сплошная на обоих отрезках`,
+    line(3).length === 2 && line(3).every(p => !p.style.strokeDasharray));
+  check(`${side} Chart plot: штрих серии 4 применяется к обоим отрезкам у пропуска`,
+    line(4).length === 2 && line(4).every(p => p.style.strokeDasharray === '6 3'));
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'dual-area', series: data.slice(0, 2) });
+  check(`${side} Chart plot: линия области с цветом 4 штрихуется независимо от порядка`,
+    line(1).length === 2 && line(1).every(p => !p.style.strokeDasharray) &&
+      line(4).length === 2 && line(4).every(p => p.style.strokeDasharray === '6 3'));
+  await m.unmount();
+
+  for (const series of [3, 4, 5]) {
+    m = await mount('LegendSwatch', { marker: 'line', series, size: 'l' });
+    const expected = { 3: null, 4: '6 3', 5: '4 2' };
+    check(`${side} Marker Line: штрих серии ${series} соответствует легенде`,
+      q('line').getAttribute('stroke-dasharray') === expected[series]);
+    await m.unmount();
+  }
+});
+
 both('ит. 2 · E-570 словарь текстов продукта в компонентах', async (side, mount) => {
   let m = await mount('Address', { format: 'full', label: 'Адрес', address: 'abc def', network: 'TRC20', showQR: false });
   const neutral = (q('.emcd-address__message-text') || { textContent: '' }).textContent; await m.unmount();

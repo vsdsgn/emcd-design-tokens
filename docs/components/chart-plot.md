@@ -73,7 +73,7 @@
 ## 9. Accessibility
 - `role=img` с `aria-label` — что показывает и за какой период; рядом доступна таблица данных. С Hover (в коде `interactive`) — `role=group` «график» в порядке Tab, точка озвучивается одной `aria-live=polite` областью графика (тултип внутри — `aria-hidden`).
 - Фокус на графике; Стрелки — по точкам, Enter — фиксирует точку; значение точки озвучивается через Chart tooltip.
-- Контраст серий с фоном не ниже 3:1; различимость не только цветом — штрих и маркер.
+- Контраст серий с фоном не ниже 3:1; различимость не только цветом — штрих и маркер. Линия и контур области Series 4 используют штрих 6/3. Для такой серии в легенде и подсказке используют Marker Line с тем же штрихом.
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`).
 
 ## 10. Tokens
@@ -120,7 +120,7 @@
 ## 12. Figma projection
 - Набор `Chart plot`, вариантов 54 из 144; оси: Type, State, Values.
 - Борда: «Chart plot — борда · шаблон v3», разделов 12.
-- Описание: 3408 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Когда нет: Правила: A11y: Матрица: Range bars (30.
+- Описание: 3495 знаков, разделы: Status: Level: Область графика (в коде — Type — State: Legacy: Когда использовать: Когда нет: Правила: A11y: Матрица: Range bars (30.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`ChartPlot`), Vue `packages/vue/src/DsChartPlot.vue`, CSS `claude-ds/components/ChartPlot/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

@@ -5,6 +5,7 @@ import { devWarn } from './nextMajor.js';
 // шкала со знаком (линия нуля, столбцы и области — от нуля), пропуск (null / '' / NaN / ±Infinity) — не ноль: линия рвётся с точками на концах, под пропуском полоса,
 // ноль — столбец 2 px, минус — «−» U+2212; Empty — только когда нет ни одной конечной точки. См. docs/LESSONS.md#l-116
 const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
+const CHART_SERIES_4_DASH = '6 3';
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
 // Number uses exponential notation for small ticks, including satoshi-sized BTC values (E-670).
@@ -77,7 +78,8 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
     const up = new Array(n).fill(0); const down = new Array(n).fill(0);
     nums.forEach((d, i) => {
       const kind = kindOf(i); const sc = axisOf(i) === 'right' ? R : L; const y0 = y(0, sc);
-      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${colorOf(i)}`;
+      const seriesNumber = colorOf(i);
+      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${seriesNumber}`;
       d.forEach((v, k) => { if (v == null) gapAt.add(k); });
       if (kind === 'bar') {
         const j = bars.indexOf(i);
@@ -101,7 +103,11 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
           const pts = ks.map((k) => `${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}`);
           const a = ks[0]; const b = ks[ks.length - 1];
           if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
-          if (ks.length > 1) marks.push({ tag: 'path', key: `l${i}-${ri}`, z: 1, cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''), attrs: { d: 'M' + pts.join(' L') } });
+          if (ks.length > 1) marks.push({
+            tag: 'path', key: `l${i}-${ri}`, z: 1,
+            cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''),
+            attrs: { d: 'M' + pts.join(' L'), ...(seriesNumber === 4 ? { style: { strokeDasharray: CHART_SERIES_4_DASH } } : {}) }
+          });
           // точки на концах участка у пропуска; одиночная точка между пропусками — только точка
           // ряд из одной точки — тоже точка: данные есть, поле не пустое (E-549)
           const ends = ks.length === 1 ? [a] : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);
@@ -161,7 +167,7 @@ function observeChartLabels(root) {
 }
 // @chart-core:end
 
-export { chartNum, chartScale, chartModel, observeChartLabels };
+export { CHART_SERIES_4_DASH, chartNum, chartScale, chartModel, observeChartLabels };
 
 // Тултип у выбранной точки: справа от перекрестия, не помещается — слева, иначе прижат к краю области; если накрывает точку — в другую половину по высоте
 export function placeTooltip(box, tip, xPct, yPct) {
