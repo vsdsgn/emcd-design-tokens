@@ -45,21 +45,52 @@ function Workers() {
   const [sort, setSort] = useState({ key: 'name', dir: 'ascending' });
   const [sel, setSel] = useState(() => new Set());
   const [text, setText] = useState('');
+  const [page, setPage] = useState(1);
+  const scope = useRef(null);
+  const pageSize = 100;
   const rows = useMemo(() => {
     const f = text ? all.filter((r) => r.name.includes(text)) : all.slice();
     if (sort && sort.dir !== 'none') { const k = sort.key; const d = sort.dir === 'ascending' ? 1 : -1; f.sort((a, b) => (a[k] > b[k] ? d : a[k] < b[k] ? -d : 0)); }
     return f.map((r) => ({ ...r, selected: sel.has(r.id) }));
   }, [all, sort, sel, text]);
-  window.__q6.actions = { sort: () => setSort((s) => ({ key: 'hr', dir: s.dir === 'descending' ? 'ascending' : 'descending' })), select: () => setSel((s) => { const n = new Set(s); n.has(5) ? n.delete(5) : n.add(5); return n; }), filter: () => setText((t) => (t ? '' : '-0001')) };
+  const changeFilter = (value) => { setText(value ?? ''); setPage(1); setSel(new Set()); };
+  const changeSort = (next) => { setSort(next); setPage(1); };
+  window.__q6.actions = { sort: () => changeSort({ key: 'hr', dir: sort.dir === 'descending' ? 'ascending' : 'descending' }), select: () => toggle(5), filter: () => changeFilter(text ? '' : '-0001') };
   const toggle = (id) => setSel((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const pageRows = rows.slice((page - 1) * pageSize, page * pageSize);
+  const selectedOnPage = pageRows.filter((row) => row.selected).length;
+  const allPage = selectedOnPage > 0 && selectedOnPage === pageRows.length;
+  const setPageSelection = (checked) => setSel((previous) => {
+    const next = new Set(previous);
+    for (const { id } of pageRows) {
+      if (checked) next.add(id);
+      else next.delete(id);
+    }
+    return next;
+  });
+  const selectFiltered = () => {
+    setSel(new Set(rows.map(({ id }) => id)));
+    scope.current?.querySelector('[role="toolbar"]')?.focus();
+  };
+  const clearSelection = () => {
+    setSel(new Set());
+    scope.current?.querySelector('thead input[type="checkbox"]')?.focus();
+  };
+  const bulkLabel = sel.size === rows.length && rows.length > pageSize ? `Выбраны все ${rows.length} по фильтру` : undefined;
   const ST = [['В сети', 'success'], ['Нестабильно', 'warning'], ['Не в сети', 'danger']];
   return h(Shell, { title: 'Воркеры', subtitle: `${rows.length} из ${all.length}`, actions: h(DS.Button, { type: 'primary', label: 'Добавить воркер' }) },
-    h('div', { className: 'q6-row' }, h(DS.Search, { label: 'Поиск по имени', placeholder: 'Имя воркера', value: text, onChange: (v) => setText(v) })),
-    h(DS.Table, { label: 'Воркеры', rows, pageSize: 100, minWidth: 960, sort, onSort: setSort, columns: [
-      { key: 'sel', label: '', width: 160, th: { selectAll: true, selectStatus: sel.size === 0 ? 'off' : sel.size === all.length ? 'on' : 'indeterminate', onSelectAll: (c) => setSel(c ? new Set(all.map((r) => r.id)) : new Set()), selectLabel: 'Выбрать все' },
-        render: (r) => h(DS.Checkbox, { status: r.selected ? 'on' : 'off', showLabel: false, label: `Выбрать ${r.name}`, onChange: () => toggle(r.id) }) },
-      { key: 'name', label: 'Воркер', sortable: true }, { key: 'st', label: 'Статус', sortable: true, render: (r) => h(DS.Status, { tone: ST[r.st][1], label: ST[r.st][0] }) },
-      { key: 'hr', label: 'Хешрейт, TH/s', align: 'end', sortable: true }, { key: 'temp', label: 'Температура, °C', align: 'end', sortable: true }, { key: 'upd', label: 'Обновлено' }] }));
+    h('div', { className: 'q6-row' }, h(DS.Search, { label: 'Поиск по имени', placeholder: 'Имя воркера', value: text, onChange: changeFilter })),
+    h('div', { ref: scope },
+      sel.size > 0 && h(DS.BulkActionBar, {
+        count: sel.size, total: rows.length, label: bulkLabel, tabIndex: -1, onClear: clearSelection,
+        actions: allPage && sel.size < rows.length ? [{ label: `Выбрать все ${rows.length} по фильтру`, onClick: selectFiltered }] : [],
+      }),
+      h(DS.Table, { label: 'Воркеры', rows, pageSize, page, onPageChange: setPage, minWidth: 960, sort, onSort: changeSort, columns: [
+        { key: 'sel', label: '', width: 160, th: { selectAll: pageRows.length > 0, selectStatus: allPage ? 'on' : selectedOnPage ? 'indeterminate' : 'off', onSelectAll: setPageSelection, selectLabel: 'Выбрать строки страницы' },
+          render: (r) => h(DS.Checkbox, { status: r.selected ? 'on' : 'off', showLabel: false, label: `Выбрать ${r.name}`, onChange: () => toggle(r.id) }) },
+        { key: 'name', label: 'Воркер', sortable: true }, { key: 'st', label: 'Статус', sortable: true, render: (r) => h(DS.Status, { tone: ST[r.st][1], label: ST[r.st][0] }) },
+        { key: 'hr', label: 'Хешрейт, TH/s', align: 'end', sortable: true }, { key: 'temp', label: 'Температура, °C', align: 'end', sortable: true }, { key: 'upd', label: 'Обновлено' }] }),
+      h(DS.TableSummaryBar, { label: 'Воркеров по фильтру', total: rows.length, showStatuses: false })));
 }
 
 // ───────────── 3. Вывод средств: Modal + 2FA ─────────────

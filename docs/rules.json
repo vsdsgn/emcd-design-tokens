@@ -1873,9 +1873,8 @@
     "date": "2026-12-08",
     "ref": "docs/OPEN-QUESTIONS.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/xbrowser/worker-selection-scope.mjs",
+   "exceptions": []
   },
   {
    "id": "R-ADP-01",

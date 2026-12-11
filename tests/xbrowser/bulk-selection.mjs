@@ -23,8 +23,10 @@ try {
       const list = page.getByRole('table', { name: 'Воркеры по фильтру' });
       const header = page.getByRole('checkbox', { name:'Выбрать строки страницы' });
       const scope = page.getByRole('toolbar', { name:'Действия с выбранными' });
+      const total = page.getByRole('group', { name:'Воркеров по фильтру' }).locator('.emcd-tsb__value');
       const names = () => list.locator('tbody a').allTextContents();
       assert.deepEqual(await names(), ['worker-1','worker-2','worker-3','worker-4']);
+      assert.equal(await total.textContent(), '6');
       await visible(list.getByText('0.00', { exact:true }));
       await visible(list.locator('tbody tr').filter({hasText:'worker-4'}).getByLabel('Нет данных'));
       await visible(list.getByText('2.00', { exact:true }));
@@ -41,6 +43,7 @@ try {
       await visible(scope.getByText('Выбраны все 6 по фильтру'));
       await page.getByRole('button', {name:'Следующая страница'}).press('Enter');
       assert.deepEqual(await names(), ['worker-5','worker-6']);
+      assert.equal(await total.textContent(), '6');
       assert.equal(await list.locator('tbody input:checked').count(), 2);
       await visible(list.getByText('Только просмотр'));
       await scope.getByRole('button', {name:'Активировать для 5 из 6'}).press('Enter');
@@ -68,6 +71,7 @@ try {
       await page.getByRole('searchbox').fill('Юг');
       assert.equal(await scope.count(), 0);
       assert.deepEqual(await names(), ['worker-7','worker-8']);
+      assert.equal(await total.textContent(), '2');
       await list.getByRole('link', {name:'worker-7'}).press('Enter');
       await visible(page.getByRole('dialog',{name:'worker-7'}).getByText('Юг'));
       assert.equal(await list.locator('tbody input:checked').count(), 0);

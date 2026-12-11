@@ -2852,6 +2852,7 @@
             pageSize: BULK_PAGE_SIZE, page: page, onPageChange: setPage }))
           : h(E.Suggest, { layout: 'strip', tone: 'neutral', role: 'status', title: 'Нет совпадений по фильтру', description: query,
             primaryLabel: 'Очистить фильтр', onPrimary: function () { updateFilter(''); }, close: false }),
+        h(E.TableSummaryBar, { label: 'Воркеров по фильтру', total: rows.length, showStatuses: false }),
         selected.length > 0 && div('demo-bulk__actions',
           h(E.BulkActionBar, { label: scope,
             actions: busy ? [] : [

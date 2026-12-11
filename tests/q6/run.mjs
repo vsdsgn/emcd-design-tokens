@@ -135,7 +135,7 @@ if (on('keyboard')) {
     check('keyboard', 'workers: сортировка по Enter меняет aria-sort', s0 !== s1, `${s0} → ${s1}`);
     await page.focus('tbody input[type=checkbox]'); await page.keyboard.press('Space'); await page.waitForTimeout(50);
     const sel = await page.evaluate(() => ({ checked: document.querySelector('tbody input[type=checkbox]').checked, focus: document.activeElement && document.activeElement.type, all: document.querySelector('thead input[type=checkbox]').indeterminate || document.querySelector('thead input[type=checkbox]').getAttribute('aria-checked') }));
-    check('keyboard', 'workers: Space выбирает строку, фокус остаётся на чекбоксе, «Выбрать все» — частично', sel.checked && sel.focus === 'checkbox' && (sel.all === true || sel.all === 'mixed'), JSON.stringify(sel));
+    check('keyboard', 'workers: Space выбирает строку, фокус остаётся на чекбоксе, «Выбрать строки страницы» отмечено частично', sel.checked && sel.focus === 'checkbox' && (sel.all === true || sel.all === 'mixed'), JSON.stringify(sel));
     await p.close(); }
   { // withdraw: Modal — начальный фокус, удержание, ошибка, шаг 2FA, Escape, возврат
     const p = await open(SC.withdraw.q); const { page } = p;
