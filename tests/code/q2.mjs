@@ -949,6 +949,7 @@ both('ит. 2 · варианты Figma', async (side, mount) => {
   const TYPES = ['bars', 'line', 'area', 'line-bars', 'multi-line', 'dual-area', 'stacked-bars'];
   const two = (a, b) => [{ name: 'A', data: a }, { name: 'B', data: b }];
   const marksN = () => svgY('.emcd-chart-plot__series').length;
+  const xsOf = (d) => [...d.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map((mm) => Number(mm[1]));
   for (const type of TYPES) {
     let retried = 0;
     m = await mount('ChartPlot', { type, state: 'error', series: two([1, 2, 3], [3, 2, 1]), labels: ['a', 'b', 'c'], label: 'x', onRetry: () => { retried++; } });
@@ -979,7 +980,6 @@ both('ит. 2 · варианты Figma', async (side, mount) => {
     const gaps = svgY('.emcd-chart-plot__gap'); const slot = 1000 / 6;
     const inGap = (x) => x > 2 * slot - 0.5 && x < 4 * slot + 0.5;
     const barsIn = svgY('.emcd-chart-plot__bar').filter((b) => inGap(num(b, 'x') + num(b, 'width') / 2)).length;
-    const xsOf = (d) => [...d.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map((mm) => Number(mm[1]));
     const through = svgY('.emcd-chart-plot__line, .emcd-chart-plot__area').some((p) => { const xs = xsOf(p.getAttribute('d')); return xs.some((x) => inGap(x)) || (Math.min(...xs) < 2 * slot && Math.max(...xs) > 4 * slot); });
     check(`${side} ChartPlot ${type} Gaps: полоса на оба слота, линии и столбцы не пересекают пропуск`, gaps.length === 2 && barsIn === 0 && !through && marksN() > 0, `полос ${gaps.length}, столбцов в пропуске ${barsIn}, через пропуск ${through}`);
     if (type !== 'stacked-bars') {
@@ -1002,6 +1002,14 @@ both('ит. 2 · варианты Figma', async (side, mount) => {
   for (const type of TYPES) {
     m = await wrapSp('Sparkline', { type, series: two([4, 6, null, 5, 3], [3, 5, null, 2, 4]), label: 'Хешрейт' });
     check(`${side} Sparkline ${type} Gaps: полоса пропуска одна, данные по обе стороны`, qa('.emcd-sparkline .emcd-chart-plot__gap').length === 1 && marksN() > 0 && !q('.emcd-sparkline .emcd-chart-plot--empty'), `полос ${qa('.emcd-sparkline .emcd-chart-plot__gap').length}`);
+    if (type !== 'bars' && type !== 'stacked-bars') {
+      const fillsAndLines = svgY('.emcd-chart-plot__area, .emcd-chart-plot__line').map(path => xsOf(path.getAttribute('d')));
+      const before = fillsAndLines.filter(xs => Math.max(...xs) <= 400);
+      const after = fillsAndLines.filter(xs => Math.min(...xs) >= 600);
+      check(`${side} Sparkline ${type} Gaps: линии и области заканчиваются на соседних измерениях`,
+        before.length > 0 && after.length > 0 && before.length + after.length === fillsAndLines.length &&
+        before.every(xs => Math.max(...xs) === 300) && after.every(xs => Math.min(...xs) === 700));
+    }
     await m.unmount();
   }
 });

@@ -242,7 +242,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "bf1892d11e78",
+   "version": "9b287e33632a",
    "file": "chart-plot.json",
    "md": "docs/components/chart-plot.md"
   },
@@ -968,7 +968,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "b950d844334c",
+   "version": "0e400edd92d2",
    "file": "sparkline.json",
    "md": "docs/components/sparkline.md"
   },
