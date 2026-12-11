@@ -173,6 +173,7 @@ Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, 
 | Фильтры в строке на Web (T19, F3-13, 11.12) | patterns §3.5f |
 | Счётчик на Floating button (T19, F3-13, 11.12) | patterns §3.5g |
 | Длинные имена площадок и RTL (T23, F3-24, 11.12) | patterns §3.5h |
+| Вложенные действия в списке на Compact (E-527, §Q2.6) | patterns §3.5i |
 | История операций | patterns §3.6 |
 | История → Выплаты | patterns §3.6a |
 | История App и карточки Compact (T12, 11.12) | patterns §3.6b |

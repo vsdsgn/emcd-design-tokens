@@ -187,6 +187,21 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-mw-list { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--space-16)); }
 .demo-history-period, .demo-history-period__rows { display: flex; flex-direction: column; gap: var(--space-16); min-inline-size: 0; }
 .demo-history-period__panel { inline-size: 100%; padding: 0; background: none; box-shadow: none; }
+.demo-worker-actions__list { padding: 0; margin: 0; list-style: none; }
+.demo-worker-actions__count { min-block-size: var(--type-body-sm-line-height); margin-block: 0 var(--space-8); }
+.demo-worker-actions__row { position: relative; }
+.demo-worker-actions__row--selected { background: var(--accent-subtle); }
+.demo-worker-actions__details {
+  color: inherit; font: inherit; padding: 0; border: 0; background: none; text-align: start; cursor: pointer;
+}
+.demo-worker-actions__details::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-control); }
+.demo-worker-actions__details:focus-visible { outline: none; }
+.demo-worker-actions__details:focus-visible::after { outline: 2px solid var(--border-focus-ring, var(--border-focus)); outline-offset: -2px; }
+.demo-worker-actions__row .emcd-list-item__content, .demo-worker-actions__row .emcd-list-item__label { position: static; }
+.demo-worker-actions__row :is(.emcd-list-item__leading, .emcd-list-item__trailing) { z-index: 1; }
+.demo-worker-actions__row :is(.demo-worker-actions__check, .demo-worker-actions__more) {
+  min-inline-size: var(--touch-min, 44px); min-block-size: var(--touch-min, 44px); justify-content: center; align-items: center;
+}
 
 /* ───────── Калькулятор (patterns 3.10a) ───────── */
 .demo-unit { color: var(--text-tertiary); font: 400 var(--type-body-md-size)/var(--type-body-md-line-height) var(--font-sans); }

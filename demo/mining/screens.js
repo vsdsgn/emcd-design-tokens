@@ -497,6 +497,41 @@
       ] }, 'Название и выбранные воркеры будут сброшены.'));
   }
 
+  function MwWorkerActions() {
+    var [selected, setSelected] = React.useState([]);
+    var [overlay, setOverlay] = React.useState(null);
+    var sample = WORKERS.slice(0, 3);
+    function show(kind, worker) { setOverlay({ kind: kind, worker: worker }); }
+    function close() { setOverlay(null); }
+
+    return h(MwShell, { tab: 'Воркеры' },
+      h('main', { className: 'demo-worker-actions' },
+        h(E.PageHeader, { title: 'Воркеры', size: 'compact' }),
+        h('p', { role: 'status', className: 'demo-caption demo-worker-actions__count' }, selected.length ? 'Выбрано: ' + selected.length : ''),
+        h('ul', { className: 'emcd-list demo-worker-actions__list', 'aria-label': 'Воркеры' }, sample.map(function (worker) {
+          var checked = selected.includes(worker.id);
+          return h(E.ListItem, { key: worker.id, as: 'li', size: 'm', divider: true,
+            className: 'demo-worker-actions__row' + (checked ? ' demo-worker-actions__row--selected' : ''),
+            leading: h(E.Checkbox, { label: 'Выбрать ' + worker.name, showLabel: false, status: checked ? 'on' : 'off',
+              className: 'demo-worker-actions__check', onChange: function (value) {
+                setSelected(function (previous) {
+                  return value ? previous.concat(worker.id) : previous.filter(function (id) { return id !== worker.id; });
+                });
+              } }),
+            label: h('button', { type: 'button', className: 'demo-worker-actions__details', 'aria-label': 'Открыть детали ' + worker.name,
+              'aria-haspopup': 'dialog', onClick: function () { show('details', worker); } }, worker.name),
+            description: worker.cur + ' TH/s',
+            trailing: h(E.IconButton, { type: 'link', size: 'm', icon: h(E.Icon, { name: 'more-horizontal' }), label: 'Действия ' + worker.name,
+              'aria-haspopup': 'dialog', className: 'demo-worker-actions__more', onClick: function () { show('actions', worker); } }) });
+        }))),
+      h(E.Sheet, { open: !!overlay, title: overlay?.kind === 'details' ? 'Детали воркера' : 'Действия воркера', onClose: close },
+        overlay?.kind === 'details' && h('dl', { className: 'emcd-kv-list' },
+          h(E.KeyValueRow, { label: 'Имя', value: overlay.worker.name }),
+          h(E.KeyValueRow, { label: 'Текущий хешрейт', value: overlay.worker.cur + ' TH/s' })),
+        overlay?.kind === 'actions' && h(E.Address, { key: overlay.worker.id, format: 'full', address: overlay.worker.name, label: 'Имя воркера',
+          showQR: false, copyLabel: 'Копировать имя', copiedText: 'Имя скопировано' })));
+  }
+
   function MwWorkers() {
     var summary = useWorkerSummary();
     var creation = useGroupCreation(false);
@@ -3041,6 +3076,7 @@
     entry = h(WithdrawReviewDemo, { compact: true, editable: true });
   }
   if (params.get('period') === 'pilot' && screen === 'mw-history') entry = h(MwHistoryPeriod);
+  if (params.get('actions') === 'pilot' && screen === 'mw-workers') entry = h(MwWorkerActions);
   var withdrawalResult = params.get('result');
   if (params.get('withdraw') === 'result' && (withdrawalResult === 'pending' || withdrawalResult === 'error') &&
     (screen === 'web-dashboard' || screen === 'mw-dashboard') && !useDeposit && !useToastPlacement) {

@@ -128,6 +128,8 @@ npm run demo:mining -- mw-workers web-history   # выборочно
 
 [Web RTL](web-workers.html?filters=1&values=long&dir=rtl&site=retired&data=known) и [Compact RTL](mw-workers.html?filters=1&values=long&dir=rtl&site=retired&data=known) используют длинные арабско-латинские имена. На Web полное выбранное имя доступно по фокусу или наведению. В мобильном Sheet длинные варианты переносятся, а полное имя доступно в деталях воркера. «Снять фильтр» сохраняет «Только с данными».
 
+В [списке с вложенными действиями](mw-workers.html?actions=pilot) чекбокс меняет выбор, строка открывает детали, а «⋯» открывает панель с копированием имени. Закрытие панели сохраняет выбор и возвращает фокус к исходной кнопке. Браузерная проверка — `node tests/xbrowser/compact-worker-actions.mjs`.
+
 ## Web-страница деталей воркера (T11, patterns §4.3)
 
 [Детали worker-1](web-workers.html?filters=1&site=north&data=known&q=worker-1&order=descending&worker=worker-1) показывают Breadcrumbs, сводку и вкладки «Обзор» и «Реджекты». Вкладка сохраняется при перезагрузке. Ссылка «Воркеры» возвращает к списку с той же площадкой, фильтром данных, поиском и сортировкой. Браузерная проверка — `node tests/xbrowser/worker-details-t11.mjs`.
