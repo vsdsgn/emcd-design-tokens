@@ -283,3 +283,21 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-app--long .demo-app__sheet { flex: none; overflow: visible; margin-bottom: 0; padding-bottom: calc(91px + 40px + var(--space-32) + var(--space-16)); }
 .demo-app--long .demo-app__tabbar { position: absolute; left: 0; right: 0; bottom: 0; }
 .demo-app-sections { display: flex; flex-direction: column; gap: var(--card-gap); padding-top: var(--space-16); }
+
+/* T20 · KYC */
+.demo-kyc { max-inline-size: 50rem; margin-inline: auto; }
+.demo-kyc--compact { display: flex; flex-direction: column; min-block-size: 100dvh; }
+.demo-kyc__body, .demo-kyc__fields, .demo-kyc__review { display: flex; flex-direction: column; gap: var(--space-16); }
+.demo-kyc__body { padding: var(--layout-margin); }
+.demo-kyc__body p, .demo-kyc__body h1, .demo-kyc__body h2 { margin: 0; }
+.demo-kyc__fields { inline-size: 100%; max-inline-size: var(--size-field-max); }
+.demo-kyc__form { display: flex; flex: 1; flex-direction: column; }
+.demo-kyc__review { gap: var(--space-4); align-items: flex-start; overflow-wrap: anywhere; }
+.demo-kyc__actions { display: flex; gap: var(--space-12); flex-wrap: wrap; }
+.demo-kyc__actionbar { position: sticky; inset-block-end: 0; margin-block-start: auto; z-index: var(--layer-sticky); }
+.demo-kyc__steps { display: flex; gap: var(--space-16); flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+.demo-kyc__steps li { display: flex; gap: var(--space-8); align-items: center; }
+.demo-kyc__steps li[aria-current="step"] { font-weight: 600; }
+.demo-kyc__progress { display: flex; gap: var(--space-4); block-size: var(--size-track-sm); }
+.demo-kyc__progress span { flex: 1; border-radius: var(--radius-chip); background: var(--control-track); }
+.demo-kyc__progress .demo-kyc__segment--filled { background: var(--control-checked); }

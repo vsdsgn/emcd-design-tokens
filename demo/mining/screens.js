@@ -1722,6 +1722,189 @@
           h(E.KeyValueRow, { label: 'Доступ', value: details.writable ? 'Изменение доступно' : 'Только просмотр' }))));
   }
 
+  // T20 uses sample choices so the draft can be restored without storing personal data or files.
+  var KYC_FIELDS = [
+    { step: 'Личные данные', label: 'Имя', options: [{ value: 'alex', label: 'Алексей Иванов' }, { value: 'anna', label: 'Анна Петрова' }] },
+    { step: 'Адрес', label: 'Адрес проживания', options: [
+      { value: 'house-12', label: 'Новосибирск, ул. Лесная, 12' }, { value: 'house-18', label: 'Новосибирск, ул. Лесная, 18' }
+    ] },
+    { step: 'Документы', label: 'Документ', options: [{ value: 'sample-doc', label: 'document.pdf' }] }
+  ];
+  var KYC_STEPS = KYC_FIELDS.map(function (field) { return field.step; }).concat('Проверка');
+  var KYC_OUTCOMES = {
+    pending: { label: 'На проверке', tone: 'info', description: 'Проверим документы до 16 декабря.' },
+    clarify: { label: 'Нужны уточнения', tone: 'warning', description: 'Уточни адрес проживания, чтобы мы продолжили проверку.', action: 'Уточнить данные' },
+    rejected: { label: 'Отклонено', tone: 'danger', description: 'Документ просрочен. Подай заявку с действующим документом.', action: 'Подать заново' },
+    passed: { label: 'Пройдено', tone: 'success' }
+  };
+  var KYC_CORRECTION = 'В отправленном адресе нет номера дома. Выбери адрес с номером дома.';
+  var KYC_CORRECTION_OPTIONS = [{ value: 'no-house', label: 'Новосибирск, ул. Лесная' }].concat(KYC_FIELDS[1].options);
+
+  function emptyKycDraft(result) {
+    return { step: 0, choices: KYC_FIELDS.map(function () { return ''; }), result: result };
+  }
+
+  function restoreKycDraft(key, scenario) {
+    try {
+      var draft = JSON.parse(sessionStorage.getItem(key));
+      if (draft && Number.isInteger(draft.step) && draft.step >= 0 && draft.step < KYC_STEPS.length &&
+          Array.isArray(draft.choices) && draft.choices.length === KYC_FIELDS.length &&
+          draft.choices.every(function (value, index) {
+            return value === '' || KYC_FIELDS[index].options.some(function (option) { return option.value === value; });
+          }) &&
+          draft.choices.slice(0, draft.step).every(Boolean) &&
+          (draft.result === '' || Object.hasOwn(KYC_OUTCOMES, draft.result))) return draft;
+    } catch {}
+    return emptyKycDraft(scenario);
+  }
+
+  function KycProgress({ step, compact }) {
+    if (compact) return h(F, null,
+      h('div', { className: 'demo-kyc__progress', 'aria-hidden': true },
+        KYC_STEPS.map(function (label, i) {
+          return h('span', { key: label, className: i <= step ? 'demo-kyc__segment--filled' : undefined });
+        })),
+      h('p', { className: 'demo-caption' }, 'Шаг ' + (step + 1) + ' из 4 · ' + KYC_STEPS[step]));
+    return h('ol', { className: 'demo-kyc__steps', 'aria-label': 'Шаги верификации' },
+      KYC_STEPS.map(function (label, i) {
+        return h('li', { key: label, 'aria-current': step === i ? 'step' : undefined },
+          i < step ? h(E.Badge, { size: 's', tone: 'success', style: 'solid',
+            label: h(E.Icon, { name: 'check', size: 'xs' }), 'aria-hidden': true })
+            : h(E.Badge, { size: 's', tone: step === i ? 'accent' : 'neutral', content: 'number', value: String(i + 1), 'aria-hidden': true }),
+          label, i < step && h('span', { className: 'emcd-sr' }, ', пройден'));
+      }));
+  }
+
+  function KycDemo({ compact, scenario }) {
+    var storageKey = 'emcd.demo.kyc.v1.' + (scenario || 'draft');
+    var [draft, setDraft] = React.useState(function () { return restoreKycDraft(storageKey, scenario); });
+    var [view, setView] = React.useState('profile');
+    var [editingReview, setEditingReview] = React.useState(false);
+    var [address, setAddress] = React.useState('no-house');
+    var [notice, setNotice] = React.useState('');
+    var heading = React.useRef(null);
+    var navigation = React.useRef(0);
+    var step = draft.step;
+    var review = step === KYC_FIELDS.length;
+    var profile = view === 'profile';
+    var correcting = view === 'clarify';
+    var field = KYC_FIELDS[step];
+    var outcome = KYC_OUTCOMES[draft.result];
+    var title = profile ? 'Профиль' : correcting ? 'Уточни данные' : review ? 'Проверь данные' : field.step;
+
+    function save(next) {
+      setDraft(next);
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(next));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function navigate(next) {
+      navigation.current++;
+      setView(next);
+    }
+
+    function start() {
+      if (draft.result === 'clarify') {
+        setAddress('no-house');
+        navigate('clarify');
+      } else {
+        if (draft.result === 'rejected') save(emptyKycDraft(''));
+        setEditingReview(false);
+        navigate('wizard');
+      }
+    }
+
+    function changeStep(next) {
+      save({ ...draft, step: next });
+      navigate('wizard');
+    }
+
+    function back() {
+      if (editingReview && !correcting) {
+        setEditingReview(false);
+        changeStep(KYC_FIELDS.length);
+      } else if (correcting || step === 0) {
+        if (!correcting) save(draft);
+        navigate('profile');
+      } else {
+        changeStep(step - 1);
+      }
+    }
+
+    function submit(e) {
+      e.preventDefault();
+      if (correcting) {
+        if (address === 'no-house') return;
+      } else {
+        if (!review && !draft.choices[step]) return;
+        if (!review || editingReview) {
+          changeStep(editingReview ? KYC_FIELDS.length : step + 1);
+          setEditingReview(false);
+          return;
+        }
+        if (!draft.choices.every(Boolean)) return;
+      }
+      save(emptyKycDraft('pending'));
+      setNotice(correcting ? 'Уточнение отправлено. Документы на проверке.' : 'Данные отправлены. Документы на проверке.');
+      navigate('profile');
+    }
+
+    React.useLayoutEffect(function () {
+      if (navigation.current) heading.current?.focus();
+    }, [view, step]);
+
+    var savedStep = 'Продолжить верификацию · шаг ' + (step + 1) + ' из 4';
+    var primary = { label: correcting ? 'Отправить уточнение' : review ? 'Отправить на проверку' : 'Продолжить',
+      htmlType: 'submit', disabled: correcting ? address === 'no-house' : review ? !draft.choices.every(Boolean) : !draft.choices[step] };
+    var saveExit = { type: 'tertiary', label: 'Сохранить и выйти', onClick: function () {
+      var stored = save(draft);
+      setNotice(stored ? 'Черновик сохранён.' : 'Черновик доступен до перезагрузки страницы.');
+      navigate('profile');
+    } };
+
+    var head = h('h1', { ref: heading, tabIndex: -1, className: 'emcd-page-header__title' }, title);
+    var labelPosition = compact ? 'above' : 'on-border';
+    var panel = profile ? h('div', { className: 'demo-kyc__body' }, head,
+      !outcome && h(E.Suggest, { layout: compact ? 'card' : 'strip', title: 'Верификация личности',
+        description: 'Демонстрационный сценарий с вымышленными данными.', close: false, showLeading: false,
+        primaryLabel: draft.choices.some(Boolean) ? savedStep : 'Пройти верификацию', onPrimary: start }),
+      outcome?.description && h(E.Suggest, { layout: compact ? 'card' : 'strip', title: outcome.label,
+        tone: outcome.tone === 'info' ? 'neutral' : outcome.tone, description: outcome.description, close: false, showLeading: false,
+        primaryAction: !!outcome.action, primaryLabel: outcome.action, onPrimary: start }),
+      h(E.ProfileBlock, { login: 'DemoMining', initials: 'DM', layout: compact ? 'stack' : 'row',
+        verification: outcome || { tone: 'neutral', label: 'Не верифицирован' }, showInfo: false,
+        showAddress: false, showCurrency: false, showUuid: false })) :
+      h('form', { className: 'demo-kyc__form', onSubmit: submit },
+        h('div', { className: 'demo-kyc__body' },
+          !correcting && h(KycProgress, { step: step, compact: compact }), head,
+          h('div', { className: 'demo-kyc__fields' },
+            correcting ? h(E.Select, { label: KYC_FIELDS[1].label, labelPosition: labelPosition, hint: KYC_CORRECTION, value: address, onChange: setAddress, options: KYC_CORRECTION_OPTIONS }) :
+            review ? KYC_FIELDS.map(function (group, i) {
+              return h('section', { key: group.step, className: 'demo-kyc__review' },
+                h('h2', { className: 'demo-caption demo-caption--md' }, group.label),
+                h('p', null, group.options.find(function (option) { return option.value === draft.choices[i]; })?.label),
+                h(E.Button, { type: 'link', size: 's', label: 'Изменить', 'aria-label': 'Изменить: ' + group.label,
+                  onClick: function () { setEditingReview(true); changeStep(i); } }));
+            }) : h(E.Select, { key: step, label: field.label, labelPosition: labelPosition, value: draft.choices[step], options: field.options,
+              onChange: function (value) {
+                setDraft({ ...draft, choices: draft.choices.map(function (old, i) { return step === i ? value : old; }) });
+              } }),
+            compact && !correcting && h(E.Button, saveExit),
+            !compact && h('div', { className: 'demo-kyc__actions' },
+              (correcting || step > 0 || editingReview) && h(E.Button, { type: 'secondary', label: correcting ? 'Вернуться в профиль' : 'Назад', onClick: back }),
+              !correcting && h(E.Button, saveExit), h(E.Button, primary)))),
+        compact && h(E.ActionBar, { actions: [primary], className: 'demo-kyc__actionbar' }));
+
+    return h('main', { className: 'demo-kyc' + (compact ? ' demo-kyc--compact' : '') },
+      compact && !profile && h(E.TopBar, { level: 'inner', title: 'Верификация', onBack: back }),
+      panel,
+      h('span', { role: 'status', className: 'emcd-sr' }, notice));
+  }
+
   var params = new URLSearchParams(location.search);
   var settingsGuard = params.get('guard') === '1';
   var useSettingsGuard = settingsGuard && (screen === 'web-settings' || screen === 'mw-settings-notify');
@@ -1729,6 +1912,11 @@
   var useDeposit = params.get('deposit') === '1' && (screen === 'web-dashboard' || screen === 'mw-dashboard');
   var entry = h(SCREENS[screen] || WebDashboard);
   if (useSettingsGuard) entry = h(UnsavedSettings, { compact: screen === 'mw-settings-notify' });
+  if (params.get('kyc') === '1' && (screen === 'web-settings' || screen === 'mw-settings-notify')) {
+    var reviewScenario = params.get('review');
+    entry = h(KycDemo, { compact: screen === 'mw-settings-notify',
+      scenario: Object.hasOwn(KYC_OUTCOMES, reviewScenario) ? reviewScenario : '' });
+  }
   if (useToastPlacement) entry = h(ToastPlacementDemo, { app: screen === 'app-dashboard' });
   if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });
   if (params.get('bulk') === '1' && screen === 'web-workers') entry = h(BulkWorkersDemo);
