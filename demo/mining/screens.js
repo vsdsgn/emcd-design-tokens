@@ -907,13 +907,104 @@
             { key: 'st', label: 'Статус', render: function (o) { return h(E.Status, { size: 'm', tone: o.r[3], label: o.r[4] }); } },
             { key: 'h', label: 'Хешрейт', align: 'end', render: dv(5, 'TH/s') }, { key: 'p', label: 'Мощность', align: 'end', render: dv(6, 'kW') }, { key: 't', label: 'Градус', align: 'end', render: dv(7, '°C') }, { key: 'pg', label: 'Пинг', align: 'end', render: dv(8, 'мс') }], rows: DEV }))));
   }
+  var LOOKUP_USERS = [
+    { id: 'U-1042', name: 'Alex Kim', email: 'alex.kim@example.test' },
+    { id: 'U-1068', name: 'Alex Rivera', email: 'alex.rivera@example.test' },
+    { id: 'U-1173', name: 'Morgan Lee', email: 'morgan.lee@example.test' },
+    { id: 'U-1195', name: 'Sam Patel', email: 'sam.patel@example.test' }
+  ];
+
+  function B2bUserLookup({ onOpen }) {
+    var [query, setQuery] = React.useState('');
+    var [open, setOpen] = React.useState(false);
+    var [active, setActive] = React.useState(-1);
+    var menuId = React.useId();
+    var term = query.trim().toLowerCase();
+    var matches = term ? LOOKUP_USERS.filter(function (user) {
+      return [user.name, user.email, user.id].some(function (value) { return value.toLowerCase().includes(term); });
+    }) : [];
+    var expanded = open && matches.length > 0;
+
+    function close() {
+      setOpen(false);
+      setActive(-1);
+    }
+
+    function handleKey(e) {
+      if (e.nativeEvent.isComposing) return;
+      if (e.key === 'Escape' && open && term) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      } else if (matches.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();
+        setOpen(true);
+        var direction = e.key === 'ArrowDown' ? 1 : -1;
+        setActive(function (index) {
+          if (index < 0) return direction > 0 ? 0 : matches.length - 1;
+          return (index + direction + matches.length) % matches.length;
+        });
+      } else if (e.key === 'Enter' && expanded && matches[active]) {
+        e.preventDefault();
+        onOpen(matches[active]);
+      }
+    }
+
+    function highlight(value) {
+      var start = value.toLowerCase().indexOf(term);
+      if (start < 0) return value;
+      var end = start + term.length;
+      return h(F, null, value.slice(0, start), h('span', { className: 'demo-user-lookup__match' }, value.slice(start, end)), value.slice(end));
+    }
+
+    return div('demo-pm__search demo-user-lookup',
+      h(E.Input, {
+        size: 'm', type: 'search', role: 'combobox', autoComplete: 'off',
+        placeholder: 'Search by ID, name or email', 'aria-label': 'Search users', 'aria-autocomplete': 'list',
+        'aria-expanded': expanded, 'aria-controls': expanded ? menuId : undefined,
+        'aria-activedescendant': expanded && active >= 0 ? menuId + '-' + matches[active].id : undefined,
+        leading: h(E.Icon, { name: 'search' }), value: query,
+        onChange: function (e) { setQuery(e.target.value); setActive(-1); setOpen(true); },
+        onFocus: function () { setOpen(true); }, onBlur: close, onKeyDown: handleKey
+      }),
+      expanded && h(E.Menu, { id: menuId, role: 'listbox', label: 'Matching users', className: 'demo-user-lookup__popup' },
+        matches.map(function (user, i) {
+          return h(E.MenuItem, {
+            key: user.id, id: menuId + '-' + user.id, label: highlight(user.name),
+            description: h(F, null, highlight(user.email), ' · ', highlight(user.id)),
+            selected: i === active, 'data-active': i === active ? '' : undefined,
+            onMouseDown: function (e) { e.preventDefault(); }, onMouseEnter: function () { setActive(i); },
+            onClick: function () { onOpen(user); }
+          });
+        })),
+      open && term && !matches.length && h('div', { role: 'status', className: 'emcd-menu emcd-menu__empty demo-user-lookup__popup' }, 'No users found'));
+  }
+
   function B2bUsers() {
     var ST = { Active: 'success', Inactive: 'danger', Blocked: 'neutral' };
     var USERS = [['Active', 1, 4, true, false], ['Inactive', 0, 3, false, false], ['Blocked', 0, 3, false, false], ['Active', 1, 4, true, true], ['Active', 6, 4, true, true], ['Inactive', 0, 4, false, false],
       ['Inactive', 2, 4, false, false], ['Inactive', 0, 2, false, false], ['Inactive', 0, 2, false, false], ['Inactive', 0, 4, false, false]].map(function (r, i) { return { id: i, r: r, selected: r[4] }; });
     var COINS = ['btc', 'eth', 'ltc', 'usdt'];
-    return h(ProductShell, { title: 'Users', language: 'EN', accountLink: 'Profile', items: [{ label: 'Analytics', icon: 'chart-bar', href: '#' }, { label: 'Users', icon: 'users', href: '#', selected: true },
-      { label: 'Reports', icon: 'list', href: '#' }, { label: 'Notifications', icon: 'bell-notifications', href: '#' }, { label: 'Watcher-link', icon: 'link', href: '#' }, { label: 'Settings', icon: 'settings', href: '#' }] },
+    var page = new URL(location.href);
+    var lookup = page.searchParams.get('lookup') === '1';
+    var profile = lookup && LOOKUP_USERS.find(function (user) { return user.id === page.searchParams.get('user'); });
+    var items = [{ label: 'Analytics', icon: 'chart-bar', href: '#' }, { label: 'Users', icon: 'users', href: lookup ? '?lookup=1' : '#', selected: true },
+      { label: 'Reports', icon: 'list', href: '#' }, { label: 'Notifications', icon: 'bell-notifications', href: '#' }, { label: 'Watcher-link', icon: 'link', href: '#' }, { label: 'Settings', icon: 'settings', href: '#' }];
+    if (profile) return h(ProductShell, { title: profile.name, language: 'EN', accountLink: 'Profile', items: items,
+      breadcrumbs: [{ label: 'Users', href: '?lookup=1' }, { label: profile.name }] },
+      h(E.Card, { padding: 'l' }, h('dl', { className: 'emcd-kv-list' },
+        h(E.KeyValueRow, { label: 'User ID', value: profile.id }),
+        h(E.KeyValueRow, { label: 'Email', value: profile.email }))));
+    if (lookup) return h(ProductShell, { title: 'Users', language: 'EN', accountLink: 'Profile', items: items },
+      h(E.Card, { padding: 'l', className: 'demo-pm__table-card' },
+        h(B2bUserLookup, { onOpen: function (user) {
+          page.searchParams.set('user', user.id);
+          location.assign(page);
+        } }),
+        h(E.Table, { label: 'Users', density: 'regular', rows: LOOKUP_USERS, columns: [
+          { key: 'id', label: 'User ID' }, { key: 'name', label: 'Name' }, { key: 'email', label: 'Email' }
+        ] })));
+    return h(ProductShell, { title: 'Users', language: 'EN', accountLink: 'Profile', items: items },
       h(E.Card, { padding: 'l', className: 'demo-pm__table-card' },
         div('demo-pm__filters', h(E.Search, { size: 'm', placeholder: 'Search by ID, name or email', label: 'Search users', className: 'demo-pm__search' }),
           div('demo-pm__tools demo-push', h(E.Button, { type: 'tertiary', size: 'm', label: 'Export to CSV', iconLeft: h(E.Icon, { name: 'file-csv' }) }),

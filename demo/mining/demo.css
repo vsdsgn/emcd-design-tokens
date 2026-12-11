@@ -209,6 +209,9 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-pm__filters { display: flex; align-items: center; gap: var(--space-12); }
 .demo-pm__select { width: 320px; flex: none; }
 .demo-pm__search { width: 320px; flex: none; }
+.demo-user-lookup { position: relative; max-inline-size: 100%; }
+.demo-user-lookup__popup { position: absolute; inset-block-start: calc(100% + var(--space-4)); inset-inline: 0; inline-size: 100%; min-inline-size: 0; max-inline-size: none; z-index: var(--layer-dropdown); }
+.demo-user-lookup__match { font-weight: var(--font-weight-medium); }
 .demo-pm__tools { display: flex; align-items: center; gap: var(--space-12); }
 .demo-pm__val { font: 400 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-primary); }
 .demo-pm__id { display: flex; align-items: center; gap: var(--space-8); }
