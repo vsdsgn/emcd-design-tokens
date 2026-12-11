@@ -550,6 +550,160 @@
         })));
   }
 
+  function InstantNotifySetting() {
+    var [enabled, setEnabled] = React.useState(false);
+    var [pending, setPending] = React.useState(false);
+    var [retryValue, setRetryValue] = React.useState(null);
+    var [notice, setNotice] = React.useState('');
+    var saved = React.useRef(false);
+    var failFirst = React.useRef(true);
+    var request = React.useRef(null);
+    var switchHost = React.useRef(null);
+    var toastHost = React.useRef(null);
+
+    React.useEffect(function () {
+      return function () { clearTimeout(request.current); };
+    }, []);
+
+    function dismissError() {
+      if (toastHost.current?.contains(document.activeElement)) switchHost.current?.querySelector('input')?.focus();
+      setRetryValue(null);
+    }
+
+    function apply(next) {
+      if (request.current !== null) return;
+      dismissError();
+      setNotice('');
+      setEnabled(next);
+      setPending(true);
+      request.current = setTimeout(function () {
+        request.current = null;
+        setPending(false);
+        if (failFirst.current) {
+          failFirst.current = false;
+          setEnabled(saved.current);
+          setRetryValue(next);
+        } else {
+          saved.current = next;
+          setNotice('Настройка сохранена.');
+        }
+      }, 350);
+    }
+
+    return h(F, null,
+      h(E.Card, { padding: 'l', className: 'demo-notify-pilot__card' },
+        h(E.SectionHeader, { title: 'Мгновенная настройка', level: 2 }),
+        h('div', { ref: switchHost }, h(E.Toggle, {
+          label: 'Уведомлять об изменении статуса майнинга', status: enabled, onChange: apply,
+          inputProps: { 'aria-disabled': pending || undefined, 'aria-busy': pending || undefined }
+        })),
+        h('span', { className: 'emcd-sr', role: 'status' }, notice)),
+      h('div', { ref: toastHost }, retryValue !== null && h(E.Toast, {
+        title: 'Не удалось сохранить настройку', description: 'Вернули предыдущее значение.',
+        tone: 'danger', layout: 'card', actions: true, actionLabel: 'Повторить',
+        className: 'demo-notify-pilot__toast', onAction: function () { apply(retryValue); }, onClose: dismissError
+      })));
+  }
+
+  function NotifyThreshold() {
+    var [saved, setSaved] = React.useState('30');
+    var [draft, setDraft] = React.useState(saved);
+    var [notice, setNotice] = React.useState('');
+    var dirty = saved !== draft;
+    var valid = Number.isInteger(Number(draft)) && Number(draft) >= 1 && Number(draft) <= 100;
+
+    function save(e) {
+      e.preventDefault();
+      if (!dirty || !valid) return;
+      setSaved(draft);
+      setNotice('Порог сохранён.');
+    }
+
+    return h(E.Card, { padding: 'l', className: 'demo-notify-pilot__card' },
+      h(E.SectionHeader, { title: 'Снижение хешрейта', level: 2 }),
+      h('form', { className: 'demo-notify-pilot__form', onSubmit: save },
+        h(E.Input, { label: 'Снижение, %', labelPosition: 'above', type: 'number', min: 1, max: 100, step: 1,
+          hint: 'Процент ниже среднего хешрейта за последние 24 ч.', value: draft,
+          onChange: function (e) { setDraft(e.target.value); setNotice(''); } }),
+        div('demo-notify-pilot__actions',
+          h(E.Button, { type: 'tertiary', label: 'Сбросить', disabled: !dirty, onClick: function () {
+            setDraft(saved);
+            setNotice('');
+          } }),
+          h(E.Button, { htmlType: 'submit', label: 'Сохранить', disabled: !dirty || !valid })),
+        h('span', { className: 'emcd-sr', role: 'status' }, notice)));
+  }
+
+  function NotifyChannelMatrix() {
+    var [connected, setConnected] = React.useState(false);
+    var [connecting, setConnecting] = React.useState(false);
+    var [rows, setRows] = React.useState(function () {
+      return NOTIFY.map(function (row) { return { ...row, tg: false }; });
+    });
+    var telegramHeading = React.useRef(null);
+    var needsFocus = React.useRef(false);
+
+    React.useLayoutEffect(function () {
+      if (connected && needsFocus.current) {
+        needsFocus.current = false;
+        telegramHeading.current?.focus();
+      }
+    }, [connected]);
+
+    function cell(row, channel) {
+      var blocked = channel === 'tg' && !connected;
+      return h('td', null, h(E.Checkbox, { showLabel: false, status: row[channel] ? 'on' : 'off', disabled: blocked,
+        inputProps: {
+          'aria-labelledby': 'demo-notify-row-' + row.id + ' demo-notify-col-' + channel,
+          'aria-describedby': blocked ? 'demo-notify-tg-reason' : undefined
+        },
+        onChange: function (checked) {
+          if (blocked) return;
+          setRows(function (previous) {
+            return previous.map(function (item) { return item.id === row.id ? { ...item, [channel]: checked } : item; });
+          });
+        }
+      }));
+    }
+
+    return h(F, null,
+      h(E.Card, { padding: 'l', className: 'demo-notify-pilot__card' },
+        h(E.SectionHeader, { title: 'Каналы уведомлений', level: 2 }),
+        h('table', { className: 'demo-notify-pilot__matrix', 'aria-label': 'Каналы уведомлений' },
+          h('thead', null, h('tr', null,
+            h('th', { scope: 'col' }, 'Событие'),
+            h('th', { scope: 'col', id: 'demo-notify-col-mail' }, 'Эл. почта'),
+            h('th', { scope: 'col' },
+              h('span', { id: 'demo-notify-col-tg', ref: telegramHeading, tabIndex: -1 }, 'Telegram'),
+              !connected && h(F, null,
+                h('p', { className: 'demo-caption', id: 'demo-notify-tg-reason' }, 'Канал не подключён'),
+                h(E.Button, { type: 'tertiary', size: 's', label: 'Подключить', onClick: function () { setConnecting(true); } }))))),
+          h('tbody', null, rows.map(function (row) {
+            return h('tr', { key: row.id },
+              h('th', { scope: 'row', id: 'demo-notify-row-' + row.id }, row.label),
+              cell(row, 'mail'), cell(row, 'tg'));
+          })))),
+      h(E.Modal, { title: 'Подключить Telegram?', width: 'sm', footer: 'horizontal', open: connecting,
+        onClose: function () { setConnecting(false); },
+        actions: [
+          h(E.Button, { key: 'cancel', type: 'secondary', label: 'Отмена', onClick: function () { setConnecting(false); } }),
+          h(E.Button, { key: 'connect', label: 'Подключить в демо', onClick: function () {
+            needsFocus.current = true;
+            setConnecting(false);
+            setConnected(true);
+          } })
+        ]
+      }, 'В пилоте подключение имитируется.'));
+  }
+
+  function NotifySettingsDemo() {
+    return h('main', { className: 'demo-notify-pilot' },
+      h('h1', { className: 'emcd-page-header__title' }, 'Настройки уведомлений'),
+      h(InstantNotifySetting),
+      h(NotifyChannelMatrix),
+      h(NotifyThreshold));
+  }
+
   function UnsavedSettings({ compact }) {
     var [saved, setSaved] = React.useState('Mining North');
     var [draft, setDraft] = React.useState(saved);
@@ -1912,6 +2066,7 @@
   var useDeposit = params.get('deposit') === '1' && (screen === 'web-dashboard' || screen === 'mw-dashboard');
   var entry = h(SCREENS[screen] || WebDashboard);
   if (useSettingsGuard) entry = h(UnsavedSettings, { compact: screen === 'mw-settings-notify' });
+  if (params.get('notify') === 'pilot' && screen === 'web-settings') entry = h(NotifySettingsDemo);
   if (params.get('kyc') === '1' && (screen === 'web-settings' || screen === 'mw-settings-notify')) {
     var reviewScenario = params.get('review');
     entry = h(KycDemo, { compact: screen === 'mw-settings-notify',

@@ -301,3 +301,14 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-kyc__progress { display: flex; gap: var(--space-4); block-size: var(--size-track-sm); }
 .demo-kyc__progress span { flex: 1; border-radius: var(--radius-chip); background: var(--control-track); }
 .demo-kyc__progress .demo-kyc__segment--filled { background: var(--control-checked); }
+
+/* T21 · настройки уведомлений */
+.demo-notify-pilot { display: grid; gap: var(--layout-gutter); max-inline-size: 50rem; margin-inline: auto; padding: var(--layout-margin); }
+.demo-notify-pilot__card, .demo-notify-pilot__form { display: flex; flex-direction: column; gap: var(--space-16); }
+.demo-notify-pilot__form { max-inline-size: var(--size-field-max); }
+.demo-notify-pilot__actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.demo-notify-pilot__matrix { inline-size: 100%; border-collapse: collapse; }
+.demo-notify-pilot__matrix th, .demo-notify-pilot__matrix td { text-align: start; padding: var(--space-12) var(--space-8); border-block-end: var(--border-width-default) solid var(--border-subtle); }
+.demo-notify-pilot__matrix th { vertical-align: top; }
+.demo-notify-pilot__matrix thead p { margin-block: var(--space-4) var(--space-8); }
+.demo-notify-pilot__toast { position: fixed; inset-block-start: var(--space-16); inset-inline-end: var(--space-24); max-inline-size: calc(100vw - 2 * var(--space-24)); z-index: var(--layer-toast); }
