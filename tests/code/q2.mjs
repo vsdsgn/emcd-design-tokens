@@ -1099,6 +1099,30 @@ both('E-575 Sparkline: отсутствие данных не равно нул�
   }
 });
 
+both('R-A11Y-05 Suggest', async (side, mount) => {
+  const trigger = document.createElement('button');
+  document.body.appendChild(trigger);
+  trigger.focus();
+  try {
+    for (const [tone, role, announce] of [
+      ['warning', 'alert'], ['danger', 'alert'], ['neutral', 'status'],
+      ['accent', 'status'], ['success', 'status'], ['warning', null, false],
+    ]) {
+      const m = await mount('Suggest', { tone, announce, title: 'Состояние задания', description: 'Повторите позднее' });
+      try {
+        const text = q('.emcd-suggest__text');
+        check(`${side} Suggest ${tone} announce=${announce ?? true}: роль текста ${role}`,
+          !!text && text.getAttribute('role') === role && text.textContent.includes('Повторите позднее') &&
+          !!q('.emcd-suggest button') && !text.querySelector('button') && document.activeElement === trigger);
+      } finally {
+        await m.unmount();
+      }
+    }
+  } finally {
+    trigger.remove();
+  }
+});
+
 // ── Q6 (08.12): E-631 ошибка поля объявляется (role=alert), подсказка — нет; E-630 / E-632 / E-633 — правила CSS (вёрстка — tests/q6/run.mjs в Chromium)
 both('E-631 поле: ошибка объявляется', async (side, mount) => {
   for (const C of ['Input', 'Textarea', 'Select']) {

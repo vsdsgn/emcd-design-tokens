@@ -13,7 +13,7 @@
 | [Metric](metric.md) | Показатель | 17 | 6 | 3 | 8 · 0 · 1 · 0 | 2 | 0 |
 | [Semantic indicator](semantic-indicator.md) | Смысловой индикатор (статус, тон, важность) | 28 | 7 | 1 | 6 · 1 · 1 · 0 | 2 | 1 |
 | [Data presentation](data-presentation.md) | Представление данных | 35 | 9 | 6 | 11 · 4 · 0 · 0 | 3 | 2 |
-| [Action placement](action-placement.md) | Размещение действий | 29 | 11 | 2 | 10 · 2 · 1 · 0 | 2 | 2 |
+| [Action placement](action-placement.md) | Размещение действий | 29 | 11 | 2 | 10 · 2 · 1 · 0 | 2 | 1 |
 | [Adaptivity](adaptivity.md) | Адаптивность | 49 | 6 | 4 | 8 · 2 · 0 · 0 | 1 | 0 |
 | [State management](state-management.md) | Состояния | 61 | 9 | 0 | 8 · 0 · 1 · 0 | 1 | 0 |
 | [Financial operations](financial-operations.md) | Финансовые операции | 10 | 10 | 3 | 11 · 1 · 1 · 0 | 5 | 0 |

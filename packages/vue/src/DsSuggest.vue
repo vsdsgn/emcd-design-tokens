@@ -19,12 +19,14 @@ const props = defineProps({
   secondaryLabel: { type: String, default: 'Позже' },
   close: { type: Boolean, default: true },
   closeLabel: { type: String, default: 'Скрыть' },
+  announce: { type: Boolean, default: true },
 });
 const emit = defineEmits(['close', 'primary', 'secondary']);
 const shown = ref(true);
 const slots = useSlots();
 const lead = computed(() => props.showLeading ?? (props.layout === 'strip' ? (props.toned || !!slots.leading) : true));
 const act = computed(() => props.actionType ?? (props.toned ? 'tertiary' : 'secondary'));
+const messageRole = computed(() => props.announce ? (props.tone === 'warning' || props.tone === 'danger' ? 'alert' : 'status') : undefined);
 const ICON = {
   neutral: ['M12 11v5M12 8h.01', true], accent: ['M12 11v5M12 8h.01', true], success: ['M8.5 12.5l2.5 2.5 4.5-5', true],
   warning: ['M10.3 4.2L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 10v4M12 17h.01', false], danger: ['M12 8v4.5M12 16h.01', true],
@@ -38,7 +40,7 @@ const ICON = {
       <slot name="leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle v-if="(ICON[tone] || ICON.neutral)[1]" cx="12" cy="12" r="9"/><path :d="(ICON[tone] || ICON.neutral)[0]"/></svg></slot>
     </span>
     <div class="emcd-suggest__content">
-      <div class="emcd-suggest__text">
+      <div class="emcd-suggest__text" :role="messageRole">
         <p v-if="showTitle && title" class="emcd-suggest__title">{{ title }}</p>
         <p v-if="showDescription && description" class="emcd-suggest__desc">{{ description }}</p>
         <slot />

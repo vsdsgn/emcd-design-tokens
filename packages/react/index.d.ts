@@ -556,6 +556,8 @@ export interface SuggestProps {
   close?: boolean;
   onClose?: () => void;
   closeLabel?: string;
+  /** По умолчанию true. Передайте false, если сообщение уже объявляет приложение. */
+  announce?: boolean;
   children?: ReactNode;
 }
 

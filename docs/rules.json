@@ -1731,9 +1731,8 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/action-placement.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/code/dom.mjs",
+   "exceptions": []
   },
   {
    "id": "R-ACT-07",

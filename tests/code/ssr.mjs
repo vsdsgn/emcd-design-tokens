@@ -521,6 +521,7 @@ const VC = {
   DsSidebar: [[{ language: 'RU', collapsible: true, account: { name: 'Alexandrewang' }, items: [{ label: 'Активы', icon: 'wallet' }, { label: 'Майнинг', icon: 'mining-coin', selected: true }, { divider: true }, { label: 'P2P', badge: true, badgeLabel: '0%' }] },
     { cta: () => 'cta', promo: () => 'promo', footer: () => 'низ' }],
     [{ collapsed: true, collapsible: true, account: { name: 'A' }, items: [{ label: 'Активы', icon: 'wallet', counter: 2 }] }], [{ promo: false }, { header: () => 'шапка', nav: () => 'nav' }]],
+  DsChartFillPattern: [[{ id: 'chart-fill-4', series: 4 }], [{ id: 'chart-fill-6', series: 6, transform: 'scale(2)' }]],
   DsChartPlot: ['bars', 'line', 'area', 'line-bars', 'multi-line', 'dual-area', 'stacked-bars'].map((type) => [{ type, label: 'x', labels: ['00:00', '04:00', '08:00'], series: [{ data: [1, 3, 2] }, { data: [0.5, 1, 1.5] }] }])
     .concat(['skeleton', 'empty', 'disabled'].flatMap((state) => [[{ type: 'bars', state, series: [{ data: [1, 2] }] }], [{ type: 'line', state, series: [{ data: [1, 2] }] }]]))
     .concat([[{ type: 'line-bars', state: 'skeleton', label: 'x', labels: ['00:00', '04:00'], series: [{ data: [1, 2] }, { data: [0.5, 1] }] }]])
