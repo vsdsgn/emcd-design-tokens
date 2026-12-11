@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-plot",
  "name": "Chart plot",
- "version": "db3faf7981fa",
+ "version": "bf1892d11e78",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -698,7 +698,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 3495,
+  "descriptionLength": 3625,
   "descriptionHeads": [
    "Status:",
    "Level:",

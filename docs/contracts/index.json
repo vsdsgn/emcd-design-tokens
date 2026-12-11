@@ -242,7 +242,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "db3faf7981fa",
+   "version": "bf1892d11e78",
    "file": "chart-plot.json",
    "md": "docs/components/chart-plot.md"
   },
