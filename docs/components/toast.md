@@ -77,7 +77,7 @@
 - Фокус не забирает.
 
 ## 9. Accessibility
-- `role="status"` (polite); для ошибок — `role="alert"`.
+- Warning и Danger получают `role="alert"` с `aria-live="assertive"`. Остальные тона получают `role="status"` с `aria-live="polite"`. Появление тоста сохраняет текущий фокус.
 - Крестик — кнопка с `aria-label` «Закрыть». Фокус не забирает.
 - Тон дублируется текстом и иконкой. Зоны нажатия и кольцо фокуса — у вложенных Button / Icon button.
 

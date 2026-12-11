@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "toast",
  "name": "Toast",
- "version": "8d048c32dae7",
+ "version": "c8c476fb9728",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -215,7 +215,7 @@
   "motion": []
  },
  "a11y": [
-  "`role=\"status\"` (polite); для ошибок — `role=\"alert\"`.",
+  "Warning и Danger получают `role=\"alert\"` с `aria-live=\"assertive\"`. Остальные тона получают `role=\"status\"` с `aria-live=\"polite\"`. Появление тоста сохраняет текущий фокус.",
   "Крестик — кнопка с `aria-label` «Закрыть». Фокус не забирает.",
   "Тон дублируется текстом и иконкой. Зоны нажатия и кольцо фокуса — у вложенных Button / Icon button."
  ],

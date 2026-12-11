@@ -549,7 +549,7 @@ both('E-554 «Повторить» — только с действием', asyn
 both('E-548 Address: «скопирован» — только после успеха', async (side, mount) => {
   const nav = window.navigator; const had = Object.getOwnPropertyDescriptor(nav, 'clipboard');
   const setClip = (v) => Object.defineProperty(nav, 'clipboard', { value: v, configurable: true });
-  const press = async () => { const b = q('.emcd-address__copy'); if (side === 'React') { await rClick(b); await act(async () => { await Promise.resolve(); await Promise.resolve(); }); } else { click(b); await Promise.resolve(); await Promise.resolve(); await tick(); } };
+  const press = async () => { const b = q('.emcd-address__copy'); b.focus(); if (side === 'React') { await rClick(b); await act(async () => { await Promise.resolve(); await Promise.resolve(); }); } else { click(b); await Promise.resolve(); await Promise.resolve(); await tick(); } };
   const status = () => txt('.emcd-address__status')[0] || '';
   try {
     setClip(undefined);
@@ -557,10 +557,16 @@ both('E-548 Address: «скопирован» — только после усп
     await press(); const s1 = status(); await m.unmount();
     setClip({ writeText: () => Promise.reject(new Error('denied')) });
     m = await mount('Address', { address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'Адрес BTC' });
-    await press(); const s2 = status(); await m.unmount();
+    await press(); const s2 = status();
+    check(`${side} R-A11Y-05 отклонённое копирование: alert, фокус на кнопке копирования`,
+      q('.emcd-address__status')?.getAttribute('role') === 'alert' && document.activeElement === q('.emcd-address__copy'));
+    await m.unmount();
     let wrote = null; setClip({ writeText: (t) => { wrote = t; return Promise.resolve(); } });
     m = await mount('Address', { address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'Адрес BTC' });
-    await press(); const s3 = status(); await m.unmount();
+    await press(); const s3 = status();
+    check(`${side} R-A11Y-05 успешное копирование: status, фокус на кнопке копирования`,
+      q('.emcd-address__status')?.getAttribute('role') === 'status' && document.activeElement === q('.emcd-address__copy'));
+    await m.unmount();
     check(`${side} E-548 нет буфера обмена → «Не удалось скопировать», не «Адрес скопирован»`, s1 === 'Не удалось скопировать', `«${s1}»`);
     check(`${side} E-548 запись в буфер отклонена → «Не удалось скопировать»`, s2 === 'Не удалось скопировать', `«${s2}»`);
     check(`${side} E-548 запись прошла → «Адрес скопирован», в буфере полный адрес`, s3 === 'Адрес скопирован' && wrote === 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', `«${s3}»`);
@@ -1114,6 +1120,42 @@ both('R-A11Y-05 Suggest', async (side, mount) => {
         check(`${side} Suggest ${tone} announce=${announce ?? true}: роль текста ${role}`,
           !!text && text.getAttribute('role') === role && text.textContent.includes('Повторите позднее') &&
           !!q('.emcd-suggest button') && !text.querySelector('button') && document.activeElement === trigger);
+      } finally {
+        await m.unmount();
+      }
+    }
+  } finally {
+    trigger.remove();
+  }
+});
+
+both('R-A11Y-05 Toast и Address', async (side, mount) => {
+  const trigger = document.createElement('button');
+  document.body.appendChild(trigger);
+  trigger.focus();
+  try {
+    for (const layout of ['card', 'informer', 'snack']) for (const [tone, urgent] of [
+      ['warning', true], ['danger', true], ['info', false], ['success', false], ['neutral', false],
+    ]) {
+      const m = await mount('Toast', { layout, tone, title: 'Обновление данных', duration: 0 });
+      try {
+        const toast = q('.emcd-toast');
+        check(`${side} R-A11Y-05 Toast ${layout} ${tone}: приоритет объявления и сохранение фокуса`,
+          toast?.getAttribute('role') === (urgent ? 'alert' : 'status') &&
+          toast.getAttribute('aria-live') === (urgent ? 'assertive' : 'polite') && document.activeElement === trigger);
+      } finally {
+        await m.unmount();
+      }
+    }
+    for (const state of ['warning', 'error', 'copied']) {
+      const message = 'Проверьте выбранную сеть';
+      const m = await mount('Address', { state, address: '0x123', message });
+      try {
+        const copied = state === 'copied';
+        const region = q(copied ? '.emcd-address__status' : '.emcd-address__message');
+        check(`${side} R-A11Y-05 Address ${state}: роль сообщения и сохранение фокуса`,
+          region?.getAttribute('role') === (copied ? 'status' : 'alert') &&
+          region.textContent.trim() === (copied ? 'Адрес скопирован' : message) && document.activeElement === trigger);
       } finally {
         await m.unmount();
       }

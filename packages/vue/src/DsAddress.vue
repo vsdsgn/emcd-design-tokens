@@ -62,7 +62,7 @@ const copy = (e) => {
       <DsIconButton type="tertiary" size="s" :label="copyLabel" class="emcd-address__copy" @click="copy"><DsIcon :name="isCopied ? 'check' : 'copy'" /></DsIconButton>
       <DsIconButton v-if="showQR" type="tertiary" size="s" :label="qrLabel" class="emcd-address__qr" @click="emit('qr', $event)"><DsIcon name="qr-scan" /></DsIconButton>
     </div>
-    <p v-if="alert && msg" class="emcd-address__message" :role="alert === 'error' ? 'alert' : 'status'">
+    <p v-if="alert && msg" class="emcd-address__message" role="alert">
       <span class="emcd-address__message-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle v-if="alert === 'error'" cx="12" cy="12" r="9"/><path :d="alert === 'error' ? 'M12 8v4.5M12 16h.01' : 'M10.3 4.2L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 10v4M12 17h.01'"/></svg></span>
       <span class="emcd-address__message-text">{{ msg }}</span>
     </p>

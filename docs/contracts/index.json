@@ -44,7 +44,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "37716e4abb0a",
+   "version": "7deb1f67acd0",
    "file": "address.json",
    "md": "docs/components/address.md"
   },
@@ -1287,7 +1287,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "8d048c32dae7",
+   "version": "c8c476fb9728",
    "file": "toast.json",
    "md": "docs/components/toast.md"
   },

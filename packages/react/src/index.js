@@ -1030,9 +1030,10 @@ export function Toast({ layout = 'card', tone = 'info', title, showTitle = true,
   React.useEffect(() => { left.current = auto; if (visible && auto) start(); return () => clearTimeout(tm.current); }, [visible, auto, start]);
   const hold = auto ? { onMouseEnter: pause, onMouseLeave: start, onFocus: pause, onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) start(); } } : null;
   if (!visible) return null;
+  const urgent = tone === 'warning' || tone === 'danger';
   if (layout === 'snack') { // 22.11: Snack слит в Toast — тёмная плашка App у нижнего края, одна строка, линейная иконка, действие без крестика
     const ico = { info: I.info, neutral: I.info, success: I.checkCircle, warning: I.alertTriangle, danger: I.alertCircle }[tone] || I.info;
-    return h('div', { role: tone === 'danger' ? 'alert' : 'status', 'aria-live': tone === 'danger' ? 'assertive' : 'polite',
+    return h('div', { role: urgent ? 'alert' : 'status', 'aria-live': urgent ? 'assertive' : 'polite',
       className: cx('emcd-toast', 'emcd-toast--snack', tone !== 'info' && 'emcd-toast--' + tone, className), ...hold, ...rest },
     icon && h('span', { className: 'emcd-toast__snack-icon', 'aria-hidden': true }, ico()),
     h('p', { className: 'emcd-toast__title' }, title), children,
@@ -1040,7 +1041,7 @@ export function Toast({ layout = 'card', tone = 'info', title, showTitle = true,
   }
   const card = layout !== 'informer';
   const btns = actions === true ? h(Button, { type: 'secondary', size: 's', label: actionLabel, onClick: onAction }) : actions || null;
-  return h('div', { role: tone === 'danger' ? 'alert' : 'status', 'aria-live': tone === 'danger' ? 'assertive' : 'polite',
+  return h('div', { role: urgent ? 'alert' : 'status', 'aria-live': urgent ? 'assertive' : 'polite',
     className: cx('emcd-toast', !card && 'emcd-toast--informer', tone !== 'info' && 'emcd-toast--' + tone, !card && safeArea && 'emcd-toast--safe-area', className),
     style: timer && auto ? { '--emcd-toast-duration': auto + 'ms' } : undefined, ...hold, ...rest },
   card && icon && tone !== 'neutral' && h('span', { className: 'emcd-toast__icon' },
@@ -3187,7 +3188,7 @@ export function Address({ format = 'short', state, address, label, showQR = true
         : h('span', { className: 'emcd-address__value' }, h('span', { 'aria-hidden': true }, addressShort(full)), h('span', { className: 'emcd-sr-only' }, full)),
       h(IconButton, { type: 'tertiary', size: 's', label: copyLabel, className: 'emcd-address__copy', icon: h(Icon, { name: isCopied ? 'check' : 'copy' }), onClick: copy }),
       showQR && h(IconButton, { type: 'tertiary', size: 's', label: qrLabel, className: 'emcd-address__qr', icon: h(Icon, { name: 'qr-scan' }), onClick: onQR })),
-    alert && msg && h('p', { className: 'emcd-address__message', role: alert === 'error' ? 'alert' : 'status' },
+    alert && msg && h('p', { className: 'emcd-address__message', role: 'alert' },
       h('span', { className: 'emcd-address__message-icon', 'aria-hidden': true }, alert === 'error' ? I.alertCircle() : I.alertTriangle()), h('span', { className: 'emcd-address__message-text' }, msg)));
 }
 

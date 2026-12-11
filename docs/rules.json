@@ -2593,9 +2593,8 @@
     "date": "2026-12-08",
     "ref": "docs/OPEN-QUESTIONS.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/code/q2.mjs",
+   "exceptions": []
   },
   {
    "id": "R-A11Y-06",
