@@ -6,7 +6,7 @@ const engines = { chromium, firefox, webkit };
 if (!engines[engine]) throw new Error(`Unknown browser: ${engine}`);
 console.log('Engine:', engine);
 const server = await serve();
-const browser = await engines[engine].launch();
+const browser = await engines[engine].launch(engine === 'chromium' && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 let failed = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? '✓' : '✗'} ${name} ${detail}`); if (!ok) failed++; };
 try {
@@ -77,6 +77,43 @@ try {
   await page.waitForTimeout(100);
   const ticks=await page.locator('.emcd-chart-plot__x').evaluateAll(es=>es.filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right};}));
   check(`chart ${width}px labels do not overlap`,ticks.length>0&&ticks.every((r,i)=>!i||r.left>=ticks[i-1].right+3),JSON.stringify(ticks));
+ }
+ await page.setViewportSize({ width: 620, height: 480 });
+ for (const dir of ['ltr', 'rtl']) {
+  for (const edge of ['top', 'bottom']) {
+   await page.evaluate(({ dir, edge }) => {
+    document.documentElement.dir = dir;
+    const h = React.createElement;
+    const style = { position: 'fixed', width: 180, left: 220, [edge]: 16 };
+    ReactDOM.flushSync(() => testRoot.render(h('div', { key: dir + edge, style }, h(DS.DateRangeField, { panel: true }))));
+   }, { dir, edge });
+   const field = page.getByRole('textbox', { name: 'Период' });
+   await field.press('Enter');
+   const panel = page.getByRole('dialog');
+   const bounds = await panel.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    const anchor = node.closest('.emcd-date-range').getBoundingClientRect();
+    return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, anchorTop: anchor.top, anchorBottom: anchor.bottom, width: innerWidth, height: innerHeight };
+   });
+   check(`${dir} date popover fits and opens away from ${edge}`,
+    bounds.left >= 7 && bounds.right <= bounds.width - 7 && bounds.top >= 7 && bounds.bottom <= bounds.height - 7 &&
+    (edge === 'top' ? bounds.top > bounds.anchorBottom : bounds.bottom < bounds.anchorTop), JSON.stringify(bounds));
+   if (edge === 'bottom') {
+    await page.setViewportSize({ width: 520, height: 330 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const clipped = await panel.locator('..').evaluate(node => {
+     const rect = node.getBoundingClientRect();
+     return { width: rect.width, right: rect.right, top: rect.top, bottom: rect.bottom, scrolls: node.scrollHeight > node.clientHeight };
+    });
+    check(`${dir} date popover recomputes bounds after resize and scrolls`,
+     clipped.width > 0 && clipped.right <= 513 && clipped.top >= 7 && clipped.bottom <= 323 && clipped.scrolls,
+     JSON.stringify(clipped));
+    await page.setViewportSize({ width: 620, height: 480 });
+   }
+   await page.keyboard.press('Escape');
+   check(`${dir} date popover returns focus after Escape at ${edge}`,
+    await panel.count() === 0 && await field.evaluate(node => document.activeElement === node));
+  }
  }
 } finally {await browser.close();server.close();}
 process.exitCode=failed?1:0;

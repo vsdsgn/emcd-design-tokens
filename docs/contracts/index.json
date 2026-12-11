@@ -341,7 +341,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "e0ba529b80c3",
+   "version": "ed802be97790",
    "file": "date-range-field.json",
    "md": "docs/components/date-range-field.md"
   },

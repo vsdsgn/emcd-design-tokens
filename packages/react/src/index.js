@@ -612,6 +612,54 @@ function overlayExit(el, done) {
   const timer = setTimeout(finish, animated ? ms + 50 : 0);
   return () => { if (over) return; over = true; clearTimeout(timer); el.removeEventListener('animationend', onEnd); };
 }
+
+function trackDatePopover(anchor, popover) {
+  const panel = popover.firstElementChild;
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!panel || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const gap = 'var(--space-8, 8px)';
+  const place = () => {
+    const box = anchor.getBoundingClientRect();
+    const viewportWidth = doc.documentElement.clientWidth;
+    const viewportHeight = doc.documentElement.clientHeight;
+    // Read the resolved inset so spacing tokens expressed in rem are measured in CSS pixels.
+    const style = view.getComputedStyle(popover);
+    const insetSide = popover.style.bottom.startsWith('calc(') ? style.bottom : style.top;
+    const gapSize = Math.max(0, parseFloat(insetSide) - anchor.clientHeight) || 8;
+    const width = Math.min(panel.offsetWidth, Math.max(0, viewportWidth - inset * 2));
+    const rtl = view.getComputedStyle(anchor).direction === 'rtl';
+    const start = rtl ? box.right - width : box.left;
+    const end = rtl ? box.left : box.right - width;
+    const fits = (x) => x >= inset && x + width <= viewportWidth - inset;
+    const left = fits(start) ? start : fits(end) ? end : Math.max(inset, Math.min(start, viewportWidth - inset - width));
+    const below = Math.max(0, viewportHeight - inset - box.bottom - gapSize);
+    const above = Math.max(0, box.top - inset - gapSize);
+    const flip = panel.offsetHeight > below && above > below;
+    const height = flip ? above : below;
+    Object.assign(popover.style, {
+      width: `${width}px`,
+      transform: `translateX(${left - start}px)`,
+      top: flip ? 'auto' : `calc(100% + ${gap})`,
+      bottom: flip ? `calc(100% + ${gap})` : 'auto',
+      maxHeight: `${height}px`,
+      overflow: panel.offsetHeight > height || panel.offsetWidth > width ? 'auto' : '',
+    });
+  };
+  const onScroll = (event) => { if (event.target !== popover) place(); };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(anchor);
+  observer?.observe(panel);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', onScroll, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', onScroll, true);
+  };
+}
 // @overlay-core:end
 function useOverlay(ref, open, opts, trap = true) {
   const o = React.useRef(opts); o.current = opts;
@@ -1796,7 +1844,7 @@ export function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, pre
 /** Date range field — поле периода на базе Input (size: Figma / legacy DateRange.Field — l 56; без size — m, NM-21; подпись на рамке): «ДД.ММ.ГГ → ДД.ММ.ГГ» + иконка календаря. state: default | error | disabled | readonly | loading | skeleton (в disabled, readonly, loading, skeleton панель не открывается — 07.12, E-147); hint — ограничение периода до выбора, error — после.
  *  Две схемы: панель продукта — onOpen(event) по нажатию, Enter, Space или ↓ (from / to — готовые строки дат); встроенная — panel (true или props Date range panel):
  *  поповер с Date range panel, value / defaultValue / onChange({ from, to } ISO) — применённый период, open / defaultOpen / onOpenChange; формат дат — formatDate(iso) или локаль (дд.мм.гг).
- *  Esc и «Применить» закрывают панель и возвращают фокус на поле; клик вне — закрывает без применения. Не помещается в экран — поповер выравнивается по концу поля. */
+ *  Esc и «Применить» закрывают панель и возвращают фокус на поле; клик вне — закрывает без применения. Панель сдвигается у бокового края и открывается вверх при нехватке места под полем. */
 export function DateRangeField({ label = 'Период', from, to, placeholder = 'ДД.ММ.ГГ → ДД.ММ.ГГ', hint, error, state = 'default', labelPosition = 'on-border', onOpen,
   panel = false, value, defaultValue, onChange, open, defaultOpen = false, onOpenChange, formatDate, locale = 'ru', className, ...rest }) {
   const id = useId();
@@ -1822,12 +1870,14 @@ export function DateRangeField({ label = 'Период', from, to, placeholder =
     document.addEventListener('mousedown', out);
     return () => document.removeEventListener('mousedown', out);
   });
-  // открыли — фокус в панель (пресеты или день); выходит за край экрана — по концу поля (в RTL — тоже)
+  // Открыли — фокус в панель (пресеты или день).
   useIsoLayoutEffect(() => {
-    const p = pop.current; if (!shown || !p) return;
-    p.classList.remove('emcd-date-range__popover--end');
-    const pr = p.getBoundingClientRect(); if (pr.right > document.documentElement.clientWidth - 8 || pr.left < 8) p.classList.add('emcd-date-range__popover--end');
-    const el = p.querySelector('[role="listbox"], [role="grid"] [tabindex="0"]'); if (el) el.focus();
+    const p = pop.current;
+    if (!shown || !root.current || !p) return undefined;
+    const stop = trackDatePopover(root.current, p);
+    const el = p.querySelector('[role="listbox"], [role="grid"] [tabindex="0"]');
+    el?.focus({ preventScroll: true });
+    return stop;
   }, [shown]);
   const panelProps = panel === true ? {} : panel || {};
   return h('div', { ref: root, role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, className: cx('emcd-date-range', shown && 'emcd-date-range--open', className) },

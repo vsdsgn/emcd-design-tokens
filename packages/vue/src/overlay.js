@@ -157,6 +157,54 @@ function overlayExit(el, done) {
   const timer = setTimeout(finish, animated ? ms + 50 : 0);
   return () => { if (over) return; over = true; clearTimeout(timer); el.removeEventListener('animationend', onEnd); };
 }
+
+function trackDatePopover(anchor, popover) {
+  const panel = popover.firstElementChild;
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!panel || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const gap = 'var(--space-8, 8px)';
+  const place = () => {
+    const box = anchor.getBoundingClientRect();
+    const viewportWidth = doc.documentElement.clientWidth;
+    const viewportHeight = doc.documentElement.clientHeight;
+    // Read the resolved inset so spacing tokens expressed in rem are measured in CSS pixels.
+    const style = view.getComputedStyle(popover);
+    const insetSide = popover.style.bottom.startsWith('calc(') ? style.bottom : style.top;
+    const gapSize = Math.max(0, parseFloat(insetSide) - anchor.clientHeight) || 8;
+    const width = Math.min(panel.offsetWidth, Math.max(0, viewportWidth - inset * 2));
+    const rtl = view.getComputedStyle(anchor).direction === 'rtl';
+    const start = rtl ? box.right - width : box.left;
+    const end = rtl ? box.left : box.right - width;
+    const fits = (x) => x >= inset && x + width <= viewportWidth - inset;
+    const left = fits(start) ? start : fits(end) ? end : Math.max(inset, Math.min(start, viewportWidth - inset - width));
+    const below = Math.max(0, viewportHeight - inset - box.bottom - gapSize);
+    const above = Math.max(0, box.top - inset - gapSize);
+    const flip = panel.offsetHeight > below && above > below;
+    const height = flip ? above : below;
+    Object.assign(popover.style, {
+      width: `${width}px`,
+      transform: `translateX(${left - start}px)`,
+      top: flip ? 'auto' : `calc(100% + ${gap})`,
+      bottom: flip ? `calc(100% + ${gap})` : 'auto',
+      maxHeight: `${height}px`,
+      overflow: panel.offsetHeight > height || panel.offsetWidth > width ? 'auto' : '',
+    });
+  };
+  const onScroll = (event) => { if (event.target !== popover) place(); };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(anchor);
+  observer?.observe(panel);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', onScroll, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', onScroll, true);
+  };
+}
 // @overlay-core:end
 
-export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState };
+export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover };
