@@ -328,8 +328,9 @@
   }
 
   // ───────── мобильный веб ─────────
-  function MwDashboard() {
+  function MwDashboard({ toastControl }) {
     return h(MwShell, { tab: 'Дашборд' },
+      toastControl,
       coinSelect(['kas', 'eth'], 'KAS + 1', null, 'l', 'm'),
       div('demo-mw-actions',
         h(E.Button, { type: 'tertiary', size: 'l', label: 'Подключить', iconLeft: h(E.Icon, { name: 'plus' }), className: 'demo-grow' }),
@@ -741,8 +742,9 @@
     return h(E.ListItem, { size: 'm', inset: false, divider: !!divider, label: label, description: desc, showDescription: !!desc,
       trailing: h(E.Amount, { size: 'm', align: 'end', value: value, ticker: 'BTC', fiat: fiat }) });
   };
-  function AppDashboard() {
+  function AppDashboard({ toastControl }) {
     return h(AppShell, { long: true, addIcon: 'settings', addLabel: 'Настройки', over: h(E.FloatingButton, { layout: 'extended', size: 'm', type: 'primary', label: 'Калькулятор', icon: 'calculator', className: 'demo-app__fab' }) },
+      toastControl,
       div('demo-app-coin', text('demo-caption demo-caption--md', 'Монета отображения'),
         h(E.SelectCompact, { label: 'Монета отображения', text: 'BTC', leading: h(E.Coin, { coin: 'btc', size: 's' }) })),
       h(E.Card, { level: 2, padding: 's', border: true }, appRow('Будет выплачено', 'при достижении 0.0001 BTC', '0.00005797', '≈ $3 172.51')),
@@ -1190,9 +1192,32 @@
     'app-dashboard': AppDashboard, 'app-workers': AppWorkers, 'app-history': AppHistory, 'app-payouts': AppPayouts,
     'app-calculator': AppCalculator, 'app-settings-withdraw': AppSettingsWithdraw, 'app-settings-notify': AppSettingsNotify, 'app-watcher': AppWatcher, 'app-export': AppExport, 'app-main-dashboard': AppMainDashboard,
     'mon-main': MonMain, 'b2b-users': B2bUsers, 'b2c-statistics': B2cStatistics, 'mon-sites': MonSites, 'mon-device': MonDevice, 'b2b-profile': B2bProfile };
-  var settingsGuard = new URLSearchParams(location.search).get('guard') === '1';
+  function ToastPlacementDemo({ app }) {
+    var [sequence, setSequence] = React.useState(0);
+    var trigger = React.useRef(null);
+    var toast = React.useRef(null);
+    var Dashboard = app ? AppDashboard : MwDashboard;
+    var control = h(E.Button, {
+      ref: trigger, type: 'secondary', label: 'Показать уведомление',
+      onClick: function () { setSequence(function (previous) { return previous + 1; }); }
+    });
+    return h(F, null,
+      h(Dashboard, { toastControl: control }),
+      h('div', { ref: toast }, sequence > 0 && h(E.Toast, {
+        key: sequence, layout: app ? 'informer' : 'card', tone: 'success',
+        title: 'Настройки сохранены', className: 'demo-platform-toast' + (app ? ' demo-platform-toast--app' : ''),
+        onClose: function () {
+          if (toast.current?.contains(document.activeElement)) trigger.current?.focus({ preventScroll: true });
+        }
+      })));
+  }
+
+  var params = new URLSearchParams(location.search);
+  var settingsGuard = params.get('guard') === '1';
   var useSettingsGuard = settingsGuard && (screen === 'web-settings' || screen === 'mw-settings-notify');
+  var useToastPlacement = params.get('toast') === '1' && (screen === 'app-dashboard' || screen === 'mw-dashboard');
   ReactDOM.createRoot(document.getElementById('root')).render(useSettingsGuard
     ? h(UnsavedSettings, { compact: screen === 'mw-settings-notify' })
-    : h(SCREENS[screen] || WebDashboard));
+    : useToastPlacement ? h(ToastPlacementDemo, { app: screen === 'app-dashboard' })
+      : h(SCREENS[screen] || WebDashboard));
 })();

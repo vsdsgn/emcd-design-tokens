@@ -57,6 +57,19 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-row-actions { display: inline-flex; gap: var(--space-4); }
 .demo-workers-bulk { position: sticky; inset-block-end: var(--space-24); align-self: center; z-index: var(--layer-sticky); }
 .demo-workers-notice { position: fixed; inset-block-start: var(--space-24); inset-inline-end: var(--space-24); z-index: var(--layer-toast); }
+.demo-platform-toast {
+  position: fixed;
+  inset-block-start: calc(env(safe-area-inset-top, 0px) + var(--space-8));
+  inset-inline: var(--space-16);
+  inline-size: auto;
+  min-inline-size: 0;
+  z-index: var(--layer-toast);
+}
+.demo-platform-toast--app {
+  inset-block-start: 0;
+  inset-inline: 0;
+  min-block-size: calc(var(--os-safe-area-top) + var(--size-top-bar-height));
+}
 
 .demo-settings-guard { max-inline-size: 50rem; margin-inline: auto; padding: var(--layout-margin); }
 .demo-settings-guard--compact { display: flex; flex-direction: column; padding: 0; min-block-size: 100dvh; }
