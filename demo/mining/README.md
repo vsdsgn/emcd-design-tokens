@@ -77,6 +77,10 @@ npm run demo:mining -- mw-workers web-history   # выборочно
 
 Открой [Web](web-dashboard.html?deposit=1) или [мобильный веб](mw-dashboard.html?deposit=1) и нажми «Пополнить». У USDT есть Ethereum и Tron. У XRP нужно явно выбрать XRP Ledger. После выбора сети можно скопировать адрес или открыть его QR. Тег XRP копируется отдельно. Реквизиты и лимиты тестовые. [Образцы Web и Compact в Figma](https://www.figma.com/design/UDjWvuTrGircdBfkWG5Apq?node-id=3540-28839).
 
+## Сверка внешнего вывода в RTL (T23, patterns §3.7d)
+
+Открой [Web](web-dashboard.html?withdraw=review&dir=rtl) или [мобильный веб](mw-dashboard.html?withdraw=review&dir=rtl) и выбери «Проверить вывод». Web сначала открывает данные вывода кнопкой «Вывести». В подтверждении доступны сеть Bitcoin, полный тестовый адрес из 106 знаков и три точные суммы BTC. Копирование сохраняет регистр и порядок знаков. Поле принимает любые шесть цифр, действие завершается в демо локально.
+
 ## Частичный результат и ожидание воркеров (T17, patterns §6.1)
 
 - Частичный результат — [Web](web-workers.html?state=partial) и [мобильный веб](mw-workers.html?state=partial). В начале активировано три из четырёх воркеров. «Повторить для 1» завершает повтор для выбранного `worker-4`; выбор снимается, фокус переходит к итогу.

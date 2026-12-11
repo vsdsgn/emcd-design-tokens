@@ -86,6 +86,14 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-deposit__content > p, .demo-deposit__qr > p { margin: 0; }
 .demo-deposit__qr { display: grid; justify-items: center; gap: var(--space-16); text-align: center; }
 .demo-deposit__qr svg { inline-size: min(12rem, 100%); block-size: auto; }
+.demo-withdraw__summary { display: flex; flex-direction: column; gap: var(--space-12); min-inline-size: 0; }
+.demo-withdraw__summary p { margin: 0; }
+.demo-withdraw__summary .emcd-address__row { padding-inline: var(--space-12) var(--space-4); }
+.demo-withdraw__summary .emcd-address__value { direction: ltr; unicode-bidi: isolate; text-align: start; text-wrap: balance; }
+.demo-withdraw__summary .emcd-kv__value:has(.emcd-amount) { min-inline-size: max-content; }
+.demo-withdraw__summary .emcd-kv__key-text { white-space: normal; }
+.demo-withdraw.demo-deposit--compact { display: flex; flex-direction: column; }
+.demo-withdraw__actionbar { margin-block-start: auto; }
 .demo-worker-state { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
 .demo-worker-state__list { list-style: none; margin: 0; padding: 0; }
 .demo-worker-state__steps { margin-block: var(--space-12) 0; padding-inline-start: var(--space-24); }

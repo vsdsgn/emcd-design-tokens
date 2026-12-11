@@ -1765,6 +1765,66 @@
       qrPanel);
   }
 
+  var WITHDRAW_ADDRESS = 'DEMObc1qA' + '9z8x7c6v5b4n3m2k1j0hG'.repeat(5).slice(0, 97);
+  var WITHDRAW_RECEIVE = E.amountUnits('1234567.12345678');
+  var WITHDRAW_FEE = E.amountUnits('0.00001234');
+
+  function WithdrawReviewDemo({ compact }) {
+    var [detailsOpen, setDetailsOpen] = React.useState(false);
+    var [reviewOpen, setReviewOpen] = React.useState(false);
+    var [code, setCode] = React.useState('');
+    var [complete, setComplete] = React.useState(false);
+    var formId = React.useId();
+
+    function money(units) {
+      return h(E.Amount, { size: 's', dir: 'ltr', value: E.amountFormat(E.amountFromUnits(units, 8, false)), ticker: 'BTC', showFiat: false });
+    }
+
+    function closeReview() {
+      setCode('');
+      setReviewOpen(false);
+    }
+
+    function confirm(e) {
+      e.preventDefault();
+      if (!/^\d{6}$/.test(code)) return;
+      closeReview();
+      setComplete(true);
+    }
+
+    var summary = div('demo-withdraw__summary',
+      h('dl', { className: 'emcd-kv-list' }, h(E.KeyValueRow, { label: 'Сеть', value: h('bdi', { dir: 'ltr' }, 'Bitcoin') })),
+      h(E.Address, { format: 'full', label: 'Адрес получателя', address: WITHDRAW_ADDRESS, showQR: false }),
+      h('dl', { className: 'emcd-kv-list' },
+        h(E.KeyValueRow, { label: 'Комиссия сети', value: money(WITHDRAW_FEE) }),
+        h(E.KeyValueRow, { label: 'Будет списано', value: money(WITHDRAW_RECEIVE + WITHDRAW_FEE) }),
+        h(E.KeyValueRow, { label: 'Будет зачислено', value: money(WITHDRAW_RECEIVE), emphasis: 'total' })));
+    var reviewAction = { label: 'Проверить вывод', onClick: function () { setComplete(false); setReviewOpen(true); } };
+    var confirmButton = h(E.Button, { label: 'Подтвердить', htmlType: 'submit', form: formId, disabled: code.length !== 6, fullWidth: true });
+    var reviewBody = h('form', { id: formId, className: 'demo-withdraw__summary', onSubmit: confirm },
+      h('section', { 'aria-label': 'Реквизиты вывода', 'data-autofocus': '', tabIndex: -1 }, summary),
+      h(E.Input, { label: 'Код подтверждения', hint: h('bdi', { dir: 'ltr' }, 'Введи любые шесть цифр для проверки демо.'), dir: 'ltr',
+        inputMode: 'numeric', autoComplete: 'off', value: code,
+        onChange: function (e) { setCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6)); } }));
+    var review = compact
+      ? h(E.Sheet, { open: reviewOpen, title: 'Подтверди вывод', onClose: closeReview, footer: confirmButton }, reviewBody)
+      : h(E.Modal, { open: reviewOpen, width: 'sm', title: 'Подтверди вывод', onClose: closeReview, actions: confirmButton }, reviewBody);
+    var notice = complete && h('p', { role: 'status', className: 'demo-caption' }, 'Демо завершено. Средства не отправлялись.');
+
+    return h('main', { className: 'demo-deposit demo-withdraw' + (compact ? ' demo-deposit--compact' : '') },
+      compact
+        ? h(F, null, h(E.TopBar, { level: 'inner', title: 'Вывод на внешний адрес', onBack: function () { location.href = location.pathname; } }),
+          h(E.Card, { padding: 'm', className: 'demo-deposit__card demo-withdraw__summary' },
+            h('p', { className: 'demo-caption' }, 'Демо. Адрес и суммы тестовые.'), summary, notice),
+          h(E.ActionBar, { actions: [reviewAction], className: 'demo-withdraw__actionbar' }))
+        : h(F, null, h(E.PageHeader, { size: 'large', title: 'Кошелёк',
+          actions: h(E.Button, { label: 'Вывести', onClick: function () { setComplete(false); setDetailsOpen(true); } }) }),
+          h(E.Modal, { open: detailsOpen, width: 'md', title: 'Вывод на внешний адрес',
+            onClose: function () { setDetailsOpen(false); }, actions: h(E.Button, reviewAction) },
+          h('p', { className: 'demo-caption' }, 'Демо. Адрес и суммы тестовые.'), summary, notice)),
+      review);
+  }
+
   function PartialWorkersDemo({ compact }) {
     var [failed, setFailed] = React.useState(4);
     var outcome = React.useRef(null);
@@ -2435,6 +2495,11 @@
   }
   if (useToastPlacement) entry = h(ToastPlacementDemo, { app: screen === 'app-dashboard' });
   if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });
+  if (params.get('withdraw') === 'review' && (screen === 'web-dashboard' || screen === 'mw-dashboard') && !useDeposit && !useToastPlacement) {
+    if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
+    document.documentElement.classList.add('emcd-fit');
+    entry = h(WithdrawReviewDemo, { compact: screen === 'mw-dashboard' });
+  }
   if (params.get('bulk') === '1' && screen === 'web-workers') entry = h(BulkWorkersDemo);
   var workerFilters = params.get('filters') === '1';
   if ((workerFilters && screen === 'web-workers') || (screen === 'mw-workers' && (workerFilters || params.get('sort') === '1'))) {
