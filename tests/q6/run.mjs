@@ -311,6 +311,75 @@ if (on('perf')) {
     result.session = { ticks: 300, before: a, after: b };
     check('perf', 'длинная сессия: 300 обновлений 12 графиков — память и DOM не растут (≤ +20 %, узлы ±1 %)', b.mb <= a.mb * 1.2 + 1 && Math.abs(b.nodes - a.nodes) <= a.nodes * 0.01 && b.listeners <= a.listeners, `heap ${a.mb} → ${b.mb} МБ, узлы ${a.nodes} → ${b.nodes}, слушатели ${a.listeners} → ${b.listeners}`);
     await ctx.close(); }
+  { // 10 000 воркеров: пройти все страницы в обе стороны через реальные клавиши.
+    const { ctx, page, errors } = await open('s=workers&n=10000');
+    try {
+      const cdp = await ctx.newCDPSession(page);
+      await cdp.send('Performance.enable');
+      const sample = async () => {
+        await cdp.send('HeapProfiler.collectGarbage');
+        const metrics = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(({ name, value }) => [name, value]));
+        return { heapBytes: metrics.JSHeapUsedSize, nodes: metrics.Nodes, listeners: metrics.JSEventListeners };
+      };
+      const nav = page.getByRole('navigation', { name: 'Страницы таблицы' });
+      const previous = nav.getByRole('button', { name: 'Предыдущая страница' });
+      const next = nav.getByRole('button', { name: 'Следующая страница' });
+      const status = nav.getByRole('status');
+      const selected = page.getByRole('checkbox', { name: 'Выбрать worker-00000' });
+      const rows = page.locator('table tbody tr');
+      const pages = 100;
+      const pageSize = 100;
+      const workerName = (index) => `worker-${String(index).padStart(5, '0')}`;
+      const go = (button) => button.press('Enter', { timeout: 5000 });
+      const mismatches = [];
+      let maxRows = 0;
+      const verify = async (number) => {
+        const workers = await rows.evaluateAll((elements) => elements.map((row) => row.cells[1].textContent));
+        maxRows = Math.max(maxRows, workers.length);
+        const expected = Array.from({ length: pageSize }, (_, index) => workerName((number - 1) * pageSize + index));
+        const label = (await status.textContent()).trim();
+        if (label !== `${number} / ${pages}` || workers.length !== pageSize || workers.some((name, index) => name !== expected[index])) {
+          mismatches.push({ page: number, label, rows: workers.length, first: workers[0], last: workers.at(-1) });
+        }
+      };
+
+      await selected.press('Space');
+      const startsSelected = await selected.isChecked();
+      const startsAtFirst = await previous.isDisabled() && await next.isEnabled();
+      for (let warmup = 0; warmup < 5; warmup++) {
+        await go(next);
+        await go(previous);
+      }
+      const before = await sample();
+      await verify(1);
+      for (let number = 2; number <= pages; number++) {
+        await go(next);
+        await verify(number);
+      }
+      const reachesLast = await next.isDisabled() && await previous.isEnabled();
+      for (let number = pages - 1; number >= 1; number--) {
+        await go(previous);
+        await verify(number);
+      }
+      const returnsToFirst = await previous.isDisabled() && await next.isEnabled();
+      const selectionRetained = startsSelected && await selected.isChecked({ timeout: 2000 }).catch((error) => {
+        if (error.name !== 'TimeoutError') throw error;
+        return false;
+      });
+      const after = await sample();
+      const navigations = 2 * (pages - 1);
+      result.tableSession = { rows: pages * pageSize, navigations, maxRows, mismatches, startsAtFirst, reachesLast, returnsToFirst, selectionRetained, errors, before, after };
+      check('perf', 'длинная сессия таблицы: порядок строк, границы страниц и сохранение выбора',
+        mismatches.length === 0 && maxRows === pageSize && startsAtFirst && reachesLast && returnsToFirst && selectionRetained && errors.length === 0,
+        `${navigations} переходов, до ${maxRows} строк, несовпадений ${mismatches.length}, выбор ${selectionRetained}, ошибок браузера ${errors.length}`);
+      const heapLimit = before.heapBytes * 1.2 + 1048576;
+      check('perf', 'длинная сессия таблицы: память, DOM и слушатели',
+        after.heapBytes <= heapLimit && Math.abs(after.nodes - before.nodes) <= before.nodes * 0.01 && after.listeners <= before.listeners,
+        `heap ${(before.heapBytes / 1048576).toFixed(2)} → ${(after.heapBytes / 1048576).toFixed(2)} МБ, узлы ${before.nodes} → ${after.nodes}, слушатели ${before.listeners} → ${after.listeners}`);
+    } finally {
+      await ctx.close();
+    }
+  }
 }
 
 // ───────────── CSS: размер и неиспользуемая доля ─────────────
