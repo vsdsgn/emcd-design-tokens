@@ -1825,6 +1825,47 @@
       review);
   }
 
+  var POOL_EXAMPLE = [
+    { label: 'Адрес #1', value: 'stratum+tcp://btc-primary.eu-north-2.mining-gateway-operations.example:3333' },
+    { label: 'Адрес #2', value: 'stratum+tcp://btc-backup-a.eu-north-2.mining-gateway-operations.example:443' },
+    { label: 'Адрес #3', value: 'stratum+tcp://btc-backup-b.eu-north-2.mining-gateway-operations.example:8443' },
+    { label: 'Имя воркера', value: 'NorthCampus-MiningAccount.ComputeSector48-HighDensityWorker-0012' }
+  ];
+
+  function PoolConnectionDemo({ compact }) {
+    var [open, setOpen] = React.useState(false);
+
+    function configRow(config) {
+      return h('div', { key: config.label, ref: function (row) {
+        // Address owns copying and its status. Its single-line text is the scroll target.
+        var viewport = row?.querySelector('.emcd-address__value');
+        if (viewport) {
+          viewport.tabIndex = 0;
+          viewport.setAttribute('role', 'region');
+          viewport.setAttribute('aria-label', config.label);
+        }
+      } }, h(E.Address, { format: 'full', label: config.label, address: config.value, showQR: false,
+        copyLabel: 'Копировать ' + config.label.toLowerCase(), copiedText: 'Скопировано',
+        copyFailedText: 'Скопируй значение вручную' }));
+    }
+
+    var content = div('demo-pool__config',
+      h('p', { className: 'demo-caption' }, h('bdi', { dir: 'ltr' }, 'Демо для ASIC. Адреса и имя воркера тестовые.')),
+      h(E.Suggest, { layout: 'strip', tone: 'accent', title: 'Синхронизация может занять до 20 минут', primaryAction: false, close: false }),
+      h('dl', { className: 'emcd-kv-list' },
+        h(E.KeyValueRow, { label: 'Монета', value: h('bdi', { dir: 'ltr' }, 'BTC') }),
+        h(E.KeyValueRow, { label: 'Регион в демо', value: 'Северная Европа' })),
+      h(E.SectionHeader, { title: 'Настройки майнера', level: 2 }),
+      h('p', { className: 'demo-caption' }, h('bdi', { dir: 'ltr' }, 'Прокрути строку, чтобы сверить её целиком. Имя воркера состоит из логина и имени устройства через точку.')),
+      POOL_EXAMPLE.map(configRow));
+
+    return h('main', { className: 'demo-deposit' + (compact ? ' demo-deposit--compact' : '') },
+      compact ? h(F, null, h(E.TopBar, { level: 'inner', title: 'Подключение к пулу', onBack: function () { location.href = location.pathname; } }),
+        h(E.Card, { padding: 'm', className: 'demo-deposit__card' }, content))
+        : h(F, null, h(E.PageHeader, { size: 'large', title: 'Майнинг', actions: h(E.Button, { label: 'Подключить', onClick: function () { setOpen(true); } }) }),
+          h(E.Modal, { open: open, width: 'md', title: 'Подключение к пулу', footer: 'none', onClose: function () { setOpen(false); } }, content)));
+  }
+
   function PartialWorkersDemo({ compact }) {
     var [failed, setFailed] = React.useState(4);
     var outcome = React.useRef(null);
@@ -2499,6 +2540,11 @@
     if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
     document.documentElement.classList.add('emcd-fit');
     entry = h(WithdrawReviewDemo, { compact: screen === 'mw-dashboard' });
+  }
+  if (params.get('connect') === 'long' && (screen === 'web-dashboard' || screen === 'mw-dashboard') && !useDeposit && !useToastPlacement) {
+    if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
+    document.documentElement.classList.add('emcd-fit');
+    entry = h(PoolConnectionDemo, { compact: screen === 'mw-dashboard' });
   }
   if (params.get('bulk') === '1' && screen === 'web-workers') entry = h(BulkWorkersDemo);
   var workerFilters = params.get('filters') === '1';

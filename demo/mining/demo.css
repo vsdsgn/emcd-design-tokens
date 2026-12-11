@@ -94,6 +94,18 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-withdraw__summary .emcd-kv__key-text { white-space: normal; }
 .demo-withdraw.demo-deposit--compact { display: flex; flex-direction: column; }
 .demo-withdraw__actionbar { margin-block-start: auto; }
+.demo-pool__config { display: flex; flex-direction: column; gap: var(--space-12); min-inline-size: 0; }
+.demo-pool__config p { margin: 0; }
+.demo-pool__config .emcd-address { max-inline-size: none; }
+.demo-pool__config .emcd-address__row { padding-inline: var(--space-12) var(--space-4); }
+.demo-pool__config .emcd-address__value {
+  direction: ltr; unicode-bidi: isolate; text-align: start;
+  white-space: nowrap; overflow-x: auto; overflow-wrap: normal; word-break: normal;
+}
+.demo-pool__config .emcd-address__value:focus-visible {
+  outline: var(--border-width-focus-ring) solid var(--border-focus-ring);
+  outline-offset: var(--border-width-default);
+}
 .demo-worker-state { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
 .demo-worker-state__list { list-style: none; margin: 0; padding: 0; }
 .demo-worker-state__steps { margin-block: var(--space-12) 0; padding-inline-start: var(--space-24); }

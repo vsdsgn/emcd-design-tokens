@@ -230,6 +230,7 @@ Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, 
 | Статусы KYC после отправки (T20, F3-19, 11.12) | patterns §7.8a |
 | Доступ закрыт | patterns §7.9 |
 | Подключение к пулу | patterns §7.14 |
+| Длинные реквизиты подключения и RTL (T23, F3-24, 11.12) | patterns §7.14a |
 | Выгрузка истории | patterns §7.15 |
 | Группы воркеров | patterns §7.16 |
 
