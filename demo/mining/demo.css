@@ -120,6 +120,9 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-withdraw__summary .emcd-kv__key-text { white-space: normal; }
 .demo-withdraw.demo-deposit--compact { display: flex; flex-direction: column; }
 .demo-withdraw__actionbar { margin-block-start: auto; }
+.demo-withdraw__result-hero { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-8); text-align: center; }
+.demo-withdraw__result-hero .emcd-page-header__title { white-space: normal; }
+.demo-withdraw__result-icon { color: var(--icon-primary); }
 .demo-pool__config { display: flex; flex-direction: column; gap: var(--space-12); min-inline-size: 0; }
 .demo-pool__config p { margin: 0; }
 .demo-pool__config .emcd-address { max-inline-size: none; }
