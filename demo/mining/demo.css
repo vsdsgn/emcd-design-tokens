@@ -28,6 +28,13 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-web__tabs { flex: 1; box-shadow: none; }
 .demo-web__action { align-self: center; }
 .demo-web__content { display: flex; flex-direction: column; gap: var(--layout-gutter, 24px); padding-top: var(--layout-gutter, 24px); } /* 23.11: шапка → блок и блоки — layout/gutter (patterns 2.2 п. 7–9) */
+.demo-web--reference .demo-web__sidebar { margin-inline-end: 0; }
+.demo-web--reference .demo-web__main { padding-block-start: var(--space-12); padding-inline: var(--layout-margin); }
+.demo-web--reference :is(.demo-web__header, .demo-web__content) { max-inline-size: var(--layout-content-max); margin-inline: auto; }
+.demo-web--reference .demo-web__header { min-block-size: var(--dimension-80); padding-block-start: 0; gap: var(--layout-gutter); }
+.demo-web--reference .demo-web__action { flex: none; }
+.demo-layout-reference { display: grid; gap: var(--layout-gutter); grid-template-columns: minmax(0, 1fr); }
+.demo-layout-reference__cards { display: grid; gap: var(--layout-gutter); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-card-min)), 1fr)); }
 .demo-menu { display: flex; align-items: center; gap: var(--space-16); }
 .demo-menu--split { justify-content: space-between; }
 .demo-coin-select { width: 256px; flex: none; }

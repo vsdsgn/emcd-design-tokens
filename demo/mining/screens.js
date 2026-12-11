@@ -49,9 +49,10 @@
 
   function WebShell(props) {
     var tab = props.tab;
-    return div('demo-web',
+    return div('demo-web' + (props.reference ? ' demo-web--reference' : ''),
       h(E.Sidebar, {
-        className: 'demo-web__sidebar', logo: text('demo-logo', 'EMCD'), language: 'RU', onCollapsedChange: function () {},
+        className: 'demo-web__sidebar', logo: text('demo-logo', 'EMCD'), language: 'RU', collapsed: props.collapsed,
+        onCollapsedChange: props.reference ? undefined : function () {},
         items: [
           { label: 'Активы', icon: 'wallet', href: '#' }, { label: 'Криптокарта', icon: 'card', href: '#' },
           { label: 'Майнинг', icon: 'mining-coin', href: '#', selected: true }, { label: 'Торговля', icon: 'trend-up', href: '#' },
@@ -65,7 +66,8 @@
         div('demo-web__header',
           h(E.Tabs, { size: 'page', label: 'Разделы майнинга', defaultValue: tab, className: 'demo-web__tabs',
             items: ['Дашборд', 'Воркеры', 'История', 'Настройки', 'Калькулятор', 'Watcher-link'].map(function (l) { return { value: l, label: l }; }) }),
-          h(E.Button, { type: 'link', size: 'l', label: 'Подключить', disabled: props.connectDisabled, iconLeft: h(E.Icon, { name: 'plus' }), className: 'demo-web__action' })),
+          h(E.Button, { type: 'link', size: 'l', label: 'Подключить', disabled: props.connectDisabled, onClick: props.onConnect,
+            iconLeft: h(E.Icon, { name: 'plus' }), className: 'demo-web__action' })),
         h('div', { className: 'demo-web__content', 'aria-busy': LOADING || undefined }, props.children)));
   }
 
@@ -93,6 +95,24 @@
     h(E.ChartPlot, { type: 'line-bars', state: LOADING ? 'skeleton' : 'default', labels: HOURS, dates: DATES, times: TIMES, xTicks: compact ? 3 : 6,
       series: [{ name: 'Хешрейт', data: HASH, unit: 'TH/s', format: function (v) { return v.toFixed(2) + ' TH/s'; } }, { name: 'Реджекты', data: REJ, format: function (v) { return v.toFixed(2) + ' %'; } }],
       yLeft: { ticks: [0, 5, 10, 15, 20] }, yRight: { ticks: [0, 0.5, 1, 1.5, 2] }, format: fmt, height: compact ? 160 : 200, label: 'Хешрейт и реджекты за 1 день' }));
+  }
+
+  // Same Expanded boundary as the generated viewport tokens (840 px at 16 px/em).
+  var dashboardExpanded = matchMedia('(min-width: 52.5em)');
+  function subscribeDashboardViewport(onChange) {
+    dashboardExpanded.addEventListener('change', onChange);
+    return function () { dashboardExpanded.removeEventListener('change', onChange); };
+  }
+  function dashboardIsExpanded() { return dashboardExpanded.matches; }
+
+  function ResponsiveDashboardReference() {
+    var expanded = React.useSyncExternalStore(subscribeDashboardViewport, dashboardIsExpanded);
+    return h(WebShell, { tab: 'Дашборд', reference: true, collapsed: !expanded, onConnect: function () { location.search = '?connect=long'; } },
+      h('section', { className: 'demo-layout-reference', 'aria-label': 'Дашборд майнинга' },
+        h('div', { className: 'demo-layout-reference__cards' }, SUMMARY.map(function (metric) {
+          return h(E.StatCard, { key: metric.label, label: metric.label, value: metric.value, unit: 'KAS', info: false, delta: false });
+        })),
+        chartCard(false)));
   }
 
   // ───────── Web ─────────
@@ -2516,6 +2536,7 @@
   var useToastPlacement = params.get('toast') === '1' && (screen === 'app-dashboard' || screen === 'mw-dashboard');
   var useDeposit = params.get('deposit') === '1' && (screen === 'web-dashboard' || screen === 'mw-dashboard');
   var entry = h(SCREENS[screen] || WebDashboard);
+  if (screen === 'web-dashboard' && params.get('layout') === 'reference') entry = h(ResponsiveDashboardReference);
   if (screen === 'mw-monitoring' || (params.get('fleet') === '1' && screen === 'mon-main')) {
     if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
     var fleetState = params.get('state');
