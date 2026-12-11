@@ -184,7 +184,7 @@
       metrics: summary.data || [],
       errorBanner: error && h(E.Suggest, {
         layout: 'strip', tone: 'danger', role: 'alert', close: false,
-        title: 'Не удалось загрузить сводку по воркерам', primaryLabel: 'Повторить', onPrimary: retrySummary
+        title: 'Не удалось загрузить сводку по воркерам', actionType: 'tertiary', primaryLabel: 'Повторить', onPrimary: retrySummary
       }),
       offlineBanner: offline && h(E.Suggest, {
         layout: 'strip', tone: 'danger', role: 'alert', close: false, primaryAction: false,
