@@ -15,6 +15,7 @@
 - Когда нет: одна доля «занято / всего» — Progress; 2–3 статуса крупными числами с переходом — Status summary; динамика — Chart card.
 - Правило выбора варианта:
   - порядок сегментов фиксирован: Danger → Warning → Success → Neutral
+  - сегмент Danger и его маркер в легенде используют диагональную штриховку
   - статус с известным нулём — сегмента в дорожке нет, в легенде «0» (ноль — значение); значение не пришло — «—» (08.12, E-499; E-158 пересмотрена)
   - Show danger / warning / success / neutral = Off — только если статуса нет в продукте: сегмент и пункт легенды скрываются вместе
 
@@ -104,7 +105,7 @@
 ## 12. Figma projection
 - Набор `Status bar`, вариантов 3 из 3; оси: State.
 - Борда: «Status bar — борда · шаблон v3», разделов 9.
-- Описание: 1563 знаков, разделы: Status: Level: Полоса статусов парка: Когда использовать: Когда нет: Правила: A11y: State (08.
+- Описание: 1636 знаков, разделы: Status: Level: Полоса статусов парка: Когда использовать: Когда нет: Правила: A11y: State (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatusBar`), Vue `packages/vue/src/DsStatusBar.vue`, CSS `claude-ds/components/StatusBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.

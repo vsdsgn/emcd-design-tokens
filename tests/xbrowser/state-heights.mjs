@@ -34,7 +34,7 @@ async function measure(page, compact, theme) {
     const { React, ReactDOM, EMCD } = window; const h = React.createElement;
     const items = [];
     const add = (id, width, el) => {
-      const shared = /^(gauge|kv|tip)-/.test(id);
+      const shared = /^(gauge|kv|tip|status)-/.test(id);
       if (shared || /-(stack|hero)-|-long$/.test(id) === compact) {
         items.push(h('div', { key: id, id, style: { width: compact ? Math.min(width, innerWidth - 32) : width } }, el));
       }
@@ -47,6 +47,15 @@ async function measure(page, compact, theme) {
     for (const lay of ['row', 'stack', 'hero']) add(`strip-${lay}-long`, 343, h(EMCD.StatStrip, { layout: lay, state: 'stale', updated: '5 мин назад', stats: stats(LONG).slice(lay === 'row' ? 0 : 1).map((x, i) => (i === 0 ? { ...x, label: LONG } : x)), label: 'Доход' }));
     const seg4 = [{ tone: 'danger', label: 'Сбой', count: 1000, value: '1 000' }, { tone: 'warning', label: 'Риск', count: 3000, value: '3 000' }, { tone: 'success', label: 'Норма', count: 16500, value: '16 500' }, { tone: 'neutral', label: 'Выкл', count: 61, value: '61' }];
     const seg3 = [{ tone: 'success', label: 'Активные', count: 12271, value: '12 271' }, { tone: 'warning', label: 'Нестабильные', count: 571, value: '571' }, { tone: 'danger', label: 'Отключенные', count: 65, value: '65' }];
+    add('status-monochrome', 343, h('div', {
+      style: { '--status-danger-solid': 'var(--text-primary)', '--status-success-solid': 'var(--text-primary)' }
+    },
+    h('div', { style: { display: 'flex', gap: 12, paddingBlock: 12 } },
+      h(EMCD.Status, { tone: 'danger', label: 'Сбой', showLabel: false }),
+      h(EMCD.Status, { tone: 'success', label: 'Норма', showLabel: false })),
+    h(EMCD.StatusBar, { caption: 'Парк', segments: [
+      { tone: 'danger', label: 'Сбой', count: 2 }, { tone: 'success', label: 'Норма', count: 8 },
+    ] })));
     const m3 = [{ label: 'Общая', value: '115', unit: 'kW' }, { label: 'Используемая', value: '69', unit: 'kW' }, { label: 'Остаток', value: '46', unit: 'kW' }];
     for (const [lay, w] of [['row', 540], ['stack', 343]]) for (const type of ['statuses', 'capacity', 'hashrate']) for (const st of type === 'capacity' ? ['default', 'no-data', 'stale', 'overload'] : ['default', 'no-data', 'stale']) {
       add(`fleet-${type}-${lay}-${st}`, w, h(EMCD.FleetSummary, { type, layout: lay, state: st === 'overload' ? 'default' : st, updated: '5 мин назад', title: type === 'hashrate' ? 'Хешрейт' : undefined, metrics: m3,
@@ -82,6 +91,16 @@ async function measure(page, compact, theme) {
       }
       if (el.id === 'gauge-overload') { const t = el.querySelector('.emcd-gauge__total'); const d = document.createElement('span'); d.style.color = 'var(--text-danger)'; el.appendChild(d); o.danger = getComputedStyle(t).color === getComputedStyle(d).color; d.remove(); o.badge = (el.querySelector('.emcd-gauge__center .emcd-badge') || {}).textContent || null;
         const cb = box(el.querySelector('.emcd-gauge__center')); const ab = box(el.querySelector('.emcd-gauge__arc')); o.centerInside = cb.y >= ab.y && cb.b <= ab.b + 0.5; }
+      if (el.id === 'status-monochrome') {
+        const [danger, success] = [...el.querySelectorAll('.emcd-status__dot')].map(n => getComputedStyle(n));
+        const segment = ['danger', 'success'].map(tone => getComputedStyle(el.querySelector('.emcd-status-bar__segment--' + tone)));
+        const swatch = getComputedStyle(el.querySelector('.emcd-legend-swatch--danger .emcd-legend-swatch__dot'));
+        o.sameColor = danger.backgroundColor === success.backgroundColor && segment[0].backgroundColor === segment[1].backgroundColor;
+        o.shapes = danger.clipPath.startsWith('polygon(') && success.clipPath === 'none' && danger.width === success.width;
+        o.hatch = segment[0].backgroundImage.startsWith('repeating-linear-gradient(') &&
+          segment[0].backgroundImage === swatch.backgroundImage && segment[1].backgroundImage === 'none';
+        o.label = el.querySelector('.emcd-status-bar__track').getAttribute('aria-label');
+      }
       out[el.id] = o;
     }
     return out;
@@ -98,6 +117,9 @@ function verify(r, mobile, scene) {
     check(`Stat strip ${lay} Stale, длинная подпись на ${s.cw}: отметка на месте, подпись под неё не заходит, блок не шире контейнера`, s.ages === 1 && s.sameLine && !s.overlap && s.labelRight <= s.ageLeft + 0.5 && s.sw <= s.cw, JSON.stringify(s)); }
   const layout = mobile ? 'stack' : 'row';
   for (const type of ['statuses', 'capacity', 'hashrate']) same(`Fleet summary ${type} ${layout}`, `fleet-${type}-${layout}-default`, [`fleet-${type}-${layout}-no-data`, `fleet-${type}-${layout}-stale`].concat(type === 'capacity' ? [`fleet-${type}-${layout}-overload`] : []));
+  const status = r['status-monochrome'];
+  check('Status и Status bar: при одном цвете видны форма и фактура, имя полосы сохранено',
+    status.sameColor && status.shapes && status.hatch && status.label === 'Парк: Сбой 2, Норма 8', JSON.stringify(status));
   same('Chart gauge Segments', 'gauge-default', ['gauge-empty', 'gauge-overload']);
   check('Chart gauge Segments Overload: итог text/danger, Badge «Перегрузка 112 %» в центре, центр внутри дуги', r['gauge-overload'].danger === true && /Перегрузка 112\s%/.test(r['gauge-overload'].badge || '') && r['gauge-overload'].centerInside, JSON.stringify(r['gauge-overload']));
   for (const em of ['default', 'total', 'muted']) for (const l of ['plain', 'leader']) same(`Key-value row ${em} ${l}`, `kv-${em}-${l}-default`, [`kv-${em}-${l}-no-data`, `kv-${em}-${l}-stale`]);

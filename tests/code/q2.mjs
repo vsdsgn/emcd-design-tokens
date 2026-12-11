@@ -667,6 +667,37 @@ both('ит. 2 · E-500 не только цвет', async (side, mount) => {
   check(`${side} StatCard: дельта со знаком — тихо; «4,2 %» с deltaTone danger (только цвет) — предупреждение разработки`, quiet && warned('StatCard.deltaValue'), warns.join(' | ').slice(0, 200));
 });
 
+both('E-500 · форма Danger и фактура полосы', async (side, mount) => {
+  const segments = [{ tone: 'danger', label: 'Сбой', count: 2 }, { tone: 'success', label: 'Норма', count: 8 }];
+  for (const [tone, label] of [['danger', 'Сбой'], ['success', 'Норма']]) {
+    const mounted = await mount('Status', { tone, label, showLabel: false });
+    check(`${side} Status: ${tone}, форма и доступное имя`,
+      Boolean(q('.emcd-status__dot').style.clipPath) === (tone === 'danger') &&
+      q('.emcd-status').getAttribute('aria-label') === label);
+    await mounted.unmount();
+  }
+
+  const bar = await mount('StatusBar', { caption: 'Парк', segments });
+  const danger = q('.emcd-status-bar__segment--danger');
+  const success = q('.emcd-status-bar__segment--success');
+  const hatch = danger.style.backgroundImage;
+  const dangerSwatch = q('.emcd-legend-swatch--danger .emcd-legend-swatch__dot');
+  check(`${side} Status bar: фактура Danger повторяется в легенде, Success сплошной`,
+    hatch.startsWith('repeating-linear-gradient(') && !success.style.backgroundImage &&
+    dangerSwatch.style.backgroundImage === hatch && dangerSwatch.style.width === '5px');
+  check(`${side} Status bar: фактура сохраняет пропорции и доступное имя полосы`,
+    danger.style.flexGrow === '0.2' && success.style.flexGrow === '0.8' &&
+      q('.emcd-status-bar__track').getAttribute('aria-label') === 'Парк: Сбой 2, Норма 8');
+  await bar.unmount();
+
+  for (const component of ['Chip', 'Tab']) {
+    const mounted = await mount(component, { label: 'Сбой', statusDot: true, statusTone: 'danger' });
+    check(`${side} ${component}: Danger перед подписью имеет ту же форму`,
+      q('.emcd-dot').style.clipPath.startsWith('polygon('));
+    await mounted.unmount();
+  }
+});
+
 both('E-500 · линии и маркеры серий 3 и 4', async (side, mount) => {
   const data = [
     { data: [1, 2, null, 3, 4] },
@@ -733,7 +764,8 @@ both('E-500 · фактуры заливок и маркеры', async (side, mo
     await m.unmount();
   }
   m = await mount('LegendSwatch', { marker: 'bar', size: 'l', series: 4, tone: 'danger' });
-  check(`${side} Marker Bar: статусный маркер остаётся сплошным`, !q('pattern'));
+  check(`${side} Marker Bar: статусный Danger использует собственную штриховку`,
+    !q('pattern') && q('.emcd-legend-swatch__dot').style.backgroundImage.startsWith('repeating-linear-gradient('));
   await m.unmount();
 });
 

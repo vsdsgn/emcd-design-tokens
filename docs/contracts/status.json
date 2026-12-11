@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status",
  "name": "Status",
- "version": "36444cc1be9e",
+ "version": "7a8fe87e9ee1",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -44,7 +44,7 @@
  },
  "anatomy": {
   "parts": [
-   "Корень: вложенный `Marker` (Shape=Dot, точка тона) + `label`."
+   "Корень: вложенный `Marker` (Shape=Dot, Danger — ромб, Success — круг) + `label`."
   ],
   "nested": {
    "Marker": 10
@@ -211,7 +211,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 824,
+  "descriptionLength": 874,
   "descriptionHeads": [
    "Status:",
    "Level:",

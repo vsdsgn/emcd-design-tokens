@@ -539,7 +539,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "cb6ea02ad656",
+   "version": "71376815b7f6",
    "file": "marker.json",
    "md": "docs/components/marker.md"
   },
@@ -1012,7 +1012,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "36444cc1be9e",
+   "version": "7a8fe87e9ee1",
    "file": "status.json",
    "md": "docs/components/status.md"
   },
@@ -1023,7 +1023,7 @@
    "kind": "draft",
    "status": "draft",
    "level": "molecule",
-   "version": "e6c7f6ad9ff0",
+   "version": "c66e6fb50107",
    "file": "status-bar.json",
    "md": "docs/components/status-bar.md"
   },

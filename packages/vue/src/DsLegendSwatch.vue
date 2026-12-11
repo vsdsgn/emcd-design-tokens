@@ -4,6 +4,7 @@ import { computed, useId } from 'vue';
 import { pendingDefault, nextMajor, isPassed } from './nextMajor.js';
 import { CHART_FILL_TEXTURES, CHART_SERIES_4_DASH } from './chart.js';
 import DsChartFillPattern from './DsChartFillPattern.vue';
+import { dangerMarkerStyle } from './status-visual.js';
 const props = defineProps({
   marker: { type: String, default: 'bar' },     // bar | dot | line
   tone: String,                                 // success | warning | danger | info | neutral — статусный цвет; без series и tone — success
@@ -26,6 +27,6 @@ const t = computed(() => props.tone);
       <defs><DsChartFillPattern :id="patternId" :series="s" /></defs>
       <rect x="2" width="8" height="12" rx="1" :fill="`url(#${patternId}) var(--c)`" />
     </svg>
-    <span v-else class="emcd-legend-swatch__dot" />
+    <span v-else class="emcd-legend-swatch__dot" :style="dangerMarkerStyle(tone, marker)" />
   </span>
 </template>

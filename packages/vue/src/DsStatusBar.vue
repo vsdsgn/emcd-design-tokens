@@ -3,6 +3,7 @@
 import { computed } from 'vue';
 import DsLegendSwatch from './DsLegendSwatch.vue';
 import { dataNum } from './data.js';
+import { DANGER_HATCH } from './status-visual.js';
 const props = defineProps({
   caption: String,
   showCaption: { type: Boolean, default: true },
@@ -25,7 +26,10 @@ const summary = computed(() => (noData.value ? props.noDataText : segs.value.map
   <div :class="['emcd-status-bar', noData && 'emcd-status-bar--no-data', stale && 'emcd-status-bar--stale']">
     <p v-if="showCaption && caption" class="emcd-status-bar__caption"><span v-if="stale && updated" class="emcd-status-bar__caption-text">{{ caption }}</span><template v-else>{{ caption }}</template><span v-if="stale && updated" class="emcd-data-age"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span class="emcd-sr-only">Данные устарели, обновлено </span><span class="emcd-data-age__text">{{ updated }}</span></span></p>
     <div class="emcd-status-bar__track" role="img" :aria-label="(caption ? caption + ': ' : '') + summary">
-      <span v-for="(x, i) in noData ? [] : segs.filter((s) => Number(s.count) > 0)" :key="i" :class="['emcd-status-bar__segment', `emcd-status-bar__segment--${x.tone}`]" :title="typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined" :style="{ flexGrow: total ? Number(x.count) / total : 1 }" />
+      <span v-for="(x, i) in noData ? [] : segs.filter((s) => Number(s.count) > 0)" :key="i"
+        :class="['emcd-status-bar__segment', `emcd-status-bar__segment--${x.tone}`]"
+        :title="typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined"
+        :style="[{ flexGrow: total ? Number(x.count) / total : 1 }, x.tone === 'danger' ? DANGER_HATCH : undefined]" />
     </div>
     <!-- No data (ит. 2, E-543): высота = Default — «Нет данных» на месте легенды, легенда — невидимая подложка -->
     <div v-if="noData && showLegend && segs.length" class="emcd-status-bar__foot">

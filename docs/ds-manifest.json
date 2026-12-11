@@ -6606,7 +6606,7 @@
      "id": "84:595",
      "type": "SET",
      "status": "beta",
-     "descLen": 1132,
+     "descLen": 1200,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12316,7 +12316,7 @@
      "id": "47:401",
      "type": "SET",
      "status": "beta",
-     "descLen": 824,
+     "descLen": 874,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12434,7 +12434,7 @@
      "id": "3379:399",
      "type": "SET",
      "status": "draft",
-     "descLen": 1563,
+     "descLen": 1636,
      "descHeads": [
       "Status:",
       "Level:",

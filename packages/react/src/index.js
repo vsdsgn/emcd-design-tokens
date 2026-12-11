@@ -333,7 +333,16 @@ export { dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amou
   DATA_TEXTS, dataText, nestedActionGuard, retryDelay, isOnline, watchOnline, createRetry, submitGuard, operationKey, operationNext, operationResult, createOperation };
 
 // Точка статуса _Dot S (Status dot у Tab и Chip): success | warning | danger | neutral
-const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone), 'aria-hidden': true });
+const DANGER_DOT = { clipPath: 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)' };
+const DANGER_HATCH = { backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 3px, var(--surface-current, var(--surface-level-1)) 3px 4px)' };
+const dangerMarkerStyle = (tone, marker) => {
+  if (tone !== 'danger') return undefined;
+  if (marker === 'dot') return DANGER_DOT;
+  if (marker === 'bar') return { ...DANGER_HATCH, width: '5px' };
+  return undefined;
+};
+const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone),
+  'aria-hidden': true, style: dangerMarkerStyle(tone, 'dot') });
 
 /** Button — действие. Одна главная (primary) на экран или блок. fullWidth (05.12, E-083, только добавлено) — на всю ширину контейнера: иконка и подпись — одной группой по центру.
  * size: xs 24 (Web) · s 32 · m 40 (Web, по умолчанию) · l 48 (App, главный CTA внизу экрана); xl 56 — устарел (предупреждение), удаление в следующем major. Иконки — цвета подписи. */
@@ -704,9 +713,10 @@ export function Status({ size = 's', tone = 'success', label, children, showLabe
   const mute = !showLabel && !named && !ext;
   if (mute) devWarn('Status.label', 'showLabel=false без строки label (или aria-label): у статуса нет доступного имени — точка скрыта от читалки.');
   return h('span', { className: cx('emcd-status', size === 'm' && 'emcd-status--m', tone !== 'success' && 'emcd-status--' + tone, className),
-    // 08.12 (E-500): точка без подписи различается только цветом — название статуса ещё и в title (подсказка при наведении)
+    // Название статуса без подписи доступно и при наведении.
     role: showLabel || mute ? undefined : 'img', 'aria-label': showLabel ? undefined : named, title: showLabel ? undefined : named, 'aria-hidden': mute ? true : undefined, ...rest },
-  h('span', { className: 'emcd-status__dot', 'aria-hidden': true }), showLabel && h('span', { className: 'emcd-status__label' }, text));
+  h('span', { className: 'emcd-status__dot', 'aria-hidden': true, style: dangerMarkerStyle(tone, 'dot') }),
+  showLabel && h('span', { className: 'emcd-status__label' }, text));
 }
 
 // Инициалы аватара (03.12): до 2 заглавных — переданные initials или первые буквы имени и фамилии; 2xs и xs — 1 (два не помещаются в круг).
@@ -787,7 +797,10 @@ export function StatusBar({ caption, showCaption = true, showLegend = true, segm
   return h('div', { className: cx('emcd-status-bar', noData && 'emcd-status-bar--no-data', stale && 'emcd-status-bar--stale', className), ...rest },
     showCaption && caption != null && h('p', { className: 'emcd-status-bar__caption' }, stale && updated ? h('span', { className: 'emcd-status-bar__caption-text' }, caption) : caption, stale && dataAge(updated)),
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
-      !noData && segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), title: typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined, style: { flexGrow: total ? Number(x.count) / total : 1 } }))), // title — 08.12 (E-500): сегмент различается не только цветом
+      !noData && segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i,
+        className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone),
+        title: typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined,
+        style: { flexGrow: total ? Number(x.count) / total : 1, ...(x.tone === 'danger' ? DANGER_HATCH : {}) } }))),
     // No data (ит. 2, E-543): высота = Default — «Нет данных» стоит на месте легенды; сама легенда остаётся невидимой подложкой (держит высоту при переносе пунктов на узкой ширине)
     noData && (showLegend && segs.length ? h('div', { className: 'emcd-status-bar__foot' }, h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText), legend(true)) : h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText)),
     showLegend && !noData && legend(false));
@@ -1866,7 +1879,7 @@ export function LegendSwatch({ marker = 'bar', series = 1, tone, size, className
       : textured ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' },
         h('defs', null, chartFillPattern(patternId, s)),
         h('rect', { x: 2, width: 8, height: 12, rx: 1, fill: `url(#${patternId}) var(--c)` }))
-        : h('span', { className: 'emcd-legend-swatch__dot' }));
+        : h('span', { className: 'emcd-legend-swatch__dot', style: dangerMarkerStyle(tone, marker) }));
 }
 
 /** Legend item — маркер серии + подпись (+ значение при showValue). selected — серия выбрана / закреплена; onClick — кнопка «скрыть / показать серию» (aria-pressed). skeleton — полоса. */

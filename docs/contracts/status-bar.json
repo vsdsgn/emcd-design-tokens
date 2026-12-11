@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "status-bar",
  "name": "Status bar",
- "version": "e6c7f6ad9ff0",
+ "version": "c66e6fb50107",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -30,6 +30,7 @@
   "whenNot": "одна доля «занято / всего» — Progress; 2–3 статуса крупными числами с переходом — Status summary; динамика — Chart card.",
   "choice": [
    "порядок сегментов фиксирован: Danger → Warning → Success → Neutral",
+   "сегмент Danger и его маркер в легенде используют диагональную штриховку",
    "статус с известным нулём — сегмента в дорожке нет, в легенде «0» (ноль — значение); значение не пришло — «—» (08.12, E-499; E-158 пересмотрена)",
    "Show danger / warning / success / neutral = Off — только если статуса нет в продукте: сегмент и пункт легенды скрываются вместе"
   ],
@@ -416,7 +417,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1563,
+  "descriptionLength": 1636,
   "descriptionHeads": [
    "Status:",
    "Level:",
