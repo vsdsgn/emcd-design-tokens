@@ -1843,18 +1843,30 @@ export function PageIndicator({ count = 2, selected = 1, onSelect, label = 'Сл
 
 const SERIES_DASH = { 5: '4 2', 6: '2 2', 7: '6 2 2 2', 8: '1 2' };
 const seriesN = (s) => Math.min(8, Math.max(1, Number(s) || 1));
+function chartFillPattern(id, series, className, patternTransform) {
+  return h('pattern', { key: series, id, className, patternUnits: 'userSpaceOnUse', width: 8, height: 8, patternTransform },
+    h('rect', { width: 8, height: 8, fill: 'var(--c)' }),
+    h('path', { d: CHART_FILL_TEXTURES[series], fill: 'none', stroke: 'var(--surface-current, var(--surface-level-1))',
+      strokeWidth: 1, vectorEffect: 'non-scaling-stroke' }));
+}
 /** Legend swatch (Figma Marker) — маркер серии или статуса. Умолчание = Figma Marker (03.12): Dot · Success · M — `<LegendSwatch />` = точка 8 цвета `status/success/solid`.
  *  marker: dot — точка (статусы, столбцы, области) · bar — вертикальная полоска (легенда и тултип, как legacy) · line (линии; серии 4–8 пунктиром).
  *  series 1 — `border/accent` (основная, бренд), 2–8 — `data/2…8`; tone (success | warning | danger | info | neutral) — `status/<tone>/solid`; без series и tone — success.
  *  size = Figma Size: s 6 · m 8 (по умолчанию) · l 12 (легенда и тултип графика: точка 8 в поле 12). Декоративен. */
 export function LegendSwatch({ marker = 'bar', series = 1, tone, size, className, ...rest }) {
+  const patternId = useId();
   const p = arguments[0];
   pendingDefault('LegendSwatch', p, 'marker', 'bar', 'dot');
   if (p && p.series === undefined && p.tone === undefined) nextMajor('LegendSwatch.series', 'без series и tone сейчас серия 1 (border/accent), в следующем major будет tone «success» — задайте series явно.');
   if (p && p.size === undefined && !tone) nextMajor('LegendSwatch.size', 'без size сейчас поле 12 (как l), в следующем major будет «m» (8) — задайте size явно.');
   const s = seriesN(series);
+  const textured = marker === 'bar' && !tone && CHART_FILL_TEXTURES[s];
   return h('span', { className: cx('emcd-legend-swatch', size && 'emcd-legend-swatch--size-' + size, marker === 'line' && 'emcd-legend-swatch--line', marker === 'bar' && 'emcd-legend-swatch--bar', tone ? 'emcd-legend-swatch--' + tone : 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
-    marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: s === 4 ? CHART_SERIES_4_DASH : SERIES_DASH[s] })) : h('span', { className: 'emcd-legend-swatch__dot' }));
+    marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: s === 4 ? CHART_SERIES_4_DASH : SERIES_DASH[s] }))
+      : textured ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' },
+        h('defs', null, chartFillPattern(patternId, s)),
+        h('rect', { x: 2, width: 8, height: 12, rx: 1, fill: `url(#${patternId}) var(--c)` }))
+        : h('span', { className: 'emcd-legend-swatch__dot' }));
 }
 
 /** Legend item — маркер серии + подпись (+ значение при showValue). selected — серия выбрана / закреплена; onClick — кнопка «скрыть / показать серию» (aria-pressed). skeleton — полоса. */
@@ -2076,6 +2088,10 @@ function SidebarPanel({ collapsed = false, onCollapsedChange, collapseLabel = '�
 // ноль — столбец 2 px, минус — «−» U+2212; Empty — только когда нет ни одной конечной точки. См. docs/LESSONS.md#l-116
 const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
 const CHART_SERIES_4_DASH = '6 3';
+const CHART_FILL_TEXTURES = {
+  4: 'M-2 2L2-2 M0 8L8 0 M6 10L10 6',
+  6: 'M0 2H8 M0 6H8'
+};
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
 // Number uses exponential notation for small ticks, including satoshi-sized BTC values (E-670).
@@ -2150,6 +2166,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
       const kind = kindOf(i); const sc = axisOf(i) === 'right' ? R : L; const y0 = y(0, sc);
       const seriesNumber = colorOf(i);
       const cls = `emcd-chart-plot__series emcd-chart-plot__series--${seriesNumber}`;
+      const texture = CHART_FILL_TEXTURES[seriesNumber] ? seriesNumber : undefined;
       d.forEach((v, k) => { if (v == null) gapAt.add(k); });
       if (kind === 'bar') {
         const j = bars.indexOf(i);
@@ -2157,13 +2174,13 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
           if (v == null) return;
           const yv = y(v, sc); const bx = x(k) - (bw * bars.length) / 2 + j * bw;
           if (v === 0) marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar emcd-chart-plot__bar--zero', attrs: { x: bx, y: Math.min(H - 2, Math.max(0, y0 - (sc.min < 0 ? 1 : 2))), width: bw, height: 2 } });
-          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
+          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', texture, attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
         });
       } else if (kind === 'stack') {
         d.forEach((v, k) => {
           if (v == null || v === 0) return;
           const acc = v > 0 ? up : down; const a = y(acc[k], sc); acc[k] += v; const b = y(acc[k], sc);
-          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
+          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', texture, attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
         });
       } else {
         // непрерывные участки между пропусками: линия не соединяет точки через пропуск и не интерполирует
@@ -2172,7 +2189,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
         runs.forEach((ks, ri) => {
           const pts = ks.map((k) => `${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}`);
           const a = ks[0]; const b = ks[ks.length - 1];
-          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
+          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', texture, attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
           if (ks.length > 1) marks.push({
             tag: 'path', key: `l${i}-${ri}`, z: 1,
             cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''),
@@ -2312,7 +2329,10 @@ export function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6,
   const m = chartModel({ type, series, labels, xTicks, yLeft, yRight, format, height, state, dates, times, valueFormat, noDataText });
   const { W, H, n, R, skeleton, empty, error } = m;
   const live = interactive && !skeleton && !empty && !error && state !== 'disabled';
-  const marks = m.marks.map((mk) => h(mk.tag, { key: mk.key, className: mk.cls, ...mk.attrs }));
+  const patternId = useId();
+  const textures = [...new Set(m.marks.map((mk) => mk.texture).filter(Boolean))];
+  const marks = m.marks.map((mk) => h(mk.tag, { key: mk.key, className: mk.cls, ...mk.attrs,
+    ...(mk.texture ? { style: { fill: `url(#${patternId}-${mk.texture}) var(--c)` } } : {}) }));
   const axis = (ticks, side) => h('div', { className: 'emcd-chart-plot__axis emcd-chart-plot__axis--' + side, 'aria-hidden': true },
     ticks.map((t) => h('span', { key: t.t, className: 'emcd-chart-plot__tick', style: { top: t.top } }, t.text)));
 
@@ -2360,6 +2380,8 @@ export function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6,
   h('div', { ref: box, className: 'emcd-chart-plot__area-box', ...hover },
     bandKind && crosshair,
     h('svg', { className: 'emcd-chart-plot__svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': true, focusable: 'false' },
+      textures.length > 0 && h('defs', null, textures.map((s) =>
+        chartFillPattern(`${patternId}-${s}`, s, `emcd-chart-plot__series--${s}`, 'scale(2 1)'))),
       m.gaps.map((g) => h('rect', { key: 'gap' + g.key, className: 'emcd-chart-plot__gap', x: g.x, y: 0, width: g.width, height: H })),
       m.grid.map((gy, i) => h('line', { key: 'g' + i, className: 'emcd-chart-plot__grid', x1: 0, x2: W, y1: gy, y2: gy })),
       m.zero != null && h('line', { key: 'zero', className: 'emcd-chart-plot__zero', x1: 0, x2: W, y1: m.zero, y2: m.zero }),

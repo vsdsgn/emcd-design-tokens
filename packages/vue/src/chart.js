@@ -6,6 +6,10 @@ import { devWarn } from './nextMajor.js';
 // ноль — столбец 2 px, минус — «−» U+2212; Empty — только когда нет ни одной конечной точки. См. docs/LESSONS.md#l-116
 const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
 const CHART_SERIES_4_DASH = '6 3';
+const CHART_FILL_TEXTURES = {
+  4: 'M-2 2L2-2 M0 8L8 0 M6 10L10 6',
+  6: 'M0 2H8 M0 6H8'
+};
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
 // Number uses exponential notation for small ticks, including satoshi-sized BTC values (E-670).
@@ -80,6 +84,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
       const kind = kindOf(i); const sc = axisOf(i) === 'right' ? R : L; const y0 = y(0, sc);
       const seriesNumber = colorOf(i);
       const cls = `emcd-chart-plot__series emcd-chart-plot__series--${seriesNumber}`;
+      const texture = CHART_FILL_TEXTURES[seriesNumber] ? seriesNumber : undefined;
       d.forEach((v, k) => { if (v == null) gapAt.add(k); });
       if (kind === 'bar') {
         const j = bars.indexOf(i);
@@ -87,13 +92,13 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
           if (v == null) return;
           const yv = y(v, sc); const bx = x(k) - (bw * bars.length) / 2 + j * bw;
           if (v === 0) marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar emcd-chart-plot__bar--zero', attrs: { x: bx, y: Math.min(H - 2, Math.max(0, y0 - (sc.min < 0 ? 1 : 2))), width: bw, height: 2 } });
-          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
+          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', texture, attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
         });
       } else if (kind === 'stack') {
         d.forEach((v, k) => {
           if (v == null || v === 0) return;
           const acc = v > 0 ? up : down; const a = y(acc[k], sc); acc[k] += v; const b = y(acc[k], sc);
-          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
+          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', texture, attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
         });
       } else {
         // непрерывные участки между пропусками: линия не соединяет точки через пропуск и не интерполирует
@@ -102,7 +107,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
         runs.forEach((ks, ri) => {
           const pts = ks.map((k) => `${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}`);
           const a = ks[0]; const b = ks[ks.length - 1];
-          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
+          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', texture, attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
           if (ks.length > 1) marks.push({
             tag: 'path', key: `l${i}-${ri}`, z: 1,
             cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''),
@@ -167,7 +172,7 @@ function observeChartLabels(root) {
 }
 // @chart-core:end
 
-export { CHART_SERIES_4_DASH, chartNum, chartScale, chartModel, observeChartLabels };
+export { CHART_FILL_TEXTURES, CHART_SERIES_4_DASH, chartNum, chartScale, chartModel, observeChartLabels };
 
 // Тултип у выбранной точки: справа от перекрестия, не помещается — слева, иначе прижат к краю области; если накрывает точку — в другую половину по высоте
 export function placeTooltip(box, tip, xPct, yPct) {

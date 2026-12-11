@@ -697,6 +697,46 @@ both('E-500 · линии и маркеры серий 3 и 4', async (side, mou
   }
 });
 
+both('E-500 · фактуры заливок и маркеры', async (side, mount) => {
+  const series = Array.from({ length: 6 }, (_, i) => ({ data: [i + 1, i === 3 ? 0 : i + 2, null] }));
+  const texture = (node) => {
+    const fill = node.style.fill || node.getAttribute('fill') || '';
+    const id = /url\(#([^)]*)\)/.exec(fill)?.[1];
+    return id ? node.closest('svg').querySelector(`[id="${id}"] path`)?.getAttribute('d') : undefined;
+  };
+  let m = await mount('ChartPlot', { type: 'bars', series });
+  const fourth = q('.emcd-chart-plot__bar.emcd-chart-plot__series--4:not(.emcd-chart-plot__bar--zero)');
+  const sixth = q('.emcd-chart-plot__bar.emcd-chart-plot__series--6');
+  const diagonal = texture(fourth);
+  const horizontal = texture(sixth);
+  check(`${side} Chart plot Bars: различимые фактуры серий 4 и 6`, diagonal && horizontal && diagonal !== horizontal);
+  check(`${side} Chart plot Bars: ноль сохраняет сплошной штрих`, !texture(q('.emcd-chart-plot__bar--zero.emcd-chart-plot__series--4')));
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'stacked-bars', series: series.map((row, i) => i === 5 ? { data: [-1, 2, null] } : row) });
+  check(`${side} Chart plot Stacked bars: фактура сохраняется у отрицательного сегмента`,
+    qa('.emcd-chart-plot__bar.emcd-chart-plot__series--6').length === 2 &&
+      qa('.emcd-chart-plot__bar.emcd-chart-plot__series--6').every(n => texture(n) === horizontal));
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'dual-area', series: series.slice(0, 2) });
+  check(`${side} Chart plot Dual area: фактура второй области совпадает с серией цвета 4`,
+    texture(q('.emcd-chart-plot__area.emcd-chart-plot__series--4')) === diagonal);
+  check(`${side} Chart plot Dual area: линия сохраняет штрих`,
+    q('.emcd-chart-plot__line.emcd-chart-plot__series--4').style.strokeDasharray === '6 3');
+  await m.unmount();
+
+  for (const [number, expected] of [[4, diagonal], [6, horizontal]]) {
+    m = await mount('LegendSwatch', { marker: 'bar', size: 'l', series: number });
+    check(`${side} Marker Bar: фактура серии ${number} совпадает с графиком`,
+      texture(q('svg > rect')) === expected);
+    await m.unmount();
+  }
+  m = await mount('LegendSwatch', { marker: 'bar', size: 'l', series: 4, tone: 'danger' });
+  check(`${side} Marker Bar: статусный маркер остаётся сплошным`, !q('pattern'));
+  await m.unmount();
+});
+
 both('ит. 2 · E-570 словарь текстов продукта в компонентах', async (side, mount) => {
   let m = await mount('Address', { format: 'full', label: 'Адрес', address: 'abc def', network: 'TRC20', showQR: false });
   const neutral = (q('.emcd-address__message-text') || { textContent: '' }).textContent; await m.unmount();

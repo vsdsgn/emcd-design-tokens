@@ -242,7 +242,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "2a93f8c1f56c",
+   "version": "db3faf7981fa",
    "file": "chart-plot.json",
    "md": "docs/components/chart-plot.md"
   },
@@ -539,7 +539,7 @@
    "kind": "full",
    "status": "beta",
    "level": "atom",
-   "version": "2a0a562bcec4",
+   "version": "cb6ea02ad656",
    "file": "marker.json",
    "md": "docs/components/marker.md"
   },

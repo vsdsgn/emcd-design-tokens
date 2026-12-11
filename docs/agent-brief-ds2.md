@@ -164,6 +164,7 @@ Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, 
 | Ряд показателей (Stat card / группа метрик) | patterns §3.2 |
 | Карточка графика с периодом (Chart card) | patterns §3.3 |
 | График с отрицательным значением, пропуском и нулём на Compact (E-527, §Q2.2) | patterns §3.3a |
+| Различимость заливок графика (E-500, Q6) | patterns §3.3b |
 | Сводка воркеров по статусам | patterns §3.4 |
 | Фильтры + таблица | patterns §3.5 |
 | Выбор строк (T2, 11.12) | patterns §3.5a |
