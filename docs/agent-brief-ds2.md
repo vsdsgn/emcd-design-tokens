@@ -175,6 +175,7 @@ Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, 
 | Длинные имена площадок и RTL (T23, F3-24, 11.12) | patterns §3.5h |
 | История операций | patterns §3.6 |
 | История → Выплаты | patterns §3.6a |
+| История App и карточки Compact (T12, 11.12) | patterns §3.6b |
 | Форма вывода | patterns §3.7 |
 | Пополнение (T6, 11.12) | patterns §3.7a |
 | Внутренний перевод (T6, 11.12) | patterns §3.7b |

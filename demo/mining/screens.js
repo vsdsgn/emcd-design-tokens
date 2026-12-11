@@ -498,7 +498,7 @@
   function coinholdCard(mobile) {
     var mining = ['Майнинг', '537.4296', '≈ $48 255.72'], plus = ['Майнинг + Coinhold', '561.166074', '≈ $50 384.85'];
     var forecasts = (mobile ? [plus, mining] : [mining, plus]).map(function (f, i) { return h(F, { key: i }, forecast(f[0], i ? 'success' : 'accent', i ? 60 : (mobile ? 60 : 59), f[1], f[2])); });
-    return h(E.Card, { level: mobile ? 1 : 2, padding: mobile ? 'm' : 'l', border: false, ambientLight: true, className: 'demo-coinhold' + (mobile ? ' demo-coinhold--mw' : '') },
+    return h(E.Card, { level: mobile ? 1 : 2, padding: 'l', border: false, ambientLight: true, className: 'demo-coinhold' + (mobile ? ' demo-coinhold--mw' : '') },
       h(E.SectionHeader, { size: 'm', title: 'Переводить на Coinhold', caption: mobile ? undefined : 'Ещё больше дохода с намайненных монет',
         trailing: h(E.Toggle, { status: !mobile, label: 'до 9% годовых', className: 'demo-coinhold__toggle' }) }),
       div('demo-calc-group', h(E.SectionHeader, { size: 's', level: 4, title: 'Сколько переводить?' }),
@@ -509,7 +509,7 @@
       h(E.Button, { type: 'secondary', size: 'm', label: 'Открыть Coinhold', className: 'demo-coinhold__btn' }));
   }
   function incomeCard(mobile, app) {
-    return h(E.Card, { padding: mobile ? 'm' : 'l', border: false, className: 'demo-income' + (mobile ? ' demo-income--mw' : '') },
+    return h(E.Card, { padding: 'l', border: false, className: 'demo-income' + (mobile ? ' demo-income--mw' : '') },
       div('demo-income__head',
         text('demo-caption demo-caption--md', mobile ? 'Доход за 360 дней' : 'Ожидаемый доход'),
         !mobile && h(E.SelectCompact, { label: 'Монета', options: CALC_COIN_OPTIONS, className: 'demo-push' })),
@@ -1068,11 +1068,11 @@
   var APP_TABS = [{ label: 'Главная', icon: 'dots-grid' }, { label: 'Майнинг', icon: 'devices', badgeDot: true }, { label: 'Действия', type: 'action' },
     { label: 'Доход', icon: 'wallet' }, { label: 'P2P', icon: 'history' }];
   function AppShell(props) {
-    return div('demo-app' + (props.long ? ' demo-app--long' : ''),
+    return div('demo-app' + (props.long ? ' demo-app--long' : '') + (props.className ? ' ' + props.className : ''),
       // статус-бар iOS — часть устройства, не DS: только высота
       h('div', { className: 'demo-app__status', 'aria-hidden': true }),
       h(E.TopBar, { platform: 'app', account: 'rruuff', coins: props.coins || ['btc', 'eth'], coin: props.coin || 'BTC + 1', addIcon: props.addIcon, addLabel: props.addLabel }),
-      h(E.Card, { level: 1, radius: 'surface', padding: 'm', className: 'demo-app__sheet' + (props.tabs ? ' demo-app__sheet--tabs' : '') }, props.children),
+      h(E.Card, { level: 1, radius: 'surface', padding: props.padding || 'm', className: 'demo-app__sheet' + (props.tabs ? ' demo-app__sheet--tabs' : '') }, props.children),
       props.over,
       h(E.TabBarDeprecated, { className: 'demo-app__tabbar', defaultValue: 'Майнинг', items: APP_TABS }));
   }
@@ -1116,22 +1116,47 @@
           { value: 'groups', label: 'Группы', showLabel: false, icon: h(E.Icon, { name: 'folder' }) }] })),
       h(E.Table, { label: 'Воркеры', density: 'compact', columns: cols, rows: rows, className: 'demo-mw-table' }));
   }
+  function AppHistoryFrame({ payouts, rows, children }) {
+    var [open, setOpen] = React.useState(false);
+    var [recent, setRecent] = React.useState(function () { return new URLSearchParams(location.search).get('recent') === '1'; });
+    var [draft, setDraft] = React.useState(false);
+    var view = payouts ? 'pay' : 'acc';
+    function applyFilters() {
+      var url = new URL(location.href);
+      if (draft) url.searchParams.set('recent', '1');
+      else url.searchParams.delete('recent');
+      history.replaceState(history.state, '', url);
+      setRecent(draft);
+      setOpen(false);
+    }
+    return h(AppShell, { tabs: true, padding: 'l', className: 'demo-app--history', over: h(F, null,
+        h(E.FloatingButton, { layout: 'extended', size: 'm', label: 'Фильтры', icon: 'tuning', className: 'demo-app-history__filter',
+          'aria-haspopup': 'dialog', onClick: function () { setDraft(recent); setOpen(true); } }),
+        h(E.Sheet, { open: open, title: 'Фильтры', onClose: function () { setOpen(false); },
+          footer: h(E.Button, { size: 'l', label: 'Применить', onClick: applyFilters }) },
+          h(E.Checkbox, { status: draft, label: 'Последние две операции', onChange: setDraft }))) },
+      div('demo-app-history__header',
+        h(E.Tabs, { size: 'm', label: 'Разделы майнинга', defaultValue: 'История', items: ['Дашборд', 'Воркеры', 'История', 'Настройки'].map(function (l) { return { value: l, label: l }; }) }),
+        h(E.IconButton, { type: 'tertiary', size: 'm', label: 'Выгрузить', icon: h(E.Icon, { name: 'file-excel' }),
+          onClick: function () { location.href = 'app-export.html?from=' + (payouts ? 'payouts' : 'history') + (recent ? '&recent=1' : ''); } })),
+      h(E.Segmented, { size: 'l', block: true, label: 'Вид истории', value: view, onChange: function (next) {
+        if (next !== view) location.href = (next === 'pay' ? 'app-payouts.html' : 'app-history.html') + (recent ? '?recent=1' : '');
+      }, items: [{ value: 'acc', label: 'Начисления' }, { value: 'pay', label: 'Выплаты' }] }),
+      children,
+      h('section', { className: 'demo-app-list', 'aria-label': 'Операции' }, recent ? rows.slice(0, 2) : rows));
+  }
+
   function AppHistory() {
     var tx = ['16 фев 2026, 11:38', '12 фев 2026, 10:35', '29 янв 2026, 15:36', '24 янв 2026, 12:38'].map(function (d) {
       return h(E.Transaction, { key: d, showLeading: false, type: 'reward', status: 'completed', label: 'PPLNS начисление', description: d, value: '0.00004480', ticker: 'LTC', fiat: '≈ $62.89' });
     });
-    return h(AppShell, { tabs: true, over: div('demo-app-actions',
-        h(E.Button, { type: 'tertiary', size: 'm', label: 'Фильтры', iconLeft: h(E.Icon, { name: 'tuning' }) }),
-        h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить', iconLeft: h(E.Icon, { name: 'file-excel' }) })) },
-      h(E.Tabs, { size: 'm', fill: true, label: 'Разделы майнинга', defaultValue: 'История', items: ['Дашборд', 'Воркеры', 'История', 'Настройки'].map(function (l) { return { value: l, label: l }; }) }),
-      h(E.Segmented, { size: 'l', block: true, label: 'Вид истории', items: [{ value: 'acc', label: 'Начисления' }, { value: 'pay', label: 'Выплаты' }] }),
+    return h(AppHistoryFrame, { rows: tx },
       h(E.Card, { level: 2, padding: 'm', border: true, className: 'demo-mw-total' },
         div('demo-mw-total__row',
           div('demo-stat', h(E.Amount, { size: 'l', value: '≈ $35 534.55' }), text('demo-caption demo-caption--md', 'Сумма всех начислений')),
           h(E.CoinStack, { coins: ['ltc', 'eth', 'x'], size: 'm', count: 2, more: '6' }),
           h(E.Icon, { name: 'chevron-right', className: 'demo-muted' })),
-        h(E.Suggest, { layout: 'strip', tone: 'warning', title: 'Начисляем ежедневно с 14:00 до 18:00', primaryAction: false, close: false })),
-      div('demo-app-list', tx));
+        h(E.Suggest, { layout: 'strip', tone: 'warning', title: 'Начисляем ежедневно с 14:00 до 18:00', primaryAction: false, close: false })));
   }
 
   function AppPayouts() {
@@ -1139,18 +1164,13 @@
       return h(E.ListItem, { key: r[1], size: 'm', divider: i < all.length - 1, label: r[0], description: r[1] + ' дек 2025, 11:38',
         trailing: div('demo-two demo-two--end demo-payout', h(E.Amount, { size: 'm', align: 'end', value: '0.00004480', ticker: 'ETC' }), r[2] && explorer('xs')) });
     });
-    return h(AppShell, { tabs: true, over: div('demo-app-actions',
-        h(E.Button, { type: 'tertiary', size: 'm', label: 'Фильтры', iconLeft: h(E.Icon, { name: 'tuning' }) }),
-        h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить', iconLeft: h(E.Icon, { name: 'file-excel' }) })) },
-      h(E.Tabs, { size: 'm', fill: true, label: 'Разделы майнинга', defaultValue: 'История', items: ['Дашборд', 'Воркеры', 'История', 'Настройки'].map(function (l) { return { value: l, label: l }; }) }),
-      h(E.Segmented, { size: 'l', block: true, label: 'Вид истории', defaultValue: 'pay', items: [{ value: 'acc', label: 'Начисления' }, { value: 'pay', label: 'Выплаты' }] }),
+    return h(AppHistoryFrame, { rows: rows, payouts: true },
       h(E.Card, { level: 2, padding: 'm', border: true, className: 'demo-mw-total' },
         div('demo-mw-total__row',
           div('demo-stat', h(E.Amount, { size: 'l', value: '≈ $35 534.55' }), text('demo-caption demo-caption--md', 'Сумма всех выплат')),
           h(E.CoinStack, { coins: ['ltc', 'eth', 'x'], size: 'm', count: 2, more: '6' }),
           h(E.Icon, { name: 'chevron-right', className: 'demo-muted' })),
-        h(E.Suggest, { layout: 'strip', tone: 'warning', title: 'Выплачиваем ежедневно с 14:00 до 18:00', primaryAction: false, close: false })),
-      div('demo-app-list', rows));
+        h(E.Suggest, { layout: 'strip', tone: 'warning', title: 'Выплачиваем ежедневно с 14:00 до 18:00', primaryAction: false, close: false })));
   }
 
   // ───────── App, 20.11: вложенный экран (Top bar Level=Inner), корневые разделы «Настройки» и «Watcher-link», поток «Выгрузка» (Sheet) — patterns 1.5 ─────────
@@ -1159,14 +1179,14 @@
   function AppInner(props) {
     return div('demo-app demo-app--inner',
       h('div', { className: 'demo-app__status', 'aria-hidden': true }),
-      h(E.TopBar, { platform: 'app', level: 'inner', title: props.title, onBack: function () {} }),
+      h(E.TopBar, { platform: 'app', level: 'inner', title: props.title, onBack: props.onBack || function () {} }),
       div('demo-app__inner-content', props.children),
       props.bar);
   }
   function AppCalculator() {
     var coins = h(E.CoinStack, { coins: ['ltc', 'doge'], size: 's' });
     return h(AppInner, { title: 'Калькулятор', bar: h(E.ActionBar, { actions: [{ label: 'Начать майнить' }] }) },
-      h(E.Card, { padding: 'm', border: false, className: 'demo-calc__form demo-calc__form--mw' },
+      h(E.Card, { padding: 'l', border: false, className: 'demo-calc__form demo-calc__form--mw' },
         h(E.Select, { size: 'l', labelPosition: 'on-border', label: 'Монета', defaultValue: 'ltc', leading: coins, options: [{ value: 'ltc', label: 'Litecoin + 5' }, { value: 'doge', label: 'Dogecoin' }] }),
         div('demo-calc__fields demo-calc__fields--mw', CALC_FIELDS.map(function (f) { return calcField(f.key === 'power' ? Object.assign({}, f, { label: 'Энергопотребление инфраструктуры' }) : f, 'l'); })),
         div('demo-calc-group', text('demo-caption demo-caption--md', 'Укажи срок'), h(ChipRow, { label: 'Срок', items: CALC_PERIODS, selected: '360 дней', className: 'demo-chip-row--scroll' }))),
@@ -1176,7 +1196,7 @@
   }
   // Coinhold в App (по production App): ставка — в подписи Section header, Toggle без своей подписи; доли 100 → 25
   function appCoinhold() {
-    return h(E.Card, { level: 1, padding: 'm', border: false, ambientLight: true, className: 'demo-coinhold demo-coinhold--mw' },
+    return h(E.Card, { level: 1, padding: 'l', border: false, ambientLight: true, className: 'demo-coinhold demo-coinhold--mw' },
       h(E.SectionHeader, { size: 'm', title: 'Переводить на Coinhold', caption: 'До 9% годовых на намайненное',
         trailing: h(E.Toggle, { status: false, inputProps: { 'aria-label': 'Переводить на Coinhold' } }) }),
       div('demo-calc-group', h(E.SectionHeader, { size: 's', level: 4, title: 'Сколько переводить?' }),
@@ -1187,7 +1207,7 @@
       h(E.Button, { type: 'secondary', size: 'm', label: 'Открыть Coinhold', className: 'demo-coinhold__btn' }));
   }
   function AppSettingsWithdraw() {
-    return h(AppShell, { tabs: true },
+    return h(AppShell, { tabs: true, padding: 'l', className: 'demo-app--settings' },
       appTabs('Настройки'),
       h(E.Suggest, { layout: 'strip', tone: 'neutral', title: 'Перенесли настройки вывода на внешний кошелёк в другой раздел', primaryLabel: 'Перейти', close: false }),
       h(E.SectionHeader, { size: 'm', level: 2, title: 'Куда выводить средства?' }),
@@ -1197,7 +1217,7 @@
       h(E.PromoCard, { size: 'm', tone: 'accent', title: 'Увеличь намайненное: до 7.5% годовых', description: 'Открой Coinhold и зарабатывай на хранении криптовалют', actionLabel: 'Открыть Coinhold', showClose: false }));
   }
   function AppSettingsNotify() {
-    return h(AppShell, { tabs: true },
+    return h(AppShell, { tabs: true, padding: 'l', className: 'demo-app--settings' },
       appTabs('Настройки'),
       SETTINGS_SEG('notify'),
       h(E.SectionHeader, { size: 'm', level: 2, title: 'Следи за событиями майнинга' }),
@@ -1225,6 +1245,14 @@
   }
   function AppExport() {
     var sel = function (label, value, leading) { return h(E.Select, { size: 'l', labelPosition: 'on-border', label: label, defaultValue: 'v', leading: leading, options: [{ value: 'v', label: value }] }); };
+    var search = new URLSearchParams(location.search);
+    var from = search.get('from');
+    function back() { location.href = (from === 'payouts' ? 'app-payouts.html' : 'app-history.html') + (search.get('recent') === '1' ? '?recent=1' : ''); }
+    if (from === 'history' || from === 'payouts') return h(AppInner, { title: 'Выгрузить историю', onBack: back },
+      h('p', { className: 'demo-caption' }, 'Демо формы выгрузки истории.'),
+      sel('Аккаунт', 'Все аккаунты'), sel('Монета', 'Все монеты'),
+      h(E.DateRangeField, { label: 'Период', hint: 'Выгрузить можно за 3 месяца, но в рамках года' }),
+      sel('Формат выгрузки', 'Таблица CSV', h(E.Icon, { name: 'file-excel' })));
     return div('demo-app demo-app--sheet',
       h('div', { className: 'demo-app__status', 'aria-hidden': true }),
       h(E.Sheet, { title: 'Выгрузить историю', showGrabber: false, fullHeight: true, scrim: false, onClose: function () {},

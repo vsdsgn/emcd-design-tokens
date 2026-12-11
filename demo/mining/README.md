@@ -22,7 +22,7 @@
 | App · Дашборд (вывод) | `app-dashboard.html` | 375 × 812, iOS | Top bar App · Card L1 Surface (лист) · Tab bar с Action (знак EMCD); монета отображения — Select compact; Card L2 S: List item + Amount M по концу; «Вывести» — Button Secondary на всю ширину; Floating button M Primary «Калькулятор» |
 | App · Воркеры | `app-workers.html` | 375 × 812, iOS | Tabs M · Chip S со Status dot · Search + Segmented (иконки) · Table compact · Floating button M Secondary «Выгрузить» |
 | App · История (выплаты, 3.6a) | `app-payouts.html` | 375 × 812, iOS | как «История» App: Segmented — Выплаты; строка — List item M: направление + дата, справа Amount без фиата + «В Explorer» (у Coinhold нет) |
-| App · История (начисления) | `app-history.html` | 375 × 812, iOS | Tabs M · Segmented L · Card L2 M (Amount L, Coin stack +6, Suggest Strip Warning) · Transaction без плашки типа · «Фильтры» / «Выгрузить» — Button Tertiary M над Tab bar |
+| App · История (начисления) | `app-history.html` | 375 × 812, iOS | Tabs M · Segmented L · Card L2 M · Transaction · одна Floating «Фильтры» над Tab bar, Icon button «Выгрузить» в шапке |
 
 Состав: `screens.js` (экраны на `React.createElement`, данные и тексты — с макетов), `demo.css` (только раскладка: flex / grid, токены `space-*`, тексты на токенах типографики), `vendor/` — React 18.3.1 UMD (копия из `tests/code/node_modules`, демо работает без сети), `reference/` — рендеры Figma 19.11 (калькулятор, Watcher-link, Настройки — экраны «… · DS 2.0»; Watcher-link и Настройки сняты в 1200 × 750 — в сравнении растягиваются до ширины страницы).
 Атрибуты: `<html data-theme="dark" data-brand="emcd" data-platform="web | mobile-web" data-style="expressive">`; токены — `build/css/index.css`, стили компонентов — `packages/styles/components.css`.
@@ -133,6 +133,12 @@ npm run demo:mining -- mw-workers web-history   # выборочно
 ## Включение 2FA на Compact (T7, patterns §3.15b)
 
 [Мобильный веб](mw-settings-notify.html?twofa=pilot) и [App](app-settings-notify.html?twofa=pilot). Открой «Настроить 2FA», выбери приложение и подтверди почтовый шаг в демо. Тестовый код `246810` меняет статус в текущем сеансе страницы. Для проверки ошибки введи другие шесть цифр. «Вставить код» читает буфер, а «Назад» возвращает на предыдущий экран. Письмо не отправляется и защита на аккаунте не меняется.
+
+## Карточки и история на Compact (T12, patterns §3.6b)
+
+[История App](app-history.html) и [Выплаты App](app-payouts.html) имеют одну плавающую кнопку «Фильтры» и отдельную иконку «Выгрузить» в закреплённой шапке. «Последние две операции» применяется в Sheet. Возврат с экрана выгрузки сохраняет фильтр. Вход из истории показывает учебную форму выгрузки.
+
+[Настройки мобильного веба](mw-settings-notify.html), [настройки App](app-settings-notify.html), [калькулятор мобильного веба](mw-calculator.html) и [калькулятор App](app-calculator.html) показывают основные карточки с Padding L.
 
 ## Сохранение настроек уведомлений (T21, F3-20)
 

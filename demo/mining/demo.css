@@ -254,8 +254,21 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-app-account { gap: var(--space-8); }
 .demo-block { width: 100%; }
 .demo-app-totals, .demo-app-list { display: flex; flex-direction: column; }
-.demo-app-actions { position: absolute; left: 0; right: 0; bottom: 91px; display: flex; gap: var(--space-8); padding: var(--space-12) var(--space-16); }
-.demo-app-actions > * { flex: 1; }
+.demo-app--history { height: 100dvh; }
+.demo-app--history .demo-app__sheet, .demo-app--settings .demo-app__sheet {
+  overflow-y: auto; margin-block-end: 0; padding-block-start: var(--surface-padding-lg);
+}
+.demo-app--history .demo-app__sheet { padding-block-end: calc(var(--control-height-md) + 2 * var(--space-16)); }
+.demo-app-history__header {
+  position: sticky; inset-block-start: 0; z-index: 1;
+  display: flex; min-inline-size: 0; align-items: center; gap: var(--space-8); background: var(--surface-level-1);
+}
+.demo-app-history__header > .emcd-tabs { flex: 1 1 0; }
+.demo-app-history__header > button { flex: none; }
+.demo-app-history__filter {
+  position: absolute; inset-inline-end: var(--space-16);
+  inset-block-end: calc(var(--control-height-xl) + var(--os-safe-area-bottom) + var(--space-16)); z-index: 2;
+}
 
 /* App · вложенный экран / шторка (20.11, patterns 1.5) */
 .demo-app--inner .demo-app__inner-content { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16) var(--space-16) var(--space-24); }
