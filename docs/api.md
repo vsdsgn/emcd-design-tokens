@@ -947,6 +947,11 @@
 | `showHelper` | boolean | true | свойство Show helper |
 | `label` | string | — | свойство Label |
 | `helper` | string | — | свойство Helper |
+| `showItem3` | boolean | true | свойство Show item 3 |
+| `showItem4` | boolean | false | свойство Show item 4 |
+| `showItem5` | boolean | false | свойство Show item 5 |
+| `showItem6` | boolean | false | свойство Show item 6 |
+| `showItem7` | boolean | false | свойство Show item 7 |
 
 Состояния в Figma: Default · Error · Disabled — ось State в код не идёт: Hover / Pressed / Focus даёт платформа; `disabled`, `error` — boolean props.
 
