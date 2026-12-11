@@ -1360,6 +1360,181 @@
             description: 'Демо. Для обращения подготовь имя воркера и время подключения.', primaryAction: false, close: false }))));
   }
 
+  var BULK_PAGE_SIZE = 4;
+  var BULK_WORKERS = [1.25, 2, 0, null, 1.5, 2.05, 0.5, null].map(function (rejects, i) {
+    return { id: i + 1, name: 'worker-' + (i + 1), site: i < 6 ? 'Север' : 'Юг', rejects: rejects, writable: i !== 5 };
+  });
+
+  function BulkWorkersDemo() {
+    var [query, setQuery] = React.useState('Север');
+    var [page, setPage] = React.useState(1);
+    var [sort, setSort] = React.useState({ key: 'rejects', dir: 'none' });
+    var [selected, setSelected] = React.useState([]);
+    var [results, setResults] = React.useState({});
+    var [confirming, setConfirming] = React.useState(false);
+    var [details, setDetails] = React.useState(null);
+    var [job, setJob] = React.useState(null);
+    var [outcome, setOutcome] = React.useState(null);
+    var table = React.useRef(null);
+    var announcement = React.useRef(null);
+    var progress = React.useRef(null);
+    var term = query.trim().toLocaleLowerCase('ru');
+    var rows = BULK_WORKERS.filter(function (row) {
+      return [row.site, row.name].some(function (value) { return value.toLocaleLowerCase('ru').includes(term); });
+    });
+    if (sort.dir !== 'none') rows.sort(function (a, b) {
+      if (a.rejects == null || b.rejects == null) return Number(a.rejects == null) - Number(b.rejects == null);
+      return (a.rejects - b.rejects) * (sort.dir === 'descending' ? -1 : 1);
+    });
+    var pageRows = rows.slice((page - 1) * BULK_PAGE_SIZE, page * BULK_PAGE_SIZE);
+    var onPage = pageRows.filter(function (row) { return selected.includes(row.id); }).length;
+    var allPage = onPage > 0 && onPage === pageRows.length;
+    var allFiltered = selected.length > 0 && selected.length === rows.length;
+    var targets = rows.filter(function (row) { return selected.includes(row.id) && row.writable; });
+    var busy = job !== null;
+    var scope = allFiltered ? 'Выбраны все ' + rows.length + ' по фильтру' : 'Выбрано ' + selected.length + ' из ' + rows.length;
+    var act = targets.length === selected.length ? 'Активировать ' + targets.length : 'Активировать для ' + targets.length + ' из ' + selected.length;
+
+    React.useEffect(function () {
+      if (!job) return;
+      var timer = setTimeout(function () {
+        if (job.processed + 1 < job.targets.length) {
+          setJob({ ...job, processed: job.processed + 1 });
+          return;
+        }
+        var failed = job.targets.filter(function (row) { return row.id === 4 && !results[row.id]; });
+        var failedIds = failed.map(function (row) { return row.id; });
+        setResults(Object.assign({}, results, Object.fromEntries(job.targets.map(function (row) {
+          return [row.id, failedIds.includes(row.id) ? 'failed' : 'done'];
+        }))));
+        setSelected(failedIds);
+        if (failed.length) setPage(Math.floor(job.rowIds.indexOf(failed[0].id) / BULK_PAGE_SIZE) + 1);
+        setOutcome({ count: job.targets.length, failedIds: failedIds, skipped: job.skipped });
+        setJob(null);
+      }, 350);
+      return function () { clearTimeout(timer); };
+    }, [job, results]);
+
+    React.useEffect(function () {
+      if (busy) progress.current?.focus();
+    }, [busy]);
+
+    React.useEffect(function () {
+      if (outcome) announcement.current?.focus();
+    }, [outcome]);
+
+    function clearSelection() {
+      setSelected([]);
+      table.current?.querySelector('thead input[type="checkbox"]')?.focus();
+    }
+
+    function updateFilter(value) {
+      setQuery(value);
+      setPage(1);
+      setSelected([]);
+      setOutcome(null);
+    }
+
+    function togglePage() {
+      var ids = pageRows.map(function (row) { return row.id; });
+      setSelected(function (previous) {
+        if (allPage) return previous.filter(function (id) { return !ids.includes(id); });
+        return [...new Set([...previous, ...ids])];
+      });
+    }
+
+    function start() {
+      if (!targets.length || busy) return;
+      setConfirming(false);
+      setOutcome(null);
+      setJob({ targets: targets, rowIds: rows.map(function (row) { return row.id; }),
+        skipped: selected.length - targets.length, processed: 0 });
+    }
+
+    function rowResult(row) {
+      if (results[row.id] === 'failed') return h(E.Status, { tone: 'danger', label: 'Не отвечает' });
+      if (results[row.id] === 'done') return h(E.Status, { tone: 'success', label: 'Активирован' });
+      return row.writable ? '—' : 'Только просмотр';
+    }
+
+    var cols = [
+      { key: 'selection', width: 144, th: { selectAll: !busy, selectLabel: 'Выбрать строки страницы',
+        selectStatus: allPage ? 'on' : onPage ? 'indeterminate' : 'off', onSelectAll: togglePage },
+        render: function (row) {
+          return h(E.Checkbox, { status: row.selected, showLabel: false, label: 'Выбрать ' + row.name, disabled: busy,
+            onChange: function (checked) {
+              setSelected(function (previous) {
+                return checked ? [...previous, row.id] : previous.filter(function (id) { return id !== row.id; });
+              });
+            } });
+        } },
+      { key: 'name', label: 'Воркер', render: function (row) {
+        return h('a', { href: '#' + row.name, className: 'demo-bulk__link', onClick: function (e) {
+          e.preventDefault();setDetails(row);
+        } }, row.name);
+      } },
+      { key: 'site', label: 'Площадка' },
+      { key: 'rejects', label: 'Реджекты · 24 ч', align: 'end', sortable: true, render: function (row) {
+        return row.rejects == null
+          ? h('span', { 'aria-label': 'Нет данных' }, '—')
+          : amt(row.rejects.toFixed(2), '%');
+      } },
+      { key: 'result', label: 'Результат', render: rowResult }
+    ];
+    var failureCount = outcome?.failedIds.length || 0;
+    var resultTitle = outcome && ('Активировано ' + (outcome.count - failureCount) + ' из ' + outcome.count);
+
+    return h(WebShell, { tab: 'Воркеры' },
+      div('demo-bulk',
+        h(E.Search, { text: 'Поиск по площадке или имени', value: query, onChange: updateFilter, disabled: busy }),
+        outcome && h('section', { ref: announcement, tabIndex: -1, 'aria-label': 'Итог массового действия' },
+          failureCount
+            ? h(E.Suggest, { layout: 'strip', tone: 'warning', role: 'alert', title: resultTitle,
+              description: (outcome.skipped ? 'Без права на изменение: ' + outcome.skipped + '. ' : '') + 'Неуспешные воркеры остались выбраны.',
+              primaryLabel: 'Повторить для ' + failureCount, onPrimary: function () {
+                setSelected(outcome.failedIds);
+                setConfirming(true);
+              }, close: false })
+            : h(E.Toast, { tone: 'success', title: resultTitle, onClose: function () {
+              if (announcement.current?.contains(document.activeElement)) clearSelection();
+              setOutcome(null);
+            } })),
+        rows.length
+          ? h('div', { ref: table, onKeyDown: function (e) {
+            if (!busy && e.key === 'Escape' && selected.length && e.target.matches('input[type="checkbox"]')) clearSelection();
+          } },
+            h(E.Table, { label: 'Воркеры по фильтру', density: 'regular', columns: cols, rows: rows.map(function (row) {
+              return { ...row, selected: selected.includes(row.id) };
+            }), sort: sort, onSort: function (next) { if (!busy) { setSort(next);setPage(1); } },
+            pageSize: BULK_PAGE_SIZE, page: page, onPageChange: setPage }))
+          : h(E.Suggest, { layout: 'strip', tone: 'neutral', role: 'status', title: 'Нет совпадений по фильтру', description: query,
+            primaryLabel: 'Очистить фильтр', onPrimary: function () { updateFilter(''); }, close: false }),
+        selected.length > 0 && div('demo-bulk__actions',
+          h(E.BulkActionBar, { label: scope,
+            actions: busy ? [] : [
+              ...(allPage && !allFiltered ? [{ label: 'Выбрать все ' + rows.length + ' по фильтру', onClick: function () {
+                setSelected(rows.map(function (row) { return row.id; }));
+              } }] : []),
+              { label: act, disabled: !targets.length, onClick: function () { setConfirming(true); } }],
+            onClear: busy ? undefined : clearSelection }),
+          busy && h('section', { ref: progress, tabIndex: -1, 'aria-label': 'Ход массового действия', className: 'demo-bulk__progress' },
+            h(E.Progress, { label: 'Активация воркеров', value: job.processed + ' из ' + job.targets.length,
+              percent: 100 * job.processed / job.targets.length })))),
+      h(E.Modal, { open: confirming, width: 'sm', footer: 'horizontal', title: 'Активировать воркеры?',
+        onClose: function () { setConfirming(false); },
+        actions: [
+          h(E.Button, { key: 'cancel', type: 'secondary', label: 'Отмена', onClick: function () { setConfirming(false); } }),
+          h(E.Button, { key: 'start', label: 'Активировать ' + targets.length, disabled: !targets.length, onClick: start })
+        ] },
+        'Будет обработано: ' + targets.length + ' из ' + selected.length + '. ' +
+        (selected.length !== targets.length ? 'Без права на изменение: ' + (selected.length - targets.length) + '. ' : '') +
+        'Действие в демо.'),
+      h(E.Modal, { open: !!details, width: 'sm', footer: 'none', title: details?.name,
+        onClose: function () { setDetails(null); } }, details && h('dl', { className: 'emcd-kv-list' },
+          h(E.KeyValueRow, { label: 'Площадка', value: details.site }),
+          h(E.KeyValueRow, { label: 'Доступ', value: details.writable ? 'Изменение доступно' : 'Только просмотр' }))));
+  }
+
   var params = new URLSearchParams(location.search);
   var settingsGuard = params.get('guard') === '1';
   var useSettingsGuard = settingsGuard && (screen === 'web-settings' || screen === 'mw-settings-notify');
@@ -1369,6 +1544,7 @@
   if (useSettingsGuard) entry = h(UnsavedSettings, { compact: screen === 'mw-settings-notify' });
   if (useToastPlacement) entry = h(ToastPlacementDemo, { app: screen === 'app-dashboard' });
   if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });
+  if (params.get('bulk') === '1' && screen === 'web-workers') entry = h(BulkWorkersDemo);
   var workerState = params.get('state');
   if (workerState === 'partial' && (screen === 'web-workers' || screen === 'mw-workers')) {
     entry = h(PartialWorkersDemo, { compact: screen === 'mw-workers' });
