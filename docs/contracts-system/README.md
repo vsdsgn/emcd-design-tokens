@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|---|
 | [Field](field.md) | Поле ввода и выбора | 28 | 9 | 2 | 8 · 0 · 3 · 0 | 1 | 1 |
 | [Overlay](overlay.md) | Модальный слой | 3 | 6 | 3 | 6 · 3 · 0 · 0 | 2 | 0 |
-| [Floating layer](floating-layer.md) | Плавающий слой | 16 | 9 | 3 | 9 · 2 · 1 · 0 | 1 | 2 |
+| [Floating layer](floating-layer.md) | Плавающий слой | 16 | 9 | 3 | 9 · 2 · 1 · 0 | 1 | 1 |
 | [Metric](metric.md) | Показатель | 17 | 6 | 3 | 8 · 0 · 1 · 0 | 2 | 0 |
 | [Semantic indicator](semantic-indicator.md) | Смысловой индикатор (статус, тон, важность) | 28 | 7 | 1 | 6 · 1 · 1 · 0 | 2 | 1 |
 | [Data presentation](data-presentation.md) | Представление данных | 35 | 9 | 6 | 11 · 4 · 0 · 0 | 3 | 2 |

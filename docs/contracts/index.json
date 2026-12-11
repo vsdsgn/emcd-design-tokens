@@ -880,7 +880,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "b050b8686869",
+   "version": "5521e68d9abd",
    "file": "select.json",
    "md": "docs/components/select.md"
   },

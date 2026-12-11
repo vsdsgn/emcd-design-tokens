@@ -3,6 +3,7 @@
 import { computed, ref, useId, watch, onBeforeUnmount } from 'vue';
 import DsMenu from './DsMenu.vue';
 import DsMenuItem from './DsMenuItem.vue';
+import { trackModalSelect, revealSelectOption } from './overlay.js';
 const props = defineProps({
   size: { type: String, default: 'm' },          // m | l — как у Input рядом (XL снят 17.11)
   label: String,
@@ -27,6 +28,11 @@ const sel = computed(() => props.options.find((o) => o.value === model.value));
 const enabled = computed(() => props.options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0));
 const outside = (e) => { if (root.value && !root.value.contains(e.target)) open.value = false; };
 watch(open, (v) => { if (typeof document === 'undefined') return; if (v) document.addEventListener('mousedown', outside); else document.removeEventListener('mousedown', outside); });
+watch([open, blocked, trigger], ([shown, disabled, field], _, onCleanup) => {
+  const menu = root.value?.querySelector('.emcd-select__menu');
+  if (shown && !disabled && field && menu) onCleanup(trackModalSelect(field, menu));
+}, { flush: 'post' });
+watch([open, active], ([shown]) => { if (shown) revealSelectOption(trigger.value); }, { flush: 'post' });
 onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEventListener('mousedown', outside); });
 const openMenu = () => { open.value = true; const i = props.options.indexOf(sel.value); active.value = i >= 0 ? i : (enabled.value[0] ?? -1); };
 const choose = (o) => { if (o.disabled) return; model.value = o.value; open.value = false; trigger.value?.focus(); };

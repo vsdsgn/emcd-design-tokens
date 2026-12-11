@@ -660,6 +660,76 @@ function trackDatePopover(anchor, popover) {
     view.removeEventListener('scroll', onScroll, true);
   };
 }
+
+function trackModalSelect(trigger, menu) {
+  const body = trigger.closest('.emcd-modal__body');
+  const modal = body?.parentElement;
+  const list = menu.querySelector('[role="listbox"]');
+  const doc = trigger.ownerDocument;
+  const view = doc.defaultView;
+  if (!modal || !list || !view || !doc.documentElement.clientWidth) return () => {};
+
+  const inset = 8;
+  const gap = Math.max(0, parseFloat(view.getComputedStyle(menu).top) - trigger.parentElement.clientHeight) || 4;
+  const place = () => {
+    const field = trigger.getBoundingClientRect();
+    const bodyBounds = body.getBoundingClientRect();
+    const viewportWidth = doc.documentElement.clientWidth;
+    const viewportHeight = doc.documentElement.clientHeight;
+    // Fixed positioning escapes the body's overflow but stays in the dialog's stacking context.
+    // Measure its origin so the dialog's opening scale animation also positions the list correctly.
+    Object.assign(menu.style, { position: 'fixed', left: '0px', top: '0px', right: 'auto', width: `${trigger.offsetWidth}px` });
+    const origin = menu.getBoundingClientRect();
+    const scale = origin.width / trigger.offsetWidth || 1;
+    const width = Math.min(field.width, Math.max(0, viewportWidth - 2 * inset));
+    menu.style.width = `${width / scale}px`;
+    const style = view.getComputedStyle(menu);
+    const padding = (parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)) || 0;
+    const below = Math.max(0, viewportHeight - inset - field.bottom - gap);
+    const above = Math.max(0, field.top - gap - inset);
+    const scrollTop = list.scrollTop;
+    list.style.maxHeight = '';
+    const desired = (list.offsetHeight + padding) * scale;
+    const flip = desired > below && above > below;
+    const available = flip ? above : below;
+    list.style.maxHeight = `min(var(--size-menu-max-height, 320px), ${Math.max(0, available / scale - padding)}px)`;
+    list.scrollTop = scrollTop;
+    const left = field.left + (view.getComputedStyle(trigger).direction === 'rtl' ? field.width - width : 0);
+    const x = Math.max(inset, Math.min(left, viewportWidth - inset - width));
+    const top = flip ? field.top - gap - menu.getBoundingClientRect().height : field.bottom + gap;
+    menu.style.left = `${(x - origin.left) / scale}px`;
+    menu.style.top = `${(top - origin.top) / scale}px`;
+    menu.style.visibility = field.bottom <= bodyBounds.top || field.top >= bodyBounds.bottom ? 'hidden' : '';
+  };
+
+  const onScroll = (event) => { if (event.target !== list) place(); };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(trigger);
+  observer?.observe(body);
+  observer?.observe(list);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', onScroll, true);
+  modal.addEventListener('animationend', place);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', onScroll, true);
+    modal.removeEventListener('animationend', place);
+  };
+}
+
+function revealSelectOption(trigger) {
+  if (!trigger?.closest('.emcd-modal__body')) return;
+  const doc = trigger.ownerDocument;
+  const list = doc.getElementById(trigger.getAttribute('aria-controls'));
+  const option = doc.getElementById(trigger.getAttribute('aria-activedescendant'));
+  if (!list || !option || !list.contains(option)) return;
+  const bounds = list.getBoundingClientRect();
+  const rect = option.getBoundingClientRect();
+  if (rect.top < bounds.top) list.scrollTop -= bounds.top - rect.top;
+  else if (rect.bottom > bounds.bottom) list.scrollTop += rect.bottom - bounds.bottom;
+}
 // @overlay-core:end
 function useOverlay(ref, open, opts, trap = true) {
   const o = React.useRef(opts); o.current = opts;
@@ -1344,6 +1414,7 @@ export function Select({ size = 'm', labelPosition = 'above', label, hint, error
   const [active, setActive] = React.useState(-1);
   const root = React.useRef(null);
   const btn = React.useRef(null);
+  const menu = React.useRef(null);
   const isError = state === 'error' || !!error;
   const blocked = state === 'disabled' || state === 'skeleton';
   const msg = error || hint;
@@ -1355,6 +1426,11 @@ export function Select({ size = 'm', labelPosition = 'above', label, hint, error
     document.addEventListener('mousedown', out);
     return () => document.removeEventListener('mousedown', out);
   }, [isOpen, setOpen]);
+  useIsoLayoutEffect(() => {
+    if (!isOpen || !btn.current || !menu.current) return undefined;
+    return trackModalSelect(btn.current, menu.current);
+  }, [isOpen, blocked]);
+  useIsoLayoutEffect(() => { if (isOpen) revealSelectOption(btn.current); }, [isOpen, active]);
   const openMenu = () => { setOpen(true); const i = options.indexOf(sel); setActive(i >= 0 ? i : enabled[0] ?? -1); };
   const choose = (o) => { if (o.disabled) return; setCur(o.value); setOpen(false); if (btn.current) btn.current.focus(); };
   const onKey = (e) => {
@@ -1377,7 +1453,7 @@ export function Select({ size = 'm', labelPosition = 'above', label, hint, error
       h('span', { id: id + '-v', className: cx('emcd-select__value', !sel && 'emcd-select__value--placeholder') }, sel ? sel.label : placeholder),
       state === 'loading' && SPINNER('emcd-field__spinner'),
       h('span', { className: 'emcd-select__chevron' }, I.chevronDown())),
-      isOpen && !blocked && h(Menu, { size: menuSize, role: 'listbox', id: id + '-lb', label: typeof label === 'string' ? label : undefined, className: 'emcd-select__menu' },
+      isOpen && !blocked && h(Menu, { ref: menu, size: menuSize, role: 'listbox', id: id + '-lb', label: typeof label === 'string' ? label : undefined, className: 'emcd-select__menu' },
         state === 'loading' ? h('div', { className: 'emcd-menu__empty' }, 'Загружаем варианты…')
           : options.map((o, i) => h(MenuItem, { key: o.value ?? i, id: id + '-o' + i, label: o.label, description: o.description, leading: o.leading, disabled: o.disabled, selected: o.value === cur,
             'data-active': i === active ? '' : undefined, onMouseDown: (e) => e.preventDefault(), onMouseEnter: () => setActive(i), onClick: () => choose(o) })))),
