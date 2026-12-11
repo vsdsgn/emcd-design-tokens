@@ -1212,12 +1212,79 @@
       })));
   }
 
+  var DEMO_DEPOSIT = {
+    USDT: [
+      { value: 'ethereum', label: 'Ethereum (ERC-20)', address: 'DEMO-USDT-ETHEREUM-000000000000000000', minimum: '10 USDT', confirmations: '12' },
+      { value: 'tron', label: 'Tron (TRC-20)', address: 'DEMO-USDT-TRON-0000000000000000000000', minimum: '5 USDT', confirmations: '1' }
+    ],
+    XRP: [
+      { value: 'xrp-ledger', label: 'XRP Ledger', address: 'DEMO-XRP-LEDGER-00000000000000000000', minimum: '1 XRP', confirmations: '1', memo: '000042' }
+    ]
+  };
+
+  function DepositDemo({ compact }) {
+    var [open, setOpen] = React.useState(false);
+    var [coin, setCoin] = React.useState('');
+    var [network, setNetwork] = React.useState('');
+    var [qr, setQr] = React.useState(false);
+    var trigger = React.useRef(null);
+    var networks = DEMO_DEPOSIT[coin] || [];
+    var details = networks.find(function (option) { return option.value === network; });
+
+    function close() {
+      setQr(false);
+      setCoin('');
+      setNetwork('');
+      setOpen(false);
+      if (compact) requestAnimationFrame(function () { trigger.current?.focus(); });
+    }
+
+    var fields = div('demo-deposit__fields',
+      h(E.Select, { label: 'Монета', placeholder: 'Выбрать монету', value: coin,
+        options: Object.keys(DEMO_DEPOSIT).map(function (symbol) { return { value: symbol, label: symbol }; }),
+        onChange: function (symbol) { setCoin(symbol); setNetwork(''); } }),
+      h(E.Select, { label: 'Сеть', placeholder: 'Выбрать сеть', value: network, state: coin ? 'default' : 'disabled',
+        options: networks, onChange: setNetwork }));
+    var content = div('demo-deposit__content',
+      h('p', { className: 'demo-caption' }, 'Демо. Реквизиты и лимиты тестовые.'),
+      fields,
+      details && h(F, { key: details.value },
+        h(E.Address, { format: 'full', label: 'Адрес пополнения', address: details.address, onQR: function () { setQr(true); } }),
+        details.memo && h(E.Address, { format: 'full', label: 'Тег назначения', address: details.memo, showQR: false, copyLabel: 'Копировать тег' }),
+        h('dl', { className: 'emcd-kv-list' },
+          h(E.KeyValueRow, { label: 'Минимум', value: details.minimum }),
+          h(E.KeyValueRow, { label: 'Подтверждения сети', value: details.confirmations })),
+        h(E.Suggest, { layout: 'strip', tone: details.memo ? 'danger' : 'warning',
+          title: details.memo ? 'Укажи адрес и тег назначения' : 'Отправляй только ' + coin + ' в сети ' + details.label,
+          description: details.memo ? 'Отправляй только ' + coin + ' в сети ' + details.label + '.' : undefined,
+          primaryAction: false, close: false })));
+    var qrContent = details && div('demo-deposit__qr',
+      h('svg', { viewBox: '0 0 33 33', role: 'img', 'aria-label': 'QR-код тестового адреса', shapeRendering: 'crispEdges' },
+        h('rect', { width: 33, height: 33, fill: 'white' }),
+        h('use', { href: 'deposit-qr.svg#' + details.value, x: 4, y: 4, width: 25, height: 25 })),
+      h('p', { className: 'demo-caption' }, 'Демо-адрес. Не отправляй средства.' + (details.memo ? ' Тег назначения указывается отдельно.' : '')));
+    var qrPanel = details && (compact
+      ? h(E.Sheet, { open: qr, title: 'QR-код адреса', onClose: function () { setQr(false); } }, qrContent)
+      : h(E.Modal, { open: qr, width: 'sm', footer: 'none', title: 'QR-код адреса', onClose: function () { setQr(false); } }, qrContent));
+
+    return h('main', { className: 'demo-deposit' + (compact ? ' demo-deposit--compact' : '') },
+      compact && open
+        ? h(F, null, h(E.TopBar, { level: 'inner', title: 'Пополнение', onBack: close }),
+          h(E.Card, { padding: 'l', className: 'demo-deposit__card' }, content))
+        : h(E.PageHeader, { size: compact ? 'compact' : 'large', title: 'Кошелёк',
+          actions: h(E.Button, { ref: trigger, type: 'primary', label: 'Пополнить', onClick: function () { setOpen(true); } }) }),
+      !compact && h(E.Modal, { open: open, width: 'md', footer: 'none', title: 'Пополнение', onClose: close }, content),
+      qrPanel);
+  }
+
   var params = new URLSearchParams(location.search);
   var settingsGuard = params.get('guard') === '1';
   var useSettingsGuard = settingsGuard && (screen === 'web-settings' || screen === 'mw-settings-notify');
   var useToastPlacement = params.get('toast') === '1' && (screen === 'app-dashboard' || screen === 'mw-dashboard');
-  ReactDOM.createRoot(document.getElementById('root')).render(useSettingsGuard
-    ? h(UnsavedSettings, { compact: screen === 'mw-settings-notify' })
-    : useToastPlacement ? h(ToastPlacementDemo, { app: screen === 'app-dashboard' })
-      : h(SCREENS[screen] || WebDashboard));
+  var useDeposit = params.get('deposit') === '1' && (screen === 'web-dashboard' || screen === 'mw-dashboard');
+  var entry = h(SCREENS[screen] || WebDashboard);
+  if (useSettingsGuard) entry = h(UnsavedSettings, { compact: screen === 'mw-settings-notify' });
+  if (useToastPlacement) entry = h(ToastPlacementDemo, { app: screen === 'app-dashboard' });
+  if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });
+  ReactDOM.createRoot(document.getElementById('root')).render(entry);
 })();

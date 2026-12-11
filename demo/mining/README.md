@@ -73,6 +73,10 @@ npm run demo:mining -- mw-workers web-history   # выборочно
 
 [Мобильный веб](mw-dashboard.html?toast=1) показывает Card, [демо App](app-dashboard.html?toast=1) — Informer в каркасе iOS. Кнопка «Показать уведомление» запускает сценарий «Настройки сохранены». Проверь, что экран остаётся на месте, а при фокусе на крестике уведомление сохраняется. При ручном закрытии фокус возвращается к кнопке. Figma: Components → «📐 Конструкции», §3.15a (3538:28030).
 
+## Пополнение (T6, patterns §3.7a)
+
+Открой [Web](web-dashboard.html?deposit=1) или [мобильный веб](mw-dashboard.html?deposit=1) и нажми «Пополнить». У USDT есть Ethereum и Tron. У XRP нужно явно выбрать XRP Ledger. После выбора сети можно скопировать адрес или открыть его QR. Тег XRP копируется отдельно. Реквизиты и лимиты тестовые. [Образцы Web и Compact в Figma](https://www.figma.com/design/UDjWvuTrGircdBfkWG5Apq?node-id=3540-28839).
+
 ## Заглушки
 
 - **Шрифты.** Roobert PRO и IBM Plex Mono лицензионные, в репо их нет. На стенде скриншотов подставлены Liberation Sans / Liberation Mono (близкие метрики; `@font-face` только в `shots.mjs`; отключить — `DEMO_REAL_FONTS=1`). Ширина текста отличается на 1–5 %.

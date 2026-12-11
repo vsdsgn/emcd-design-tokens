@@ -78,6 +78,14 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-settings-guard--compact .demo-settings-guard__card { margin-inline: var(--layout-margin); }
 .demo-settings-guard--compact .demo-settings-guard__form { flex: 1; }
 .demo-settings-guard__save { margin-block-start: auto; }
+.demo-deposit { max-inline-size: 50rem; margin-inline: auto; padding: var(--layout-margin); }
+.demo-deposit--compact { padding: 0; min-block-size: 100dvh; }
+.demo-deposit--compact > .emcd-page-header,
+.demo-deposit__card { margin: var(--layout-margin); }
+.demo-deposit__content, .demo-deposit__fields { display: flex; flex-direction: column; gap: var(--space-16); }
+.demo-deposit__content > p, .demo-deposit__qr > p { margin: 0; }
+.demo-deposit__qr { display: grid; justify-items: center; gap: var(--space-16); text-align: center; }
+.demo-deposit__qr svg { inline-size: min(12rem, 100%); block-size: auto; }
 
 /* история */
 .demo-seg-wide { width: 284px; }
