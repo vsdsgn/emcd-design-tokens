@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "tooltip",
  "name": "Tooltip",
- "version": "785834eca43d",
+ "version": "39b8c999ff59",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -293,7 +293,7 @@
   "propsSource": "figma-naming-rules",
   "states": null,
   "notes": [
-   "Позиционирование — Floating UI: `flip` (fallbackPlacements: bottom, end, start), `shift`, `arrow`; уголок в коде — одна SVG-форма с пузырём."
+   "React и Vue используют общий расчёт для Tooltip с триггером. Если выбранная сторона выходит за край, проверяются противоположная и перпендикулярные стороны. Пузырь сдвигается в видимую область, уголок корректируется вдоль грани. Start / End зависят от направления текста. Положение пересчитывается при прокрутке и изменении размеров."
   ]
  },
  "implementations": {

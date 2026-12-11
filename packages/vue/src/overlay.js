@@ -275,6 +275,91 @@ function revealSelectOption(trigger) {
   if (rect.top < bounds.top) list.scrollTop -= bounds.top - rect.top;
   else if (rect.bottom > bounds.bottom) list.scrollTop += rect.bottom - bounds.bottom;
 }
+
+function trackTooltip(anchor, bubble, placement, arrow) {
+  const tip = bubble.querySelector('.emcd-tooltip__arrow');
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!tip || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const opposite = { top: 'bottom', bottom: 'top', start: 'end', end: 'start' };
+  const vertical = (side) => side === 'top' || side === 'bottom';
+  const originalWidth = bubble.style.maxWidth;
+  const originalShift = bubble.style.translate;
+  const originalArrowShift = tip.style.translate;
+  const swap = (prefix, choices, value) => {
+    bubble.classList.remove(...choices.map((choice) => prefix + choice));
+    if (value) bubble.classList.add(prefix + value);
+  };
+  const setSide = (side) => swap('emcd-tooltip--', Object.keys(opposite), side);
+  const setArrow = (align) => swap('emcd-tooltip--arrow-', ['start', 'end'], align === 'center' ? null : align);
+  const place = () => {
+    const width = doc.documentElement.clientWidth;
+    const height = doc.documentElement.clientHeight;
+    const field = anchor.getBoundingClientRect();
+    const rtl = view.getComputedStyle(anchor).direction === 'rtl';
+    const physical = rtl && !vertical(placement) ? opposite[placement] : placement;
+    const preferred = physical in opposite ? physical : 'top';
+    const perpendicular = vertical(preferred) ? (rtl ? ['end', 'start'] : ['start', 'end']) : ['top', 'bottom'];
+    const candidates = [preferred, opposite[preferred], ...perpendicular];
+    const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+
+    bubble.style.translate = originalShift;
+    tip.style.translate = originalArrowShift;
+    bubble.style.maxWidth = originalWidth;
+    const maxWidth = view.getComputedStyle(bubble).maxWidth;
+    const viewportMax = Math.max(0, width - inset * 2);
+    bubble.style.maxWidth = maxWidth === 'none' ? `${viewportMax}px` : `min(${maxWidth}, ${viewportMax}px)`;
+
+    let bestSide = preferred;
+    let bestOverflow = Infinity;
+    for (const side of candidates) {
+      setSide(side);
+      setArrow(rtl && vertical(side) && arrow !== 'center' ? opposite[arrow] : arrow);
+      const rect = bubble.getBoundingClientRect();
+      const overflow = vertical(side)
+        ? Math.max(0, inset - rect.top, rect.bottom - height + inset)
+        : Math.max(0, inset - rect.left, rect.right - width + inset);
+      if (overflow < bestOverflow) {
+        bestOverflow = overflow;
+        bestSide = side;
+      }
+      if (overflow === 0) break;
+    }
+    setSide(bestSide);
+    setArrow(rtl && vertical(bestSide) && arrow !== 'center' ? opposite[arrow] : arrow);
+    const rect = bubble.getBoundingClientRect();
+    const x = clamp(rect.left, inset, width - inset - rect.width) - rect.left;
+    const y = clamp(rect.top, inset, height - inset - rect.height) - rect.top;
+    bubble.style.translate = `${x}px ${y}px`;
+
+    // Move the arrow along the shifted edge, keeping it clear of the rounded corner.
+    const arrowBox = tip.getBoundingClientRect();
+    if (vertical(bestSide) && x) {
+      const center = clamp(field.left + field.width / 2, rect.left + x + 29, rect.right + x - 29);
+      tip.style.translate = `${center - arrowBox.left - arrowBox.width / 2}px 0px`;
+    } else if (!vertical(bestSide) && y) {
+      const center = clamp(field.top + field.height / 2, rect.top + y + 29, rect.bottom + y - 29);
+      tip.style.translate = `0px ${center - arrowBox.top - arrowBox.height / 2}px`;
+    }
+  };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(anchor);
+  observer?.observe(bubble);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', place, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', place, true);
+    setSide(placement);
+    setArrow(arrow);
+    bubble.style.translate = originalShift;
+    tip.style.translate = originalArrowShift;
+    bubble.style.maxWidth = originalWidth;
+  };
+}
 // @overlay-core:end
 
-export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover, trackModalSelect, revealSelectOption };
+export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover, trackModalSelect, revealSelectOption, trackTooltip };

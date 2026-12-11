@@ -90,7 +90,7 @@
 
 - Vue: `<DsTooltip>`; Flutter: `DsTooltip`.
 - Props: `placement`: top | bottom | start | end; `tone`: neutral | accent; `arrow`: center | start | end; `text`: string или слот.
-- Позиционирование — Floating UI: `flip` (fallbackPlacements: bottom, end, start), `shift`, `arrow`; уголок в коде — одна SVG-форма с пузырём.
+- React и Vue используют общий расчёт для Tooltip с триггером. Если выбранная сторона выходит за край, проверяются противоположная и перпендикулярные стороны. Пузырь сдвигается в видимую область, уголок корректируется вдоль грани. Start / End зависят от направления текста. Положение пересчитывается при прокрутке и изменении размеров.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 14.11 (Accent `text/on-accent`, обводка `border/default` на `overlay surface`) не перезапускался.

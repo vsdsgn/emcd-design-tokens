@@ -730,6 +730,91 @@ function revealSelectOption(trigger) {
   if (rect.top < bounds.top) list.scrollTop -= bounds.top - rect.top;
   else if (rect.bottom > bounds.bottom) list.scrollTop += rect.bottom - bounds.bottom;
 }
+
+function trackTooltip(anchor, bubble, placement, arrow) {
+  const tip = bubble.querySelector('.emcd-tooltip__arrow');
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!tip || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const opposite = { top: 'bottom', bottom: 'top', start: 'end', end: 'start' };
+  const vertical = (side) => side === 'top' || side === 'bottom';
+  const originalWidth = bubble.style.maxWidth;
+  const originalShift = bubble.style.translate;
+  const originalArrowShift = tip.style.translate;
+  const swap = (prefix, choices, value) => {
+    bubble.classList.remove(...choices.map((choice) => prefix + choice));
+    if (value) bubble.classList.add(prefix + value);
+  };
+  const setSide = (side) => swap('emcd-tooltip--', Object.keys(opposite), side);
+  const setArrow = (align) => swap('emcd-tooltip--arrow-', ['start', 'end'], align === 'center' ? null : align);
+  const place = () => {
+    const width = doc.documentElement.clientWidth;
+    const height = doc.documentElement.clientHeight;
+    const field = anchor.getBoundingClientRect();
+    const rtl = view.getComputedStyle(anchor).direction === 'rtl';
+    const physical = rtl && !vertical(placement) ? opposite[placement] : placement;
+    const preferred = physical in opposite ? physical : 'top';
+    const perpendicular = vertical(preferred) ? (rtl ? ['end', 'start'] : ['start', 'end']) : ['top', 'bottom'];
+    const candidates = [preferred, opposite[preferred], ...perpendicular];
+    const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+
+    bubble.style.translate = originalShift;
+    tip.style.translate = originalArrowShift;
+    bubble.style.maxWidth = originalWidth;
+    const maxWidth = view.getComputedStyle(bubble).maxWidth;
+    const viewportMax = Math.max(0, width - inset * 2);
+    bubble.style.maxWidth = maxWidth === 'none' ? `${viewportMax}px` : `min(${maxWidth}, ${viewportMax}px)`;
+
+    let bestSide = preferred;
+    let bestOverflow = Infinity;
+    for (const side of candidates) {
+      setSide(side);
+      setArrow(rtl && vertical(side) && arrow !== 'center' ? opposite[arrow] : arrow);
+      const rect = bubble.getBoundingClientRect();
+      const overflow = vertical(side)
+        ? Math.max(0, inset - rect.top, rect.bottom - height + inset)
+        : Math.max(0, inset - rect.left, rect.right - width + inset);
+      if (overflow < bestOverflow) {
+        bestOverflow = overflow;
+        bestSide = side;
+      }
+      if (overflow === 0) break;
+    }
+    setSide(bestSide);
+    setArrow(rtl && vertical(bestSide) && arrow !== 'center' ? opposite[arrow] : arrow);
+    const rect = bubble.getBoundingClientRect();
+    const x = clamp(rect.left, inset, width - inset - rect.width) - rect.left;
+    const y = clamp(rect.top, inset, height - inset - rect.height) - rect.top;
+    bubble.style.translate = `${x}px ${y}px`;
+
+    // Move the arrow along the shifted edge, keeping it clear of the rounded corner.
+    const arrowBox = tip.getBoundingClientRect();
+    if (vertical(bestSide) && x) {
+      const center = clamp(field.left + field.width / 2, rect.left + x + 29, rect.right + x - 29);
+      tip.style.translate = `${center - arrowBox.left - arrowBox.width / 2}px 0px`;
+    } else if (!vertical(bestSide) && y) {
+      const center = clamp(field.top + field.height / 2, rect.top + y + 29, rect.bottom + y - 29);
+      tip.style.translate = `0px ${center - arrowBox.top - arrowBox.height / 2}px`;
+    }
+  };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(anchor);
+  observer?.observe(bubble);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', place, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', place, true);
+    setSide(placement);
+    setArrow(arrow);
+    bubble.style.translate = originalShift;
+    tip.style.translate = originalArrowShift;
+    bubble.style.maxWidth = originalWidth;
+  };
+}
 // @overlay-core:end
 function useOverlay(ref, open, opts, trap = true) {
   const o = React.useRef(opts); o.current = opts;
@@ -1115,17 +1200,36 @@ let tooltipLeft = 0; // когда курсор ушёл с последнего
 export function Tooltip({ placement = 'top', tone = 'neutral', arrow = 'center', text, children, open, className, ...rest }) {
   const id = useId();
   const [hidden, setHidden] = React.useState(false);
+  const [hovered, setHovered] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  const anchorRef = React.useRef(null);
+  const bubbleRef = React.useRef(null);
   // 08.12 (E-502): задержка показа по наведению — одно число, в контракте Tooltip: 500 мс; с соседнего триггера в пределах 300 мс — сразу (data-warm); фокус — сразу.
   // Задержка действует под классом emcd-fit (NM-26); без него показ мгновенный, как раньше.
   const [warm, setWarm] = React.useState(false);
-  const bubble = h('span', { role: 'tooltip', id, className: cx('emcd-tooltip', 'emcd-tooltip--' + placement, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && 'emcd-tooltip--arrow-' + arrow, className), ...rest }, h('span', { className: 'emcd-tooltip__text' }, text), TIP_ARROW);
+  const visible = children != null && open !== false && !hidden && (open || hovered || focused);
+  useIsoLayoutEffect(() => {
+    if (!visible || !anchorRef.current || !bubbleRef.current) return undefined;
+    return trackTooltip(anchorRef.current, bubbleRef.current, placement, arrow);
+  }, [visible, placement, arrow, tone, className]);
+  const bubble = h('span', { ref: bubbleRef, role: 'tooltip', id, className: cx('emcd-tooltip', 'emcd-tooltip--' + placement, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && 'emcd-tooltip--arrow-' + arrow, className), ...rest }, h('span', { className: 'emcd-tooltip__text' }, text), TIP_ARROW);
   if (children == null) return bubble;
   // 08.12 (E-492): прежний aria-describedby триггера сохраняется, id подсказки добавляется; open=false — подсказки в DOM нет, ссылки на неё тоже
   const own = React.isValidElement(children) ? children.props['aria-describedby'] : undefined;
   const trigger = React.isValidElement(children) ? React.cloneElement(children, { 'aria-describedby': open === false ? own : [own, id].filter(Boolean).join(' ') }) : children;
-  return h('span', { className: 'emcd-tooltip-anchor', 'data-open': open ? '' : undefined, 'data-hidden': hidden ? '' : undefined, 'data-warm': warm ? '' : undefined,
-    onMouseEnter: () => setWarm(Date.now() - tooltipLeft < TOOLTIP_WARM), onKeyDown: (e) => { if (e.key === 'Escape') setHidden(true); },
-    onMouseLeave: () => { tooltipLeft = Date.now(); setHidden(false); }, onBlur: () => setHidden(false) }, trigger, open === false ? null : bubble);
+  return h('span', { ref: anchorRef, className: 'emcd-tooltip-anchor', 'data-open': open ? '' : undefined, 'data-hidden': hidden ? '' : undefined, 'data-warm': warm ? '' : undefined,
+    onMouseEnter: () => { setHovered(true); setWarm(Date.now() - tooltipLeft < TOOLTIP_WARM); },
+    onKeyDown: (e) => {
+      if (e.key === 'Escape' && !e.defaultPrevented && visible && bubbleRef.current &&
+          getComputedStyle(bubbleRef.current).visibility === 'visible') {
+        e.preventDefault();
+        setHidden(true);
+      }
+    },
+    onMouseLeave: () => { tooltipLeft = Date.now(); setHovered(false); setHidden(false); },
+    onFocus: () => setFocused(true),
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) { setFocused(false); setHidden(false); } },
+  }, trigger, open === false ? null : bubble);
 }
 
 const TOAST_GLYPH = { info: 'M12 11v5M12 7.8h.01', success: 'M8 12.3l2.8 2.8 5.2-5.6', warning: 'M12 7.5v5M12 16.2h.01', danger: 'M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6' };
