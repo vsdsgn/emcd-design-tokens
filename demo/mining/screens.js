@@ -1365,6 +1365,81 @@
     return { id: i + 1, name: 'worker-' + (i + 1), site: i < 6 ? 'Север' : 'Юг', rejects: rejects, writable: i !== 5 };
   });
 
+  function sortWorkersByRejects(rows, direction) {
+    if (direction === 'none') return rows;
+    return [...rows].sort(function (a, b) {
+      if (a.rejects == null || b.rejects == null) return Number(a.rejects == null) - Number(b.rejects == null);
+      return (a.rejects - b.rejects) * (direction === 'descending' ? -1 : 1);
+    });
+  }
+
+  function workerRejects(row) {
+    return row.rejects == null
+      ? h('span', { 'aria-label': 'Нет данных' }, '—')
+      : amt(row.rejects.toFixed(2), '%');
+  }
+
+  var WORKER_SORT_OPTIONS = [
+    { value: 'none', label: 'По имени' },
+    { value: 'descending', label: 'Реджекты: по убыванию' },
+    { value: 'ascending', label: 'Реджекты: по возрастанию' }
+  ];
+
+  function CompactWorkerSortDemo() {
+    var [order, setOrder] = React.useState(function () {
+      var saved = new URL(location.href).searchParams.get('order');
+      return WORKER_SORT_OPTIONS.some(function (option) { return option.value === saved; }) ? saved : 'none';
+    });
+    var [draft, setDraft] = React.useState(order);
+    var [open, setOpen] = React.useState(false);
+    var groupName = React.useId();
+    var applied = WORKER_SORT_OPTIONS.find(function (option) { return option.value === order; });
+    var rows = sortWorkersByRejects(BULK_WORKERS, order);
+
+    function openFilters() {
+      setDraft(order);
+      setOpen(true);
+    }
+
+    function closeFilters() {
+      setOpen(false);
+    }
+
+    function applyOrder(e) {
+      e.preventDefault();
+      var next = new URL(location.href);
+      if (draft === 'none') next.searchParams.delete('order');
+      else next.searchParams.set('order', draft);
+      history.replaceState(history.state, '', next);
+      setOrder(draft);
+      closeFilters();
+    }
+
+    var formId = groupName + '-form';
+    return h(MwShell, { tab: 'Воркеры' },
+      h('section', { 'aria-label': 'Список воркеров', className: 'demo-worker-state' },
+        h(E.SectionHeader, { title: 'Реджекты · 24 ч', level: 2,
+          caption: h('span', { role: 'status' }, applied.label),
+          trailing: h(E.Button, { type: 'tertiary', size: 'm', label: 'Фильтры', 'aria-haspopup': 'dialog',
+            iconLeft: h(E.Icon, { name: 'tuning' }), onClick: openFilters }) }),
+        h(E.Card, { padding: 's' },
+          h('ul', { className: 'emcd-list demo-worker-state__list', 'aria-label': 'Воркеры' },
+            rows.map(function (row, i) {
+              return h(E.ListItem, { key: row.id, as: 'li', size: 'm', label: row.name,
+                description: row.site, trailing: workerRejects(row), divider: i < rows.length - 1 });
+            })))),
+      h(E.Sheet, { open: open, title: 'Фильтры', onClose: closeFilters,
+        footer: h(E.Button, { fullWidth: true, label: 'Применить', htmlType: 'submit', form: formId,
+          disabled: draft === order }) },
+        h('form', { id: formId, onSubmit: applyOrder },
+          h(E.RadioGroup, { legend: 'Сортировка', className: 'demo-worker-sort__options' },
+            WORKER_SORT_OPTIONS.map(function (option) {
+              return h(E.Radio, { key: option.value, status: draft === option.value, label: option.label,
+                name: groupName, value: option.value,
+                onChange: function (checked) { if (checked) setDraft(option.value); } });
+            })))));
+  }
+
   function BulkWorkersDemo() {
     var [query, setQuery] = React.useState('Север');
     var [page, setPage] = React.useState(1);
@@ -1379,13 +1454,9 @@
     var announcement = React.useRef(null);
     var progress = React.useRef(null);
     var term = query.trim().toLocaleLowerCase('ru');
-    var rows = BULK_WORKERS.filter(function (row) {
+    var rows = sortWorkersByRejects(BULK_WORKERS.filter(function (row) {
       return [row.site, row.name].some(function (value) { return value.toLocaleLowerCase('ru').includes(term); });
-    });
-    if (sort.dir !== 'none') rows.sort(function (a, b) {
-      if (a.rejects == null || b.rejects == null) return Number(a.rejects == null) - Number(b.rejects == null);
-      return (a.rejects - b.rejects) * (sort.dir === 'descending' ? -1 : 1);
-    });
+    }), sort.dir);
     var pageRows = rows.slice((page - 1) * BULK_PAGE_SIZE, page * BULK_PAGE_SIZE);
     var onPage = pageRows.filter(function (row) { return selected.includes(row.id); }).length;
     var allPage = onPage > 0 && onPage === pageRows.length;
@@ -1474,11 +1545,7 @@
         } }, row.name);
       } },
       { key: 'site', label: 'Площадка' },
-      { key: 'rejects', label: 'Реджекты · 24 ч', align: 'end', sortable: true, render: function (row) {
-        return row.rejects == null
-          ? h('span', { 'aria-label': 'Нет данных' }, '—')
-          : amt(row.rejects.toFixed(2), '%');
-      } },
+      { key: 'rejects', label: 'Реджекты · 24 ч', align: 'end', sortable: true, render: workerRejects },
       { key: 'result', label: 'Результат', render: rowResult }
     ];
     var failureCount = outcome?.failedIds.length || 0;
@@ -1545,6 +1612,7 @@
   if (useToastPlacement) entry = h(ToastPlacementDemo, { app: screen === 'app-dashboard' });
   if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });
   if (params.get('bulk') === '1' && screen === 'web-workers') entry = h(BulkWorkersDemo);
+  if (params.get('sort') === '1' && screen === 'mw-workers') entry = h(CompactWorkerSortDemo);
   var workerState = params.get('state');
   if (workerState === 'partial' && (screen === 'web-workers' || screen === 'mw-workers')) {
     entry = h(PartialWorkersDemo, { compact: screen === 'mw-workers' });

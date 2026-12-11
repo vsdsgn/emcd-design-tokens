@@ -92,6 +92,7 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-worker-state__steps li + li { margin-block-start: var(--space-8); }
 .demo-bulk { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
 .demo-bulk__link { color: var(--text-accent); }
+.demo-worker-sort__options { display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; }
 .demo-bulk__actions { position: sticky; inset-block-end: var(--space-24); align-self: center; z-index: var(--layer-sticky); }
 .demo-bulk__progress { margin-block-start: var(--space-8); padding: var(--space-12); background: var(--surface-level-1); border-radius: var(--radius-control); }
 
