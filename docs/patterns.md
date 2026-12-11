@@ -406,6 +406,11 @@ Components → «📐 Лейауты»: компоненты `Layout / Web` (Pag
 - **Источник:** основной майнинг — «🟣 Web App — Migration test» / «🟣 App — Migration test», только оригинальные страницы (эталон App — CURRENT 112802:81743; см. начало §3); сверка 03.12 — «Geometria Web — Migration test», «WL (B2C) — Migration test», «WL (B2B) — Migration test», «Geometria App — Migration test», «Mining US — Migration test».
 - **Образец:** Components → 📐 Конструкции, §3.4 (3061:1375); Web + Compact, Light (P3, 04.12).
 
+### 3.4a Сводка статусов другого продукта (Q4, 11.12)
+
+- В коде `StatusSummary` и `DsStatusSummary` принимают `items` с полями `label`, `value` и `tone`. Порядок задаёт продукт. Обработчик плитки получает выбранный элемент. При включённой общей ссылке задать подпись и обработчик `onAllLink` в React или `@all` в Vue.
+- В текущих вариантах Figma три плитки с доступными свойствами вложенных Stat card. Для другого количества собрать группу экземпляров Stat card и при необходимости Button Link. Для Mining применять пресет §3.4. [Контракт](components/status-summary.md)
+
 ### 3.5 Фильтры + таблица
 
 - **Где:** Web App — «Воркеры», «Счета» (активы), «История»; WL B2B — user list; Мониторинг — устройства + `Table summary bar` (18232:101518); прошивка — две таблицы без фильтров (37:36848), списка устройств нет; WL продукт мобильный — воркеры (таблица 4 колонки на 375).

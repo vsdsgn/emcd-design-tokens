@@ -107,6 +107,60 @@ const mountR = async (C, props, children) => rMount(h(R[C], props, children));
 // Vue: события React-стиля (onRetry) совпадают с слушателями Vue; children — слот default
 const mountV = async (C, props, children, wrap) => { const Comp = await V('Ds' + C); return vMount(() => { const n = vh(Comp, props, children == null ? undefined : { default: () => children }); return wrap ? wrap(n) : n; }); };
 
+both('Q4 Status summary', async (side, mount) => {
+  const items = [
+    { tone: 'warning', label: 'Ждут ответа', value: 3 },
+    { tone: 'danger', label: 'Просрочены', value: 0 },
+    { tone: 'neutral', label: 'Новые', value: 5 },
+    { tone: 'success', label: 'Решены', value: 18 },
+  ];
+  const runClick = async (element) => {
+    if (side === 'React') await rClick(element);
+    else { click(element); await tick(); }
+  };
+  for (const layout of ['column', 'row']) {
+    const events = [];
+    const summary = await mount('StatusSummary', {
+      layout,
+      items,
+      allLinkLabel: 'Все обращения',
+      onItem: (item) => events.push(item),
+      [side === 'React' ? 'onAllLink' : 'onAll']: () => events.push('all'),
+    });
+    const tiles = '.emcd-status-summary__tile';
+    const labels = txt(`${tiles} .emcd-stat__label`);
+    const values = txt(`${tiles} .emcd-stat__value`);
+    check(`${side} Q4 ${layout}: четыре статуса в порядке продукта, ноль сохранён`,
+      labels.join('|') === items.map((item) => item.label).join('|') &&
+      values.join('|') === items.map((item) => item.value).join('|'));
+    const links = qa(`${tiles} button.emcd-stat__link`);
+    const all = q('.emcd-status-summary__all');
+    check(`${side} Q4 ${layout}: свои имена у переходов`,
+      links.map((link) => link.getAttribute('aria-label')).join('|') === items.map((item) => `${item.label}, ${item.value}`).join('|') &&
+      all?.textContent.trim() === 'Все обращения');
+    if (links[1]) await runClick(links[1]);
+    if (all) await runClick(all);
+    check(`${side} Q4 ${layout}: события передают выбранный статус и общее действие`,
+      events.length === 2 && events[0]?.label === items[1].label &&
+      events[0].value === items[1].value && events[0].tone === items[1].tone && events[1] === 'all', JSON.stringify(events));
+    await summary.unmount();
+  }
+
+  const mining = await mount('StatusSummary', { offline: 9, unstable: 1, active: 40 });
+  check(`${side} Q4: Mining сохраняет три статуса и общую ссылку`,
+    txt('.emcd-stat__label').join('|') === 'Отключённые|Нестабильные|Активные' &&
+    txt('.emcd-stat__value').join('|') === '9|1|40' &&
+    q('.emcd-status-summary__all')?.textContent.trim() === 'Все воркеры');
+  await mining.unmount();
+
+  const loading = await mount('StatusSummary', { items, skeleton: true, showAllLink: false });
+  check(`${side} Q4: загрузка сохраняет количество плиток и скрывает переходы`,
+    q('.emcd-status-summary')?.getAttribute('aria-busy') === 'true' &&
+    qa('.emcd-status-summary__tile.emcd-stat--skeleton').length === items.length &&
+    !q('.emcd-status-summary button'));
+  await loading.unmount();
+});
+
 // Q6 regressions: both renderers, opt-in pagination and bidi markup.
 both('Q6 pagination + bidi', async (side, mount) => {
   let rows = Array.from({length:10000}, (_,id)=>({id,value:`row-${id}`}));
