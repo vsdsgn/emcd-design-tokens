@@ -1392,7 +1392,7 @@
   ];
   var WORKER_SITE_LABELS = { north: 'Север', south: 'Юг', retired: 'Запад' };
 
-  function WorkerFiltersDemo({ compact = true, withFilters = false }) {
+  function WorkerFiltersDemo({ compact = true, withFilters = false, floating = false }) {
     var [applied, setApplied] = React.useState(function () {
       var saved = new URL(location.href).searchParams;
       var order = saved.get('order');
@@ -1517,16 +1517,25 @@
         h(E.Checkbox, { status: applied.data, label: 'Только с данными',
           onChange: function (data) { save({ ...applied, data: data }); } })));
 
-    return h(Shell, { tab: 'Воркеры' },
+    var filterLabel = count ? 'Фильтры, активных: ' + count : 'Фильтры';
+    var filterBadge = count > 0 && h(E.Badge, {
+      size: 's', tone: 'neutral', content: 'number', value: count,
+      className: floating ? 'demo-filter-fab__badge' : undefined, 'aria-hidden': true
+    });
+    var dock = floating && div('demo-fab-dock demo-filter-fab-dock',
+      h('span', { className: 'demo-filter-fab' },
+        h(E.FloatingButton, { ref: trigger, layout: 'extended', size: 'm', type: 'secondary', icon: 'tuning',
+          label: 'Фильтры', 'aria-label': filterLabel, 'aria-haspopup': 'dialog', onClick: openFilters }),
+        filterBadge));
+    var inlineTrigger = compact && !floating && h(E.Button, { ref: trigger, type: 'tertiary', size: 'm',
+      'aria-haspopup': 'dialog', 'aria-label': filterLabel, iconLeft: h(E.Icon, { name: 'tuning' }), onClick: openFilters },
+      filterBadge ? h('span', { className: 'demo-worker-filter__label' }, 'Фильтры', filterBadge) : 'Фильтры');
+
+    return h(Shell, { tab: 'Воркеры', bar: dock },
       h('section', { 'aria-label': 'Список воркеров', className: 'demo-worker-state' },
         webFilters,
         compact && h(E.SectionHeader, { title: 'Реджекты · 24 ч', level: 2,
-          caption: h('span', { role: 'status' }, sort.label),
-          trailing: h(E.Button, { ref: trigger, type: 'tertiary', size: 'm', 'aria-haspopup': 'dialog',
-            'aria-label': count ? 'Фильтры, активных: ' + count : 'Фильтры',
-            iconLeft: h(E.Icon, { name: 'tuning' }), onClick: openFilters },
-            count ? h('span', { className: 'demo-worker-filter__label' }, 'Фильтры',
-              h(E.Badge, { size: 's', tone: 'neutral', content: 'number', value: count, 'aria-hidden': true })) : 'Фильтры') }),
+          caption: h('span', { role: 'status' }, sort.label), trailing: inlineTrigger }),
         withFilters && h('div', { className: 'demo-worker-filter__summary' },
           h('span', { className: 'demo-caption', role: 'status' }, 'Показано ' + rows.length + ' из ' + BULK_WORKERS.length),
           count > 0 && (compact || rows.length > 0) && h(E.Button, { type: 'link', size: 's', label: 'Сбросить фильтры', onClick: resetFilters }),
@@ -1724,7 +1733,7 @@
   if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });
   if (params.get('bulk') === '1' && screen === 'web-workers') entry = h(BulkWorkersDemo);
   if ((params.get('sort') === '1' || params.get('filters') === '1') && screen === 'mw-workers') {
-    entry = h(WorkerFiltersDemo, { withFilters: params.get('filters') === '1' });
+    entry = h(WorkerFiltersDemo, { withFilters: params.get('filters') === '1', floating: params.get('fab') === '1' });
   }
   if (params.get('filters') === '1' && screen === 'web-workers') entry = h(WorkerFiltersDemo, { compact: false, withFilters: true });
   var workerState = params.get('state');
