@@ -96,6 +96,8 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-worker-filter__summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); }
 .demo-worker-filter__summary > p { flex: 1 0 100%; margin: 0; }
 .demo-worker-filter__label { display: inline-flex; align-items: center; gap: var(--space-8); }
+.demo-worker-filter__inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
+.demo-worker-filter__inline > .emcd-field { flex: 0 1 16rem; min-width: 0; }
 .demo-bulk__actions { position: sticky; inset-block-end: var(--space-24); align-self: center; z-index: var(--layer-sticky); }
 .demo-bulk__progress { margin-block-start: var(--space-8); padding: var(--space-12); background: var(--surface-level-1); border-radius: var(--radius-control); }
 

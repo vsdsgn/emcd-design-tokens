@@ -1392,7 +1392,7 @@
   ];
   var WORKER_SITE_LABELS = { north: 'Север', south: 'Юг', retired: 'Запад' };
 
-  function CompactWorkerSortDemo({ withFilters = false }) {
+  function WorkerFiltersDemo({ compact = true, withFilters = false }) {
     var [applied, setApplied] = React.useState(function () {
       var saved = new URL(location.href).searchParams;
       var order = saved.get('order');
@@ -1400,7 +1400,8 @@
       return {
         order: WORKER_SORT_OPTIONS.some(function (option) { return option.value === order; }) ? order : 'none',
         site: withFilters && Object.hasOwn(WORKER_SITE_LABELS, site) ? site : '',
-        data: withFilters && saved.get('data') === 'known'
+        data: withFilters && saved.get('data') === 'known',
+        query: compact ? '' : saved.get('q') || ''
       };
     });
     var [draft, setDraft] = React.useState(applied);
@@ -1409,9 +1410,12 @@
     var groupName = React.useId();
     var sort = WORKER_SORT_OPTIONS.find(function (option) { return option.value === applied.order; });
     var retired = applied.site === 'retired';
+    var Shell = compact ? MwShell : WebShell;
+    var term = applied.query.trim().toLowerCase();
     var count = Number(Boolean(applied.site)) + Number(applied.data);
     var rows = sortWorkersByRejects(BULK_WORKERS.filter(function (row) {
-      return (!applied.site || row.site === WORKER_SITE_LABELS[applied.site]) && (!applied.data || row.rejects != null);
+      return (!applied.site || row.site === WORKER_SITE_LABELS[applied.site]) &&
+        (!applied.data || row.rejects != null) && row.name.toLowerCase().includes(term);
     }), applied.order);
     var dirty = draft.order !== applied.order || draft.site !== applied.site || draft.data !== applied.data;
 
@@ -1426,6 +1430,7 @@
       var next = new URL(location.href);
       var params = { order: nextFilters.order === 'none' ? '' : nextFilters.order };
       if (withFilters) Object.assign(params, { site: nextFilters.site, data: nextFilters.data ? 'known' : '' });
+      if (!compact) params.q = nextFilters.query;
       Object.entries(params).forEach(function ([key, value]) {
         if (value) next.searchParams.set(key, value);
         else next.searchParams.delete(key);
@@ -1466,7 +1471,7 @@
 
     var worker = new URL(location.href).searchParams.get('worker');
     var details = withFilters && BULK_WORKERS.find(function (row) { return row.name === worker; });
-    if (details) return h(MwShell, { tab: 'Воркеры' },
+    if (details) return h(Shell, { tab: 'Воркеры' },
       h('section', { 'aria-label': details.name, className: 'demo-worker-state' },
         h(E.SectionHeader, { title: details.name, level: 2 }),
         h(E.Card, { padding: 'l' }, h('dl', { className: 'emcd-kv-list' },
@@ -1476,13 +1481,46 @@
 
     var formId = groupName + '-form';
     var activeSummary = [applied.site && ('Площадка: ' + WORKER_SITE_LABELS[applied.site] + (retired ? ' (недоступно)' : '')),
-      applied.data && 'Только с данными'].filter(Boolean).join(' · ');
+      applied.data && 'Только с данными', term && ('Поиск: ' + applied.query.trim())].filter(Boolean).join(' · ');
     var siteOptions = retired
       ? [...WORKER_SITE_OPTIONS, { value: 'retired', label: 'Запад · Недоступно', disabled: true }]
       : WORKER_SITE_OPTIONS;
-    return h(MwShell, { tab: 'Воркеры' },
+    function clearSearch() {
+      save({ ...applied, query: '' });
+      trigger.current?.focus();
+    }
+
+    var list = compact
+      ? h('ul', { className: 'emcd-list demo-worker-state__list', 'aria-label': 'Воркеры' },
+        rows.map(function (row, i) {
+          return h(E.ListItem, { key: row.id, as: 'li', size: 'm',
+            label: withFilters ? h('a', { href: detailUrl(row), className: 'demo-bulk__link' }, row.name) : row.name,
+            description: row.site, trailing: workerRejects(row), divider: i < rows.length - 1 });
+        }))
+      : h(E.Table, { label: 'Воркеры', density: 'regular', rows: rows,
+        sort: { key: 'rejects', dir: applied.order }, onSort: function (next) { save({ ...applied, order: next.dir }); },
+        columns: [
+          { key: 'name', label: 'Воркер', render: function (row) { return h('a', { href: detailUrl(row), className: 'demo-bulk__link' }, row.name); } },
+          { key: 'site', label: 'Площадка' },
+          { key: 'rejects', label: 'Реджекты · 24 ч', sortable: true, align: 'end', render: workerRejects }
+        ] });
+    var webFilters = !compact && div('demo-worker-state',
+      h(E.Input, { ref: trigger, type: 'search', value: applied.query, placeholder: 'Поиск по имени воркера',
+        'aria-label': 'Поиск по имени воркера', leading: h(E.Icon, { name: 'search' }),
+        trailing: applied.query && h(E.IconButton, { type: 'link', size: 's', label: 'Очистить поиск',
+          icon: h(E.Icon, { name: 'close' }), onClick: clearSearch }),
+        onKeyDown: function (e) { if (e.key === 'Escape' && applied.query) { e.preventDefault();clearSearch(); } },
+        onChange: function (e) { save({ ...applied, query: e.target.value }); } }),
+      div('demo-worker-filter__inline',
+        h(E.Select, { label: 'Площадка', labelPosition: 'on-border', options: siteOptions, value: applied.site,
+          onChange: function (site) { save({ ...applied, site: site }); } }),
+        h(E.Checkbox, { status: applied.data, label: 'Только с данными',
+          onChange: function (data) { save({ ...applied, data: data }); } })));
+
+    return h(Shell, { tab: 'Воркеры' },
       h('section', { 'aria-label': 'Список воркеров', className: 'demo-worker-state' },
-        h(E.SectionHeader, { title: 'Реджекты · 24 ч', level: 2,
+        webFilters,
+        compact && h(E.SectionHeader, { title: 'Реджекты · 24 ч', level: 2,
           caption: h('span', { role: 'status' }, sort.label),
           trailing: h(E.Button, { ref: trigger, type: 'tertiary', size: 'm', 'aria-haspopup': 'dialog',
             'aria-label': count ? 'Фильтры, активных: ' + count : 'Фильтры',
@@ -1491,21 +1529,16 @@
               h(E.Badge, { size: 's', tone: 'neutral', content: 'number', value: count, 'aria-hidden': true })) : 'Фильтры') }),
         withFilters && h('div', { className: 'demo-worker-filter__summary' },
           h('span', { className: 'demo-caption', role: 'status' }, 'Показано ' + rows.length + ' из ' + BULK_WORKERS.length),
-          count > 0 && h(E.Button, { type: 'link', size: 's', label: 'Сбросить фильтры', onClick: resetFilters }),
-          count > 0 && rows.length > 0 && h('p', { className: 'demo-caption' }, activeSummary)),
+          count > 0 && (compact || rows.length > 0) && h(E.Button, { type: 'link', size: 's', label: 'Сбросить фильтры', onClick: resetFilters }),
+          compact && count > 0 && rows.length > 0 && h('p', { className: 'demo-caption' }, activeSummary)),
         retired && h(E.Suggest, { layout: 'strip', tone: 'warning', title: 'Площадка «Запад» недоступна',
           description: 'Площадку удалили из справочника.', close: false, primaryLabel: 'Снять фильтр',
           onPrimary: function () { save({ ...applied, site: '' }); trigger.current?.focus(); } }),
         h(E.Card, { padding: 's' },
-          rows.length
-            ? h('ul', { className: 'emcd-list demo-worker-state__list', 'aria-label': 'Воркеры' },
-              rows.map(function (row, i) {
-                return h(E.ListItem, { key: row.id, as: 'li', size: 'm',
-                  label: withFilters ? h('a', { href: detailUrl(row), className: 'demo-bulk__link' }, row.name) : row.name,
-                  description: row.site, trailing: workerRejects(row), divider: i < rows.length - 1 });
-              }))
-            : h(E.EmptyState, { size: 's', title: 'Ничего не найдено', text: activeSummary }))),
-      h(E.Sheet, { open: open, title: 'Фильтры', onClose: closeFilters,
+          rows.length ? list : h(E.EmptyState, { size: 's', title: 'Ничего не найдено', text: activeSummary,
+            actions: !compact && h(E.Button, { type: 'link', size: 's', label: count ? 'Сбросить фильтры' : 'Очистить поиск',
+              onClick: count ? resetFilters : clearSearch }) }))),
+      compact && h(E.Sheet, { open: open, title: 'Фильтры', onClose: closeFilters,
         footer: h(E.Button, { fullWidth: true, label: 'Применить', htmlType: 'submit', form: formId, disabled: !dirty }) },
         h('form', { id: formId, onSubmit: applyFilters, className: 'demo-worker-state' },
           selectGroup('Сортировка', 'order', WORKER_SORT_OPTIONS),
@@ -1691,8 +1724,9 @@
   if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });
   if (params.get('bulk') === '1' && screen === 'web-workers') entry = h(BulkWorkersDemo);
   if ((params.get('sort') === '1' || params.get('filters') === '1') && screen === 'mw-workers') {
-    entry = h(CompactWorkerSortDemo, { withFilters: params.get('filters') === '1' });
+    entry = h(WorkerFiltersDemo, { withFilters: params.get('filters') === '1' });
   }
+  if (params.get('filters') === '1' && screen === 'web-workers') entry = h(WorkerFiltersDemo, { compact: false, withFilters: true });
   var workerState = params.get('state');
   if (workerState === 'partial' && (screen === 'web-workers' || screen === 'mw-workers')) {
     entry = h(PartialWorkersDemo, { compact: screen === 'mw-workers' });
