@@ -14,6 +14,8 @@ async function checkForm(page, url) {
   assert.equal(await page.getByRole('dialog').count(), 0);
   assert.equal(await review.isDisabled(), true);
   assert.match(await network.textContent(), /Выбрать сеть/);
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  assert.ok(await fits());
   await address.fill(testAddress);
   await button(page, 'Макс').press('Enter');
   assert.equal(await amount.inputValue(), '18.75');
@@ -22,7 +24,13 @@ async function checkForm(page, url) {
   await network.press('Enter');
   await page.getByRole('option', { name: 'Tron (TRC-20)', exact: true }).click();
   assert.equal(await address.getAttribute('aria-invalid'), 'true');
+  assert.equal(await address.inputValue(), testAddress);
+  const networkError = page.getByText('Адрес из другой сети: EVM (ERC20, BEP20), выбрана Tron (TRC-20)', { exact: true });
+  await networkError.waitFor();
+  const describedBy = (await address.getAttribute('aria-describedby')).split(' ');
+  assert.ok(describedBy.includes(await networkError.getAttribute('id')));
   assert.equal(await review.isDisabled(), true);
+  assert.ok(await fits());
   await network.press('Enter');
   await page.getByRole('option', { name: 'Ethereum (ERC-20)', exact: true }).click();
   await address.fill('');
@@ -67,17 +75,18 @@ const url = `http://127.0.0.1:${server.address().port}/demo/mining/mw-dashboard.
 let browser;
 try {
   browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  for (const width of [320, 375]) for (const theme of ['light', 'dark']) {
+  for (const width of [320, 375]) for (const theme of ['light', 'dark']) for (const dir of ['ltr', 'rtl']) {
     const page = await browser.newPage({ viewport: { width, height: width === 320 ? 568 : 812 }, reducedMotion: 'reduce' });
     page.setDefaultTimeout(4500);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.addInitScript(theme => document.addEventListener('DOMContentLoaded', () => {
+    await page.addInitScript(({ theme, dir }) => document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.dataset.theme = theme;
-    }), theme);
+      document.documentElement.dir = dir;
+    }), { theme, dir });
     await checkForm(page, url);
     assert.deepEqual(errors, []);
-    console.log(width, theme, 'форма вывода, сеть, комиссия и подтверждение — OK');
+    console.log(width, theme, dir, 'форма вывода, сеть, комиссия и подтверждение — OK');
     await page.close();
   }
 } finally {
