@@ -691,6 +691,29 @@ both('ит. 2 · E-496 Address Full 106 знаков', async (side, mount) => {
   await m.unmount();
 });
 
+both('E-671 форматирование подписей при пропусках', async (side, mount) => {
+  const values = [];
+  const config = {
+    type: 'line', label: 'Начисления',
+    series: [
+      { name: 'A', data: [null, 0], format: value => { values.push(['series', value]); return value.toFixed(2); } },
+      { name: 'B', data: ['', -1] },
+    ],
+    valueFormat: (value, index) => { values.push(['plot', value, index]); return value.toFixed(2); },
+  };
+  let m = await mount('ChartPlot', { ...config, index: 0 });
+  check(`${side} E-671: пропуск в обеих сериях не передаётся форматтерам`,
+    values.length === 0 && txt('.emcd-chart-tooltip__value').join('|') === '—|—');
+  await m.unmount();
+
+  m = await mount('ChartPlot', { ...config, index: 1 });
+  check(`${side} E-671: форматтеры получают числовой ноль и отрицательное значение`,
+    values.some(([kind, value]) => kind === 'series' && value === 0) &&
+    values.some(([kind, value, index]) => kind === 'plot' && value === -1 && index === 1) &&
+    values.every(([, value]) => typeof value === 'number') && txt('.emcd-chart-tooltip__value').join('|') === '0.00|-1.00');
+  await m.unmount();
+});
+
 // E-670: диапазоны из минимальных единиц BTC по-прежнему дают конечную геометрию и различимые деления.
 both('деления шкалы на восьмом дробном знаке', async (side, mount) => {
   const left = '.emcd-chart-plot__axis--left .emcd-chart-plot__tick';

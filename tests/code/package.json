@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "description": "Стенд кода компонентов: SSR React 18 и Vue 3 (npm run test:code в корне).",
+  "scripts": {
+    "test:types": "tsc --noEmit --strict --typeRoots ./node_modules/@types --lib es2020,dom --module NodeNext --moduleResolution NodeNext types/chart-data.ts"
+  },
   "dependencies": {
     "@vue/compiler-sfc": "3.5.45",
     "@vue/server-renderer": "3.5.45",
@@ -10,5 +13,9 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "vue": "3.5.45"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "typescript": "5.7.3"
   }
 }

@@ -358,10 +358,10 @@ export interface SectionHeaderProps {
 export interface SparklineProps {
   /** Любой вид Chart plot. */
   type?: 'bars' | 'line' | 'area' | 'line-bars' | 'multi-line' | 'dual-area' | 'stacked-bars';
-  /** Одна серия. */
-  data?: number[];
+  /** Одна серия с необязательными пропусками. */
+  data?: ChartDatum[];
   /** Несколько серий (Multi-line, Dual area, Line + Bars, Stacked bars). */
-  series?: { data: number[]; name?: string }[];
+  series?: Pick<ChartSeries, 'data' | 'name'>[];
   /** 80 по умолчанию; 'fill' — на ширину контейнера. */
   width?: number | 'fill';
   height?: number;
@@ -1268,10 +1268,13 @@ export interface SidebarProps {
   label?: string;
   className?: string;
 }
+/** `null`, `undefined`, пустая строка и неконечные числа обозначают пропуск. Ноль — значение. */
+export type ChartDatum = number | null | undefined | '';
+
 export interface ChartSeries {
   name?: string;
-  data: number[];
-  /** Единица в тултипе («TH/s»); format — своё значение. */
+  data: ChartDatum[];
+  /** Единица в тултипе («TH/s»); format вызывается для числовых значений. */
   unit?: string;
   format?: (value: number) => string;
   /** Маркер в тултипе — как в легенде. */
@@ -1340,7 +1343,7 @@ export interface ChartPlotProps {
   /** Шапка тултипа: дата и время по точкам; по умолчанию дата — labels. */
   dates?: string[];
   times?: string[];
-  /** Значение в тултипе, если у серии нет format. */
+  /** Форматирует числовое значение в тултипе, если у серии нет format. */
   valueFormat?: (value: number, seriesIndex: number) => string;
   className?: string;
 }

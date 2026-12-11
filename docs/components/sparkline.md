@@ -91,6 +91,7 @@
 - Vue: `<DsSparkline>`; Flutter: `DsSparkline`.
 - Props: `type`: bars | line | area | line-bars | multi-line | dual-area | stacked-bars = line; `data`: массив значений одной серии; `series`: [{ data, name? }] — несколько серий; если передан, имеет приоритет над `data`; `width`: number | fill = 80; `height`: number = 24; `label`: доступное имя; без него график скрыт от читалки; `className`, `style`.
 - Values (Positive, Negative, Gaps, Empty) — результат данных, не prop `values`: нет ни одной конечной точки — Empty; ноль остаётся данными. Свойства Figma End point в публичном API кода нет; prop `endPoint` не поддерживается.
+- E-671 (11.12): `data` и `series[].data` в типах React принимают `ChartDatum`, как у Chart plot. `null`, `undefined` и пустая строка обозначают пропуск.
 - Ноль у Bars и столбцовой части Line + Bars — столбец 2 px. Нулевые сегменты Stacked bars не рисуются: полностью нулевая стопка не Empty, но не содержит видимых столбцов. Линия и область заканчиваются в последней конечной точке перед пропуском и начинаются в первой после него, без интерполяции к краям полосы; полоса занимает полный слот пропущенной точки. В Figma образцы Gaps пока обрезаны по краям полосы — открытый остаток E-627, точное совпадение геометрии не подтверждено.
 
 ## 14. Acceptance (2026-12-08)
