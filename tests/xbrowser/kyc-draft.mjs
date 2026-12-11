@@ -28,6 +28,84 @@ async function chooseSecondWithKeyboard(page, label) {
   await page.keyboard.press('Enter');
 }
 
+async function checkExit(page, url, compact, width) {
+  await page.goto(url);
+  const start = button(page, 'Пройти верификацию');
+  const exit = button(page, compact ? 'Назад' : 'Закрыть мастер');
+  const dialog = page.getByRole('dialog', { name: 'Прервать верификацию?', exact: true });
+  const stay = button(dialog, 'Остаться');
+  const discard = button(dialog, 'Прервать');
+
+  await start.press('Enter');
+  await exit.press('Enter');
+  await focusedHeading(page, 'Профиль');
+  assert.equal(await dialog.count(), 0);
+
+  await start.press('Enter');
+  await choose(page, 'Имя', 'Алексей Иванов');
+  await button(page, 'Продолжить').press('Enter');
+  await page.reload();
+  await button(page, 'Продолжить верификацию · шаг 2 из 4').press('Enter');
+  await focusedHeading(page, 'Адрес');
+  await button(page, 'Сохранить и выйти').press('Enter');
+  await visible(page.getByText('В черновике есть введённые данные.', { exact: true }));
+  await page.reload();
+  await button(page, 'Продолжить верификацию · шаг 2 из 4').press('Enter');
+  await focusedHeading(page, 'Адрес');
+  if (compact) {
+    await exit.press('Enter');
+    await focusedHeading(page, 'Личные данные');
+  } else {
+    await choose(page, 'Адрес проживания', 'Новосибирск, ул. Лесная, 12');
+  }
+  const currentHeading = compact ? 'Личные данные' : 'Адрес';
+  const currentField = compact ? 'Имя' : 'Адрес проживания';
+  const currentValue = compact ? 'Алексей Иванов' : 'Новосибирск, ул. Лесная, 12';
+
+  await exit.press('Enter');
+  await visible(dialog.getByText('Текущий черновик будет удалён.'));
+  assert.equal(await stay.evaluate(node => node === document.activeElement), true);
+  const bounds = await dialog.evaluate(node => {
+    const panel = node.getBoundingClientRect();
+    return { left: panel.left, right: panel.right };
+  });
+  assert.ok(bounds.left >= 0 && bounds.right <= width);
+  await stay.press('Enter');
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(await exit.evaluate(node => node === document.activeElement), true);
+  assert.match(await field(page, currentField).innerText(), new RegExp(currentValue));
+  await visible(page.getByRole('heading', { name: currentHeading, exact: true }));
+
+  await exit.press('Enter');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(await exit.evaluate(node => node === document.activeElement), true);
+  if (width === 320) {
+    await page.evaluate(() => {
+      const original = Storage.prototype.removeItem;
+      Storage.prototype.removeItem = function () {
+        Storage.prototype.removeItem = original;
+        throw new DOMException('Storage unavailable', 'SecurityError');
+      };
+    });
+    await exit.press('Enter');
+    await discard.press('Enter');
+    await visible(dialog.getByRole('alert').getByText('Не удалось удалить черновик. Попробуй ещё раз.'));
+    assert.match(await field(page, currentField).innerText(), new RegExp(currentValue));
+  } else {
+    await exit.press('Enter');
+  }
+  await discard.press('Enter');
+  await dialog.waitFor({ state: 'hidden' });
+  await focusedHeading(page, 'Профиль');
+  await page.reload();
+  await start.press('Enter');
+  await focusedHeading(page, 'Личные данные');
+  assert.ok(await button(page, 'Продолжить').isDisabled());
+  await exit.press('Enter');
+  await focusedHeading(page, 'Профиль');
+}
+
 async function checkDraft(page, url) {
   await page.goto(url);
   await button(page, 'Пройти верификацию').press('Enter');
@@ -92,10 +170,11 @@ try {
       await page.addInitScript(theme => document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.dataset.theme = theme;
       }), theme);
+      await checkExit(page, url, compact, width);
       await checkDraft(page, url);
       await checkCorrection(page, url, width);
       assert.deepEqual(errors, []);
-      console.log(width, theme, 'черновик, возврат в сводку и уточнение — OK');
+      console.log(width, theme, 'подтверждение выхода, черновик, возврат в сводку и уточнение — OK');
       await page.close();
     }
   }

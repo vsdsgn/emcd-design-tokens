@@ -333,6 +333,8 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-kyc__body, .demo-kyc__fields, .demo-kyc__review { display: flex; flex-direction: column; gap: var(--space-16); }
 .demo-kyc__body { padding: var(--layout-margin); }
 .demo-kyc__body p, .demo-kyc__body h1, .demo-kyc__body h2 { margin: 0; }
+.demo-kyc__heading { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-12); }
+.demo-kyc__heading > button { flex: none; }
 .demo-kyc__fields { inline-size: 100%; max-inline-size: var(--size-field-max); }
 .demo-kyc__form { display: flex; flex: 1; flex-direction: column; }
 .demo-kyc__review { gap: var(--space-4); align-items: flex-start; overflow-wrap: anywhere; }

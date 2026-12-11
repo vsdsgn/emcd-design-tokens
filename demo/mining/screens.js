@@ -2448,6 +2448,8 @@
     var [editingReview, setEditingReview] = React.useState(false);
     var [address, setAddress] = React.useState('no-house');
     var [notice, setNotice] = React.useState('');
+    var [exitOpen, setExitOpen] = React.useState(false);
+    var [exitError, setExitError] = React.useState(false);
     var heading = React.useRef(null);
     var navigation = React.useRef(0);
     var step = draft.step;
@@ -2456,6 +2458,7 @@
     var correcting = view === 'clarify';
     var field = KYC_FIELDS[step];
     var outcome = KYC_OUTCOMES[draft.result];
+    var hasDraft = draft.choices.some(Boolean);
     var title = profile ? 'Профиль' : correcting ? 'Уточни данные' : review ? 'Проверь данные' : field.step;
 
     function save(next) {
@@ -2474,6 +2477,7 @@
     }
 
     function start() {
+      setNotice('');
       if (draft.result === 'clarify') {
         setAddress('no-house');
         navigate('clarify');
@@ -2489,13 +2493,38 @@
       navigate('wizard');
     }
 
+    function requestExit() {
+      if (hasDraft) setExitOpen(true);
+      else navigate('profile');
+    }
+
+    function closeExit() {
+      setExitError(false);
+      setExitOpen(false);
+    }
+
+    function discardDraft() {
+      try {
+        sessionStorage.removeItem(storageKey);
+      } catch {
+        setExitError(true);
+        return;
+      }
+      setDraft(emptyKycDraft(scenario));
+      setEditingReview(false);
+      closeExit();
+      setNotice('Черновик удалён.');
+      navigate('profile');
+    }
+
     function back() {
       if (editingReview && !correcting) {
         setEditingReview(false);
         changeStep(KYC_FIELDS.length);
-      } else if (correcting || step === 0) {
-        if (!correcting) save(draft);
+      } else if (correcting) {
         navigate('profile');
+      } else if (step === 0) {
+        requestExit();
       } else {
         changeStep(step - 1);
       }
@@ -2531,13 +2560,19 @@
       setNotice(stored ? 'Черновик сохранён.' : 'Черновик доступен до перезагрузки страницы.');
       navigate('profile');
     } };
+    var exitActions = [
+      h(E.Button, { key: 'stay', type: 'secondary', label: 'Остаться', onClick: closeExit, 'data-autofocus': '' }),
+      h(E.Button, { key: 'discard', type: 'secondary', tone: 'danger', label: 'Прервать', onClick: discardDraft })
+    ];
+    var exitDescription = h(F, null, h('p', null, 'Текущий черновик будет удалён.'),
+      exitError && h('p', { role: 'alert' }, 'Не удалось удалить черновик. Попробуй ещё раз.'));
 
     var head = h('h1', { ref: heading, tabIndex: -1, className: 'emcd-page-header__title' }, title);
     var labelPosition = compact ? 'above' : 'on-border';
     var panel = profile ? h('div', { className: 'demo-kyc__body' }, head,
       !outcome && h(E.Suggest, { layout: compact ? 'card' : 'strip', title: 'Верификация личности',
-        description: 'Демонстрационный сценарий с вымышленными данными.', close: false, showLeading: false,
-        primaryLabel: draft.choices.some(Boolean) ? savedStep : 'Пройти верификацию', onPrimary: start }),
+        description: hasDraft ? 'В черновике есть введённые данные.' : 'Демонстрационный сценарий с вымышленными данными.',
+        close: false, showLeading: false, primaryLabel: hasDraft ? savedStep : 'Пройти верификацию', onPrimary: start }),
       outcome?.description && h(E.Suggest, { layout: compact ? 'card' : 'strip', title: outcome.label,
         tone: outcome.tone === 'info' ? 'neutral' : outcome.tone, description: outcome.description, close: false, showLeading: false,
         primaryAction: !!outcome.action, primaryLabel: outcome.action, onPrimary: start }),
@@ -2546,7 +2581,9 @@
         showAddress: false, showCurrency: false, showUuid: false })) :
       h('form', { className: 'demo-kyc__form', onSubmit: submit },
         h('div', { className: 'demo-kyc__body' },
-          !correcting && h(KycProgress, { step: step, compact: compact }), head,
+          !correcting && h(KycProgress, { step: step, compact: compact }),
+          !compact && !correcting ? div('demo-kyc__heading', head,
+            h(E.IconButton, { type: 'link', label: 'Закрыть мастер', icon: h(E.Icon, { name: 'close' }), onClick: requestExit })) : head,
           h('div', { className: 'demo-kyc__fields' },
             correcting ? h(E.Select, { label: KYC_FIELDS[1].label, labelPosition: labelPosition, hint: KYC_CORRECTION, value: address, onChange: setAddress, options: KYC_CORRECTION_OPTIONS }) :
             review ? KYC_FIELDS.map(function (group, i) {
@@ -2565,9 +2602,12 @@
               !correcting && h(E.Button, saveExit), h(E.Button, primary)))),
         compact && h(E.ActionBar, { actions: [primary], className: 'demo-kyc__actionbar' }));
 
-    return h('main', { className: 'demo-kyc' + (compact ? ' demo-kyc--compact' : '') },
+    return h('main', { className: 'demo-kyc emcd-fit' + (compact ? ' demo-kyc--compact' : '') },
       compact && !profile && h(E.TopBar, { level: 'inner', title: 'Верификация', onBack: back }),
       panel,
+      compact
+        ? h(E.Sheet, { open: exitOpen, title: 'Прервать верификацию?', onClose: closeExit, footer: exitActions }, exitDescription)
+        : h(E.Modal, { open: exitOpen, width: 'sm', title: 'Прервать верификацию?', onClose: closeExit, footer: 'horizontal', actions: exitActions }, exitDescription),
       h('span', { role: 'status', className: 'emcd-sr' }, notice));
   }
 

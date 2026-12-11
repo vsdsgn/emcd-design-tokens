@@ -197,6 +197,7 @@ Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, 
 | Пустое состояние | patterns §3.12 |
 | Мастер шагов (KYC / KYB) | patterns §3.13 |
 | Именованные шаги и проверка данных KYC (T20, F3-18, 11.12) | patterns §3.13a |
+| Выход из KYC и возврат к черновику (T8, 11.12) | patterns §3.13b |
 | Сводка объекта (профиль / устройство) | patterns §3.14 |
 | Вход, регистрация, 2FA | patterns §3.15 |
 | Toast на мобильных платформах (T5, 11.12) | patterns §3.15a |
