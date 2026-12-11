@@ -1269,12 +1269,18 @@
     { key: 'almetyevsk', label: 'Альметьевск', counts: [75, 250, 1500, 6, 1000], limit: 20, used: 12 },
     { key: 'kriviy', label: 'Кривийск', counts: [25, 50, 500, 2, 300], limit: 15, used: 9 }
   ];
+  var FLEET_LONG_SITE = {
+    key: 'north-processing-campus-48a-high-density-compute-sector-12',
+    label: 'مركز عمليات التعدين في المنطقة الشمالية ومجمع المعالجة عالي الكثافة North Processing Campus 48-A',
+    lang: 'ar', counts: [209876, 98001, 654321, 87654, 184715], limit: 12345678901, used: 9876543210
+  };
   var fleetNumber = new Intl.NumberFormat('ru-RU');
   var FLEET_LIST_SIZE = 8;
 
   function fleetSnapshot(scenario) {
     var sites = scenario === 'partial' ? FLEET_SITES.slice(0, 3)
       : scenario === 'offline' ? FLEET_SITES.slice(0, 1)
+      : scenario === 'long' ? [FLEET_LONG_SITE]
       : scenario === 'unavailable' || scenario === 'empty' ? [] : FLEET_SITES;
     var segments = FLEET_STATUSES.map(function (status, index) {
       return { ...status, count: sites.reduce(function (sum, site) { return sum + site.counts[index]; }, 0) };
@@ -1300,7 +1306,7 @@
         }
         while (offset < count && rows.length < FLEET_LIST_SIZE) {
           var id = site.key + '-' + status.key + '-' + (offset + 1);
-          rows.push({ id: id, site: site.label, status: status });
+          rows.push({ id: id, site: site.label, siteLang: site.lang, status: status });
           offset++;
         }
         if (rows.length === FLEET_LIST_SIZE) return rows;
@@ -1325,7 +1331,7 @@
       h('ul', { className: 'emcd-legend demo-fleet__legend', 'aria-label': 'Легенда статусов' },
         snapshot.segments.map(function (part) {
           return h('li', { key: part.key }, h('a', { href: linkTo(part.key), 'aria-label': labelFor(part), id: 'fleet-legend-' + part.key },
-            h(E.LegendItem, { label: part.label, tone: part.tone, value: fleetNumber.format(part.count), showValue: true })));
+            h(E.LegendItem, { label: part.label, tone: part.tone, value: h('bdi', { dir: 'ltr' }, fleetNumber.format(part.count)), showValue: true })));
         })));
   }
 
@@ -1334,6 +1340,7 @@
     var limit = snapshot.limit;
     var over = used > limit;
     return h(E.FleetSummary, { type: 'capacity', layout: compact ? 'stack' : 'row', title: 'Мощность парка', state: stale ? 'stale' : 'default',
+      className: 'demo-fleet__power',
       metrics: [
         { label: 'Лимит', value: fleetNumber.format(limit), unit: 'kW' },
         { label: 'Используемая', value: fleetNumber.format(used), unit: 'kW' },
@@ -1353,9 +1360,9 @@
     return h(E.Card, { padding: 'l', className: 'demo-fleet__card' },
       h(E.SectionHeader, { level: 2, title: 'Хешрейт площадок' }),
       h('div', { className: 'demo-chips', role: 'group', 'aria-label': 'Период графика' }, periods.map(function (label, i) {
-        return h(E.Chip, { key: label, label: label, selected: period === i, onClick: function () { setPeriod(i); } });
+        return h(E.Chip, { key: label, label: h('bdi', { dir: 'ltr' }, label), selected: period === i, onClick: function () { setPeriod(i); } });
       })),
-      h(E.ChartPlot, { type: 'area', label: 'Хешрейт площадок, ' + periods[period],
+      h(E.ChartPlot, { type: 'area', dir: 'ltr', label: 'Хешрейт площадок, ' + periods[period],
         labels: points.map(function (_, i) { return times[Math.min(5, Math.floor(i / points.length * 6))]; }),
         xTicks: compact ? 3 : 6, yLeft: { ticks: [0, 30, 60, 90, 120] }, height: 160,
         series: [{ name: 'Хешрейт', data: points, unit: 'TH/s' }] }));
@@ -1365,9 +1372,11 @@
     var total = status?.count ?? snapshot.total;
     var shownPage = Math.min(page, Math.max(1, Math.ceil(total / FLEET_LIST_SIZE)));
     var rows = fleetRows(snapshot.sites, status?.key, shownPage);
+    var deviceId = function (row) { return h('bdi', { dir: 'ltr', className: 'demo-fleet__device-id' }, row.id); };
+    var site = function (row) { return h('bdi', { lang: row.siteLang, className: 'demo-fleet__site-name' }, row.site); };
     var columns = [
-      { key: 'id', label: 'Устройство', render: function (row) { return row.id; } },
-      { key: 'site', label: 'Площадка', render: function (row) { return row.site; } },
+      { key: 'id', label: 'Устройство', render: deviceId },
+      { key: 'site', label: 'Площадка', render: site },
       { key: 'status', label: 'Статус', render: function (row) {
         return h(E.Status, { label: row.status.label, tone: row.status.tone, size: 's' });
       } }
@@ -1381,7 +1390,7 @@
         : compact ? h('ul', { className: 'emcd-list demo-fleet__devices', 'aria-label': 'Устройства парка' },
           rows.map(function (row, i) {
             return h(E.ListItem, { as: 'li', key: row.id, size: 'm', inset: false, divider: i < rows.length - 1,
-              label: h('bdi', null, row.id), description: row.site,
+              label: deviceId(row), description: site(row),
               trailing: h(E.Status, { label: row.status.label, tone: row.status.tone, size: 's' }) });
           })) : h(E.Table, { label: 'Устройства парка', rows: rows, columns: columns }),
       total > FLEET_LIST_SIZE && h('nav', { className: 'demo-fleet__list-tools', 'aria-label': 'Страницы устройств' },
@@ -1438,7 +1447,7 @@
     var overview = h(F, null,
       h('section', { className: 'demo-fleet', 'aria-labelledby': 'fleet-snapshot' },
         h('div', { className: 'demo-fleet__title' }, h(compact ? 'h1' : 'h2', { id: 'fleet-snapshot', className: 'demo-fleet__heading' }, 'Сводка парка'),
-          !unavailable && scenario !== 'empty' && h('p', { className: 'demo-caption' }, stale ? 'Последний снимок: ' : 'Обновлено: ',
+          !unavailable && scenario !== 'empty' && h('p', { className: 'demo-caption', dir: 'ltr' }, stale ? 'Последний снимок: ' : 'Обновлено: ',
             h('time', { dateTime: '2026-12-11T' + time + ':00Z', dir: 'ltr' }, time + ' UTC'))),
         partial && h(E.Suggest, { title: 'Частичные данные', description: 'Ответили 3 из 5 площадок. Сводка без 2 площадок.',
           tone: 'warning', layout: noticeLayout, primaryAction: false, close: false }),
@@ -2391,10 +2400,11 @@
   var useDeposit = params.get('deposit') === '1' && (screen === 'web-dashboard' || screen === 'mw-dashboard');
   var entry = h(SCREENS[screen] || WebDashboard);
   if (screen === 'mw-monitoring' || (params.get('fleet') === '1' && screen === 'mon-main')) {
+    if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
     var fleetState = params.get('state');
     var fleetPage = Number(params.get('page'));
     entry = h(FleetDemo, {
-      compact: screen === 'mw-monitoring', scenario: ['partial', 'offline', 'overload', 'unavailable', 'empty'].includes(fleetState) ? fleetState : 'default',
+      compact: screen === 'mw-monitoring', scenario: ['partial', 'offline', 'overload', 'unavailable', 'empty', 'long'].includes(fleetState) ? fleetState : 'default',
       statusKey: params.get('status'), page: Number.isSafeInteger(fleetPage) && fleetPage > 0 ? fleetPage : 1
     });
   }

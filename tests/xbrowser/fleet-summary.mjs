@@ -149,6 +149,56 @@ async function checkCompact(page, url, width, direction) {
   assert.equal(await title(page).getByRole('link').count(), 0);
 }
 
+async function checkLongValues(page, baseUrl, width, direction, compact) {
+  const url = new URL(baseUrl);
+  url.searchParams.set('state', 'long');
+  if (direction === 'rtl') url.searchParams.set('dir', 'rtl');
+  await page.goto(url.href);
+  await checkSum(page, 1234567);
+  assert.equal(await page.locator('html').evaluate(node => getComputedStyle(node).direction), direction);
+  assert.equal(await page.getByLabel('Хешрейт площадок, 1 час', { exact: true }).getAttribute('dir'), 'ltr');
+  const period = page.getByRole('group', { name: 'Период графика' }).getByRole('button', { name: '1 час' });
+  assert.equal(await period.locator('bdi').getAttribute('dir'), 'ltr');
+  const legend = title(page).getByRole('list', { name: 'Легенда статусов' });
+  assert.equal(await legend.locator('bdi[dir="ltr"]').count(), 5);
+
+  const power = page.getByRole('group', { name: 'Мощность парка' });
+  const values = power.locator('.emcd-fleet__value');
+  assert.deepEqual((await values.allTextContents()).map(count), [12345678901, 9876543210, 2469135691]);
+  assert.ok(await values.evaluateAll(nodes => nodes.every(node => {
+    const unit = node.querySelector('.emcd-fleet__unit');
+    const box = node.getBoundingClientRect();
+    const card = node.closest('.emcd-fleet').getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(node.firstChild);
+    const number = range.getBoundingClientRect();
+    const suffix = unit.getBoundingClientRect();
+    return number.left >= card.left && suffix.right <= card.right &&
+      number.right <= suffix.left && box.left >= card.left && box.right <= card.right &&
+      getComputedStyle(node).direction === 'ltr';
+  })));
+
+  await legend.getByRole('link', { name: /^Норма:/ }).press('Enter');
+  assert.equal(new URL(page.url()).searchParams.get('state'), 'long');
+  const results = compact ? page.getByRole('list', { name: 'Устройства парка' }) : page.getByRole('table', { name: 'Устройства парка' });
+  const id = results.locator('.demo-fleet__device-id').first();
+  const site = results.locator('.demo-fleet__site-name').first();
+  await visible(results);
+  assert.equal(await id.innerText(), 'north-processing-campus-48a-high-density-compute-sector-12-normal-1');
+  assert.equal(await id.getAttribute('dir'), 'ltr');
+  assert.match(await site.innerText(), /North Processing Campus 48-A$/);
+  assert.equal(await site.getAttribute('lang'), 'ar');
+  for (const field of [id, site]) {
+    assert.ok(await field.evaluate(node => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const host = node.parentElement.getBoundingClientRect();
+      return [...range.getClientRects()].every(line => line.left >= host.left - 1 && line.right <= host.right + 1);
+    }));
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= width);
+}
+
 const server = await serve();
 let browser;
 try {
@@ -179,6 +229,7 @@ try {
       await checkSum(page, 30561);
       await checkFilter(page);
       await checkStates(page, url);
+      await checkLongValues(page, url, width, 'rtl', false);
       await page.goto(url);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= width);
       assert.deepEqual(errors, []);
@@ -200,6 +251,7 @@ try {
           });
         }, { theme, direction });
         await checkCompact(page, base + 'mw-monitoring.html', width, direction);
+        await checkLongValues(page, base + 'mw-monitoring.html', width, direction, true);
         assert.deepEqual(errors, []);
         console.log(width, theme, direction, 'сводка Compact, легенда, список и возврат фокуса — OK');
         await page.close();

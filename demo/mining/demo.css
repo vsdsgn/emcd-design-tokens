@@ -351,3 +351,10 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-fleet-compact .demo-fleet__devices .emcd-list-item__label { white-space: normal; overflow-wrap: anywhere; }
 .demo-fleet-compact #fleet-devices { inline-size: fit-content; }
 .demo-fleet-compact #fleet-devices:focus-visible { outline: var(--border-width-focus-ring) solid var(--border-focus-ring); outline-offset: var(--space-2); }
+
+/* T23 · длинные числа и имена в сводке */
+.demo-fleet__power .emcd-fleet__metrics { flex-wrap: wrap; }
+.demo-fleet__power .emcd-fleet__metric { flex: 1 1 auto; min-inline-size: max-content; }
+.demo-fleet__power .emcd-fleet__value { direction: ltr; unicode-bidi: isolate; align-self: flex-start; }
+.demo-fleet__device-id, .demo-fleet__site-name { white-space: normal; overflow-wrap: anywhere; }
+.demo-fleet-compact .demo-fleet__devices .emcd-list-item__desc { white-space: normal; }
