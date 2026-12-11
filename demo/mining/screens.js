@@ -2611,6 +2611,76 @@
       h('span', { role: 'status', className: 'emcd-sr' }, notice));
   }
 
+  function TwoFactorSetupDemo({ app }) {
+    var [step, setStep] = React.useState(0);
+    var [enabled, setEnabled] = React.useState(false);
+    var [code, setCode] = React.useState('');
+    var [message, setMessage] = React.useState('');
+    var focusOnStep = React.useRef(false);
+    var heading = React.useRef(null);
+    var input = React.useRef(null);
+    var titles = ['Защита и безопасность', 'Выбери способ защиты', 'Подтверди почту', 'Введи код из приложения'];
+    var codeError = code.length === 6 && code !== '246810';
+
+    function go(next) {
+      focusOnStep.current = true;
+      setCode('');
+      setMessage('');
+      setStep(next);
+    }
+
+    function changeCode(value) {
+      var next = value.replace(/[^0-9]/g, '').slice(0, 6);
+      setCode(next);
+      setMessage('');
+      if (next === '246810') {
+        setEnabled(true);
+        go(0);
+      }
+    }
+
+    async function pasteCode() {
+      var target = input.current;
+      try {
+        var value = await navigator.clipboard.readText();
+        if (value.replace(/[^0-9]/g, '').length !== 6) throw Error('Expected six digits');
+        // Ignore a clipboard result after the user has left this screen.
+        if (target && input.current === target) changeCode(value);
+      } catch {
+        if (target && input.current === target) setMessage('Введи шесть цифр вручную.');
+      }
+    }
+
+    React.useLayoutEffect(function () {
+      if (focusOnStep.current) heading.current?.focus();
+    }, [step]);
+
+    var action = step === 1 ? { label: 'Выбрать приложение', onClick: function () { go(2); } }
+      : step === 2 ? { label: 'Подтвердить в демо', onClick: function () { go(3); } } : null;
+
+    return h('main', { className: 'demo-twofa' },
+      step > 0 && h(E.TopBar, { platform: app ? 'app' : 'mobile-web', level: 'inner', title: 'Настройка 2FA', onBack: function () { go(step - 1); } }),
+      h('section', { className: 'demo-twofa__body' },
+        step > 0 && h('p', { className: 'demo-caption' }, 'Шаг ' + step + ' из 3'),
+        h('h1', { className: 'emcd-page-header__title', ref: heading, tabIndex: -1 }, titles[step]),
+        step === 0 && h(E.Card, { padding: 'm', className: 'demo-twofa__body-card' },
+          h(E.SectionHeader, { title: 'Двухфакторная защита', level: 2 }),
+          h(E.Status, { tone: enabled ? 'success' : 'neutral', label: enabled ? '2FA включена в демо' : 'Не включена', role: 'status' }),
+          !enabled && h(E.Button, { size: app ? 'l' : 'm', label: 'Настроить 2FA', onClick: function () { go(1); } })),
+        step === 1 && h(E.Card, { padding: 'm', className: 'demo-twofa__body-card' },
+          h(E.SectionHeader, { title: 'Приложение-аутентификатор', level: 2 }),
+          h('p', { className: 'demo-caption' }, 'В этом примере используется только приложение.')),
+        step === 2 && h('p', null, 'В рабочем сценарии подтверди настройку по ссылке из письма. В демо письмо не отправляется.'),
+        step === 3 && h(F, null,
+          h('p', { className: 'demo-caption' }, 'Тестовый код: 246810.'),
+          h(E.Input, { label: 'Шестизначный код', size: 'l', ref: input, dir: 'ltr', type: 'text', inputMode: 'numeric',
+            autoComplete: 'off', value: code, error: codeError ? 'Код не совпадает. Проверь цифры и попробуй ещё раз.' : undefined,
+            onChange: function (e) { changeCode(e.target.value); } }),
+          h(E.Button, { type: 'tertiary', size: app ? 'l' : 'm', label: 'Вставить код', onClick: pasteCode }),
+          !codeError && message && h('p', { role: 'status' }, message))),
+      action && h(E.ActionBar, { actions: [{ ...action, size: app ? 'l' : 'm' }] }));
+  }
+
   var params = new URLSearchParams(location.search);
   var settingsGuard = params.get('guard') === '1';
   var useSettingsGuard = settingsGuard && (screen === 'web-settings' || screen === 'mw-settings-notify');
@@ -2640,6 +2710,9 @@
     var reviewScenario = params.get('review');
     entry = h(KycDemo, { compact: screen === 'mw-settings-notify',
       scenario: Object.hasOwn(KYC_OUTCOMES, reviewScenario) ? reviewScenario : '' });
+  }
+  if (params.get('twofa') === 'pilot' && (screen === 'mw-settings-notify' || screen === 'app-settings-notify')) {
+    entry = h(TwoFactorSetupDemo, { app: screen === 'app-settings-notify' });
   }
   if (useToastPlacement) entry = h(ToastPlacementDemo, { app: screen === 'app-dashboard' });
   if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });

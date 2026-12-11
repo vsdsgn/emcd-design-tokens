@@ -201,6 +201,7 @@ Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, 
 | Сводка объекта (профиль / устройство) | patterns §3.14 |
 | Вход, регистрация, 2FA | patterns §3.15 |
 | Toast на мобильных платформах (T5, 11.12) | patterns §3.15a |
+| Включение 2FA на Compact (T7, 11.12) | patterns §3.15b |
 | Состояния экрана и блока | patterns §6.1 |
 | Подтверждения | patterns §6.2 |
 | Где показывать детали и формы | patterns §6.3 |

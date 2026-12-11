@@ -335,6 +335,11 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-kyc__body p, .demo-kyc__body h1, .demo-kyc__body h2 { margin: 0; }
 .demo-kyc__heading { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-12); }
 .demo-kyc__heading > button { flex: none; }
+.demo-twofa { display: flex; flex-direction: column; min-block-size: 100dvh; max-inline-size: var(--layout-content-max); margin-inline: auto; }
+.demo-twofa__body, .demo-twofa__body-card { display: flex; flex-direction: column; gap: var(--space-16); min-inline-size: 0; }
+.demo-twofa__body { flex: 1; padding: var(--layout-margin); }
+.demo-twofa__body p, .demo-twofa__body h1 { margin: 0; }
+.demo-twofa__body-card { align-items: flex-start; }
 .demo-kyc__fields { inline-size: 100%; max-inline-size: var(--size-field-max); }
 .demo-kyc__form { display: flex; flex: 1; flex-direction: column; }
 .demo-kyc__review { gap: var(--space-4); align-items: flex-start; overflow-wrap: anywhere; }
