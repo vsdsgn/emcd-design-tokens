@@ -549,6 +549,75 @@
         })));
   }
 
+  function UnsavedSettings({ compact }) {
+    var [saved, setSaved] = React.useState('Mining North');
+    var [draft, setDraft] = React.useState(saved);
+    var [editing, setEditing] = React.useState(true);
+    var [confirm, setConfirm] = React.useState(false);
+    var [saveNotice, setSaveNotice] = React.useState(false);
+    var heading = React.useRef(null);
+    var dirty = draft !== saved;
+    var valid = Boolean(draft.trim());
+
+    function exit() {
+      setConfirm(false);
+      setDraft(saved);
+      setSaveNotice(false);
+      setEditing(false);
+    }
+
+    function back() {
+      if (dirty) setConfirm(true);
+      else exit();
+    }
+
+    function save(e) {
+      if (e) e.preventDefault();
+      if (!dirty || !valid) return;
+      setSaved(draft);
+      setSaveNotice(true);
+    }
+
+    React.useLayoutEffect(function () {
+      if (!editing) heading.current?.focus();
+    }, [editing]);
+
+    var confirmTitle = 'Выйти без сохранения?';
+    var confirmCopy = 'Изменения имени команды будут потеряны.';
+    var actions = [
+      h(E.Button, { key: 'stay', type: 'secondary', label: 'Остаться', onClick: function () { setConfirm(false); } }),
+      h(E.Button, { key: 'leave', type: 'secondary', tone: 'danger', label: 'Выйти', onClick: exit })
+    ];
+    var dialog = compact
+      ? h(E.Sheet, { open: confirm, title: confirmTitle, showClose: false, footer: actions, onClose: function () { setConfirm(false); } }, confirmCopy)
+      : h(E.Modal, { open: confirm, title: confirmTitle, showClose: false, width: 'sm', footer: 'horizontal',
+        actions: actions, onClose: function () { setConfirm(false); } }, confirmCopy);
+    var editTitle = 'Настройки команды';
+    var formTitle = 'Имя команды';
+    var saveButton = { label: 'Сохранить', htmlType: 'submit', disabled: !dirty || !valid };
+    var caption = dirty ? 'Есть несохранённые изменения' : null;
+
+    return h('main', { className: 'demo-settings-guard' + (compact ? ' demo-settings-guard--compact' : '') },
+      editing ? h(F, null,
+        compact ? h(E.TopBar, { level: 'inner', title: editTitle, onBack: back })
+          : h(E.PageHeader, { title: editTitle, actions: h(E.Button, { type: 'secondary', label: 'Назад', onClick: back }) }),
+        h('form', { className: 'demo-settings-guard__form', onSubmit: save },
+          h(E.Card, { padding: 'l', className: 'demo-settings-guard__card' },
+            h(E.SectionHeader, { title: formTitle, caption: caption, level: 2,
+              trailing: !compact && h(E.Button, { type: 'primary', ...saveButton }) }),
+            h(E.Input, { label: 'Название', labelPosition: 'above', value: draft, maxLength: 60,
+              onChange: function (e) {
+                setDraft(e.target.value);
+                setSaveNotice(false);
+              } }),
+            h('span', { role: 'status', className: 'emcd-sr-only' }, saveNotice ? 'Настройки сохранены' : '')),
+          compact && h(E.ActionBar, { actions: [saveButton], className: 'demo-settings-guard__save' })), dialog)
+        : h(E.Card, { padding: 'l', className: 'demo-settings-guard__card' },
+          h('h1', { ref: heading, tabIndex: -1, className: 'emcd-page-header__title' }, 'Настройки'),
+          h('dl', { className: 'emcd-kv-list' }, h(E.KeyValueRow, { label: formTitle, value: saved })),
+          h(E.Button, { type: 'secondary', label: 'Редактировать', onClick: function () { setEditing(true); } })));
+  }
+
   // ───────── История → Выплаты (patterns 3.6a) ─────────
   // те же строки, что «Начисления» (HISTORY), + направление выплаты
   var PAY_DIRS = ['На EMCD wallet', 'На внешний кошелёк', 'На внешний кошелёк', 'На EMCD wallet', 'На EMCD wallet'];
@@ -1121,5 +1190,9 @@
     'app-dashboard': AppDashboard, 'app-workers': AppWorkers, 'app-history': AppHistory, 'app-payouts': AppPayouts,
     'app-calculator': AppCalculator, 'app-settings-withdraw': AppSettingsWithdraw, 'app-settings-notify': AppSettingsNotify, 'app-watcher': AppWatcher, 'app-export': AppExport, 'app-main-dashboard': AppMainDashboard,
     'mon-main': MonMain, 'b2b-users': B2bUsers, 'b2c-statistics': B2cStatistics, 'mon-sites': MonSites, 'mon-device': MonDevice, 'b2b-profile': B2bProfile };
-  ReactDOM.createRoot(document.getElementById('root')).render(h(SCREENS[screen] || WebDashboard));
+  var settingsGuard = new URLSearchParams(location.search).get('guard') === '1';
+  var useSettingsGuard = settingsGuard && (screen === 'web-settings' || screen === 'mw-settings-notify');
+  ReactDOM.createRoot(document.getElementById('root')).render(useSettingsGuard
+    ? h(UnsavedSettings, { compact: screen === 'mw-settings-notify' })
+    : h(SCREENS[screen] || WebDashboard));
 })();
