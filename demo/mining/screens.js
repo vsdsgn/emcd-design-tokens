@@ -1277,6 +1277,89 @@
       qrPanel);
   }
 
+  function PartialWorkersDemo({ compact }) {
+    var [failed, setFailed] = React.useState(4);
+    var outcome = React.useRef(null);
+    var completed = WORKERS.length - Number(failed !== null);
+
+    React.useEffect(function () {
+      if (failed === null) outcome.current?.focus();
+    }, [failed]);
+
+    function selection(row) {
+      return h(E.Checkbox, { status: row.id === failed, disabled: true, showLabel: false,
+        label: 'Выбор: ' + row.name, onChange: function () {} });
+    }
+
+    function result(row) {
+      var pending = row.id === failed;
+      return h(E.Status, { size: 'm', tone: pending ? 'danger' : 'success', label: pending ? 'Не отвечает' : 'Активирован' });
+    }
+
+    var list = compact
+      ? h('ul', { className: 'emcd-list demo-worker-state__list', 'aria-label': 'Результат по воркерам' },
+        WORKERS.map(function (row, i) {
+          return h(E.ListItem, { key: row.id, as: 'li', size: 'm', label: row.name,
+            description: result(row), leading: selection(row), divider: i < WORKERS.length - 1 });
+        }))
+      : h(E.Table, { label: 'Результат по воркерам', density: 'regular', rows: WORKERS, columns: [
+        { key: 'selection', label: 'Выбор', width: 96, render: selection },
+        { key: 'name', label: 'Воркер' },
+        { key: 'result', label: 'Результат', render: result }
+      ] });
+
+    var Shell = compact ? MwShell : WebShell;
+    return h(Shell, { tab: 'Воркеры' },
+      h('section', { ref: outcome, tabIndex: -1, 'aria-label': 'Итог активации', className: 'demo-worker-state' },
+        h(E.Suggest, { layout: 'strip', tone: failed === null ? 'success' : 'warning',
+          role: failed === null ? 'status' : 'alert', title: 'Активировано ' + completed + ' из ' + WORKERS.length,
+          description: failed === null ? undefined : 'Повтор затронет только воркер, который пока не отвечает.',
+          primaryAction: failed !== null, primaryLabel: 'Повторить для 1', close: false,
+          onPrimary: function () { setFailed(null); } }),
+        h(E.Card, { padding: compact ? 's' : 'l' }, list)));
+  }
+
+  var WORKER_CONNECTION_WAIT = 20 * 60 * 1000;
+  var WORKER_CONNECTION_STEPS = [
+    'Проверь питание и интернет.',
+    'Сверь пул и имя воркера.',
+    'Проверь отправку шар.'
+  ];
+
+  function WorkerConnectionDemo({ compact, initialTimeout }) {
+    var [timedOut, setTimedOut] = React.useState(initialTimeout);
+    var [instructions, setInstructions] = React.useState(false);
+    var [support, setSupport] = React.useState(false);
+    var supportPanel = React.useRef(null);
+
+    React.useEffect(function () {
+      if (initialTimeout) return;
+      var timer = setTimeout(function () { setTimedOut(true); }, WORKER_CONNECTION_WAIT);
+      return function () { clearTimeout(timer); };
+    }, [initialTimeout]);
+
+    React.useEffect(function () {
+      if (support) supportPanel.current?.focus();
+    }, [support]);
+
+    var Shell = compact ? MwShell : WebShell;
+    return h(Shell, { tab: 'Дашборд' },
+      h('section', { 'aria-label': 'Первое подключение', className: 'demo-worker-state' },
+        h(E.Suggest, { layout: 'strip', tone: timedOut ? 'warning' : 'accent', role: timedOut ? 'alert' : 'status',
+          title: timedOut ? 'Не видим устройство' : 'Ожидание подключения',
+          description: timedOut ? 'Прошло 20 минут. Проверь настройки устройства.' : 'Ждём первую шару от устройства. Обычно это занимает до 20 минут.',
+          primaryLabel: timedOut ? 'Написать в поддержку' : 'Открыть инструкцию', close: false,
+          onPrimary: timedOut ? function () { setSupport(true); } : function () { setInstructions(true); } }),
+        (timedOut || instructions) && h(E.Card, { padding: 'l' },
+          h(E.SectionHeader, { size: 'm', title: 'Что проверить' }),
+          h('ol', { className: 'demo-worker-state__steps' }, WORKER_CONNECTION_STEPS.map(function (step) {
+            return h('li', { key: step }, step);
+          }))),
+        support && h('section', { ref: supportPanel, tabIndex: -1, 'aria-label': 'Обращение в поддержку' },
+          h(E.Suggest, { layout: 'strip', tone: 'neutral', title: 'Обращение в поддержку',
+            description: 'Демо. Для обращения подготовь имя воркера и время подключения.', primaryAction: false, close: false }))));
+  }
+
   var params = new URLSearchParams(location.search);
   var settingsGuard = params.get('guard') === '1';
   var useSettingsGuard = settingsGuard && (screen === 'web-settings' || screen === 'mw-settings-notify');
@@ -1286,5 +1369,13 @@
   if (useSettingsGuard) entry = h(UnsavedSettings, { compact: screen === 'mw-settings-notify' });
   if (useToastPlacement) entry = h(ToastPlacementDemo, { app: screen === 'app-dashboard' });
   if (useDeposit) entry = h(DepositDemo, { compact: screen === 'mw-dashboard' });
+  var workerState = params.get('state');
+  if (workerState === 'partial' && (screen === 'web-workers' || screen === 'mw-workers')) {
+    entry = h(PartialWorkersDemo, { compact: screen === 'mw-workers' });
+  }
+  if (['connection-waiting', 'connection-timeout'].includes(workerState) &&
+      (screen === 'web-dashboard' || screen === 'mw-dashboard') && !useDeposit && !useToastPlacement) {
+    entry = h(WorkerConnectionDemo, { compact: screen === 'mw-dashboard', initialTimeout: workerState === 'connection-timeout' });
+  }
   ReactDOM.createRoot(document.getElementById('root')).render(entry);
 })();

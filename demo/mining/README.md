@@ -77,6 +77,13 @@ npm run demo:mining -- mw-workers web-history   # выборочно
 
 Открой [Web](web-dashboard.html?deposit=1) или [мобильный веб](mw-dashboard.html?deposit=1) и нажми «Пополнить». У USDT есть Ethereum и Tron. У XRP нужно явно выбрать XRP Ledger. После выбора сети можно скопировать адрес или открыть его QR. Тег XRP копируется отдельно. Реквизиты и лимиты тестовые. [Образцы Web и Compact в Figma](https://www.figma.com/design/UDjWvuTrGircdBfkWG5Apq?node-id=3540-28839).
 
+## Частичный результат и ожидание воркеров (T17, patterns §6.1)
+
+- Частичный результат — [Web](web-workers.html?state=partial) и [мобильный веб](mw-workers.html?state=partial). В начале активировано три из четырёх воркеров. «Повторить для 1» завершает повтор для выбранного `worker-4`; выбор снимается, фокус переходит к итогу.
+- Ожидание — [Web](web-dashboard.html?state=connection-waiting) и [мобильный веб](mw-dashboard.html?state=connection-waiting). Инструкция открывается по кнопке. Через 20 минут показываются «Не видим устройство» и проверочный список. Ссылки прямо на этот экран — [Web](web-dashboard.html?state=connection-timeout) и [мобильный веб](mw-dashboard.html?state=connection-timeout).
+
+Демо имитирует повтор активации и ожидание. Кнопка поддержки открывает локальную подсказку для обращения. Событие первой шары и отправка обращения требуют продуктовой интеграции.
+
 ## Заглушки
 
 - **Шрифты.** Roobert PRO и IBM Plex Mono лицензионные, в репо их нет. На стенде скриншотов подставлены Liberation Sans / Liberation Mono (близкие метрики; `@font-face` только в `shots.mjs`; отключить — `DEMO_REAL_FONTS=1`). Ширина текста отличается на 1–5 %.
