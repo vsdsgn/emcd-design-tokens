@@ -65,7 +65,7 @@
         div('demo-web__header',
           h(E.Tabs, { size: 'page', label: 'Разделы майнинга', defaultValue: tab, className: 'demo-web__tabs',
             items: ['Дашборд', 'Воркеры', 'История', 'Настройки', 'Калькулятор', 'Watcher-link'].map(function (l) { return { value: l, label: l }; }) }),
-          h(E.Button, { type: 'link', size: 'l', label: 'Подключить', iconLeft: h(E.Icon, { name: 'plus' }), className: 'demo-web__action' })),
+          h(E.Button, { type: 'link', size: 'l', label: 'Подключить', disabled: props.connectDisabled, iconLeft: h(E.Icon, { name: 'plus' }), className: 'demo-web__action' })),
         h('div', { className: 'demo-web__content', 'aria-busy': LOADING || undefined }, props.children)));
   }
 
@@ -118,7 +118,85 @@
         div('demo-chart-row', chartCard(false), h(E.StatusSummary, { layout: 'column', offline: 9, unstable: 1, active: 40, skeleton: LOADING, className: 'demo-chart-row__summary' }))));
   }
 
+  var WORKER_METRICS = ['535.15', '628.22', '1.16'];
+  var WORKER_SNAPSHOT = Date.UTC(2026, 11, 8, 14, 2);
+  var workerSummaryTime = new Intl.DateTimeFormat('ru', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' });
+
+  function useWorkerSummary() {
+    var scenario = new URLSearchParams(location.search).get('state');
+    var [summary, setSummary] = React.useState({ state: 'ready', data: WORKER_METRICS });
+    var controller = React.useRef(null);
+    var summaryRegion = React.useRef(null);
+    React.useEffect(function () {
+      if (scenario !== 'error' && scenario !== 'offline') return;
+      var simulatedOffline = false;
+      var seedingCache = scenario === 'offline';
+      var failNextRequest = scenario === 'error';
+      var retry = E.createRetry({
+        online: function () { return seedingCache || (!simulatedOffline && E.isOnline()); },
+        watch: function (onChange) {
+          return E.watchOnline(function (online) {
+            if (online) simulatedOffline = false;
+            onChange(online);
+          });
+        },
+        now: scenario === 'offline' ? function () { return WORKER_SNAPSHOT; } : Date.now,
+        load: function () {
+          if (failNextRequest) {
+            failNextRequest = false;
+            throw new Error('Demo: worker summary request failed');
+          }
+          if (seedingCache) return WORKER_METRICS;
+          return new Promise(function (resolve) { setTimeout(function () { resolve(WORKER_METRICS); }, 400); });
+        }
+      });
+      controller.current = retry;
+      var unsubscribe = retry.subscribe(setSummary);
+      if (scenario === 'offline') {
+        retry.run().then(function () {
+          if (controller.current !== retry || retry.state !== 'ready') return;
+          seedingCache = false;
+          simulatedOffline = true;
+          retry.run();
+        });
+      } else {
+        retry.run();
+      }
+      return function () {
+        controller.current = null;
+        unsubscribe();
+        retry.stop();
+      };
+    }, [scenario]);
+
+    var offline = summary.state === 'offline';
+    var error = summary.state === 'error';
+    var loading = summary.state === 'loading';
+    function retrySummary() {
+      summaryRegion.current.focus({ preventScroll: true });
+      controller.current.retry();
+    }
+    return {
+      offline: offline,
+      loading: loading,
+      region: summaryRegion,
+      metricState: loading ? 'skeleton' : error || !summary.data ? 'no-data' : summary.stale ? 'stale' : 'default',
+      metrics: summary.data || [],
+      errorBanner: error && h(E.Suggest, {
+        layout: 'strip', tone: 'danger', role: 'alert', close: false,
+        title: 'Не удалось загрузить сводку по воркерам', primaryLabel: 'Повторить', onPrimary: retrySummary
+      }),
+      offlineBanner: offline && h(E.Suggest, {
+        layout: 'strip', tone: 'danger', role: 'alert', close: false, primaryAction: false,
+        title: 'Нет подключения к интернету',
+        description: summary.updated == null ? 'Данные обновятся, когда вернётся связь.'
+          : 'Последние данные на ' + workerSummaryTime.format(summary.updated) + ' UTC. Создание групп и подключение воркеров временно недоступны.'
+      })
+    };
+  }
+
   function WebWorkers() {
+    var summary = useWorkerSummary();
     var cols = [
       { key: 'name', label: 'Имя и статус', sortable: true, width: '19%', render: function (r) { return h(E.Status, { size: 'm', tone: r.tone, label: r.name }); } },
       { key: 'cur', label: 'Текущий хешрейт', sortable: true, width: '17%', render: function (r) { return amt(r.cur, 'TH/s'); } },
@@ -127,18 +205,21 @@
       { key: 'rej', label: 'Реджекты · 24 ч', sortable: true, width: '17%', render: function (r) { return amt(r.rej, '%'); } },
       { key: 'act', label: '', align: 'end', render: function () {
         return div('demo-row-actions',
-          h(E.IconButton, { type: 'tertiary', size: 's', label: 'Действия', icon: h(E.Icon, { name: 'more-horizontal' }) }),
+          h(E.IconButton, { type: 'tertiary', size: 's', label: 'Действия', icon: h(E.Icon, { name: 'more-horizontal' }), disabled: summary.offline }),
           h(E.IconButton, { type: 'tertiary', size: 's', label: 'График', icon: h(E.Icon, { name: 'chart-bar' }) })); } }];
-    return h(WebShell, { tab: 'Воркеры' },
+    return h(WebShell, { tab: 'Воркеры', connectDisabled: summary.offline },
+      summary.offlineBanner,
       div('demo-menu demo-menu--split', coinSelect(['btc', 'eth'], 'Bitcoin +1'),
         h(E.Segmented, { size: 'm', label: 'Вид', items: [{ value: 'list', label: 'Список' }, { value: 'groups', label: 'Группы' }] })),
       div('demo-blocks',
-        h(E.Card, { padding: 'l', className: 'demo-hashbar' },
-          div('demo-hashbar__row',
-            h(E.ChartMetric, { label: 'Текущий хешрейт', value: '535.15', unit: 'TH/s' }), h(E.Divider, { orientation: 'vertical' }),
-            h(E.ChartMetric, { label: 'Средний за 24 часа', value: '628.22', unit: 'TH/s' }), h(E.Divider, { orientation: 'vertical' }),
-            h(E.ChartMetric, { label: 'Реджекты за 24 часа', value: '1.16', unit: '%' }),
-            h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить отчёт', iconLeft: h(E.Icon, { name: 'file-excel' }), className: 'demo-push' }))),
+        summary.errorBanner,
+        h('section', { ref: summary.region, tabIndex: -1, 'aria-label': 'Сводка по воркерам', 'aria-busy': summary.loading },
+          h(E.Card, { padding: 'l', className: 'demo-hashbar' },
+            div('demo-hashbar__row',
+              h(E.ChartMetric, { label: 'Текущий хешрейт', value: summary.metrics[0], unit: 'TH/s', state: summary.metricState }), h(E.Divider, { orientation: 'vertical' }),
+              h(E.ChartMetric, { label: 'Средний за 24 часа', value: summary.metrics[1], unit: 'TH/s', state: summary.metricState }), h(E.Divider, { orientation: 'vertical' }),
+              h(E.ChartMetric, { label: 'Реджекты за 24 часа', value: summary.metrics[2], unit: '%', state: summary.metricState }),
+              h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить отчёт', iconLeft: h(E.Icon, { name: 'file-excel' }), className: 'demo-push' })))),
         h(E.Card, { padding: 'l', className: 'demo-list-card' },
           div('demo-tabs-row',
             h(E.Tabs, { size: 'l', label: 'Статус воркеров', className: 'demo-grow', items: [
@@ -146,7 +227,7 @@
               { value: 'on', label: 'Активные', counter: 2, statusDot: true, statusTone: 'success' },
               { value: 'unst', label: 'Нестабильные', counter: 1, statusDot: true, statusTone: 'warning' },
               { value: 'off', label: 'Отключённые', counter: 1, statusDot: true, statusTone: 'danger' }] }),
-            h(E.Button, { type: 'link', size: 'l', label: 'Создать группу', iconLeft: h(E.Icon, { name: 'folder-add' }) })),
+            h(E.Button, { type: 'link', size: 'l', label: 'Создать группу', iconLeft: h(E.Icon, { name: 'folder-add' }), disabled: summary.offline })),
           h(E.Search, { size: 'm', text: 'Поиск воркеров' }),
           h(E.Table, { label: 'Воркеры', density: 'regular', columns: cols, rows: WORKERS, defaultSort: { key: 'name', dir: 'descending' } }))));
   }
@@ -219,19 +300,26 @@
   }
 
   function MwWorkers() {
+    var summary = useWorkerSummary();
     var cols = [
       { key: 'name', label: 'Воркер', sortable: true, width: '27%', render: function (r) { return h(E.Status, { size: 'm', tone: r.tone, label: r.name }); } },
       { key: 'cur', label: 'Хешрейт', sortable: true, width: '27%', render: function (r) { return h(E.Amount, { size: 'm', value: r.cur, ticker: 'TH/s' }); } },
       { key: 'h24', label: '24ч', sortable: true, width: '24%', render: function (r) { return h(E.Amount, { size: 'm', value: r.h24, ticker: 'TH/s' }); } },
       { key: 'rej', label: 'Реджекты', sortable: true, render: function (r) { return h(E.Amount, { size: 'm', value: r.rej, ticker: '%' }); } }];
-    return h(MwShell, { tab: 'Воркеры', bar: h(E.ActionBar, { actions: [{ label: 'Подключить', iconLeft: 'plus' }, { label: 'Создать группу' }] }) },
+    return h(MwShell, { tab: 'Воркеры', bar: h(E.ActionBar, { actions: [
+      { label: 'Подключить', iconLeft: 'plus', disabled: summary.offline },
+      { label: 'Создать группу', disabled: summary.offline }
+    ] }) },
+      summary.offlineBanner,
       div('demo-mw-row demo-mw-row--labelled', h(E.Select, { size: 'l', labelPosition: 'on-border', label: 'Монета', defaultValue: 'btc', className: 'demo-grow',
         leading: h(E.CoinStack, { coins: ['btc', 'eth'], size: 's' }), options: [{ value: 'btc', label: 'Bitcoin +1' }, { value: 'one', label: 'BTC' }] }),
         h(E.IconButton, { type: 'tertiary', size: 'l', label: 'Выгрузить отчёт', icon: h(E.Icon, { name: 'file-excel' }) })),
-      h(E.Card, { padding: 'l', border: false }, h('dl', { className: 'emcd-kv-list' },
-        h(E.KeyValueRow, { leader: true, label: 'Текущий хешрейт', value: '535.15 TH/s' }),
-        h(E.KeyValueRow, { leader: true, label: 'Хешрейт за 24 часа', value: '628.22 TH/s' }),
-        h(E.KeyValueRow, { leader: true, label: 'Реджекты за 1 ч', value: '1.16 %' }))),
+      summary.errorBanner,
+      h('section', { ref: summary.region, tabIndex: -1, 'aria-label': 'Сводка по воркерам', 'aria-busy': summary.loading },
+        h(E.Card, { padding: 'l', border: false }, h('dl', { className: 'emcd-kv-list' },
+          h(E.KeyValueRow, { leader: true, label: 'Текущий хешрейт', value: summary.metrics[0] + ' TH/s', state: summary.metricState }),
+          h(E.KeyValueRow, { leader: true, label: 'Хешрейт за 24 часа', value: summary.metrics[1] + ' TH/s', state: summary.metricState }),
+          h(E.KeyValueRow, { leader: true, label: 'Реджекты за 1 ч', value: summary.metrics[2] + ' %', state: summary.metricState })))),
       div('demo-mw-row', h(E.Search, { size: 'm', text: 'Поиск воркеров', className: 'demo-grow' }),
         h(E.Segmented, { size: 'm', label: 'Вид', className: 'demo-grow', items: [
           { value: 'list', label: 'Список', showLabel: false, icon: h(E.Icon, { name: 'list' }) },
