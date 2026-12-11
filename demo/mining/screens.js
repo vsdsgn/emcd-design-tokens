@@ -115,6 +115,47 @@
         chartCard(false)));
   }
 
+  var FORMAT_ADDRESS = 'DEMObc1qA' + '9z8x7c6v5b4n3m2k1j0hG'.repeat(5).slice(0, 97);
+  var FORMAT_NAME = 'Основная площадка северного региона с резервной линией подключения 48-A';
+
+  function DataFormatReference({ compact }) {
+    var [details, setDetails] = React.useState(false);
+    var detailsId = React.useId();
+    var date = new Date('2026-10-05T14:06:00Z');
+    var dateLabel = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(date);
+    var timeLabel = new Intl.DateTimeFormat('ru', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).format(date);
+    var decimal = function (value, places) {
+      return E.amountFormat(E.amountFromUnits(E.amountUnits(value, places), places, false));
+    };
+    var figures = function (value) { return h('bdi', { dir: 'ltr', className: 'demo-formats__figure' }, value); };
+    function card(title, children) {
+      return h(E.Card, { padding: 'm', className: 'demo-formats__card' }, h(E.SectionHeader, { title: title, level: 2 }), children);
+    }
+    var name = h('span', { className: 'demo-formats__name', dir: 'ltr', tabIndex: compact ? undefined : 0 }, FORMAT_NAME);
+
+    return h('main', { className: 'demo-formats' }, h(E.PageHeader, { size: compact ? 'compact' : 'large', title: 'Форматы данных' }),
+      div('demo-formats__grid',
+        card('Суммы', h('dl', { className: 'emcd-kv-list' },
+          h(E.KeyValueRow, { label: 'BTC', value: figures(decimal('1234567.12345678', 8) + '\u00a0BTC') }),
+          h(E.KeyValueRow, { label: 'Стейблкоин', value: figures('−' + decimal('2345.60', 2) + '\u00a0USDT') }),
+          h(E.KeyValueRow, { label: 'Эквивалент', value: figures('≈\u00a0$' + decimal('78.90', 2)) }))),
+        card('Хешрейт, TH/s', h('dl', { className: 'emcd-kv-list' },
+          h(E.KeyValueRow, { label: 'С данными', value: figures(decimal('535.15', 2)) }),
+          h(E.KeyValueRow, { label: 'Отключён', value: figures(decimal('0', 2)) }),
+          h(E.KeyValueRow, { label: 'Нет данных', state: 'no-data' }))),
+        card('История · UTC', h('dl', { className: 'emcd-kv-list' },
+          h(E.KeyValueRow, { label: h('bdi', { dir: 'ltr' }, dateLabel),
+            value: h('time', { dateTime: date.toISOString(), dir: 'ltr', className: 'demo-formats__figure' }, timeLabel) }))),
+        card('Название площадки', div('demo-formats__card',
+          compact ? name : h(E.Tooltip, { text: h('bdi', { dir: 'ltr' }, FORMAT_NAME), placement: 'bottom' }, name),
+          compact && h(E.Button, { type: 'link', size: 's', label: 'Детали площадки', 'aria-expanded': details,
+            'aria-controls': detailsId, onClick: function () { setDetails(!details); } }),
+          compact && h('div', { id: detailsId, hidden: !details }, h('bdi', { dir: 'ltr' }, FORMAT_NAME)))),
+        card('Адреса', div('demo-formats__card',
+          h(E.Address, { address: FORMAT_ADDRESS, format: 'short', showQR: false, label: 'В списке', copyLabel: 'Копировать адрес из списка' }),
+          h(E.Address, { address: FORMAT_ADDRESS, format: 'full', showQR: false, label: 'При сверке', copyLabel: 'Копировать адрес при сверке' })))));
+  }
+
   // ───────── Web ─────────
   function WebDashboard() {
     return h(WebShell, { tab: 'Дашборд' },
@@ -2537,6 +2578,11 @@
   var useDeposit = params.get('deposit') === '1' && (screen === 'web-dashboard' || screen === 'mw-dashboard');
   var entry = h(SCREENS[screen] || WebDashboard);
   if (screen === 'web-dashboard' && params.get('layout') === 'reference') entry = h(ResponsiveDashboardReference);
+  if (params.get('formats') === 'reference' && (screen === 'web-dashboard' || screen === 'mw-dashboard')) {
+    if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
+    document.documentElement.classList.add('emcd-fit');
+    entry = h(DataFormatReference, { compact: screen === 'mw-dashboard' });
+  }
   if (screen === 'mw-monitoring' || (params.get('fleet') === '1' && screen === 'mon-main')) {
     if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
     var fleetState = params.get('state');

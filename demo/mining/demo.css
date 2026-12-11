@@ -35,6 +35,16 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-web--reference .demo-web__action { flex: none; }
 .demo-layout-reference { display: grid; gap: var(--layout-gutter); grid-template-columns: minmax(0, 1fr); }
 .demo-layout-reference__cards { display: grid; gap: var(--layout-gutter); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-card-min)), 1fr)); }
+.demo-formats { max-inline-size: var(--layout-content-max); margin-inline: auto; padding: var(--layout-margin); }
+.demo-formats__grid { display: grid; gap: var(--layout-gutter); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-card-min)), 1fr)); margin-block-start: var(--layout-gutter); }
+.demo-formats__card { display: flex; flex-direction: column; gap: var(--space-12); min-inline-size: 0; }
+.demo-formats__card .emcd-kv__value:has(.demo-formats__figure) { min-inline-size: max-content; }
+.demo-formats__figure { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.demo-formats__name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; inline-size: 100%; text-align: start; }
+.demo-formats__card > .emcd-tooltip-anchor { min-inline-size: 0; }
+.demo-formats__card > .emcd-tooltip-anchor > .emcd-tooltip { max-inline-size: 100%; }
+.demo-formats .emcd-address__row { padding-inline: var(--space-12) var(--space-4); }
+.demo-formats .emcd-address__value { direction: ltr; unicode-bidi: isolate; text-align: start; text-wrap: balance; }
 .demo-menu { display: flex; align-items: center; gap: var(--space-16); }
 .demo-menu--split { justify-content: space-between; }
 .demo-coin-select { width: 256px; flex: none; }
