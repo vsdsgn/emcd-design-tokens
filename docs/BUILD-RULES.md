@@ -113,7 +113,7 @@
 
 <!-- rules:start (собрано scripts/rules-build.mjs из docs/rules.json — не править руками) -->
 
-Реестр: `docs/rules.json` — 147 правил (MUST 111 · MUST NOT 20 · SHOULD 15 · MAY 1), исключений 26. Ниже — правила построения без системного контракта (20); правила контрактов — `docs/contracts-system/`.
+Реестр: `docs/rules.json` — 147 правил (MUST 111 · MUST NOT 20 · SHOULD 15 · MAY 1), исключений 25. Ниже — правила построения без системного контракта (20); правила контрактов — `docs/contracts-system/`.
 
 **MUST**
 

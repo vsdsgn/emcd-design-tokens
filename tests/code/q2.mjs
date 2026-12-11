@@ -458,6 +458,10 @@ both('Input amount и Address', async (side, mount) => {
   };
   await type('12.34'); await type('12.345');
   check(`${side} InputAmount точность 2: третий знак после запятой не вводится`, got.join('|') === '12.34' && input.value === '12.34', `${got.join('|')} · поле «${input.value}»`);
+  await type('12,34');
+  check(`${side} R-FIN-09: десятичная запятая сохраняется в строковой модели без ошибки`,
+    got.length === 2 && got[1] === '12,34' && input.value === '12,34' && !input.hasAttribute('aria-invalid'),
+    `${JSON.stringify(got)} · поле «${input.value}»`);
   await type('1250');
   check(`${side} InputAmount 1250 при балансе 1250.50 и комиссии 1: ошибка называет число «нужно 1 251.00 USDT с комиссией»`, /нужно 1\s251\.00\sUSDT с комиссией/.test((q('.emcd-input-amount__message') || { textContent: '' }).textContent) && input.getAttribute('aria-invalid') === 'true' && !!q('.emcd-input-amount--error'), (q('.emcd-input-amount__message') || { textContent: 'нет сообщения' }).textContent);
   await type('20000');

@@ -2408,16 +2408,8 @@
     "date": "2026-12-08",
     "ref": "docs/review/dsp-reference-2026-12-08.md §3"
    },
-   "check": "вручную",
-   "exceptions": [
-    {
-     "id": "X-FIN-09-1",
-     "text": "Поведение `InputAmount` в пакетах репо по этому правилу не проверено тестом.",
-     "expires": "2027-03-31",
-     "ref": "docs/OPEN-QUESTIONS.md"
-    }
-   ],
-   "new": true
+   "check": "tests/code/q2.mjs",
+   "exceptions": []
   },
   {
    "id": "R-FIN-10",
@@ -2621,9 +2613,8 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/accessibility.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/q6/run.mjs",
+   "exceptions": []
   },
   {
    "id": "R-A11Y-07",
