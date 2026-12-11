@@ -176,6 +176,7 @@ Viewport Web: Large, XLarge, Expanded, Medium (Large 1440 — основной, 
 | История операций | patterns §3.6 |
 | История → Выплаты | patterns §3.6a |
 | История App и карточки Compact (T12, 11.12) | patterns §3.6b |
+| Период в истории на Compact (Q2.5, 11.12) | patterns §3.6c |
 | Форма вывода | patterns §3.7 |
 | Пополнение (T6, 11.12) | patterns §3.7a |
 | Внутренний перевод (T6, 11.12) | patterns §3.7b |

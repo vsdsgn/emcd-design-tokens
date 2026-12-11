@@ -533,6 +533,49 @@
       h(E.Table, { label: 'Воркеры', density: 'compact', columns: cols, rows: WORKERS, className: 'demo-mw-table', defaultSort: { key: 'name', dir: 'descending' } })), creation.toast);
   }
 
+  var HISTORY_PERIOD_LIMITS = { min: '2026-10-05', max: '2026-10-20', maxDays: 7 };
+  var HISTORY_PERIOD_ROWS = ['2026-10-20', '2026-10-19', '2026-10-18', '2026-10-16', '2026-10-14', '2026-10-12', '2026-10-09'];
+
+  function MwHistoryPeriod() {
+    var [period, setPeriod] = React.useState(function () {
+      var params = new URLSearchParams(location.search);
+      var saved = { from: params.get('from'), to: params.get('to') };
+      return E.dateRangeCheck(saved, HISTORY_PERIOD_LIMITS).ok ? saved : null;
+    });
+    var [open, setOpen] = React.useState(false);
+    var today = HISTORY_PERIOD_LIMITS.max;
+    var rows = HISTORY_PERIOD_ROWS.filter(function (date) { return !period || (date >= period.from && date <= period.to); });
+    var dateFormat = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    var shortFormat = new Intl.DateTimeFormat('ru', { day: '2-digit', month: '2-digit', year: '2-digit', timeZone: 'UTC' });
+    function shortDate(date) { return date ? shortFormat.format(new Date(date)) : undefined; }
+    function apply(range) {
+      if (range && !E.dateRangeCheck(range, HISTORY_PERIOD_LIMITS).ok) return;
+      var url = new URL(location.href);
+      for (var key of ['from', 'to']) {
+        if (range) url.searchParams.set(key, range[key]);
+        else url.searchParams.delete(key);
+      }
+      history.replaceState(history.state, '', url);
+      setPeriod(range);
+      setOpen(false);
+    }
+
+    return h(MwShell, { tab: 'История' },
+      h('main', { className: 'demo-history-period' },
+        h(E.PageHeader, { title: 'История начислений', size: 'compact' }),
+        h(E.DateRangeField, { label: 'Период', 'aria-label': 'Период', 'aria-expanded': open, labelPosition: 'above', hint: 'До 7 дней',
+          from: shortDate(period?.from), to: shortDate(period?.to), onOpen: function () { setOpen(true); } }),
+        h('div', { role: 'status', className: 'emcd-sr' }, 'Записей: ' + rows.length),
+        rows.length ? h('section', { 'aria-label': 'Начисления', className: 'demo-history-period__rows' }, rows.map(function (date) {
+          return h('section', { key: date, 'data-history-date': date }, h(E.SectionHeader, { title: dateFormat.format(new Date(date)), size: 's', level: 2 }),
+            h(E.Transaction, { content: 'accrual', label: 'PPLNS начисление', description: '11:38', value: '0.00004480', ticker: 'ETC', fiat: '≈ $62.89' }));
+        })) : h(E.EmptyState, { title: 'За выбранный период нет начислений', showActions: false, showIllustration: false })),
+      h(E.Sheet, { open: open, title: 'Выбор периода', onClose: function () { setOpen(false); } },
+        open && h(E.DateRangePanel, { role: 'group', label: 'Календарь начислений', className: 'demo-history-period__panel',
+          presets: false, months: 1, today: today, ...HISTORY_PERIOD_LIMITS, defaultValue: period,
+          applyOnSelect: true, onApply: apply, onReset: function () { apply(null); } })));
+  }
+
   function MwHistory() {
     var rows = ['20', '19', '18', '17', '16'].map(function (d) {
       return h(E.ListItem, { key: d, size: 'm', divider: true, label: 'PPLNS начисление', description: d + ' дек 2025, 11:38',
@@ -2997,6 +3040,7 @@
     document.documentElement.classList.add('emcd-fit');
     entry = h(WithdrawReviewDemo, { compact: true, editable: true });
   }
+  if (params.get('period') === 'pilot' && screen === 'mw-history') entry = h(MwHistoryPeriod);
   var withdrawalResult = params.get('result');
   if (params.get('withdraw') === 'result' && (withdrawalResult === 'pending' || withdrawalResult === 'error') &&
     (screen === 'web-dashboard' || screen === 'mw-dashboard') && !useDeposit && !useToastPlacement) {
