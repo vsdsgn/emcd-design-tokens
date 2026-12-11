@@ -2335,7 +2335,7 @@
    "exceptions": [
     {
      "id": "X-FIN-05-1",
-     "text": "Address Format=Full: в коде и в контракте предел строк снят, адрес 106 знаков на ширине 280 виден целиком (`tests/code/q2.mjs`, `tests/xbrowser/address-full.mjs`); в Figma предел строк текстового слоя Full не сверен (E-496).",
+     "text": "Address Format=Full: предел строк снят в коде и во всех четырёх исходных вариантах Figma (E-496). Потребители опубликованной библиотеки ждут Publish и Accept updates.",
      "expires": "2027-01-31",
      "ref": "docs/ERRORS-LOG.md E-496"
     }
