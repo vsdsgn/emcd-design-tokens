@@ -97,6 +97,20 @@
       yLeft: { ticks: [0, 5, 10, 15, 20] }, yRight: { ticks: [0, 0.5, 1, 1.5, 2] }, format: fmt, height: compact ? 160 : 200, label: 'Хешрейт и реджекты за 1 день' }));
   }
 
+  function MwChartValues() {
+    var labels = ['09:00', '10:00', '11:00', '12:00', '13:00'];
+    var values = [3, -2, null, 0, 2];
+    return h(MwShell, { tab: 'Дашборд' },
+      h(E.PageHeader, { title: 'Дашборд', size: 'compact' }),
+      h(E.ChartCard, { label: 'Отклонение хешрейта', className: 'demo-chart demo-chart--mw', showBottom: false,
+        metrics: [{ label: 'Последнее отклонение', value: '+2', unit: 'TH/s' }],
+        legend: [{ label: 'Отклонение от плана', series: 1 }] },
+        h(E.ChartPlot, { type: 'line', labels: labels, times: labels, xTicks: 5, height: 160,
+          yLeft: { ticks: [-4, -2, 0, 2, 4] },
+          label: 'Отклонение хешрейта по часам',
+          series: [{ name: 'Отклонение', data: values, unit: 'TH/s' }] })));
+  }
+
   // Same Expanded boundary as the generated viewport tokens (840 px at 16 px/em).
   var dashboardExpanded = matchMedia('(min-width: 52.5em)');
   function subscribeDashboardViewport(onChange) {
@@ -3077,6 +3091,7 @@
   }
   if (params.get('period') === 'pilot' && screen === 'mw-history') entry = h(MwHistoryPeriod);
   if (params.get('actions') === 'pilot' && screen === 'mw-workers') entry = h(MwWorkerActions);
+  if (params.get('chart') === 'values' && screen === 'mw-dashboard') entry = h(MwChartValues);
   var withdrawalResult = params.get('result');
   if (params.get('withdraw') === 'result' && (withdrawalResult === 'pending' || withdrawalResult === 'error') &&
     (screen === 'web-dashboard' || screen === 'mw-dashboard') && !useDeposit && !useToastPlacement) {
