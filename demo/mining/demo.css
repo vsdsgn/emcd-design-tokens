@@ -23,7 +23,7 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 /* ───────── Web ───────── */
 .demo-web { display: flex; height: 100vh; min-height: 0; }
 .demo-web__sidebar { flex: none; height: calc(100vh - 2 * var(--space-12)); margin: var(--space-12); }
-.demo-web__main { flex: 1; min-width: 0; height: 100vh; overflow: auto; padding: 0 var(--layout-margin, 40px) var(--layout-margin, 40px) calc(var(--layout-margin, 40px) - var(--space-12)); } /* 23.11: поле — layout/margin (один каркас Web, patterns 1.6) */
+.demo-web__main { flex: 1; min-width: 0; height: 100vh; overflow: auto; padding-block-end: var(--layout-margin, 40px); padding-inline: calc(var(--layout-margin, 40px) - var(--space-12)) var(--layout-margin, 40px); } /* 23.11: поле — layout/margin (один каркас Web, patterns 1.6) */
 .demo-web__header { display: flex; align-items: flex-end; gap: var(--space-24); box-shadow: inset 0 calc(-1 * var(--border-width-default, 1px)) 0 var(--border-subtle); padding-top: var(--space-16); }
 .demo-web__tabs { flex: 1; box-shadow: none; }
 .demo-web__action { align-self: center; }
@@ -97,7 +97,13 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-worker-filter__summary > p { flex: 1 0 100%; margin: 0; }
 .demo-worker-filter__label { display: inline-flex; align-items: center; gap: var(--space-8); }
 .demo-worker-filter__inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
-.demo-worker-filter__inline > .emcd-field { flex: 0 1 16rem; min-width: 0; }
+.demo-worker-filter__inline > :is(.emcd-field, .emcd-tooltip-anchor) { flex: 0 1 16rem; min-width: 0; }
+.demo-worker-filter__inline > .emcd-tooltip-anchor > .emcd-field { width: 100%; }
+.demo-worker-filter__inline > .emcd-tooltip-anchor > .emcd-tooltip { max-width: 100%; }
+.demo-worker-filter__site, .demo-worker-filter .emcd-empty__desc { overflow-wrap: anywhere; }
+.demo-worker-filter .emcd-select__menu .emcd-menu-item__label:has(.demo-worker-filter__site),
+.demo-worker-filter .emcd-check__text > span:has(.demo-worker-filter__site) { white-space: normal; }
+.demo-mw .emcd-top-bar__amount { direction: ltr; unicode-bidi: isolate; }
 .demo-bulk__actions { position: sticky; inset-block-end: var(--space-24); align-self: center; z-index: var(--layer-sticky); }
 .demo-bulk__progress { margin-block-start: var(--space-8); padding: var(--space-12); background: var(--surface-level-1); border-radius: var(--radius-control); }
 
