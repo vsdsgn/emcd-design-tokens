@@ -44,7 +44,11 @@ function nestedInteractive(html) {
   }
   return null;
 }
-const TX_NESTED = new Set(['Transaction', 'DsTransaction']);
+const NESTING_CHECK = new Set(['Transaction', 'DsTransaction', 'Notification', 'DsNotification']);
+const notificationCases = ['unread', 'read'].flatMap(status => ['none', 'action', 'close', 'both'].map(actions => ({
+  label: 'Выплата отправлена', description: 'Баланс обновлён', time: '5 окт, 09:25', dateTime: '2026-10-05T09:25:00Z',
+  actions, status, href: status === 'unread' ? '/activity' : undefined, onOpen: status === 'read' ? () => {} : undefined,
+}))).concat({ label: 'Плановое обновление' });
 
 // Перехват предупреждений: React пишет их в console.error / console.warn.
 const captured = [];
@@ -68,6 +72,7 @@ const ico = () => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, h('pat
 
 // Представительные props: каждое значение каждой оси хотя бы раз + новые свойства 17–19.11.
 const RC = {
+  Notification: notificationCases,
   Button: [{ label: 'Выгрузить', type: 'secondary', badge: 'Авто' }, { label: 'Выгрузить', badge: 'Авто' }, 
     ...['primary', 'secondary', 'tertiary', 'link'].map((type) => ({ type, label: 'Вывести' })), { type: 'secondary', tone: 'accent', label: 'Подключить' },
     ...['xs', 's', 'm', 'l'].map((size) => ({ size, label: 'Вывести', iconLeft: ico(), iconRight: ico() })),
@@ -383,7 +388,7 @@ for (const name of exported) {
       try {
         const el = h(R[name], props);
         const html = renderToString(h('div', { 'data-theme': theme }, WRAP[name] ? WRAP[name](el) : el));
-        if (TX_NESTED.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`React ${name}#${i}: ${n}`); }
+        if (NESTING_CHECK.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`React ${name}#${i}: ${n}`); }
         stats.react++;
         checkClasses(html, `React ${name}#${i}`);
         if (captured.length) failures.push(`React ${name}#${i} (${theme}): предупреждение — ${captured[0].slice(0, 300)}`);
@@ -427,6 +432,7 @@ const vico = () => vh('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [v
 
 // Vue: [props, slots?]. Имена props — как в DsX.vue (Badge style → variant, Chip onRemove → removable).
 const VC = {
+  DsNotification: notificationCases.map(props => [props]),
   DsButton: [[{ label: 'Вывести' }], ...['xs', 's', 'l'].map((size) => [{ size, label: 'x' }, { iconLeft: vico, iconRight: vico }]), [{ type: 'link', tone: 'danger', label: 'x' }], [{ loading: true, label: 'x' }]],
   DsIconButton: [...['xs', 's', 'm', 'l'].map((size) => [{ size, label: 'Закрыть' }, { default: vico }]), [{ type: 'link', tone: 'danger', loading: true, label: 'x' }]],
   DsBadge: [[{ content: 'number', value: 12 }], [{ label: 'Активен' }], [{ size: 'l', tone: 'success', variant: 'solid', label: 'x' }, { icon: vico }], [{ size: 's', tone: 'accent' }], [{ skeleton: true, label: 'x' }]],
@@ -636,7 +642,7 @@ for (const f of vueFiles) {
         const html = await vueRender(app);
         stats.vue++;
         checkClasses(html, `Vue ${name}#${i}`);
-        if (TX_NESTED.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`Vue ${name}#${i}: ${n}`); }
+        if (NESTING_CHECK.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`Vue ${name}#${i}: ${n}`); }
         const w = warns[0] || captured[0];
         if (w) failures.push(`Vue ${name}#${i} (${theme}): предупреждение — ${String(w).slice(0, 300)}`);
       } catch (e) { failures.push(`Vue ${name}#${i} (${theme}): ${e.message}`); }

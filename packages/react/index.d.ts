@@ -1,6 +1,6 @@
 // EMCD DS 2.0 — типы компонентов React (документация props; Claude DS читает <Comp>Props).
 // Значения props — из контрактов docs/components/*.md. Стили — классы emcd-* (components.css), токены — build/css.
-import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import type { ReactNode, MouseEvent, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
 
 type StatusTone = 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -641,6 +641,28 @@ export interface ListItemProps {
   as?: string;
 }
 
+export interface NotificationProps {
+  as?: 'article' | 'div' | 'li';
+  label: string;
+  description?: string;
+  /** Время, отформатированное вызывающим кодом. */
+  time?: string;
+  dateTime?: string;
+  /** Декоративная иконка или монета. */
+  leading?: ReactNode;
+  status?: 'unread' | 'read';
+  actions?: 'none' | 'action' | 'close' | 'both';
+  href?: string;
+  onOpen?: (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
+  onRead?: (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
+  onAction?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
+  onDismiss?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
+  actionLabel?: string;
+  dismissLabel?: string;
+  unreadLabel?: string;
+  className?: string;
+}
+
 export interface TransactionProps {
   /** 03.12: строка основного майнинга (Figma Content). accrual — тип / дата · «+сумма» / «≈ фиат»; payout — получатель / дата · сумма / Link «В Explorer»; wallet — прежняя строка (Type × Status). Без content — прежний вид (wallet); умолчание accrual — в следующем major (NM-12). */
   content?: 'accrual' | 'payout' | 'wallet';
@@ -787,6 +809,7 @@ export declare function Tabs(props: TabsProps): JSX.Element;
 export declare function Segment(props: SegmentProps): JSX.Element;
 export declare function Segmented(props: SegmentedProps): JSX.Element;
 export declare function ListItem(props: ListItemProps): JSX.Element;
+export declare function Notification(props: NotificationProps): JSX.Element;
 export declare function Transaction(props: TransactionProps): JSX.Element;
 export declare function MenuItem(props: MenuItemProps): JSX.Element;
 export declare function Menu(props: MenuProps): JSX.Element;

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "notification",
  "name": "Notification",
- "version": "cfea90e5dc22",
+ "version": "2e11f69cf3f2",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -138,7 +138,7 @@
   "Текст 200 %: те же пределы — заголовок одна строка, текст до 2, дальше «…»; полный текст — экран уведомления; иконка и точка размер не меняют."
  ],
  "events": [
-  "`click` по записи — открывает связанный экран и помечает запись прочитанной (Unread → Read)."
+  "`open` открывает запись. Для непрочитанной записи `read` запрашивает смену статуса, если открытие не отменено. `action` и `dismiss` работают независимо."
  ],
  "behavior": {
   "items": [
@@ -243,16 +243,18 @@
   "notes": []
  },
  "code": {
-  "inRepo": false,
+  "inRepo": true,
   "react": "Notification",
   "vue": "DsNotification",
   "flutter": "DsNotification",
   "service": false,
   "props": [
-   "`status`: unread | read",
-   "`actions`: action | close | none | both"
+   "`label`, `description`, `time`, `dateTime`: string. Время форматирует вызывающий код.",
+   "`status`: unread | read; `actions`: none | action | close | both.",
+   "`href`: ссылка основного перехода; `as`: article | div | li; `leading`: ReactNode или слот Vue.",
+   "`onOpen`, `onRead`, `onAction`, `onDismiss`: события; `actionLabel`, `dismissLabel`, `unreadLabel`: подписи."
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -268,7 +270,9 @@
    "props": [],
    "note": null
   },
-  "notes": []
+  "notes": [
+   "Основное действие — нативная ссылка с `href` или кнопка с обработчиком открытия или чтения. Действие и скрытие — соседние кнопки. Статус и удаление записи управляются вызывающим кодом."
+  ]
  },
  "implementations": {
   "figma": {
@@ -276,10 +280,48 @@
    "id": "179:620"
   },
   "react": {
-   "status": "absent"
+   "status": "implemented",
+   "name": "Notification",
+   "file": "packages/react/src/index.js",
+   "props": [
+    "as",
+    "label",
+    "description",
+    "time",
+    "dateTime",
+    "leading",
+    "status",
+    "actions",
+    "href",
+    "onOpen",
+    "onRead",
+    "onAction",
+    "onDismiss",
+    "actionLabel",
+    "dismissLabel",
+    "unreadLabel",
+    "className"
+   ]
   },
   "vue": {
-   "status": "absent"
+   "status": "implemented",
+   "name": "DsNotification",
+   "file": "packages/vue/src/DsNotification.vue",
+   "props": [
+    "as",
+    "label",
+    "description",
+    "time",
+    "dateTime",
+    "status",
+    "actions",
+    "href",
+    "onOpen",
+    "onRead",
+    "actionLabel",
+    "dismissLabel",
+    "unreadLabel"
+   ]
   },
   "claudeDs": {
    "status": "beta",
@@ -300,7 +342,7 @@
   "audit": "0 замечаний",
   "variablesCheck": "0 замечаний",
   "auditParity": "0 (2026-11-13)",
-  "notChecked": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; пересадка на `_List row` 2026-11-15 — плагинами и стендом не перепроверена; код — HTML/CSS",
+  "notChecked": "Figma: полный стенд брендов и платформ после замены базы не проверен. React/Vue: SSR проверяет четыре Actions и два Status; тест `tests/xbrowser/notification-e574.mjs` проверяет независимость действий, фокус и RTL. Проверка в DSP и Flutter остаётся открытой.",
   "findings": [],
   "done": [
    {
@@ -321,7 +363,7 @@
    {
     "id": "stand",
     "status": "partial",
-    "evidence": "полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; пересадка на `_List row` 2026-11-15 — плагинами и стендом не перепроверена; код — HTML/CSS"
+    "evidence": "Figma: полный стенд брендов и платформ после замены базы не проверен. React/Vue: SSR проверяет четыре Actions и два Status; тест `tests/xbrowser/notification-e574.mjs` проверяет независимость действий, фокус и RTL. Проверка в DSP и Flutter остаётся открытой."
    },
    {
     "id": "description-when",
@@ -330,7 +372,7 @@
    },
    {
     "id": "code-tests",
-    "status": "no-code",
+    "status": "available",
     "evidence": "npm run test:code"
    },
    {
@@ -348,7 +390,8 @@
  "tests": {
   "commands": [
    "npm run contracts:check",
-   "npm run parity"
+   "npm run parity",
+   "npm run test:code"
   ]
  },
  "migration": {
@@ -374,6 +417,8 @@
   "docs/ds-manifest.json",
   "scripts/contract-data.mjs",
   "docs/when-figma.json",
+  "packages/react/index.d.ts",
+  "packages/vue/src",
   "claude-ds/status.json",
   "docs/migration/legacy-inventory.csv",
   "scripts/system-contracts.mjs"

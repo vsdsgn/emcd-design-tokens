@@ -55,7 +55,7 @@
 - Текст 200 %: те же пределы — заголовок одна строка, текст до 2, дальше «…»; полный текст — экран уведомления; иконка и точка размер не меняют.
 
 ## 7. Events
-- `click` по записи — открывает связанный экран и помечает запись прочитанной (Unread → Read).
+- `open` открывает запись. Для непрочитанной записи `read` запрашивает смену статуса, если открытие не отменено. `action` и `dismiss` работают независимо.
 
 ## 8. Behavior
 - Hover: слой 0 → 6 %, `motion/duration/feedback` (120 мс), `motion/easing/standard`. «Уменьшить движение»: длительности ≈ 0.
@@ -85,18 +85,19 @@
 - Описание: 1632 знаков, разделы: Status: Level: Status: State: A11y: Когда использовать: Когда нет: Правила: Actions (30.
 
 ## 13. Code projection
-Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (`docs/dsp-check-2026-11-12.md`). Ожидаемый API по правилам имён `scripts/parity.mjs`.
+Код в репо: React `packages/react/src/index.js` (`Notification`), Vue `packages/vue/src/DsNotification.vue`, CSS `packages/styles/src/Notification.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsNotification>`; Flutter: `DsNotification`.
-- Props: `status`: unread | read; `actions`: action | close | none | both.
+- Props: `label`, `description`, `time`, `dateTime`: string. Время форматирует вызывающий код.; `status`: unread | read; `actions`: none | action | close | both.; `href`: ссылка основного перехода; `as`: article | div | li; `leading`: ReactNode или слот Vue.; `onOpen`, `onRead`, `onAction`, `onDismiss`: события; `actionLabel`, `dismissLabel`, `unreadLabel`: подписи..
 - Состояния (Default, Hover, Pressed): Focus, Hover, Pressed — из платформы, не props.
+- Основное действие — нативная ссылка с `href` или кнопка с обработчиком открытия или чтения. Действие и скрытие — соседние кнопки. Статус и удаление записи управляются вызывающим кодом.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.
 - `variables-check.plugin.js` — 0 замечаний.
 - `audit-parity.plugin.js` — 0 (2026-11-13).
 - `npm run parity` — токены набора есть в репо или ждут Publish (`docs/parity-baseline.json`); сверка props с кодом продукта — по манифесту кода, когда он будет; код в репо проверяет `npm run test:code`.
-- Не проверено: полный крест 72 ячеек — на стенде 2026-11-13 просмотрены 24 (Light / Dark × EMCD / Geometria / WL × Web / iOS / Android на L0 и L1–L3 для EMCD Web), длинный текст, 6 языков, 200 %, булевы свойства; RTL стенд не проверяет; пересадка на `_List row` 2026-11-15 — плагинами и стендом не перепроверена; код — HTML/CSS.
+- Не проверено: Figma: полный стенд брендов и платформ после замены базы не проверен. React/Vue: SSR проверяет четыре Actions и два Status; тест `tests/xbrowser/notification-e574.mjs` проверяет независимость действий, фокус и RTL. Проверка в DSP и Flutter остаётся открытой..
 
 ## 15. Migration
 - DS App `Card / Notification` → Notification (лента центра уведомлений); DS Web — нет. Иконку, время и точку непрочитанного сверить с DS App; в инвентаризации — кандидат в List item (решение 16.10).

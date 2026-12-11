@@ -67,8 +67,10 @@ function propsBlock(c) {
 
 function codeBlock(c) {
   const k = c.code; const name = k.react;
+  const localStyle = `packages/styles/src/${name}.css`;
+  const css = fs.existsSync(localStyle) ? localStyle : `claude-ds/components/${name}/style.css`;
   const out = [k.inRepo
-    ? `Код в репо: React \`packages/react/src/index.js\` (\`${name}\`), Vue \`packages/vue/src/Ds${name}.vue\`, CSS \`claude-ds/components/${name}/style.css\`; проверка — \`npm run test:code\`. Прод (DSP / ui-emcd-web, Flutter) — сверка через \`scripts/parity.mjs\`, когда появится манифест кода.`
+    ? `Код в репо: React \`packages/react/src/index.js\` (\`${name}\`), Vue \`packages/vue/src/Ds${name}.vue\`, CSS \`${css}\`; проверка — \`npm run test:code\`. Прод (DSP / ui-emcd-web, Flutter) — сверка через \`scripts/parity.mjs\`, когда появится манифест кода.`
     : `Кода в репо пока нет; прод (DSP / ui-emcd-web, Flutter) недоступен (\`docs/dsp-check-2026-11-12.md\`). Ожидаемый API по правилам имён \`scripts/parity.mjs\`.`, ''];
   out.push(`- Vue: \`<${k.vue}>\`; Flutter: \`${k.flutter}\`.`);
   if (k.service) out.push('- Служебный набор: в публичный API библиотеки не выходит — внутренняя часть родителя.');

@@ -1153,6 +1153,40 @@ export function ListItem({ size = 'l', content = 'text-first', label, descriptio
   trailing != null && h('span', { className: 'emcd-list-item__trailing' }, bidiValue(trailing)));
 }
 
+/** Notification — запись в ленте. Состояние прочтения и удаление записи хранит вызывающий код. */
+export function Notification({ as = 'article', label, description, time, dateTime, leading, status = 'unread', actions = 'none',
+  href, onOpen, onRead, onAction, onDismiss, actionLabel = 'Открыть', dismissLabel = 'Скрыть уведомление',
+  unreadLabel = 'Непрочитано', className, ...rest }) {
+  const id = useId();
+  const unread = status === 'unread';
+  const action = actions === 'action' || actions === 'both';
+  const dismiss = actions === 'close' || actions === 'both';
+  const target = href ? 'a' : onOpen || onRead ? 'button' : 'div';
+  const interactive = target !== 'div';
+  const open = e => {
+    onOpen?.(e);
+    if (!e.defaultPrevented && unread) onRead?.(e);
+  };
+  const namedBy = unread ? `${id}-label ${id}-unread` : `${id}-label`;
+  const describedBy = [description && `${id}-description`, time && `${id}-time`].filter(Boolean).join(' ') || undefined;
+  return h(as, { ...rest, className: cx('emcd-notification', unread && 'emcd-notification--unread', className) },
+    h(target, { className: 'emcd-notification__main', href, type: target === 'button' ? 'button' : undefined,
+      onClick: interactive ? open : undefined, 'aria-labelledby': interactive ? namedBy : undefined,
+      'aria-describedby': interactive ? describedBy : undefined },
+    leading != null && h('span', { className: 'emcd-notification__leading', 'aria-hidden': true }, leading),
+    h('span', { className: 'emcd-notification__content' },
+      h('span', { className: 'emcd-notification__label', id: `${id}-label` }, label),
+      unread && h('span', { className: 'emcd-sr', id: `${id}-unread` }, unreadLabel),
+      description && h('span', { className: 'emcd-notification__description', id: `${id}-description` }, description))),
+    (time || unread || action || dismiss) && h('div', { className: cx('emcd-notification__end', actions === 'both' && 'emcd-notification__end--stacked') },
+      (time || unread) && h('span', { className: 'emcd-notification__meta' },
+        time && h('time', { id: `${id}-time`, dateTime }, time),
+        unread && h('span', { className: 'emcd-notification__dot', 'aria-hidden': true })),
+      (action || dismiss) && h('div', { className: 'emcd-notification__actions' },
+        action && h(Button, { type: 'secondary', size: 's', label: actionLabel, onClick: onAction }),
+        dismiss && h(IconButton, { type: 'link', size: 's', label: dismissLabel, icon: CLOSE, onClick: onDismiss }))));
+}
+
 const TX_TYPE = { withdrawal: [I.arrowUp, 'Вывод'], deposit: [I.arrowDown, 'Пополнение'], reward: [I.lightning, 'Начисление'], exchange: [I.exchange, 'Обмен'] };
 const TX_STATUS = { completed: ['success', 'Выполнено'], pending: ['warning', 'В обработке'], failed: ['danger', 'Отклонено'] };
 /** Transaction — операция в истории; нажимается вся строка / карточка (детали). layout: row — строка списка (Web, история); card — карточка App (date, asset, coin, value, ticker, label). Знак суммы — по Type и Status: «−» вывод, «+» пополнение и начисление; обмен и Failed — без знака.
@@ -3155,7 +3189,7 @@ export const InputAmount = React.forwardRef(function InputAmount({ state = 'defa
 
 export const components = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal,
   Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented,
-  ListItem, Transaction, MenuItem, Menu, Select, PasswordField,
+  ListItem, Notification, Transaction, MenuItem, Menu, Select, PasswordField,
   Icon, Coin, CoinStack, AvatarGroup, NavItem, KeyValueRow, Search, SelectCompact, DateRangeField, DateCell, Calendar, DateRangePanel, PageIndicator, LegendSwatch, LegendItem, ChartMetric,
   TableHeaderCell, TableCell, TableRow, Table, PromoCard, Sidebar, ChartCrosshair, ChartTooltip, ChartPlot, ChartCard, TopBar, StatusSummary, PromoCarousel, ActionBar,
   FloatingButton, TabBarItem, TabBar, TabBarDeprecated, SidebarNavItem, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, TableSummaryBar, StatStrip, FleetSummary, Sheet, ChartGauge, Address, InputAmount, ChartAxis, TooltipTour };

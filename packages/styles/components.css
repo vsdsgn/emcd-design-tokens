@@ -1,4 +1,4 @@
-/* EMCD DS 2.0 — стили компонентов (классы emcd-*). Генерируется scripts/code-build.mjs из claude-ds/components/<Comp>/style.css; токены — build/css (подключить раньше). */
+/* EMCD DS 2.0 — стили компонентов (классы emcd-*). Генерируется scripts/code-build.mjs; токены — build/css (подключить раньше). */
 
 :where(:root) {
   --font-sans: var(--brand-font-family-text), "Inter", system-ui, sans-serif;
@@ -1079,6 +1079,115 @@
    Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
 :where(.emcd-fit) .emcd-list-item__desc { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 :where(.emcd-fit) .emcd-list-item:not(.emcd-tx) > .emcd-list-item__trailing { max-width: 240px; min-width: 0; }
+
+/* Notification — native entry target and independent actions. */
+.emcd-notification {
+  position: relative;
+  display: flex;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: min(100%, var(--size-toast-min, 280px));
+  max-inline-size: var(--size-toast-max, 400px);
+  min-block-size: var(--dimension-76, 76px);
+  padding: var(--space-12) var(--control-padding-x-lg, 16px);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+.emcd-notification--unread { background: var(--accent-subtle); }
+.emcd-notification__main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+.emcd-notification__main:is(a, button) { cursor: pointer; }
+.emcd-notification__main:is(a, button)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* The outline follows the card, not the unpadded text column. */
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  transition: background-color var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, ease);
+}
+@media (hover: hover) {
+  .emcd-notification__main:is(a, button):hover::after {
+    background-color: color-mix(in srgb, var(--state-layer, var(--text-primary)) 6%, transparent);
+  }
+}
+.emcd-notification__main:is(a, button):active::after {
+  background-color: color-mix(in srgb, var(--state-layer, var(--text-primary)) 10%, transparent);
+}
+.emcd-notification__main:is(a, button):focus-visible { outline: none; }
+.emcd-notification__main:is(a, button):focus-visible::after {
+  outline: var(--border-width-focus, 2px) solid var(--border-focus-ring, var(--border-focus));
+  outline-offset: 2px;
+}
+.emcd-notification__leading {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--control-height-md);
+  block-size: var(--control-height-md);
+  border-radius: var(--radius-inner);
+  background-color: var(--surface-next, var(--surface-level-2));
+}
+.emcd-notification__content { display: flex; flex-direction: column; flex: 1; min-inline-size: 0; }
+.emcd-notification__label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--type-label-md-size);
+  line-height: var(--type-label-md-line-height);
+  font-weight: 600;
+}
+.emcd-notification__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line-height);
+}
+.emcd-notification__end { display: flex; align-items: flex-start; gap: var(--space-8); min-inline-size: 0; max-inline-size: 55%; }
+.emcd-notification__end--stacked { flex-direction: column; align-items: flex-end; }
+.emcd-notification__end--stacked .emcd-notification__meta { order: 1; }
+.emcd-notification__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: none;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line-height);
+}
+.emcd-notification__dot {
+  inline-size: var(--size-dot-sm, 6px);
+  block-size: var(--size-dot-sm, 6px);
+  border-radius: var(--radius-full);
+  background: var(--surface-accent);
+}
+.emcd-notification__actions { display: flex; gap: var(--space-4); min-inline-size: 0; }
+.emcd-notification__actions > button { position: relative; z-index: 1; }
+.emcd-notification__actions > .emcd-icon-btn { flex: none; }
+.emcd-notification__actions > .emcd-btn:not(.emcd-icon-btn) { min-inline-size: 0; }
+.emcd-notification__actions > .emcd-btn:not(.emcd-icon-btn) > span { overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) {
+  .emcd-notification__main:is(a, button)::after { transition: none; }
+}
 
 /* Transaction — 🟡 beta (Figma «🟡 Transaction»: Type × Status × State; база _List row, Type=List, Size=M, высота 64).
    Нажимается вся строка. Leading — плашка с иконкой типа; Trailing — Amount со знаком + Status (точка и слово). */

@@ -616,7 +616,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "cfea90e5dc22",
+   "version": "2e11f69cf3f2",
    "file": "notification.json",
    "md": "docs/components/notification.md"
   },
