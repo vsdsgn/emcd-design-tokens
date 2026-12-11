@@ -520,6 +520,60 @@
       ] }, 'Название и выбранные воркеры будут сброшены.'));
   }
 
+  function MwWorkerRetry({ scope }) {
+    var [request, setRequest] = React.useState('loading');
+    var controller = React.useRef(null);
+    var target = React.useRef(null);
+    var page = scope === 'page';
+    var workers = WORKERS.slice(0, 3);
+
+    React.useEffect(function () {
+      var retry = E.createRetry({
+        load: function ({ attempt }) {
+          if (attempt === 1) throw new Error('Demo: worker request failed');
+          return new Promise(function (resolve) { setTimeout(resolve, 450); });
+        }
+      });
+      controller.current = retry;
+      var unsubscribe = retry.subscribe(function (next) { setRequest(next.state); });
+      retry.run();
+      return function () { unsubscribe(); retry.stop(); };
+    }, []);
+
+    function retry() {
+      target.current.focus({ preventScroll: true });
+      controller.current.retry();
+    }
+
+    var ready = request === 'ready';
+    var loading = request === 'loading';
+    var onlineError = request === 'error';
+    var list = (!page || ready) && h(E.Card, { padding: 's' },
+      h('ul', { className: 'emcd-list demo-worker-state__list', 'aria-label': 'Воркеры' },
+        workers.map(function (worker, i) {
+          var affected = !page && i === 1;
+          return h('li', { key: worker.id, ref: affected ? target : undefined,
+            tabIndex: affected ? -1 : undefined, 'aria-busy': affected && loading || undefined,
+          }, h(E.ListItem, { size: 'm', as: 'div', label: worker.name, divider: i < workers.length - 1,
+            description: !affected ? worker.cur + ' TH/s' : h('span', { role: 'status' },
+              ready ? worker.cur + ' TH/s' : loading ? 'Загрузка хешрейта'
+                : onlineError ? 'Не удалось загрузить хешрейт' : 'Хешрейт недоступен'),
+            trailing: affected && onlineError && h(E.Button, { size: 'l', type: 'link', label: 'Повторить',
+              className: 'demo-worker-state__retry',
+              'aria-label': 'Повторить загрузку хешрейта ' + worker.name, onClick: retry }) }));
+        })));
+    return h(MwShell, { tab: 'Воркеры' },
+      h('section', { className: 'demo-worker-state', ref: page ? target : undefined,
+        tabIndex: page ? -1 : undefined, 'aria-label': 'Список воркеров', 'aria-busy': page && loading || undefined },
+        h(E.PageHeader, { title: 'Воркеры', size: 'compact' }),
+        request === 'offline' && h(E.Suggest, { layout: 'strip', tone: 'danger', role: 'alert', close: false, primaryAction: false,
+          title: 'Нет подключения к интернету', description: 'Загрузка продолжится после восстановления сети.' }),
+        page && onlineError && h(E.Suggest, { layout: 'strip', tone: 'danger', role: 'alert', close: false,
+          title: 'Не удалось загрузить список воркеров', primaryLabel: 'Повторить', onPrimary: retry }),
+        page && loading && h('p', { role: 'status', className: 'demo-caption' }, 'Загрузка списка воркеров'),
+        list));
+  }
+
   function MwWorkerActions() {
     var [selected, setSelected] = React.useState([]);
     var [overlay, setOverlay] = React.useState(null);
@@ -3102,6 +3156,8 @@
   }
   if (params.get('period') === 'pilot' && screen === 'mw-history') entry = h(MwHistoryPeriod);
   if (params.get('actions') === 'pilot' && screen === 'mw-workers') entry = h(MwWorkerActions);
+  var retryScope = params.get('retry');
+  if (['row', 'page'].includes(retryScope) && screen === 'mw-workers') entry = h(MwWorkerRetry, { scope: retryScope });
   if (params.get('chart') === 'values' && screen === 'mw-dashboard') entry = h(MwChartValues);
   var withdrawalResult = params.get('result');
   if (params.get('withdraw') === 'result' && (withdrawalResult === 'pending' || withdrawalResult === 'error') &&
