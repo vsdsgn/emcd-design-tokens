@@ -345,6 +345,8 @@ export interface SectionHeaderProps {
   title: ReactNode;
   /** Строка под заголовком — body/sm text/secondary. */
   caption?: ReactNode;
+  /** Показывает заголовок и подпись целиком с переносом, в том числе при emcd-fit. */
+  wrapText?: boolean;
   /** По умолчанию — есть ли caption. */
   showCaption?: boolean;
   /** Слот справа: Toggle, Button Text, Badge, Select compact (или children). */

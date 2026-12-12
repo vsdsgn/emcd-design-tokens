@@ -1151,12 +1151,12 @@ export function Card({ level = 1, radius = 'container', padding = 's', border = 
 
 /** Section header — заголовок секции внутри карточки или формы (draft, 19.11): title (заголовок h2–h4, по умолчанию h3), caption — строка body/sm text/secondary, trailing — слот справа (Toggle, Button Text, Badge, Select compact).
  *  size: m — label/lg 16 Medium (секция карточки) · s — label/md 14 Medium (подсекция). Заголовок страницы — не он (Page header); шапка виджета — Card / Chart card. */
-export function SectionHeader({ size = 'm', level = 3, title, caption, showCaption, trailing, showTrailing, children, className, ...rest }) {
+export function SectionHeader({ size = 'm', level = 3, title, caption, showCaption, trailing, showTrailing, wrapText = false, children, className, ...rest }) {
   const lv = [2, 3, 4].includes(Number(level)) ? Number(level) : 3;
   const withCaption = (showCaption ?? caption != null) && caption != null;
   const tr = trailing ?? children;
   const withTrailing = (showTrailing ?? tr != null) && tr != null;
-  return h('div', { className: cx('emcd-section-header', size === 's' && 'emcd-section-header--s', size === 'l' && 'emcd-section-header--l', className), ...rest },
+  return h('div', { className: cx('emcd-section-header', size === 's' && 'emcd-section-header--s', size === 'l' && 'emcd-section-header--l', wrapText && 'emcd-section-header--wrap-text', className), ...rest },
     h('div', { className: 'emcd-section-header__text' },
       h('h' + lv, { className: 'emcd-section-header__title' }, title),
       withCaption && h('p', { className: 'emcd-section-header__caption' }, caption)),

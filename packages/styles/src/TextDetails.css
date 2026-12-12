@@ -12,3 +12,7 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
 :where(.emcd-fit) .emcd-kv__key-text.emcd-text-details__label { display: block; }
 
 .emcd-legend-item__label--wrap { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+
+.emcd-section-header--wrap-text > .emcd-section-header__text > :is(.emcd-section-header__title, .emcd-section-header__caption) {
+  overflow: visible; white-space: normal; text-overflow: clip;
+}

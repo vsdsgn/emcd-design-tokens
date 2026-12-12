@@ -55,7 +55,7 @@
 - Title, Caption — текст; Show caption, Show trailing — по умолчанию Off; Trailing — слот.
 
 ## 6. Content / slots
-- Title и Caption — одна строка, «…» (03.12; в коде `text-overflow: ellipsis`), полный текст — в тултипе; Trailing не сжимается. Min ширины — `size/card/min`.
+- Под `emcd-fit` Title и Caption занимают по одной строке и усекаются многоточием. Включите `wrapText`, когда длинный заголовок или пояснение должны читаться целиком (`R-TXT-04`). Текст переносится в своей колонке, Trailing сохраняет ширину. Min ширины — `size/card/min`.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.
 
 ## 7. Events
@@ -66,6 +66,7 @@
 
 ## 9. Accessibility
 - Title — настоящий заголовок `h2`–`h4` (`level`, по умолчанию `h3`): секции видны в навигации читалки по заголовкам.
+- `wrapText` сохраняет уровень заголовка и порядок обхода. Длинный текст доступен в самой секции без дополнительной остановки фокуса.
 - Контрол в Trailing подписан своим текстом (Toggle — с именем секции).
 
 ## 10. Tokens
@@ -89,7 +90,7 @@
 Код в репо: React `packages/react/src/index.js` (`SectionHeader`), Vue `packages/vue/src/DsSectionHeader.vue`, CSS `claude-ds/components/SectionHeader/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSectionHeader>`; Flutter: `DsSectionHeader`.
-- Props: `size`: s | m | l; `trailing`: string или слот; `title`: string или слот; `caption`: string или слот; `showCaption`: boolean = false; `showTrailing`: boolean = false.
+- Props: `wrapText`: boolean = false. Показывает заголовок и подпись полностью с переносом, включая `emcd-fit`..
 - `level` — уровень заголовка 2–4 (по умолчанию `h3`); `trailing` или `children` — слот; `showCaption` / `showTrailing` по умолчанию — есть ли содержимое.
 
 ## 14. Acceptance (2026-12-08)

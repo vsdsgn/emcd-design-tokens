@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "section-header",
  "name": "Section header",
- "version": "c32b7ec48732",
+ "version": "1a6197032099",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -42,7 +42,9 @@
    "figma": [
     "minw=280 size/card/min"
    ],
-   "text": []
+   "text": [
+    "Под `emcd-fit` Title и Caption занимают по одной строке и усекаются многоточием. Включите `wrapText`, когда длинный заголовок или пояснение должны читаться целиком (`R-TXT-04`). Текст переносится в своей колонке, Trailing сохраняет ширину. Min ширины — `size/card/min`."
+   ]
   }
  },
  "anatomy": {
@@ -145,7 +147,7 @@
   }
  ],
  "content": [
-  "Title и Caption — одна строка, «…» (03.12; в коде `text-overflow: ellipsis`), полный текст — в тултипе; Trailing не сжимается. Min ширины — `size/card/min`.",
+  "Под `emcd-fit` Title и Caption занимают по одной строке и усекаются многоточием. Включите `wrapText`, когда длинный заголовок или пояснение должны читаться целиком (`R-TXT-04`). Текст переносится в своей колонке, Trailing сохраняет ширину. Min ширины — `size/card/min`.",
   "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет."
  ],
  "events": [
@@ -159,6 +161,7 @@
  },
  "a11y": [
   "Title — настоящий заголовок `h2`–`h4` (`level`, по умолчанию `h3`): секции видны в навигации читалки по заголовкам.",
+  "`wrapText` сохраняет уровень заголовка и порядок обхода. Длинный текст доступен в самой секции без дополнительной остановки фокуса.",
   "Контрол в Trailing подписан своим текстом (Toggle — с именем секции)."
  ],
  "tokens": {
@@ -279,14 +282,9 @@
   "flutter": "DsSectionHeader",
   "service": false,
   "props": [
-   "`size`: s | m | l",
-   "`trailing`: string или слот",
-   "`title`: string или слот",
-   "`caption`: string или слот",
-   "`showCaption`: boolean = false",
-   "`showTrailing`: boolean = false"
+   "`wrapText`: boolean = false. Показывает заголовок и подпись полностью с переносом, включая `emcd-fit`."
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": null,
   "notes": [
    "`level` — уровень заголовка 2–4 (по умолчанию `h3`); `trailing` или `children` — слот; `showCaption` / `showTrailing` по умолчанию — есть ли содержимое."
@@ -306,6 +304,7 @@
     "level",
     "title",
     "caption",
+    "wrapText",
     "showCaption",
     "trailing",
     "showTrailing",
@@ -322,6 +321,7 @@
     "level",
     "title",
     "caption",
+    "wrapText",
     "showCaption",
     "trailing",
     "showTrailing"

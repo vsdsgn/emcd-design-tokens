@@ -33,19 +33,23 @@ function fixture(framework, dir, mode) {
     const fitKv = h('dl', { ${classProp}: 'emcd-kv-list emcd-fit' }, [
       h(KeyValueRow, { textDetails: mode, label: long, value: '0.00050000 BTC', leader: true, id: 'fit-kv' }),
       h(KeyValueRow, { textDetails: mode, label: 'Сумма', value: '0 BTC', id: 'short-kv' }),
-      h(KeyValueRow, { textDetails: mode, label: long, skeleton: true, id: 'skeleton-kv' })]);`;
+      h(KeyValueRow, { textDetails: mode, label: long, skeleton: true, id: 'skeleton-kv' })]);
+    const sectionAction = () => h('button', { type: 'button', onClick: event => { event.currentTarget.dataset.activated = 'true'; } }, 'Настроить');
+    const sectionProps = { [${JSON.stringify(classProp)}]: 'emcd-fit', title: long, caption: long, level: 2 };
+    const plainSection = h(SectionHeader, { ...sectionProps, id: 'plain-section' });`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
     <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
     <script type="module">
-      import { ChartMetric, KeyValueRow, LegendItem, ListItem, Table, TableCell } from '/packages/react/src/index.js';
+      import { ChartMetric, KeyValueRow, LegendItem, ListItem, SectionHeader, Table, TableCell } from '/packages/react/src/index.js';
       const h = React.createElement;
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
+      const fullSection = h(SectionHeader, { ...sectionProps, wrapText: true, trailing: sectionAction(), id: 'full-section' });
       function Fixture() {
         const [selected, setSelected] = React.useState(false);
-        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)));
+        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection);
       }
       ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>` : `
@@ -56,13 +60,15 @@ function fixture(framework, dir, mode) {
       import KeyValueRow from '/packages/vue/src/DsKeyValueRow.vue';
       import LegendItem from '/packages/vue/src/DsLegendItem.vue';
       import ListItem from '/packages/vue/src/DsListItem.vue';
+      import SectionHeader from '/packages/vue/src/DsSectionHeader.vue';
       import Table from '/packages/vue/src/DsTable.vue';
       import TableCell from '/packages/vue/src/DsTableCell.vue';
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: long, id: 'custom-metric' }, { label: () => h('em', 'Своя подпись') });
+      const fullSection = h(SectionHeader, { ...sectionProps, wrapText: true, id: 'full-section' }, { trailing: sectionAction });
       const selected = ref(false);
       const toggleLegend = () => { selected.value = !selected.value; };
-      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend)] }).mount('main');
+      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
@@ -164,6 +170,26 @@ try {
     assert.equal(await actionLegend.getAttribute('aria-pressed'), 'true');
     await actionLegend.press('Enter');
     assert.equal(await actionLegend.getAttribute('aria-pressed'), 'false');
+    const section = page.locator('#full-section');
+    const heading = section.getByRole('heading', { name: long, exact: true, level: 2 });
+    const caption = section.locator('p').filter({ hasText: long });
+    for (const line of [heading, caption]) {
+      assert.ok(await line.evaluate(node => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight &&
+        node.clientHeight > parseFloat(getComputedStyle(node).lineHeight)));
+    }
+    assert.equal(await section.locator('button, [tabindex]').count(), 1);
+    const configure = section.getByRole('button', { name: 'Настроить' });
+    const hBounds = await heading.boundingBox();
+    const cBounds = await configure.boundingBox();
+    assert.ok(dir === 'rtl' ? cBounds.x + cBounds.width <= hBounds.x : hBounds.x + hBounds.width <= cBounds.x);
+    if (touch) await configure.tap();
+    else {
+      await page.keyboard.press('Tab');
+      assert.ok(await configure.evaluate(node => node === document.activeElement));
+      await configure.press('Enter');
+    }
+    assert.equal(await configure.getAttribute('data-activated'), 'true');
+    assert.ok(await page.locator('#plain-section .emcd-section-header__title').evaluate(node => node.scrollWidth > node.clientWidth));
     assert.equal(await page.getByRole('link', { name: long, exact: true }).getAttribute('href'), '#row');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
     if (!touch) {
