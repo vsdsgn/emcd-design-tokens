@@ -158,7 +158,7 @@
 | Floating layer | 16 | 12 | `docs/contracts-system/floating-layer.md` |
 | Metric | 17 | 9 | `docs/contracts-system/metric.md` |
 | Semantic indicator | 28 | 8 | `docs/contracts-system/semantic-indicator.md` |
-| Data presentation | 35 | 15 | `docs/contracts-system/data-presentation.md` |
+| Data presentation | 37 | 15 | `docs/contracts-system/data-presentation.md` |
 | Action placement | 29 | 13 | `docs/contracts-system/action-placement.md` |
 | Adaptivity | 49 | 10 | `docs/contracts-system/adaptivity.md` |
 | State management | 61 | 9 | `docs/contracts-system/state-management.md` |

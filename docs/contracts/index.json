@@ -341,7 +341,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "ed802be97790",
+   "version": "2dcc6fa09754",
    "file": "date-range-field.json",
    "md": "docs/components/date-range-field.md"
   },
@@ -352,7 +352,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "975d7a892b33",
+   "version": "b0d8b081d215",
    "file": "date-range-panel.json",
    "md": "docs/components/date-range-panel.md"
   },

@@ -212,6 +212,8 @@
     "chart-plot",
     "chart-tooltip",
     "currency-item",
+    "date-range-field",
+    "date-range-panel",
     "empty-state",
     "fleet-summary",
     "input-amount",

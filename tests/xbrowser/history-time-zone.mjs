@@ -13,6 +13,11 @@ const accounts = [
   { query: '?accountZone=invalid', zone: 'Europe/Moscow', october: ['13.10.2025', '02:37'], march: ['02.03.2025', '10:16'] }
 ];
 
+function description(locator) {
+  return locator.evaluate(node => (node.getAttribute('aria-describedby') || '').split(/\s+/)
+    .map(id => document.getElementById(id)?.textContent.trim()).filter(Boolean).join(' '));
+}
+
 let browser;
 try {
   browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
@@ -34,11 +39,27 @@ try {
       assert.deepEqual(await read(marchInstant), march);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 1024);
       const period = page.getByRole('textbox', { name: 'Период' });
+      const zoneLabel = `Часовой пояс · ${zone}`;
+      assert.equal(await description(period), zoneLabel);
+      const filters = page.locator('.demo-filters');
+      const caption = filters.getByText(zoneLabel, { exact: true });
+      await caption.waitFor();
+      assert.equal((await period.locator('..').boundingBox()).y, (await filters.getByRole('button', { name: 'Выгрузить' }).boundingBox()).y);
       await period.press('Enter');
       const calendar = page.getByRole('dialog');
+      await calendar.getByText(zoneLabel, { exact: true }).waitFor();
+      assert.equal(await description(calendar), zoneLabel);
       assert.equal(await calendar.locator('[data-date="2025-10-12"]').isEnabled(), true);
       assert.equal(await calendar.locator('[data-date="2025-10-13"]').isEnabled(), zone === 'Europe/Moscow');
       assert.equal(await calendar.locator('[data-date="2025-10-14"]').isEnabled(), false);
+      const lastDay = zone === 'Europe/Moscow' ? '2025-10-13' : '2025-10-12';
+      const today = calendar.locator(`[data-date="${lastDay}"]`);
+      assert.equal(await today.getAttribute('aria-current'), 'date');
+      await calendar.getByRole('option', { name: 'Сегодня' }).click();
+      await calendar.getByRole('button', { name: 'Применить' }).click();
+      const selected = zone === 'Europe/Moscow' ? '13.10.25' : '12.10.25';
+      assert.equal(await period.inputValue(), `${selected} → ${selected}`);
+      assert.equal(await period.evaluate(node => document.activeElement === node), true);
       assert.deepEqual(errors, []);
       console.log(route, query || 'default', zone, '— OK');
     }
@@ -81,6 +102,23 @@ try {
       await page.locator('.demo-compact-history time').first().waitFor();
       assert.equal(await page.locator('.demo-compact-history time').count(), newYork ? 3 : 2);
       assert.equal(await page.locator('[data-history-date="2026-10-19"] time').count(), newYork ? 2 : 1);
+      const zoneLabel = `Часовой пояс · ${zone}`;
+      const period = page.getByRole('textbox', { name: 'Период' });
+      assert.equal(await description(period), `До 7 дней · ${zoneLabel}`);
+      await period.press('Enter');
+      const sheet = page.getByRole('dialog', { name: 'Выбор периода' });
+      assert.equal(await description(sheet), zoneLabel);
+      const caption = sheet.getByText(zoneLabel, { exact: true });
+      await caption.waitFor();
+      assert.ok(await caption.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        return rect.left >= 0 && rect.right <= innerWidth && node.scrollWidth <= node.clientWidth &&
+          getComputedStyle(node.querySelector('bdi')).direction === 'ltr';
+      }));
+      await page.keyboard.press('Escape');
+      await sheet.waitFor({ state: 'hidden' });
+      assert.equal(await period.evaluate(node => document.activeElement === node), true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.deepEqual(errors, []);
       console.log('Compact', width, dir, zone, '— 4 списка и фильтр периода OK');
     }

@@ -403,9 +403,17 @@
   var historyDate = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, day: '2-digit', month: '2-digit', year: 'numeric' });
   var historyClock = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   var historyDayKey = new Intl.DateTimeFormat('sv-SE', { timeZone: historyZone, day: '2-digit', month: '2-digit', year: 'numeric' });
-  var isFutureHistoryDate = function (day) { return day > historyDayKey.format(new Date()); };
   var historyDay = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, day: 'numeric', month: 'long' });
   var historyDayWithYear = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, day: 'numeric', month: 'long', year: 'numeric' });
+  function historyZoneLabel() {
+    return h('span', { className: 'demo-history-zone-label' }, 'Часовой пояс · ', h('bdi', { dir: 'ltr' }, historyZone));
+  }
+  function WebHistoryPeriod() {
+    var [today, setToday] = React.useState(function () { return historyDayKey.format(new Date()); });
+    return h(E.DateRangeField, { label: 'Период', className: 'demo-filters__period', hint: historyZoneLabel(),
+      onOpen: function () { setToday(historyDayKey.format(new Date())); },
+      panel: { hint: historyZoneLabel(), today: today, max: today } });
+  }
   function historyTime(timestamp) {
     return h('time', { dateTime: timestamp, dir: 'ltr' }, historyClock.format(new Date(timestamp)));
   }
@@ -465,7 +473,7 @@
         div('demo-filters',
           h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Монеты', options: [{ value: 'all', label: 'Все монеты' }, { value: 'ltc', label: 'LTC' }, { value: 'doge', label: 'DOGE' }], defaultValue: 'all', className: 'demo-filters__net' }),
           h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Тип начислений', options: [{ value: 'all', label: 'Все начисления' }, { value: 'pps', label: 'PPS+' }, { value: 'pplns', label: 'PPLNS' }], defaultValue: 'all', className: 'demo-filters__net' }),
-          h(E.DateRangeField, { label: 'Период', className: 'demo-filters__period', panel: { isDateDisabled: isFutureHistoryDate } }),
+          h(WebHistoryPeriod),
           h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить', iconLeft: h(E.Icon, { name: 'file-excel' }), className: 'demo-filters__btn' })),
         div('demo-history',
           h(E.Card, { padding: 'l', className: 'demo-history__total' },
@@ -720,6 +728,7 @@
     '2026-10-14T08:38:00Z', '2026-10-12T08:38:00Z', '2026-10-09T08:38:00Z'];
 
   function MwHistoryPeriod() {
+    var sheetZoneId = React.useId();
     var [period, setPeriod] = React.useState(function () {
       var params = new URLSearchParams(location.search);
       var saved = { from: params.get('from'), to: params.get('to') };
@@ -751,15 +760,18 @@
     return h(MwShell, { tab: 'История' },
       h('main', { className: 'demo-history-period' },
         h(E.PageHeader, { title: 'История начислений', size: 'compact' }),
-        h(E.DateRangeField, { label: 'Период', 'aria-label': 'Период', 'aria-expanded': open, labelPosition: 'above', hint: 'До 7 дней',
+        h(E.DateRangeField, { label: 'Период', 'aria-label': 'Период', 'aria-expanded': open, labelPosition: 'above',
+          hint: h(F, null, 'До 7 дней · ', historyZoneLabel()),
           from: shortDate(period?.from), to: shortDate(period?.to), onOpen: function () { setOpen(true); } }),
         h('div', { role: 'status', className: 'emcd-sr' }, 'Записей: ' + rows.length),
         h(CompactHistoryList, { rows: rows, label: 'Начисления', className: 'demo-history-period__rows' }),
         !rows.length && h(E.EmptyState, { title: 'За выбранный период нет начислений', showActions: false, showIllustration: false })),
-      h(E.Sheet, { open: open, title: 'Выбор периода', onClose: function () { setOpen(false); } },
-        open && h(E.DateRangePanel, { role: 'group', label: 'Календарь начислений', className: 'demo-history-period__panel',
-          presets: false, months: 1, today: today, ...HISTORY_PERIOD_LIMITS, defaultValue: period,
-          applyOnSelect: true, onApply: apply, onReset: function () { apply(null); } })));
+      h(E.Sheet, { open: open, title: 'Выбор периода', 'aria-describedby': open ? sheetZoneId : undefined, onClose: function () { setOpen(false); } },
+        open && h(F, null,
+          h('p', { id: sheetZoneId, className: 'demo-caption demo-history-zone' }, historyZoneLabel()),
+          h(E.DateRangePanel, { role: 'group', label: 'Календарь начислений', className: 'demo-history-period__panel',
+            presets: false, months: 1, today: today, ...HISTORY_PERIOD_LIMITS, defaultValue: period,
+            applyOnSelect: true, onApply: apply, onReset: function () { apply(null); } }))));
   }
 
   var COMPACT_DECEMBER_TIMES = ['2025-12-20T01:38:00Z', '2025-12-19T08:38:00Z', '2025-12-18T08:38:00Z',
@@ -1190,7 +1202,7 @@
           // фильтры 3.6a: «Монеты» и «Тип выплат» (на макете — заглушки «Сеть»)
           h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Монеты', options: [{ value: 'all', label: 'Все монеты' }, { value: 'ltc', label: 'LTC' }, { value: 'doge', label: 'DOGE' }], defaultValue: 'all', className: 'demo-filters__net' }),
           h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Тип выплат', options: [{ value: 'all', label: 'Все выплаты' }, { value: 'wallet', label: 'На EMCD wallet' }, { value: 'ext', label: 'На внешний кошелёк' }, { value: 'ch', label: 'На Coinhold' }], defaultValue: 'all', className: 'demo-filters__net' }),
-          h(E.DateRangeField, { label: 'Период', className: 'demo-filters__period', panel: { isDateDisabled: isFutureHistoryDate } }),
+          h(WebHistoryPeriod),
           h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить', iconLeft: h(E.Icon, { name: 'file-excel' }), className: 'demo-filters__btn' })),
         div('demo-history',
           h(E.Card, { padding: 'l', className: 'demo-history__total' },

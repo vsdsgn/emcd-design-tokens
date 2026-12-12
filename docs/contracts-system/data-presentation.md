@@ -3,12 +3,12 @@
 Собрано `scripts/rules-build.mjs` — править источники, не этот файл: правила — `docs/rules.json`; состав контракта и объявления наборов — `scripts/system-contracts.mjs`.
 
 ## 1. Что регулирует
-- Регулирует: Состояния данных (загрузка, ноль, нет данных, устарело, ошибка, частично), формат чисел, единицы, точность, усечение, маскирование чувствительных данных, пропуски и отрицательные значения на графиках.
+- Регулирует: Состояния данных (загрузка, ноль, нет данных, устарело, ошибка, частично), формат чисел, единицы, точность, даты и часовые пояса, усечение, маскирование чувствительных данных, пропуски и отрицательные значения на графиках.
 - Не регулирует: Состояния контрола (Hover, Disabled…) — State management; смысл тона — Semantic indicator.
 - Контракт не сливает наборы: каждый набор остаётся отдельным компонентом со своим контрактом (`docs/contracts/<id>.json`), общее — только правила ниже.
 
-## 2. Кто реализует (35 наборов, поле `system.contracts` в `docs/contracts/<id>.json`)
-- beta / stable (25): `Address`, `Badge`, `Chart axis`, `Chart card`, `Chart crosshair`, `Chart gauge`, `Chart metric`, `Chart plot`, `Chart tooltip`, `Empty state`, `Input amount`, `Key-value row`, `Legend item`, `List item`, `Notification`, `Pagination`, `Sidebar`, `Skeleton`, `Stat card`, `Status summary`, `Table cell`, `Table header cell`, `Table row`, `Top bar`, `Transaction`.
+## 2. Кто реализует (37 наборов, поле `system.contracts` в `docs/contracts/<id>.json`)
+- beta / stable (27): `Address`, `Badge`, `Chart axis`, `Chart card`, `Chart crosshair`, `Chart gauge`, `Chart metric`, `Chart plot`, `Chart tooltip`, `Date range field`, `Date range panel`, `Empty state`, `Input amount`, `Key-value row`, `Legend item`, `List item`, `Notification`, `Pagination`, `Sidebar`, `Skeleton`, `Stat card`, `Status summary`, `Table cell`, `Table header cell`, `Table row`, `Top bar`, `Transaction`.
 - draft (8): `Account widget`, `Currency item`, `Fleet summary`, `Profile block`, `Sparkline`, `Stat strip`, `Status bar`, `Table summary bar`.
 - deprecated (2): `Amount · deprecated`, `Stacked bar widget · deprecated`.
 
@@ -24,7 +24,7 @@
 - `R-DAT-08` — Чувствительное значение (адрес, хеш, почта, ключ) в обзоре показано маской; полное — по явному действию или там, где его сверяют. Копирование отдаёт полное значение. _Источник: Паттерн «UX writing и форматирование данных» (E6), 2026-12-08 (docs/patterns.md §6.16; docs/components/address.md). Проверка: вручную._
 - `R-DAT-09` — График: пропуск данных — разрыв линии, а не ноль; отрицательные значения — шкала ниже нуля, минус — U+2212. _Источник: GOAL-7 Q2 «графики: отрицательные значения и пропуски», 2026-12-08 (docs/contracts-system/data-presentation.md). Проверка: `tests/code/q2.mjs`._
 - `R-DAT-14` · новое 08.12, реализация не подтверждена — Время хранится в UTC. У дат и времени в интерфейсе часовой пояс всегда подписан (GMT+3, UTC): у значения или один раз на блок — в подписи колонки, оси, периода. _Источник: Стефан 08.12: «пояс всегда подписан у дат; какая зона — настройка продукта» (OPEN-QUESTIONS «GOAL-7 Q1 — п. 11 решён»), 2026-12-08 (docs/OPEN-QUESTIONS.md). Проверка: вручную._
-  - **EXCEPTION** `X-DAT-14-1` (до 2027-03-31): Подпись пояса проверена у времени строк демо начислений и выплат на Web, мобильном вебе и App, в учебном CSV, примере автовыгрузки и Chart tooltip демо дашборда. Открыты операционные расписания, боевой файл, наборы Date cell, Date range field, Transaction и экраны продуктов (E-560).
+  - **EXCEPTION** `X-DAT-14-1` (до 2027-03-31): Подпись пояса проверена у строк демо начислений и выплат на Web, мобильном вебе и App, в учебном CSV, примере автовыгрузки, Chart tooltip демо дашборда и календаре периода истории Web и мобильного веба (E-696). Открыты операционные расписания, боевой файл, применение Date cell и Transaction и экраны продуктов (E-560).
 
 **MUST NOT**
 

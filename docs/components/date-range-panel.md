@@ -7,7 +7,7 @@
 - Набор: `Date range panel`. Status: beta. Level: organism.
 - Figma: Components, страница «Date range panel» (`1663:6984`), набор `1663:8388`. Платформы: Web, Mobile web, iOS, Android.
 - Organism; открывается из Date range field. Собран из Menu item (пресеты), Calendar (Mode=Range) и Button (футер).
-- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Floating layer (`floating-layer.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
+- Системные контракты (`docs/contracts-system/`): Field (`field.md`), Floating layer (`floating-layer.md`), Data presentation (`data-presentation.md`), Action placement (`action-placement.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`), Motion & interaction (`motion-interaction.md`).
 
 ## 2. Intent
 - Панель выбора периода: слева пресеты («Сегодня», «7 дней», «30 дней», «Квартал», «Год», «Свой период»), справа календарь с диапазоном, внизу «Сбросить» и «Применить».
@@ -19,6 +19,7 @@
   - Пресет подставляет диапазон в календарь; «Свой период» включает ручной выбор.
   - Применение: Web — только по «Применить»; мобильный (в Sheet) — сразу при выборе второй даты.
   - Недоступные даты — Date cell Disabled, ограничение — в подсказке Date range field.
+  - Для диапазона записей с временем потребитель передаёт в `today` местную календарную дату в зоне периода и подписывает эту зону в панели или Sheet. «Сегодня», пресеты, границы и фильтрация используют ту же зону. Подпись зоны остаётся видимой рядом с сообщением о нарушении ограничений (`R-DAT-14`, `R-DAT-15`, §6.16a).
   - State=Invalid (08.12, GOAL-7): период вне пределов (будущее, глубже хранения данных, длиннее максимума) — строка Hint `text/danger` с причиной, «Применить» Disabled, пресет за пределом Disabled. Начало позже конца в панели невозможно: второй клик раньше первого меняет их местами; при вводе с клавиатуры — ошибка у Date range field.
 - Не делаем: применение периода без «Применить» на Web; пресет, не совпадающий с диапазоном в календаре; пресеты на мобильном (Presets=On в Sheet).
 
