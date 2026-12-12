@@ -1711,6 +1711,8 @@ export interface EmptyStateProps {
   title: ReactNode;
   /** Что сделать — одно предложение. */
   text?: ReactNode;
+  /** Показывает заголовок и пояснение целиком с переносом, включая emcd-fit. */
+  wrapText?: boolean;
   showText?: boolean;
   /** Слот «media (заменить)» (30.11): растр, вектор или видео продукта; без него — заглушка surface/disabled того же размера. */
   illustration?: ReactNode;

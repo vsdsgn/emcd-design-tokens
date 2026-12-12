@@ -8,6 +8,7 @@ const props = defineProps({
   layout: { type: String, default: 'vertical' },
   title: String,
   text: String,
+  wrapText: Boolean,
   showText: { type: Boolean, default: true },
   showIllustration: { type: Boolean, default: true },
   showActions: { type: Boolean, default: true },
@@ -19,7 +20,7 @@ const horiz = computed(() => props.layout === 'horizontal' && props.size !== 's'
 const tag = computed(() => 'h' + Math.min(6, Math.max(1, props.titleLevel)));
 </script>
 <template>
-  <div :class="['emcd-empty', `emcd-empty--${size}`, horiz && 'emcd-empty--horizontal', dashed && 'emcd-empty--dashed']">
+  <div :class="['emcd-empty', `emcd-empty--${size}`, horiz && 'emcd-empty--horizontal', dashed && 'emcd-empty--dashed', wrapText && 'emcd-empty--wrap-text']">
     <div v-if="size !== 's' && showIllustration" class="emcd-empty__media" aria-hidden="true"><slot name="illustration"><span class="emcd-empty__placeholder" /></slot></div>
     <div v-if="horiz" class="emcd-empty__column">
       <div class="emcd-empty__text"><component :is="tag" class="emcd-empty__title">{{ title }}</component><p v-if="showText && text != null" class="emcd-empty__desc">{{ text }}</p></div>

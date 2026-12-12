@@ -9,6 +9,8 @@ const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}`;
 const vueModules = new Map();
 const long = 'Северная площадка تعدين c резервным подключением NordicLane2026ExtendedIdentifier';
+const emptyTitle = `${long} ${long}`;
+const emptyDescription = `Чтобы увидеть операции по площадке ${long}, сбросьте фильтры и повторите поиск по точному названию ${long}`;
 
 function fixture(framework, dir, mode) {
   const classProp = framework === 'vue' ? 'class' : 'className';
@@ -44,22 +46,28 @@ function fixture(framework, dir, mode) {
     const chartBox = card => h('div', { style: { inlineSize: '280px', marginInlineStart: 'calc((100% - 280px) / 2)' } }, card);
     const chartProps = { ${classProp}: 'emcd-fit', title: long, caption: long, value: '14 TH/s' };
     const chartPlot = () => h(ChartPlot, { label: 'Данные графика', type: 'line', height: 96, labels: ['08:00', '09:00'], series: [{ name: 'Хешрейт', data: [12, 14], unit: 'TH/s' }] });
-    const plainChart = chartBox(h(ChartCard, { ...chartProps, id: 'plain-chart' }));`;
+    const plainChart = chartBox(h(ChartCard, { ...chartProps, id: 'plain-chart' }));
+    const emptyWidth = mode === 'inline' ? 280 : 560;
+    const emptyBox = node => h('div', { style: { inlineSize: emptyWidth + 'px', marginInlineStart: 'calc((100% - ' + emptyWidth + 'px) / 2)' } }, node);
+    const emptyProps = { ${classProp}: 'emcd-fit', size: 'm', layout: mode === 'inline' ? 'vertical' : 'horizontal', title: emptyTitle, text: emptyDescription, titleLevel: 2 };
+    const restore = () => h('button', { type: 'button', onClick: event => { event.currentTarget.dataset.activated = 'true'; } }, 'Сбросить фильтры');
+    const plainEmpty = emptyBox(h(EmptyState, { ...emptyProps, showActions: false, id: 'plain-empty' }));`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
     <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
     <script type="module">
-      import { ChartCard, ChartMetric, ChartPlot, KeyValueRow, LegendItem, ListItem, PageHeader, SectionHeader, Table, TableCell, Tabs } from '/packages/react/src/index.js';
+      import { ChartCard, ChartMetric, ChartPlot, EmptyState, KeyValueRow, LegendItem, ListItem, PageHeader, SectionHeader, Table, TableCell, Tabs } from '/packages/react/src/index.js';
       const h = React.createElement;
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
       const fullSection = h(SectionHeader, { ...sectionProps, wrapText: true, trailing: sectionAction(), id: 'full-section' });
       const fullPage = h(PageHeader, { ...pageProps, wrapText: true, actions: sectionAction(), tabs: pageTabs(), id: 'full-page' });
       const fullChart = chartBox(h(ChartCard, { ...chartProps, wrapText: true, trailing: sectionAction(), id: 'full-chart' }, chartPlot()));
+      const fullEmpty = emptyBox(h(EmptyState, { ...emptyProps, wrapText: true, actions: restore(), id: 'full-empty' }));
       function Fixture() {
         const [selected, setSelected] = React.useState(false);
-        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart);
+        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart, fullEmpty, plainEmpty);
       }
       ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>` : `
@@ -69,6 +77,7 @@ function fixture(framework, dir, mode) {
       import ChartCard from '/packages/vue/src/DsChartCard.vue';
       import ChartMetric from '/packages/vue/src/DsChartMetric.vue';
       import ChartPlot from '/packages/vue/src/DsChartPlot.vue';
+      import EmptyState from '/packages/vue/src/DsEmptyState.vue';
       import KeyValueRow from '/packages/vue/src/DsKeyValueRow.vue';
       import LegendItem from '/packages/vue/src/DsLegendItem.vue';
       import ListItem from '/packages/vue/src/DsListItem.vue';
@@ -82,14 +91,16 @@ function fixture(framework, dir, mode) {
       const fullSection = h(SectionHeader, { ...sectionProps, wrapText: true, id: 'full-section' }, { trailing: sectionAction });
       const fullPage = h(PageHeader, { ...pageProps, wrapText: true, id: 'full-page' }, { actions: sectionAction, tabs: pageTabs });
       const fullChart = chartBox(h(ChartCard, { ...chartProps, wrapText: true, id: 'full-chart' }, { trailing: sectionAction, default: chartPlot }));
+      const fullEmpty = emptyBox(h(EmptyState, { ...emptyProps, wrapText: true, id: 'full-empty' }, { actions: restore }));
       const selected = ref(false);
       const toggleLegend = () => { selected.value = !selected.value; };
-      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart] }).mount('main');
+      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart, fullEmpty, plainEmpty] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
     <style>main { width: min(220px, 100%); margin: 160px auto 0; }</style><main></main>
-    <script>const mode = ${JSON.stringify(mode)}; const long = ${JSON.stringify(long)};</script>${loader}</html>`;
+    <script>const mode = ${JSON.stringify(mode)}; const long = ${JSON.stringify(long)};
+    const emptyTitle = ${JSON.stringify(emptyTitle)}; const emptyDescription = ${JSON.stringify(emptyDescription)};</script>${loader}</html>`;
 }
 
 let browser;
@@ -284,6 +295,25 @@ try {
     await plot.press('Escape');
     assert.equal(await plot.getByRole('status').textContent(), '');
     assert.ok(await page.locator('#plain-chart .emcd-chart-card__title').evaluate(node => node.scrollWidth > node.clientWidth));
+    const empty = page.locator('#full-empty');
+    const emptyHeading = empty.getByRole('heading', { name: emptyTitle, exact: true, level: 2 });
+    const emptyText = empty.getByText(emptyDescription, { exact: true });
+    for (const [element, clamp] of [[emptyHeading, 2], [emptyText, 3]]) {
+      assert.ok(await element.evaluate((node, limit) => node.scrollWidth <= node.clientWidth &&
+        node.scrollHeight <= node.clientHeight + 1 && node.clientHeight > limit * parseFloat(getComputedStyle(node).lineHeight), clamp));
+    }
+    const recovery = empty.getByRole('button', { name: 'Сбросить фильтры' });
+    const emptyTextBox = await emptyText.boundingBox();
+    assert.ok(emptyTextBox.y + emptyTextBox.height <= (await recovery.boundingBox()).y);
+    if (touch) await recovery.tap();
+    else {
+      await page.keyboard.press('Tab');
+      assert.ok(await recovery.evaluate(node => node === document.activeElement));
+      await recovery.press('Enter');
+    }
+    assert.equal(await recovery.getAttribute('data-activated'), 'true');
+    assert.equal(await page.locator('#plain-empty .emcd-empty__title').evaluate(node => getComputedStyle(node).webkitLineClamp), '2');
+    assert.equal(await page.locator('#plain-empty .emcd-empty__desc').evaluate(node => getComputedStyle(node).webkitLineClamp), '3');
     assert.equal(await page.getByRole('link', { name: long, exact: true }).getAttribute('href'), '#row');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
     if (!touch) {

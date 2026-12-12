@@ -3234,14 +3234,14 @@ export function TooltipTour({ placement = 'top', tone = 'neutral', title, descri
  *  illustration — слот «media (заменить)» (30.11): растр, вектор или видео передаёт продукт; без него — заглушка surface/disabled того же размера (showIllustration=false — без слота).
  *  actions — узлы кнопок (слот Actions); showText / showActions; dashed — пунктирная рамка border/default. Заголовок — уровень раздела (titleLevel, по умолчанию 3). */
 export function EmptyState({ size = 'l', layout = 'vertical', title, text, showText = true, illustration, showIllustration = true, actions, showActions = true, dashed = false,
-  titleLevel = 3, className, children, ...rest }) {
+  titleLevel = 3, wrapText = false, className, children, ...rest }) {
   pendingDefault('EmptyState', arguments[0], 'size', 'l', 'm');
   const horiz = layout === 'horizontal' && size !== 's';
   const media = size !== 's' && showIllustration && h('div', { className: 'emcd-empty__media', 'aria-hidden': true }, illustration ?? h('span', { className: 'emcd-empty__placeholder' }));
   const body = [h('div', { key: 't', className: 'emcd-empty__text' }, h('h' + Math.min(6, Math.max(1, titleLevel)), { className: 'emcd-empty__title' }, title),
     showText && text != null && h('p', { className: 'emcd-empty__desc' }, text)), children,
     showActions && actions != null && h('div', { key: 'a', className: 'emcd-empty__actions' }, actions)];
-  return h('div', { className: cx('emcd-empty', 'emcd-empty--' + size, horiz && 'emcd-empty--horizontal', dashed && 'emcd-empty--dashed', className), ...rest },
+  return h('div', { className: cx('emcd-empty', 'emcd-empty--' + size, horiz && 'emcd-empty--horizontal', dashed && 'emcd-empty--dashed', wrapText && 'emcd-empty--wrap-text', className), ...rest },
     media, horiz ? h('div', { className: 'emcd-empty__column' }, ...body) : body);
 }
 

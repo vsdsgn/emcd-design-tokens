@@ -2975,6 +2975,10 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
   overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
 }
 
+:is(.emcd-empty--wrap-text, .emcd-empty--wrap-text > .emcd-empty__column) > .emcd-empty__text > :is(.emcd-empty__title, .emcd-empty__desc) {
+  display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere;
+}
+
 /* The pointer can linger between the trigger and the visible bubble. */
 .emcd-tooltip-anchor[data-hovering]:not([data-hidden]) > .emcd-tooltip {
   opacity: 1;

@@ -18,3 +18,7 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
 .emcd-chart-card--wrap-text > .emcd-chart-card__head > .emcd-chart-card__stat > :is(.emcd-chart-card__title, .emcd-chart-card__caption) {
   overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
 }
+
+:is(.emcd-empty--wrap-text, .emcd-empty--wrap-text > .emcd-empty__column) > .emcd-empty__text > :is(.emcd-empty__title, .emcd-empty__desc) {
+  display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere;
+}
