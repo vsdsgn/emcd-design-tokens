@@ -168,6 +168,7 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-filters__period { flex: 1; min-width: 0; }
 .demo-history { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--space-24); align-items: start; }
 .demo-history__total { gap: var(--space-24); }
+.demo-history__table th:first-child .emcd-th__label { white-space: normal; overflow-wrap: anywhere; }
 .demo-total { display: flex; flex-direction: column; gap: var(--space-8); }
 .demo-group { display: flex; flex-direction: column; gap: var(--space-8); }
 .demo-amount-cell { display: inline-flex; align-items: flex-start; gap: var(--space-8); }

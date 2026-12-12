@@ -372,17 +372,38 @@
           title: copyNotice.tone === 'success' ? 'Скопировано имён: ' + copyNotice.count : 'Не удалось скопировать имена' })));
   }
 
+  // The Web fixture models an account preference independently of the browser zone.
+  function demoAccountTimeZone() {
+    var zone = new URLSearchParams(location.search).get('accountZone');
+    if (zone) {
+      try { return new Intl.DateTimeFormat('ru-RU', { timeZone: zone }).resolvedOptions().timeZone; }
+      catch (error) { if (!(error instanceof RangeError)) throw error; }
+    }
+    return 'Europe/Moscow';
+  }
+  var historyZone = demoAccountTimeZone();
+  var historyDate = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, day: '2-digit', month: '2-digit', year: 'numeric' });
+  var historyClock = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  var historyDayKey = new Intl.DateTimeFormat('sv-SE', { timeZone: historyZone, day: '2-digit', month: '2-digit', year: 'numeric' });
+  var isFutureHistoryDate = function (day) { return day > historyDayKey.format(new Date()); };
+  var historyDateColumn = {
+    key: 'date', label: 'Дата и время · ' + historyZone, width: '24%',
+    render: function (r) {
+      var instant = new Date(r.timestamp);
+      return h('time', { dateTime: r.timestamp, dir: 'ltr' }, twoLines(historyDate.format(instant), historyClock.format(instant)));
+    }
+  };
   var HISTORY = [
-    ['12 окт 2025', '10:37', 'ltc', '0.00143210', 'LTC', '≈ $64.05', 'PPS+', '29.25 MH/s'],
-    ['12 сен 2025', '10:32', 'ltc', '0.00139567', 'LTC', '≈ $62.89', 'PPS+', '29.25 MH/s'],
-    ['12 авг 2025', '10:28', 'ltc', '0.00135678', 'LTC', '≈ $61.75', 'PPS+', '29.25 MH/s'],
-    ['12 июл 2025', '10:24', 'ltc', '0.00132549', 'LTC', '≈ $60.15', 'PPS+', '29.25 MH/s'],
-    ['12 май 2025', '10:16', 'doge', '0.00127012', 'DOGE', '≈ $57.87', 'PPLNS', '25.00 MH/s']].map(function (r, i) {
-    return { id: i, date: r[0], time: r[1], coin: r[2], value: r[3], ticker: r[4], fiat: r[5], type: r[6], hash: r[7] };
+    ['2025-10-12T23:37:00Z', 'ltc', '0.00143210', 'LTC', '≈ $64.05', 'PPS+', '29.25 MH/s'],
+    ['2025-09-12T07:32:00Z', 'ltc', '0.00139567', 'LTC', '≈ $62.89', 'PPS+', '29.25 MH/s'],
+    ['2025-08-12T07:28:00Z', 'ltc', '0.00135678', 'LTC', '≈ $61.75', 'PPS+', '29.25 MH/s'],
+    ['2025-07-12T07:24:00Z', 'ltc', '0.00132549', 'LTC', '≈ $60.15', 'PPS+', '29.25 MH/s'],
+    ['2025-03-02T07:16:00Z', 'doge', '0.00127012', 'DOGE', '≈ $57.87', 'PPLNS', '25.00 MH/s']].map(function (r, i) {
+    return { id: i, timestamp: r[0], coin: r[1], value: r[2], ticker: r[3], fiat: r[4], type: r[5], hash: r[6] };
   });
   function WebHistory() {
     var cols = [
-      { key: 'date', label: 'Дата и время', width: '24%', render: function (r) { return twoLines(r.date, r.time); } },
+      historyDateColumn,
       { key: 'value', label: 'Сумма', width: '24%', render: function (r) { return div('demo-amount-cell', h(E.Coin, { coin: r.coin, size: 's' }), h(E.Amount, { size: 'm', value: r.value, ticker: r.ticker, fiat: r.fiat })); } },
       { key: 'type', label: 'Тип', width: '22%', render: function (r) { return text('demo-two__p', r.type); } },
       { key: 'hash', label: 'Ср. хешрейт', render: function (r) { return text('demo-two__p', r.hash); } },
@@ -397,7 +418,7 @@
         div('demo-filters',
           h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Монеты', options: [{ value: 'all', label: 'Все монеты' }, { value: 'ltc', label: 'LTC' }, { value: 'doge', label: 'DOGE' }], defaultValue: 'all', className: 'demo-filters__net' }),
           h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Тип начислений', options: [{ value: 'all', label: 'Все начисления' }, { value: 'pps', label: 'PPS+' }, { value: 'pplns', label: 'PPLNS' }], defaultValue: 'all', className: 'demo-filters__net' }),
-          h(E.DateRangeField, { label: 'Период', className: 'demo-filters__period', panel: { isDateDisabled: function (d) { return d > new Date().toISOString().slice(0, 10); } } }),
+          h(E.DateRangeField, { label: 'Период', className: 'demo-filters__period', panel: { isDateDisabled: isFutureHistoryDate } }),
           h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить', iconLeft: h(E.Icon, { name: 'file-excel' }), className: 'demo-filters__btn' })),
         div('demo-history',
           h(E.Card, { padding: 'l', className: 'demo-history__total' },
@@ -1101,7 +1122,7 @@
   var explorer = function (size) { return h(E.Button, { type: 'link', size: size, label: 'В Explorer', iconRight: h(E.Icon, { name: 'arrow-new-tab' }) }); };
   function WebPayouts() {
     var cols = [
-      { key: 'date', label: 'Дата и время', width: '24%', render: function (r) { return twoLines(r.date, r.time); } },
+      historyDateColumn,
       { key: 'value', label: 'Сумма', width: '26%', render: function (r) { return div('demo-amount-cell', h(E.Coin, { coin: r.coin, size: 's' }), h(E.Amount, { size: 'm', value: r.value, ticker: r.ticker, fiat: r.fiat })); } },
       { key: 'dir', label: 'Направление', width: '28%', render: function (r) { return text('demo-two__p', PAY_DIRS[r.id]); } },
       { key: 'details', label: 'Детали', render: function () { return explorer('s'); } }];
@@ -1116,7 +1137,7 @@
           // фильтры 3.6a: «Монеты» и «Тип выплат» (на макете — заглушки «Сеть»)
           h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Монеты', options: [{ value: 'all', label: 'Все монеты' }, { value: 'ltc', label: 'LTC' }, { value: 'doge', label: 'DOGE' }], defaultValue: 'all', className: 'demo-filters__net' }),
           h(E.Select, { size: 'm', labelPosition: 'on-border', label: 'Тип выплат', options: [{ value: 'all', label: 'Все выплаты' }, { value: 'wallet', label: 'На EMCD wallet' }, { value: 'ext', label: 'На внешний кошелёк' }, { value: 'ch', label: 'На Coinhold' }], defaultValue: 'all', className: 'demo-filters__net' }),
-          h(E.DateRangeField, { label: 'Период', className: 'demo-filters__period', panel: { isDateDisabled: function (d) { return d > new Date().toISOString().slice(0, 10); } } }),
+          h(E.DateRangeField, { label: 'Период', className: 'demo-filters__period', panel: { isDateDisabled: isFutureHistoryDate } }),
           h(E.Button, { type: 'tertiary', size: 'm', label: 'Выгрузить', iconLeft: h(E.Icon, { name: 'file-excel' }), className: 'demo-filters__btn' })),
         div('demo-history',
           h(E.Card, { padding: 'l', className: 'demo-history__total' },
