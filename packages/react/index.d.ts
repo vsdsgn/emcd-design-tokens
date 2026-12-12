@@ -620,6 +620,8 @@ export interface ListItemProps {
   /** text-first — название, под ним описание; description-first — наоборот; big-value — описание над крупным значением; description-only — одна строка. */
   content?: 'text-first' | 'description-first' | 'big-value' | 'description-only';
   label?: ReactNode;
+  /** Full text for a clipped plain label on static rows. */
+  textDetails?: 'tooltip' | 'inline';
   description?: ReactNode;
   /** false — строка из одного названия (19.11; во всех content, кроме description-only). По умолчанию true. */
   showDescription?: boolean;
@@ -1155,6 +1157,8 @@ export interface TableCellProps {
   /** Две строки текста по умолчанию; иначе — children (атом DS: Coin, Amount, Status, Icon button…). */
   primary?: ReactNode;
   secondary?: ReactNode;
+  /** Full text for clipped string values in start-aligned cells. */
+  textDetails?: 'tooltip' | 'inline';
   children?: ReactNode;
   skeleton?: boolean;
   disabled?: boolean;
@@ -1169,7 +1173,7 @@ export interface TableRowProps {
   children?: ReactNode;
   className?: string;
 }
-export interface TableColumn<R = any> { key: string; label: ReactNode; align?: 'start' | 'end'; sortable?: boolean; width?: number | string; render?: (row: R) => ReactNode; /** Свойства Table header cell колонки: selectAll, selectStatus, onSelectAll. */ th?: Partial<TableHeaderCellProps> }
+export interface TableColumn<R = any> { key: string; label: ReactNode; align?: 'start' | 'end'; sortable?: boolean; width?: number | string; render?: (row: R) => ReactNode; textDetails?: TableCellProps['textDetails']; /** Свойства Table header cell колонки: selectAll, selectStatus, onSelectAll. */ th?: Partial<TableHeaderCellProps> }
 export interface TableProps<R = any> {
   /** Opt-in client pagination. Sort/filter the full rows before passing them; 0 keeps all rows. */
   pageSize?: number;

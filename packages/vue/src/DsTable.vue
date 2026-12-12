@@ -50,7 +50,10 @@ const setSort = (key, dir) => { inner.value = { key, dir }; emit('update:sort', 
       <tbody>
         <template v-if="columns.length">
           <DsTableRow v-for="(r, ri) in visible" :key="r.id ?? (start + ri)" :density="density" :selected="!!r.selected" :interactive="interactive" @click="emit('row-click', r, $event)">
-            <DsTableCell v-for="(c, ci) in columns" :key="c.key ?? ci" :align="c.align"><slot :name="`cell-${c.key}`" :row="r">{{ r[c.key] }}</slot></DsTableCell>
+            <template v-for="(c, ci) in columns" :key="c.key ?? ci">
+              <DsTableCell v-if="c.textDetails && c.align !== 'end' && typeof r[c.key] === 'string' && !$slots[`cell-${c.key}`]" :align="c.align" :primary="r[c.key]" :text-details="c.textDetails" />
+              <DsTableCell v-else :align="c.align"><slot :name="`cell-${c.key}`" :row="r">{{ r[c.key] }}</slot></DsTableCell>
+            </template>
           </DsTableRow>
         </template>
         <slot v-else />

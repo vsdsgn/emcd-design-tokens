@@ -287,6 +287,8 @@ function trackTooltip(anchor, bubble, placement, arrow) {
   const originalWidth = bubble.style.maxWidth;
   const originalShift = bubble.style.translate;
   const originalArrowShift = tip.style.translate;
+  const originalTop = bubble.style.top;
+  const originalLeft = bubble.style.left;
   const swap = (prefix, choices, value) => {
     bubble.classList.remove(...choices.map((choice) => prefix + choice));
     if (value) bubble.classList.add(prefix + value);
@@ -297,6 +299,7 @@ function trackTooltip(anchor, bubble, placement, arrow) {
     const width = doc.documentElement.clientWidth;
     const height = doc.documentElement.clientHeight;
     const field = anchor.getBoundingClientRect();
+    const fixed = view.getComputedStyle(bubble).position === 'fixed';
     const rtl = view.getComputedStyle(anchor).direction === 'rtl';
     const physical = rtl && !vertical(placement) ? opposite[placement] : placement;
     const preferred = physical in opposite ? physical : 'top';
@@ -310,12 +313,21 @@ function trackTooltip(anchor, bubble, placement, arrow) {
     const maxWidth = view.getComputedStyle(bubble).maxWidth;
     const viewportMax = Math.max(0, width - inset * 2);
     bubble.style.maxWidth = maxWidth === 'none' ? `${viewportMax}px` : `min(${maxWidth}, ${viewportMax}px)`;
+    const placeSide = (side) => {
+      setSide(side);
+      setArrow(rtl && vertical(side) && arrow !== 'center' ? opposite[arrow] : arrow);
+      if (!fixed) return;
+      const bounds = bubble.getBoundingClientRect();
+      const x = field.left + (field.width - bounds.width) / 2;
+      const y = field.top + (field.height - bounds.height) / 2;
+      bubble.style.left = `${side === 'start' ? field.left - bounds.width - 17 : side === 'end' ? field.right + 17 : x}px`;
+      bubble.style.top = `${side === 'top' ? field.top - bounds.height - 17 : side === 'bottom' ? field.bottom + 17 : y}px`;
+    };
 
     let bestSide = preferred;
     let bestOverflow = Infinity;
     for (const side of candidates) {
-      setSide(side);
-      setArrow(rtl && vertical(side) && arrow !== 'center' ? opposite[arrow] : arrow);
+      placeSide(side);
       const rect = bubble.getBoundingClientRect();
       const overflow = vertical(side)
         ? Math.max(0, inset - rect.top, rect.bottom - height + inset)
@@ -326,8 +338,7 @@ function trackTooltip(anchor, bubble, placement, arrow) {
       }
       if (overflow === 0) break;
     }
-    setSide(bestSide);
-    setArrow(rtl && vertical(bestSide) && arrow !== 'center' ? opposite[arrow] : arrow);
+    placeSide(bestSide);
     const rect = bubble.getBoundingClientRect();
     const x = clamp(rect.left, inset, width - inset - rect.width) - rect.left;
     const y = clamp(rect.top, inset, height - inset - rect.height) - rect.top;
@@ -358,6 +369,8 @@ function trackTooltip(anchor, bubble, placement, arrow) {
     bubble.style.translate = originalShift;
     tip.style.translate = originalArrowShift;
     bubble.style.maxWidth = originalWidth;
+    bubble.style.top = originalTop;
+    bubble.style.left = originalLeft;
   };
 }
 // @overlay-core:end

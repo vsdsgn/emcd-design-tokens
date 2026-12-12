@@ -528,7 +528,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "104a1b41f032",
+   "version": "e163ddf89072",
    "file": "list-item.json",
    "md": "docs/components/list-item.md"
   },
@@ -1199,7 +1199,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "afafbb5610c7",
+   "version": "b148a5492f57",
    "file": "table-cell.json",
    "md": "docs/components/table-cell.md"
   },

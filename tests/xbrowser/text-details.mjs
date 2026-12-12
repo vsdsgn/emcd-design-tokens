@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
+import { ROOT, serve } from '../q6/serve.mjs';
+
+const { parse, compileScript } = createRequire(new URL('../code/package.json', import.meta.url))('@vue/compiler-sfc');
+const server = await serve();
+const base = `http://127.0.0.1:${server.address().port}`;
+const vueModules = new Map();
+const long = 'Северная площадка تعدين c резервным подключением NordicLane2026ExtendedIdentifier';
+
+function fixture(framework, dir, mode) {
+  const items = `
+    const list = h(ListItem, { textDetails: mode, label: long, id: 'list' });
+    const short = h(ListItem, { textDetails: mode, label: 'Пул', id: 'short' });
+    const plain = h(ListItem, { label: long, id: 'plain' });
+    const action = h(ListItem, { textDetails: mode, label: long, href: '#row', id: 'action' });
+    const table = h(Table, { id: 'grid', columns: [{ key: 'name', label: 'Воркер', textDetails: mode }], rows: [{ name: long }] });
+    const cell = h('table', { style: { width: '100%', tableLayout: 'fixed' } },
+      h('tbody', null, h('tr', null, h(TableCell, { textDetails: mode, primary: long, secondary: 'Коротко', id: 'cell' }))));`;
+  const loader = framework === 'react' ? `
+    <script src="/demo/mining/vendor/react.production.min.js"></script>
+    <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
+    <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
+    <script type="module">
+      import { ListItem, Table, TableCell } from '/packages/react/src/index.js';
+      const h = React.createElement;
+      ${items}
+      ReactDOM.createRoot(document.querySelector('main')).render(h(React.Fragment, null, list, table, cell, short, plain, action));
+    </script>` : `
+    <script type="importmap">{"imports":{"vue":"/tests/code/node_modules/vue/dist/vue.esm-browser.prod.js"}}</script>
+    <script type="module">
+      import { createApp, h } from 'vue';
+      import ListItem from '/packages/vue/src/DsListItem.vue';
+      import Table from '/packages/vue/src/DsTable.vue';
+      import TableCell from '/packages/vue/src/DsTableCell.vue';
+      ${items}
+      createApp({ render: () => [list, table, cell, short, plain, action] }).mount('main');
+    </script>`;
+  return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
+    <style>main { width: min(220px, 100%); margin: 160px auto 0; }</style><main></main>
+    <script>const mode = ${JSON.stringify(mode)}; const long = ${JSON.stringify(long)};</script>${loader}</html>`;
+}
+
+let browser;
+try {
+  browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  for (const framework of ['react', 'vue']) for (const dir of ['ltr', 'rtl']) for (const mode of ['tooltip', 'inline']) {
+    const touch = mode === 'inline';
+    const viewport = { width: touch ? 320 : 1024, height: 800 };
+    const page = await browser.newPage({ viewport, hasTouch: touch, reducedMotion: 'reduce' });
+    page.setDefaultTimeout(4500);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/text-details.html', route => route.fulfill({ contentType: 'text/html', body: fixture(framework, dir, mode) }));
+    await page.route('**/packages/vue/src/*.vue', route => {
+      const path = new URL(route.request().url()).pathname;
+      if (!vueModules.has(path)) {
+        const { descriptor, errors } = parse(readFileSync(ROOT + path, 'utf8'), { filename: path });
+        assert.deepEqual(errors, []);
+        vueModules.set(path, compileScript(descriptor, { id: path, inlineTemplate: true, isProd: true }).content);
+      }
+      return route.fulfill({ contentType: 'text/javascript', body: vueModules.get(path) });
+    });
+    await page.goto(`${base}/text-details.html`);
+    for (const selector of ['#list', '#grid td', '#cell']) {
+      const scope = page.locator(selector);
+      const trigger = scope.getByRole(touch ? 'button' : 'group', { name: long, exact: true });
+      assert.ok(await trigger.evaluate(node => node.scrollWidth > node.clientWidth));
+      if (touch) {
+        await trigger.tap();
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+        const panel = page.locator(`[id="${await trigger.getAttribute('aria-controls')}"]`);
+        await panel.waitFor();
+        assert.equal(await panel.textContent(), long);
+        assert.ok(await panel.evaluate(node => node.scrollWidth <= node.clientWidth));
+        await trigger.press('Enter');
+        await panel.waitFor({ state: 'hidden' });
+      } else {
+        await page.keyboard.press('Tab');
+        assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
+        const tip = page.getByRole('tooltip');
+        await tip.waitFor({ state: 'visible' });
+        assert.equal(await tip.textContent(), long);
+        assert.ok(await tip.evaluate(node => new Promise(resolve => {
+          const observer = new IntersectionObserver(([entry]) => { observer.disconnect(); resolve(entry.intersectionRatio > 0.99); });
+          observer.observe(node);
+        })));
+        await page.keyboard.press('Escape');
+        await tip.waitFor({ state: 'hidden' });
+        assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
+      }
+    }
+    assert.equal(await page.locator('#short button, #short [tabindex], #action button, #cell .emcd-td__secondary[tabindex], #plain .emcd-text-details').count(), 0);
+    assert.equal(await page.getByRole('link', { name: long, exact: true }).getAttribute('href'), '#row');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
+    if (!touch) {
+      await page.locator('main').evaluate(node => { node.style.width = '100%'; });
+      await page.locator('#list [tabindex]').waitFor({ state: 'detached' });
+      await page.locator('#cell [tabindex]').waitFor({ state: 'detached' });
+    }
+    assert.deepEqual(errors, []);
+    console.log(framework, dir, mode, '— OK');
+    await page.close();
+  }
+} finally {
+  await browser?.close();
+  await new Promise(resolve => server.close(resolve));
+}

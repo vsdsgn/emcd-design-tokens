@@ -751,6 +751,8 @@ function trackTooltip(anchor, bubble, placement, arrow) {
   const originalWidth = bubble.style.maxWidth;
   const originalShift = bubble.style.translate;
   const originalArrowShift = tip.style.translate;
+  const originalTop = bubble.style.top;
+  const originalLeft = bubble.style.left;
   const swap = (prefix, choices, value) => {
     bubble.classList.remove(...choices.map((choice) => prefix + choice));
     if (value) bubble.classList.add(prefix + value);
@@ -761,6 +763,7 @@ function trackTooltip(anchor, bubble, placement, arrow) {
     const width = doc.documentElement.clientWidth;
     const height = doc.documentElement.clientHeight;
     const field = anchor.getBoundingClientRect();
+    const fixed = view.getComputedStyle(bubble).position === 'fixed';
     const rtl = view.getComputedStyle(anchor).direction === 'rtl';
     const physical = rtl && !vertical(placement) ? opposite[placement] : placement;
     const preferred = physical in opposite ? physical : 'top';
@@ -774,12 +777,21 @@ function trackTooltip(anchor, bubble, placement, arrow) {
     const maxWidth = view.getComputedStyle(bubble).maxWidth;
     const viewportMax = Math.max(0, width - inset * 2);
     bubble.style.maxWidth = maxWidth === 'none' ? `${viewportMax}px` : `min(${maxWidth}, ${viewportMax}px)`;
+    const placeSide = (side) => {
+      setSide(side);
+      setArrow(rtl && vertical(side) && arrow !== 'center' ? opposite[arrow] : arrow);
+      if (!fixed) return;
+      const bounds = bubble.getBoundingClientRect();
+      const x = field.left + (field.width - bounds.width) / 2;
+      const y = field.top + (field.height - bounds.height) / 2;
+      bubble.style.left = `${side === 'start' ? field.left - bounds.width - 17 : side === 'end' ? field.right + 17 : x}px`;
+      bubble.style.top = `${side === 'top' ? field.top - bounds.height - 17 : side === 'bottom' ? field.bottom + 17 : y}px`;
+    };
 
     let bestSide = preferred;
     let bestOverflow = Infinity;
     for (const side of candidates) {
-      setSide(side);
-      setArrow(rtl && vertical(side) && arrow !== 'center' ? opposite[arrow] : arrow);
+      placeSide(side);
       const rect = bubble.getBoundingClientRect();
       const overflow = vertical(side)
         ? Math.max(0, inset - rect.top, rect.bottom - height + inset)
@@ -790,8 +802,7 @@ function trackTooltip(anchor, bubble, placement, arrow) {
       }
       if (overflow === 0) break;
     }
-    setSide(bestSide);
-    setArrow(rtl && vertical(bestSide) && arrow !== 'center' ? opposite[arrow] : arrow);
+    placeSide(bestSide);
     const rect = bubble.getBoundingClientRect();
     const x = clamp(rect.left, inset, width - inset - rect.width) - rect.left;
     const y = clamp(rect.top, inset, height - inset - rect.height) - rect.top;
@@ -822,6 +833,8 @@ function trackTooltip(anchor, bubble, placement, arrow) {
     bubble.style.translate = originalShift;
     tip.style.translate = originalArrowShift;
     bubble.style.maxWidth = originalWidth;
+    bubble.style.top = originalTop;
+    bubble.style.left = originalLeft;
   };
 }
 // @overlay-core:end
@@ -1269,6 +1282,37 @@ export function Tooltip({ placement = 'top', tone = 'neutral', arrow = 'center',
   }, trigger, open === false ? null : bubble);
 }
 
+function TextDetails({ text, mode, className }) {
+  const root = React.useRef(null);
+  const id = useId();
+  const [clipped, setClipped] = React.useState(false);
+  const [expanded, setExpanded] = React.useState(false);
+  useIsoLayoutEffect(() => {
+    const box = root.current;
+    if (!box) return undefined;
+    const check = () => {
+      const label = box.querySelector('.emcd-text-details__label');
+      const next = label.scrollWidth > label.clientWidth;
+      setClipped(next);
+      if (!next) setExpanded(false);
+    };
+    check();
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(check) : null;
+    resize?.observe(box);
+    document.fonts?.addEventListener('loadingdone', check);
+    return () => { resize?.disconnect(); document.fonts?.removeEventListener('loadingdone', check); };
+  }, [text, mode]);
+  const label = cx(className, 'emcd-text-details__label');
+  const value = h('bdi', { dir: bidiDir(text) }, text);
+  return h('span', { ref: root, className: 'emcd-text-details' }, mode === 'tooltip'
+    ? h(Tooltip, { text: h('bdi', { dir: bidiDir(text) }, text), open: clipped ? undefined : false },
+      h('span', { className: label, tabIndex: clipped ? 0 : undefined, role: clipped ? 'group' : undefined, 'aria-label': clipped ? text : undefined }, value))
+    : h(React.Fragment, null,
+      clipped ? h('button', { type: 'button', className: label, 'aria-expanded': expanded, 'aria-controls': id, onClick: () => setExpanded(!expanded) }, value)
+        : h('span', { className: label }, value),
+      h('span', { id, className: 'emcd-text-details__expanded', hidden: !expanded }, value)));
+}
+
 const TOAST_GLYPH = { info: 'M12 11v5M12 7.8h.01', success: 'M8 12.3l2.8 2.8 5.2-5.6', warning: 'M12 7.5v5M12 16.2h.01', danger: 'M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6' };
 /** Toast — отклик на действие, исчезает сам (duration, мс; без него — 5 с, с действием — 8 с; Danger — не закрывается сам; 0 — не закрывать; пауза — наведение и фокус). Card — Web; Informer — App сверху; Snack — App снизу (22.11, бывший Snack). Без onClose крестик скрывает сам Toast. */
 export function Toast({ layout = 'card', tone = 'info', title, showTitle = true, description, showDescription = true, actions = false, actionLabel = 'Открыть', onAction,
@@ -1403,16 +1447,19 @@ export function Segmented({ size = 's', items, value, defaultValue, onChange, to
 
 /** List item — строка списка. content: text-first | description-first | big-value | description-only; showDescription=false — без описания. href / onClick — строка открывает детали (Hover / Pressed). */
 /** List item — строка списка. inset=false (19.11) — без боковых полей и мин. высоты: список внутри Card (край текста = край заголовка карточки; M в одну строку — 48). */
-export function ListItem({ size = 'l', content = 'text-first', label, description, showDescription = true, value, subvalue, leading, trailing, divider = false, inset = true, disabled = false, href, onClick, as, className, children, ...rest }) {
+export function ListItem({ size = 'l', content = 'text-first', label, description, showDescription = true, value, subvalue, leading, trailing, divider = false, inset = true, disabled = false, href, onClick, as, textDetails, className, children, ...rest }) {
   pendingDefault('ListItem', arguments[0], 'size', 'l', 'm');
   const interactive = !!(href || onClick);
   const tag = as ?? (href ? 'a' : onClick ? 'button' : 'div');
-  const L = label != null && h('span', { key: 'l', className: 'emcd-list-item__label' }, label);
+  const labelNode = (name) => !disabled && !interactive && tag !== 'a' && tag !== 'button' && textDetails && typeof name === 'string'
+    ? h(TextDetails, { key: 'l', className: 'emcd-list-item__label', text: name, mode: textDetails })
+    : h('span', { key: 'l', className: 'emcd-list-item__label' }, name);
+  const L = label != null && labelNode(label);
   // showDescription=false (19.11) — строка из одного названия (во всех Content, кроме description-only)
   const D = showDescription && description != null && h('span', { key: 'd', className: 'emcd-list-item__desc' }, description);
   const body = content === 'description-first' ? [D, L]
     : content === 'big-value' ? [D, h('span', { key: 'v', className: 'emcd-list-item__value-row' }, h('span', { className: 'emcd-list-item__value' }, bidiValue(value ?? label)), subvalue != null && h('span', { className: 'emcd-list-item__subvalue' }, bidiValue(subvalue)))]
-      : content === 'description-only' ? [h('span', { key: 'l', className: 'emcd-list-item__label' }, label ?? description)] : [L, D];
+      : content === 'description-only' ? [labelNode(label ?? description)] : [L, D];
   // 08.12 (ит. 2, как Table row E-493): вложенное действие (кнопка, ссылка, Toggle в trailing, data-row-action) — своя зона: клик и Enter на нём строку не открывают.
   // Строка-контейнер (as="div" / "li") с onClick — в порядке Tab, Enter открывает (только с самой строки): так строка с вложенными действиями остаётся валидной разметкой.
   const box = typeof tag === 'string' && tag !== 'a' && tag !== 'button';
@@ -2219,16 +2266,18 @@ export function TableHeaderCell({ align = 'start', sort, defaultSort = 'none', o
 
 /** Table cell — ячейка (`td`). align: start | end (числа, суммы, действия). Содержимое — children (атом DS: Coin, Amount, Status, Icon button…) или primary + secondary (две строки текста).
  *  skeleton — одна полоса; disabled — текст text-disabled (атомы гасить их disabled). */
-export function TableCell({ align = 'start', primary, secondary, children, content, skeleton: skeletonProp = false, disabled: disabledProp = false, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+export function TableCell({ align = 'start', primary, secondary, children, content, skeleton: skeletonProp = false, disabled: disabledProp = false, state = 'default', updated, noDataText = 'Нет данных', textDetails, className, ...rest }) {
   // 08.12 (GOAL-7 Q2): state — default | skeleton | disabled | no-data («—»; пустая ячейка без «—» запрещена) | stale (значение text/secondary, вторая строка — часы и давность)
   const skeleton = skeletonProp || state === 'skeleton'; const disabled = disabledProp || state === 'disabled';
   const noData = !skeleton && state === 'no-data'; const stale = !skeleton && state === 'stale';
   const slot = children ?? content;
+  const line = (value, part, key) => align === 'start' && !disabled && textDetails && typeof value === 'string'
+    ? h(TextDetails, { key, className: 'emcd-td__' + part, text: value, mode: textDetails })
+    : h('span', { key, className: 'emcd-td__' + part, title: typeof value === 'string' ? value : undefined }, bidiValue(value));
   const body = skeleton ? h('span', { className: 'emcd-td__bone', 'aria-hidden': true })
     : noData ? [h('span', { key: 'p', className: 'emcd-td__primary', 'aria-hidden': true }, DATA_DASH), h('span', { key: 's', className: 'emcd-sr-only' }, noDataText)]
       : slot != null ? (stale ? h(React.Fragment, null, bidiValue(slot), dataAge(updated)) : bidiValue(slot))
-        : [h('span', { key: 'p', className: 'emcd-td__primary', title: typeof primary === 'string' ? primary : undefined }, bidiValue(primary)),
-          stale ? dataAge(updated, 'age') : secondary != null && h('span', { key: 's', className: 'emcd-td__secondary', title: typeof secondary === 'string' ? secondary : undefined }, bidiValue(secondary))];
+        : [line(primary, 'primary', 'p'), stale ? dataAge(updated, 'age') : secondary != null && line(secondary, 'secondary', 's')];
   return h('td', { className: cx('emcd-td', align === 'end' && 'emcd-td--end', skeleton && 'emcd-td--skeleton', disabled && 'emcd-td--disabled', noData && 'emcd-td--no-data', stale && 'emcd-td--stale', className), 'aria-busy': skeleton || undefined, ...rest },
     h('div', { className: 'emcd-td__content' }, body));
 }
@@ -2260,7 +2309,11 @@ export function Table({ columns = [], rows = [], density = 'compact', sort, defa
         sort: c.sortable ? (cur && cur.key === c.key ? cur.dir : 'none') : undefined, onSort: (dir) => set({ key: c.key, dir }), ...(c.th || {}) })))),
       h('tbody', null,
         columns.length ? visible.map((r, ri) => h(TableRow, { key: r.id ?? (start + ri), density, selected: !!r.selected, onClick: onRowClick ? (e) => onRowClick(r, e) : undefined },
-          columns.map((c, ci) => h(TableCell, { key: c.key ?? ci, align: c.align }, c.render ? c.render(r) : r[c.key])))) : children,
+          columns.map((c, ci) => {
+            const value = c.render ? c.render(r) : r[c.key];
+            const plain = c.textDetails && c.align !== 'end' && typeof value === 'string';
+            return h(TableCell, { key: c.key ?? ci, align: c.align, textDetails: c.textDetails, primary: plain ? value : undefined }, plain ? undefined : value);
+          }))) : children,
         Array.from({ length: skeletonRows }, (_, i) => h(TableRow, { key: 'sk' + i, density }, columns.map((c, ci) => h(TableCell, { key: ci, align: c.align, skeleton: true }))))))),
     limit > 0 && h('nav', { className: 'emcd-table__pagination', 'aria-label': paginationLabel },
       h(Button, { type: 'secondary', size: 's', label: previousLabel, disabled: current <= 1, onClick: () => setPage(current - 1) }),
