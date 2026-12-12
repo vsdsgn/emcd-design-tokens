@@ -1266,7 +1266,7 @@ export function Breadcrumbs({ items = [], collapsed, label = 'Хлебные к�
 /** Page header — шапка страницы. content (06.12, E-132; = Figma ось Content, только добавлено; по умолчанию 'title'): 'title' — прежний вид (заголовок, подзаголовок, табы под ним);
  *  'tabs-only' — Tabs раздела вместо заголовка: одна строка (tabs слева, actions справа), линия border/subtle под всей шапкой, Large — высота 80 (docs/exceptions.md), Compact — Tabs M + Icon button;
  *  крошки и подзаголовок не выводятся, showTabs не действует (вкладки — само содержимое), заголовок остаётся для скринридера (скрытый h1). */
-export function PageHeader({ size = 'large', content = 'title', level = 1, title, subtitle, showSubtitle, breadcrumbs, breadcrumbsLabel = 'Хлебные крошки', actions, showActions, tabs, showTabs, className, ...rest }) {
+export function PageHeader({ size = 'large', content = 'title', level = 1, title, subtitle, showSubtitle, breadcrumbs, breadcrumbsLabel = 'Хлебные крошки', actions, showActions, tabs, showTabs, wrapText = false, className, ...rest }) {
   const lv = [1, 2, 3].includes(Number(level)) ? Number(level) : 1;
   const on = (show, v) => (show ?? true) && v != null && v !== false;
   if (content === 'tabs-only') {
@@ -1276,7 +1276,7 @@ export function PageHeader({ size = 'large', content = 'title', level = 1, title
         tabs != null && tabs !== false && h('div', { className: 'emcd-page-header__tabs' }, tabs),
         on(showActions, actions) && h('div', { className: 'emcd-page-header__actions' }, actions)));
   }
-  return h('header', { className: cx('emcd-page-header', size === 'compact' && 'emcd-page-header--compact', className), ...rest },
+  return h('header', { className: cx('emcd-page-header', size === 'compact' && 'emcd-page-header--compact', wrapText && 'emcd-page-header--wrap-text', className), ...rest },
     Array.isArray(breadcrumbs) ? h(Breadcrumbs, { items: breadcrumbs, label: breadcrumbsLabel, className: 'emcd-page-header__breadcrumbs' })
       : breadcrumbs != null && breadcrumbs !== false && h('nav', { className: 'emcd-page-header__breadcrumbs', 'aria-label': breadcrumbsLabel }, breadcrumbs),
     h('div', { className: 'emcd-page-header__row' },

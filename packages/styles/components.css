@@ -2969,8 +2969,9 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
 
 .emcd-legend-item__label--wrap { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
 
-.emcd-section-header--wrap-text > .emcd-section-header__text > :is(.emcd-section-header__title, .emcd-section-header__caption) {
-  overflow: visible; white-space: normal; text-overflow: clip;
+.emcd-section-header--wrap-text > .emcd-section-header__text > :is(.emcd-section-header__title, .emcd-section-header__caption),
+.emcd-page-header--wrap-text > .emcd-page-header__row > .emcd-page-header__text > :is(.emcd-page-header__title, .emcd-page-header__subtitle) {
+  overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
 }
 
 /* The pointer can linger between the trigger and the visible bubble. */

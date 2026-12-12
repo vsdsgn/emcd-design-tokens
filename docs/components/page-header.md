@@ -64,10 +64,10 @@
 - Actions, Tabs — слоты; текст стенда в содержимое слотов не попадает.
 
 ## 6. Content / slots
-- Длинный текст (03.12): заголовок и подзаголовок — одна строка, «…» (FILL; min ширины текста — `size/page-header/text-min`); полное название — в Breadcrumbs / Tooltip.
+- При `emcd-fit` заголовок и подзаголовок занимают по одной строке и усекаются многоточием. Когда нужно полное название или сводка, укажите `wrapText`: текст переносится в своей колонке, включая длинные слова (`R-TXT-04`).
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.
 - Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: заголовок и подзаголовок одна строка, «…» (Large 1120 шире ячейки 360 — видна часть).
-- Текст 200 %: те же пределы — заголовок и подзаголовок одна строка, «…» (полное название — Breadcrumbs / Tooltip); у Compact действия — следующим рядом (исправлено 2026-11-15).
+- Текст 200 %: у однострочного режима те же пределы. При `wrapText` текст остаётся видимым с переносом, вкладки следуют после строки заголовка и действий.
 
 ## 7. Events
 - Своих нет: `click` — у кнопок (Actions), крошек и табов.
@@ -77,7 +77,7 @@
 - Compact: табы шире корня — горизонтальный скролл (по Tabs).
 
 ## 9. Accessibility
-- Заголовок — `h1`.
+- Заголовок — `h1` по умолчанию, `level` задаёт `h1`–`h3`. `wrapText` сохраняет семантику заголовка и порядок фокуса. В режиме Tabs only заголовок доступен скринридеру и скрыт визуально.
 - Breadcrumbs — `nav` с `aria-label` «Хлебные крошки», текущий — `aria-current`.
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Breadcrumbs, Button, Tabs.
 
@@ -107,7 +107,7 @@
 Код в репо: React `packages/react/src/index.js` (`PageHeader`), Vue `packages/vue/src/DsPageHeader.vue`, CSS `claude-ds/components/PageHeader/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsPageHeader>`; Flutter: `DsPageHeader`.
-- Props: `size`: large | compact; `content`: title | tabs-only; `title`: string или слот; `subtitle`: string или слот; `showSubtitle`: boolean = true; `breadcrumbs`: boolean = false; `showActions`: boolean = true; `showTabs`: boolean = false; `actions`: string или слот; `tabs`: string или слот.
+- Props: `wrapText`: boolean = false. В Content=Title показывает заголовок и подзаголовок полностью с переносом, включая `emcd-fit`..
 - `breadcrumbs`, `actions`, `tabs` — слоты; булевы Figma (Breadcrumbs, Show actions, Show tabs) в коде — наличие слота, `showActions` / `showTabs` / `showSubtitle` по умолчанию — есть ли содержимое; крошки оборачиваются в `nav` (`breadcrumbsLabel`, по умолчанию «Хлебные крошки»).
 - `level` — уровень заголовка 1–3 (по умолчанию `h1`). Фильтры и сортировка экрана (Select, Segmented) — не Actions: остаются в меню экрана рядом с шапкой.
 

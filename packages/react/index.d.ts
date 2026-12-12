@@ -426,6 +426,8 @@ export interface PageHeaderProps {
   title: ReactNode;
   /** Сводка одной строкой (body/md text/secondary), не описание раздела. */
   subtitle?: ReactNode;
+  /** Показывает заголовок и подзаголовок с переносом в режиме content="title", включая emcd-fit. */
+  wrapText?: boolean;
   /** По умолчанию — есть ли subtitle. */
   showSubtitle?: boolean;
   /** 06.12 (E-132) = Figma Content. title — по умолчанию (заголовок, подзаголовок, табы под ним); tabs-only — Tabs раздела вместо заголовка: одна строка (tabs слева, actions справа),

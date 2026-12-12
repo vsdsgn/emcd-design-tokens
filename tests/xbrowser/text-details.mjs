@@ -36,20 +36,25 @@ function fixture(framework, dir, mode) {
       h(KeyValueRow, { textDetails: mode, label: long, skeleton: true, id: 'skeleton-kv' })]);
     const sectionAction = () => h('button', { type: 'button', onClick: event => { event.currentTarget.dataset.activated = 'true'; } }, 'Настроить');
     const sectionProps = { [${JSON.stringify(classProp)}]: 'emcd-fit', title: long, caption: long, level: 2 };
-    const plainSection = h(SectionHeader, { ...sectionProps, id: 'plain-section' });`;
+    const plainSection = h(SectionHeader, { ...sectionProps, id: 'plain-section' });
+    const pageTabs = () => h(Tabs, { label: 'Подразделы', items: [{ value: 'overview', label: 'Обзор' }, { value: 'history', label: 'История' }] });
+    const pageProps = { ${classProp}: 'emcd-fit', size: mode === 'inline' ? 'compact' : 'large', title: long, subtitle: long };
+    const plainPage = h(PageHeader, { ...pageProps, id: 'plain-page' });
+    const tabPage = h(PageHeader, { ...pageProps, wrapText: true, content: 'tabs-only', id: 'tab-page' });`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
     <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
     <script type="module">
-      import { ChartMetric, KeyValueRow, LegendItem, ListItem, SectionHeader, Table, TableCell } from '/packages/react/src/index.js';
+      import { ChartMetric, KeyValueRow, LegendItem, ListItem, PageHeader, SectionHeader, Table, TableCell, Tabs } from '/packages/react/src/index.js';
       const h = React.createElement;
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
       const fullSection = h(SectionHeader, { ...sectionProps, wrapText: true, trailing: sectionAction(), id: 'full-section' });
+      const fullPage = h(PageHeader, { ...pageProps, wrapText: true, actions: sectionAction(), tabs: pageTabs(), id: 'full-page' });
       function Fixture() {
         const [selected, setSelected] = React.useState(false);
-        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection);
+        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection, fullPage, plainPage, tabPage);
       }
       ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>` : `
@@ -60,15 +65,18 @@ function fixture(framework, dir, mode) {
       import KeyValueRow from '/packages/vue/src/DsKeyValueRow.vue';
       import LegendItem from '/packages/vue/src/DsLegendItem.vue';
       import ListItem from '/packages/vue/src/DsListItem.vue';
+      import PageHeader from '/packages/vue/src/DsPageHeader.vue';
       import SectionHeader from '/packages/vue/src/DsSectionHeader.vue';
       import Table from '/packages/vue/src/DsTable.vue';
       import TableCell from '/packages/vue/src/DsTableCell.vue';
+      import Tabs from '/packages/vue/src/DsTabs.vue';
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: long, id: 'custom-metric' }, { label: () => h('em', 'Своя подпись') });
       const fullSection = h(SectionHeader, { ...sectionProps, wrapText: true, id: 'full-section' }, { trailing: sectionAction });
+      const fullPage = h(PageHeader, { ...pageProps, wrapText: true, id: 'full-page' }, { actions: sectionAction, tabs: pageTabs });
       const selected = ref(false);
       const toggleLegend = () => { selected.value = !selected.value; };
-      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection] }).mount('main');
+      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection, fullPage, plainPage, tabPage] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
@@ -190,6 +198,49 @@ try {
     }
     assert.equal(await configure.getAttribute('data-activated'), 'true');
     assert.ok(await page.locator('#plain-section .emcd-section-header__title').evaluate(node => node.scrollWidth > node.clientWidth));
+    const pageHeader = page.locator('#full-page');
+    const pageHeading = pageHeader.getByRole('heading', { name: long, exact: true, level: 1 });
+    const pageSubtitle = pageHeader.locator('p').filter({ hasText: long });
+    for (const line of [pageHeading, pageSubtitle]) {
+      const layout = await line.evaluate(node => ({
+        tag: node.tagName, width: node.clientWidth, height: node.clientHeight, contentWidth: node.scrollWidth,
+        contentHeight: node.scrollHeight, lineHeight: parseFloat(getComputedStyle(node).lineHeight),
+        whiteSpace: getComputedStyle(node).whiteSpace, overflow: getComputedStyle(node).overflow
+      }));
+      assert.ok(layout.contentWidth <= layout.width && layout.contentHeight <= layout.height + 1 && layout.height > layout.lineHeight &&
+        layout.whiteSpace === 'normal' && layout.overflow === 'visible',
+        JSON.stringify(layout));
+    }
+    const pageAction = pageHeader.getByRole('button', { name: 'Настроить' });
+    const overview = pageHeader.getByRole('tab', { name: 'Обзор' });
+    const history = pageHeader.getByRole('tab', { name: 'История' });
+    const titleBox = await pageHeading.boundingBox();
+    const subtitleBox = await pageSubtitle.boundingBox();
+    const actionBox = await pageAction.boundingBox();
+    const tabBox = await overview.boundingBox();
+    assert.ok(titleBox.y + titleBox.height <= subtitleBox.y);
+    assert.ok(subtitleBox.y + subtitleBox.height <= actionBox.y || (dir === 'rtl'
+      ? actionBox.x + actionBox.width <= subtitleBox.x : subtitleBox.x + subtitleBox.width <= actionBox.x));
+    assert.ok(Math.max(actionBox.y + actionBox.height, subtitleBox.y + subtitleBox.height) <= tabBox.y);
+    assert.equal(await overview.getAttribute('aria-selected'), 'true');
+    if (touch) {
+      await pageAction.tap();
+      await history.tap();
+    } else {
+      await page.keyboard.press('Tab');
+      assert.ok(await pageAction.evaluate(node => node === document.activeElement));
+      await pageAction.press('Enter');
+      await page.keyboard.press('Tab');
+      assert.ok(await overview.evaluate(node => node === document.activeElement));
+      await overview.press(dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
+      assert.ok(await history.evaluate(node => node === document.activeElement));
+    }
+    assert.equal(await pageAction.getAttribute('data-activated'), 'true');
+    assert.equal(await history.getAttribute('aria-selected'), 'true');
+    assert.ok(await page.locator('#plain-page h1').evaluate(node => node.scrollWidth > node.clientWidth));
+    const tabsOnlyHeading = page.locator('#tab-page').getByRole('heading', { name: long, level: 1 });
+    assert.equal((await tabsOnlyHeading.boundingBox()).width, 1);
+    assert.equal((await tabsOnlyHeading.boundingBox()).height, 1);
     assert.equal(await page.getByRole('link', { name: long, exact: true }).getAttribute('href'), '#row');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
     if (!touch) {
