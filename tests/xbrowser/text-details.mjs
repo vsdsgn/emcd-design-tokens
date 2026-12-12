@@ -33,7 +33,7 @@ function fixture(framework, dir, mode) {
     const compactLegend = h(LegendItem, { label: long, ${framework === 'vue' ? 'interactive: true,' : ''} onClick: () => {}, id: 'compact-legend' });
     const kv = h('dl', { ${classProp}: 'emcd-kv-list' }, h(KeyValueRow, { textDetails: mode, label: long, value: '0.00050000 BTC', id: 'kv' }));
     const fitKv = h('dl', { ${classProp}: 'emcd-kv-list emcd-fit' }, [
-      h(KeyValueRow, { textDetails: mode, label: long, value: '0.00050000 BTC', leader: true, id: 'fit-kv' }),
+      h(KeyValueRow, { textDetails: mode, label: emptyDescription, value: '0.00050000 BTC', leader: true, id: 'fit-kv' }),
       h(KeyValueRow, { textDetails: mode, label: 'Сумма', value: '0 BTC', id: 'short-kv' }),
       h(KeyValueRow, { textDetails: mode, label: long, skeleton: true, id: 'skeleton-kv' })]);
     const sectionAction = () => h('button', { type: 'button', onClick: event => { event.currentTarget.dataset.activated = 'true'; } }, 'Настроить');
@@ -133,7 +133,8 @@ try {
     await page.goto(`${base}/text-details.html`);
     for (const selector of ['#list', '#grid td', '#cell', '#metric', '#legend', '#kv', '#fit-kv']) {
       const scope = page.locator(selector);
-      const trigger = scope.getByRole(touch ? 'button' : 'group', { name: long, exact: true });
+      const label = selector === '#fit-kv' ? emptyDescription : long;
+      const trigger = scope.getByRole(touch ? 'button' : 'group', { name: label, exact: true });
       assert.ok(await trigger.evaluate(node => node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight));
       if (selector === '#kv') {
         assert.ok(await trigger.evaluate(node => node.scrollHeight > node.clientHeight &&
@@ -148,7 +149,7 @@ try {
         assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
         const panel = page.locator(`[id="${await trigger.getAttribute('aria-controls')}"]`);
         await panel.waitFor();
-        assert.equal(await panel.textContent(), long);
+        assert.equal(await panel.textContent(), label);
         assert.ok(await panel.evaluate(node => node.scrollWidth <= node.clientWidth));
         if (selector === '#kv' || selector === '#fit-kv') {
           const value = scope.locator('dd');
@@ -162,7 +163,11 @@ try {
         assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
         const tip = page.getByRole('tooltip');
         await tip.waitFor({ state: 'visible' });
-        assert.equal(await tip.textContent(), long);
+        assert.equal(await tip.textContent(), label);
+        if (selector === '#fit-kv') {
+          assert.ok(await tip.locator('.emcd-tooltip__text').evaluate(node => node.scrollHeight <= node.clientHeight + 1 &&
+            node.clientHeight > 3 * parseFloat(getComputedStyle(node).lineHeight)), 'Full label is visible beyond three lines under emcd-fit');
+        }
         assert.ok(await tip.evaluate(node => new Promise(resolve => {
           const observer = new IntersectionObserver(([entry]) => { observer.disconnect(); resolve(entry.intersectionRatio > 0.99); });
           observer.observe(node);
