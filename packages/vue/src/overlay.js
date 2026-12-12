@@ -206,16 +206,16 @@ function trackDatePopover(anchor, popover) {
   };
 }
 
-function trackSelectMenu(trigger, menu) {
+function trackAnchoredMenu(trigger, menu, { matchTriggerWidth = true } = {}) {
   const body = trigger.closest('.emcd-modal__body');
   const modal = body?.parentElement;
-  const list = menu.querySelector('[role="listbox"]');
+  const list = menu.querySelector('.emcd-menu__items');
   const doc = trigger.ownerDocument;
   const view = doc.defaultView;
   if (!list || !view || !doc.documentElement.clientWidth) return () => {};
 
   const inset = 8;
-  const gap = Math.max(0, parseFloat(view.getComputedStyle(menu).top) - trigger.parentElement.clientHeight) || 4;
+  const gap = matchTriggerWidth ? Math.max(0, parseFloat(view.getComputedStyle(menu).top) - trigger.parentElement.clientHeight) || 4 : 4;
   const place = () => {
     const field = trigger.getBoundingClientRect();
     const bodyBounds = body?.getBoundingClientRect();
@@ -223,10 +223,12 @@ function trackSelectMenu(trigger, menu) {
     const viewportHeight = doc.documentElement.clientHeight;
     // Fixed positioning escapes the body's overflow but stays in the dialog's stacking context.
     // Measure its origin so the dialog's opening scale animation also positions the list correctly.
-    Object.assign(menu.style, { position: modal ? 'fixed' : 'absolute', left: '0px', top: '0px', right: 'auto', width: `${trigger.offsetWidth}px` });
+    Object.assign(menu.style, { position: modal || !matchTriggerWidth ? 'fixed' : 'absolute', left: '0px', top: '0px', right: 'auto',
+      width: matchTriggerWidth ? `${trigger.offsetWidth}px` : 'max-content' });
+    if (!matchTriggerWidth) menu.style.minWidth = `min(var(--size-menu-min, 160px), ${Math.max(0, viewportWidth - 2 * inset)}px)`;
     const origin = menu.getBoundingClientRect();
-    const scale = origin.width / trigger.offsetWidth || 1;
-    const width = Math.min(field.width, Math.max(0, viewportWidth - 2 * inset));
+    const scale = origin.width / menu.offsetWidth || 1;
+    const width = Math.min(matchTriggerWidth ? field.width : origin.width, Math.max(0, viewportWidth - 2 * inset));
     menu.style.width = `${width / scale}px`;
     const style = view.getComputedStyle(menu);
     const padding = (parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)) || 0;
@@ -244,7 +246,9 @@ function trackSelectMenu(trigger, menu) {
     const top = flip ? field.top - gap - menu.getBoundingClientRect().height : field.bottom + gap;
     menu.style.left = `${(x - origin.left) / scale}px`;
     menu.style.top = `${(top - origin.top) / scale}px`;
-    menu.style.visibility = bodyBounds && (field.bottom <= bodyBounds.top || field.top >= bodyBounds.bottom) ? 'hidden' : '';
+    const clipped = field.bottom <= Math.max(0, bodyBounds?.top ?? 0) || field.top >= Math.min(viewportHeight, bodyBounds?.bottom ?? viewportHeight) ||
+      field.right <= 0 || field.left >= viewportWidth;
+    menu.style.visibility = clipped ? 'hidden' : '';
   };
 
   const onScroll = (event) => { if (event.target !== list) place(); };
@@ -375,4 +379,4 @@ function trackTooltip(anchor, bubble, placement, arrow) {
 }
 // @overlay-core:end
 
-export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover, trackSelectMenu, revealSelectOption, trackTooltip };
+export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover, trackAnchoredMenu, revealSelectOption, trackTooltip };
