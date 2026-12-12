@@ -512,6 +512,8 @@ export interface ToastProps {
   /** info — фоновая операция (цвет бренда); success; warning — с оговоркой; danger — не выполнено; neutral — без оценки, без иконки. */
   tone?: 'info' | 'success' | 'warning' | 'danger' | 'neutral';
   title?: ReactNode;
+  /** Показывает полный текст в раскладке Snack с переносом. */
+  wrapText?: boolean;
   showTitle?: boolean;
   description?: ReactNode;
   showDescription?: boolean;

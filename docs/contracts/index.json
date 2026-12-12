@@ -1287,7 +1287,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "c8c476fb9728",
+   "version": "2d8269dd3f33",
    "file": "toast.json",
    "md": "docs/components/toast.md"
   },

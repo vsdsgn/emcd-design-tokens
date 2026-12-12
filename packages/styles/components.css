@@ -2975,7 +2975,8 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
 .emcd-section-header--wrap-text > .emcd-section-header__text > :is(.emcd-section-header__title, .emcd-section-header__caption),
 .emcd-page-header--wrap-text > .emcd-page-header__row > .emcd-page-header__text > :is(.emcd-page-header__title, .emcd-page-header__subtitle),
 .emcd-chart-card--wrap-text > .emcd-chart-card__head > .emcd-chart-card__stat > :is(.emcd-chart-card__title, .emcd-chart-card__caption),
-.emcd-top-bar--wrap-text > .emcd-top-bar__title {
+.emcd-top-bar--wrap-text > .emcd-top-bar__title,
+.emcd-toast--snack-wrap-text > .emcd-toast__title {
   overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
 }
 

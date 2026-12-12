@@ -1436,7 +1436,7 @@ function TextDetails({ text, mode, className }) {
 const TOAST_GLYPH = { info: 'M12 11v5M12 7.8h.01', success: 'M8 12.3l2.8 2.8 5.2-5.6', warning: 'M12 7.5v5M12 16.2h.01', danger: 'M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6' };
 /** Toast — отклик на действие, исчезает сам (duration, мс; без него — 5 с, с действием — 8 с; Danger — не закрывается сам; 0 — не закрывать; пауза — наведение и фокус). Card — Web; Informer — App сверху; Snack — App снизу (22.11, бывший Snack). Без onClose крестик скрывает сам Toast. */
 export function Toast({ layout = 'card', tone = 'info', title, showTitle = true, description, showDescription = true, actions = false, actionLabel = 'Открыть', onAction,
-  close = true, onClose, closeLabel = 'Закрыть уведомление', icon = true, timer = false, duration, safeArea = true, open, className, children, ...rest }) {
+  close = true, onClose, closeLabel = 'Закрыть уведомление', icon = true, timer = false, duration, safeArea = true, open, wrapText = false, className, children, ...rest }) {
   const [shown, setShown] = React.useState(true);
   const visible = open ?? shown;
   // 08.12 (E-487, решение 6): без duration — 5 с, с действием — 8 с; Danger сам не закрывается (явный duration разрешён); duration=0 — не закрывать. Пауза — наведение и фокус внутри
@@ -1445,19 +1445,35 @@ export function Toast({ layout = 'card', tone = 'info', title, showTitle = true,
   const left = React.useRef(auto);
   const started = React.useRef(0);
   const tm = React.useRef(null);
+  const hovered = React.useRef(false);
+  const focused = React.useRef(false);
   const closeRef = React.useRef(onClose);
   closeRef.current = onClose;
   const hide = React.useCallback(() => { setShown(false); if (closeRef.current) closeRef.current(); }, []);
-  const start = React.useCallback(() => { if (!left.current) return; started.current = Date.now(); clearTimeout(tm.current); tm.current = setTimeout(hide, left.current); }, [hide]);
+  const start = React.useCallback(() => {
+    if (!left.current || tm.current || hovered.current || focused.current) return;
+    started.current = Date.now();
+    tm.current = setTimeout(() => { tm.current = null; left.current = 0; hide(); }, left.current);
+  }, [hide]);
   const pause = () => { if (!tm.current) return; clearTimeout(tm.current); tm.current = null; left.current = Math.max(0, left.current - (Date.now() - started.current)); };
-  React.useEffect(() => { left.current = auto; if (visible && auto) start(); return () => clearTimeout(tm.current); }, [visible, auto, start]);
-  const hold = auto ? { onMouseEnter: pause, onMouseLeave: start, onFocus: pause, onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) start(); } } : null;
+  React.useEffect(() => {
+    left.current = auto;
+    if (visible) start();
+    else { hovered.current = false; focused.current = false; }
+    return () => { clearTimeout(tm.current); tm.current = null; };
+  }, [visible, auto, start]);
+  const hold = {
+    onPointerEnter: (e) => { if (e.pointerType !== 'touch') { hovered.current = true; pause(); } },
+    onPointerLeave: (e) => { if (e.pointerType !== 'touch') { hovered.current = false; start(); } },
+    onFocus: () => { focused.current = true; pause(); },
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) { focused.current = false; start(); } },
+  };
   if (!visible) return null;
   const urgent = tone === 'warning' || tone === 'danger';
   if (layout === 'snack') { // 22.11: Snack слит в Toast — тёмная плашка App у нижнего края, одна строка, линейная иконка, действие без крестика
     const ico = { info: I.info, neutral: I.info, success: I.checkCircle, warning: I.alertTriangle, danger: I.alertCircle }[tone] || I.info;
     return h('div', { role: urgent ? 'alert' : 'status', 'aria-live': urgent ? 'assertive' : 'polite',
-      className: cx('emcd-toast', 'emcd-toast--snack', tone !== 'info' && 'emcd-toast--' + tone, className), ...hold, ...rest },
+      className: cx('emcd-toast', 'emcd-toast--snack', wrapText && 'emcd-toast--snack-wrap-text', tone !== 'info' && 'emcd-toast--' + tone, className), ...hold, ...rest },
     icon && h('span', { className: 'emcd-toast__snack-icon', 'aria-hidden': true }, ico()),
     h('p', { className: 'emcd-toast__title' }, title), children,
     actions && (actions === true ? h(Button, { type: 'link', size: 'm', label: actionLabel, onClick: onAction, className: 'emcd-toast__snack-action' }) : actions));

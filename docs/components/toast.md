@@ -20,7 +20,7 @@
   - Safe area — только Informer: полоса под статус-баром (`os/safe-area/top`).
   - Snack (22.11; с 2026-11-26 — нейтральная подложка как у Card) — действие «в моменте» (скопировать, удалить, изменить, отменить), у нижнего края над Tab bar / Action bar: плашка 343, одна строка, линейная иконка цвета тона, необязательное действие (Button Link «Отменить»), без крестика и описания. Не для отклика об ошибке или успехе — это Card / Informer. Свойства: Title, Icon, Actions.
   - Close — по умолчанию вкл.
-- Не делаем: Informer на Web и Web Mobile; Snack как сообщение об ошибке или успехе; Snack с крестиком или в две строки; больше 3 Toast одновременно; Toast вместо сообщения, которое должно остаться на странице.
+- Не делаем: Informer на Web и Web Mobile; Snack как сообщение об ошибке или успехе; Snack с крестиком; больше 3 Toast одновременно; Toast вместо сообщения, которое должно остаться на странице.
 
 ## 3. Anatomy
 - Корень: зазор `space/12`, отступы `space/12` / `space/16` / `space/20` / `space/48`, радиус `radius/control`, min-ширина `size/toast/min` (280), ширина 400 (Card) / 375 (Informer) числом.
@@ -63,6 +63,7 @@
 ## 6. Content / slots
 - Title — короткий итог действия («Вывод создан»); Description — что дальше. У Card заголовок — одна строка, описание — до 2 строк (`maxLines` 2), дальше «…» (03.12); длиннее — это текст для страницы.
 - Informer — только заголовок, одна строка, «…»; при 200 % — те же пределы, высота полосы по строке (правка 13.11).
+- В Snack включите `wrapText`, когда длинный заголовок нужен целиком, включая `emcd-fit`. Заголовок переносится рядом с действием, сохраняя порядок чтения (`R-TXT-04`).
 - Языки (Card): de, ar, hi, th, ja, kk — заголовок одна строка, описание до 2 строк, дальше «…».
 - RTL: порядок зеркалится; стенд RTL не проверяет.
 
@@ -73,7 +74,7 @@
 
 ## 8. Behavior
 - Web — справа сверху, App — сверху под статус-баром; стек до 3, новые сверху, зазор 8.
-- Автоскрытие: 5 с, с кнопкой — 8 с; Danger сам не закрывается (описание набора, 13.11). Пауза при наведении и фокусе.
+- Автоскрытие: 5 с, с кнопкой — 8 с; Danger сам не закрывается (описание набора, 13.11). Таймер на паузе при наведении указателя или фокусе внутри. После окончания обеих пауз отсчёт продолжается с оставшегося времени.
 - Фокус не забирает.
 
 ## 9. Accessibility
@@ -111,7 +112,7 @@
 Код в репо: React `packages/react/src/index.js` (`Toast`), Vue `packages/vue/src/DsToast.vue`, CSS `claude-ds/components/Toast/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsToast>`; Flutter: `DsToast`.
-- Props: `layout`: card | informer | snack; `tone`: info | success | warning | danger | neutral; `title`: string или слот; `showTitle`: boolean = true; `description`: string или слот; `actions`: boolean = false; `close`: boolean = true; `icon`: boolean = true; `showDescription`: boolean = true; `timer`: boolean = false; `safeArea`: boolean = true.
+- Props: `wrapText`: boolean = false. В Layout=Snack показывает заголовок целиком с переносом, включая `emcd-fit`..
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 после замены на месте 13.11 (OVERLAY и SERVICE 0); после правок 13.11 (ночь: крестик Informer Neutral `icon/inverse`, полоса Informer по высоте, ряд кнопок Card по центру) не перезапускался.
