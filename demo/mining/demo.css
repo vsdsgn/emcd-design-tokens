@@ -190,6 +190,9 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-mw-total__row { display: flex; align-items: center; gap: var(--space-8); }
 .demo-mw-total__row > .demo-stat { flex: 1; }
 .demo-mw-list { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--space-16)); }
+.demo-history-zone { margin: 0 0 var(--space-8); overflow-wrap: anywhere; }
+.demo-history-day { min-inline-size: 0; }
+.demo-mw-list .demo-history-day > .emcd-section-header { padding-inline: var(--space-16); }
 .demo-history-period, .demo-history-period__rows { display: flex; flex-direction: column; gap: var(--space-16); min-inline-size: 0; }
 .demo-history-period__panel { inline-size: 100%; padding: 0; background: none; box-shadow: none; }
 .demo-worker-actions__list { padding: 0; margin: 0; list-style: none; }

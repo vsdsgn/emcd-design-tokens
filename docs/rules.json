@@ -1602,7 +1602,7 @@
    "exceptions": [
     {
      "id": "X-DAT-14-1",
-     "text": "Подпись пояса проверена у времени строк Web-демо начислений и выплат. Открыты Compact, расписания, выгрузка, наборы Date cell, Date range field, Transaction, Chart tooltip и экраны продуктов (E-560).",
+     "text": "Подпись пояса проверена у времени строк демо начислений и выплат на Web, мобильном вебе и App. Открыты расписания, содержимое выгрузки, наборы Date cell, Date range field, Transaction, Chart tooltip и экраны продуктов (E-560).",
      "expires": "2027-03-31",
      "ref": "docs/ERRORS-LOG.md E-560"
     }

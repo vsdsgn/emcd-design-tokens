@@ -372,7 +372,7 @@
           title: copyNotice.tone === 'success' ? 'Скопировано имён: ' + copyNotice.count : 'Не удалось скопировать имена' })));
   }
 
-  // The Web fixture models an account preference independently of the browser zone.
+  // The history fixture models an account preference independently of the browser zone.
   function demoAccountTimeZone() {
     var zone = new URLSearchParams(location.search).get('accountZone');
     if (zone) {
@@ -386,6 +386,35 @@
   var historyClock = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   var historyDayKey = new Intl.DateTimeFormat('sv-SE', { timeZone: historyZone, day: '2-digit', month: '2-digit', year: 'numeric' });
   var isFutureHistoryDate = function (day) { return day > historyDayKey.format(new Date()); };
+  var historyDay = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, day: 'numeric', month: 'long' });
+  var historyDayWithYear = new Intl.DateTimeFormat('ru-RU', { timeZone: historyZone, day: 'numeric', month: 'long', year: 'numeric' });
+  function historyTime(timestamp) {
+    return h('time', { dateTime: timestamp, dir: 'ltr' }, historyClock.format(new Date(timestamp)));
+  }
+  function CompactHistoryList({ rows, label = 'Операции', className }) {
+    var groups = new Map();
+    var currentYear = historyDayKey.format(new Date()).slice(0, 4);
+    rows.forEach(function (row) {
+      var day = historyDayKey.format(new Date(row.timestamp));
+      if (!groups.has(day)) groups.set(day, []);
+      groups.get(day).push(row);
+    });
+    return h('section', { className: 'demo-compact-history', 'aria-label': label },
+      h('p', { className: 'demo-caption demo-history-zone' }, 'Часовой пояс · ', h('bdi', null, historyZone)),
+      div(className, [...groups].map(function ([day, group]) {
+        var headingFormat = day.slice(0, 4) === currentYear ? historyDay : historyDayWithYear;
+        return h('section', { key: day, 'data-history-date': day, className: 'demo-history-day' },
+          h(E.SectionHeader, { title: headingFormat.format(new Date(group[0].timestamp)), size: 's', level: 2 }),
+          group.map(function (row) { return row.element; }));
+      })));
+  }
+  function compactHistoryRoute(path, params) {
+    var url = new URL(path, location.href);
+    var zone = new URLSearchParams(location.search).get('accountZone');
+    if (zone) url.searchParams.set('accountZone', zone);
+    for (var [key, value] of Object.entries(params)) if (value) url.searchParams.set(key, value);
+    return url.href;
+  }
   var historyDateColumn = {
     key: 'date', label: 'Дата и время · ' + historyZone, width: '24%',
     render: function (r) {
@@ -669,7 +698,8 @@
   }
 
   var HISTORY_PERIOD_LIMITS = { min: '2026-10-05', max: '2026-10-20', maxDays: 7 };
-  var HISTORY_PERIOD_ROWS = ['2026-10-20', '2026-10-19', '2026-10-18', '2026-10-16', '2026-10-14', '2026-10-12', '2026-10-09'];
+  var HISTORY_PERIOD_ROWS = ['2026-10-20T01:38:00Z', '2026-10-19T08:38:00Z', '2026-10-18T08:38:00Z', '2026-10-16T08:38:00Z',
+    '2026-10-14T08:38:00Z', '2026-10-12T08:38:00Z', '2026-10-09T08:38:00Z'];
 
   function MwHistoryPeriod() {
     var [period, setPeriod] = React.useState(function () {
@@ -679,8 +709,13 @@
     });
     var [open, setOpen] = React.useState(false);
     var today = HISTORY_PERIOD_LIMITS.max;
-    var rows = HISTORY_PERIOD_ROWS.filter(function (date) { return !period || (date >= period.from && date <= period.to); });
-    var dateFormat = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    var rows = HISTORY_PERIOD_ROWS.filter(function (timestamp) {
+      var day = historyDayKey.format(new Date(timestamp));
+      return !period || (day >= period.from && day <= period.to);
+    }).map(function (timestamp) {
+      return { timestamp: timestamp, element: h(E.Transaction, { key: timestamp, content: 'accrual', label: 'PPLNS начисление',
+        description: historyTime(timestamp), value: '0.00004480', ticker: 'ETC', fiat: '≈ $62.89' }) };
+    });
     var shortFormat = new Intl.DateTimeFormat('ru', { day: '2-digit', month: '2-digit', year: '2-digit', timeZone: 'UTC' });
     function shortDate(date) { return date ? shortFormat.format(new Date(date)) : undefined; }
     function apply(range) {
@@ -701,20 +736,20 @@
         h(E.DateRangeField, { label: 'Период', 'aria-label': 'Период', 'aria-expanded': open, labelPosition: 'above', hint: 'До 7 дней',
           from: shortDate(period?.from), to: shortDate(period?.to), onOpen: function () { setOpen(true); } }),
         h('div', { role: 'status', className: 'emcd-sr' }, 'Записей: ' + rows.length),
-        rows.length ? h('section', { 'aria-label': 'Начисления', className: 'demo-history-period__rows' }, rows.map(function (date) {
-          return h('section', { key: date, 'data-history-date': date }, h(E.SectionHeader, { title: dateFormat.format(new Date(date)), size: 's', level: 2 }),
-            h(E.Transaction, { content: 'accrual', label: 'PPLNS начисление', description: '11:38', value: '0.00004480', ticker: 'ETC', fiat: '≈ $62.89' }));
-        })) : h(E.EmptyState, { title: 'За выбранный период нет начислений', showActions: false, showIllustration: false })),
+        h(CompactHistoryList, { rows: rows, label: 'Начисления', className: 'demo-history-period__rows' }),
+        !rows.length && h(E.EmptyState, { title: 'За выбранный период нет начислений', showActions: false, showIllustration: false })),
       h(E.Sheet, { open: open, title: 'Выбор периода', onClose: function () { setOpen(false); } },
         open && h(E.DateRangePanel, { role: 'group', label: 'Календарь начислений', className: 'demo-history-period__panel',
           presets: false, months: 1, today: today, ...HISTORY_PERIOD_LIMITS, defaultValue: period,
           applyOnSelect: true, onApply: apply, onReset: function () { apply(null); } })));
   }
 
+  var COMPACT_DECEMBER_TIMES = ['2025-12-20T01:38:00Z', '2025-12-19T08:38:00Z', '2025-12-18T08:38:00Z',
+    '2025-12-17T08:38:00Z', '2025-12-16T08:38:00Z'];
   function MwHistory() {
-    var rows = ['20', '19', '18', '17', '16'].map(function (d) {
-      return h(E.ListItem, { key: d, size: 'm', divider: true, label: 'PPLNS начисление', description: d + ' дек 2025, 11:38',
-        trailing: h(E.Amount, { size: 'm', align: 'end', value: '0.00004480', ticker: 'ETC', fiat: '≈ $62.89' }) });
+    var rows = COMPACT_DECEMBER_TIMES.map(function (timestamp) {
+      return { timestamp: timestamp, element: h(E.ListItem, { key: timestamp, size: 'm', divider: true, label: 'PPLNS начисление',
+        description: historyTime(timestamp), trailing: h(E.Amount, { size: 'm', align: 'end', value: '0.00004480', ticker: 'ETC', fiat: '≈ $62.89' }) }) };
     });
     return h(MwShell, { tab: 'История', bar: h(E.ActionBar, { badge: true, actions: [{ label: 'Фильтры', iconLeft: 'tuning' }, { label: 'Выгрузить', iconLeft: 'file-excel' }] }) },
       h(E.Segmented, { size: 'm', block: true, label: 'Вид истории', items: [{ value: 'acc', label: 'Начисления' }, { value: 'pay', label: 'Выплаты' }] }),
@@ -725,7 +760,7 @@
           h(E.CoinStack, { coins: ['ltc', 'eth', 'x'], size: 's', count: 2, more: '6' }),
           h(E.Icon, { name: 'chevron-right', className: 'demo-muted' })),
         h(E.Suggest, { layout: 'strip', tone: 'warning', title: 'Выплачиваем ежедневно с 14:00 до 18:00', primaryAction: false, close: false })),
-      div('demo-mw-list', rows));
+      h(CompactHistoryList, { rows: rows, label: 'Начисления', className: 'demo-mw-list' }));
   }
 
   // ───────── Калькулятор доходности (patterns 3.10a) ─────────
@@ -1152,11 +1187,7 @@
   }
 
   function MwPayouts() {
-    var rows = [['Кошелёк EMCD', '20', true], ['Кошелёк EMCD', '19', true], ['На Coinhold', '18', false], ['Внешний кошелёк', '17', true], ['Кошелёк EMCD', '16', true]].map(function (r) {
-      return h(E.ListItem, { key: r[1], size: 'm', divider: true, label: r[0], description: r[1] + ' дек 2025, 11:38',
-        // сумма без фиата; ссылка в Explorer — кроме Coinhold (3.6a)
-        trailing: div('demo-two demo-two--end demo-payout', h(E.Amount, { size: 'm', align: 'end', value: '0.00004480', ticker: 'ETC' }), r[2] && explorer('xs')) });
-    });
+    var rows = compactPayoutRows(COMPACT_DECEMBER_TIMES);
     return h(MwShell, { tab: 'История', bar: h(E.ActionBar, { badge: true, actions: [{ label: 'Фильтры', iconLeft: 'tuning' }, { label: 'Выгрузить', iconLeft: 'file-excel' }] }) },
       h(E.Segmented, { size: 'm', block: true, label: 'Вид истории', defaultValue: 'pay', items: [{ value: 'acc', label: 'Начисления' }, { value: 'pay', label: 'Выплаты' }] }),
       h(E.Card, { padding: 'l', border: false, className: 'demo-mw-total' },
@@ -1166,7 +1197,18 @@
           h(E.CoinStack, { coins: ['ltc', 'eth', 'x'], size: 's', count: 2, more: '6' }),
           h(E.Icon, { name: 'chevron-right', className: 'demo-muted' })),
         h(E.Suggest, { layout: 'strip', tone: 'warning', title: 'Выплачиваем ежедневно с 14:00 до 18:00', primaryAction: false, close: false })),
-      div('demo-mw-list', rows));
+      h(CompactHistoryList, { rows: rows, label: 'Выплаты', className: 'demo-mw-list' }));
+  }
+
+  function compactPayoutRows(timestamps) {
+    var destinations = ['Кошелёк EMCD', 'Кошелёк EMCD', 'На Coinhold', 'Внешний кошелёк', 'Кошелёк EMCD'];
+    return timestamps.map(function (timestamp, i) {
+      var destination = destinations[i];
+      return { timestamp: timestamp, element: h(E.ListItem, { key: timestamp, size: 'm', divider: i < timestamps.length - 1,
+        label: destination, description: historyTime(timestamp),
+        trailing: div('demo-two demo-two--end demo-payout', h(E.Amount, { size: 'm', align: 'end', value: '0.00004480', ticker: 'ETC' }),
+          destination !== 'На Coinhold' && explorer('xs')) }) };
+    });
   }
 
   // ───────── Watcher-link · мобильный (3.9a Compact) ─────────
@@ -1404,17 +1446,18 @@
       div('demo-app-history__header',
         h(E.Tabs, { size: 'm', label: 'Разделы майнинга', defaultValue: 'История', items: ['Дашборд', 'Воркеры', 'История', 'Настройки'].map(function (l) { return { value: l, label: l }; }) }),
         h(E.IconButton, { type: 'tertiary', size: 'm', label: 'Выгрузить', icon: h(E.Icon, { name: 'file-excel' }),
-          onClick: function () { location.href = 'app-export.html?from=' + (payouts ? 'payouts' : 'history') + (recent ? '&recent=1' : ''); } })),
+          onClick: function () { location.href = compactHistoryRoute('app-export.html', { from: payouts ? 'payouts' : 'history', recent: recent && '1' }); } })),
       h(E.Segmented, { size: 'l', block: true, label: 'Вид истории', value: view, onChange: function (next) {
-        if (next !== view) location.href = (next === 'pay' ? 'app-payouts.html' : 'app-history.html') + (recent ? '?recent=1' : '');
+        if (next !== view) location.href = compactHistoryRoute(next === 'pay' ? 'app-payouts.html' : 'app-history.html', { recent: recent && '1' });
       }, items: [{ value: 'acc', label: 'Начисления' }, { value: 'pay', label: 'Выплаты' }] }),
       children,
-      h('section', { className: 'demo-app-list', 'aria-label': 'Операции' }, recent ? rows.slice(0, 2) : rows));
+      h(CompactHistoryList, { rows: recent ? rows.slice(0, 2) : rows, className: 'demo-app-list' }));
   }
 
   function AppHistory() {
-    var tx = ['16 фев 2026, 11:38', '12 фев 2026, 10:35', '29 янв 2026, 15:36', '24 янв 2026, 12:38'].map(function (d) {
-      return h(E.Transaction, { key: d, showLeading: false, type: 'reward', status: 'completed', label: 'PPLNS начисление', description: d, value: '0.00004480', ticker: 'LTC', fiat: '≈ $62.89' });
+    var tx = ['2026-02-16T01:38:00Z', '2026-02-12T07:35:00Z', '2026-01-29T12:36:00Z', '2026-01-24T09:38:00Z'].map(function (timestamp) {
+      return { timestamp: timestamp, element: h(E.Transaction, { key: timestamp, showLeading: false, type: 'reward', status: 'completed',
+        label: 'PPLNS начисление', description: historyTime(timestamp), value: '0.00004480', ticker: 'LTC', fiat: '≈ $62.89' }) };
     });
     return h(AppHistoryFrame, { rows: tx },
       h(E.Card, { level: 2, padding: 'm', border: true, className: 'demo-mw-total' },
@@ -1426,10 +1469,7 @@
   }
 
   function AppPayouts() {
-    var rows = [['Кошелёк EMCD', '20', true], ['Кошелёк EMCD', '19', true], ['На Coinhold', '18', false], ['Внешний кошелёк', '17', true]].map(function (r, i, all) {
-      return h(E.ListItem, { key: r[1], size: 'm', divider: i < all.length - 1, label: r[0], description: r[1] + ' дек 2025, 11:38',
-        trailing: div('demo-two demo-two--end demo-payout', h(E.Amount, { size: 'm', align: 'end', value: '0.00004480', ticker: 'ETC' }), r[2] && explorer('xs')) });
-    });
+    var rows = compactPayoutRows(COMPACT_DECEMBER_TIMES.slice(0, 4));
     return h(AppHistoryFrame, { rows: rows, payouts: true },
       h(E.Card, { level: 2, padding: 'm', border: true, className: 'demo-mw-total' },
         div('demo-mw-total__row',
@@ -1513,7 +1553,7 @@
     var sel = function (label, value, leading) { return h(E.Select, { size: 'l', labelPosition: 'on-border', label: label, defaultValue: 'v', leading: leading, options: [{ value: 'v', label: value }] }); };
     var search = new URLSearchParams(location.search);
     var from = search.get('from');
-    function back() { location.href = (from === 'payouts' ? 'app-payouts.html' : 'app-history.html') + (search.get('recent') === '1' ? '?recent=1' : ''); }
+    function back() { location.href = compactHistoryRoute(from === 'payouts' ? 'app-payouts.html' : 'app-history.html', { recent: search.get('recent') === '1' && '1' }); }
     if (from === 'history' || from === 'payouts') return h(AppInner, { title: 'Выгрузить историю', onBack: back },
       h('p', { className: 'demo-caption' }, 'Демо формы выгрузки истории.'),
       sel('Аккаунт', 'Все аккаунты'), sel('Монета', 'Все монеты'),

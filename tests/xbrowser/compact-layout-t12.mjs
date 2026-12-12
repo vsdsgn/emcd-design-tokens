@@ -33,7 +33,7 @@ async function checkHistory(page, route) {
   assert.deepEqual(position, { fab: true, gap: 16, inside: true });
   assert.ok(await exportButton.evaluate(node => node.closest('.demo-app-history__header') !== null));
   const list = page.getByRole('region', { name: 'Операции', exact: true });
-  const rows = list.locator(':scope > *');
+  const rows = list.locator('.emcd-list-item');
   assert.equal(await rows.count(), 4);
   assert.ok(await rows.last().evaluate(node => {
     const scrollport = node.closest('.demo-app__sheet');
