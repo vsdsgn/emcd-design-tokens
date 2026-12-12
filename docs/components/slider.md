@@ -74,7 +74,7 @@
 - ←/→ — шаг, Home / End — края шкалы.
 
 ## 9. Accessibility
-- role=slider, aria-valuemin / max / now / valuetext; у Range два ползунка с именами «от» / «до»; ←/→ — шаг, Home / End — края.
+- role=slider, aria-valuemin / max / now / valuetext; у Range два ползунка с именами «от» / «до»; ←/→ — шаг, Home / End — края. Нажатие на дорожку выбирает ближайший доступный шаг. У Range меняется ближайшая граница, порядок границ сохраняется.
 
 ## 10. Tokens
 - `корень`: интервал `space/16`; мин. ширина `size/field/min`.

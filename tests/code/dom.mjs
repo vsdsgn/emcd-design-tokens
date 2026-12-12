@@ -107,6 +107,12 @@ const vueCorePath = path.join(ROOT, 'packages/vue/src/overlay.js');
   const a = block(reactSrc); const b = fs.existsSync(vueCorePath) ? block(fs.readFileSync(vueCorePath, 'utf8')) : null;
   check('Контроллер слоёв: блок @overlay-core в React = packages/vue/src/overlay.js', a && b && a === b, !a || !b ? 'блока нет' : 'тексты расходятся');
 }
+{
+  const sliderTrack = (source) => source.match(/\/\/ @slider-track:begin[\s\S]*?\/\/ @slider-track:end/)?.[0];
+  const reactTrack = sliderTrack(reactSrc);
+  const vueTrack = sliderTrack(fs.readFileSync(path.join(ROOT, 'packages/vue/src/DsSlider.vue'), 'utf8'));
+  check('Slider: обработчик нажатия React = Vue', reactTrack && reactTrack === vueTrack);
+}
 
 // ───────────── React ─────────────
 fs.writeFileSync(path.join(OUT, 'react-index.mjs'), reactSrc);
