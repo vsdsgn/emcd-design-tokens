@@ -253,7 +253,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "2fe5207de3a8",
+   "version": "a7eabd1a9f3d",
    "file": "chart-tooltip.json",
    "md": "docs/components/chart-tooltip.md"
   },

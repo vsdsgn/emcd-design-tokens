@@ -20,10 +20,8 @@
   var HASH = [14.6, 16.1, 15.2, 18.9, 17.6, 13.1, 18.3, 16.9, 17.2, 14.8, 16.2, 15.1, 11.0, 11.3, 10.1, 10.5, 7.9, 7.6, 9.4, 12.1, 7.8, 10.6, 9.3, 7.0, 10.8, 10.6, 9.1, 11.6, 8.8, 11.7, 11.3, 9.6, 12.4, 10.6, 11.1, 14.4, 13.1, 16.6, 15.7, 14.6, 13.5, 12.0, 17.6, 17.3, 17.1, 14.3, 16.8, 12.5, 12.9, 15.6, 13.7, 15.4, 15.0, 12.4, 13.9, 11.9, 11.4, 12.2, 11.9, 12.8, 13.4, 13.0, 11.6, 12.4, 11.5, 10.5, 11.2, 10.0, 10.9];
   // Реджекты — столбец примерно на каждую вторую точку: высокие ~0.45, средние ~0.25, низкие ~0.1 (как на макете, ось 0–2.0)
   var REJ = HASH.map(function (_, i) { if (i % 2) return 0; var k = (i / 2) % 3; return k === 0 ? 0.22 + ((i * 7) % 4) / 40 : k === 1 ? 0.45 + ((i * 3) % 3) / 40 : 0.08 + ((i * 5) % 3) / 40; });
-  var HOURS = HASH.map(function (_, i) { var m = Math.round(i * 24 * 60 / HASH.length); var hh = Math.floor(m / 60); return (hh < 10 ? '0' : '') + hh + ':00'; });
-  // Hover графика: шапка тултипа — дата и время точки
-  var TIMES = HASH.map(function (_, i) { var m = Math.round(i * 24 * 60 / HASH.length); var hh = Math.floor(m / 60); var mm = m % 60; return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; });
-  var DATES = HASH.map(function () { return '20.09.2025'; });
+  var CHART_MINUTES = HASH.map(function (_, i) { return Math.round(i * 24 * 60 / HASH.length); });
+  var HOURS = CHART_MINUTES.map(function (minutes) { return String(Math.floor(minutes / 60)).padStart(2, '0') + ':00'; });
   var PERIODS = [{ value: '1d', label: '1 день' }, { value: '7d', label: '7 дней' }, { value: '30d', label: '30 дней' }];
   var METRICS = [
     { label: 'Текущий хешрейт', value: '30.15', unit: 'TH/s', icon: true },
@@ -86,26 +84,46 @@
       options: [{ value: 'all', label: label }, { value: 'one', label: coins[0].toUpperCase() }] });
   }
 
+  function chartTimeData(start, minutes) {
+    var offsetFormat = new Intl.DateTimeFormat('en-US', { timeZone: historyZone, timeZoneName: 'longOffset' });
+    var labels = [], dates = [], times = [];
+    var origin = Date.parse(start);
+    minutes.forEach(function (minute) {
+      var instant = new Date(origin + minute * 60000);
+      var clock = historyClock.format(instant);
+      var offset = offsetFormat.formatToParts(instant).find(function (part) { return part.type === 'timeZoneName'; }).value;
+      if (/^GMT(?:[+-]00:00)?$/.test(offset)) offset = 'UTC';
+      labels.push(clock);
+      dates.push(historyDate.format(instant));
+      times.push(clock + ' · ' + offset);
+    });
+    return { labels: labels, dates: dates, times: times };
+  }
+  function chartZoneCaption() {
+    return h('p', { className: 'demo-caption demo-chart__time-zone' }, 'Часовой пояс · ', h('bdi', null, historyZone));
+  }
+  var miningChartTime;
   function chartCard(compact) {
+    miningChartTime ||= chartTimeData('2025-09-19T21:00:00Z', CHART_MINUTES);
     return h(E.ChartCard, {
       label: 'Хешрейт', className: compact ? 'demo-chart demo-chart--mw' : 'demo-chart',
       // периоды — меню (живые); показатели и легенда — Skeleton; график — Chart plot State=Skeleton (Line + Bars как Line)
       metrics: LOADING ? METRICS.map(function (m) { return { label: m.label, skeleton: true }; }) : METRICS,
-      periods: PERIODS, periodSize: 'm', legend: LEGEND.map(function (l) { return LOADING ? { label: l.label, series: l.series, skeleton: true } : l; }), showBottom: false },
-    h(E.ChartPlot, { type: 'line-bars', state: LOADING ? 'skeleton' : 'default', labels: HOURS, dates: DATES, times: TIMES, xTicks: compact ? 3 : 6,
+      periods: PERIODS, periodSize: 'm', legend: LEGEND.map(function (l) { return LOADING ? { label: l.label, series: l.series, skeleton: true } : l; }), bottom: chartZoneCaption() },
+    h(E.ChartPlot, { type: 'line-bars', state: LOADING ? 'skeleton' : 'default', ...miningChartTime, xTicks: compact ? 3 : 6,
       series: [{ name: 'Хешрейт', data: HASH, unit: 'TH/s', format: function (v) { return v.toFixed(2) + ' TH/s'; } }, { name: 'Реджекты', data: REJ, format: function (v) { return v.toFixed(2) + ' %'; } }],
       yLeft: { ticks: [0, 5, 10, 15, 20] }, yRight: { ticks: [0, 0.5, 1, 1.5, 2] }, format: fmt, height: compact ? 160 : 200, label: 'Хешрейт и реджекты за 1 день' }));
   }
 
   function MwChartValues() {
-    var labels = ['09:00', '10:00', '11:00', '12:00', '13:00'];
+    var chartTime = chartTimeData('2025-09-20T06:00:00Z', [0, 60, 120, 180, 240]);
     var values = [3, -2, null, 0, 2];
     return h(MwShell, { tab: 'Дашборд' },
       h(E.PageHeader, { title: 'Дашборд', size: 'compact' }),
-      h(E.ChartCard, { label: 'Отклонение хешрейта', className: 'demo-chart demo-chart--mw', showBottom: false,
+      h(E.ChartCard, { label: 'Отклонение хешрейта', className: 'demo-chart demo-chart--mw', bottom: chartZoneCaption(),
         metrics: [{ label: 'Последнее отклонение', value: '+2', unit: 'TH/s' }],
         legend: [{ label: 'Отклонение от плана', series: 1 }] },
-        h(E.ChartPlot, { type: 'line', labels: labels, times: labels, xTicks: 5, height: 160,
+        h(E.ChartPlot, { type: 'line', ...chartTime, xTicks: 5, height: 160,
           yLeft: { ticks: [-4, -2, 0, 2, 4] },
           label: 'Отклонение хешрейта по часам',
           series: [{ name: 'Отклонение', data: values, unit: 'TH/s' }] })));

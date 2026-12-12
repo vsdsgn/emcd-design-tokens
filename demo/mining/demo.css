@@ -64,6 +64,8 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-fact__val { color: var(--text-primary); font: 400 var(--type-body-md-size)/var(--type-body-md-line-height) var(--font-sans); font-variant-numeric: tabular-nums; }
 .demo-chart-row { display: flex; gap: var(--space-24); align-items: stretch; }
 .demo-chart { flex: 1; min-width: 0; }
+.demo-chart__time-zone { margin: 0; overflow-wrap: anywhere; }
+.demo-chart .emcd-chart-tooltip__date, .demo-chart .emcd-chart-tooltip__time { direction: ltr; unicode-bidi: isolate; }
 .demo-chart-row__summary { width: 160px; flex: none; }
 
 /* воркеры */

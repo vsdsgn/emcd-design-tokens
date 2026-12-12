@@ -29,11 +29,11 @@ async function check(page) {
   const live = plot.getByRole('status');
   await plot.press('Home');
   await plot.press('ArrowRight');
-  assert.match(await live.textContent(), /10:00.*[-−]2\b/u);
+  assert.match(await live.textContent(), /10:00 · GMT\+03:00.*[-−]2\b/u);
   await plot.press('ArrowRight');
-  assert.match(await live.textContent(), /11:00.*нет данных/iu);
+  assert.match(await live.textContent(), /11:00 · GMT\+03:00.*нет данных/iu);
   await plot.press('ArrowRight');
-  assert.match(await live.textContent(), /12:00.*\b0\b/u);
+  assert.match(await live.textContent(), /12:00 · GMT\+03:00.*\b0\b/u);
   await plot.press('Escape');
   assert.equal(await live.textContent(), '');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
