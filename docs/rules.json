@@ -888,7 +888,7 @@
     "date": null,
     "ref": "docs/components/tooltip.md §8"
    },
-   "check": "вручную",
+   "check": "tests/xbrowser/tooltip-edges.mjs",
    "exceptions": []
   },
   {

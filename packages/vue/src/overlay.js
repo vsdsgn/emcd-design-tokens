@@ -297,6 +297,57 @@ function revealSelectOption(trigger) {
   else if (rect.bottom > bounds.bottom) list.scrollTop += rect.bottom - bounds.bottom;
 }
 
+function followTooltipPointer(anchor, bubble, event, leave) {
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!anchor.getClientRects().length || !bubble.getClientRects().length || view.getComputedStyle(bubble).visibility !== 'visible') return null;
+  const cross = ([ax, ay], [bx, by], [cx, cy]) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+  const edge = (points) => {
+    const chain = [];
+    for (const point of points) {
+      while (chain.length >= 2 && cross(chain.at(-2), chain.at(-1), point) <= 0) chain.pop();
+      chain.push(point);
+    }
+    return chain.slice(0, -1);
+  };
+  const inside = ({ clientX, clientY }) => {
+    // The hull joins both rectangles, including laterally shifted bubbles.
+    const points = [anchor, bubble].flatMap(node => {
+      const { left, top, right, bottom } = node.getBoundingClientRect();
+      return [[left - 1, top - 1], [right + 1, top - 1], [right + 1, bottom + 1], [left - 1, bottom + 1]];
+    }).sort(([ax, ay], [bx, by]) => ax - bx || ay - by);
+    const hull = [...edge(points), ...edge(points.reverse())];
+    return hull.every((point, i) => cross(point, hull[(i + 1) % hull.length], [clientX, clientY]) >= 0);
+  };
+  if (!inside(event)) return null;
+  const move = (e) => { if (!inside(e)) end(); };
+  const stop = () => {
+    doc.removeEventListener('pointermove', move, true);
+    doc.documentElement.removeEventListener('mouseleave', end);
+    view.removeEventListener('blur', end);
+  };
+  const end = () => { stop(); leave(); };
+  doc.addEventListener('pointermove', move, true);
+  doc.documentElement.addEventListener('mouseleave', end);
+  view.addEventListener('blur', end);
+  return stop;
+}
+
+function trackHoveredTooltipEscape(anchor, bubble, dismiss) {
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  const key = (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.target?.closest?.('.emcd-tooltip-anchor')) return;
+    const layer = overlayTop();
+    if (layer && !layer.el.contains(anchor)) return;
+    if (view.getComputedStyle(bubble).visibility !== 'visible') return;
+    event.preventDefault();
+    dismiss();
+  };
+  doc.addEventListener('keydown', key, true);
+  return () => doc.removeEventListener('keydown', key, true);
+}
+
 function trackTooltip(anchor, bubble, placement, arrow) {
   const tip = bubble.querySelector('.emcd-tooltip__arrow');
   const doc = anchor.ownerDocument;
@@ -396,4 +447,4 @@ function trackTooltip(anchor, bubble, placement, arrow) {
 }
 // @overlay-core:end
 
-export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover, trackAnchoredMenu, revealSelectOption, trackTooltip };
+export { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit, overlayState, trackDatePopover, trackAnchoredMenu, revealSelectOption, trackTooltip, followTooltipPointer, trackHoveredTooltipEscape };

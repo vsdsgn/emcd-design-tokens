@@ -75,15 +75,40 @@ async function check(page, { framework, dir, placement, arrow, style, side, text
   await page.keyboard.press('Escape');
   await bubble.waitFor({ state: 'hidden' });
   assert.ok(await trigger.evaluate(node => document.activeElement === node));
+  await page.keyboard.press('Tab');
+  await trigger.hover();
+  await bubble.waitFor();
+  const a = await trigger.boundingBox();
+  const b = await bubble.boundingBox();
+  const from = [a.x + a.width / 2, a.y + a.height / 2];
+  const to = [b.x + b.width / 2, b.y + b.height / 2];
+  const axis = side === 'top' || side === 'bottom' ? 1 : 0;
+  const gap = { top: (a.y + b.y + b.height) / 2, bottom: (a.y + a.height + b.y) / 2,
+    left: (a.x + b.x + b.width) / 2, right: (a.x + a.width + b.x) / 2 }[side];
+  const ratio = (gap - from[axis]) / (to[axis] - from[axis]);
+  const point = from.map((value, i) => value + (to[i] - value) * ratio);
+  await page.mouse.move(...point, { steps: 5 });
+  await page.waitForTimeout(200);
+  assert.equal(await bubble.isVisible(), true, 'tooltip stays visible across a pause in the gap');
+  await page.mouse.move(...to, { steps: 5 });
+  assert.ok(await bubble.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    return node.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+  }), 'tooltip itself receives the pointer');
+  await page.keyboard.press('Escape');
+  await bubble.waitFor({ state: 'hidden' });
+  await page.mouse.move(1, 1);
+  await trigger.hover();
+  await bubble.waitFor();
   if (placement === 'top' && arrow === 'center') {
-    await page.keyboard.press('Tab');
-    await trigger.hover();
-    await bubble.waitFor();
-    const hovered = await bubble.boundingBox();
-    assert.ok(hovered && hovered.y >= 7 && hovered.x >= 7);
-    await page.mouse.move(260, 180);
+    await trigger.focus();
+    await page.mouse.move(...to, { steps: 5 });
+    await page.keyboard.press('Escape');
     await bubble.waitFor({ state: 'hidden' });
+    assert.ok(await trigger.evaluate(node => document.activeElement === node));
   }
+  await page.mouse.move(1, 1);
+  await bubble.waitFor({ state: 'hidden' });
 }
 
 let browser;

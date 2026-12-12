@@ -89,5 +89,6 @@
   "TableSummaryBar",
   "TextBlock",
   "TextDetails",
+  "TooltipHover",
   "TooltipTour"
 ]

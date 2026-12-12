@@ -761,6 +761,57 @@ function revealSelectOption(trigger) {
   else if (rect.bottom > bounds.bottom) list.scrollTop += rect.bottom - bounds.bottom;
 }
 
+function followTooltipPointer(anchor, bubble, event, leave) {
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!anchor.getClientRects().length || !bubble.getClientRects().length || view.getComputedStyle(bubble).visibility !== 'visible') return null;
+  const cross = ([ax, ay], [bx, by], [cx, cy]) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+  const edge = (points) => {
+    const chain = [];
+    for (const point of points) {
+      while (chain.length >= 2 && cross(chain.at(-2), chain.at(-1), point) <= 0) chain.pop();
+      chain.push(point);
+    }
+    return chain.slice(0, -1);
+  };
+  const inside = ({ clientX, clientY }) => {
+    // The hull joins both rectangles, including laterally shifted bubbles.
+    const points = [anchor, bubble].flatMap(node => {
+      const { left, top, right, bottom } = node.getBoundingClientRect();
+      return [[left - 1, top - 1], [right + 1, top - 1], [right + 1, bottom + 1], [left - 1, bottom + 1]];
+    }).sort(([ax, ay], [bx, by]) => ax - bx || ay - by);
+    const hull = [...edge(points), ...edge(points.reverse())];
+    return hull.every((point, i) => cross(point, hull[(i + 1) % hull.length], [clientX, clientY]) >= 0);
+  };
+  if (!inside(event)) return null;
+  const move = (e) => { if (!inside(e)) end(); };
+  const stop = () => {
+    doc.removeEventListener('pointermove', move, true);
+    doc.documentElement.removeEventListener('mouseleave', end);
+    view.removeEventListener('blur', end);
+  };
+  const end = () => { stop(); leave(); };
+  doc.addEventListener('pointermove', move, true);
+  doc.documentElement.addEventListener('mouseleave', end);
+  view.addEventListener('blur', end);
+  return stop;
+}
+
+function trackHoveredTooltipEscape(anchor, bubble, dismiss) {
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  const key = (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.target?.closest?.('.emcd-tooltip-anchor')) return;
+    const layer = overlayTop();
+    if (layer && !layer.el.contains(anchor)) return;
+    if (view.getComputedStyle(bubble).visibility !== 'visible') return;
+    event.preventDefault();
+    dismiss();
+  };
+  doc.addEventListener('keydown', key, true);
+  return () => doc.removeEventListener('keydown', key, true);
+}
+
 function trackTooltip(anchor, bubble, placement, arrow) {
   const tip = bubble.querySelector('.emcd-tooltip__arrow');
   const doc = anchor.ownerDocument;
@@ -1290,33 +1341,56 @@ export function Tooltip({ placement = 'top', tone = 'neutral', arrow = 'center',
   const [hidden, setHidden] = React.useState(false);
   const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
+  const [travel, setTravel] = React.useState(false);
+  const travelCleanup = React.useRef(null);
   const anchorRef = React.useRef(null);
   const bubbleRef = React.useRef(null);
   // 08.12 (E-502): задержка показа по наведению — одно число, в контракте Tooltip: 500 мс; с соседнего триггера в пределах 300 мс — сразу (data-warm); фокус — сразу.
   // Задержка действует под классом emcd-fit (NM-26); без него показ мгновенный, как раньше.
   const [warm, setWarm] = React.useState(false);
   const visible = children != null && open !== false && !hidden && (open || hovered || focused);
+  const stopTravel = () => { travelCleanup.current?.(); travelCleanup.current = null; setTravel(false); };
+  const endHover = () => { stopTravel(); tooltipLeft = Date.now(); setHovered(false); };
+  const dismiss = () => { stopTravel(); setHidden(true); };
   useIsoLayoutEffect(() => {
     if (!visible || !anchorRef.current || !bubbleRef.current) return undefined;
     return trackTooltip(anchorRef.current, bubbleRef.current, placement, arrow);
   }, [visible, placement, arrow, tone, className]);
+  useIsoLayoutEffect(() => {
+    if (!visible || !hovered || !anchorRef.current || !bubbleRef.current) return undefined;
+    return trackHoveredTooltipEscape(anchorRef.current, bubbleRef.current, dismiss);
+  }, [visible, hovered]);
+  useIsoLayoutEffect(() => { if (open === false) { stopTravel(); setHovered(false); } }, [open]);
+  React.useEffect(() => () => travelCleanup.current?.(), []);
   const bubble = h('span', { ref: bubbleRef, role: 'tooltip', id, className: cx('emcd-tooltip', 'emcd-tooltip--' + placement, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && 'emcd-tooltip--arrow-' + arrow, className), ...rest }, h('span', { className: 'emcd-tooltip__text' }, text), TIP_ARROW);
   if (children == null) return bubble;
   // 08.12 (E-492): прежний aria-describedby триггера сохраняется, id подсказки добавляется; open=false — подсказки в DOM нет, ссылки на неё тоже
   const own = React.isValidElement(children) ? children.props['aria-describedby'] : undefined;
   const trigger = React.isValidElement(children) ? React.cloneElement(children, { 'aria-describedby': open === false ? own : [own, id].filter(Boolean).join(' ') }) : children;
   return h('span', { ref: anchorRef, className: 'emcd-tooltip-anchor', 'data-open': open ? '' : undefined, 'data-hidden': hidden ? '' : undefined, 'data-warm': warm ? '' : undefined,
-    onMouseEnter: () => { setHovered(true); setWarm(Date.now() - tooltipLeft < TOOLTIP_WARM); },
+    'data-hovering': hovered ? '' : undefined, 'data-hover-path': travel ? '' : undefined,
+    onMouseEnter: () => {
+      if (!hovered) setHidden(false);
+      setWarm(!!travelCleanup.current || Date.now() - tooltipLeft < TOOLTIP_WARM);
+      stopTravel();
+      setHovered(true);
+    },
     onKeyDown: (e) => {
       if (e.key === 'Escape' && !e.defaultPrevented && visible && bubbleRef.current &&
           getComputedStyle(bubbleRef.current).visibility === 'visible') {
         e.preventDefault();
-        setHidden(true);
+        dismiss();
       }
     },
-    onMouseLeave: () => { tooltipLeft = Date.now(); setHovered(false); setHidden(false); },
-    onFocus: () => setFocused(true),
-    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) { setFocused(false); setHidden(false); } },
+    onMouseLeave: (e) => {
+      if (visible && bubbleRef.current) {
+        travelCleanup.current = followTooltipPointer(e.currentTarget, bubbleRef.current, e, endHover);
+        if (travelCleanup.current) { setTravel(true); return; }
+      }
+      endHover();
+    },
+    onFocus: () => { if (!focused) setHidden(false); setFocused(true); },
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); },
   }, trigger, open === false ? null : bubble);
 }
 

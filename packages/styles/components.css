@@ -2964,6 +2964,19 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
 .emcd-text-details__expanded { display: block; white-space: normal; overflow-wrap: anywhere; }
 .emcd-text-details__expanded[hidden] { display: none; }
 
+/* The pointer can linger between the trigger and the visible bubble. */
+.emcd-tooltip-anchor[data-hovering]:not([data-hidden]) > .emcd-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+:where(.emcd-fit) .emcd-tooltip-anchor[data-hovering]:not(:focus-within):not([data-open]):not([data-warm]):not([data-hover-path]) > .emcd-tooltip {
+  transition-delay: var(--emcd-tooltip-delay, 500ms);
+}
+.emcd-tooltip-anchor:is(:hover, :focus-within, [data-open], [data-hovering]):not([data-hidden]) > .emcd-tooltip {
+  pointer-events: auto;
+}
+
 /* Tooltip tour — 🟡 beta (Figma «🟡 Tooltip tour»: Placement Top · Bottom × Tone Neutral · Accent). Состав legacy base tooltip tour (01.12):
    ширина 320 (size/tooltip/max), поля surface/padding/md 12, зазор space/8, radius/container 16, surface/raised + обводка border/default, тени shadow/key + shadow/ambient.
    Шапка — заголовок Heading/SM (до 2 строк) + Icon button S (крестик, Show close); текст Label/MD text/secondary (до 3 строк); картинка 120, radius/inner, заглушка surface/level-2 (Show media);

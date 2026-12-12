@@ -1,0 +1,12 @@
+/* The pointer can linger between the trigger and the visible bubble. */
+.emcd-tooltip-anchor[data-hovering]:not([data-hidden]) > .emcd-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+:where(.emcd-fit) .emcd-tooltip-anchor[data-hovering]:not(:focus-within):not([data-open]):not([data-warm]):not([data-hover-path]) > .emcd-tooltip {
+  transition-delay: var(--emcd-tooltip-delay, 500ms);
+}
+.emcd-tooltip-anchor:is(:hover, :focus-within, [data-open], [data-hovering]):not([data-hidden]) > .emcd-tooltip {
+  pointer-events: auto;
+}
