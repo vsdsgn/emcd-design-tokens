@@ -766,6 +766,8 @@ export interface SelectProps extends Controlled<string | number> {
   placeholder?: ReactNode;
   /** 5+ вариантов; 2–4 — Segmented или Radio. */
   options?: SelectOption[];
+  /** Переносит выбранное значение и подписи вариантов списка. */
+  wrapText?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -943,6 +945,8 @@ export interface SelectCompactProps {
   label?: string;
   /** Список (Menu listbox); без options — только кнопка: свой Menu / Sheet через onOpenChange. */
   options?: SelectCompactOption[];
+  /** Переносит выбранное значение и подписи встроенного списка. */
+  wrapText?: boolean;
   value?: string | number;
   defaultValue?: string | number;
   onChange?: (value: string | number) => void;

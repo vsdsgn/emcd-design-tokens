@@ -1722,7 +1722,7 @@ export const Menu = React.forwardRef(function Menu({ size = 'm', search = false,
 
 /** Select — поле выбора одного значения (5+ вариантов). options: [{ value, label, description, leading, disabled }]. Без value — неуправляемый. На Compact — Sheet (в продукте). */
 export function Select({ size = 'm', labelPosition = 'above', label, hint, error, state = 'default', placeholder = 'Выберите …', options = [], value, defaultValue, onChange, open, defaultOpen = false, onOpenChange,
-  leading, menuSize = 'm', className, ...rest }) {
+  leading, menuSize = 'm', wrapText = false, className, ...rest }) {
   const id = useId();
   const [cur, setCur] = useControllable(value, defaultValue, onChange);
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
@@ -1760,7 +1760,7 @@ export function Select({ size = 'm', labelPosition = 'above', label, hint, error
   };
   return h('div', { ref: root, className: cx('emcd-field', size !== 'm' && 'emcd-field--' + size, labelPosition === 'on-border' && label && 'emcd-field--on-border', isError && 'emcd-field--error', state === 'disabled' && 'emcd-field--disabled', state === 'skeleton' && 'emcd-field--skeleton', className), 'aria-hidden': state === 'skeleton' || undefined },
     label && h('span', { className: 'emcd-field__label', id: id + '-l' }, label),
-    h('div', { className: cx('emcd-select', isOpen && 'emcd-select--open') },
+    h('div', { className: cx('emcd-select', isOpen && 'emcd-select--open', wrapText && 'emcd-select--wrap-text') },
       h('button', { ref: btn, type: 'button', role: 'combobox', className: 'emcd-input emcd-select__trigger', disabled: blocked, 'aria-haspopup': 'listbox', 'aria-expanded': !!isOpen, 'aria-controls': id + '-lb',
         'aria-labelledby': label ? id + '-l ' + id + '-v' : undefined, 'aria-invalid': isError || undefined, 'aria-describedby': msg ? id + '-h' : undefined, 'aria-busy': state === 'loading' || undefined,
         'aria-activedescendant': isOpen && active >= 0 ? id + '-o' + active : undefined, onClick: () => (isOpen ? setOpen(false) : openMenu()), onKeyDown: onKey, ...rest },
@@ -2018,7 +2018,7 @@ export const Search = React.forwardRef(function Search({ size = 'm', text, place
  *  options: [{ value, label, coin, leading, disabled }] — список (Menu listbox); без options — только кнопка (свой Menu / Sheet через onOpenChange).
  *  text — подпись (по умолчанию — выбранная опция); leading — Coin / Coin stack (по умолчанию — монета опции); label — что выбирается (доступное имя «Монета: KAS»). */
 export function SelectCompact({ text, label = 'Значение', options, value, defaultValue, onChange, open, defaultOpen = false, onOpenChange, leading, showLeading = true,
-  disabled = false, menuSize = 'm', className, ...rest }) {
+  disabled = false, menuSize = 'm', wrapText = false, className, ...rest }) {
   const id = useId();
   const [cur, setCur] = useControllable(value, defaultValue ?? (options && options[0] ? options[0].value : undefined), onChange);
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
@@ -2034,6 +2034,7 @@ export function SelectCompact({ text, label = 'Значение', options, value
     document.addEventListener('mousedown', out);
     return () => document.removeEventListener('mousedown', out);
   }, [isOpen, setOpen]);
+  useIsoLayoutEffect(() => { if (isOpen && wrapText) revealSelectOption(btn.current); }, [isOpen, active, wrapText]);
   const shownText = text ?? (sel ? sel.label : '');
   const lead = showLeading ? (leading ?? (sel && (sel.leading ?? (sel.coin ? h(Coin, { coin: sel.coin, size: 'm' }) : null)))) : null;
   const openMenu = () => { setOpen(true); const i = list.indexOf(sel); setActive(i >= 0 ? i : enabled[0] ?? -1); };
@@ -2046,13 +2047,13 @@ export function SelectCompact({ text, label = 'Значение', options, value
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const k = enabled.indexOf(active); const n = enabled.length; setActive(enabled[(k + (e.key === 'ArrowDown' ? 1 : -1) + n) % n]); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (list[active]) choose(list[active]); }
   };
-  return h('div', { ref: root, className: cx('emcd-select-compact', isOpen && 'emcd-select-compact--open', className) },
+  return h('div', { ref: root, className: cx('emcd-select-compact', isOpen && 'emcd-select-compact--open', wrapText && 'emcd-select-compact--wrap-text', className) },
     h('button', { ref: btn, type: 'button', className: 'emcd-select-compact__trigger', disabled, 'aria-haspopup': 'listbox', 'aria-expanded': !!isOpen,
       'aria-controls': options ? id + '-lb' : undefined, 'aria-label': typeof shownText === 'string' ? `${label}: ${shownText}` : label,
       'aria-activedescendant': isOpen && active >= 0 ? id + '-o' + active : undefined, onClick: () => (isOpen ? setOpen(false) : openMenu()), onKeyDown: onKey, ...rest },
     h('span', { className: 'emcd-select-compact__value' }, lead && h('span', { className: 'emcd-select-compact__leading' }, lead), h('span', { className: 'emcd-select-compact__text' }, shownText)),
     h(Icon, { name: 'chevron-down', size: 'sm', className: 'emcd-select-compact__chevron' })),
-    isOpen && options && !disabled && h(Menu, { size: menuSize, role: 'listbox', id: id + '-lb', label, className: 'emcd-select-compact__menu' },
+    isOpen && options && !disabled && h(Menu, { size: menuSize, role: 'listbox', id: id + '-lb', label, anchorRef: wrapText ? btn : undefined, className: 'emcd-select-compact__menu' },
       list.map((o, i) => h(MenuItem, { key: o.value ?? i, id: id + '-o' + i, label: o.label, description: o.description, disabled: o.disabled, selected: o.value === cur,
         leading: o.leading ?? (o.coin ? h(Coin, { coin: o.coin, size: 'm' }) : undefined),
         'data-active': i === active ? '' : undefined, onMouseDown: (e) => e.preventDefault(), onMouseEnter: () => setActive(i), onClick: () => choose(o) }))));

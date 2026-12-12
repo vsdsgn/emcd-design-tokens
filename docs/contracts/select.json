@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "select",
  "name": "Select",
- "version": "e42ae54d2374",
+ "version": "6a5977233e3c",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -143,6 +143,7 @@
  "slots": [],
  "content": [
   "Длинный текст: значение, плейсхолдер и лейбл — одна строка, усечение многоточием; helper / ошибка — до 2 строк, дальше «…» (03.12).",
+  "Включите `wrapText`, когда нужно различать длинные названия. Выбранное значение и текст вариантов остаются видимыми с переносом. Доступное имя сохраняет подпись поля и выбранное значение (`R-TXT-04`).",
   "Языки (de, ar, hi, th, ja, kk): те же пределы — лейбл и значение одна строка «…» (de усекается), helper до 2 строк.",
   "Текст 200 %: те же пределы — лейбл и значение одна строка «…», ошибка до 2 строк; высота поля не меняется; в Loading плейсхолдер усекается «…» из-за спиннера.",
   "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Шеврон вниз / вверх от направления не зависит."
@@ -256,14 +257,9 @@
   "flutter": "DsSelect",
   "service": false,
   "props": [
-   "`size`: m | l",
-   "`labelPosition`: above | on-border",
-   "`error`: boolean",
-   "`disabled`: boolean",
-   "`loading`: boolean",
-   "`skeleton`: boolean"
+   "`wrapText`: boolean = false. Переносит выбранное значение, плейсхолдер и текст вариантов списка."
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -314,6 +310,7 @@
     "state",
     "placeholder",
     "options",
+    "wrapText",
     "open",
     "defaultOpen",
     "onOpenChange",
@@ -334,6 +331,7 @@
     "state",
     "placeholder",
     "options",
+    "wrapText",
     "menuSize"
    ]
   },

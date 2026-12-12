@@ -36,3 +36,14 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
   display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
 }
 .emcd-sheet--wrap-text > .emcd-sheet__header { touch-action: pan-y; cursor: auto; }
+
+.emcd-select--wrap-text > .emcd-select__trigger { padding-block: var(--space-4, 4px); }
+.emcd-select-compact--wrap-text > .emcd-select-compact__trigger {
+  height: auto; min-height: var(--size-row-compact, 36px); padding-block: var(--space-4, 4px); text-align: start;
+}
+.emcd-select-compact--wrap-text .emcd-select-compact__chevron { flex: none; }
+.emcd-select--wrap-text > .emcd-select__trigger > .emcd-select__value,
+.emcd-select-compact--wrap-text > .emcd-select-compact__trigger > .emcd-select-compact__value > .emcd-select-compact__text,
+:is(.emcd-select--wrap-text > .emcd-select__menu, .emcd-select-compact--wrap-text > .emcd-select-compact__menu) > .emcd-menu__items > .emcd-menu-item > .emcd-menu-item__content > :is(.emcd-menu-item__label, .emcd-menu-item__desc) {
+  display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
+}

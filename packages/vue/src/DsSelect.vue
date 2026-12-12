@@ -13,6 +13,7 @@ const props = defineProps({
   state: { type: String, default: 'default' },
   placeholder: { type: String, default: 'Выберите …' },
   options: { type: Array, default: () => [] },
+  wrapText: Boolean,
   menuSize: { type: String, default: 'm' },
 });
 const model = defineModel({ type: [String, Number], default: undefined });
@@ -49,7 +50,7 @@ const onKey = (e) => {
 <template>
   <div ref="root" :class="['emcd-field', size !== 'm' && `emcd-field--${size}`, labelPosition === 'on-border' && label && 'emcd-field--on-border', isError && 'emcd-field--error', state === 'disabled' && 'emcd-field--disabled', state === 'skeleton' && 'emcd-field--skeleton']" :aria-hidden="state === 'skeleton' || undefined">
     <span v-if="label" :id="`${id}-l`" class="emcd-field__label">{{ label }}</span>
-    <div :class="['emcd-select', open && 'emcd-select--open']">
+    <div :class="['emcd-select', open && 'emcd-select--open', wrapText && 'emcd-select--wrap-text']">
       <button ref="trigger" type="button" role="combobox" class="emcd-input emcd-select__trigger" :disabled="blocked" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${id}-lb`"
         :aria-labelledby="label ? `${id}-l ${id}-v` : undefined" :aria-invalid="isError || undefined" :aria-describedby="msg ? `${id}-h` : undefined" :aria-busy="state === 'loading' || undefined"
         :aria-activedescendant="open && active >= 0 ? `${id}-o${active}` : undefined" @click="open ? (open = false) : openMenu()" @keydown="onKey">

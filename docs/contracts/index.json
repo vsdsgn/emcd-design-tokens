@@ -880,7 +880,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "e42ae54d2374",
+   "version": "6a5977233e3c",
    "file": "select.json",
    "md": "docs/components/select.md"
   },
@@ -891,7 +891,7 @@
    "kind": "full",
    "status": "deprecated",
    "level": "molecule",
-   "version": "34df4dcbc2b6",
+   "version": "37b45f7ccdc2",
    "file": "select-compact.json",
    "md": "docs/components/select-compact.md"
   },
