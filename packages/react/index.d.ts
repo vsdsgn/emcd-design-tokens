@@ -1377,6 +1377,8 @@ export interface ChartCardProps {
   value?: ReactNode;
   /** Подпись Body/MD text-secondary («Всего $1 268.22 · 24H»). */
   caption?: ReactNode;
+  /** Показывает заголовок и подпись штатной шапки с переносом, включая emcd-fit. */
+  wrapText?: boolean;
   /** Мини-табы Tabs S под значением: [{ value, label, counter }]. */
   tabs?: { value: string | number; label: ReactNode; counter?: number }[];
   tab?: string | number;

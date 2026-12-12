@@ -40,28 +40,35 @@ function fixture(framework, dir, mode) {
     const pageTabs = () => h(Tabs, { label: 'Подразделы', items: [{ value: 'overview', label: 'Обзор' }, { value: 'history', label: 'История' }] });
     const pageProps = { ${classProp}: 'emcd-fit', size: mode === 'inline' ? 'compact' : 'large', title: long, subtitle: long };
     const plainPage = h(PageHeader, { ...pageProps, id: 'plain-page' });
-    const tabPage = h(PageHeader, { ...pageProps, wrapText: true, content: 'tabs-only', id: 'tab-page' });`;
+    const tabPage = h(PageHeader, { ...pageProps, wrapText: true, content: 'tabs-only', id: 'tab-page' });
+    const chartBox = card => h('div', { style: { inlineSize: '280px', marginInlineStart: 'calc((100% - 280px) / 2)' } }, card);
+    const chartProps = { ${classProp}: 'emcd-fit', title: long, caption: long, value: '14 TH/s' };
+    const chartPlot = () => h(ChartPlot, { label: 'Данные графика', type: 'line', height: 96, labels: ['08:00', '09:00'], series: [{ name: 'Хешрейт', data: [12, 14], unit: 'TH/s' }] });
+    const plainChart = chartBox(h(ChartCard, { ...chartProps, id: 'plain-chart' }));`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
     <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
     <script type="module">
-      import { ChartMetric, KeyValueRow, LegendItem, ListItem, PageHeader, SectionHeader, Table, TableCell, Tabs } from '/packages/react/src/index.js';
+      import { ChartCard, ChartMetric, ChartPlot, KeyValueRow, LegendItem, ListItem, PageHeader, SectionHeader, Table, TableCell, Tabs } from '/packages/react/src/index.js';
       const h = React.createElement;
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
       const fullSection = h(SectionHeader, { ...sectionProps, wrapText: true, trailing: sectionAction(), id: 'full-section' });
       const fullPage = h(PageHeader, { ...pageProps, wrapText: true, actions: sectionAction(), tabs: pageTabs(), id: 'full-page' });
+      const fullChart = chartBox(h(ChartCard, { ...chartProps, wrapText: true, trailing: sectionAction(), id: 'full-chart' }, chartPlot()));
       function Fixture() {
         const [selected, setSelected] = React.useState(false);
-        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection, fullPage, plainPage, tabPage);
+        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart);
       }
       ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>` : `
     <script type="importmap">{"imports":{"vue":"/tests/code/node_modules/vue/dist/vue.esm-browser.prod.js"}}</script>
     <script type="module">
       import { createApp, h, ref } from 'vue';
+      import ChartCard from '/packages/vue/src/DsChartCard.vue';
       import ChartMetric from '/packages/vue/src/DsChartMetric.vue';
+      import ChartPlot from '/packages/vue/src/DsChartPlot.vue';
       import KeyValueRow from '/packages/vue/src/DsKeyValueRow.vue';
       import LegendItem from '/packages/vue/src/DsLegendItem.vue';
       import ListItem from '/packages/vue/src/DsListItem.vue';
@@ -74,9 +81,10 @@ function fixture(framework, dir, mode) {
       const customMetric = h(ChartMetric, { textDetails: mode, label: long, id: 'custom-metric' }, { label: () => h('em', 'Своя подпись') });
       const fullSection = h(SectionHeader, { ...sectionProps, wrapText: true, id: 'full-section' }, { trailing: sectionAction });
       const fullPage = h(PageHeader, { ...pageProps, wrapText: true, id: 'full-page' }, { actions: sectionAction, tabs: pageTabs });
+      const fullChart = chartBox(h(ChartCard, { ...chartProps, wrapText: true, id: 'full-chart' }, { trailing: sectionAction, default: chartPlot }));
       const selected = ref(false);
       const toggleLegend = () => { selected.value = !selected.value; };
-      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection, fullPage, plainPage, tabPage] }).mount('main');
+      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
@@ -241,6 +249,41 @@ try {
     const tabsOnlyHeading = page.locator('#tab-page').getByRole('heading', { name: long, level: 1 });
     assert.equal((await tabsOnlyHeading.boundingBox()).width, 1);
     assert.equal((await tabsOnlyHeading.boundingBox()).height, 1);
+    const chartCard = page.getByRole('group', { name: long, exact: true }).and(page.locator('#full-chart'));
+    const cardTitle = chartCard.locator('.emcd-chart-card__title');
+    const cardCaption = chartCard.locator('.emcd-chart-card__caption');
+    for (const line of [cardTitle, cardCaption]) {
+      assert.equal(await line.textContent(), long);
+      assert.ok(await line.evaluate(node => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight + 1 &&
+        node.clientHeight > parseFloat(getComputedStyle(node).lineHeight)));
+    }
+    const chartValue = chartCard.locator('.emcd-chart-card__value');
+    assert.equal(await chartValue.textContent(), '14 TH/s');
+    assert.ok(await chartValue.evaluate(node => node.scrollWidth <= node.clientWidth));
+    const chartAction = chartCard.getByRole('button', { name: 'Настроить' });
+    const plot = chartCard.getByRole('group', { name: 'Данные графика' });
+    const captionBounds = await cardCaption.boundingBox();
+    const chartActionBounds = await chartAction.boundingBox();
+    assert.ok(captionBounds.y + captionBounds.height <= chartActionBounds.y);
+    assert.ok(chartActionBounds.y + chartActionBounds.height <= (await plot.boundingBox()).y);
+    if (touch) {
+      await chartAction.tap();
+      await plot.locator('.emcd-chart-plot__area-box').tap({ position: { x: 12, y: 12 } });
+    } else {
+      await page.keyboard.press('Tab');
+      assert.ok(await chartAction.evaluate(node => node === document.activeElement));
+      await chartAction.press('Enter');
+      await page.keyboard.press('Tab');
+      assert.ok(await plot.evaluate(node => node === document.activeElement));
+      await plot.press('Home');
+    }
+    assert.equal(await chartAction.getAttribute('data-activated'), 'true');
+    assert.match(await plot.getByRole('status').textContent(), /08:00.*12\b/u);
+    await plot.press('End');
+    assert.match(await plot.getByRole('status').textContent(), /09:00.*14\b/u);
+    await plot.press('Escape');
+    assert.equal(await plot.getByRole('status').textContent(), '');
+    assert.ok(await page.locator('#plain-chart .emcd-chart-card__title').evaluate(node => node.scrollWidth > node.clientWidth));
     assert.equal(await page.getByRole('link', { name: long, exact: true }).getAttribute('href'), '#row');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
     if (!touch) {

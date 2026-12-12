@@ -12,6 +12,7 @@ const props = defineProps({
   title: String,
   value: String,
   caption: String,
+  wrapText: Boolean,
   tabs: Array,
   tabsLabel: String,
   metrics: { type: Array, default: () => [] },
@@ -30,7 +31,7 @@ const cur = computed(() => props.period ?? inner.value ?? props.periods?.[0]?.va
 const pick = (v) => { inner.value = v; emit('update:period', v); };
 </script>
 <template>
-  <section role="group" :aria-label="label ?? title" class="emcd-chart-card">
+  <section role="group" :aria-label="label ?? title" :class="['emcd-chart-card', wrapText && 'emcd-chart-card--wrap-text']">
     <slot name="top">
       <div v-if="title != null || value != null || tabs?.length || metrics.length || periods || legend.length || $slots.trailing" class="emcd-chart-card__head">
         <div v-if="title != null || value != null" class="emcd-chart-card__stat">

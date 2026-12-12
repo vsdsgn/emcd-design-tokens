@@ -198,7 +198,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "2b15ed955c4f",
+   "version": "a2c58e7e041f",
    "file": "chart-card.json",
    "md": "docs/components/chart-card.md"
   },

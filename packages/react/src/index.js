@@ -2912,7 +2912,7 @@ export function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6,
 /** Chart card — виджет графика: Top — шапка 01.12 (title Label/LG + value Display/MD + caption; tabs [{ value, label, counter }] — Tabs S, tab / defaultTab / onTabChange) или Chart metric × 1–3 + период — ряд Chip, выбранный белый; в конце Top — легенда над графиком), Content (Chart plot — children; hover — у Chart plot, карточка его не обрезает), Bottom — итог за период (sum).
  *  metrics: [{ label, value, unit, icon, tone }]; periods: [{ value, label }] — период (без period — неуправляемый, onPeriodChange(value)); periodSize: s (Web) | m (Compact).
  *  legend: [{ label, series, marker, value, showValue }] — над графиком (19.11, по продукту); showBottom=false — без итога. top / bottom — свои узлы вместо собранных. label — имя группы. */
-export function ChartCard({ label, title, value, caption, tabs, tab, defaultTab, onTabChange, tabsLabel, metrics = [], periods, period, defaultPeriod, onPeriodChange, periodSize = 's', periodLabel = 'Период', trailing, legend = [], sum, showBottom = true, top, bottom, children, content, className, ...rest }) {
+export function ChartCard({ label, title, value, caption, tabs, tab, defaultTab, onTabChange, tabsLabel, metrics = [], periods, period, defaultPeriod, onPeriodChange, periodSize = 's', periodLabel = 'Период', trailing, legend = [], sum, showBottom = true, top, bottom, children, content, wrapText = false, className, ...rest }) {
   const [cur, set] = useControllable(period, defaultPeriod ?? (periods && periods[0] ? periods[0].value : undefined), onPeriodChange);
   // Шапка 01.12 (как legacy .stat card / bar widget): заголовок Label/LG, значение Display/MD, подпись Body/MD; под ними — Tabs S
   const statNode = title != null || value != null ? h('div', { className: 'emcd-chart-card__stat' },
@@ -2927,7 +2927,7 @@ export function ChartCard({ label, title, value, caption, tabs, tab, defaultTab,
   const legendNode = legend.length > 0 ? h('ul', { className: 'emcd-legend emcd-chart-card__legend' }, legend.map((l, i) => h('li', { key: i }, h(LegendItem, { ...l })))) : null;
   const topNode = top ?? ((statNode || tabsNode || headNode || legendNode) ? h('div', { className: 'emcd-chart-card__head' }, statNode, tabsNode, headNode, legendNode) : null);
   const bottomNode = bottom ?? (sum != null ? h('div', { className: 'emcd-chart-card__bottom' }, h('span', { className: 'emcd-chart-card__sum' }, sum)) : null);
-  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-chart-card', className), ...rest },
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-chart-card', wrapText && 'emcd-chart-card--wrap-text', className), ...rest },
     topNode, h('div', { className: 'emcd-chart-card__content' }, children ?? content), showBottom && bottomNode);
 }
 
