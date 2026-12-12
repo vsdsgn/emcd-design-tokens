@@ -19,6 +19,7 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
   overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
 }
 
-:is(.emcd-empty--wrap-text, .emcd-empty--wrap-text > .emcd-empty__column) > .emcd-empty__text > :is(.emcd-empty__title, .emcd-empty__desc) {
+:is(.emcd-empty--wrap-text, .emcd-empty--wrap-text > .emcd-empty__column) > .emcd-empty__text > :is(.emcd-empty__title, .emcd-empty__desc),
+.emcd-suggest--wrap-text > .emcd-suggest__content > .emcd-suggest__text > :is(.emcd-suggest__title, .emcd-suggest__desc) {
   display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere;
 }

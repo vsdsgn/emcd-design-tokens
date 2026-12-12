@@ -59,9 +59,9 @@
 
 ## 6. Content / slots
 - Title — суть одной фразой; Description — что изменилось и что делать; подпись кнопки — глагол.
-- Длинный текст: заголовок — до 2 строк, описание — до 3 (`maxLines`), дальше «…» (03.12); min ширины — `size/card/min`.
+- Под `emcd-fit` заголовок ограничен двумя строками, описание — тремя. Включите `wrapText`, если причина или инструкция должна читаться целиком (`R-TXT-04`). Перенос работает в Card и Strip, кнопки следуют после текста в порядке обхода.
 - Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок 2 строки, описание 3, дальше «…».
-- Текст 200 %: те же пределы — заголовок 2 строки, описание 3, дальше «…»; полный текст — на странице; иконка, крестик и высота кнопок не масштабируются.
+- Текст 200 %: `wrapText` оставляет заголовок и описание видимыми с переносом. Без параметра под `emcd-fit` сохраняются пределы двух и трёх строк.
 - RTL: иконка, текст и кнопки зеркалятся; стенд RTL не проверяет.
 
 ## 7. Events
@@ -107,7 +107,7 @@
 Код в репо: React `packages/react/src/index.js` (`Suggest`), Vue `packages/vue/src/DsSuggest.vue`, CSS `claude-ds/components/Suggest/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSuggest>`; Flutter: `DsSuggest`.
-- Props: `layout`: card | strip; `tone`: neutral | accent | success | warning | danger; `title`: string или слот; `showTitle`: boolean = true; `description`: string или слот; `showDescription`: boolean = true; `showLeading`: boolean = true; `primaryAction`: boolean = true; `secondaryAction`: boolean = false; `close`: boolean = true; `leading`: string или слот.
+- Props: `wrapText`: boolean = false. Показывает `title` и `description` целиком с переносом, включая `emcd-fit`..
 - Декор Expressive (01.12): слой `emcd-suggest__decor` — обводка цвета тона (`status/<тон>/solid`, Accent — `border/accent`) и свечение снизу `light/status/<тон>` (warning → attention, danger → error, accent → brand) с размытием `light/ambient/blur`; рисуется только под `[data-style="expressive"]`, в Base — нейтрально. Действие — Button Secondary S у всех тонов (26.11). Цвет заголовка Strip — тона (ждёт решения Стефана).
 
 ## 14. Acceptance (2026-12-08)

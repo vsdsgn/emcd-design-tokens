@@ -51,13 +51,19 @@ function fixture(framework, dir, mode) {
     const emptyBox = node => h('div', { style: { inlineSize: emptyWidth + 'px', marginInlineStart: 'calc((100% - ' + emptyWidth + 'px) / 2)' } }, node);
     const emptyProps = { ${classProp}: 'emcd-fit', size: 'm', layout: mode === 'inline' ? 'vertical' : 'horizontal', title: emptyTitle, text: emptyDescription, titleLevel: 2 };
     const restore = () => h('button', { type: 'button', onClick: event => { event.currentTarget.dataset.activated = 'true'; } }, 'Сбросить фильтры');
-    const plainEmpty = emptyBox(h(EmptyState, { ...emptyProps, showActions: false, id: 'plain-empty' }));`;
+    const plainEmpty = emptyBox(h(EmptyState, { ...emptyProps, showActions: false, id: 'plain-empty' }));
+    const suggestProps = { ${classProp}: 'emcd-fit', tone: 'danger', layout: mode === 'inline' ? 'strip' : 'card', showLeading: true,
+      title: 'Не удалось загрузить операции по площадке ' + long, description: 'Соединение прервалось во время загрузки операций по площадке ' + long + '. Проверьте подключение к сети и повторите запрос.',
+      primaryLabel: 'Повторить', close: false };
+    const retry = () => { document.querySelector('#full-suggest').dataset.activated = 'true'; };
+    const fullSuggest = chartBox(h(Suggest, { ...suggestProps, wrapText: true, onPrimary: retry, id: 'full-suggest' }));
+    const plainSuggest = chartBox(h(Suggest, { ...suggestProps, announce: false, primaryAction: false, id: 'plain-suggest' }));`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
     <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
     <script type="module">
-      import { ChartCard, ChartMetric, ChartPlot, EmptyState, KeyValueRow, LegendItem, ListItem, PageHeader, SectionHeader, Table, TableCell, Tabs } from '/packages/react/src/index.js';
+      import { ChartCard, ChartMetric, ChartPlot, EmptyState, KeyValueRow, LegendItem, ListItem, PageHeader, SectionHeader, Suggest, Table, TableCell, Tabs } from '/packages/react/src/index.js';
       const h = React.createElement;
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
@@ -67,7 +73,7 @@ function fixture(framework, dir, mode) {
       const fullEmpty = emptyBox(h(EmptyState, { ...emptyProps, wrapText: true, actions: restore(), id: 'full-empty' }));
       function Fixture() {
         const [selected, setSelected] = React.useState(false);
-        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart, fullEmpty, plainEmpty);
+        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart, fullEmpty, plainEmpty, fullSuggest, plainSuggest);
       }
       ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>` : `
@@ -83,6 +89,7 @@ function fixture(framework, dir, mode) {
       import ListItem from '/packages/vue/src/DsListItem.vue';
       import PageHeader from '/packages/vue/src/DsPageHeader.vue';
       import SectionHeader from '/packages/vue/src/DsSectionHeader.vue';
+      import Suggest from '/packages/vue/src/DsSuggest.vue';
       import Table from '/packages/vue/src/DsTable.vue';
       import TableCell from '/packages/vue/src/DsTableCell.vue';
       import Tabs from '/packages/vue/src/DsTabs.vue';
@@ -94,7 +101,7 @@ function fixture(framework, dir, mode) {
       const fullEmpty = emptyBox(h(EmptyState, { ...emptyProps, wrapText: true, id: 'full-empty' }, { actions: restore }));
       const selected = ref(false);
       const toggleLegend = () => { selected.value = !selected.value; };
-      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart, fullEmpty, plainEmpty] }).mount('main');
+      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend), fullSection, plainSection, fullPage, plainPage, tabPage, fullChart, plainChart, fullEmpty, plainEmpty, fullSuggest, plainSuggest] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
@@ -314,6 +321,31 @@ try {
     assert.equal(await recovery.getAttribute('data-activated'), 'true');
     assert.equal(await page.locator('#plain-empty .emcd-empty__title').evaluate(node => getComputedStyle(node).webkitLineClamp), '2');
     assert.equal(await page.locator('#plain-empty .emcd-empty__desc').evaluate(node => getComputedStyle(node).webkitLineClamp), '3');
+    const suggest = page.locator('#full-suggest');
+    const alert = suggest.getByRole('alert');
+    const reason = alert.locator('.emcd-suggest__desc');
+    assert.match(await alert.textContent(), /Проверьте подключение к сети и повторите запрос\./u);
+    for (const [element, clamp] of [[alert.locator('.emcd-suggest__title'), 2], [reason, 3]]) {
+      assert.ok(await element.evaluate((node, limit) => node.scrollWidth <= node.clientWidth &&
+        node.scrollHeight <= node.clientHeight + 1 && node.clientHeight > limit * parseFloat(getComputedStyle(node).lineHeight), clamp));
+    }
+    const retry = suggest.getByRole('button', { name: 'Повторить', exact: true });
+    assert.equal(await alert.getByRole('button').count(), 0);
+    assert.equal(await suggest.getByRole('button').count(), 1);
+    const reasonBox = await reason.boundingBox();
+    const retryBox = await retry.boundingBox();
+    assert.ok(reasonBox.y + reasonBox.height <= retryBox.y || (dir === 'rtl'
+      ? retryBox.x + retryBox.width <= reasonBox.x : reasonBox.x + reasonBox.width <= retryBox.x));
+    if (touch) await retry.tap();
+    else {
+      await page.keyboard.press('Tab');
+      assert.ok(await retry.evaluate(node => node === document.activeElement));
+      await retry.press('Enter');
+      assert.ok(await retry.evaluate(node => node === document.activeElement));
+    }
+    assert.equal(await suggest.getAttribute('data-activated'), 'true');
+    assert.equal(await page.locator('#plain-suggest').getByRole('alert').count(), 0);
+    assert.equal(await page.locator('#plain-suggest .emcd-suggest__desc').evaluate(node => getComputedStyle(node).webkitLineClamp), '3');
     assert.equal(await page.getByRole('link', { name: long, exact: true }).getAttribute('href'), '#row');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
     if (!touch) {

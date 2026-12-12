@@ -1475,7 +1475,7 @@ const SUGGEST_ICON = { neutral: I.info, accent: I.info, success: I.checkCircle, 
 /** Suggest — сообщение внутри страницы (Card — в колонке; Strip — вверху на всю ширину). 0–2 кнопки; крестик скрывает. */
 export function Suggest({ layout = 'card', tone = 'neutral', title, showTitle = true, description, showDescription = true, showLeading, leading,
   primaryAction = true, primaryLabel = 'Подробнее', onPrimary, toned = false, actionType, secondaryAction = false, secondaryLabel = 'Позже', onSecondary,
-  close = true, onClose, closeLabel = 'Скрыть', announce = true, className, children, ...rest }) {
+  close = true, onClose, closeLabel = 'Скрыть', announce = true, wrapText = false, className, children, ...rest }) {
   const [shown, setShown] = React.useState(true);
   if (!shown) return null;
   const strip = layout === 'strip';
@@ -1483,7 +1483,8 @@ export function Suggest({ layout = 'card', tone = 'neutral', title, showTitle = 
   const lead = showLeading ?? (strip ? (toned || leading != null) : true);
   const act = actionType ?? (toned ? 'tertiary' : 'secondary'); // toned (04.12) — Tertiary S; умолчание для strip — NM-18
   const messageRole = announce ? (tone === 'warning' || tone === 'danger' ? 'alert' : 'status') : undefined;
-  return h('section', { className: cx('emcd-suggest', strip && 'emcd-suggest--strip', toned && 'emcd-suggest--toned', tone !== 'neutral' && 'emcd-suggest--' + tone, !close && 'emcd-suggest--no-close', className), ...rest },
+  return h('section', { className: cx('emcd-suggest', strip && 'emcd-suggest--strip', toned && 'emcd-suggest--toned', tone !== 'neutral' && 'emcd-suggest--' + tone,
+    !close && 'emcd-suggest--no-close', wrapText && 'emcd-suggest--wrap-text', className), ...rest },
     // Декор Expressive (01.12, legacy Banner 2.0): обводка цвета тона (decor/tint) + свечение снизу light/status/<тон> (decor/light); в Base не рисуется
     h('span', { className: 'emcd-suggest__decor', 'aria-hidden': true }, h('span', { className: 'emcd-suggest__light' })),
     lead && h('span', { className: 'emcd-suggest__leading' }, leading ?? (SUGGEST_ICON[tone] || I.info)()),

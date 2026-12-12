@@ -9,6 +9,7 @@ const props = defineProps({
   title: String,
   showTitle: { type: Boolean, default: true },
   description: String,
+  wrapText: Boolean,
   showDescription: { type: Boolean, default: true },
   showLeading: { type: Boolean, default: undefined }, // по умолчанию: card — вкл; strip — выкл (без иконки), если не передан слот leading
   toned: Boolean,                               // 04.12 вариант A: подложка и обводка тона, иконка, Tertiary S (умолчание strip — NM-18)
@@ -33,7 +34,7 @@ const ICON = {
 };
 </script>
 <template>
-  <section v-if="shown" :class="['emcd-suggest', layout === 'strip' && 'emcd-suggest--strip', toned && 'emcd-suggest--toned', tone !== 'neutral' && `emcd-suggest--${tone}`, !close && 'emcd-suggest--no-close']">
+  <section v-if="shown" :class="['emcd-suggest', layout === 'strip' && 'emcd-suggest--strip', toned && 'emcd-suggest--toned', tone !== 'neutral' && `emcd-suggest--${tone}`, !close && 'emcd-suggest--no-close', wrapText && 'emcd-suggest--wrap-text']">
     <!-- Декор Expressive (01.12): обводка цвета тона + свечение снизу; в Base не рисуется -->
     <span class="emcd-suggest__decor" aria-hidden="true"><span class="emcd-suggest__light" /></span>
     <span v-if="lead" class="emcd-suggest__leading">

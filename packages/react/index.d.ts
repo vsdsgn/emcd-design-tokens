@@ -540,6 +540,8 @@ export interface SuggestProps {
   title?: ReactNode;
   showTitle?: boolean;
   description?: ReactNode;
+  /** Показывает заголовок и описание целиком с переносом, включая emcd-fit. */
+  wrapText?: boolean;
   showDescription?: boolean;
   /** По умолчанию: card — вкл; strip — выкл (полоса без иконки, 17.11), если не передан leading. */
   showLeading?: boolean;

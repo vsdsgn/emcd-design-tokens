@@ -1155,7 +1155,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "0cb70f737836",
+   "version": "b75458eabbf4",
    "file": "suggest.json",
    "md": "docs/components/suggest.md"
   },
