@@ -2044,12 +2044,19 @@
   }
   function B2cStatistics() {
     var row = function (label, desc, value, fiat, divider) { return h(E.ListItem, { key: label, size: 'm', divider: divider, label: label, description: desc, trailing: h(E.Amount, { size: 'm', align: 'end', sign: 'positive', value: value, ticker: 'BTC', fiat: fiat }) }); };
+    // The WL B2C fixture specifies a daily window with a fixed offset (E-239).
+    var accrualSchedule = { start: '10:00', end: '12:00', zone: 'GMT+3' };
     return div('demo-app demo-app--wl',
       h('div', { className: 'demo-app__status', 'aria-hidden': true }),
       div('demo-app__cards',
         h(E.Suggest, { layout: 'card', tone: 'accent', title: 'Текст уведомления', description: 'Описание уведомления для пользователя', showLeading: true, primaryAction: false, close: false }),
         h(E.Card, { padding: 'm' }, div('emcd-list', row('Сумма к выплате', 'На внутренний кошелёк', '0.00005797', '≈ $3 172.51', true), row('Уже добыто', 'за 25.08', '0.00008291', '≈ $291.23', true),
-          h(E.ListItem, { size: 'm', label: 'Время начислений', description: 'приходят ежедневно', trailing: div('demo-two demo-two--end', text('demo-two__p', '10:00–12:00'), text('demo-two__s', 'GMT+3')) }))),
+          h(E.ListItem, { size: 'm', label: 'Время начислений', description: 'приходят ежедневно',
+            trailing: div('demo-two demo-two--end',
+              h('bdi', { dir: 'ltr', className: 'demo-two__p' },
+                h('time', { dateTime: accrualSchedule.start }, accrualSchedule.start), '–',
+                h('time', { dateTime: accrualSchedule.end }, accrualSchedule.end)),
+              h('bdi', { dir: 'ltr', className: 'demo-two__s' }, accrualSchedule.zone)) }))),
         h(E.ChartCard, { label: 'Хешрейт', className: 'demo-chart demo-chart--mw',
           top: div('demo-b2c-chart__top', h(E.ChartMetric, { label: 'Текущий хешрейт', value: '71.3', unit: 'TH/s', className: 'demo-b2c-chart__main' }),
             div('demo-b2c-chart__pair', h(E.ChartMetric, { label: 'Хешрейт за 1 день', value: '24.47', unit: 'TH/s' }), h(E.ChartMetric, { label: 'Реджекты за 1 день', value: '5.05', unit: '%' })),
