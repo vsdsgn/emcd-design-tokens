@@ -2626,9 +2626,8 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/accessibility.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "npm run test:drag-alternatives",
+   "exceptions": []
   },
   {
    "id": "R-A11Y-08",

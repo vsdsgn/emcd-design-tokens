@@ -660,7 +660,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "7bada15d1b31",
+   "version": "ec0494f94528",
    "file": "page-indicator.json",
    "md": "docs/components/page-indicator.md"
   },
@@ -792,7 +792,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "bf22351bc906",
+   "version": "befaebd7f916",
    "file": "promo-carousel.json",
    "md": "docs/components/promo-carousel.md"
   },
@@ -913,7 +913,7 @@
    "kind": "full",
    "status": "beta",
    "level": "organism",
-   "version": "e8f934ff79f6",
+   "version": "66b569cb5569",
    "file": "sheet.json",
    "md": "docs/components/sheet.md"
   },

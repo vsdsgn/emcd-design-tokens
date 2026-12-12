@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "promo-carousel",
  "name": "Promo carousel",
- "version": "bf22351bc906",
+ "version": "befaebd7f916",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -122,7 +122,7 @@
  },
  "a11y": [
   "Регион `section` с `aria-label` «Промо» и `aria-roledescription` «карусель».",
-  "Слайд — группа «1 из 3» (`aria-roledescription` «слайд»); свайп дублируется фокусом: Tab по слайдам.",
+  "Слайд — группа «1 из 3» (`aria-roledescription` «слайд»). Нажатие на точку Page indicator переключает слайд. Tab ведёт к кнопкам точек и действиям внутри карточек.",
   "Картинки в Promo card — пустой `alt`."
  ],
  "tokens": {

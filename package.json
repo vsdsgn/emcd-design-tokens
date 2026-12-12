@@ -15,6 +15,7 @@
     "test:compat": "node tests/xbrowser/compat.mjs",
     "test:perf": "node tests/perf/run.mjs",
     "test:layout": "node tests/xbrowser/address-full.mjs && node tests/xbrowser/state-heights.mjs",
+    "test:drag-alternatives": "node tests/xbrowser/slider-track.mjs && node tests/xbrowser/carousel-sheet-tap.mjs",
     "test:ios": "node tests/devices/ios.mjs",
     "test:android": "node tests/devices/android.mjs",
     "exceptions": "node scripts/exceptions-check.mjs",

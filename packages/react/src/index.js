@@ -829,9 +829,9 @@ function useOverlay(ref, open, opts, trap = true) {
   const o = React.useRef(opts); o.current = opts;
   useIsoLayoutEffect(() => (open && ref.current ? overlayOpen(ref.current, () => o.current, trap) : undefined), [open, trap]);
 }
-function useSwipe(ref, open, opts) {
+function useSwipe(ref, open, opts, scrim) {
   const o = React.useRef(opts); o.current = opts;
-  React.useEffect(() => (open && ref.current ? overlaySwipe(ref.current, () => o.current) : undefined), [open]);
+  React.useEffect(() => (open && ref.current ? overlaySwipe(ref.current, () => o.current) : undefined), [open, scrim]);
 }
 
 /** Modal — диалог. header: title | coin | empty | illustration (иллюстрация, заголовок и описание до 3 строк по центру); footer: single | stacked | horizontal | none. width: sm | md | lg. На Compact — Sheet.
@@ -2114,12 +2114,16 @@ export function DateRangeField({ label = 'Период', from, to, placeholder =
 }
 
 /** Page indicator — точки карусели (2–5), текущая вытянутая. selected — номер с 1. onSelect(n) — точки кликабельны (есть свайп или стрелки), иначе декоративны. Озвучивается «Слайд 3 из 5». */
+const PAGE_DOT_TARGET = {
+  width: 'var(--touch-min, 24px)', height: 'var(--touch-min, 24px)',
+  padding: 'calc((var(--touch-min, 24px) - var(--size-dot-sm, 6px)) / 2)', backgroundClip: 'content-box',
+};
 export function PageIndicator({ count = 2, selected = 1, onSelect, label = 'Слайд', className, ...rest }) {
   const n = Math.max(1, Number(count) || 1);
   const cur = Math.min(n, Math.max(1, Number(selected) || 1));
   return h('div', { className: cx('emcd-page-indicator', className), role: onSelect ? 'group' : 'img', 'aria-label': `${label} ${cur} из ${n}`, ...rest },
     Array.from({ length: n }, (_, i) => (onSelect
-      ? h('button', { key: i, type: 'button', className: 'emcd-page-dot', 'aria-current': i + 1 === cur ? 'true' : undefined, 'aria-label': `${label} ${i + 1} из ${n}`, onClick: (e) => onSelect(i + 1, e) })
+      ? h('button', { key: i, type: 'button', className: 'emcd-page-dot', style: PAGE_DOT_TARGET, 'aria-current': i + 1 === cur ? 'true' : undefined, 'aria-label': `${label} ${i + 1} из ${n}`, onClick: (e) => onSelect(i + 1, e) })
       : h('span', { key: i, className: 'emcd-page-dot', 'aria-current': i + 1 === cur ? 'true' : undefined }))));
 }
 
@@ -2764,7 +2768,8 @@ export function Sheet({ open = true, title, showGrabber = true, showClose = true
   const ref = React.useRef(null);
   const opts = { dismissible, onDismiss: (e) => { if (onClose) onClose(e); } };
   useOverlay(ref, open, opts, scrim); // стек слоёв, фокус, прокрутка (E-110, E-112); dismissible=false — без Escape, фона и свайпа (E-111)
-  useSwipe(ref, open, opts); // свайп вниз за грабер / шапку (E-113)
+  const hasPointerDismiss = showClose || (scrim && !fullHeight);
+  useSwipe(ref, open && hasPointerDismiss, opts, scrim);
   // 05.12 (E-126): уход — open=false не снимает шторку сразу: слой снят (фокус, стек, прокрутка), шторка уезжает за motion/duration/exit и только потом пропадает
   const [shown, setShown] = React.useState(open);
   const exiting = !open && shown;
@@ -2775,7 +2780,7 @@ export function Sheet({ open = true, title, showGrabber = true, showClose = true
   }, [open, shown]);
   if (!open && !shown) return null;
   const panel = h('section', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, 'aria-hidden': exiting || undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit', className), ...rest },
-    showGrabber && h('span', { className: 'emcd-sheet__grabber', 'aria-hidden': true }),
+    showGrabber && hasPointerDismiss && h('span', { className: 'emcd-sheet__grabber', 'aria-hidden': true }),
     (title != null || showClose || headerActions) && h('div', { className: 'emcd-sheet__header' },
       h('h2', { id, className: 'emcd-sheet__title' }, title),
       headerActions && h('div', { className: 'emcd-sheet__actions' }, headerActions),
@@ -2836,9 +2841,9 @@ export function PromoCarousel({ slides, children, label = 'Промо', index, d
   const [cur, set] = useControllable(index, defaultIndex, onIndexChange);
   const track = React.useRef(null);
   const raf = React.useRef(0);
-  const go = (i, smooth = true) => {
+  const go = (i) => {
     const t = track.current; const el = t && t.children[i];
-    if (el) t.scrollTo({ left: el.offsetLeft - t.firstElementChild.offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+    if (el) t.scrollTo({ left: el.offsetLeft - t.firstElementChild.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   const onScroll = () => {
     cancelAnimationFrame(raf.current);
