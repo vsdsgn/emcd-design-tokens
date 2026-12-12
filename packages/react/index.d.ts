@@ -1096,6 +1096,8 @@ export interface LegendItemProps {
   label: ReactNode;
   /** Полная строковая подпись статичной легенды при усечении. */
   textDetails?: 'tooltip' | 'inline';
+  /** Перенос полной подписи при сохранении одной кнопки серии. */
+  wrapLabel?: boolean;
   value?: ReactNode;
   showValue?: boolean;
   selected?: boolean;

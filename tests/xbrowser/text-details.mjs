@@ -26,7 +26,8 @@ function fixture(framework, dir, mode) {
     const legend = h(LegendItem, { textDetails: mode, label: long, value: '4.5', showValue: true, id: 'legend' });
     const shortLegend = h(LegendItem, { textDetails: mode, label: 'Реджекты', id: 'short-legend' });
     const busyLegend = h(LegendItem, { textDetails: mode, label: long, skeleton: true, id: 'busy-legend' });
-    const actionLegend = (selected, onClick) => h(LegendItem, { textDetails: mode, label: long, selected, ${framework === 'vue' ? 'interactive: true,' : ''} onClick, id: 'action-legend' });`;
+    const actionLegend = (selected, onClick) => h(LegendItem, { wrapLabel: true, label: long, value: '4.5', showValue: true, selected, ${framework === 'vue' ? 'interactive: true,' : ''} onClick, id: 'action-legend' });
+    const compactLegend = h(LegendItem, { label: long, ${framework === 'vue' ? 'interactive: true,' : ''} onClick: () => {}, id: 'compact-legend' });`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
@@ -38,7 +39,7 @@ function fixture(framework, dir, mode) {
       const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
       function Fixture() {
         const [selected, setSelected] = React.useState(false);
-        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, actionLegend(selected, () => setSelected(previous => !previous)));
+        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)));
       }
       ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>` : `
@@ -54,7 +55,7 @@ function fixture(framework, dir, mode) {
       const customMetric = h(ChartMetric, { textDetails: mode, label: long, id: 'custom-metric' }, { label: () => h('em', 'Своя подпись') });
       const selected = ref(false);
       const toggleLegend = () => { selected.value = !selected.value; };
-      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, actionLegend(selected.value, toggleLegend)] }).mount('main');
+      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend)] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
@@ -119,8 +120,18 @@ try {
     assert.equal(await page.locator('#busy-metric').getAttribute('aria-busy'), 'true');
     assert.equal(await page.locator('#short-legend button, #short-legend [tabindex], #busy-legend .emcd-text-details').count(), 0);
     assert.equal(await page.locator('#legend .emcd-legend-item__value').textContent(), '4.5');
-    const actionLegend = page.getByRole('button', { name: long, exact: true }).and(page.locator('#action-legend'));
+    const actionLegend = page.getByRole('button', { name: `${long} 4.5`, exact: true }).and(page.locator('#action-legend'));
     assert.equal(await actionLegend.locator('button, [tabindex]').count(), 0);
+    const fullLabel = actionLegend.locator('.emcd-legend-item__label');
+    assert.equal(await fullLabel.evaluate(node => getComputedStyle(node).textOverflow), 'clip');
+    assert.ok(await fullLabel.evaluate(node => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight &&
+      node.clientHeight > parseFloat(getComputedStyle(node).lineHeight)));
+    assert.ok(await actionLegend.locator('.emcd-legend-item__value').evaluate(node => {
+      const value = node.getBoundingClientRect();
+      const button = node.closest('button').getBoundingClientRect();
+      return value.left >= button.left && value.right <= button.right;
+    }));
+    assert.ok(await page.locator('#compact-legend .emcd-legend-item__label').evaluate(node => node.scrollWidth > node.clientWidth));
     assert.equal(await actionLegend.getAttribute('aria-pressed'), 'false');
     if (touch) await actionLegend.tap();
     else await actionLegend.press('Space');

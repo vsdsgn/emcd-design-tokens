@@ -7,3 +7,5 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
 .emcd-text-details__label:focus-visible { outline: 2px solid var(--border-focus-ring); outline-offset: 1px; }
 .emcd-text-details__expanded { display: block; white-space: normal; overflow-wrap: anywhere; }
 .emcd-text-details__expanded[hidden] { display: none; }
+
+.emcd-legend-item__label--wrap { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }

@@ -517,7 +517,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "2566c482955d",
+   "version": "1d97571b6c95",
    "file": "legend-item.json",
    "md": "docs/components/legend-item.md"
   },
