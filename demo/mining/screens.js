@@ -1454,8 +1454,10 @@
       h(CompactHistoryList, { rows: recent ? rows.slice(0, 2) : rows, className: 'demo-app-list' }));
   }
 
+  var APP_ACCRUAL_TIMES = ['2026-02-16T01:38:00Z', '2026-02-12T07:35:00Z', '2026-01-29T12:36:00Z', '2026-01-24T09:38:00Z'];
+  var APP_PAYOUT_TIMES = COMPACT_DECEMBER_TIMES.slice(0, 4);
   function AppHistory() {
-    var tx = ['2026-02-16T01:38:00Z', '2026-02-12T07:35:00Z', '2026-01-29T12:36:00Z', '2026-01-24T09:38:00Z'].map(function (timestamp) {
+    var tx = APP_ACCRUAL_TIMES.map(function (timestamp) {
       return { timestamp: timestamp, element: h(E.Transaction, { key: timestamp, showLeading: false, type: 'reward', status: 'completed',
         label: 'PPLNS начисление', description: historyTime(timestamp), value: '0.00004480', ticker: 'LTC', fiat: '≈ $62.89' }) };
     });
@@ -1469,7 +1471,7 @@
   }
 
   function AppPayouts() {
-    var rows = compactPayoutRows(COMPACT_DECEMBER_TIMES.slice(0, 4));
+    var rows = compactPayoutRows(APP_PAYOUT_TIMES);
     return h(AppHistoryFrame, { rows: rows, payouts: true },
       h(E.Card, { level: 2, padding: 'm', border: true, className: 'demo-mw-total' },
         div('demo-mw-total__row',
@@ -1549,13 +1551,34 @@
       h(E.SectionHeader, { size: 'm', level: 2, title: 'Мои Watcher link', trailing: h(E.IconButton, { type: 'tertiary', size: 'm', label: 'Фильтр', icon: h(E.Icon, { name: 'filter' }) }) }),
       div('demo-wl-list', card('U soseda poka ego net doma i on ne vedaet', 'Все доступы'), card('Dagestan', 'Хешрейт • воркеры • начисления')));
   }
+  function downloadHistoryDateSample(from, recent) {
+    var format = new Intl.DateTimeFormat('en-GB', {
+      timeZone: historyZone, year: 'numeric', month: '2-digit', day: '2-digit', hourCycle: 'h23', hour: '2-digit',
+      minute: '2-digit', second: '2-digit', timeZoneName: 'longOffset'
+    });
+    var timestamps = from === 'payouts' ? APP_PAYOUT_TIMES : APP_ACCRUAL_TIMES;
+    var csv = ['Дата и время (UTC),Дата и время (' + historyZone + ')'];
+    (recent ? timestamps.slice(0, 2) : timestamps).forEach(function (timestamp) {
+      var value = Object.fromEntries(format.formatToParts(new Date(timestamp)).map(function (part) { return [part.type, part.value]; }));
+      var offset = value.timeZoneName.slice(3) || '+00:00';
+      csv.push(timestamp + ',' + value.year + '-' + value.month + '-' + value.day + 'T' +
+        value.hour + ':' + value.minute + ':' + value.second + offset);
+    });
+    var link = document.createElement('a');
+    link.download = 'emcd-history-dates-' + from + '.csv';
+    link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + csv.join('\r\n') + '\r\n');
+    link.click();
+  }
   function AppExport() {
     var sel = function (label, value, leading) { return h(E.Select, { size: 'l', labelPosition: 'on-border', label: label, defaultValue: 'v', leading: leading, options: [{ value: 'v', label: value }] }); };
     var search = new URLSearchParams(location.search);
     var from = search.get('from');
-    function back() { location.href = compactHistoryRoute(from === 'payouts' ? 'app-payouts.html' : 'app-history.html', { recent: search.get('recent') === '1' && '1' }); }
-    if (from === 'history' || from === 'payouts') return h(AppInner, { title: 'Выгрузить историю', onBack: back },
-      h('p', { className: 'demo-caption' }, 'Демо формы выгрузки истории.'),
+    var recent = search.get('recent') === '1';
+    function back() { location.href = compactHistoryRoute(from === 'payouts' ? 'app-payouts.html' : 'app-history.html', { recent: recent && '1' }); }
+    if (from === 'history' || from === 'payouts') return h(AppInner, { title: 'Выгрузить историю', onBack: back,
+      bar: h(E.ActionBar, { actions: [{ label: 'Скачать пример CSV', iconLeft: 'download', onClick: function () { downloadHistoryDateSample(from, recent); } }] }) },
+      h('p', { className: 'demo-caption' }, 'Пример содержит даты из открытого списка истории.'),
+      h('p', { className: 'demo-caption demo-history-zone' }, 'Часовой пояс · ', h('bdi', null, historyZone)),
       sel('Аккаунт', 'Все аккаунты'), sel('Монета', 'Все монеты'),
       h(E.DateRangeField, { label: 'Период', hint: 'Выгрузить можно за 3 месяца, но в рамках года' }),
       sel('Формат выгрузки', 'Таблица CSV', h(E.Icon, { name: 'file-excel' })));
@@ -1569,7 +1592,7 @@
         h(E.DateRangeField, { label: 'Период', hint: 'Выгрузить можно за 3 месяца, но в рамках года' }),
         sel('Валюта', 'RUB'),
         sel('Формат выгрузки', 'Таблица CSV', h(E.Icon, { name: 'file-excel' })),
-        h(E.Toggle, { status: false, label: 'Автовыгрузка', description: 'В 12:00 формируем отчёт и отправляем его автоматически' })));
+        h(E.Toggle, { status: false, label: 'Автовыгрузка', description: 'В 12:00 (' + historyZone + ') формируем отчёт и отправляем его автоматически' })));
   }
 
   function AppMainDashboard() {
