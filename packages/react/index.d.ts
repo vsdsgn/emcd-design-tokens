@@ -1,6 +1,6 @@
 // EMCD DS 2.0 — типы компонентов React (документация props; Claude DS читает <Comp>Props).
 // Значения props — из контрактов docs/components/*.md. Стили — классы emcd-* (components.css), токены — build/css.
-import type { ReactNode, MouseEvent, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import type { ReactNode, RefObject, MouseEvent, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
 
 type StatusTone = 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -736,6 +736,10 @@ export interface MenuProps {
   items?: MenuEntry[];
   /** menu — действия; listbox — список выбора (Select). */
   role?: 'menu' | 'listbox';
+  /** Attach the popup to a trigger outside the Menu. */
+  anchorRef?: RefObject<HTMLElement | null>;
+  /** Marks a listbox that allows multiple selected options. */
+  multiple?: boolean;
   label?: string;
   children?: ReactNode;
 }

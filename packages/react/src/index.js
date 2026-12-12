@@ -680,6 +680,9 @@ function trackAnchoredMenu(trigger, menu, { matchTriggerWidth = true } = {}) {
 
   const inset = 8;
   const gap = matchTriggerWidth ? Math.max(0, parseFloat(view.getComputedStyle(menu).top) - trigger.parentElement.clientHeight) || 4 : 4;
+  const original = Object.fromEntries(['position', 'left', 'top', 'right', 'width', 'minWidth', 'maxHeight', 'overflowY', 'visibility']
+    .map(key => [key, menu.style[key]]));
+  const originalListHeight = list.style.maxHeight;
   const place = () => {
     const field = trigger.getBoundingClientRect();
     const bodyBounds = body?.getBoundingClientRect();
@@ -689,21 +692,33 @@ function trackAnchoredMenu(trigger, menu, { matchTriggerWidth = true } = {}) {
     // Measure its origin so the dialog's opening scale animation also positions the list correctly.
     Object.assign(menu.style, { position: modal || !matchTriggerWidth ? 'fixed' : 'absolute', left: '0px', top: '0px', right: 'auto',
       width: matchTriggerWidth ? `${trigger.offsetWidth}px` : 'max-content' });
-    if (!matchTriggerWidth) menu.style.minWidth = `min(var(--size-menu-min, 160px), ${Math.max(0, viewportWidth - 2 * inset)}px)`;
+    if (!matchTriggerWidth) {
+      const minWidth = `max(var(--size-menu-min, 160px), ${trigger.offsetWidth}px)`;
+      menu.style.minWidth = `min(${minWidth}, var(--size-menu-max, 320px), ${Math.max(0, viewportWidth - 2 * inset)}px)`;
+    }
     const origin = menu.getBoundingClientRect();
     const scale = origin.width / menu.offsetWidth || 1;
     const width = Math.min(matchTriggerWidth ? field.width : origin.width, Math.max(0, viewportWidth - 2 * inset));
     menu.style.width = `${width / scale}px`;
-    const style = view.getComputedStyle(menu);
-    const padding = (parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)) || 0;
     const below = Math.max(0, viewportHeight - inset - field.bottom - gap);
     const above = Math.max(0, field.top - gap - inset);
     const scrollTop = list.scrollTop;
+    const menuScrollTop = menu.scrollTop;
+    menu.style.maxHeight = '';
+    menu.style.overflowY = '';
     list.style.maxHeight = '';
-    const desired = (list.offsetHeight + padding) * scale;
+    const desired = menu.offsetHeight * scale;
+    // Search and any other menu content outside the list keep their space.
+    const chromeHeight = Math.max(0, menu.offsetHeight - list.offsetHeight);
     const flip = desired > below && above > below;
     const available = flip ? above : below;
-    list.style.maxHeight = `min(var(--size-menu-max-height, 320px), ${Math.max(0, available / scale - padding)}px)`;
+    if (available / scale <= chromeHeight) {
+      menu.style.maxHeight = `${available / scale}px`;
+      menu.style.overflowY = 'auto';
+      menu.scrollTop = menuScrollTop;
+    } else {
+      list.style.maxHeight = `min(var(--size-menu-max-height, 320px), ${available / scale - chromeHeight}px)`;
+    }
     list.scrollTop = scrollTop;
     const left = field.left + (view.getComputedStyle(trigger).direction === 'rtl' ? field.width - width : 0);
     const x = Math.max(inset, Math.min(left, viewportWidth - inset - width));
@@ -715,7 +730,7 @@ function trackAnchoredMenu(trigger, menu, { matchTriggerWidth = true } = {}) {
     menu.style.visibility = clipped ? 'hidden' : '';
   };
 
-  const onScroll = (event) => { if (event.target !== list) place(); };
+  const onScroll = (event) => { if (event.target !== list && event.target !== menu) place(); };
   const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
   place();
   observer?.observe(trigger);
@@ -729,6 +744,8 @@ function trackAnchoredMenu(trigger, menu, { matchTriggerWidth = true } = {}) {
     view.removeEventListener('resize', place);
     view.removeEventListener('scroll', onScroll, true);
     modal?.removeEventListener('animationend', place);
+    Object.assign(menu.style, original);
+    list.style.maxHeight = originalListHeight;
   };
 }
 
@@ -1598,7 +1615,13 @@ export function MenuItem({ size, tone = 'default', label, description, leading, 
   !showSelection && isOn && h('span', { className: 'emcd-menu-item__check' }, I.check()));
 }
 /** Menu — всплывающий список. items: [{ label, description, leading, trailing, tone, disabled, selected, onClick } | { group: 'Подпись' } | { divider: true }] или дети. search — от 10 пунктов. */
-export const Menu = React.forwardRef(function Menu({ size = 'm', search = false, searchPlaceholder = 'Поиск', onSearch, items, role = 'menu', label, className, children, id, ...rest }, ref) {
+export const Menu = React.forwardRef(function Menu({ size = 'm', search = false, searchPlaceholder = 'Поиск', onSearch, items, role = 'menu', multiple = false, anchorRef, label, className, children, id, style, ...rest }, ref) {
+  const root = React.useRef(null);
+  React.useImperativeHandle(ref, () => root.current, []);
+  useIsoLayoutEffect(() => {
+    if (anchorRef?.current && root.current) return trackAnchoredMenu(anchorRef.current, root.current, { matchTriggerWidth: false });
+    return undefined;
+  }, [anchorRef]);
   const keys = (e) => {
     const list = [...e.currentTarget.querySelectorAll('.emcd-menu-item:not(:disabled)')];
     const i = list.indexOf(document.activeElement);
@@ -1607,9 +1630,9 @@ export const Menu = React.forwardRef(function Menu({ size = 'm', search = false,
     e.preventDefault(); list[(i + step + list.length) % list.length].focus();
   };
   return h(MenuCtx.Provider, { value: { size, role } },
-    h('div', { ref, className: cx('emcd-menu', className), ...rest },
+    h('div', { ref: root, className: cx('emcd-menu', className), style: anchorRef ? { zIndex: 'var(--layer-dropdown, 1000)', ...style } : style, ...rest },
       search && h(Input, { placeholder: searchPlaceholder, 'aria-label': searchPlaceholder, leading: I.search(), onChange: onSearch ? (e) => onSearch(e.target.value, e) : undefined }),
-      h('div', { id, role, 'aria-label': label, className: 'emcd-menu__items', onKeyDown: role === 'menu' ? keys : undefined },
+      h('div', { id, role, 'aria-label': label, 'aria-multiselectable': role === 'listbox' && multiple ? true : undefined, className: 'emcd-menu__items', onKeyDown: role === 'menu' ? keys : undefined },
         items ? items.map((it, i) => it.divider ? h('hr', { key: i, className: 'emcd-menu__line', role: 'separator' })
           : it.group ? h('div', { key: i, className: 'emcd-menu__group', role: 'presentation' }, it.group)
             : h(MenuItem, { key: it.value ?? i, ...it })) : children)));
