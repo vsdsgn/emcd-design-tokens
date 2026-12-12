@@ -3696,6 +3696,7 @@ export const DATA = [
   },
   {
     name: 'Top bar',
+    codeProps: ['`wrapText`: boolean = false. В Level=Inner заголовок переносится с сохранением кнопок по краям.'],
     identity: ['Страница «Top bar», конструкция (`docs/patterns.md`, разделы 0.2, 1.4, 1.5). Вложены Logo (Mobile web · Root), Icon button M («Меню», «+», «Назад», действие) и Select compact (App · Root: аккаунт, монета с Coin stack). Platform App — 19.11, Level Inner — 20.11 (Publish 21.11). Beta 21.11 по репо: Status в описании набора в Figma меняется отдельно.'],
     platformsList: 'iOS, Android, Mobile web',
     what: 'Верхняя панель экранов Compact: на корневом экране — аккаунт и контекст раздела, на вложенном — «Назад» и заголовок по центру. Высота `size/top-bar/height` (Mobile web 52 · iOS / Android 64; без режима Platform — 48), подложка `surface/level-0`.',
@@ -3710,7 +3711,7 @@ export const DATA = [
       'Show action (Inner): Off по умолчанию; On — одно действие экрана, Icon button Link M. Место 40 справа остаётся и при Off — заголовок всегда по центру.',
       'Show balance (Mobile web · Root): On по умолчанию.',
     ],
-    never: 'Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; заголовок в две строки; логотип, баланс или «Меню» на App; «Назад» на корневом экране.',
+    never: 'Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; логотип, баланс или «Меню» на App; «Назад» на корневом экране.',
     anatomy: [
       'Корень — ряд, выравнивание по центру, высота `size/top-bar/height`, отступы `space/4` (верх / низ) / `space/16` (бока), зазор `space/12` (Mobile web · Root) / `space/8` (App, Inner), подложка `surface/level-0`; ширина 375 — числом (образец).',
       'Слот `Logo` (Mobile web · Root) — Logo EMCD Mono 24.',
@@ -3733,6 +3734,7 @@ export const DATA = [
       'Inner: Title — текст; Show action — по умолчанию Off. App · Root: текстовых свойств нет — подписи во вложенных Select compact.',
     ],
     content: [
+      'Для длинного названия вложенного экрана включите `wrapText`. Полный `h1` виден с переносом между «Назад» и действием, высота панели растёт (`R-TXT-04`).',
       'Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12; 08.12, E-472: в Figma у `amount` и `label` HUG без многоточия, ширина растёт с суммой; многоточие — только у экземпляра `account`, `label` FILL): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.',
       'Баланс не переносится, цифры табличные (`tabular-nums`); копейки — отдельным текстом Cents.',
       RTL + ' «Назад» (`chevron-left`) отражается.',

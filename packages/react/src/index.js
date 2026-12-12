@@ -2978,11 +2978,11 @@ export function Sheet({ open = true, title, showGrabber = true, showClose = true
   return scrim ? h('div', { className: cx('emcd-sheet-scrim', exiting && 'emcd-sheet-scrim--exit'), onClick: (e) => { if (e.target === e.currentTarget) overlayScrimDismiss(ref.current, e); } }, panel) : panel;
 }
 
-export function TopBar({ platform = 'mobile-web', level = 'root', title, onBack, backLabel = 'Назад', action, logo, account, onAccount, balance, cents, showBalance = true, onBalance, onMenu, menuLabel = 'Меню',
+export function TopBar({ platform = 'mobile-web', level = 'root', title, wrapText = false, onBack, backLabel = 'Назад', action, logo, account, onAccount, balance, cents, showBalance = true, onBalance, onMenu, menuLabel = 'Меню',
   accountOptions, accountValue, onAccountChange, coin, coins, coinOptions, coinValue, onCoinChange, onCoin, onAdd, addLabel = 'Подключить', addIcon = 'plus', className, ...rest }) {
   if (level === 'inner') {
     // Level=Inner (20.11): вложенный экран — «Назад» · заголовок по центру · место под одно действие (держит заголовок по центру)
-    return h('header', { className: cx('emcd-top-bar', 'emcd-top-bar--inner', className), 'data-platform-variant': platform, ...rest },
+    return h('header', { className: cx('emcd-top-bar', 'emcd-top-bar--inner', wrapText && 'emcd-top-bar--wrap-text', className), 'data-platform-variant': platform, ...rest },
       h(IconButton, { type: 'link', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: onBack, className: 'emcd-top-bar__back' }),
       h('h1', { className: 'emcd-top-bar__title' }, title),
       h('div', { className: 'emcd-top-bar__slot' }, action));

@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "top-bar",
  "name": "Top bar",
- "version": "859afea89846",
+ "version": "a9756c4acbd7",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -38,7 +38,7 @@
    "Show action (Inner): Off по умолчанию; On — одно действие экрана, Icon button Link M. Место 40 справа остаётся и при Off — заголовок всегда по центру.",
    "Show balance (Mobile web · Root): On по умолчанию."
   ],
-  "never": "Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; заголовок в две строки; логотип, баланс или «Меню» на App; «Назад» на корневом экране.",
+  "never": "Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; логотип, баланс или «Меню» на App; «Назад» на корневом экране.",
   "limits": {
    "figma": [],
    "text": [
@@ -158,6 +158,7 @@
   }
  ],
  "content": [
+  "Для длинного названия вложенного экрана включите `wrapText`. Полный `h1` виден с переносом между «Назад» и действием, высота панели растёт (`R-TXT-04`).",
   "Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12; 08.12, E-472: в Figma у `amount` и `label` HUG без многоточия, ширина растёт с суммой; многоточие — только у экземпляра `account`, `label` FILL): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.",
   "Баланс не переносится, цифры табличные (`tabular-nums`); копейки — отдельным текстом Cents.",
   "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. «Назад» (`chevron-left`) отражается."
@@ -347,14 +348,9 @@
   "flutter": "DsTopBar",
   "service": false,
   "props": [
-   "`platform`: mobile-web | app",
-   "`level`: root | inner",
-   "`logo`: string или слот",
-   "`showBalance`: boolean = true",
-   "`title`: string или слот",
-   "`showAction`: boolean = false"
+   "`wrapText`: boolean = false. В Level=Inner заголовок переносится с сохранением кнопок по краям."
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": null,
   "notes": [
    "`platform`: mobile-web (по умолчанию) | app; `level`: root (по умолчанию) | inner.",
@@ -377,6 +373,7 @@
     "platform",
     "level",
     "title",
+    "wrapText",
     "onBack",
     "backLabel",
     "action",
@@ -412,6 +409,7 @@
     "platform",
     "level",
     "title",
+    "wrapText",
     "backLabel",
     "logo",
     "account",

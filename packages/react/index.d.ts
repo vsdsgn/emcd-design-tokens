@@ -1425,6 +1425,8 @@ export interface TopBarProps {
   level?: 'root' | 'inner';
   /** inner: заголовок экрана (h1). */
   title?: ReactNode;
+  /** Переносит полный заголовок вложенного экрана при level="inner". */
+  wrapText?: boolean;
   /** inner: «Назад». */
   onBack?: (e?: unknown) => void;
   /** inner: подпись «Назад» для читалки. По умолчанию «Назад». */

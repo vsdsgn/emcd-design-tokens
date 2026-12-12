@@ -21,7 +21,7 @@
   - Inner (обе Platform): Icon button Link M «Назад» (`chevron-left`) → Title по центру (Label/LG Medium, одна строка) → место 40 под одно действие; зазор `space/8`.
   - Show action (Inner): Off по умолчанию; On — одно действие экрана, Icon button Link M. Место 40 справа остаётся и при Off — заголовок всегда по центру.
   - Show balance (Mobile web · Root): On по умолчанию.
-- Не делаем: Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; заголовок в две строки; логотип, баланс или «Меню» на App; «Назад» на корневом экране.
+- Не делаем: Top bar на Web; Tabs, поиск или фильтры внутри Top bar; больше одного действия справа на Inner; логотип, баланс или «Меню» на App; «Назад» на корневом экране.
 
 ## 3. Anatomy
 - Корень — ряд, выравнивание по центру, высота `size/top-bar/height`, отступы `space/4` (верх / низ) / `space/16` (бока), зазор `space/12` (Mobile web · Root) / `space/8` (App, Inner), подложка `surface/level-0`; ширина 375 — числом (образец).
@@ -64,6 +64,7 @@
 - Inner: Title — текст; Show action — по умолчанию Off. App · Root: текстовых свойств нет — подписи во вложенных Select compact.
 
 ## 6. Content / slots
+- Для длинного названия вложенного экрана включите `wrapText`. Полный `h1` виден с переносом между «Назад» и действием, высота панели растёт (`R-TXT-04`).
 - Title — одна строка, усечение многоточием; длинное имя аккаунта — многоточие (App — по max-width `size/select-compact/max`). Баланс (`_Top bar trigger`) — одна строка, не усекается (03.12; 08.12, E-472: в Figma у `amount` и `label` HUG без многоточия, ширина растёт с суммой; многоточие — только у экземпляра `account`, `label` FILL): от 1 000 000 продукт сокращает до передачи до K / M с 2 знаками («$1.23M»), копейки Cents тогда скрываются.
 - Баланс не переносится, цифры табличные (`tabular-nums`); копейки — отдельным текстом Cents.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. «Назад» (`chevron-left`) отражается.
@@ -109,7 +110,7 @@
 Код в репо: React `packages/react/src/index.js` (`TopBar`), Vue `packages/vue/src/DsTopBar.vue`, CSS `claude-ds/components/TopBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsTopBar>`; Flutter: `DsTopBar`.
-- Props: `platform`: mobile-web | app; `level`: root | inner; `logo`: string или слот; `showBalance`: boolean = true; `title`: string или слот; `showAction`: boolean = false.
+- Props: `wrapText`: boolean = false. В Level=Inner заголовок переносится с сохранением кнопок по краям..
 - `platform`: mobile-web (по умолчанию) | app; `level`: root (по умолчанию) | inner.
 - Inner: `title`, `onBack`, `backLabel` (по умолчанию «Назад»), `action` — слот одного действия (Show action в Figma = наличие `action`).
 - Mobile web: `logo` (по умолчанию знак EMCD, 24), `account`, `balance`, `cents`, `showBalance`, `onMenu`, `menuLabel` (по умолчанию «Меню»).
