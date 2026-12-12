@@ -151,6 +151,9 @@ html, body { margin: 0; background: var(--surface-level-0); color: var(--text-pr
 .demo-worker-filter__inline > :is(.emcd-field, .emcd-tooltip-anchor) { flex: 0 1 16rem; min-width: 0; }
 .demo-worker-filter__inline > .emcd-tooltip-anchor > .emcd-field { width: 100%; }
 .demo-worker-filter__inline > .emcd-tooltip-anchor > .emcd-tooltip { max-width: 100%; }
+.demo-worker-filter__worker > .emcd-tooltip-anchor { display: block; }
+.demo-worker-filter__worker-link { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-worker-filter__worker > .emcd-tooltip-anchor > .emcd-tooltip .emcd-tooltip__text { display: block; overflow-wrap: anywhere; }
 .demo-worker-filter__site, .demo-worker-filter .emcd-empty__desc { overflow-wrap: anywhere; }
 .demo-worker-filter .emcd-select__menu .emcd-menu-item__label:has(.demo-worker-filter__site),
 .demo-worker-filter .emcd-check__text > span:has(.demo-worker-filter__site) { white-space: normal; }

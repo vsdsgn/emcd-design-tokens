@@ -6,6 +6,7 @@ const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}/demo/mining`;
 const north = 'مركز عمليات التعدين في المنطقة الشمالية North Processing Campus 48-A';
 const west = 'مركز عمليات التعدين في المنطقة الغربية West Processing Campus 72-B';
+const workerName = 'Северный вычислительный узел резервной линии 48-A · worker-1';
 const siteName = '.demo-worker-filter__site';
 
 async function fits(text, expected) {
@@ -29,11 +30,11 @@ let browser;
 try {
   browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   for (const [route, widths, directions] of [
-    ['web', [1024, 1440], ['rtl']],
+    ['web', [1024, 1440], ['ltr', 'rtl']],
     ['mw', [320, 375], ['ltr', 'rtl']]
   ]) for (const width of widths) for (const theme of ['light', 'dark']) for (const direction of directions) {
     const compact = route === 'mw';
-    const page = await browser.newPage({ viewport: { width, height: 880 }, colorScheme: theme });
+    const page = await browser.newPage({ viewport: { width, height: 880 }, colorScheme: theme, hasTouch: compact });
     page.setDefaultTimeout(4500);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -104,9 +105,44 @@ try {
 
     assert.equal(new URL(page.url()).searchParams.get('site'), 'north');
     await page.getByText('Показано 5 из 8', { exact: true }).waitFor();
-    const worker = page.getByRole('link', { name: 'worker-1', exact: true });
-    await worker.press('Enter');
+    const worker = page.getByRole('link', { name: workerName, exact: true });
+    assert.ok(await worker.evaluate(node => node.scrollWidth > node.clientWidth && getComputedStyle(node).textOverflow === 'ellipsis'));
+    if (compact) {
+      await worker.tap();
+    } else {
+      await combobox.focus();
+      let reached = false;
+      for (let step = 0; step < 12 && !reached; step++) {
+        await page.keyboard.press('Tab');
+        reached = await worker.evaluate(node => node === document.activeElement);
+      }
+      assert.ok(reached, 'The worker name is reachable with Tab');
+      const tip = page.getByRole('tooltip');
+      await tip.waitFor();
+      assert.equal(await tip.textContent(), workerName);
+      assert.equal(await worker.getAttribute('aria-describedby'), await tip.getAttribute('id'));
+      assert.ok(await tip.evaluate(node => {
+        const range = document.createRange();
+        range.selectNodeContents(node.querySelector('.emcd-tooltip__text'));
+        const outer = node.getBoundingClientRect();
+        return [...range.getClientRects()].every(rect => rect.left >= Math.max(0, outer.left) - 1 &&
+          rect.right <= Math.min(innerWidth, outer.right) + 1 && rect.bottom <= outer.bottom + 1);
+      }));
+      await page.keyboard.press('Escape');
+      await tip.waitFor({ state: 'hidden' });
+      assert.ok(await worker.evaluate(node => node === document.activeElement));
+      await worker.press('Enter');
+    }
     await fits(page.locator('.emcd-kv-list').locator(siteName), north);
+    const fullName = page.locator('.emcd-kv__value').getByText(workerName, { exact: true });
+    await fullName.waitFor();
+    assert.ok(await fullName.evaluate(node => {
+      const value = node.closest('.emcd-kv').getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return [...range.getClientRects()].every(rect => rect.left >= value.left - 1 && rect.right <= value.right + 1 &&
+        rect.bottom <= value.bottom + 1);
+    }));
     const returnLink = compact ? page.getByRole('link', { name: 'К списку воркеров' })
       : page.getByRole('navigation', { name: 'Хлебные крошки' }).getByRole('link', { name: 'Воркеры', exact: true });
     await returnLink.press('Enter');

@@ -2498,6 +2498,7 @@
     north: ['مركز عمليات التعدين في المنطقة الشمالية', 'North Processing Campus 48-A'],
     retired: ['مركز عمليات التعدين في المنطقة الغربية', 'West Processing Campus 72-B']
   };
+  var LONG_WORKER_NAME = 'Северный вычислительный узел резервной линии 48-A · worker-1';
 
   function WebWorkerDetails({ worker, site, listUrl }) {
     var expanded = React.useSyncExternalStore(subscribeDashboardViewport, dashboardIsExpanded);
@@ -2558,7 +2559,7 @@
     var count = Number(Boolean(applied.site)) + Number(applied.data);
     var rows = sortWorkersByRejects(BULK_WORKERS.filter(function (row) {
       return (!applied.site || row.siteKey === applied.site) &&
-        (!applied.data || row.rejects != null) && row.name.toLowerCase().includes(term);
+        (!applied.data || row.rejects != null) && workerName(row).toLowerCase().includes(term);
     }), applied.order);
     var dirty = draft.order !== applied.order || draft.site !== applied.site || draft.data !== applied.data;
 
@@ -2574,6 +2575,18 @@
       if (row) next.searchParams.set('worker', row.name);
       else next.searchParams.delete('worker');
       return next.href;
+    }
+
+    function workerName(row) {
+      return longValues && row.name === 'worker-1' ? LONG_WORKER_NAME : row.name;
+    }
+
+    function workerLink(row) {
+      var name = workerName(row);
+      var longName = name !== row.name;
+      var link = h('a', { href: detailUrl(row), className: longName ? 'demo-bulk__link demo-worker-filter__worker-link' : 'demo-bulk__link' }, name);
+      return compact || !longName ? link
+        : h('div', { className: 'demo-worker-filter__worker' }, h(E.Tooltip, { placement: 'bottom', text: name }, link));
     }
 
     function save(nextFilters) {
@@ -2621,11 +2634,14 @@
 
     var worker = new URL(location.href).searchParams.get('worker');
     var details = withFilters && BULK_WORKERS.find(function (row) { return row.name === worker; });
-    if (details && !compact) return h(WebWorkerDetails, { worker: details, site: siteName(details.siteKey), listUrl: detailUrl(null) });
+    if (details && !compact) return h(WebWorkerDetails, {
+      worker: { ...details, name: workerName(details) }, site: siteName(details.siteKey), listUrl: detailUrl(null)
+    });
     if (details) return h(Shell, { tab: 'Воркеры' },
-      h('section', { 'aria-label': details.name, className: 'demo-worker-state' },
-        h(E.SectionHeader, { title: details.name, level: 2 }),
+      h('section', { 'aria-label': workerName(details), className: 'demo-worker-state' },
+        h(E.SectionHeader, { title: workerName(details), level: 2 }),
         h(E.Card, { padding: 'l' }, h('dl', { className: 'emcd-kv-list' },
+          longValues && h(E.KeyValueRow, { label: 'Имя воркера', value: workerName(details) }),
           h(E.KeyValueRow, { label: 'Площадка', value: siteName(details.siteKey) }),
           h(E.KeyValueRow, { label: 'Реджекты · 24 ч', value: workerRejects(details) }))),
         h('a', { href: detailUrl(null), className: 'demo-bulk__link' }, 'К списку воркеров')));
@@ -2648,13 +2664,13 @@
       ? h('ul', { className: 'emcd-list demo-worker-state__list', 'aria-label': 'Воркеры' },
         rows.map(function (row, i) {
           return h(E.ListItem, { key: row.id, as: 'li', size: 'm',
-            label: withFilters ? h('a', { href: detailUrl(row), className: 'demo-bulk__link' }, row.name) : row.name,
+            label: withFilters ? workerLink(row) : row.name,
             description: siteName(row.siteKey), trailing: workerRejects(row), divider: i < rows.length - 1 });
         }))
       : h(E.Table, { label: 'Воркеры', density: 'regular', rows: rows,
         sort: { key: 'rejects', dir: applied.order }, onSort: function (next) { save({ ...applied, order: next.dir }); },
         columns: [
-          { key: 'name', label: 'Воркер', render: function (row) { return h('a', { href: detailUrl(row), className: 'demo-bulk__link' }, row.name); } },
+          { key: 'name', label: 'Воркер', render: workerLink },
           { key: 'site', label: 'Площадка', render: function (row) { return siteName(row.siteKey); } },
           { key: 'rejects', label: 'Реджекты · 24 ч', sortable: true, align: 'end', render: workerRejects }
         ] });
