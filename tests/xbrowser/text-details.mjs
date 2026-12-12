@@ -11,6 +11,7 @@ const vueModules = new Map();
 const long = 'Северная площадка تعدين c резервным подключением NordicLane2026ExtendedIdentifier';
 
 function fixture(framework, dir, mode) {
+  const classProp = framework === 'vue' ? 'class' : 'className';
   const items = `
     const list = h(ListItem, { textDetails: mode, label: long, id: 'list' });
     const short = h(ListItem, { textDetails: mode, label: 'Пул', id: 'short' });
@@ -27,19 +28,24 @@ function fixture(framework, dir, mode) {
     const shortLegend = h(LegendItem, { textDetails: mode, label: 'Реджекты', id: 'short-legend' });
     const busyLegend = h(LegendItem, { textDetails: mode, label: long, skeleton: true, id: 'busy-legend' });
     const actionLegend = (selected, onClick) => h(LegendItem, { wrapLabel: true, label: long, value: '4.5', showValue: true, selected, ${framework === 'vue' ? 'interactive: true,' : ''} onClick, id: 'action-legend' });
-    const compactLegend = h(LegendItem, { label: long, ${framework === 'vue' ? 'interactive: true,' : ''} onClick: () => {}, id: 'compact-legend' });`;
+    const compactLegend = h(LegendItem, { label: long, ${framework === 'vue' ? 'interactive: true,' : ''} onClick: () => {}, id: 'compact-legend' });
+    const kv = h('dl', { ${classProp}: 'emcd-kv-list' }, h(KeyValueRow, { textDetails: mode, label: long, value: '0.00050000 BTC', id: 'kv' }));
+    const fitKv = h('dl', { ${classProp}: 'emcd-kv-list emcd-fit' }, [
+      h(KeyValueRow, { textDetails: mode, label: long, value: '0.00050000 BTC', leader: true, id: 'fit-kv' }),
+      h(KeyValueRow, { textDetails: mode, label: 'Сумма', value: '0 BTC', id: 'short-kv' }),
+      h(KeyValueRow, { textDetails: mode, label: long, skeleton: true, id: 'skeleton-kv' })]);`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
     <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
     <script type="module">
-      import { ChartMetric, LegendItem, ListItem, Table, TableCell } from '/packages/react/src/index.js';
+      import { ChartMetric, KeyValueRow, LegendItem, ListItem, Table, TableCell } from '/packages/react/src/index.js';
       const h = React.createElement;
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
       function Fixture() {
         const [selected, setSelected] = React.useState(false);
-        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)));
+        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected, () => setSelected(previous => !previous)));
       }
       ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>` : `
@@ -47,6 +53,7 @@ function fixture(framework, dir, mode) {
     <script type="module">
       import { createApp, h, ref } from 'vue';
       import ChartMetric from '/packages/vue/src/DsChartMetric.vue';
+      import KeyValueRow from '/packages/vue/src/DsKeyValueRow.vue';
       import LegendItem from '/packages/vue/src/DsLegendItem.vue';
       import ListItem from '/packages/vue/src/DsListItem.vue';
       import Table from '/packages/vue/src/DsTable.vue';
@@ -55,7 +62,7 @@ function fixture(framework, dir, mode) {
       const customMetric = h(ChartMetric, { textDetails: mode, label: long, id: 'custom-metric' }, { label: () => h('em', 'Своя подпись') });
       const selected = ref(false);
       const toggleLegend = () => { selected.value = !selected.value; };
-      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend)] }).mount('main');
+      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), kv, fitKv, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, compactLegend, actionLegend(selected.value, toggleLegend)] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
@@ -84,10 +91,18 @@ try {
       return route.fulfill({ contentType: 'text/javascript', body: vueModules.get(path) });
     });
     await page.goto(`${base}/text-details.html`);
-    for (const selector of ['#list', '#grid td', '#cell', '#metric', '#legend']) {
+    for (const selector of ['#list', '#grid td', '#cell', '#metric', '#legend', '#kv', '#fit-kv']) {
       const scope = page.locator(selector);
       const trigger = scope.getByRole(touch ? 'button' : 'group', { name: long, exact: true });
-      assert.ok(await trigger.evaluate(node => node.scrollWidth > node.clientWidth));
+      assert.ok(await trigger.evaluate(node => node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight));
+      if (selector === '#kv') {
+        assert.ok(await trigger.evaluate(node => node.scrollHeight > node.clientHeight &&
+          node.scrollWidth <= node.clientWidth &&
+          node.clientHeight === 2 * parseFloat(getComputedStyle(node).lineHeight)));
+      }
+      if (selector === '#fit-kv') {
+        assert.ok(await trigger.evaluate(node => node.clientHeight === parseFloat(getComputedStyle(node).lineHeight)));
+      }
       if (touch) {
         await trigger.tap();
         assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
@@ -95,6 +110,11 @@ try {
         await panel.waitFor();
         assert.equal(await panel.textContent(), long);
         assert.ok(await panel.evaluate(node => node.scrollWidth <= node.clientWidth));
+        if (selector === '#kv' || selector === '#fit-kv') {
+          const value = scope.locator('dd');
+          assert.equal(await value.textContent(), '0.00050000 BTC');
+          assert.ok(await value.evaluate(node => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight));
+        }
         await trigger.press('Enter');
         await panel.waitFor({ state: 'hidden' });
       } else {
@@ -120,6 +140,12 @@ try {
     assert.equal(await page.locator('#busy-metric').getAttribute('aria-busy'), 'true');
     assert.equal(await page.locator('#short-legend button, #short-legend [tabindex], #busy-legend .emcd-text-details').count(), 0);
     assert.equal(await page.locator('#legend .emcd-legend-item__value').textContent(), '4.5');
+    assert.equal(await page.locator('#short-kv button, #short-kv [tabindex], #skeleton-kv .emcd-text-details').count(), 0);
+    for (const selector of ['#kv', '#fit-kv']) {
+      const value = page.locator(`${selector} dd`);
+      assert.equal(await value.textContent(), '0.00050000 BTC');
+      assert.ok(await value.evaluate(node => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight));
+    }
     const actionLegend = page.getByRole('button', { name: `${long} 4.5`, exact: true }).and(page.locator('#action-legend'));
     assert.equal(await actionLegend.locator('button, [tabindex]').count(), 0);
     const fullLabel = actionLegend.locator('.emcd-legend-item__label');

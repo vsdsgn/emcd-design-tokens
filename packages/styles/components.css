@@ -2954,7 +2954,7 @@ button.emcd-profile__row:focus-visible { box-shadow: 0 0 0 var(--border-width-fo
 :where(.emcd-fit) .emcd-text-block__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where(.emcd-fit) .emcd-text-block__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
-/* Optional full text for static list labels and table cells. */
+/* Optional full text for truncated component labels. */
 .emcd-text-details { display: block; min-inline-size: 0; max-inline-size: 100%; }
 .emcd-text-details > .emcd-tooltip-anchor { display: flex; min-inline-size: 0; }
 .emcd-text-details > .emcd-tooltip-anchor > .emcd-tooltip { position: fixed; right: auto; bottom: auto; transform: none; }
@@ -2963,6 +2963,9 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
 .emcd-text-details__label:focus-visible { outline: 2px solid var(--border-focus-ring); outline-offset: 1px; }
 .emcd-text-details__expanded { display: block; white-space: normal; overflow-wrap: anywhere; }
 .emcd-text-details__expanded[hidden] { display: none; }
+
+.emcd-kv__key-text.emcd-text-details__label { display: -webkit-box; color: inherit; font: inherit; overflow-wrap: anywhere; }
+:where(.emcd-fit) .emcd-kv__key-text.emcd-text-details__label { display: block; }
 
 .emcd-legend-item__label--wrap { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
 

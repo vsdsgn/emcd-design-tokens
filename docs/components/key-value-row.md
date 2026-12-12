@@ -57,6 +57,7 @@
 ## 6. Content / slots
 - Key — название параметра; Value — значение с единицей («0.00050000 BTC»; десятичная точка во всех локалях, решение 17.11).
 - Длинный текст: название — до двух строк, в emcd-fit одна строка с многоточием; значение — до 200 px, но не шире контейнера, с переносом без усечения, включая длинную последовательность цифр. При нехватке ширины значение переходит под название с зазором space/4; высота строки растёт. Продукт передаёт необходимую точность; DS не округляет и не сокращает значение. Политика K / M — отдельный незакрытый R-DAT-05. Min ширины size/row/content-min (120) остаётся в next-major NM-17.
+- Чтобы раскрыть усечённое строковое название, используйте `textDetails="tooltip"` на Web или `textDetails="inline"` на сенсорном экране. Оба режима работают с ограничением в одну и две строки. Значение остаётся видимым в самой строке (`R-TXT-04`, `R-DAT-04`).
 - Языки (de, ar, hi, th, ja, kk): значение переносится без усечения; предел строк названия сохраняется.
 - RTL: название и значение меняются местами (порядок зеркалит контейнер); числа и тикеры не зеркалятся.
 - Текст 200 %: значение показано целиком, высота строки растёт; при нехватке ширины — под названием. Тултип не заменяет видимое полное значение (R-DAT-04).
@@ -69,6 +70,7 @@
 
 ## 9. Accessibility
 - В коде — `dl` / `dt` / `dd`: название — `dt`, значение — `dd`.
+- При фактическом усечении `textDetails` даёт доступ к полному названию через фокус или кнопку раскрытия. У короткого названия и Skeleton фокус остаётся в прежнем порядке. За доступность названия из слота отвечает потребитель.
 - Итог отличается не только цветом: линия сверху и Medium.
 
 ## 10. Tokens
@@ -94,7 +96,7 @@
 Код в репо: React `packages/react/src/index.js` (`KeyValueRow`), Vue `packages/vue/src/DsKeyValueRow.vue`, CSS `claude-ds/components/KeyValueRow/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsKeyValueRow>`; Flutter: `DsKeyValueRow`.
-- Props: `emphasis`: default | total | muted; `leader`: boolean; `label` (Key в Figma: `key` занят во Vue и React); `value`: строка или слот; `state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен); `noDataText`, `staleLabel` — тексты для читалки.
+- Props: `emphasis`: default | total | muted; `leader`: boolean; `label` (Key в Figma: `key` занят во Vue и React); `textDetails`: tooltip | inline для строкового `label`; `value`: строка или слот; `state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен); `noDataText`, `staleLabel` — тексты для читалки.
 - Состояния (Default, Skeleton, No data, Stale): Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); сочетаются с любым `emphasis` и `leader` — матрица Figma полная, 24 (ит. 2, E-543); высота строки в No data и Stale = Default (часы не задают базовую линию; проверка в Chromium — `npm run test:layout`).
 
 ## 14. Acceptance (2026-12-08)

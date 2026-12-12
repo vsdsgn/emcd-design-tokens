@@ -1404,7 +1404,7 @@ function TextDetails({ text, mode, className }) {
     if (!box) return undefined;
     const check = () => {
       const label = box.querySelector('.emcd-text-details__label');
-      const next = label.scrollWidth > label.clientWidth;
+      const next = label.scrollWidth > label.clientWidth || label.scrollHeight > label.clientHeight;
       setClipped(next);
       if (!next) setExpanded(false);
     };
@@ -1977,7 +1977,7 @@ export function NavItem({ label, children, icon: ic = 'dots-grid', href, selecte
 /** Key-value row — «название — значение» в сводке (dt + dd; ряд строк оборачивать в <dl class="emcd-kv-list">). label — название (Key в Figma: `key` занят в React и Vue).
  *  emphasis: default | total (итог: одна, последней, линия сверху, Medium) | muted (второстепенная); leader — точечная линия от названия к значению.
  *  skeleton — загрузка: название остаётся, значение — плашка высотой строки. */
-export function KeyValueRow({ emphasis = 'default', leader = false, label, value, children, skeleton: skeletonProp = false, state = 'default', noDataText = 'Нет данных', staleLabel = 'Данные устарели', className, ...rest }) {
+export function KeyValueRow({ emphasis = 'default', leader = false, label, value, children, skeleton: skeletonProp = false, state = 'default', noDataText = 'Нет данных', staleLabel = 'Данные устарели', textDetails, className, ...rest }) {
   // 08.12 (GOAL-7 Q2): state — default | skeleton | no-data («—» text/tertiary; ноль — «0», это значение) | stale (значение text/secondary, часы перед ним; давность — один раз в шапке блока)
   const root = React.useRef(null);
   React.useEffect(() => { if (root.current && root.current.parentElement?.tagName !== 'DL') devWarn('KeyValueRow.parent', 'поместите строки непосредственно в <dl class="emcd-kv-list">.'); }, []);
@@ -1987,7 +1987,8 @@ export function KeyValueRow({ emphasis = 'default', leader = false, label, value
     : st === 'no-data' ? [h('span', { key: 'd', 'aria-hidden': true }, DATA_DASH), h('span', { key: 's', className: 'emcd-sr-only' }, noDataText)]
       : st === 'stale' ? [h('span', { key: 'i', className: 'emcd-kv__stale', role: 'img', 'aria-label': staleLabel }, I.clock()), h('span', { key: 'v' }, bidiValue(value ?? children))] : bidiValue(value ?? children);
   return h('div', { ref: root, className: cx('emcd-kv', emphasis !== 'default' && 'emcd-kv--' + emphasis, leader && 'emcd-kv--leader', skeleton && 'emcd-kv--skeleton', (st === 'no-data' || st === 'stale') && 'emcd-kv--' + st, className), 'aria-busy': skeleton || undefined, ...rest },
-    h('dt', { className: 'emcd-kv__key' }, h('span', { className: 'emcd-kv__key-text' }, label)),
+    h('dt', { className: 'emcd-kv__key' }, textDetails && !skeleton && typeof label === 'string'
+      ? h(TextDetails, { text: label, mode: textDetails, className: 'emcd-kv__key-text' }) : h('span', { className: 'emcd-kv__key-text' }, label)),
     h('dd', { className: 'emcd-kv__value' }, body));
 }
 

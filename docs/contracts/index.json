@@ -495,7 +495,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "59fcb871ddce",
+   "version": "53758fd7a48c",
    "file": "key-value-row.json",
    "md": "docs/components/key-value-row.md"
   },

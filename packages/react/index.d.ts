@@ -906,6 +906,8 @@ export interface KeyValueRowProps {
   leader?: boolean;
   /** Название (Key в Figma): `key` зарезервирован в React и Vue. До двух строк. */
   label: ReactNode;
+  /** Полное строковое название при усечении. tooltip — Web, inline — сенсорный экран. */
+  textDetails?: 'tooltip' | 'inline';
   /** Значение в формате локали с единицей; до 200 px, перенос без усечения (R-DAT-04). */
   value?: ReactNode;
   /** Загрузка (State=Skeleton): название остаётся, значение — плашка той же высоты. */

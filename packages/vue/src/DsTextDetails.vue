@@ -13,7 +13,7 @@ watch([root, () => props.text, () => props.mode], ([box], _, onCleanup) => {
   if (!box) return;
   const check = () => {
     const label = box.querySelector('.emcd-text-details__label');
-    const next = label.scrollWidth > label.clientWidth;
+    const next = label.scrollWidth > label.clientWidth || label.scrollHeight > label.clientHeight;
     clipped.value = next;
     if (!next) expanded.value = false;
   };
