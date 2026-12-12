@@ -89,6 +89,7 @@
 ## 9. Accessibility
 - `role="dialog"`, `aria-modal="true"`, `aria-labelledby` на заголовок.
 - Фокус заперт внутри; Esc закрывает (кроме необратимых шагов); фокус возвращается на триггер.
+- При `wrapText` начальный фокус остаётся на диалоге, если выбранный контрол находится за пределами видимой части. Чтение начинается с шапки.
 - Крестик — Icon button с именем («Закрыть»).
 - Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Button и Icon button.
 
@@ -125,7 +126,7 @@
 Код в репо: React `packages/react/src/index.js` (`Modal`), Vue `packages/vue/src/DsModal.vue`, CSS `claude-ds/components/Modal/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsModal>`; Flutter: `DsModal`.
-- Props: `width`: sm | md | lg; `header`: title | coin | empty | illustration; `footer`: single | stacked | horizontal | none; `title`: string или слот; `divider`: boolean = false; `showClose`: boolean = true; `children` (React) / слот по умолчанию (Vue); `actions` (React) / слот `footer` (Vue); `description`: string или слот (описание под заголовком показывается, когда передано); `illustration`: узел (React) / слот `illustration` (Vue).
+- Props: `wrapText`: boolean = false. Показывает название и описание целиком с переносом в шапках Title, Coin и Illustration. При нехватке высоты прокручивается весь диалог..
 - Прокрутка (03.12, только добавлено, API прежний): `.emcd-modal` — `max-height: calc(100dvh - 2 × var(--layout-margin))`, колонка flex; `.emcd-modal__body` — `overflow-y: auto`, `min-height: 0`; шапка и Footer не прокручиваются.
 - Пределы строк в CSS (03.12): `.emcd-modal__title` — 2 строки «…»; Header=Coin — заголовок и `description` («тикер · сеть») по одной строке «…». Header=Illustration (03.12): `header="illustration"` + слот `illustration` (React prop, Vue `#illustration`) — крестик в строке шапки, ниже иллюстрация, заголовок и описание по центру; описание — до 3 строк «…» (`-webkit-line-clamp: 3`). Size — prop `width` sm · md (по умолчанию) · lg.
 - Контроллер слоёв (05.12, E-110 / E-112; общий с Sheet, в React и Vue — `packages/vue/src/overlay.js`, копия в `react/src/index.js`): фокус заперт в окне (Tab / Shift+Tab по кругу), начальный — `[data-autofocus]` или первый контрол (не крестик), после закрытия — на триггер; прокрутка страницы заблокирована; Escape и клик по затемнению — только у верхнего слоя. `scrim={false}` (встроено в макет) — только стек Escape.

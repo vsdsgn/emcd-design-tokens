@@ -60,7 +60,12 @@ function overlayOnFocusIn(e) {
 function overlayInitialFocus(el) {
   const auto = el.querySelector('[data-autofocus], [autofocus]');
   const list = overlayFocusables(el);
-  const target = auto || list.find((n) => !n.matches('.emcd-modal__close, .emcd-sheet__close, .emcd-side-panel__close')) || list[0] || el;
+  let target = auto || list.find((n) => !n.matches('.emcd-modal__close, .emcd-sheet__close, .emcd-side-panel__close')) || list[0] || el;
+  if (target !== el && el.matches('.emcd-modal--wrap-text, .emcd-sheet--wrap-text')) {
+    const panel = el.getBoundingClientRect();
+    const control = target.getBoundingClientRect();
+    if (control.top < panel.top || control.bottom > panel.bottom) target = el;
+  }
   if (target === el && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
   try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
 }
@@ -115,7 +120,10 @@ function overlaySwipe(el, opts) {
   if (typeof window === 'undefined' || !el) return () => {};
   let start = null;
   el.style.transform = ''; // окно открыли снова (в т.ч. во время ухода после свайпа) — без остаточного сдвига
-  const handle = (t) => t instanceof Element && t.closest('.emcd-sheet__grabber, .emcd-sheet__header') && !t.closest('button, a, input, select, textarea, [role="button"]');
+  const handle = (t) => {
+    const selector = el.classList.contains('emcd-sheet--wrap-text') ? '.emcd-sheet__grabber' : '.emcd-sheet__grabber, .emcd-sheet__header';
+    return t instanceof Element && t.closest(selector) && !t.closest('button, a, input, select, textarea, [role="button"]');
+  };
   const down = (e) => {
     if ((e.pointerType === 'mouse' && e.button !== 0) || !handle(e.target)) return;
     start = { y: e.clientY, t: e.timeStamp, dy: 0, id: e.pointerId };

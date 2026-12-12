@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "modal",
  "name": "Modal",
- "version": "db9bf9f65b32",
+ "version": "65f18e713b6c",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -239,6 +239,7 @@
  "a11y": [
   "`role=\"dialog\"`, `aria-modal=\"true\"`, `aria-labelledby` на заголовок.",
   "Фокус заперт внутри; Esc закрывает (кроме необратимых шагов); фокус возвращается на триггер.",
+  "При `wrapText` начальный фокус остаётся на диалоге, если выбранный контрол находится за пределами видимой части. Чтение начинается с шапки.",
   "Крестик — Icon button с именем («Закрыть»).",
   "Кольцо фокуса — только при навигации с клавиатуры, появляется сразу, без анимации (`service-layers.md`). Кольцо и зоны нажатия — у вложенных Button и Icon button."
  ],
@@ -463,18 +464,9 @@
   "flutter": "DsModal",
   "service": false,
   "props": [
-   "`width`: sm | md | lg",
-   "`header`: title | coin | empty | illustration",
-   "`footer`: single | stacked | horizontal | none",
-   "`title`: string или слот",
-   "`divider`: boolean = false",
-   "`showClose`: boolean = true",
-   "`children` (React) / слот по умолчанию (Vue)",
-   "`actions` (React) / слот `footer` (Vue)",
-   "`description`: string или слот (описание под заголовком показывается, когда передано)",
-   "`illustration`: узел (React) / слот `illustration` (Vue)"
+   "`wrapText`: boolean = false. Показывает название и описание целиком с переносом в шапках Title, Coin и Illustration. При нехватке высоты прокручивается весь диалог."
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": null,
   "notes": [
    "Прокрутка (03.12, только добавлено, API прежний): `.emcd-modal` — `max-height: calc(100dvh - 2 × var(--layout-margin))`, колонка flex; `.emcd-modal__body` — `overflow-y: auto`, `min-height: 0`; шапка и Footer не прокручиваются.",
@@ -500,6 +492,7 @@
     "title",
     "description",
     "coin",
+    "wrapText",
     "illustration",
     "divider",
     "showClose",
@@ -522,6 +515,7 @@
     "title",
     "label",
     "description",
+    "wrapText",
     "divider",
     "showClose",
     "dismissible",

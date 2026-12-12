@@ -26,3 +26,13 @@ button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; back
 .emcd-suggest--wrap-text > .emcd-suggest__content > .emcd-suggest__text > :is(.emcd-suggest__title, .emcd-suggest__desc) {
   display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere;
 }
+
+/* Long headings and the body share one scroll container in opt-in dialogs. */
+:is(.emcd-modal--wrap-text, .emcd-sheet--wrap-text) { overflow-y: auto; overscroll-behavior: contain; }
+.emcd-modal--wrap-text > .emcd-modal__body, .emcd-sheet--wrap-text > .emcd-sheet__body { flex: 1 0 auto; overflow: visible; }
+.emcd-modal--wrap-text .emcd-modal__heading > div { flex: 1; min-width: 0; }
+.emcd-modal--wrap-text > :is(.emcd-modal__header, .emcd-modal__hero) :is(.emcd-modal__title, .emcd-modal__desc),
+.emcd-sheet--wrap-text > .emcd-sheet__header > .emcd-sheet__title {
+  display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
+}
+.emcd-sheet--wrap-text > .emcd-sheet__header { touch-action: pan-y; cursor: auto; }

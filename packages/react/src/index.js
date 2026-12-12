@@ -524,7 +524,12 @@ function overlayOnFocusIn(e) {
 function overlayInitialFocus(el) {
   const auto = el.querySelector('[data-autofocus], [autofocus]');
   const list = overlayFocusables(el);
-  const target = auto || list.find((n) => !n.matches('.emcd-modal__close, .emcd-sheet__close, .emcd-side-panel__close')) || list[0] || el;
+  let target = auto || list.find((n) => !n.matches('.emcd-modal__close, .emcd-sheet__close, .emcd-side-panel__close')) || list[0] || el;
+  if (target !== el && el.matches('.emcd-modal--wrap-text, .emcd-sheet--wrap-text')) {
+    const panel = el.getBoundingClientRect();
+    const control = target.getBoundingClientRect();
+    if (control.top < panel.top || control.bottom > panel.bottom) target = el;
+  }
   if (target === el && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
   try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
 }
@@ -579,7 +584,10 @@ function overlaySwipe(el, opts) {
   if (typeof window === 'undefined' || !el) return () => {};
   let start = null;
   el.style.transform = ''; // окно открыли снова (в т.ч. во время ухода после свайпа) — без остаточного сдвига
-  const handle = (t) => t instanceof Element && t.closest('.emcd-sheet__grabber, .emcd-sheet__header') && !t.closest('button, a, input, select, textarea, [role="button"]');
+  const handle = (t) => {
+    const selector = el.classList.contains('emcd-sheet--wrap-text') ? '.emcd-sheet__grabber' : '.emcd-sheet__grabber, .emcd-sheet__header';
+    return t instanceof Element && t.closest(selector) && !t.closest('button, a, input, select, textarea, [role="button"]');
+  };
   const down = (e) => {
     if ((e.pointerType === 'mouse' && e.button !== 0) || !handle(e.target)) return;
     start = { y: e.clientY, t: e.timeStamp, dy: 0, id: e.pointerId };
@@ -923,7 +931,7 @@ function useSwipe(ref, open, opts, scrim) {
  *  Фокус заперт в окне, начальный — [data-autofocus] или первый контрол, после закрытия — на триггер; прокрутка страницы заблокирована; Escape и фон — только у верхнего слоя.
  *  dismissible (по умолчанию true) — false для необратимого шага: Escape и клик по фону не закрывают (крестик — отдельно, showClose). scrim=false — встроенный макет: без удержания фокуса.
  *  label (08.12, E-490) — доступное имя окна без заголовка (header="empty"); без title и label — предупреждение разработки. */
-export function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, label, className }) {
+export function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, label, wrapText = false, className }) {
   const id = useId();
   const ref = React.useRef(null);
   // dismissible=false (E-111) — необратимый шаг: Escape и клик по затемнению не закрывают; крестик — по showClose отдельно
@@ -941,7 +949,7 @@ export function Modal({ open = true, header = 'title', footer = 'single', title,
   const labelled = (!!head || !!hero) && title != null && title !== '';
   const name = labelled ? undefined : label ?? (typeof title === 'string' && title !== '' ? title : undefined);
   if (open && !labelled && !name) devWarn('Modal.label', 'у окна нет доступного имени: задайте title (шапка) или label (header="empty").');
-  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': name, 'data-open': '', ref, tabIndex: -1 },
+  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', wrapText && 'emcd-modal--wrap-text', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': name, 'data-open': '', ref, tabIndex: -1 },
     h('div', { className: cx('emcd-modal__header', hero && 'emcd-modal__header--illustration') }, head, close),
     hero,
     divider && h('hr', { className: 'emcd-modal__divider' }),
@@ -2942,7 +2950,7 @@ export function ChartCard({ label, title, value, caption, tabs, tab, defaultTab,
  *  Контроллер слоёв как у Modal (фокус, возврат на триггер, блокировка прокрутки, Escape / фон только у верхнего слоя); свайп вниз за грабер или шапку закрывает.
  *  dismissible (по умолчанию true) — false: Escape, фон и свайп не закрывают (шторка возвращается). open=false — уход за motion/duration/exit (05.12), затем снятие;
  *  свайп, после которого onClose шторку не закрыл, — шторка возвращается на место. */
-export function Sheet({ open = true, title, showGrabber = true, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', headerActions, footer, fullHeight = false, scrim = true, children, className, ...rest }) {
+export function Sheet({ open = true, title, showGrabber = true, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', headerActions, footer, fullHeight = false, scrim = true, wrapText = false, children, className, ...rest }) {
   const id = useId();
   const ref = React.useRef(null);
   const opts = { dismissible, onDismiss: (e) => { if (onClose) onClose(e); } };
@@ -2958,7 +2966,7 @@ export function Sheet({ open = true, title, showGrabber = true, showClose = true
     return overlayExit(ref.current, () => setShown(false));
   }, [open, shown]);
   if (!open && !shown) return null;
-  const panel = h('section', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, 'aria-hidden': exiting || undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit', className), ...rest },
+  const panel = h('section', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, 'aria-hidden': exiting || undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit', wrapText && 'emcd-sheet--wrap-text', className), ...rest },
     showGrabber && hasPointerDismiss && h('span', { className: 'emcd-sheet__grabber', 'aria-hidden': true }),
     (title != null || showClose || headerActions) && h('div', { className: 'emcd-sheet__header' },
       h('h2', { id, className: 'emcd-sheet__title' }, title),

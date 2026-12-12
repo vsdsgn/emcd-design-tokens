@@ -10,6 +10,7 @@ import { overlayOpen, overlayScrimDismiss, overlaySwipe, overlayExit } from './o
 const props = defineProps({
   open: { type: Boolean, default: true },
   title: String,
+  wrapText: Boolean,
   showGrabber: { type: Boolean, default: true },
   showClose: { type: Boolean, default: true },
   dismissible: { type: Boolean, default: true }, // false — Escape, фон и свайп не закрывают (E-111)
@@ -40,7 +41,7 @@ onBeforeUnmount(() => { stopSwipe(); stopOverlay(); if (cancelExit) cancelExit()
 </script>
 <template>
   <div v-if="(open || exiting) && scrim" :class="['emcd-sheet-scrim', exiting && 'emcd-sheet-scrim--exit']" @click.self="overlayScrimDismiss(panel, $event)">
-    <section ref="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-labelledby="title || slots.title ? id : undefined" :aria-hidden="exiting || undefined" :class="['emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit']">
+    <section ref="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-labelledby="title || slots.title ? id : undefined" :aria-hidden="exiting || undefined" :class="['emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit', wrapText && 'emcd-sheet--wrap-text']">
       <span v-if="showGrabber && hasPointerDismiss" class="emcd-sheet__grabber" aria-hidden="true" />
       <div class="emcd-sheet__header">
         <h2 :id="id" class="emcd-sheet__title"><slot name="title">{{ title }}</slot></h2>
@@ -51,7 +52,7 @@ onBeforeUnmount(() => { stopSwipe(); stopOverlay(); if (cancelExit) cancelExit()
       <div v-if="slots.footer" class="emcd-sheet__footer"><slot name="footer" /></div>
     </section>
   </div>
-  <section v-else-if="open || exiting" ref="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-labelledby="title || slots.title ? id : undefined" :aria-hidden="exiting || undefined" :class="['emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit']">
+  <section v-else-if="open || exiting" ref="panel" tabindex="-1" role="dialog" aria-modal="true" :aria-labelledby="title || slots.title ? id : undefined" :aria-hidden="exiting || undefined" :class="['emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit', wrapText && 'emcd-sheet--wrap-text']">
     <span v-if="showGrabber && hasPointerDismiss" class="emcd-sheet__grabber" aria-hidden="true" />
     <div class="emcd-sheet__header">
       <h2 :id="id" class="emcd-sheet__title"><slot name="title">{{ title }}</slot></h2>

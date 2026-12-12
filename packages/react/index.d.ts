@@ -151,6 +151,8 @@ export interface ModalProps {
   title?: ReactNode;
   description?: ReactNode;
   coin?: ReactNode;
+  /** Полный заголовок и описание с переносом. Высокое окно прокручивается целиком. */
+  wrapText?: boolean;
   /** Слот иллюстрации — только header="illustration". */
   illustration?: ReactNode;
   divider?: boolean;
@@ -1603,6 +1605,8 @@ export interface SheetProps {
   open?: boolean;
   /** Заголовок шторки (h2, heading/md Bold). */
   title?: ReactNode;
+  /** Полный заголовок с переносом. Высокая шторка прокручивается целиком. */
+  wrapText?: boolean;
   /** Грабер сверху. По умолчанию true. */
   showGrabber?: boolean;
   showClose?: boolean;
