@@ -445,6 +445,21 @@ both('Состояния данных', async (side, mount) => {
   await m.unmount();
 });
 
+both('R-SEM-02 · StatCard показывает тон подтверждённого значения', async (side, mount) => {
+  for (const tone of ['success', 'warning', 'danger']) {
+    for (const loading of [{ state: 'skeleton' }, { skeleton: true, state: 'error' }]) {
+      const m = await mount('StatCard', { label: 'Хешрейт', value: '42', tone, ...loading });
+      const card = q('.emcd-stat');
+      check(`${side} StatCard ${JSON.stringify(loading)} с tone=${tone}: загрузка нейтральна`,
+        card.classList.contains('emcd-stat--skeleton') && card.getAttribute('aria-busy') === 'true' && !card.classList.contains(`emcd-stat--${tone}`), card.className);
+      await m.unmount();
+    }
+    const m = await mount('StatCard', { label: 'Хешрейт', value: '42', tone });
+    check(`${side} StatCard с tone=${tone}: значение в заданном тоне`, !!q(`.emcd-stat--${tone}`) && txt('.emcd-stat__value')[0] === '42');
+    await m.unmount();
+  }
+});
+
 // ── Суммы и адреса
 both('Input amount и Address', async (side, mount) => {
   const got = [];

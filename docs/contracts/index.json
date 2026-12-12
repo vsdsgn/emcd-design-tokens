@@ -990,7 +990,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "0ea3b315d7ad",
+   "version": "88f671d8ad01",
    "file": "stat-card.json",
    "md": "docs/components/stat-card.md"
   },

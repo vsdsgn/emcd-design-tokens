@@ -2030,7 +2030,7 @@ export const DATA = [
   {
     name: 'Stat card',
     codeProps: ['`tone`: neutral | danger | warning | success', '`align`: start | center', '`size`: s | m', '`label`, `value`, `unit`: строка или слот', '`info`: boolean = true (Figma Info = Off; false — в следующем major, NM-16) + `infoText`', '`delta`: boolean = true; `deltaValue`, `deltaTone`, `deltaCaption`', '`showFooter`: boolean = false; `footer`: слот', '`link`: boolean = false; `linkLabel`', '`ambientLight`: boolean = false', '`state`: default | skeleton | no-data | stale | error (`skeleton`: boolean — прежний способ, оставлен)', '`updated`: давность для stale («5 мин назад»)', '`noDataText` = «Нет данных», `errorText` = «Ошибка загрузки», `retryLabel` = «Повторить»; повтор — `onRetry` (React) / событие `retry` (Vue, `showRetry`)'],
-    codeStates: 'Skeleton, No data, Stale, Error — значения prop `state` (08.12, GOAL-7 Q2; не булевы); в No data / Stale / Error тон — neutral: тон только у подтверждённого значения. Ноль — обычное значение «0»',
+    codeStates: 'Skeleton, No data, Stale и Error используют `neutral`. При `state="default"` применяется тон подтверждённого значения. `skeleton={true}` выбирает Skeleton независимо от значения `state`. Ноль отображается как обычное значение «0».',
     what: 'Один показатель с подписью: хешрейт, баланс, начислено за 24 ч, активные воркеры. Основа дашборда.',
     use: 'одно ключевое число с подписью и динамикой (хешрейт, доход).',
     dont: 'несколько чисел для сравнения — таблица из Table row (Web) или строки List item (Compact).',

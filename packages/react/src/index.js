@@ -1246,11 +1246,10 @@ const bidiValue = (value) => typeof value === 'string' || typeof value === 'numb
 
 export function StatCard({ tone: toneProp = 'neutral', align = 'start', size = 'm', label, value, unit, info = true, infoText, delta = true, deltaValue, deltaTone = 'success', deltaCaption, showFooter = false, footer,
   link = false, linkLabel = 'Открыть список', onLink, ambientLight = false, skeleton: skeletonProp = false, state = 'default', updated, noDataText = 'Нет данных', errorText = 'Ошибка загрузки', retryLabel = 'Повторить', onRetry, className, ...rest }) {
-  // 08.12 (GOAL-7 Q2): state — default | skeleton | no-data | stale | error. Тон — только у подтверждённого значения: в no-data / stale / error плитка Neutral.
-  let tone = toneProp;
+  // Tone describes a confirmed value. Loading and unavailable states use Neutral.
   const skeleton = skeletonProp || state === 'skeleton';
   const st = skeleton ? 'skeleton' : ['no-data', 'stale', 'error'].includes(state) ? state : 'default';
-  if (st !== 'default' && st !== 'skeleton') tone = 'neutral';
+  const tone = st === 'default' ? toneProp : 'neutral';
   if (arguments[0] && arguments[0].info === undefined && infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
   // 08.12 (E-500): рост и падение различаются не только цветом Badge — у значения дельты знак («+4,2 %», «−1,3 %») или стрелка
   if (delta && deltaValue != null && typeof deltaValue === 'string' && (deltaTone === 'success' || deltaTone === 'danger') && !/[+\-−–↑↓▲▼]/.test(deltaValue)) devWarn('StatCard.deltaValue', `deltaTone="${deltaTone}" без знака в deltaValue («${deltaValue}»): рост и падение различаются только цветом — добавьте «+» / «−».`);

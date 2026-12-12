@@ -32,18 +32,18 @@ const props = defineProps({
   retryLabel: { type: String, default: 'Повторить' },
   showRetry: { type: Boolean, default: true },
   onRetry: Function, // слушатель @retry: кнопки без действия нет — «Повторить» видна только с ним (E-554, как onRetry в React)
-  skeleton: Boolean,                                 // загрузка: полосы подписи, числа и дельты (дельта — при delta), высота как у Default; тон — neutral (решает родитель)
+  skeleton: Boolean,                                 // загрузка: полосы подписи, числа и дельты (дельта — при delta), высота как у Default; тон — neutral
 });
 defineEmits(['link']);
 // 08.12 (E-500): рост и падение различаются не только цветом Badge — у значения дельты знак («+4,2 %», «−1,3 %») или стрелка
 if (props.delta && props.deltaValue && (props.deltaTone === 'success' || props.deltaTone === 'danger') && !/[+\-−–↑↓▲▼]/.test(props.deltaValue)) devWarn('StatCard.deltaValue', `deltaTone="${props.deltaTone}" без знака в deltaValue («${props.deltaValue}»): рост и падение различаются только цветом — добавьте «+» / «−».`);
 const sk = computed(() => props.skeleton || props.state === 'skeleton');
 const st = computed(() => (sk.value ? 'skeleton' : ['no-data', 'stale', 'error'].includes(props.state) ? props.state : 'default'));
-const tn = computed(() => (st.value === 'default' || st.value === 'skeleton' ? props.tone : 'neutral')); // тон — только у подтверждённого значения
+const tn = computed(() => (st.value === 'default' ? props.tone : 'neutral')); // тон — только у подтверждённого значения
 if (!isPassed('info') && props.infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
 </script>
 <template>
-  <div v-if="sk" :class="['emcd-stat', tone !== 'neutral' && `emcd-stat--${tone}`, align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', 'emcd-stat--skeleton', ambientLight && 'emcd-stat--ambient']" aria-busy="true">
+  <div v-if="sk" :class="['emcd-stat', align === 'center' && 'emcd-stat--center', size === 's' && 'emcd-stat--s', 'emcd-stat--skeleton', ambientLight && 'emcd-stat--ambient']" aria-busy="true">
     <!-- 07.12 E-150: полосы как в Figma (S 72 · 100 · 56, M 100 · 140 · 80) -->
     <div class="emcd-stat__label-row"><span class="emcd-stat__bone" :style="{ width: (size === 's' ? 72 : 100) + 'px', height: '12px' }" /></div>
     <div class="emcd-stat__value-row"><span class="emcd-stat__bone" :style="{ width: (size === 's' ? 100 : 140) + 'px', height: (size === 's' ? 16 : 20) + 'px' }" /></div>
