@@ -414,7 +414,15 @@ if (args.includes('--check')) {
   const base = JSON.parse(readFileSync(BASELINE, 'utf8')); const bad = [];
   for (const c of failed) if (!base.known.includes(key(c))) bad.push(`новая непройденная проверка: ${key(c)} — ${c.extra}`);
   const ran = new Set(result.checks.map(key)); const fixed = base.known.filter((k) => ran.has(k) && !failed.some((c) => key(c) === k));
-  for (const r of result.perf || []) { const b = (base.budgets || {})[r.id]; if (!b) continue; if (r.nodes > b.nodes * 1.1) bad.push(`${r.id}: DOM ${r.nodes} > ${b.nodes} + 10 %`); if (r.mount.total > b.mount * 3 + 50) bad.push(`${r.id}: первый рендер ${r.mount.total} мс > 3 × ${b.mount}`); }
+  for (const r of result.perf || []) {
+    const b = (base.budgets || {})[r.id];
+    if (!b) continue;
+    if (r.nodes > b.nodes * 1.1) bad.push(`${r.id}: DOM ${r.nodes} > ${b.nodes} + 10 %`);
+    const mountLimit = b.mount * 3 + 50;
+    if (r.mount.total > mountLimit) {
+      bad.push(`${r.id}: первый рендер ${r.mount.total} мс > ${mountLimit} мс (3 × ${b.mount} + 50), синхронный рендер ${r.mount.sync} мс`);
+    }
+  }
   for (const f of (result.css || {}).files || []) { const b = (base.css || {})[f.file]; if (b && f.gzipKb > b * 1.1) bad.push(`${f.file}: gzip ${f.gzipKb} КБ > ${b} + 10 %`); }
   if (fixed.length) console.log(`исправлено относительно baseline (обновите --update): ${fixed.join('; ')}`);
   if (bad.length) { console.error('Q6 --check: ' + bad.length + ' регрессий\n' + bad.join('\n')); process.exit(1); }
