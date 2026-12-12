@@ -450,7 +450,7 @@ both('Input amount и Address', async (side, mount) => {
   const got = [];
   const model = side === 'React' ? { defaultValue: '', onChange: (v) => got.push(v) } : { 'onUpdate:modelValue': (v) => got.push(v) };
   let m = await mount('InputAmount', { label: 'Вывожу', balance: '1 250.50', currency: 'USDT', rules: { decimals: 2, min: 10, max: 10000, balance: '1250.50', fee: 1, ticker: 'USDT', trim: false }, showFee: true, fee: 'Комиссия сети 1 USDT', ...model });
-  const input = q('.emcd-input-amount__value');
+  let input = q('.emcd-input-amount__value');
   const type = async (v, inputType = 'insertText') => {
     const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; set.call(input, v);
     const e = new window.InputEvent('input', { bubbles: true, inputType });
@@ -458,6 +458,18 @@ both('Input amount и Address', async (side, mount) => {
   };
   await type('12.34'); await type('12.345');
   check(`${side} InputAmount точность 2: третий знак после запятой не вводится`, got.join('|') === '12.34' && input.value === '12.34', `${got.join('|')} · поле «${input.value}»`);
+  const reported = () => {
+    const ids = (input.getAttribute('aria-describedby') || '').split(' ');
+    const error = q('.emcd-input-amount__message[role="alert"]');
+    return error && ids.includes(error.id) && input.getAttribute('aria-invalid') === 'true' ? error.textContent : '';
+  };
+  check(`${side} R-FLD-09: отказ лишней цифры при наборе виден и связан с полем`, /Не больше 2 знаков/.test(reported()));
+  await type('-12.34');
+  check(`${side} R-FLD-09: недопустимый знак при наборе отклоняется с ошибкой`,
+    reported() === 'Сумма — только число' && got.length === 1 && input.value === '12.34');
+  await type('12 USDT', 'insertFromPaste');
+  check(`${side} R-FLD-09: вставка с тикером отклоняется целиком с ошибкой`,
+    reported() === 'Сумма — только число' && got.length === 1 && input.value === '12.34');
   await type('12,34');
   check(`${side} R-FIN-09: десятичная запятая сохраняется в строковой модели без ошибки`,
     got.length === 2 && got[1] === '12,34' && input.value === '12,34' && !input.hasAttribute('aria-invalid'),
@@ -470,7 +482,17 @@ both('Input amount и Address', async (side, mount) => {
   if (side === 'React') await rClick(max); else { click(max); await tick(); }
   check(`${side} InputAmount «Макс» = баланс − комиссия (1249.5), ошибки нет, «К получению» видно до подтверждения`, /^1249\.50?$/.test(input.value) && !q('.emcd-input-amount__message') && /Комиссия сети 1 USDT/.test(q('.emcd-input-amount__fee').textContent) && /К получению 1\s249\.50?\sUSDT/.test(q('.emcd-input-amount__fee').textContent), `поле «${input.value}» · ${(q('.emcd-input-amount__fee') || { textContent: '' }).textContent}`);
   await type('0.123', 'insertFromPaste');
-  check(`${side} InputAmount: вставка длиннее точности — ошибка, не молчаливая обрезка`, /Не больше 2 знаков/.test((q('.emcd-input-amount__message') || { textContent: '' }).textContent) && input.value === '0.123', `${input.value} · ${(q('.emcd-input-amount__message') || { textContent: '' }).textContent}`);
+  check(`${side} InputAmount: вставка длиннее точности — ошибка, не молчаливая обрезка`, /Не больше 2 знаков/.test(reported()) && input.value === '0.123' && got.at(-1) === '0.123', `${input.value} · ${reported()}`);
+  await m.unmount();
+
+  m = await mount('InputAmount', { label: 'Сумма', ...model });
+  input = q('.emcd-input-amount__value');
+  await type('0.123456789', 'insertFromPaste');
+  check(`${side} R-FLD-09: без конфигурации предупреждение использует точность по умолчанию`,
+    /Не больше 8 знаков/.test(reported()) && input.value === '0.123456789' && got.at(-1) === input.value);
+  await type('0');
+  check(`${side} InputAmount: без правил ноль проходит как строка без ошибки лимита`,
+    !reported() && input.value === '0' && got.at(-1) === '0');
   await m.unmount();
 
   const ADDR = 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa';

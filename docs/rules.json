@@ -563,9 +563,8 @@
     "date": "2026-12-08",
     "ref": "docs/review/dsp-reference-2026-12-08.md §3"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/xbrowser/input-amount-edits.mjs",
+   "exceptions": []
   },
   {
    "id": "R-FLD-10",

@@ -87,6 +87,15 @@ function amountParse(text, decimals = 8) {
   if (frac.length > decimals) return { ok: false, code: 'precision', value: null }; // лишние знаки не обрезаем молча: вставка длиннее точности — ошибка
   return { ok: true, code: null, value: (int.replace(/^0+(?=\d)/, '') || '0') + (frac ? '.' + frac : '') };
 }
+// An edit that will not reach the model still needs feedback from the field.
+function amountInputRejection(value, inputType, rules = {}) {
+  if (!/^[\d\s.,]*$/.test(value)) return dataText('amount', 'format', undefined, rules.texts);
+  const digits = rules.decimals ?? 8;
+  if (inputType !== 'insertFromPaste' && amountParse(value, digits).code === 'precision') {
+    return dataText('amount', 'precision', { digits }, rules.texts);
+  }
+  return null;
+}
 // Строка → единицы; лишние знаки отбрасываются вниз (баланс, комиссия, лимиты приходят от продукта с любой точностью). Не число — null.
 function amountUnits(value, decimals = 8) {
   const p = amountParse(value, 1e9); if (!p.ok) return null;
@@ -3480,23 +3489,28 @@ export const InputAmount = React.forwardRef(function InputAmount({ state = 'defa
   infoIcon = false, infoText, infoLabel = 'Что это', message, showCurrency = true, currency, coin, onCurrency, showFee = false, fee, receive, receiveLabel = 'К получению', rules, className, ...rest }, ref) {
   const id = useId();
   const [val, setVal] = useControllable(value, defaultValue, onChange);
+  const [rejection, setRejection] = React.useState(null);
   const text = val == null ? '' : String(val);
-  const d = rules && rules.decimals != null ? rules.decimals : 8;
-  const chk = rules && text !== '' ? amountCheck(text, rules) : null;
-  const bad = !!chk && !chk.ok;
-  const st = bad && state !== 'disabled' && state !== 'skeleton' ? 'error' : state;
-  const msg = message ?? (bad ? chk.message : undefined);
+  useIsoLayoutEffect(() => { setRejection(null); }, [text]);
+  const chk = text !== '' ? amountCheck(text, rules ?? {}) : null;
+  const bad = chk && !chk.ok && (rules != null || chk.code === 'precision');
+  const st = (rejection || bad) && state !== 'disabled' && state !== 'skeleton' ? 'error' : state;
+  const msg = rejection ?? message ?? (bad ? chk.message : undefined);
   const off = st === 'disabled';
   if (st === 'skeleton') return h('div', { className: cx('emcd-input-amount', 'emcd-input-amount--skeleton', className), 'aria-busy': true });
   const onInput = (e) => {
     const raw = e.target.value;
-    if (!/^[\d\s.,  ]*$/.test(raw)) return; // только цифры и разделители
-    const pasted = e.nativeEvent && e.nativeEvent.inputType === 'insertFromPaste';
-    if (!pasted && amountParse(raw, d).code === 'precision') return; // лишние знаки не вводятся; вставка длиннее — остаётся и даёт ошибку
+    const rejected = amountInputRejection(raw, e.nativeEvent?.inputType, rules ?? {});
+    setRejection(rejected);
+    if (rejected !== null) { e.target.value = text; return; }
     setVal(raw, e);
   };
-  const setMax = (e) => { if (onMax) { onMax(e); return; } const m = rules && rules.balance != null ? amountMax(rules) : null; if (m != null) setVal(m, e); };
-  const got = receive ?? (chk && chk.ok && rules && rules.fee != null ? `${receiveLabel} ${amountFormat(chk.receive)}${rules.ticker ? DATA_NBSP + rules.ticker : ''}` : undefined);
+  const setMax = (e) => {
+    if (onMax) { onMax(e); return; }
+    const max = rules?.balance != null ? amountMax(rules) : null;
+    if (max != null) { setRejection(null); setVal(max, e); }
+  };
+  const got = receive ?? (!rejection && chk?.ok && rules?.fee != null ? `${receiveLabel} ${amountFormat(chk.receive)}${rules.ticker ? DATA_NBSP + rules.ticker : ''}` : undefined);
   const describedby = [description != null && `${id}-d`, showFee && (fee != null || got != null) && `${id}-f`, st === 'error' && msg && `${id}-m`].filter(Boolean).join(' ') || undefined;
   return h('div', { className: cx('emcd-input-amount', st === 'error' && 'emcd-input-amount--error', off && 'emcd-input-amount--disabled', st === 'focus' && 'emcd-input-amount--focus', className) },
     h('div', { className: 'emcd-input-amount__header' },

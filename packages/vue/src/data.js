@@ -47,6 +47,15 @@ function amountParse(text, decimals = 8) {
   if (frac.length > decimals) return { ok: false, code: 'precision', value: null }; // лишние знаки не обрезаем молча: вставка длиннее точности — ошибка
   return { ok: true, code: null, value: (int.replace(/^0+(?=\d)/, '') || '0') + (frac ? '.' + frac : '') };
 }
+// An edit that will not reach the model still needs feedback from the field.
+function amountInputRejection(value, inputType, rules = {}) {
+  if (!/^[\d\s.,]*$/.test(value)) return dataText('amount', 'format', undefined, rules.texts);
+  const digits = rules.decimals ?? 8;
+  if (inputType !== 'insertFromPaste' && amountParse(value, digits).code === 'precision') {
+    return dataText('amount', 'precision', { digits }, rules.texts);
+  }
+  return null;
+}
 // Строка → единицы; лишние знаки отбрасываются вниз (баланс, комиссия, лимиты приходят от продукта с любой точностью). Не число — null.
 function amountUnits(value, decimals = 8) {
   const p = amountParse(value, 1e9); if (!p.ok) return null;
@@ -290,5 +299,5 @@ function createOperation(o) {
 }
 // @data-core:end
 
-export { DATA_DASH, DATA_NBSP, dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction,
+export { DATA_DASH, DATA_NBSP, dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, amountInputRejection, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction,
   DATA_TEXTS, dataText, nestedActionGuard, retryDelay, isOnline, watchOnline, createRetry, submitGuard, operationKey, operationNext, operationResult, createOperation };

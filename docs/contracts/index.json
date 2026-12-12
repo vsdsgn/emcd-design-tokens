@@ -462,7 +462,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "f053c4c7f44f",
+   "version": "8efffb7fcc3f",
    "file": "input-amount.json",
    "md": "docs/components/input-amount.md"
   },
