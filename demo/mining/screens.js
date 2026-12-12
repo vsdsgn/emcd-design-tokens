@@ -414,10 +414,23 @@
       onOpen: function () { setToday(historyDayKey.format(new Date())); },
       panel: { hint: historyZoneLabel(), today: today, max: today } });
   }
-  function historyTime(timestamp) {
-    return h('time', { dateTime: timestamp, dir: 'ltr' }, historyClock.format(new Date(timestamp)));
+  function historyTime(timestamp, withDate = false) {
+    var instant = new Date(timestamp);
+    var clock = historyClock.format(instant);
+    return h('time', { dateTime: timestamp, dir: 'ltr' }, withDate ? historyDate.format(instant) + ', ' + clock : clock);
+  }
+  function CompactOperationDetails({ operation, open, onClose }) {
+    var tx = operation?.transaction;
+    var payout = tx?.content === 'payout';
+    return h(E.Sheet, { open: open, title: payout ? 'Детали выплаты' : 'Детали начисления', onClose: onClose },
+      operation && h('dl', { className: 'emcd-kv-list' },
+        h(E.KeyValueRow, { label: payout ? 'Получатель' : 'Тип начисления', value: tx.label }),
+        h(E.KeyValueRow, { label: 'Дата и время', value: historyTime(operation.timestamp, true) }),
+        h(E.KeyValueRow, { label: 'Часовой пояс', value: h('bdi', { dir: 'ltr' }, historyZone) }),
+        h(E.KeyValueRow, { label: 'Сумма', value: tx.value + '\u00a0' + tx.ticker })));
   }
   function CompactHistoryList({ rows, label = 'Операции', className }) {
+    var [details, setDetails] = React.useState({ operation: null, open: false });
     var groups = new Map();
     var currentYear = historyDayKey.format(new Date()).slice(0, 4);
     rows.forEach(function (row) {
@@ -431,8 +444,14 @@
         var headingFormat = day.slice(0, 4) === currentYear ? historyDay : historyDayWithYear;
         return h('section', { key: day, 'data-history-date': day, className: 'demo-history-day' },
           h(E.SectionHeader, { title: headingFormat.format(new Date(group[0].timestamp)), size: 's', level: 2 }),
-          group.map(function (row) { return row.element; }));
-      })));
+          group.map(function (row) {
+            return h(E.Transaction, { key: row.timestamp, ...row.transaction, description: historyTime(row.timestamp),
+              onClick: function () { setDetails({ operation: row, open: true }); } });
+          }));
+      })),
+      h(CompactOperationDetails, { ...details, onClose: function () {
+        setDetails(function (current) { return { ...current, open: false }; });
+      } }));
   }
   function compactHistoryRoute(path, params) {
     var url = new URL(path, location.href);
@@ -726,6 +745,12 @@
   var HISTORY_PERIOD_LIMITS = { min: '2026-10-05', max: '2026-10-20', maxDays: 7 };
   var HISTORY_PERIOD_ROWS = ['2026-10-20T01:38:00Z', '2026-10-19T08:38:00Z', '2026-10-18T08:38:00Z', '2026-10-16T08:38:00Z',
     '2026-10-14T08:38:00Z', '2026-10-12T08:38:00Z', '2026-10-09T08:38:00Z'];
+  function compactAccrualRows(timestamps, ticker, divider = false) {
+    return timestamps.map(function (timestamp) {
+      return { timestamp: timestamp, transaction: { content: 'accrual', label: 'PPLNS начисление',
+        value: '0.00004480', ticker: ticker, fiat: '≈ $62.89', divider: divider } };
+    });
+  }
 
   function MwHistoryPeriod() {
     var sheetZoneId = React.useId();
@@ -736,13 +761,10 @@
     });
     var [open, setOpen] = React.useState(false);
     var today = HISTORY_PERIOD_LIMITS.max;
-    var rows = HISTORY_PERIOD_ROWS.filter(function (timestamp) {
+    var rows = compactAccrualRows(HISTORY_PERIOD_ROWS.filter(function (timestamp) {
       var day = historyDayKey.format(new Date(timestamp));
       return !period || (day >= period.from && day <= period.to);
-    }).map(function (timestamp) {
-      return { timestamp: timestamp, element: h(E.Transaction, { key: timestamp, content: 'accrual', label: 'PPLNS начисление',
-        description: historyTime(timestamp), value: '0.00004480', ticker: 'ETC', fiat: '≈ $62.89' }) };
-    });
+    }), 'ETC');
     var shortFormat = new Intl.DateTimeFormat('ru', { day: '2-digit', month: '2-digit', year: '2-digit', timeZone: 'UTC' });
     function shortDate(date) { return date ? shortFormat.format(new Date(date)) : undefined; }
     function apply(range) {
@@ -777,10 +799,7 @@
   var COMPACT_DECEMBER_TIMES = ['2025-12-20T01:38:00Z', '2025-12-19T08:38:00Z', '2025-12-18T08:38:00Z',
     '2025-12-17T08:38:00Z', '2025-12-16T08:38:00Z'];
   function MwHistory() {
-    var rows = COMPACT_DECEMBER_TIMES.map(function (timestamp) {
-      return { timestamp: timestamp, element: h(E.ListItem, { key: timestamp, size: 'm', divider: true, label: 'PPLNS начисление',
-        description: historyTime(timestamp), trailing: h(E.Amount, { size: 'm', align: 'end', value: '0.00004480', ticker: 'ETC', fiat: '≈ $62.89' }) }) };
-    });
+    var rows = compactAccrualRows(COMPACT_DECEMBER_TIMES, 'ETC', true);
     return h(MwShell, { tab: 'История', bar: h(E.ActionBar, { badge: true, actions: [{ label: 'Фильтры', iconLeft: 'tuning' }, { label: 'Выгрузить', iconLeft: 'file-excel' }] }) },
       h(E.Segmented, { size: 'm', block: true, label: 'Вид истории', items: [{ value: 'acc', label: 'Начисления' }, { value: 'pay', label: 'Выплаты' }] }),
       h(E.Card, { padding: 'l', border: false, className: 'demo-mw-total' },
@@ -1234,10 +1253,9 @@
     var destinations = ['Кошелёк EMCD', 'Кошелёк EMCD', 'На Coinhold', 'Внешний кошелёк', 'Кошелёк EMCD'];
     return timestamps.map(function (timestamp, i) {
       var destination = destinations[i];
-      return { timestamp: timestamp, element: h(E.ListItem, { key: timestamp, size: 'm', divider: i < timestamps.length - 1,
-        label: destination, description: historyTime(timestamp),
-        trailing: div('demo-two demo-two--end demo-payout', h(E.Amount, { size: 'm', align: 'end', value: '0.00004480', ticker: 'ETC' }),
-          destination !== 'На Coinhold' && explorer('xs')) }) };
+      return { timestamp: timestamp, transaction: { content: 'payout', divider: i < timestamps.length - 1,
+        label: destination, value: '0.00004480', ticker: 'ETC',
+        onExplorer: destination !== 'На Coinhold' ? function () {} : undefined } };
     });
   }
 
@@ -1487,10 +1505,7 @@
   var APP_ACCRUAL_TIMES = ['2026-02-16T01:38:00Z', '2026-02-12T07:35:00Z', '2026-01-29T12:36:00Z', '2026-01-24T09:38:00Z'];
   var APP_PAYOUT_TIMES = COMPACT_DECEMBER_TIMES.slice(0, 4);
   function AppHistory() {
-    var tx = APP_ACCRUAL_TIMES.map(function (timestamp) {
-      return { timestamp: timestamp, element: h(E.Transaction, { key: timestamp, showLeading: false, type: 'reward', status: 'completed',
-        label: 'PPLNS начисление', description: historyTime(timestamp), value: '0.00004480', ticker: 'LTC', fiat: '≈ $62.89' }) };
-    });
+    var tx = compactAccrualRows(APP_ACCRUAL_TIMES, 'LTC');
     return h(AppHistoryFrame, { rows: tx },
       h(E.Card, { level: 2, padding: 'm', border: true, className: 'demo-mw-total' },
         div('demo-mw-total__row',

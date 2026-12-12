@@ -1353,7 +1353,7 @@
    "kind": "full",
    "status": "beta",
    "level": "widget",
-   "version": "0b8567f8c427",
+   "version": "629e3a7f67f6",
    "file": "transaction.json",
    "md": "docs/components/transaction.md"
   }
