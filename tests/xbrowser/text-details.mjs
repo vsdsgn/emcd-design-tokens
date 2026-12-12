@@ -22,28 +22,39 @@ function fixture(framework, dir, mode) {
     const metric = h(ChartMetric, { textDetails: mode, label: long, value: '4.5', unit: 'TH/s', id: 'metric' });
     const smallMetric = h(ChartMetric, { textDetails: mode, label: 'Хешрейт', value: '4.5', unit: 'TH/s', id: 'small-metric' });
     const busyMetric = h(ChartMetric, { textDetails: mode, label: long, skeleton: true, id: 'busy-metric' });
-    const plainMetric = h(ChartMetric, { label: long, id: 'plain-metric' });`;
+    const plainMetric = h(ChartMetric, { label: long, id: 'plain-metric' });
+    const legend = h(LegendItem, { textDetails: mode, label: long, value: '4.5', showValue: true, id: 'legend' });
+    const shortLegend = h(LegendItem, { textDetails: mode, label: 'Реджекты', id: 'short-legend' });
+    const busyLegend = h(LegendItem, { textDetails: mode, label: long, skeleton: true, id: 'busy-legend' });
+    const actionLegend = (selected, onClick) => h(LegendItem, { textDetails: mode, label: long, selected, ${framework === 'vue' ? 'interactive: true,' : ''} onClick, id: 'action-legend' });`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
     <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
     <script type="module">
-      import { ChartMetric, ListItem, Table, TableCell } from '/packages/react/src/index.js';
+      import { ChartMetric, LegendItem, ListItem, Table, TableCell } from '/packages/react/src/index.js';
       const h = React.createElement;
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
-      ReactDOM.createRoot(document.querySelector('main')).render(h(React.Fragment, null, list, table, cell, metric, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric));
+      function Fixture() {
+        const [selected, setSelected] = React.useState(false);
+        return h(React.Fragment, null, list, table, cell, metric, h('div', null, legend), short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, actionLegend(selected, () => setSelected(previous => !previous)));
+      }
+      ReactDOM.createRoot(document.querySelector('main')).render(h(Fixture));
     </script>` : `
     <script type="importmap">{"imports":{"vue":"/tests/code/node_modules/vue/dist/vue.esm-browser.prod.js"}}</script>
     <script type="module">
-      import { createApp, h } from 'vue';
+      import { createApp, h, ref } from 'vue';
       import ChartMetric from '/packages/vue/src/DsChartMetric.vue';
+      import LegendItem from '/packages/vue/src/DsLegendItem.vue';
       import ListItem from '/packages/vue/src/DsListItem.vue';
       import Table from '/packages/vue/src/DsTable.vue';
       import TableCell from '/packages/vue/src/DsTableCell.vue';
       ${items}
       const customMetric = h(ChartMetric, { textDetails: mode, label: long, id: 'custom-metric' }, { label: () => h('em', 'Своя подпись') });
-      createApp({ render: () => [list, table, cell, metric, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric] }).mount('main');
+      const selected = ref(false);
+      const toggleLegend = () => { selected.value = !selected.value; };
+      createApp({ render: () => [list, table, cell, metric, h('div', null, legend), short, plain, action, smallMetric, busyMetric, plainMetric, customMetric, shortLegend, busyLegend, actionLegend(selected.value, toggleLegend)] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
@@ -72,7 +83,7 @@ try {
       return route.fulfill({ contentType: 'text/javascript', body: vueModules.get(path) });
     });
     await page.goto(`${base}/text-details.html`);
-    for (const selector of ['#list', '#grid td', '#cell', '#metric']) {
+    for (const selector of ['#list', '#grid td', '#cell', '#metric', '#legend']) {
       const scope = page.locator(selector);
       const trigger = scope.getByRole(touch ? 'button' : 'group', { name: long, exact: true });
       assert.ok(await trigger.evaluate(node => node.scrollWidth > node.clientWidth));
@@ -106,6 +117,16 @@ try {
     assert.equal(await page.locator('#custom-metric em').textContent(), 'Своя подпись');
     assert.equal(await page.locator('#metric').getAttribute('aria-label'), `${long}: 4.5 TH/s`);
     assert.equal(await page.locator('#busy-metric').getAttribute('aria-busy'), 'true');
+    assert.equal(await page.locator('#short-legend button, #short-legend [tabindex], #busy-legend .emcd-text-details').count(), 0);
+    assert.equal(await page.locator('#legend .emcd-legend-item__value').textContent(), '4.5');
+    const actionLegend = page.getByRole('button', { name: long, exact: true }).and(page.locator('#action-legend'));
+    assert.equal(await actionLegend.locator('button, [tabindex]').count(), 0);
+    assert.equal(await actionLegend.getAttribute('aria-pressed'), 'false');
+    if (touch) await actionLegend.tap();
+    else await actionLegend.press('Space');
+    assert.equal(await actionLegend.getAttribute('aria-pressed'), 'true');
+    await actionLegend.press('Enter');
+    assert.equal(await actionLegend.getAttribute('aria-pressed'), 'false');
     assert.equal(await page.getByRole('link', { name: long, exact: true }).getAttribute('href'), '#row');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
     if (!touch) {

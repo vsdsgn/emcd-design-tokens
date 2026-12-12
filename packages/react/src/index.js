@@ -2321,12 +2321,15 @@ export function LegendSwatch({ marker = 'bar', series = 1, tone, size, className
 }
 
 /** Legend item — маркер серии + подпись (+ значение при showValue). selected — серия выбрана / закреплена; onClick — кнопка «скрыть / показать серию» (aria-pressed). skeleton — полоса. */
-export function LegendItem({ label, children, value, showValue = false, selected = false, marker = 'bar', series = 1, tone, skeleton = false, onClick, className, ...rest }) {
+export function LegendItem({ label, children, value, showValue = false, selected = false, marker = 'bar', series = 1, tone, skeleton = false, onClick, textDetails, className, ...rest }) {
   if (skeleton) return h('span', { className: cx('emcd-legend-item', 'emcd-legend-item--skeleton', className), 'aria-hidden': true, ...rest }, h('span', { className: 'emcd-legend-item__bone' }));
   const text = label ?? children;
+  const revealLabel = textDetails && !onClick && typeof label === 'string';
   return h(onClick ? 'button' : 'span', { type: onClick ? 'button' : undefined, 'aria-pressed': onClick ? !!selected : undefined, onClick,
-    className: cx('emcd-legend-item', selected && 'emcd-legend-item--selected', onClick && 'emcd-legend-item--interactive', className), title: typeof text === 'string' ? text : undefined, ...rest },
-  h(LegendSwatch, { marker, series, tone, size: tone ? 'm' : 'l' }), h('span', { className: 'emcd-legend-item__label' }, text),
+    className: cx('emcd-legend-item', selected && 'emcd-legend-item--selected', onClick && 'emcd-legend-item--interactive', className),
+    title: !revealLabel && typeof text === 'string' ? text : undefined, ...rest },
+  h(LegendSwatch, { marker, series, tone, size: tone ? 'm' : 'l' }),
+  revealLabel ? h(TextDetails, { text: label, mode: textDetails, className: 'emcd-legend-item__label' }) : h('span', { className: 'emcd-legend-item__label' }, text),
   showValue && value != null && h('span', { className: 'emcd-legend-item__value' }, value));
 }
 

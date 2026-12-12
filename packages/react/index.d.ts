@@ -1094,6 +1094,8 @@ export interface LegendSwatchProps {
 }
 export interface LegendItemProps {
   label: ReactNode;
+  /** Полная строковая подпись статичной легенды при усечении. */
+  textDetails?: 'tooltip' | 'inline';
   value?: ReactNode;
   showValue?: boolean;
   selected?: boolean;
