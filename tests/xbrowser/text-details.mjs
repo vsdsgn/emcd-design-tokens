@@ -18,25 +18,32 @@ function fixture(framework, dir, mode) {
     const action = h(ListItem, { textDetails: mode, label: long, href: '#row', id: 'action' });
     const table = h(Table, { id: 'grid', columns: [{ key: 'name', label: 'Воркер', textDetails: mode }], rows: [{ name: long }] });
     const cell = h('table', { style: { width: '100%', tableLayout: 'fixed' } },
-      h('tbody', null, h('tr', null, h(TableCell, { textDetails: mode, primary: long, secondary: 'Коротко', id: 'cell' }))));`;
+      h('tbody', null, h('tr', null, h(TableCell, { textDetails: mode, primary: long, secondary: 'Коротко', id: 'cell' }))));
+    const metric = h(ChartMetric, { textDetails: mode, label: long, value: '4.5', unit: 'TH/s', id: 'metric' });
+    const smallMetric = h(ChartMetric, { textDetails: mode, label: 'Хешрейт', value: '4.5', unit: 'TH/s', id: 'small-metric' });
+    const busyMetric = h(ChartMetric, { textDetails: mode, label: long, skeleton: true, id: 'busy-metric' });
+    const plainMetric = h(ChartMetric, { label: long, id: 'plain-metric' });`;
   const loader = framework === 'react' ? `
     <script src="/demo/mining/vendor/react.production.min.js"></script>
     <script src="/demo/mining/vendor/react-dom.production.min.js"></script>
     <script type="importmap">{"imports":{"react":"/tests/q6/react-shim.js"}}</script>
     <script type="module">
-      import { ListItem, Table, TableCell } from '/packages/react/src/index.js';
+      import { ChartMetric, ListItem, Table, TableCell } from '/packages/react/src/index.js';
       const h = React.createElement;
       ${items}
-      ReactDOM.createRoot(document.querySelector('main')).render(h(React.Fragment, null, list, table, cell, short, plain, action));
+      const customMetric = h(ChartMetric, { textDetails: mode, label: h('em', null, 'Своя подпись'), id: 'custom-metric' });
+      ReactDOM.createRoot(document.querySelector('main')).render(h(React.Fragment, null, list, table, cell, metric, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric));
     </script>` : `
     <script type="importmap">{"imports":{"vue":"/tests/code/node_modules/vue/dist/vue.esm-browser.prod.js"}}</script>
     <script type="module">
       import { createApp, h } from 'vue';
+      import ChartMetric from '/packages/vue/src/DsChartMetric.vue';
       import ListItem from '/packages/vue/src/DsListItem.vue';
       import Table from '/packages/vue/src/DsTable.vue';
       import TableCell from '/packages/vue/src/DsTableCell.vue';
       ${items}
-      createApp({ render: () => [list, table, cell, short, plain, action] }).mount('main');
+      const customMetric = h(ChartMetric, { textDetails: mode, label: long, id: 'custom-metric' }, { label: () => h('em', 'Своя подпись') });
+      createApp({ render: () => [list, table, cell, metric, short, plain, action, smallMetric, busyMetric, plainMetric, customMetric] }).mount('main');
     </script>`;
   return `<!doctype html><html dir="${dir}" lang="ru"><meta charset="utf-8"><link rel="icon" href="data:,">
     <link rel="stylesheet" href="/build/css/ds.min.css"><link rel="stylesheet" href="/packages/styles/components.css">
@@ -65,7 +72,7 @@ try {
       return route.fulfill({ contentType: 'text/javascript', body: vueModules.get(path) });
     });
     await page.goto(`${base}/text-details.html`);
-    for (const selector of ['#list', '#grid td', '#cell']) {
+    for (const selector of ['#list', '#grid td', '#cell', '#metric']) {
       const scope = page.locator(selector);
       const trigger = scope.getByRole(touch ? 'button' : 'group', { name: long, exact: true });
       assert.ok(await trigger.evaluate(node => node.scrollWidth > node.clientWidth));
@@ -94,6 +101,11 @@ try {
       }
     }
     assert.equal(await page.locator('#short button, #short [tabindex], #action button, #cell .emcd-td__secondary[tabindex], #plain .emcd-text-details').count(), 0);
+    assert.equal(await page.locator('#small-metric button, #small-metric [tabindex], #busy-metric .emcd-text-details, #plain-metric .emcd-text-details, #custom-metric .emcd-text-details').count(), 0);
+    assert.equal(await page.locator('#plain-metric .emcd-chart-metric__label').getAttribute('title'), long);
+    assert.equal(await page.locator('#custom-metric em').textContent(), 'Своя подпись');
+    assert.equal(await page.locator('#metric').getAttribute('aria-label'), `${long}: 4.5 TH/s`);
+    assert.equal(await page.locator('#busy-metric').getAttribute('aria-busy'), 'true');
     assert.equal(await page.getByRole('link', { name: long, exact: true }).getAttribute('href'), '#row');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
     if (!touch) {

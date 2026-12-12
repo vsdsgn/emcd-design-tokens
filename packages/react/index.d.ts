@@ -1116,6 +1116,8 @@ export interface ChartMetricProps {
   /** neutral — синоним default (08.12, E-503: одно имя «без оценки» с Stat card; default → neutral — NM-27). */
   tone?: 'default' | 'neutral' | 'danger' | 'warning' | 'success';
   label: ReactNode;
+  /** Полная текстовая подпись при усечении. tooltip — Web, inline — сенсорный экран. */
+  textDetails?: 'tooltip' | 'inline';
   value?: ReactNode;
   unit?: ReactNode;
   showUnit?: boolean;

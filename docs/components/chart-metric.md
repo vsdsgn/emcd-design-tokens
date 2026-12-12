@@ -55,11 +55,11 @@
 | Updated | текст | «5 мин назад» | 1 из 7 |
 
 ## 6. Content / slots
-- Label — короткое название показателя: одна строка, max-width 228, усечение многоточием; полный текст — в `title` / тултипе.
+- Label — короткое название показателя: одна строка, max-width 228, усечение многоточием. Когда у длинного строкового названия нет экрана деталей, включите `textDetails="tooltip"` для Web или `textDetails="inline"` для сенсорного экрана (`R-TXT-04`). Для слота доступ к полному названию обеспечивает потребитель.
 - Value — число с единицей, max-width 228; длиннее — продукт сокращает до K / M / T до передачи (многоточие в макете — только защита). Число — в формате локали.
 - Языки (de, ar, hi, th, ja, kk): те же пределы — подпись одна строка ≤ 228, «…»; значение не усекается.
 - RTL: число и единица не зеркалятся, блок выравнивается по началу строки, иконка — со стороны начала.
-- Текст 200 %: те же пределы — подпись одна строка ≤ 228, «…» (полный текст — `title` / тултип); значение и единица — одна строка, не усекаются; наложений нет.
+- Текст 200 %: подпись одна строка ≤ 228, «…»; включённый `textDetails` даёт доступ к полной подписи. Значение и единица — одна строка, не усекаются; наложений нет.
 
 ## 7. Events
 - Нет.
@@ -69,6 +69,7 @@
 
 ## 9. Accessibility
 - Подпись и значение — один блок: `role="group"`, `aria-label` «Текущий хешрейт: 89,94 TH/s».
+- При усечении `textDetails="tooltip"` показывает полное название по фокусу и закрывается по Escape. `inline` раскрывает название кнопкой с `aria-expanded`. У помещающегося текста и Skeleton дополнительных остановок фокуса нет.
 - Цвет не единственный носитель тона — рядом иконка или знак.
 
 ## 10. Tokens
@@ -96,7 +97,7 @@
 Код в репо: React `packages/react/src/index.js` (`ChartMetric`), Vue `packages/vue/src/DsChartMetric.vue`, CSS `claude-ds/components/ChartMetric/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartMetric>`; Flutter: `DsChartMetric`.
-- Props: `tone`: default | danger | warning | success; `neutral` — синоним `default` (08.12, E-503: одно имя «без оценки» с Stat card; `default` → `neutral` — next-major NM-27); `label`, `value`, `unit`: строка или слот; `showUnit`: boolean = true (Figma Show unit = Off); `icon`: boolean или имя иконки; `state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен); `updated`: давность для stale; `noDataText` = «Нет данных» (для имени читалки).
+- Props: `tone`: default | danger | warning | success; `neutral` — синоним `default` (08.12, E-503: одно имя «без оценки» с Stat card; `default` → `neutral` — next-major NM-27); `label`, `value`, `unit`: строка или слот; `textDetails`: tooltip | inline для строкового `label`; `showUnit`: boolean = true (Figma Show unit = Off); `icon`: boolean или имя иконки; `state`: default | skeleton | no-data | stale (`skeleton`: boolean — прежний способ, оставлен); `updated`: давность для stale; `noDataText` = «Нет данных» (для имени читалки).
 - Состояния (Default, Skeleton, No data, Stale): Skeleton, No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); в No data и Stale тон не применяется.
 
 ## 14. Acceptance (2026-12-08)

@@ -3,9 +3,11 @@
 import { bidiDir } from './bidi.js';
 import { computed } from 'vue';
 import DsIcon from './DsIcon.vue';
+import DsTextDetails from './DsTextDetails.vue';
 const props = defineProps({
   tone: { type: String, default: 'default' },      // default (= neutral) | danger | warning | success
   label: String,
+  textDetails: String,
   value: [String, Number],
   unit: String,
   showUnit: { type: Boolean, default: true },
@@ -28,7 +30,8 @@ const aria = computed(() => (!props.label ? undefined : noData.value ? `${props.
     <span class="emcd-chart-metric__value-row" aria-hidden="true"><span class="emcd-chart-metric__bone" /></span>
   </div>
   <div v-else role="group" :aria-label="aria" :class="['emcd-chart-metric', !noData && !stale && tn !== 'default' && `emcd-chart-metric--${tn}`, noData && 'emcd-chart-metric--no-data', stale && 'emcd-chart-metric--stale']">
-    <span class="emcd-chart-metric__label" :title="label"><slot name="label">{{ label }}</slot></span>
+    <DsTextDetails v-if="textDetails && typeof label === 'string' && !$slots.label" :text="label" :mode="textDetails" label-class="emcd-chart-metric__label" />
+    <span v-else class="emcd-chart-metric__label" :title="label"><slot name="label">{{ label }}</slot></span>
     <span class="emcd-chart-metric__value-row" :aria-hidden="aria ? 'true' : undefined">
       <span v-if="!noData && (icon || $slots.icon)" class="emcd-chart-metric__icon"><slot name="icon"><DsIcon :name="icon === true ? 'lightning' : icon" /></slot></span>
       <span class="emcd-chart-metric__value"><template v-if="noData">—</template><slot v-else><bdi :dir="bidiDir(value)">{{ value }}</bdi></slot></span>

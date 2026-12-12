@@ -2333,10 +2333,11 @@ export function LegendItem({ label, children, value, showValue = false, selected
 /** Chart metric — показатель над графиком: подпись (text-tertiary) + крупное значение (heading-lg, display) + единица. tone: default | danger | warning | success — смысл значения.
  *  icon — true (lightning), имя иконки DS или узел: иконка слева от значения цвета тона. role=group с aria-label «Подпись: значение единица».
  *  skeleton — загрузка: подпись остаётся, строка значения — плашка той же высоты; тон не применяется. */
-export function ChartMetric({ tone = 'default', label, value, unit, showUnit = true, icon: ic = false, skeleton = false, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+export function ChartMetric({ tone = 'default', label, value, unit, showUnit = true, icon: ic = false, skeleton = false, state = 'default', updated, noDataText = 'Нет данных', textDetails, className, ...rest }) {
+  const plainLabel = h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label);
   if (skeleton || state === 'skeleton') {
     return h('div', { role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, 'aria-busy': true, className: cx('emcd-chart-metric', 'emcd-chart-metric--skeleton', className), ...rest },
-      h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label),
+      plainLabel,
       h('span', { className: 'emcd-chart-metric__value-row', 'aria-hidden': true }, h('span', { className: 'emcd-chart-metric__bone' })));
   }
   // 08.12 (GOAL-7 Q2): no-data — «—» text/tertiary (единица остаётся), тон и иконка не применяются; stale — значение text/secondary, рядом часы и давность (updated), тон не применяется
@@ -2348,7 +2349,8 @@ export function ChartMetric({ tone = 'default', label, value, unit, showUnit = t
   const aria = typeof label !== 'string' ? undefined : noData ? `${label}: ${String(noDataText).toLowerCase()}`
     : value != null && typeof value !== 'object' ? `${label}: ${value}${unitText}${stale ? ', данные устарели' + (updated ? ', обновлено ' + updated : '') : ''}` : undefined;
   return h('div', { role: 'group', 'aria-label': aria, className: cx('emcd-chart-metric', !noData && !stale && tone !== 'default' && 'emcd-chart-metric--' + tone, noData && 'emcd-chart-metric--no-data', stale && 'emcd-chart-metric--stale', className), ...rest },
-    h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label),
+    textDetails && typeof label === 'string'
+      ? h(TextDetails, { text: label, mode: textDetails, className: 'emcd-chart-metric__label' }) : plainLabel,
     h('span', { className: 'emcd-chart-metric__value-row', 'aria-hidden': aria ? true : undefined },
       iconNode && h('span', { className: 'emcd-chart-metric__icon' }, iconNode),
       h('span', { className: 'emcd-chart-metric__value' }, noData ? DATA_DASH : bidiValue(value)),

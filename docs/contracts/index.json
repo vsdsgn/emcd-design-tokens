@@ -231,7 +231,7 @@
    "kind": "full",
    "status": "beta",
    "level": "molecule",
-   "version": "1cbbf608b653",
+   "version": "0d0fe33600a1",
    "file": "chart-metric.json",
    "md": "docs/components/chart-metric.md"
   },
