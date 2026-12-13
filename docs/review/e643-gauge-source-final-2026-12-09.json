@@ -1,0 +1,1329 @@
+{
+  "default": "2617:3",
+  "props": {
+    "Value#2617:0": {
+      "type": "TEXT",
+      "defaultValue": "20 561"
+    },
+    "Caption#2617:3": {
+      "type": "TEXT",
+      "defaultValue": "Всего устройств"
+    },
+    "Show legend#2617:6": {
+      "type": "BOOLEAN",
+      "defaultValue": true
+    },
+    "Type": {
+      "type": "VARIANT",
+      "defaultValue": "Segments",
+      "variantOptions": [
+        "Segments",
+        "Value"
+      ]
+    },
+    "State": {
+      "type": "VARIANT",
+      "defaultValue": "Default",
+      "variantOptions": [
+        "Default",
+        "Empty",
+        "Overload"
+      ]
+    }
+  },
+  "description": "Status: draft\nLevel: molecule · Code: — · Vue — · Flutter —\nПолукольцо из сегментов по статусам с итогом в центре (28.11, по Monitoring «Устройства», «pool status»). Сегменты — status/danger, warning, success, neutral /solid; линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги (иначе малое значение не видно). Центр: Value — Heading/XL, Caption — Body/MD text/secondary. Легенда — Legend item со значением, 2 колонки (Show legend).\nState: Default; Empty — серая дуга control/track, «—», «Нет данных», значения 0.\nСборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom — не нужен). Ширина 306 по умолчанию; дуга растягивается (слои Scale).\nКогда использовать: распределение устройств, воркеров, пулов по статусам с общим итогом (Monitoring «Устройства», «pool status»); одно значение риска (LTV) на шкале.\nКогда нет: динамика во времени — Chart plot; одна доля — Progress; больше 5 категорий — строки List item или Chart plot Type=Stacked bars; доли статусов строкой — Status bar.\nПравила: порядок сегментов — от плохого к хорошему (Сбой → Риск → Норма → Выкл / неактивные — в конце); цвета только статусные; клик по сегменту или пункту легенды — фильтр списка ниже.\nType (01.12): Segments — распределение по статусам с легендой; Value — одно значение на полукольце, как legacy bar widget circle (LTV-риск): трек control/track, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги по краям (Body/SM text/tertiary).\nState=Overload (08.12, Type=Value): значение выше 100 % — дуга полная status/danger/solid, значение text/danger, Badge Danger «Перегрузка N %». Empty: в легенде «—», не «0».\nOverload, 08.12 ит. 2: и у Type=Segments — итог text/danger, под подписью Badge Danger с процентом; сегменты и легенда — как в Default, высота не меняется.\nАдаптация (09.12, E-643): ширина по контейнеру до 306; на 280 дуга помещается целиком, шрифты и Badge S 20 не уменьшаются. Segments: arc 2:1, отступы space/8 для обводки 16; Value: отношение корня 306:217, центр и пороги адаптируются. В контейнере 343 ширина компонента 306.",
+  "masters": [
+    {
+      "id": "2617:3",
+      "name": "Type=Segments, State=Default",
+      "w": 306,
+      "h": 225,
+      "max": 306,
+      "clips": false,
+      "ratio": null,
+      "nodes": [
+        {
+          "id": "2617:4",
+          "name": "gauge",
+          "type": "FRAME",
+          "width": 306,
+          "height": 161,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:9",
+          "name": "center",
+          "type": "FRAME",
+          "width": 306,
+          "height": 56,
+          "x": 0,
+          "y": 97,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "STRETCH",
+            "vertical": "MAX"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:10",
+          "name": "value",
+          "type": "TEXT",
+          "width": 72,
+          "height": 32,
+          "x": 117,
+          "y": 0,
+          "fontSize": 24,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 32
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "characters": "Value#2617:0"
+          }
+        },
+        {
+          "id": "2617:11",
+          "name": "caption",
+          "type": "TEXT",
+          "width": 110,
+          "height": 20,
+          "x": 98,
+          "y": 36,
+          "fontSize": 14,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 20
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "characters": "Caption#2617:3"
+          }
+        },
+        {
+          "id": "3458:1124",
+          "name": "arc",
+          "type": "FRAME",
+          "width": 290,
+          "height": 145,
+          "x": 8,
+          "y": 8,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:5",
+          "name": "segment · Сбой",
+          "type": "VECTOR",
+          "width": 3.1689999103546143,
+          "height": 30.14699935913086,
+          "x": 0,
+          "y": 114.85299682617188,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:6",
+          "name": "segment · Риск",
+          "type": "VECTOR",
+          "width": 29.961999893188477,
+          "height": 46.224998474121094,
+          "x": 10.558000564575195,
+          "y": 44.457000732421875,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:7",
+          "name": "segment · Норма",
+          "type": "VECTOR",
+          "width": 219.875,
+          "height": 90.68292999267578,
+          "x": 59.56700134277344,
+          "y": -0.0009288787841796875,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:8",
+          "name": "segment · Выкл",
+          "type": "VECTOR",
+          "width": 3.1689999103546143,
+          "height": 30.14699935913086,
+          "x": 286.83099365234375,
+          "y": 114.85299682617188,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:12",
+          "name": "legend",
+          "type": "FRAME",
+          "width": 306,
+          "height": 48,
+          "x": 0,
+          "y": 177,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "visible": "Show legend#2617:6"
+          }
+        },
+        {
+          "id": "2617:13",
+          "name": "column",
+          "type": "FRAME",
+          "width": 141,
+          "height": 48,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:14",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:26",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 28,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:37",
+          "name": "column",
+          "type": "FRAME",
+          "width": 141,
+          "height": 48,
+          "x": 165,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:38",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:49",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 28,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        }
+      ]
+    },
+    {
+      "id": "2617:60",
+      "name": "Type=Segments, State=Empty",
+      "w": 306,
+      "h": 225,
+      "max": 306,
+      "clips": false,
+      "ratio": null,
+      "nodes": [
+        {
+          "id": "2617:61",
+          "name": "gauge",
+          "type": "FRAME",
+          "width": 306,
+          "height": 161,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:63",
+          "name": "center",
+          "type": "FRAME",
+          "width": 306,
+          "height": 56,
+          "x": 0,
+          "y": 97,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "STRETCH",
+            "vertical": "MAX"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:64",
+          "name": "value",
+          "type": "TEXT",
+          "width": 19,
+          "height": 32,
+          "x": 143.5,
+          "y": 0,
+          "fontSize": 24,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 32
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:65",
+          "name": "caption",
+          "type": "TEXT",
+          "width": 77,
+          "height": 20,
+          "x": 114.5,
+          "y": 36,
+          "fontSize": 14,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 20
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3458:1125",
+          "name": "arc",
+          "type": "FRAME",
+          "width": 290,
+          "height": 145,
+          "x": 8,
+          "y": 8,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:62",
+          "name": "track",
+          "type": "VECTOR",
+          "width": 290,
+          "height": 145,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:66",
+          "name": "legend",
+          "type": "FRAME",
+          "width": 306,
+          "height": 48,
+          "x": 0,
+          "y": 177,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "visible": "Show legend#2617:6"
+          }
+        },
+        {
+          "id": "2617:67",
+          "name": "column",
+          "type": "FRAME",
+          "width": 141,
+          "height": 48,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:68",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:79",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 28,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:90",
+          "name": "column",
+          "type": "FRAME",
+          "width": 141,
+          "height": 48,
+          "x": 165,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:91",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2617:102",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 28,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        }
+      ]
+    },
+    {
+      "id": "2722:143",
+      "name": "Type=Value, State=Default",
+      "w": 306,
+      "h": 217,
+      "max": 306,
+      "clips": true,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "nodes": [
+        {
+          "id": "2722:144",
+          "name": "track",
+          "type": "ELLIPSE",
+          "width": 290,
+          "height": 290,
+          "x": 8,
+          "y": 44,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:145",
+          "name": "value",
+          "type": "ELLIPSE",
+          "width": 290,
+          "height": 290,
+          "x": 8,
+          "y": 44,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:152",
+          "name": "min",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 8,
+          "y": 197,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:153",
+          "name": "max",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 267,
+          "y": 197,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "MAX",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:154",
+          "name": "t1",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 69.80109405517578,
+          "y": 37.13249969482422,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:155",
+          "name": "t2",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 205.19891357421875,
+          "y": 37.13249969482422,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3458:1126",
+          "name": "center",
+          "type": "FRAME",
+          "width": 306,
+          "height": 64,
+          "x": 0,
+          "y": 129,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "STRETCH",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:146",
+          "name": "value",
+          "type": "TEXT",
+          "width": 82,
+          "height": 36,
+          "x": 112,
+          "y": 0,
+          "fontSize": 28,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 36
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "characters": "Value#2617:0"
+          }
+        },
+        {
+          "id": "2722:147",
+          "name": "status",
+          "type": "INSTANCE",
+          "width": 89,
+          "height": 20,
+          "x": 108.5,
+          "y": 44,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        }
+      ]
+    },
+    {
+      "id": "2722:156",
+      "name": "Type=Value, State=Empty",
+      "w": 306,
+      "h": 217,
+      "max": 306,
+      "clips": true,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "nodes": [
+        {
+          "id": "2722:157",
+          "name": "track",
+          "type": "ELLIPSE",
+          "width": 290,
+          "height": 290,
+          "x": 8,
+          "y": 44,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:159",
+          "name": "min",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 8,
+          "y": 197,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:160",
+          "name": "max",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 267,
+          "y": 197,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "MAX",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:161",
+          "name": "t1",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 69.80109405517578,
+          "y": 37.13249969482422,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:162",
+          "name": "t2",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 205.19891357421875,
+          "y": 37.13249969482422,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3458:1127",
+          "name": "center",
+          "type": "FRAME",
+          "width": 306,
+          "height": 36,
+          "x": 0,
+          "y": 129,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "STRETCH",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "2722:158",
+          "name": "value",
+          "type": "TEXT",
+          "width": 22,
+          "height": 36,
+          "x": 142,
+          "y": 0,
+          "fontSize": 28,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 36
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        }
+      ]
+    },
+    {
+      "id": "3380:3346",
+      "name": "Type=Value, State=Overload",
+      "w": 306,
+      "h": 217,
+      "max": 306,
+      "clips": true,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "nodes": [
+        {
+          "id": "3380:3347",
+          "name": "track",
+          "type": "ELLIPSE",
+          "width": 290,
+          "height": 290,
+          "x": 8,
+          "y": 44,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3380:3348",
+          "name": "value",
+          "type": "ELLIPSE",
+          "width": 290,
+          "height": 290,
+          "x": 8,
+          "y": 44,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3380:3351",
+          "name": "min",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 8,
+          "y": 197,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3380:3352",
+          "name": "max",
+          "type": "TEXT",
+          "width": 36,
+          "height": 16,
+          "x": 262,
+          "y": 197,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "MAX",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3380:3353",
+          "name": "t1",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 69.80109405517578,
+          "y": 37.13249969482422,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3380:3354",
+          "name": "t2",
+          "type": "TEXT",
+          "width": 31,
+          "height": 16,
+          "x": 205.19891357421875,
+          "y": 37.13249969482422,
+          "fontSize": 12,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 16
+          },
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3458:1128",
+          "name": "center",
+          "type": "FRAME",
+          "width": 306,
+          "height": 64,
+          "x": 0,
+          "y": 129,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "STRETCH",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3380:3349",
+          "name": "value",
+          "type": "TEXT",
+          "width": 82,
+          "height": 36,
+          "x": 112,
+          "y": 0,
+          "fontSize": 28,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 36
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "characters": "Value#2617:0"
+          }
+        },
+        {
+          "id": "3380:3350",
+          "name": "status",
+          "type": "INSTANCE",
+          "width": 111,
+          "height": 20,
+          "x": 97.5,
+          "y": 44,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        }
+      ]
+    },
+    {
+      "id": "3400:5703",
+      "name": "Type=Segments, State=Overload",
+      "w": 306,
+      "h": 225,
+      "max": 306,
+      "clips": false,
+      "ratio": null,
+      "nodes": [
+        {
+          "id": "3400:5704",
+          "name": "gauge",
+          "type": "FRAME",
+          "width": 306,
+          "height": 161,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5709",
+          "name": "center",
+          "type": "FRAME",
+          "width": 306,
+          "height": 80,
+          "x": 0,
+          "y": 73,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "STRETCH",
+            "vertical": "MAX"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5710",
+          "name": "value",
+          "type": "TEXT",
+          "width": 72,
+          "height": 32,
+          "x": 117,
+          "y": 0,
+          "fontSize": 24,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 32
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "characters": "Value#2617:0"
+          }
+        },
+        {
+          "id": "3400:5711",
+          "name": "caption",
+          "type": "TEXT",
+          "width": 110,
+          "height": 20,
+          "x": 98,
+          "y": 36,
+          "fontSize": 14,
+          "lineHeight": {
+            "unit": "PIXELS",
+            "value": 20
+          },
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "characters": "Caption#2617:3"
+          }
+        },
+        {
+          "id": "3400:5759",
+          "name": "status",
+          "type": "INSTANCE",
+          "width": 111,
+          "height": 20,
+          "x": 97.5,
+          "y": 60,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3458:1129",
+          "name": "arc",
+          "type": "FRAME",
+          "width": 290,
+          "height": 145,
+          "x": 8,
+          "y": 8,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5705",
+          "name": "segment · Сбой",
+          "type": "VECTOR",
+          "width": 3.1689999103546143,
+          "height": 30.14699935913086,
+          "x": 0,
+          "y": 114.85299682617188,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5706",
+          "name": "segment · Риск",
+          "type": "VECTOR",
+          "width": 29.961999893188477,
+          "height": 46.224998474121094,
+          "x": 10.558000564575195,
+          "y": 44.457000732421875,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5707",
+          "name": "segment · Норма",
+          "type": "VECTOR",
+          "width": 219.875,
+          "height": 90.68292999267578,
+          "x": 59.56700134277344,
+          "y": -0.0009288787841796875,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5708",
+          "name": "segment · Выкл",
+          "type": "VECTOR",
+          "width": 3.1689999103546143,
+          "height": 30.14699935913086,
+          "x": 286.83099365234375,
+          "y": 114.85299682617188,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "SCALE",
+            "vertical": "SCALE"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5712",
+          "name": "legend",
+          "type": "FRAME",
+          "width": 306,
+          "height": 48,
+          "x": 0,
+          "y": 177,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {
+            "visible": "Show legend#2617:6"
+          }
+        },
+        {
+          "id": "3400:5713",
+          "name": "column",
+          "type": "FRAME",
+          "width": 141,
+          "height": 48,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5714",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5715",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 28,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5716",
+          "name": "column",
+          "type": "FRAME",
+          "width": 141,
+          "height": 48,
+          "x": 165,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5717",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 0,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        },
+        {
+          "id": "3400:5718",
+          "name": "Legend item",
+          "type": "INSTANCE",
+          "width": 141,
+          "height": 20,
+          "x": 0,
+          "y": 28,
+          "fontSize": null,
+          "lineHeight": null,
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "componentPropertyReferences": {}
+        }
+      ]
+    }
+  ]
+}

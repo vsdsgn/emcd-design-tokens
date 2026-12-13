@@ -22,6 +22,8 @@
 /* Level = Inner (20.11): вложенный экран App / мобильного веба — Icon button Ghost M «Назад» · заголовок по центру (label-lg Medium, одна строка) · место 40 под одно действие справа (держит заголовок по центру). Tabs и баланса нет. */
 .emcd-top-bar--inner { gap: var(--space-8, 8px); }
 .emcd-top-bar__back { flex: none; }
+/* 08.12 (E-633): «Назад» в RTL смотрит в другую сторону (docs/rtl.md — chevron-left зеркалится), как стрелки Calendar. */
+[dir="rtl"] .emcd-top-bar__back svg { transform: scaleX(-1); }
 .emcd-top-bar__title { flex: 1; min-width: 0; margin: 0; text-align: center; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 20px) var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-top-bar__slot { flex: none; display: flex; justify-content: flex-end; width: var(--control-height-md, 40px); }
 /* 08.12 (E-445, NM-22): высота = Figma `size/top-bar/height` (Web 48 · Mobile web 52 · iOS / Android 64, режим Platform на [data-platform]), поля сверху / снизу `space/4` (Icon button 40 + 8 ≤ 48).

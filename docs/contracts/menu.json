@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "menu",
  "name": "Menu",
- "version": "513f120b37a8",
+ "version": "dc1813d62471",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -309,7 +309,10 @@
   ],
   "propsSource": "figma-naming-rules",
   "states": null,
-  "notes": []
+  "notes": [
+   "`anchorRef` (React) или `anchor` (Vue) привязывает меню к элементу. Список меняет сторону, учитывает ширину окна и сохраняет поиск над прокручиваемыми пунктами. При очень малой высоте прокручивается панель целиком.",
+   "`multiple` с `role=\"listbox\"` задаёт `aria-multiselectable`. Значения, обработка фокуса и открытие остаются у конструкции."
+  ]
  },
  "implementations": {
   "figma": {
@@ -327,6 +330,8 @@
     "onSearch",
     "items",
     "role",
+    "anchorRef",
+    "multiple",
     "label",
     "children"
    ]
@@ -340,6 +345,8 @@
     "search",
     "searchPlaceholder",
     "role",
+    "anchor",
+    "multiple",
     "label",
     "listId"
    ]

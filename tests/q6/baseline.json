@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-08",
+ "known": [],
+ "budgets": {
+  "b2c": {
+   "nodes": 516,
+   "mount": 56
+  },
+  "workers 100": {
+   "nodes": 2331,
+   "mount": 125
+  },
+  "workers 200": {
+   "nodes": 2331,
+   "mount": 95
+  },
+  "workers 500": {
+   "nodes": 2331,
+   "mount": 98
+  },
+  "workers 1 000": {
+   "nodes": 2331,
+   "mount": 98
+  },
+  "workers 10 000": {
+   "nodes": 2331,
+   "mount": 121
+  },
+  "withdraw": {
+   "nodes": 121,
+   "mount": 42
+  },
+  "monitoring 12 × 1 000": {
+   "nodes": 438,
+   "mount": 76
+  },
+  "mobile": {
+   "nodes": 153,
+   "mount": 43
+  },
+  "workers 1 000 · CPU 4×": {
+   "nodes": 2331,
+   "mount": 443
+  },
+  "monitoring 12 × 1 000 · CPU 4×": {
+   "nodes": 438,
+   "mount": 386
+  }
+ },
+ "css": {
+  "build/css/ds.min.css": 10.3,
+  "packages/styles/components.css": 69.2
+ }
+}

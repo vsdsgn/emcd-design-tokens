@@ -1,0 +1,302 @@
+[
+  {
+    "page": "🟡 Chart plot",
+    "id": "2093:1266",
+    "board": [
+      {
+        "name": "Chart plot — борда · шаблон v3",
+        "id": "2819:2129",
+        "sections": [
+          "Шапка",
+          "01 · Когда применять",
+          "02 · Превью и анатомия",
+          "03 · Свойства и варианты",
+          "04 · Состояния",
+          "06 · На поверхностях",
+          "07 · Примеры в составе",
+          "08 · Движение",
+          "09 · Правила",
+          "10 · Доступность",
+          "11 · Код и токены",
+          "12 · Локали и RTL",
+          "— · Не собрано в этой версии"
+        ]
+      }
+    ],
+    "top": [
+      "C:Chart plot"
+    ],
+    "sets": [
+      {
+        "name": "Chart plot",
+        "id": "97:921",
+        "type": "SET",
+        "status": "Status: beta",
+        "descLen": 3408,
+        "descHeads": [
+          "Status:",
+          "Level:",
+          "Область графика (в коде —",
+          "Type —",
+          "State:",
+          "Legacy:",
+          "Когда использовать:",
+          "Когда нет:",
+          "Правила:",
+          "A11y:",
+          "Матрица:",
+          "Range bars (30."
+        ],
+        "inBoard": false,
+        "axes": {
+          "Type": [
+            "Bars",
+            "Line",
+            "Area",
+            "Line + Bars",
+            "Multi-line",
+            "Dual area",
+            "Stacked bars",
+            "Range bars"
+          ],
+          "State": [
+            "Default",
+            "Hover",
+            "Skeleton",
+            "Empty",
+            "Disabled",
+            "Error"
+          ],
+          "Values": [
+            "Positive",
+            "Negative",
+            "Gaps"
+          ]
+        },
+        "defaultVariant": {
+          "Type": "Bars",
+          "State": "Default",
+          "Values": "Positive"
+        },
+        "variants": 54,
+        "full": 144,
+        "props": [],
+        "nested": {
+          "Chart crosshair": 8,
+          "Chart tooltip": 9,
+          "Button": 8
+        },
+        "minmax": [],
+        "layers": {
+          "ring": 0,
+          "hitWeb": 0,
+          "hitApp": 0,
+          "hit": 0,
+          "safe": 0
+        },
+        "rawCount": 171,
+        "raw": [
+          "(root):w=473",
+          "(root):h=140",
+          "series 1:p=30",
+          "series 2:p=10",
+          "series 3:p=14",
+          "series 1:p=22",
+          "series 2:p=58",
+          "series 3:p=50",
+          "series 1:p=44",
+          "series 2:p=14",
+          "series 3:p=36",
+          "series 1:p=40",
+          "series 2:p=30",
+          "series 3:p=10",
+          "series 2:p=26",
+          "series 1:p=36",
+          "series 3:p=34",
+          "series 1:p=10",
+          "series 3:p=42"
+        ],
+        "tokens": {
+          "(root)": [
+            "gap:space/4"
+          ],
+          "grid": [
+            "h:border/width/default",
+            "s:border/subtle",
+            "sw:border/width/default"
+          ],
+          "bar": [
+            "f:action/disabled",
+            "f:border/accent",
+            "f:data/4",
+            "f:skeleton/base",
+            "o:chart/opacity/inactive",
+            "r:radius/2xs"
+          ],
+          "line": [
+            "s:action/disabled",
+            "s:border/accent",
+            "s:skeleton/base",
+            "sw:chart/stroke"
+          ],
+          "area": [
+            "f:action/disabled",
+            "f:border/accent",
+            "f:data/4",
+            "f:skeleton/base",
+            "o:chart/opacity/area"
+          ],
+          "line 1": [
+            "s:border/accent",
+            "sw:chart/stroke"
+          ],
+          "line 2": [
+            "s:data/2",
+            "s:data/4",
+            "sw:chart/stroke"
+          ],
+          "line 3": [
+            "s:data/3",
+            "sw:chart/stroke"
+          ],
+          "line 4": [
+            "s:data/4",
+            "sw:chart/stroke"
+          ],
+          "segment 1": [
+            "f:border/accent",
+            "r:radius/2xs"
+          ],
+          "segment 2": [
+            "f:data/2",
+            "r:radius/2xs"
+          ],
+          "segment 3": [
+            "f:data/3",
+            "r:radius/2xs"
+          ],
+          "segment 4": [
+            "f:data/4",
+            "r:radius/2xs"
+          ],
+          "Chart tooltip": [
+            "effects:material/thick/blur",
+            "effects:shadow/ambient",
+            "effects:shadow/key",
+            "f:material/thick/fill",
+            "gap:space/12",
+            "maxw:size/tooltip/max",
+            "minw:size/chart-tooltip/min",
+            "p:space/12",
+            "r:radius/sm",
+            "s:border/default",
+            "sw:border/width/default"
+          ],
+          "halo": [
+            "f:border/accent",
+            "h:chart/halo",
+            "o:chart/opacity/halo",
+            "w:chart/halo"
+          ],
+          "point": [
+            "f:border/accent",
+            "h:size/dot/md",
+            "s:surface/current",
+            "sw:border/width/focus",
+            "w:size/dot/md"
+          ],
+          "Нет данных за период": [
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/body/md/size",
+            "fontWeight:font-weight/regular",
+            "lineHeight:type/body/md/line-height"
+          ],
+          "day 1": [
+            "gap:space/4",
+            "o:chart/opacity/inactive",
+            "s:border/subtle",
+            "sw:border/width/default"
+          ],
+          "series 1": [
+            "w:size/track/md"
+          ],
+          "range": [
+            "f:border/accent",
+            "f:data/2",
+            "f:data/3",
+            "f:skeleton/base",
+            "r:radius/chip",
+            "w:size/track/md"
+          ],
+          "series 2": [
+            "w:size/track/md"
+          ],
+          "series 3": [
+            "w:size/track/md"
+          ],
+          "day 2": [
+            "gap:space/4",
+            "o:chart/opacity/inactive",
+            "s:border/subtle",
+            "sw:border/width/default"
+          ],
+          "day 3": [
+            "gap:space/4",
+            "o:chart/opacity/inactive",
+            "s:border/subtle",
+            "sw:border/width/default"
+          ],
+          "day 4": [
+            "gap:space/4",
+            "s:border/subtle",
+            "sw:border/width/default"
+          ],
+          "day 5": [
+            "gap:space/4",
+            "o:chart/opacity/inactive",
+            "s:border/subtle",
+            "sw:border/width/default"
+          ],
+          "day 6": [
+            "gap:space/4",
+            "o:chart/opacity/inactive",
+            "s:border/subtle",
+            "sw:border/width/default"
+          ],
+          "day 7": [
+            "gap:space/4",
+            "o:chart/opacity/inactive"
+          ],
+          "zero line": [
+            "h:border/width/default",
+            "s:border/strong",
+            "sw:border/width/default"
+          ],
+          "gap": [
+            "f:border/subtle"
+          ],
+          "bar · zero": [
+            "f:border/accent",
+            "r:radius/2xs"
+          ],
+          "error": [
+            "gap:space/8"
+          ],
+          "Не удалось загрузить": [
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/body/md/size",
+            "fontWeight:font-weight/regular",
+            "lineHeight:type/body/md/line-height"
+          ],
+          "retry": [
+            "gap:space/4",
+            "minw:size/button/min",
+            "r:radius/xs"
+          ]
+        }
+      }
+    ]
+  }
+]

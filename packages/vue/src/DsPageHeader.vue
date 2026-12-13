@@ -7,6 +7,7 @@ const props = defineProps({
   level: { type: [Number, String], default: 1 },  // уровень заголовка: 1 | 2 | 3
   title: String,
   subtitle: String,
+  wrapText: Boolean,
   showSubtitle: { type: Boolean, default: undefined }, // по умолчанию — есть ли subtitle
   content: { type: String, default: 'title' },     // 06.12 (E-132, = Figma Content, только добавлено): title — прежний вид | tabs-only — Tabs раздела вместо заголовка в одну строку с действиями, заголовок — только для скринридера
   breadcrumbs: Array,                              // [{ label, href }] — DsBreadcrumbs (последний — текущая страница); иначе слот breadcrumbs
@@ -28,7 +29,7 @@ const hasTabs = computed(() => (props.showTabs ?? true) && !!slots.tabs);
       <div v-if="hasActions" class="emcd-page-header__actions"><slot name="actions" /></div>
     </div>
   </header>
-  <header v-else :class="['emcd-page-header', size === 'compact' && 'emcd-page-header--compact']">
+  <header v-else :class="['emcd-page-header', size === 'compact' && 'emcd-page-header--compact', wrapText && 'emcd-page-header--wrap-text']">
     <DsBreadcrumbs v-if="breadcrumbs" class="emcd-page-header__breadcrumbs" :items="breadcrumbs" :label="breadcrumbsLabel" />
     <nav v-else-if="$slots.breadcrumbs" class="emcd-page-header__breadcrumbs" :aria-label="breadcrumbsLabel"><slot name="breadcrumbs" /></nav>
     <div class="emcd-page-header__row">

@@ -427,7 +427,7 @@ function Field({ size = 'm', labelPosition = 'on-border', state = 'default', lab
   return h(as, { className: cx('emcd-field', size !== 'm' && 'emcd-field--' + size, labelPosition === 'on-border' && 'emcd-field--on-border', isError && 'emcd-field--error', state === 'disabled' && 'emcd-field--disabled', state === 'readonly' && 'emcd-field--readonly', state === 'skeleton' && 'emcd-field--skeleton', className), 'aria-hidden': state === 'skeleton' || undefined },
     label && h('span', { className: 'emcd-field__label' }, label),
     children(msg ? id : undefined, isError),
-    (msg || counter != null) && h('span', { className: 'emcd-field__row' }, msg && h('span', { className: 'emcd-field__hint', id }, msg), counter != null && h('span', { className: 'emcd-field__counter' }, counter)));
+    (msg || counter != null) && h('span', { className: 'emcd-field__row' }, msg && h('span', { className: 'emcd-field__hint', id, role: isError ? 'alert' : undefined }, msg), counter != null && h('span', { className: 'emcd-field__counter' }, counter)));
 }
 
 /** Input — однострочное поле. state: default | error | disabled | readonly | loading | skeleton. */
@@ -454,14 +454,31 @@ const Textarea = React.forwardRef(function Textarea(
 // Контроллер слоёв Modal · Sheet · Side panel (05.12, E-110…E-113): блок @overlay-core — дословная копия packages/vue/src/overlay.js
 // (tests/code/dom.mjs сверяет). Стек общий с Vue (globalThis). См. docs/LESSONS.md#l-081: поведение исправлено, API прежний.
 // @overlay-core:begin
-const OVERLAY_FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable=""], [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+const OVERLAY_FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [contenteditable=""], [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
 function overlayState() {
   const g = typeof globalThis !== 'undefined' ? globalThis : {};
   if (!g.__emcdOverlay) g.__emcdOverlay = { stack: [], scroll: null, listening: false };
   return g.__emcdOverlay;
 }
 function overlayFocusables(el) {
-  return [...el.querySelectorAll(OVERLAY_FOCUSABLE)].filter((n) => !n.closest('[inert], [aria-hidden="true"]') && !n.hidden && n.getAttribute('tabindex') !== '-1' && !(n.closest('details:not([open])') && n.tagName !== 'SUMMARY'));
+  // E-641: hidden ancestors, disabled fieldsets and radio groups must follow native Tab semantics.
+  const candidates = [...el.querySelectorAll(OVERLAY_FOCUSABLE)].filter((n) => {
+    if (n.closest('[hidden], [inert], [aria-hidden="true"]') || n.matches(':disabled')) return false;
+    if (n.hasAttribute('tabindex') && Number(n.getAttribute('tabindex')) < 0) return false;
+    const style = getComputedStyle(n);
+    if (style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+    for (let p = n; p; p = p.parentElement) {
+      if (getComputedStyle(p).display === 'none') return false;
+      if (p.tagName === 'DETAILS' && !p.open && !p.querySelector('summary')?.contains(n)) return false;
+      if (p === el) break;
+    }
+    return true;
+  });
+  return candidates.filter((n) => {
+    if (n.tagName !== 'INPUT' || n.type !== 'radio' || !n.name) return true;
+    const group = candidates.filter((r) => r.tagName === 'INPUT' && r.type === 'radio' && r.name === n.name && r.form === n.form);
+    return n === (group.find((r) => r.checked) || group[0]);
+  }).sort((a, b) => (a.tabIndex > 0 ? a.tabIndex : Infinity) - (b.tabIndex > 0 ? b.tabIndex : Infinity));
 }
 function overlayTop() { const s = overlayState().stack; return s[s.length - 1] || null; }
 function overlayOnKey(e) {
@@ -473,13 +490,15 @@ function overlayOnKey(e) {
     if (top.opts().dismissible !== false) top.dismiss(e);
     return;
   }
-  if (e.key !== 'Tab' || !top.trap) return;
+  if (e.key !== 'Tab' || !top.trap || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
   const list = overlayFocusables(top.el);
-  const act = document.activeElement;
-  if (!list.length) { e.preventDefault(); top.el.focus(); return; }
-  const first = list[0]; const last = list[list.length - 1];
-  const inside = top.el.contains(act);
-  if (e.shiftKey && (!inside || act === first || act === top.el)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && (!inside || act === last)) { e.preventDefault(); first.focus(); }
+  // E-641: control every Tab, not only boundaries. macOS WebKit may skip native buttons
+  // and leave the document before the last DOM candidate ever receives focus.
+  e.preventDefault();
+  if (!list.length) { top.el.focus(); return; }
+  const current = list.indexOf(document.activeElement);
+  const next = current < 0 ? (e.shiftKey ? list.length - 1 : 0) : (current + (e.shiftKey ? -1 : 1) + list.length) % list.length;
+  list[next].focus();
 }
 function overlayOnFocusIn(e) {
   const top = overlayTop();
@@ -765,13 +784,15 @@ function StatusBar({ caption, showCaption = true, showLegend = true, segments = 
   const total = segs.reduce((a, x) => a + (Number(x.count) || 0), 0);
   const noData = state === 'no-data'; const stale = state === 'stale';
   const summary = noData ? noDataText : segs.map((x) => `${x.label} ${shown(x)}`).join(', ') + (stale && updated ? `, устарело: ${updated}` : '');
+  const legend = (ghost) => h('ul', { className: cx('emcd-status-bar__legend', ghost && 'emcd-status-bar__legend--ghost'), 'aria-hidden': true },
+    segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label', title: !ghost && typeof x.label === 'string' ? x.label : undefined }, x.label), h('span', { className: 'emcd-status-bar__value' }, ghost ? DATA_DASH : shown(x)))));
   return h('div', { className: cx('emcd-status-bar', noData && 'emcd-status-bar--no-data', stale && 'emcd-status-bar--stale', className), ...rest },
     showCaption && caption != null && h('p', { className: 'emcd-status-bar__caption' }, stale && updated ? h('span', { className: 'emcd-status-bar__caption-text' }, caption) : caption, stale && dataAge(updated)),
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
       !noData && segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), title: typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined, style: { flexGrow: total ? Number(x.count) / total : 1 } }))), // title — 08.12 (E-500): сегмент различается не только цветом
-    noData && h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText),
-    showLegend && !noData && h('ul', { className: 'emcd-status-bar__legend', 'aria-hidden': true },
-      segs.map((x, i) => h('li', { key: i, className: 'emcd-status-bar__item' }, h(LegendSwatch, { marker: 'bar', tone: x.tone, size: 'm' }), h('span', { className: 'emcd-status-bar__label', title: typeof x.label === 'string' ? x.label : undefined }, x.label), h('span', { className: 'emcd-status-bar__value' }, shown(x))))));
+    // No data (ит. 2, E-543): высота = Default — «Нет данных» стоит на месте легенды; сама легенда остаётся невидимой подложкой (держит высоту при переносе пунктов на узкой ширине)
+    noData && (showLegend && segs.length ? h('div', { className: 'emcd-status-bar__foot' }, h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText), legend(true)) : h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText)),
+    showLegend && !noData && legend(false));
 }
 
 /** Bulk action bar — полоса массовых действий над выбранными строками (draft, 22.11): «Выбрано N из M», до двух действий (Button Tertiary M),
@@ -915,6 +936,11 @@ function PageHeader({ size = 'large', content = 'title', level = 1, title, subti
 const DELTA_TONE = { success: 'success', danger: 'danger', neutral: 'neutral' };
 /** Stat card — один показатель. skeleton — полосы на месте подписи, числа и дельты (дельта — если delta), высота как у Default; тон в загрузке — neutral (решает родитель). tone: neutral | danger | warning | success (плитки статусной сводки); align: start | center (плитки статусов).
  *  delta + deltaValue («+4,2 %») + deltaTone: success рост · danger падение · neutral без изменений. link — Icon button XS с шевроном chevron-right, как в Figma (onLink): Danger — Secondary Danger, иначе Tertiary. */
+// E-636: isolate values without changing the direction/alignment of their layout container.
+// Pure numbers/currency have no strong Unicode letter: explicitly LTR, even in an RTL parent.
+const bidiDir = (value) => /\p{L}/u.test(String(value ?? '')) ? 'auto' : 'ltr';
+const bidiValue = (value) => typeof value === 'string' || typeof value === 'number' ? h('bdi', { dir: bidiDir(value) }, value) : value;
+
 function StatCard({ tone: toneProp = 'neutral', align = 'start', size = 'm', label, value, unit, info = true, infoText, delta = true, deltaValue, deltaTone = 'success', deltaCaption, showFooter = false, footer,
   link = false, linkLabel = 'Открыть список', onLink, ambientLight = false, skeleton: skeletonProp = false, state = 'default', updated, noDataText = 'Нет данных', errorText = 'Ошибка загрузки', retryLabel = 'Повторить', onRetry, className, ...rest }) {
   // 08.12 (GOAL-7 Q2): state — default | skeleton | no-data | stale | error. Тон — только у подтверждённого значения: в no-data / stale / error плитка Neutral.
@@ -941,12 +967,12 @@ function StatCard({ tone: toneProp = 'neutral', align = 'start', size = 'm', lab
     // ноль — «0» с единицей (значение); нет данных — «—» + «Нет данных», без дельты, единица остаётся; устарело — значение text/secondary + часы и давность;
     // ошибка — текст на месте значения и «Повторить» на месте дельты (высота плитки не прыгает)
     st === 'error' ? h('div', { className: 'emcd-stat__value-row', role: 'status' }, h('span', { className: 'emcd-stat__error' }, errorText))
-      : h('div', { className: 'emcd-stat__value-row' }, h('span', { className: 'emcd-stat__value' }, st === 'no-data' ? DATA_DASH : value), unit != null && h('span', { className: 'emcd-stat__unit' }, unit)),
+      : h('div', { className: 'emcd-stat__value-row' }, h('span', { className: 'emcd-stat__value' }, st === 'no-data' ? DATA_DASH : bidiValue(value)), unit != null && h('span', { className: 'emcd-stat__unit' }, bidiValue(unit))),
     st === 'no-data' ? h('div', { className: 'emcd-stat__delta-row' }, h('span', { className: 'emcd-stat__caption' }, noDataText))
       : st === 'stale' ? (updated != null && h('div', { className: 'emcd-stat__delta-row' }, dataAge(updated)))
         : st === 'error' ? (onRetry && h('div', { className: 'emcd-stat__delta-row' }, h(Button, { type: 'link', size: 's', label: retryLabel, onClick: onRetry })))
           : delta && deltaValue != null && h('div', { className: 'emcd-stat__delta-row' },
-            h(Badge, { size: 's', tone: DELTA_TONE[deltaTone] || 'neutral', label: deltaValue }), deltaCaption != null && h('span', { className: 'emcd-stat__caption' }, deltaCaption)),
+            h(Badge, { size: 's', tone: DELTA_TONE[deltaTone] || 'neutral', label: deltaValue }), deltaCaption != null && h('span', { className: 'emcd-stat__caption' }, bidiValue(deltaCaption))),
     showFooter && footer != null && h('div', { className: 'emcd-stat__footer' }, footer),
     link && h(IconButton, { type: tone === 'danger' ? 'secondary' : 'tertiary', tone: tone === 'danger' ? 'danger' : 'default', size: 'xs', label: linkLabel, className: 'emcd-stat__link', icon: h(Icon, { name: 'chevron-right' }), onClick: onLink }));
 }
@@ -1113,7 +1139,7 @@ function ListItem({ size = 'l', content = 'text-first', label, description, show
   // showDescription=false (19.11) — строка из одного названия (во всех Content, кроме description-only)
   const D = showDescription && description != null && h('span', { key: 'd', className: 'emcd-list-item__desc' }, description);
   const body = content === 'description-first' ? [D, L]
-    : content === 'big-value' ? [D, h('span', { key: 'v', className: 'emcd-list-item__value-row' }, h('span', { className: 'emcd-list-item__value' }, value ?? label), subvalue != null && h('span', { className: 'emcd-list-item__subvalue' }, subvalue))]
+    : content === 'big-value' ? [D, h('span', { key: 'v', className: 'emcd-list-item__value-row' }, h('span', { className: 'emcd-list-item__value' }, bidiValue(value ?? label)), subvalue != null && h('span', { className: 'emcd-list-item__subvalue' }, bidiValue(subvalue)))]
       : content === 'description-only' ? [h('span', { key: 'l', className: 'emcd-list-item__label' }, label ?? description)] : [L, D];
   // 08.12 (ит. 2, как Table row E-493): вложенное действие (кнопка, ссылка, Toggle в trailing, data-row-action) — своя зона: клик и Enter на нём строку не открывают.
   // Строка-контейнер (as="div" / "li") с onClick — в порядке Tab, Enter открывает (только с самой строки): так строка с вложенными действиями остаётся валидной разметкой.
@@ -1126,7 +1152,7 @@ function ListItem({ size = 'l', content = 'text-first', label, description, show
     className: cx('emcd-list-item', size === 'm' && 'emcd-list-item--m', content !== 'text-first' && 'emcd-list-item--' + content, interactive && 'emcd-list-item--interactive', divider && 'emcd-list-item--divider', !inset && 'emcd-list-item--flush', disabled && 'emcd-list-item--disabled', className), ...rest },
   leading != null && h('span', { className: 'emcd-list-item__leading' }, leading),
   h('span', { className: 'emcd-list-item__content' }, ...body, children),
-  trailing != null && h('span', { className: 'emcd-list-item__trailing' }, trailing));
+  trailing != null && h('span', { className: 'emcd-list-item__trailing' }, bidiValue(trailing)));
 }
 
 const TX_TYPE = { withdrawal: [I.arrowUp, 'Вывод'], deposit: [I.arrowDown, 'Пополнение'], reward: [I.lightning, 'Начисление'], exchange: [I.exchange, 'Обмен'] };
@@ -1260,7 +1286,7 @@ function Select({ size = 'm', labelPosition = 'above', label, hint, error, state
         state === 'loading' ? h('div', { className: 'emcd-menu__empty' }, 'Загружаем варианты…')
           : options.map((o, i) => h(MenuItem, { key: o.value ?? i, id: id + '-o' + i, label: o.label, description: o.description, leading: o.leading, disabled: o.disabled, selected: o.value === cur,
             'data-active': i === active ? '' : undefined, onMouseDown: (e) => e.preventDefault(), onMouseEnter: () => setActive(i), onClick: () => choose(o) })))),
-    msg && h('span', { className: 'emcd-field__row' }, h('span', { className: 'emcd-field__hint', id: id + '-h' }, msg)));
+    msg && h('span', { className: 'emcd-field__row' }, h('span', { className: 'emcd-field__hint', id: id + '-h', role: isError ? 'alert' : undefined }, msg)));
 }
 
 const PASSWORD_RULES = [
@@ -1476,12 +1502,14 @@ function NavItem({ label, children, icon: ic = 'dots-grid', href, selected = fal
  *  skeleton — загрузка: название остаётся, значение — плашка высотой строки. */
 function KeyValueRow({ emphasis = 'default', leader = false, label, value, children, skeleton: skeletonProp = false, state = 'default', noDataText = 'Нет данных', staleLabel = 'Данные устарели', className, ...rest }) {
   // 08.12 (GOAL-7 Q2): state — default | skeleton | no-data («—» text/tertiary; ноль — «0», это значение) | stale (значение text/secondary, часы перед ним; давность — один раз в шапке блока)
+  const root = React.useRef(null);
+  React.useEffect(() => { if (root.current && root.current.parentElement?.tagName !== 'DL') devWarn('KeyValueRow.parent', 'поместите строки непосредственно в <dl class="emcd-kv-list">.'); }, []);
   const skeleton = skeletonProp || state === 'skeleton';
   const st = skeleton ? 'skeleton' : state === 'no-data' || state === 'stale' ? state : 'default';
   const body = skeleton ? h('span', { className: 'emcd-kv__bone', 'aria-hidden': true })
     : st === 'no-data' ? [h('span', { key: 'd', 'aria-hidden': true }, DATA_DASH), h('span', { key: 's', className: 'emcd-sr-only' }, noDataText)]
-      : st === 'stale' ? [h('span', { key: 'i', className: 'emcd-kv__stale', role: 'img', 'aria-label': staleLabel }, I.clock()), h('span', { key: 'v' }, value ?? children)] : value ?? children;
-  return h('div', { className: cx('emcd-kv', emphasis !== 'default' && 'emcd-kv--' + emphasis, leader && 'emcd-kv--leader', skeleton && 'emcd-kv--skeleton', (st === 'no-data' || st === 'stale') && 'emcd-kv--' + st, className), 'aria-busy': skeleton || undefined, ...rest },
+      : st === 'stale' ? [h('span', { key: 'i', className: 'emcd-kv__stale', role: 'img', 'aria-label': staleLabel }, I.clock()), h('span', { key: 'v' }, bidiValue(value ?? children))] : bidiValue(value ?? children);
+  return h('div', { ref: root, className: cx('emcd-kv', emphasis !== 'default' && 'emcd-kv--' + emphasis, leader && 'emcd-kv--leader', skeleton && 'emcd-kv--skeleton', (st === 'no-data' || st === 'stale') && 'emcd-kv--' + st, className), 'aria-busy': skeleton || undefined, ...rest },
     h('dt', { className: 'emcd-kv__key' }, h('span', { className: 'emcd-kv__key-text' }, label)),
     h('dd', { className: 'emcd-kv__value' }, body));
 }
@@ -1828,8 +1856,8 @@ function ChartMetric({ tone = 'default', label, value, unit, showUnit = true, ic
     h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label),
     h('span', { className: 'emcd-chart-metric__value-row', 'aria-hidden': aria ? true : undefined },
       iconNode && h('span', { className: 'emcd-chart-metric__icon' }, iconNode),
-      h('span', { className: 'emcd-chart-metric__value' }, noData ? DATA_DASH : value),
-      showUnit && unit != null && h('span', { className: 'emcd-chart-metric__unit' }, unit),
+      h('span', { className: 'emcd-chart-metric__value' }, noData ? DATA_DASH : bidiValue(value)),
+      showUnit && unit != null && h('span', { className: 'emcd-chart-metric__unit' }, bidiValue(unit)),
       stale && dataAge(updated)));
 }
 
@@ -1868,9 +1896,9 @@ function TableCell({ align = 'start', primary, secondary, children, content, ske
   const slot = children ?? content;
   const body = skeleton ? h('span', { className: 'emcd-td__bone', 'aria-hidden': true })
     : noData ? [h('span', { key: 'p', className: 'emcd-td__primary', 'aria-hidden': true }, DATA_DASH), h('span', { key: 's', className: 'emcd-sr-only' }, noDataText)]
-      : slot != null ? (stale ? h(React.Fragment, null, slot, dataAge(updated)) : slot)
-        : [h('span', { key: 'p', className: 'emcd-td__primary', title: typeof primary === 'string' ? primary : undefined }, primary),
-          stale ? dataAge(updated, 'age') : secondary != null && h('span', { key: 's', className: 'emcd-td__secondary', title: typeof secondary === 'string' ? secondary : undefined }, secondary)];
+      : slot != null ? (stale ? h(React.Fragment, null, bidiValue(slot), dataAge(updated)) : bidiValue(slot))
+        : [h('span', { key: 'p', className: 'emcd-td__primary', title: typeof primary === 'string' ? primary : undefined }, bidiValue(primary)),
+          stale ? dataAge(updated, 'age') : secondary != null && h('span', { key: 's', className: 'emcd-td__secondary', title: typeof secondary === 'string' ? secondary : undefined }, bidiValue(secondary))];
   return h('td', { className: cx('emcd-td', align === 'end' && 'emcd-td--end', skeleton && 'emcd-td--skeleton', disabled && 'emcd-td--disabled', noData && 'emcd-td--no-data', stale && 'emcd-td--stale', className), 'aria-busy': skeleton || undefined, ...rest },
     h('div', { className: 'emcd-td__content' }, body));
 }
@@ -1886,18 +1914,29 @@ function TableRow({ density = 'compact', selected = false, onClick, children, cl
 /** Table — таблица Web (паттерн, не набор Figma): шапка из Table header cell + строки Table row. columns: [{ key, label, align, sortable, width, render(row), th — свойства Table header cell (selectAll, selectStatus, onSelectAll) }];
  *  rows: [{ id, selected, …значения по key }]; sort: { key, dir } (dir — ascending | descending), onSort(sort) — данные сортирует продукт. onRowClick(row) — строки открывают детали.
  *  skeletonRows — строки-скелетоны при загрузке. Без columns — children внутри tbody. На Compact таблицу заменяют List item / Transaction. */
-function Table({ columns = [], rows = [], density = 'compact', sort, defaultSort = null, onSort, onRowClick, skeletonRows = 0, label, caption, children, className, ...rest }) {
+function Table({ columns = [], rows = [], density = 'compact', sort, defaultSort = null, onSort, onRowClick, skeletonRows = 0, pageSize = 0, page, defaultPage = 1, onPageChange, minWidth, previousLabel = 'Предыдущая страница', nextLabel = 'Следующая страница', paginationLabel = 'Страницы таблицы', label, caption, children, className, ...rest }) {
   const [cur, set] = useControllable(sort, defaultSort, onSort);
+  const [requested, setPage] = useControllable(page, defaultPage, onPageChange);
+  const limit = Number.isFinite(pageSize) && pageSize >= 1 ? Math.floor(pageSize) : 0;
+  const pages = limit ? Math.max(1, Math.ceil(rows.length / limit)) : 1;
+  const current = Math.min(pages, Math.max(1, Math.floor(Number(requested) || 1)));
+  const start = limit ? (current - 1) * limit : 0;
+  const visible = limit ? rows.slice(start, start + limit) : rows;
   return h('div', { className: cx('emcd-table-wrap', className), ...rest },
-    h('table', { className: 'emcd-table', 'aria-label': caption ? undefined : label },
+    h('div', { className: 'emcd-table-scroll', tabIndex: minWidth != null ? 0 : undefined, role: minWidth != null ? 'region' : undefined, 'aria-label': minWidth != null ? label || (typeof caption === 'string' ? caption : 'Таблица') : undefined }, h('table', { className: 'emcd-table', style: minWidth != null ? { minWidth } : undefined, 'aria-label': caption ? undefined : label },
       caption && h('caption', { className: 'emcd-table__caption' }, caption),
       columns.length > 0 && h('colgroup', null, columns.map((c, i) => h('col', { key: c.key ?? i, style: c.width != null ? { width: c.width } : undefined }))),
       columns.length > 0 && h('thead', null, h('tr', { className: 'emcd-table__head' }, columns.map((c, i) => h(TableHeaderCell, { key: c.key ?? i, label: c.label, align: c.align, sortable: !!c.sortable,
         sort: c.sortable ? (cur && cur.key === c.key ? cur.dir : 'none') : undefined, onSort: (dir) => set({ key: c.key, dir }), ...(c.th || {}) })))),
       h('tbody', null,
-        columns.length ? rows.map((r, ri) => h(TableRow, { key: r.id ?? ri, density, selected: !!r.selected, onClick: onRowClick ? (e) => onRowClick(r, e) : undefined },
+        columns.length ? visible.map((r, ri) => h(TableRow, { key: r.id ?? (start + ri), density, selected: !!r.selected, onClick: onRowClick ? (e) => onRowClick(r, e) : undefined },
           columns.map((c, ci) => h(TableCell, { key: c.key ?? ci, align: c.align }, c.render ? c.render(r) : r[c.key])))) : children,
-        Array.from({ length: skeletonRows }, (_, i) => h(TableRow, { key: 'sk' + i, density }, columns.map((c, ci) => h(TableCell, { key: ci, align: c.align, skeleton: true })))))));
+        Array.from({ length: skeletonRows }, (_, i) => h(TableRow, { key: 'sk' + i, density }, columns.map((c, ci) => h(TableCell, { key: ci, align: c.align, skeleton: true }))))))),
+    limit > 0 && h('nav', { className: 'emcd-table__pagination', 'aria-label': paginationLabel },
+      h(Button, { type: 'secondary', size: 's', label: previousLabel, disabled: current <= 1, onClick: () => setPage(current - 1) }),
+      h('span', { role: 'status', 'aria-live': 'polite' }, bidiValue(`${current} / ${pages}`)),
+      h(Button, { type: 'secondary', size: 's', label: nextLabel, disabled: current >= pages, onClick: () => setPage(current + 1) })));
+
 }
 
 /** Promo card — промо: заголовок, описание, одно действие, картинка справа. size: s (сайдбар 222) · m (мобильный, 335) · l (дашборд Web, 545); tone: neutral | accent (главная акция: градиентная обводка, Primary);
@@ -2128,6 +2167,30 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   };
   return { W, H, n, L, R, grid, zero, gaps: bare ? [] : gaps, marks, xl: bare ? [] : xl, left: ticks(L, 'left'), right: R ? ticks(R, 'right') : [], skeleton, empty, error, hoverAt };
 }
+
+// E-639: thin X labels by their actual rendered bounds, preserving the point/tooltip data.
+function observeChartLabels(root) {
+  const row = root && root.querySelector('.emcd-chart-plot__x-row');
+  if (!row) return () => {};
+  const layout = () => {
+    const bounds = row.getBoundingClientRect();
+    if (!bounds.width) return;
+    let edge = bounds.left - 4;
+    for (const el of row.children) {
+      const box = el.getBoundingClientRect();
+      const show = box.left >= edge + 4 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1;
+      el.style.visibility = show ? '' : 'hidden';
+      if (show) edge = box.right;
+    }
+  };
+  layout();
+  const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(layout) : null;
+  observer?.observe(row);
+  // Font loading can change glyph widths without changing the row width.
+  const fonts = row.ownerDocument.fonts;
+  fonts?.addEventListener?.('loadingdone', layout);
+  return () => { observer?.disconnect(); fonts?.removeEventListener?.('loadingdone', layout); };
+}
 // @chart-core:end
 /** Chart crosshair — перекрестие выбранной точки графика: target line — вертикальная линия `border/default` + точки серий (`point` цвета серии, обводка `surface/current`, ореол 0.24);
  *  bar — полоса на ширину столбца (`status/neutral/subtle`). x — положение по X в % ширины области; points: [{ y (%), series (цвет 1–8) }]; band — ширина полосы, %.
@@ -2153,10 +2216,10 @@ const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], date, t
     list.map((r, i) => h('div', { key: i, className: 'emcd-chart-tooltip__group' },
       h('div', { className: 'emcd-chart-tooltip__row' },
         h('span', { className: 'emcd-chart-tooltip__label' }, h(LegendSwatch, { marker: r.marker ?? 'bar', series: r.series ?? i + 1, size: 'l' }), h('span', { className: 'emcd-chart-tooltip__series' }, r.label)),
-        h('span', { className: cx('emcd-chart-tooltip__value', r.noData ? 'emcd-chart-tooltip__value--no-data' : r.tone && r.tone !== 'default' && 'emcd-chart-tooltip__value--' + r.tone) }, r.noData ? DATA_DASH : r.value)),
+        h('span', { className: cx('emcd-chart-tooltip__value', r.noData ? 'emcd-chart-tooltip__value--no-data' : r.tone && r.tone !== 'default' && 'emcd-chart-tooltip__value--' + r.tone) }, r.noData ? DATA_DASH : bidiValue(r.value))),
       // Data=No data (08.12): над пропуском графика — «—» и строка «Нет данных»; маркер серии и дата остаются
       r.noData ? h('div', { className: 'emcd-chart-tooltip__nodata' }, r.noDataText ?? noDataText) : showFiat && (r.fiat != null || r.unit != null) && h('div', { className: 'emcd-chart-tooltip__fiat' },
-        h('span', { className: 'emcd-chart-tooltip__unit' }, r.unit), h('span', { className: 'emcd-chart-tooltip__fiat-value' }, r.fiat)))),
+        h('span', { className: 'emcd-chart-tooltip__unit' }, bidiValue(r.unit)), h('span', { className: 'emcd-chart-tooltip__fiat-value' }, bidiValue(r.fiat))))),
     moreOn && h('div', { className: 'emcd-chart-tooltip__more' }, moreLabel ?? `+${Math.max(more, 0)}`),
     foot && h('div', { className: 'emcd-chart-tooltip__divider', 'aria-hidden': true }),
     foot && h('div', { className: 'emcd-chart-tooltip__header' },
@@ -2190,9 +2253,13 @@ function placeTooltip(box, tip, xPct, yPct) {
 function Sparkline({ type = 'line', data, series, width = 80, height = 24, label, className, style, ...rest }) {
   const ss = series || [{ data: data || [] }];
   const fill = width === 'fill';
+  // E-575: a mini-chart has no room for ChartPlot's full empty-state text.
+  // Use the same missing-value normalization as chartModel; zero is data.
+  const empty = !ss.some((s) => (s.data || []).some((v) => chartNum(v) != null));
   return h('span', { className: cx('emcd-sparkline', fill && 'emcd-sparkline--fill', className), style: { ...(fill ? {} : { '--sparkline-w': width + 'px' }), ...style },
     role: label ? 'img' : undefined, 'aria-label': label, 'aria-hidden': label ? undefined : true, ...rest },
-  h(ChartPlot, { type, series: ss, height, interactive: false, xTicks: 0 }));
+  empty ? h('span', { className: 'emcd-sparkline__empty', 'aria-hidden': true, style: { height: (Number(height) || 200) + 'px' } })
+    : h(ChartPlot, { type, series: ss, height, interactive: false, xTicks: 0 }));
 }
 
 function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', emptyText = 'Нет данных за период', label,
@@ -2210,6 +2277,7 @@ function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft,
   const [pinned, setPinned] = React.useState(false);
   const [say, setSay] = React.useState('');
   const root = React.useRef(null); const box = React.useRef(null); const tip = React.useRef(null);
+  useIsoLayoutEffect(() => observeChartLabels(root.current), [labels, xTicks, state]);
   const k = live && cur != null && cur >= 0 && cur < n ? Math.floor(cur) : null;
   const hv = k == null ? null : m.hoverAt(k);
   const pick = (e) => { const r = box.current && box.current.getBoundingClientRect(); return r && r.width ? Math.min(n - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * n))) : null; };
@@ -2269,7 +2337,7 @@ function ChartCard({ label, title, value, caption, tabs, tab, defaultTab, onTabC
   const [cur, set] = useControllable(period, defaultPeriod ?? (periods && periods[0] ? periods[0].value : undefined), onPeriodChange);
   // Шапка 01.12 (как legacy .stat card / bar widget): заголовок Label/LG, значение Display/MD, подпись Body/MD; под ними — Tabs S
   const statNode = title != null || value != null ? h('div', { className: 'emcd-chart-card__stat' },
-    title != null && h('span', { className: 'emcd-chart-card__title' }, title), value != null && h('span', { className: 'emcd-chart-card__value' }, value),
+    title != null && h('span', { className: 'emcd-chart-card__title' }, title), value != null && h('span', { className: 'emcd-chart-card__value' }, bidiValue(value)),
     caption != null && h('span', { className: 'emcd-chart-card__caption' }, caption)) : null;
   const tabsNode = tabs && tabs.length ? h(Tabs, { size: 's', items: tabs, value: tab, defaultValue: defaultTab, onChange: onTabChange, label: tabsLabel ?? (typeof title === 'string' ? title : label), className: 'emcd-chart-card__tabs' }) : null;
   const headNode = (metrics.length || periods || trailing) ? h('div', { className: 'emcd-chart-card__top' },
@@ -2505,7 +2573,8 @@ const arcPath = (cx, cy, r, f0, f1) => { const [x0, y0] = arcPt(cx, cy, r, f0); 
 /** Chart gauge (draft) — полукольцо. type: segments — распределение одного множества по 2–5 статусам с итогом в центре (segments: [{ tone, label, count, value }],
  *  порядок — от плохого к хорошему: danger → warning → success → neutral; линия 16, скруглённые концы, зазор 10°, сегмент не меньше 8 % дуги; легенда — Legend item со значением, 2 колонки (showLegend);
  *  onSegment(segment) — клик по пункту легенды (фильтр списка ниже)); value — одно значение на шкале (percent 0–100, tone — статус, badge — подпись Badge, scale — до 4 подписей порогов: [min, t1, t2, max]).
- *  state: default | empty — серая дуга control/track, «—», emptyCaption, в легенде «—» (08.12, E-499: нет данных — не «0») | overload (type=value: полная дуга danger + Badge «Перегрузка N %»; и само при percent > 100). label — доступное имя (role=img / group). */
+ *  state: default | empty — серая дуга control/track, «—», emptyCaption, в легенде «—» (08.12, E-499: нет данных — не «0») | overload (и само при percent > 100) — type=value: полная дуга danger + Badge «Перегрузка N %»;
+ *  type=segments (ит. 2): итог text/danger и Badge Danger под подписью, сегменты и легенда — как в Default, высота та же. label — доступное имя (role=img / group). */
 function ChartGauge({ type = 'segments', state = 'default', segments = [], value, caption, showLegend = true, tone: toneProp = 'success', percent = 0, badge: badgeProp, scale = [], emptyCaption = 'Нет данных', overloadLabel = 'Перегрузка',
   label, onSegment, className, ...rest }) {
   let tone = toneProp; let badge = badgeProp;
@@ -2526,6 +2595,10 @@ function ChartGauge({ type = 'segments', state = 'default', segments = [], value
         !empty && badge != null && h(Badge, { size: 's', tone, label: badge })),
       min != null && h('span', { className: 'emcd-gauge__tick emcd-gauge__tick--min' }, min), max != null && h('span', { className: 'emcd-gauge__tick emcd-gauge__tick--max' }, max));
   }
+  // 08.12 ит. 2 (Figma Type=Segments, State=Overload): итог text/danger, под подписью Badge Danger «Перегрузка N %» (percent > 100 или state="overload"; без percent — badge или одно слово);
+  // сегменты и легенда — как в Default, высота не меняется (центр растёт вверх)
+  const overSeg = !empty && (state === 'overload' || Number(percent) > 100);
+  const overBadge = overSeg ? badgeProp ?? (Number(percent) > 100 ? `${overloadLabel} ${Math.max(101, Math.round(Number(percent)))}${DATA_NBSP}%` : overloadLabel) : null;
   const counts = segments.map((sg) => (empty ? 0 : Math.max(0, Number(sg.count) || 0)));
   const live = segments.map((sg, i) => [sg, i]).filter(([, i]) => counts[i] > 0);
   const GAP = 10 / 180; const avail = 1 - GAP * Math.max(0, live.length - 1);
@@ -2534,10 +2607,11 @@ function ChartGauge({ type = 'segments', state = 'default', segments = [], value
   const arcs = live.map(([sg, i], j) => { const f0 = f; const f1 = f + shares[j] * avail; f = f1 + GAP; return h('path', { key: i, className: 'emcd-gauge__segment emcd-gauge__segment--' + (sg.tone || 'neutral'), d: arcPath(153, 153, 137, f0, f1) }); });
   const legend = showLegend && segments.length > 0 && h('ul', { className: 'emcd-gauge__legend', style: { gridTemplateRows: `repeat(${Math.ceil(segments.length / 2)}, auto)` } }, segments.map((sg, i) => h('li', { key: i },
     h(LegendItem, { label: sg.label ?? GAUGE_LABEL[sg.tone] ?? '', tone: sg.tone || 'neutral', value: empty ? DATA_DASH : sg.value ?? (dataNum(sg.count) == null ? DATA_DASH : String(counts[i])), showValue: true, onClick: onSegment ? () => onSegment(sg) : undefined }))));
-  return h('div', { role: 'group', 'aria-label': label ?? caption, className: cx('emcd-gauge', empty && 'emcd-gauge--empty', className), ...rest },
+  return h('div', { role: 'group', 'aria-label': label ?? caption, className: cx('emcd-gauge', empty && 'emcd-gauge--empty', overSeg && 'emcd-gauge--overload', className), ...rest },
     h('div', { className: 'emcd-gauge__arc' },
       h('svg', { className: 'emcd-gauge__svg', viewBox: '0 0 306 161', 'aria-hidden': true, focusable: 'false' }, empty || !arcs.length ? h('path', { className: 'emcd-gauge__track emcd-gauge__track--round', d: arcPath(153, 153, 137, 0, 1) }) : arcs),
-      h('span', { className: 'emcd-gauge__center' }, h('span', { className: 'emcd-gauge__total' }, empty ? '—' : value), h('span', { className: 'emcd-gauge__caption' }, empty ? emptyCaption : caption))),
+      h('span', { className: 'emcd-gauge__center' }, h('span', { className: 'emcd-gauge__total' }, empty ? '—' : value), h('span', { className: 'emcd-gauge__caption' }, empty ? emptyCaption : caption),
+        overSeg && h(Badge, { size: 's', tone: 'danger', label: overBadge }))),
     legend);
 }
 
@@ -2923,14 +2997,17 @@ function TableSummaryBar({ label = 'Всего устройств', total, statu
 
 /** Stat strip (draft, виджет; WL B2C «Статистика», 1:1 по составу 02.12) — 2–4 показателя в ряд на равной ширине: label (Label/LG text/secondary), value (Heading/LG),
  *  caption (Label/MD text/tertiary: ≈ фиат, пояснение). stats: [{ label, value, caption }]; showCaptions; showDivider — Divider перед последним (итоговым) показателем.
+ *  state: default | no-data («—» и noDataText под каждым показателем) | stale (значения text/secondary; updated — «5 мин назад»: одна отметка с часами в строке подписи у дальнего края, высота карточки = Default).
  *  03.12 (только добавлено): layout — row (по умолчанию, прежний вид) | stack (Compact, мобильный веб: столбиком, итог последним за Divider Horizontal)
  *  | hero (Compact, App: stats[0] — крупное значение сверху по центру, ниже 2–3 ячейки через Divider Vertical); showHeader + title + headerTrailing —
  *  шапка с ровно одним элементом (селектор — Button Tertiary + chevron-down, Button или Segmented). */
 function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout = 'row', showHeader = false, title, headerTrailing, label, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
   // 08.12 (E-494): предел — 4 показателя; пятый и далее не показываются — предупреждение разработки, не молча
   if (stats.length > 4) devWarn('StatStrip.stats', `показателей ${stats.length}, показываются первые 4 — остальные вынесите в другой блок.`);
-  // 08.12 (GOAL-7 Q2): state — no-data: значения «—», подпись «Нет данных»; stale: значения text/secondary, давность (updated) — один раз под показателями
+  // 08.12 (GOAL-7 Q2): state — no-data: значения «—», подпись «Нет данных»; stale: значения text/secondary, давность (updated) — одна отметка в строке подписи у дальнего края,
+  // высота карточки = Default (ит. 2, E-544): row — отдельной колонкой за показателями, stack — в строке первой подписи, hero — в строке подписи главного значения (подпись по центру)
   const noData = state === 'no-data'; const stale = state === 'stale';
+  const age = stale && updated != null && updated !== '' ? h('span', { key: 'age', className: 'emcd-stat-strip__age' }, dataAge(updated)) : null;
   const lay = layout === 'stack' || layout === 'hero' ? layout : 'row';
   const all = stats.slice(0, 4);
   const hero = lay === 'hero' ? all[0] : null;
@@ -2939,17 +3016,17 @@ function StatStrip({ stats = [], showCaptions = true, showDivider = true, layout
   // 03.12 (только добавлено): st.info — текст тултипа, ⓘ сразу после подписи (Figma Show info, 1:1 127811:87013 «Прогноз на сегодня»); Hero — без подписей под значениями (App, Figma: caption в Hero скрыт)
   const lab = (st) => (st.info ? h('span', { className: 'emcd-stat-strip__label-row' }, h('span', { className: 'emcd-stat-strip__label' }, st.label),
     h(Tooltip, { text: st.info }, h('button', { type: 'button', className: 'emcd-stat-strip__info', 'aria-label': 'Подробнее: ' + st.label }, I.info()))) : h('span', { className: 'emcd-stat-strip__label' }, st.label));
-  const stat = (st, i) => h('div', { key: 's' + i, className: 'emcd-stat-strip__stat' }, lab(st),
-    h('div', { className: 'emcd-stat-strip__body' }, h('span', { className: 'emcd-stat-strip__value' }, noData ? DATA_DASH : st.value),
-      noData ? (lay !== 'hero' && h('span', { className: 'emcd-stat-strip__caption' }, noDataText)) : showCaptions && lay !== 'hero' && st.caption != null && h('span', { className: 'emcd-stat-strip__caption' }, st.caption)));
+  const stat = (st, i) => h('div', { key: 's' + i, className: 'emcd-stat-strip__stat' }, age && lay === 'stack' && i === 0 ? h('div', { className: 'emcd-stat-strip__label-line' }, lab(st), age) : lab(st),
+    h('div', { className: 'emcd-stat-strip__body' }, h('span', { className: 'emcd-stat-strip__value' }, noData ? DATA_DASH : bidiValue(st.value)),
+      noData ? (lay !== 'hero' && h('span', { className: 'emcd-stat-strip__caption' }, noDataText)) : showCaptions && lay !== 'hero' && st.caption != null && h('span', { className: 'emcd-stat-strip__caption' }, bidiValue(st.caption))));
   const cells = list.flatMap((st, i) => (showDivider && list.length > 1 && i === list.length - 1 ? [h(Divider, { key: 'd', orientation: lay === 'stack' ? 'horizontal' : 'vertical', className: 'emcd-stat-strip__divider' }), stat(st, i)] : [stat(st, i)]));
   if (lay === 'row' && !header && !noData && !stale) return h('section', { role: 'group', 'aria-label': label, className: cx('emcd-stat-strip', className), ...rest }, cells);
   return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-stat-strip', 'emcd-stat-strip--' + lay, header && 'emcd-stat-strip--header', noData && 'emcd-stat-strip--no-data', stale && 'emcd-stat-strip--stale', className), ...rest },
     header && h('div', { className: 'emcd-stat-strip__header' }, title != null && h('h3', { className: 'emcd-stat-strip__title' }, title), headerTrailing != null && h('div', { className: 'emcd-stat-strip__trailing' }, headerTrailing)),
-    hero && h('div', { className: 'emcd-stat-strip__hero' }, h('span', { className: 'emcd-stat-strip__hero-label' }, hero.label), h('span', { className: 'emcd-stat-strip__hero-value' }, noData ? DATA_DASH : hero.value)),
+    hero && h('div', { className: 'emcd-stat-strip__hero' }, age ? h('div', { className: 'emcd-stat-strip__hero-line' }, h('span', { className: 'emcd-stat-strip__hero-label' }, hero.label), age) : h('span', { className: 'emcd-stat-strip__hero-label' }, hero.label),
+      h('span', { className: 'emcd-stat-strip__hero-value' }, noData ? DATA_DASH : bidiValue(hero.value))),
     hero && h(Divider, { className: 'emcd-stat-strip__hero-divider' }),
-    h('div', { className: 'emcd-stat-strip__stats' }, cells),
-    stale && updated != null && h('div', { className: 'emcd-stat-strip__updated' }, dataAge(updated)));
+    age && lay === 'row' ? h('div', { className: 'emcd-stat-strip__stats-row' }, h('div', { className: 'emcd-stat-strip__stats' }, cells), age) : h('div', { className: 'emcd-stat-strip__stats' }, cells));
 }
 
 /** Fleet summary (draft, виджет; Мониторинг «Главная» — «Устройства» и «Мощность», 1:1 по составу 02.12). Три числа в ряд (metrics: [{ label, value, unit }]: Label/MD text/tertiary,
@@ -2975,7 +3052,7 @@ function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], 
     title != null && h('p', { className: 'emcd-fleet__title' }, title),
     h('div', { className: 'emcd-fleet__metrics' }, metrics.slice(0, 3).map((m, i) => h('div', { key: i, className: 'emcd-fleet__metric' },
       h('span', { className: 'emcd-fleet__label' }, m.label),
-      h('span', { className: 'emcd-fleet__value' }, noData ? DATA_DASH : m.value, m.unit != null && h('span', { className: 'emcd-fleet__unit' }, m.unit))))),
+      h('span', { className: 'emcd-fleet__value' }, noData ? DATA_DASH : bidiValue(m.value), !noData && m.unit != null && h('span', { className: 'emcd-fleet__unit' }, m.unit))))), // ит. 2: No data — только «—», без единицы (Figma)
     type === 'capacity'
       ? h('div', { className: 'emcd-fleet__capacity' },
         !(over || stale) ? c.caption != null && h('p', { className: 'emcd-fleet__caption' }, c.caption)
@@ -2984,10 +3061,14 @@ function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], 
         h('div', { className: 'emcd-fleet__track', role: 'img', 'aria-label': trackName },
           known && h('span', { className: 'emcd-fleet__used', style: { width: (over ? cap.limit : cap.share) * 100 + '%' } }),
           over && h('span', { className: 'emcd-fleet__over' })),
-        !known ? h('p', { className: 'emcd-fleet__no-data' }, noDataText)
+        // No data (ит. 2, E-543): «Нет данных» — на месте легенды, легенда — невидимая подложка: высота = Default и при переносе пунктов
+        !known ? h('div', { className: 'emcd-fleet__foot' }, h('p', { className: 'emcd-fleet__no-data' }, noDataText),
+          h('ul', { className: 'emcd-fleet__legend emcd-fleet__legend--ghost', 'aria-hidden': true },
+            h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.usedLabel), h('span', { className: 'emcd-fleet__info' }, h(Icon, { name: 'info', size: 'sm' }))),
+            h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.restLabel), h('span', { className: 'emcd-fleet__info' }, h(Icon, { name: 'info', size: 'sm' })))))
           : h('ul', { className: 'emcd-fleet__legend' },
             h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.usedLabel === 'string' ? c.usedLabel : undefined }, c.usedLabel), info(c.usedInfo)),
-            over ? h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'danger', size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.excessLabel, ' ', excess), info(c.excessInfo))
+            over ? h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'danger', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: [c.excessLabel, excess].filter((x) => typeof x === 'string').join(' ') || undefined }, c.excessLabel), info(c.excessInfo)) // ит. 2 (Figma 2774:1053 Overload): в легенде — только «Превышение»; число — метрика продукта, имя дорожки и title
               : h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.restLabel === 'string' ? c.restLabel : undefined }, c.restLabel), info(c.restInfo))))
       : h(StatusBar, { caption, segments, state: noData ? 'no-data' : stale ? 'stale' : 'default', updated, noDataText }));
 }

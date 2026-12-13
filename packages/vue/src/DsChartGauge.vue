@@ -1,5 +1,5 @@
 <!-- Chart gauge (draft) — полукольцо. type: segments — распределение по 2–5 статусам (segments: [{ tone, label, count, value }], от плохого к хорошему) с итогом в центре (value, caption) и легендой в 2 колонки (showLegend; событие segment по пункту легенды);
-     value — одно значение на шкале (percent 0–100, tone, badge, scale — до 4 подписей порогов [min, t1, t2, max]). state: default | empty («—», emptyCaption, значения 0). Контракт: docs/components/chart-gauge.md -->
+     value — одно значение на шкале (percent 0–100, tone, badge, scale — до 4 подписей порогов [min, t1, t2, max]). state: default | empty («—», emptyCaption, в легенде «—») | overload (и само при percent > 100). Контракт: docs/components/chart-gauge.md -->
 <script setup>
 import { computed } from 'vue';
 import DsLegendItem from './DsLegendItem.vue';
@@ -8,7 +8,7 @@ import { arcPath, gaugeArcs } from './chart.js';
 import { dataNum } from './data.js';
 const props = defineProps({
   type: { type: String, default: 'segments' }, // segments | value
-  state: { type: String, default: 'default' }, // default | empty
+  state: { type: String, default: 'default' }, // default | empty | overload (type=value — полная дуга danger; type=segments, ит. 2 — итог text/danger + Badge Danger под подписью, высота та же)
   segments: { type: Array, default: () => [] },
   value: [String, Number],
   caption: String,
@@ -25,6 +25,9 @@ const props = defineProps({
 const over = computed(() => props.type === 'value' && props.state !== 'empty' && (props.state === 'overload' || Number(props.percent) > 100));
 const tn = computed(() => (over.value ? 'danger' : props.tone));
 const bd = computed(() => (over.value ? props.badge ?? `${props.overloadLabel} ${Number(props.percent) > 100 ? Math.max(101, Math.round(Number(props.percent))) : Math.round(Number(props.percent) || 0)}\u00a0%` : props.badge));
+// 08.12 ит. 2 (Figma Type=Segments, State=Overload): percent > 100 или state="overload"; без percent — badge или одно слово
+const overSeg = computed(() => props.type !== 'value' && props.state !== 'empty' && (props.state === 'overload' || Number(props.percent) > 100));
+const overBadge = computed(() => props.badge ?? (Number(props.percent) > 100 ? `${props.overloadLabel} ${Math.max(101, Math.round(Number(props.percent)))}\u00a0%` : props.overloadLabel));
 const emit = defineEmits(['segment']);
 const LABEL = { danger: 'Сбой', warning: 'Риск', success: 'Норма', neutral: 'Выкл', info: 'Инфо' };
 const empty = computed(() => props.state === 'empty');
@@ -41,13 +44,13 @@ const vArc = computed(() => arcPath(153, 189, 138, 0, Math.min(p.value, 0.9999))
     <span class="emcd-gauge__center"><span class="emcd-gauge__number">{{ empty ? '—' : value }}</span><DsBadge v-if="!empty && bd != null" size="s" :tone="tn" :label="bd" /></span>
     <span v-if="scale[0] != null" class="emcd-gauge__tick emcd-gauge__tick--min">{{ scale[0] }}</span><span v-if="scale[3] != null" class="emcd-gauge__tick emcd-gauge__tick--max">{{ scale[3] }}</span>
   </div>
-  <div v-else role="group" :aria-label="label ?? caption" :class="['emcd-gauge', empty && 'emcd-gauge--empty']">
+  <div v-else role="group" :aria-label="label ?? caption" :class="['emcd-gauge', empty && 'emcd-gauge--empty', overSeg && 'emcd-gauge--overload']">
     <div class="emcd-gauge__arc">
       <svg class="emcd-gauge__svg" viewBox="0 0 306 161" aria-hidden="true" focusable="false">
         <path v-if="empty || !model.arcs.length" class="emcd-gauge__track emcd-gauge__track--round" :d="track" />
         <path v-for="a in model.arcs" v-else :key="a.key" :class="['emcd-gauge__segment', `emcd-gauge__segment--${a.tone}`]" :d="a.d" />
       </svg>
-      <span class="emcd-gauge__center"><span class="emcd-gauge__total">{{ empty ? '—' : value }}</span><span class="emcd-gauge__caption">{{ empty ? emptyCaption : caption }}</span></span>
+      <span class="emcd-gauge__center"><span class="emcd-gauge__total">{{ empty ? '—' : value }}</span><span class="emcd-gauge__caption">{{ empty ? emptyCaption : caption }}</span><DsBadge v-if="overSeg" size="s" tone="danger" :label="overBadge" /></span>
     </div>
     <ul v-if="showLegend && segments.length" class="emcd-gauge__legend" :style="{ gridTemplateRows: `repeat(${Math.ceil(segments.length / 2)}, auto)` }">
       <li v-for="(sg, i) in segments" :key="i">

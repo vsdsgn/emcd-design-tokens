@@ -1,0 +1,233 @@
+[
+  {
+    "page": "🟠 Stat strip",
+    "pageId": "2771:9036",
+    "sets": [
+      {
+        "name": "Stat strip",
+        "id": "3032:545",
+        "type": "SET",
+        "status": "Status: draft",
+        "descLen": 3455,
+        "descHeads": [
+          "Status:",
+          "Level:",
+          "Источник:",
+          "Stack по умолчанию (03.",
+          "Show info (03.",
+          "Hero —",
+          "Layout (решение 03.",
+          "Отличия от источников —",
+          "Когда использовать:",
+          "Когда нет:",
+          "State (08.",
+          "Stale, 09."
+        ],
+        "inBoard": false,
+        "axes": {
+          "Layout": [
+            "Row",
+            "Stack",
+            "Hero"
+          ],
+          "State": [
+            "Default",
+            "No data",
+            "Stale"
+          ]
+        },
+        "defaultVariant": {
+          "Layout": "Row",
+          "State": "Default"
+        },
+        "variants": 9,
+        "full": 9,
+        "props": [
+          {
+            "name": "Show captions",
+            "type": "BOOLEAN",
+            "def": true,
+            "bound": 6
+          },
+          {
+            "name": "Show divider",
+            "type": "BOOLEAN",
+            "def": true,
+            "bound": 9
+          },
+          {
+            "name": "Show stat 4",
+            "type": "BOOLEAN",
+            "def": true,
+            "bound": 9
+          },
+          {
+            "name": "Show stat 3",
+            "type": "BOOLEAN",
+            "def": true,
+            "bound": 9
+          },
+          {
+            "name": "Header trailing",
+            "type": "SLOT",
+            "bound": 9
+          },
+          {
+            "name": "Show header",
+            "type": "BOOLEAN",
+            "def": false,
+            "bound": 9
+          },
+          {
+            "name": "Title",
+            "type": "TEXT",
+            "def": "Доход",
+            "bound": 9
+          },
+          {
+            "name": "Show info",
+            "type": "BOOLEAN",
+            "def": false,
+            "bound": 9
+          }
+        ],
+        "nested": {
+          "Button": 9,
+          "Divider": 18,
+          "(icons)": 12
+        },
+        "minmax": [
+          "minw=280 size/card/min"
+        ],
+        "layers": {
+          "ring": 0,
+          "hitWeb": 0,
+          "hitApp": 0,
+          "hit": 0,
+          "safe": 0
+        },
+        "rawCount": 9,
+        "raw": [
+          "(root):w=1096",
+          "(root):w=343"
+        ],
+        "tokens": {
+          "(root)": [
+            "f:surface/level-1",
+            "gap:surface/gap",
+            "minw:size/card/min",
+            "p:surface/padding/lg",
+            "r:radius/container",
+            "s:border/subtle",
+            "sw:border/width/default"
+          ],
+          "header": [
+            "gap:space/16"
+          ],
+          "title": [
+            "f:text/primary",
+            "fontFamily:font/family/display",
+            "fontSize:type/heading/md/size",
+            "fontWeight:font-weight/bold",
+            "lineHeight:type/heading/md/line-height"
+          ],
+          "Button": [
+            "f:action/tertiary/default",
+            "gap:space/4",
+            "h:control/height/sm",
+            "minw:size/button/min",
+            "p:space/6",
+            "r:radius/sm",
+            "s:control/border/default",
+            "sw:border/width/default"
+          ],
+          "hero": [
+            "gap:space/4"
+          ],
+          "label": [
+            "f:text/secondary",
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/label/lg/size",
+            "fontSize:type/label/md/size",
+            "fontSize:type/label/sm/size",
+            "fontWeight:font-weight/medium",
+            "lineHeight:type/label/lg/line-height",
+            "lineHeight:type/label/md/line-height",
+            "lineHeight:type/label/sm/line-height"
+          ],
+          "value": [
+            "f:text/primary",
+            "f:text/secondary",
+            "f:text/tertiary",
+            "fontFamily:font/family/display",
+            "fontSize:type/display/md/size",
+            "fontSize:type/heading/lg/size",
+            "fontSize:type/label/md/size",
+            "fontWeight:font-weight/bold",
+            "gap:space/2",
+            "gap:space/4",
+            "lineHeight:type/display/md/line-height",
+            "lineHeight:type/heading/lg/line-height",
+            "lineHeight:type/label/md/line-height"
+          ],
+          "stats": [
+            "gap:space/20"
+          ],
+          "stat 1": [
+            "gap:space/12",
+            "gap:space/4",
+            "gap:space/8"
+          ],
+          "caption": [
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/label/md/size",
+            "fontSize:type/label/sm/size",
+            "fontWeight:font-weight/medium",
+            "lineHeight:type/label/md/line-height",
+            "lineHeight:type/label/sm/line-height"
+          ],
+          "stat 2": [
+            "gap:space/12",
+            "gap:space/4",
+            "gap:space/8"
+          ],
+          "stat 3": [
+            "gap:space/12",
+            "gap:space/4",
+            "gap:space/8"
+          ],
+          "label row": [
+            "gap:space/4",
+            "gap:space/8"
+          ],
+          "info": [
+            "h:icon/size/sm",
+            "w:icon/size/sm"
+          ],
+          "stat 4": [
+            "gap:space/12",
+            "gap:space/4",
+            "gap:space/8"
+          ],
+          "stats row": [
+            "gap:space/8"
+          ],
+          "stale": [
+            "gap:space/4"
+          ],
+          "updated": [
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/label/md/size",
+            "fontSize:type/label/sm/size",
+            "fontWeight:font-weight/medium",
+            "lineHeight:type/label/md/line-height",
+            "lineHeight:type/label/sm/line-height"
+          ]
+        }
+      }
+    ]
+  }
+]

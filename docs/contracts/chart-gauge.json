@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "chart-gauge",
  "name": "Chart gauge",
- "version": "aee7732b2932",
+ "version": "480c66053eff",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -34,11 +34,13 @@
    "Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям.",
    "State: Default; Empty — серая дуга `control/track`, «—», «Нет данных», в легенде «—» (не «0»: нет данных — не ноль; 08.12, E-499, E-518).",
    "Легенда — Legend item со значением, 2 колонки (Show legend); клик по сегменту или пункту легенды — фильтр списка ниже.",
-   "Сборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom не нужен). Ширина 306 по умолчанию; дуга растягивается."
+   "Сборка: внутри Chart card (Top — заголовок блока, Content — Chart gauge, Bottom не нужен). Ширина по контейнеру, максимум 306 (как в CSS); в контейнере 343 компонент остаётся 306. Проверенная узкая ширина — 280 (09.12, E-643). Дуга адаптируется без уменьшения шрифтов."
   ],
   "never": "цвета не из статусов; больше 5 сегментов; сегмент тоньше 8 % дуги; число без подписи (Caption).",
   "limits": {
-   "figma": [],
+   "figma": [
+    "maxw=306 RAW"
+   ],
    "text": [
     "Длинный текст (03.12): Value, min / max и пороги — одна строка, не усекаются (от 100 000 — K, от 1 000 000 — M, без дробной части; проценты — целые); Caption — одна строка ≤ `size/legend-item/max` (160), «…»; подпись легенды — Legend item, до 160, «…».",
     "Type: Segments — сегменты `status/…/solid`, линия 16, скруглённые концы, зазор 10°; длина сегмента — доля от суммы, но не меньше 8 % дуги; порядок — от плохого к хорошему (Сбой → Риск → Норма → Выкл). Value — трек `control/track`, дуга статуса, значение Display/MD цвета статуса, Badge статуса, пороги Body/SM `text/tertiary` по краям."
@@ -47,8 +49,8 @@
  },
  "anatomy": {
   "parts": [
-   "Segments: `gauge` — сегменты (векторы с обводкой 16, `status/danger|warning|success|neutral/solid`) и `center` (`value` Heading/XL `text/primary`, `caption` Body/MD `text/secondary`, зазор 4) → `legend` (зазор 24 между колонками, 8 между строками; отступ от дуги 16).",
-   "Value: `track` и `value` — дуги толщиной 14.5 (`control/track`, `status/success/solid`), `value` Display/MD `text/success`, `status` Badge S, `min` / `max` / `t1` / `t2` — Body/SM `text/tertiary`."
+   "Segments: `gauge` — `arc` с отношением 2:1 внутри отступов space/8; сегменты — векторы с обводкой 16, `status/danger|warning|success|neutral/solid`. Абсолютный `center` растягивается по ширине и выравнивает содержимое по центру: `value` Heading/XL `text/primary`, `caption` Body/MD `text/secondary`, зазор 4. Далее `legend` (зазор 24 между колонками, 8 между строками; отступ от дуги 16). При 306 высота gauge 161, при 280 — 148; обводка в Figma остаётся 16, SVG масштабируется пропорционально viewBox, точное совпадение на узкой ширине не заявляется.",
+   "Value: корень сохраняет отношение 306:217; `track` и `value` — дуги (`control/track`, `status/success/solid`) масштабируются пропорционально. Центральный стек содержит `value` Display/MD `text/success` и `status` Badge S с неизменной высотой size/badge-height/sm (20); `min` / `max` / `t1` / `t2` — Body/SM `text/tertiary`, шрифты и высота строк не уменьшаются. Положение HUG-центра Figma на узкой ширине может отличаться от CSS на несколько пикселей."
   ],
   "nested": {
    "Legend item": 12,
@@ -137,6 +139,7 @@
  "content": [
   "Value — итог числом с разделителем тысяч («20 561»); Caption — что считаем («Всего устройств»).",
   "Длинный текст (03.12): Value, min / max и пороги — одна строка, не усекаются (от 100 000 — K, от 1 000 000 — M, без дробной части; проценты — целые); Caption — одна строка ≤ `size/legend-item/max` (160), «…»; подпись легенды — Legend item, до 160, «…».",
+  "Overload: в Figma подпись вложенного Badge — HUG, максимум 112; максимум самого Badge — 160. Текст «Перегрузка 112 %» сохраняется целиком на шрифтах брендов без увеличения пределов (09.12, E-602); общие правила Badge и произвольные длинные значения не меняются.",
   "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Дуга не зеркалится: шкала — слева направо от плохого к хорошему."
  ],
  "events": [
@@ -156,17 +159,11 @@
  ],
  "tokens": {
   "layers": {
-   "segment · Сбой": [
-    "s:status/danger/solid"
+   "gauge": [
+    "p:space/8"
    ],
-   "segment · Риск": [
-    "s:status/warning/solid"
-   ],
-   "segment · Норма": [
-    "s:status/success/solid"
-   ],
-   "segment · Выкл": [
-    "s:status/neutral/solid"
+   "center": [
+    "gap:space/8"
    ],
    "value": [
     "f:status/danger/solid",
@@ -189,6 +186,18 @@
     "fontWeight:font-weight/regular",
     "lineHeight:type/body/md/line-height"
    ],
+   "segment · Сбой": [
+    "s:status/danger/solid"
+   ],
+   "segment · Риск": [
+    "s:status/warning/solid"
+   ],
+   "segment · Норма": [
+    "s:status/success/solid"
+   ],
+   "segment · Выкл": [
+    "s:status/neutral/solid"
+   ],
    "Legend item": [
     "gap:space/6",
     "maxw:size/legend-item/max"
@@ -196,15 +205,6 @@
    "track": [
     "f:control/track",
     "s:control/track"
-   ],
-   "status": [
-    "f:status/danger/subtle",
-    "f:status/success/subtle",
-    "gap:space/4",
-    "h:size/badge-height/sm",
-    "maxw:size/badge/max",
-    "p:space/8",
-    "r:radius/control-xs"
    ],
    "min": [
     "f:text/tertiary",
@@ -234,6 +234,17 @@
     "fontSize:type/body/sm/size",
     "fontWeight:font-weight/regular",
     "lineHeight:type/body/sm/line-height"
+   ],
+   "status": [
+    "f:status/danger/subtle",
+    "f:status/success/subtle",
+    "gap:space/4",
+    "h:size/badge-height/sm",
+    "maxh:size/badge-height/sm",
+    "maxw:size/badge/max",
+    "minh:size/badge-height/sm",
+    "p:space/8",
+    "r:radius/control-xs"
    ]
   },
   "all": [
@@ -269,16 +280,18 @@
    "type/heading/xl/line-height",
    "type/heading/xl/size"
   ],
-  "minmax": [],
+  "minmax": [
+   "maxw=306 RAW"
+  ],
   "rawCount": 41,
   "raw": [
    "(root):gap=16",
    "(root):w=306",
+   "center:gap=4",
    "segment · Сбой:sw=16",
    "segment · Риск:sw=16",
    "segment · Норма:sw=16",
    "segment · Выкл:sw=16",
-   "center:gap=4",
    "legend:gap=24",
    "column:gap=8",
    "track:sw=16",
@@ -325,7 +338,7 @@
     "— · Не собрано в этой версии"
    ]
   },
-  "descriptionLength": 1829,
+  "descriptionLength": 2104,
   "descriptionHeads": [
    "Status:",
    "Level:",
@@ -336,7 +349,8 @@
    "Правила:",
    "Type (01.",
    "State=Overload (08.",
-   "Overload, 08."
+   "Overload, 08.",
+   "Адаптация (09."
   ],
   "whenSync": {
    "snapshot": "2026-12-07",
@@ -356,7 +370,7 @@
    "`state`: default | empty | overload",
    "`segments`: [{ tone, label, count, value }]; `value`, `caption`",
    "`showLegend`: boolean = true",
-   "`tone`, `percent`, `badge`, `scale` — для type=value",
+   "`tone`, `scale` — для type=value; `percent`, `badge` — type=value и перегрузка type=segments",
    "`emptyCaption` = «Нет данных», `overloadLabel` = «Перегрузка»",
    "`label`; выбор пункта легенды — `onSegment` (React) / `interactive` + событие `segment` (Vue)"
   ],
@@ -373,7 +387,7 @@
     "`empty`",
     "`overload`"
    ],
-   "note": "Empty, Overload — значения prop `state`; Overload (type=value) ставится и сам при percent > 100 (08.12, GOAL-7 Q2); в Empty легенда «—», не «0» (E-499)"
+   "note": "Empty, Overload — значения prop `state`; Overload ставится и сам при percent > 100 (08.12, GOAL-7 Q2): type=value — полная дуга danger и Badge «Перегрузка N %»; type=segments (ит. 2) — итог text/danger и Badge Danger под подписью (без percent — `badge` или одно слово), сегменты и легенда как в Default, высота та же; в Empty легенда «—», не «0» (E-499)"
   },
   "notes": [
    "Код (02.12): `ChartGauge` — `type` segments | value; `state` default | empty (Empty — prop данных, не состояние взаимодействия); Segments: `segments` [{ tone, label, count, value }], `value`, `caption`, `showLegend`, `onSegment`; Value: `percent` 0–100, `tone`, `badge`, `scale` [min, t1, t2, max]. SVG viewBox 306 × 161 / 306 × 217, растягивается по ширине."

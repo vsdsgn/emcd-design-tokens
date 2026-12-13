@@ -875,7 +875,7 @@ export interface KeyValueRowProps {
   leader?: boolean;
   /** Название (Key в Figma): `key` зарезервирован в React и Vue. До двух строк. */
   label: ReactNode;
-  /** Значение в формате локали с единицей; одна строка до 200. */
+  /** Значение в формате локали с единицей; до 200 px, перенос без усечения (R-DAT-04). */
   value?: ReactNode;
   /** Загрузка (State=Skeleton): название остаётся, значение — плашка той же высоты. */
   skeleton?: boolean;
@@ -1146,6 +1146,16 @@ export interface TableRowProps {
 }
 export interface TableColumn<R = any> { key: string; label: ReactNode; align?: 'start' | 'end'; sortable?: boolean; width?: number | string; render?: (row: R) => ReactNode; /** Свойства Table header cell колонки: selectAll, selectStatus, onSelectAll. */ th?: Partial<TableHeaderCellProps> }
 export interface TableProps<R = any> {
+  /** Opt-in client pagination. Sort/filter the full rows before passing them; 0 keeps all rows. */
+  pageSize?: number;
+  page?: number;
+  defaultPage?: number;
+  onPageChange?: (page: number) => void;
+  /** Minimum table width; overflow stays inside a keyboard-focusable scroll region. */
+  minWidth?: number | string;
+  previousLabel?: string;
+  nextLabel?: string;
+  paginationLabel?: string;
   columns?: TableColumn<R>[];
   rows?: (R & { id?: string | number; selected?: boolean })[];
   density?: 'compact' | 'regular';
@@ -1573,11 +1583,12 @@ export declare function TabBarDeprecated(props: TabBarDeprecatedProps): JSX.Elem
 // ───────────── Пачка 02.12 — структурные пункты синка 01.12 ─────────────
 export interface ChartGaugeSegment { tone: 'danger' | 'warning' | 'success' | 'neutral' | 'info'; label?: ReactNode; count: number; value?: ReactNode }
 export interface ChartGaugeProps {
-  /** 08.12: подпись Badge при перегрузке (type="value", percent > 100 или state="overload"): «Перегрузка 112 %». */
+  /** 08.12: подпись Badge при перегрузке (percent > 100 или state="overload", оба type): «Перегрузка 112 %». */
   overloadLabel?: string;
   /** segments — распределение по 2–5 статусам с итогом и легендой; value — одно значение на шкале (как legacy bar widget circle). */
   type?: 'segments' | 'value';
-  /** empty — серая дуга, «—», «Нет данных», значения 0. */
+  /** empty — серая дуга, «—», «Нет данных», в легенде «—». overload (и само при percent > 100): value — полная дуга danger + Badge «Перегрузка N %»;
+   *  segments (08.12 ит. 2) — итог text/danger и Badge Danger под подписью, сегменты и легенда как в Default, высота та же. */
   state?: 'default' | 'empty' | 'overload';
   /** От плохого к хорошему: danger → warning → success → neutral. Сегмент не меньше 8 % дуги. */
   segments?: ChartGaugeSegment[];
@@ -1587,9 +1598,9 @@ export interface ChartGaugeProps {
   showLegend?: boolean;
   /** value: статус дуги, значения и Badge. */
   tone?: 'success' | 'warning' | 'danger' | 'neutral';
-  /** value: заполнение 0–100. */
+  /** value: заполнение 0–100; больше 100 — перегрузка (и у segments: число в Badge «Перегрузка N %»). */
   percent?: number;
-  /** value: подпись Badge S статуса («Низкий риск»). */
+  /** value: подпись Badge S статуса («Низкий риск»); при перегрузке — свой текст Badge вместо «Перегрузка N %» (оба type). */
   badge?: ReactNode;
   /** value: подписи порогов [min, t1, t2, max] (Body/SM, text/tertiary). */
   scale?: ReactNode[];
@@ -1904,7 +1915,7 @@ export interface TableSummaryBarProps {
 }
 /** Stat strip (draft, виджет) — 2–4 показателя в ряд на равной ширине; Divider перед последним (итоговым). */
 export interface StatStripProps {
-  /** 08.12 (GOAL-7 Q2): no-data — значения «—», подпись «Нет данных»; stale — значения text/secondary, давность (updated) один раз под показателями. Больше 4 показателей — предупреждение разработки (E-494). */
+  /** 08.12 (GOAL-7 Q2): no-data — значения «—», подпись «Нет данных»; stale — значения text/secondary, давность (updated) — одна отметка в строке подписи у дальнего края: row — колонкой за показателями, stack — в строке первой подписи, hero — в строке подписи главного значения; равная высота E-544 относится к коротким примерам. E-625 / NM-30: под emcd-fit Row выводит одну строку давности над показателями, сохраняя их ширины; высота растёт на строку и space/8. Больше 4 показателей — предупреждение разработки (E-494). */
   state?: 'default' | 'no-data' | 'stale';
   /** Давность данных для state="stale": «5 мин назад» (рядом — часы). Один раз на источник данных. */
   updated?: ReactNode;

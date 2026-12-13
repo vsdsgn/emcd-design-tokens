@@ -1,0 +1,249 @@
+{
+  "columns": [
+    "3459:1399",
+    "3459:1991",
+    "3459:2202"
+  ],
+  "cases": [
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Default",
+      "width": 280,
+      "id": "3459:1401",
+      "frame": "3459:1400"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Default",
+      "width": 306,
+      "id": "3459:1455",
+      "frame": "3459:1454"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Default",
+      "width": 343,
+      "id": "3459:1509",
+      "frame": "3459:1508"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Empty",
+      "width": 280,
+      "id": "3459:1563",
+      "frame": "3459:1562"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Empty",
+      "width": 306,
+      "id": "3459:1614",
+      "frame": "3459:1613"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Empty",
+      "width": 343,
+      "id": "3459:1665",
+      "frame": "3459:1664"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:1716",
+      "frame": "3459:1715"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:1773",
+      "frame": "3459:1772"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:1830",
+      "frame": "3459:1829"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Default",
+      "width": 280,
+      "id": "3459:1887",
+      "frame": "3459:1886"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Default",
+      "width": 306,
+      "id": "3459:1900",
+      "frame": "3459:1899"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Default",
+      "width": 343,
+      "id": "3459:1913",
+      "frame": "3459:1912"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Empty",
+      "width": 280,
+      "id": "3459:1926",
+      "frame": "3459:1925"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Empty",
+      "width": 306,
+      "id": "3459:1935",
+      "frame": "3459:1934"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Empty",
+      "width": 343,
+      "id": "3459:1944",
+      "frame": "3459:1943"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:1953",
+      "frame": "3459:1952"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:1966",
+      "frame": "3459:1965"
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:1979",
+      "frame": "3459:1978"
+    },
+    {
+      "brand": "Geometria",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:1993",
+      "frame": "3459:1992"
+    },
+    {
+      "brand": "Geometria",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:2050",
+      "frame": "3459:2049"
+    },
+    {
+      "brand": "Geometria",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:2107",
+      "frame": "3459:2106"
+    },
+    {
+      "brand": "Geometria",
+      "type": "Value",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:2164",
+      "frame": "3459:2163"
+    },
+    {
+      "brand": "Geometria",
+      "type": "Value",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:2177",
+      "frame": "3459:2176"
+    },
+    {
+      "brand": "Geometria",
+      "type": "Value",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:2190",
+      "frame": "3459:2189"
+    },
+    {
+      "brand": "WL Default",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:2204",
+      "frame": "3459:2203"
+    },
+    {
+      "brand": "WL Default",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:2261",
+      "frame": "3459:2260"
+    },
+    {
+      "brand": "WL Default",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:2318",
+      "frame": "3459:2317"
+    },
+    {
+      "brand": "WL Default",
+      "type": "Value",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:2375",
+      "frame": "3459:2374"
+    },
+    {
+      "brand": "WL Default",
+      "type": "Value",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:2388",
+      "frame": "3459:2387"
+    },
+    {
+      "brand": "WL Default",
+      "type": "Value",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:2401",
+      "frame": "3459:2400"
+    }
+  ]
+}

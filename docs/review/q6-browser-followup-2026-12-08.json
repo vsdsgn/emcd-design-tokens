@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-08",
+  "baseCommit": "e4162c80284c41d36c0653afd3d799ecfe7f7eed",
+  "beforeWebKit": {
+    "passed": 106,
+    "checks": 108,
+    "failures": [
+      {
+        "part": "keyboard",
+        "name": "withdraw: Tab / Shift+Tab не выходят из окна (25 нажатий)",
+        "ok": false,
+        "extra": "вне окна 6"
+      },
+      {
+        "part": "keyboard",
+        "name": "mobile: Tab не выходит из Sheet (15 нажатий)",
+        "ok": false,
+        "extra": "вне окна 8"
+      }
+    ]
+  },
+  "beforeDom": {
+    "passed": 128,
+    "checks": 140
+  },
+  "afterDom": {
+    "passed": 140,
+    "checks": 140
+  },
+  "q2ReactVue": {
+    "passed": 514,
+    "checks": 514
+  },
+  "runs": [
+    {
+      "engine": "chromium",
+      "platform": "Linux VPS",
+      "version": "153.0.8010.12",
+      "phase": "after E-641",
+      "parts": [
+        "keyboard"
+      ],
+      "passed": 34,
+      "failed": 0
+    },
+    {
+      "engine": "firefox",
+      "platform": "Linux VPS",
+      "version": "155.0",
+      "phase": "after E-641",
+      "parts": [
+        "keyboard"
+      ],
+      "passed": 34,
+      "failed": 0
+    },
+    {
+      "engine": "webkit",
+      "platform": "macOS",
+      "version": "26.6",
+      "phase": "after E-641",
+      "keyboardMode": "platform-default",
+      "parts": [
+        "axe",
+        "keyboard",
+        "motion",
+        "reflow",
+        "rtl"
+      ],
+      "passed": 108,
+      "failed": 0,
+      "tabStops": {
+        "b2c": 0,
+        "workers": 0,
+        "monitoring": 0,
+        "withdraw · окно": 0,
+        "mobile": 0,
+        "mobile · Sheet": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "platform": "macOS",
+      "version": "26.6",
+      "phase": "after E-641",
+      "keyboardMode": "all-controls",
+      "parts": [
+        "keyboard"
+      ],
+      "passed": 34,
+      "failed": 0,
+      "tabStops": {
+        "b2c": 0,
+        "workers": 0,
+        "monitoring": 0,
+        "withdraw · окно": 0,
+        "mobile": 0,
+        "mobile · Sheet": 0
+      }
+    }
+  ],
+  "earlierFirefoxFullRun": {
+    "phase": "after E-640, before E-641",
+    "passed": 108,
+    "checks": 108
+  },
+  "limitations": [
+    "Playwright engine coverage, not all supported browser versions or screen-reader acceptance",
+    "perf and CSS coverage remain Chromium-only",
+    "Claude DS publication blocked; live snapshot unchanged"
+  ]
+}

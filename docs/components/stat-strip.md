@@ -10,7 +10,7 @@
 - Системные контракты (`docs/contracts-system/`): Metric (`metric.md`), Data presentation (`data-presentation.md`), Adaptivity (`adaptivity.md`), State management (`state-management.md`), Accessibility (`accessibility.md`).
 
 ## 2. Intent
-- Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12). State (08.12, Row): No data — «—» и «Нет данных» под каждым показателем; Stale — значения text/secondary и строка «Обновлено N мин назад».
+- Полоса сводки: 2–4 связанных числа одного контекста в одной карточке; Layout Row (в ряд, итог последним за Divider Vertical) / Stack (столбиком, итог последним за Divider Horizontal) / Hero (крупное значение сверху + 2 ячейки через Divider Vertical); необязательная шапка — Title и один элемент в слоте Header trailing (03.12). State (08.12, Row): No data — «—» и «Нет данных» под каждым показателем; Stale — значения text/secondary и одна отметка давности. E-625 (09.12): Row — отдельная строка давности над показателями у логического начала; ширины числовых ячеек = Default, высота растёт на строку и space/8; в коде это opt-in emcd-fit (NM-30). Stack/Hero без изменений.
 - Когда использовать: сводка дохода / начислений / к выплате над графиком или таблицей; хешрейт и реджекты в App; мощность и устройства в Мониторинге.
 - Когда нет: отдельные плитки-метрики — Stat card в ряд; одно число с действием — Stat card / Account widget; статусы со счётчиками — Table summary bar / Status bar; больше 5 чисел — вторая строка или таблица.
 - Правило выбора варианта:
@@ -86,7 +86,7 @@
 - `label row`: интервал `space/4`, `space/8`.
 - `info`: высота `icon/size/sm`; ширина `icon/size/sm`.
 - `stat 4`: интервал `space/12`, `space/4`, `space/8`.
-- `stats row`: интервал `space/20`.
+- `stats row`: интервал `space/8`.
 - `stale`: интервал `space/4`.
 - `updated`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`, `type/label/sm`.
 - Min / max корня: minWidth 280 size/card/min.
@@ -98,14 +98,14 @@
 ## 12. Figma projection
 - Набор `Stat strip`, вариантов 9 из 9; оси: Layout, State.
 - Борда: «Stat strip — борда · шаблон v3», разделов 10.
-- Описание: 3085 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет: State (08. Stale, 08.
+- Описание: 3455 знаков, разделы: Status: Level: Источник: Stack по умолчанию (03. Show info (03. Hero — Layout (решение 03. Отличия от источников — Когда использовать: Когда нет: State (08. Stale, 09.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatStrip`), Vue `packages/vue/src/DsStatStrip.vue`, CSS `claude-ds/components/StatStrip/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatStrip>`; Flutter: `DsStatStrip`.
-- Props: `stats`: [{ label, value, caption, info }] — до 4 (больше — предупреждение разработки, E-494); `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showHeader`: boolean = false; `title`, `headerTrailing`; `state`: default | no-data | stale; `updated`: давность для stale (один раз под показателями); `noDataText`; `label`.
-- Состояния (Default, No data, Stale): No data, Stale — значения prop `state` (08.12, GOAL-7 Q2).
+- Props: `stats`: [{ label, value, caption, info }] — до 4 (больше — предупреждение разработки, E-494); `layout`: row | stack | hero; `showCaptions`: boolean = true; `showDivider`: boolean = true; `showHeader`: boolean = false; `title`, `headerTrailing`; `state`: default | no-data | stale; `updated`: давность для stale; Row под emcd-fit — отдельной строкой над показателями без сужения числовых ячеек (E-625 / NM-30), обычный Row — отдельной колонкой; Stack/Hero — прежнее размещение; `noDataText`; `label`.
+- Состояния (Default, No data, Stale): No data, Stale — значения prop `state`. E-625 / NM-30: под emcd-fit Row сохраняет ширину числовых ячеек Default; давность отдельной строкой в потоке над показателями, длинный текст переносится; высота увеличивается на строку давности и зазор space/8. Равная высота E-544 относится к коротким примерам, не к любому тексту. Обычный режим, Stack и Hero сохраняют прежнее размещение. Без updated отметки нет.
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

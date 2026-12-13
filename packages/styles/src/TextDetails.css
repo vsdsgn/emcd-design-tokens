@@ -1,0 +1,51 @@
+/* Optional full text for truncated component labels. */
+.emcd-text-details { display: block; min-inline-size: 0; max-inline-size: 100%; }
+.emcd-text-details > .emcd-tooltip-anchor { display: flex; min-inline-size: 0; }
+.emcd-text-details > .emcd-tooltip-anchor > .emcd-tooltip { position: fixed; right: auto; bottom: auto; transform: none; }
+.emcd-text-details > .emcd-tooltip-anchor > .emcd-tooltip > .emcd-tooltip__text {
+  display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere;
+}
+.emcd-text-details__label { display: block; min-inline-size: 0; max-inline-size: 100%; }
+button.emcd-text-details__label { inline-size: 100%; border: 0; padding: 0; background: none; text-align: start; text-decoration: underline; cursor: pointer; }
+.emcd-text-details__label:focus-visible { outline: 2px solid var(--border-focus-ring); outline-offset: 1px; }
+.emcd-text-details__expanded { display: block; white-space: normal; overflow-wrap: anywhere; }
+.emcd-text-details__expanded[hidden] { display: none; }
+
+.emcd-kv__key-text.emcd-text-details__label { display: -webkit-box; color: inherit; font: inherit; overflow-wrap: anywhere; }
+:where(.emcd-fit) .emcd-kv__key-text.emcd-text-details__label { display: block; }
+
+.emcd-legend-item__label--wrap { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+
+.emcd-section-header--wrap-text > .emcd-section-header__text > :is(.emcd-section-header__title, .emcd-section-header__caption),
+.emcd-page-header--wrap-text > .emcd-page-header__row > .emcd-page-header__text > :is(.emcd-page-header__title, .emcd-page-header__subtitle),
+.emcd-chart-card--wrap-text > .emcd-chart-card__head > .emcd-chart-card__stat > :is(.emcd-chart-card__title, .emcd-chart-card__caption),
+.emcd-top-bar--wrap-text > .emcd-top-bar__title,
+.emcd-toast--snack-wrap-text > .emcd-toast__title {
+  overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
+}
+
+:is(.emcd-empty--wrap-text, .emcd-empty--wrap-text > .emcd-empty__column) > .emcd-empty__text > :is(.emcd-empty__title, .emcd-empty__desc),
+.emcd-suggest--wrap-text > .emcd-suggest__content > .emcd-suggest__text > :is(.emcd-suggest__title, .emcd-suggest__desc) {
+  display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere;
+}
+
+/* Long headings and the body share one scroll container in opt-in dialogs. */
+:is(.emcd-modal--wrap-text, .emcd-sheet--wrap-text) { overflow-y: auto; overscroll-behavior: contain; }
+.emcd-modal--wrap-text > .emcd-modal__body, .emcd-sheet--wrap-text > .emcd-sheet__body { flex: 1 0 auto; overflow: visible; }
+.emcd-modal--wrap-text .emcd-modal__heading > div { flex: 1; min-width: 0; }
+.emcd-modal--wrap-text > :is(.emcd-modal__header, .emcd-modal__hero) :is(.emcd-modal__title, .emcd-modal__desc),
+.emcd-sheet--wrap-text > .emcd-sheet__header > .emcd-sheet__title {
+  display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
+}
+.emcd-sheet--wrap-text > .emcd-sheet__header { touch-action: pan-y; cursor: auto; }
+
+.emcd-select--wrap-text > .emcd-select__trigger { padding-block: var(--space-4, 4px); }
+.emcd-select-compact--wrap-text > .emcd-select-compact__trigger {
+  height: auto; min-height: var(--size-row-compact, 36px); padding-block: var(--space-4, 4px); text-align: start;
+}
+.emcd-select-compact--wrap-text .emcd-select-compact__chevron { flex: none; }
+.emcd-select--wrap-text > .emcd-select__trigger > .emcd-select__value,
+.emcd-select-compact--wrap-text > .emcd-select-compact__trigger > .emcd-select-compact__value > .emcd-select-compact__text,
+:is(.emcd-select--wrap-text > .emcd-select__menu, .emcd-select-compact--wrap-text > .emcd-select-compact__menu) > .emcd-menu__items > .emcd-menu-item > .emcd-menu-item__content > :is(.emcd-menu-item__label, .emcd-menu-item__desc) {
+  display: block; -webkit-line-clamp: none; overflow: visible; overflow-wrap: anywhere; white-space: normal; text-overflow: clip;
+}

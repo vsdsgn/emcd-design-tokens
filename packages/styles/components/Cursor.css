@@ -1,0 +1,6 @@
+/* Cursor — 🟠 draft (Figma «🟠 Cursor»: Type Pointer · Arrow · Grabbed; 1:1 legacy DS Web «Cursor»). Компонент только для макетов Web; в коде — системные CSS-курсоры (цвета ОС, не токены).
+   Pointer — кликабельная область (cursor: pointer); Arrow — обычная область (default); Grabbed — перетаскивание (grab — можно взять, grabbing — тянем). В App и Mobile web курсора нет (касание). */
+.emcd-cursor-pointer { cursor: pointer; }
+.emcd-cursor-arrow { cursor: default; }
+.emcd-cursor-grab { cursor: grab; }
+.emcd-cursor-grabbed, .emcd-cursor-grab:active { cursor: grabbing; }

@@ -3,6 +3,7 @@
 import { computed, ref, useId, watch, onBeforeUnmount } from 'vue';
 import DsMenu from './DsMenu.vue';
 import DsMenuItem from './DsMenuItem.vue';
+import { trackAnchoredMenu, revealSelectOption } from './overlay.js';
 const props = defineProps({
   size: { type: String, default: 'm' },          // m | l — как у Input рядом (XL снят 17.11)
   label: String,
@@ -12,6 +13,7 @@ const props = defineProps({
   state: { type: String, default: 'default' },
   placeholder: { type: String, default: 'Выберите …' },
   options: { type: Array, default: () => [] },
+  wrapText: Boolean,
   menuSize: { type: String, default: 'm' },
 });
 const model = defineModel({ type: [String, Number], default: undefined });
@@ -27,6 +29,11 @@ const sel = computed(() => props.options.find((o) => o.value === model.value));
 const enabled = computed(() => props.options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0));
 const outside = (e) => { if (root.value && !root.value.contains(e.target)) open.value = false; };
 watch(open, (v) => { if (typeof document === 'undefined') return; if (v) document.addEventListener('mousedown', outside); else document.removeEventListener('mousedown', outside); });
+watch([open, blocked, trigger], ([shown, disabled, field], _, onCleanup) => {
+  const menu = root.value?.querySelector('.emcd-select__menu');
+  if (shown && !disabled && field && menu) onCleanup(trackAnchoredMenu(field, menu));
+}, { flush: 'post' });
+watch([open, active], ([shown]) => { if (shown) revealSelectOption(trigger.value); }, { flush: 'post' });
 onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEventListener('mousedown', outside); });
 const openMenu = () => { open.value = true; const i = props.options.indexOf(sel.value); active.value = i >= 0 ? i : (enabled.value[0] ?? -1); };
 const choose = (o) => { if (o.disabled) return; model.value = o.value; open.value = false; trigger.value?.focus(); };
@@ -43,7 +50,7 @@ const onKey = (e) => {
 <template>
   <div ref="root" :class="['emcd-field', size !== 'm' && `emcd-field--${size}`, labelPosition === 'on-border' && label && 'emcd-field--on-border', isError && 'emcd-field--error', state === 'disabled' && 'emcd-field--disabled', state === 'skeleton' && 'emcd-field--skeleton']" :aria-hidden="state === 'skeleton' || undefined">
     <span v-if="label" :id="`${id}-l`" class="emcd-field__label">{{ label }}</span>
-    <div :class="['emcd-select', open && 'emcd-select--open']">
+    <div :class="['emcd-select', open && 'emcd-select--open', wrapText && 'emcd-select--wrap-text']">
       <button ref="trigger" type="button" role="combobox" class="emcd-input emcd-select__trigger" :disabled="blocked" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="`${id}-lb`"
         :aria-labelledby="label ? `${id}-l ${id}-v` : undefined" :aria-invalid="isError || undefined" :aria-describedby="msg ? `${id}-h` : undefined" :aria-busy="state === 'loading' || undefined"
         :aria-activedescendant="open && active >= 0 ? `${id}-o${active}` : undefined" @click="open ? (open = false) : openMenu()" @keydown="onKey">
@@ -60,6 +67,6 @@ const onKey = (e) => {
         </template>
       </DsMenu>
     </div>
-    <span v-if="msg" class="emcd-field__row"><span :id="`${id}-h`" class="emcd-field__hint">{{ msg }}</span></span>
+    <span v-if="msg" class="emcd-field__row"><span :id="`${id}-h`" class="emcd-field__hint" :role="isError ? 'alert' : undefined">{{ msg }}</span></span>
   </div>
 </template>

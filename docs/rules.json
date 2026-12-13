@@ -563,9 +563,8 @@
     "date": "2026-12-08",
     "ref": "docs/review/dsp-reference-2026-12-08.md §3"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/xbrowser/input-amount-edits.mjs",
+   "exceptions": []
   },
   {
    "id": "R-FLD-10",
@@ -819,9 +818,8 @@
     "date": "2026-12-08",
     "ref": "docs/review/dsp-reference-2026-12-08.md §3"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/xbrowser/select-in-modal.mjs",
+   "exceptions": []
   },
   {
    "id": "R-FLT-03",
@@ -890,7 +888,7 @@
     "date": null,
     "ref": "docs/components/tooltip.md §8"
    },
-   "check": "вручную",
+   "check": "tests/xbrowser/tooltip-edges.mjs",
    "exceptions": []
   },
   {
@@ -1075,7 +1073,7 @@
    "exceptions": [
     {
      "id": "X-MET-04-1",
-     "text": "Fleet summary и Chart gauge — закрыто кодом и тестом (E-485, E-553, tests/code/q2.mjs). Осталось: у Progress и Status bar поведение сверх 100 % не описано; в Figma у Chart gauge Segments нет Overload (E-543).",
+     "text": "Fleet summary и Chart gauge — закрыто кодом и тестом (E-485, E-553, tests/code/q2.mjs). Chart gauge Segments Overload — в Figma и в коде (ит. 2, 08.12; tests/code/q2.mjs, tests/xbrowser/state-heights.mjs). Осталось: у Progress и Status bar поведение сверх 100 % не описано; остаток симметрии осей — E-543.",
      "expires": "2027-03-31",
      "ref": "docs/ERRORS-LOG.md E-543"
     }
@@ -1406,7 +1404,7 @@
    "exceptions": [
     {
      "id": "X-DAT-04-1",
-     "text": "Контракты Key-value row, Table row (текст 200 %) и Bulk action bar ещё разрешают «…» у чисел (E-495); docs/patterns.md §6.16 и §0.4 ещё пишут «не переносятся».",
+     "text": "Контракты Key-value row, Table row (текст 200 %) и Bulk action bar ещё разрешают «…» у чисел (E-495).",
      "expires": "2027-01-31",
      "ref": "docs/ERRORS-LOG.md E-495"
     }
@@ -1416,7 +1414,7 @@
     "was": "Числа и суммы не усекаются и не переносятся — компонент держит min ширины (без ответа, что делать, когда не помещается).",
     "proposal": "Применено решением координатора: не усекать; не помещается — перенос или рост строки.",
     "why": "Запрет и на усечение, и на перенос не оставлял выхода: контракты молча разрешали «…» (E-495).",
-    "remaining": "свести копии в docs/patterns.md §6.16, §0.4 и контрактах (E-495)"
+    "remaining": "сверить оставшиеся оговорки в контрактах компонентов (E-495)"
    }
   },
   {
@@ -1532,14 +1530,7 @@
     "ref": "docs/patterns.md §0.0, §6.16"
    },
    "check": "вручную",
-   "exceptions": [
-    {
-     "id": "X-DAT-10-1",
-     "text": "`docs/typography-l10n.md` ещё пишет запятую (E-438).",
-     "expires": "2027-01-31",
-     "ref": "docs/ERRORS-LOG.md E-438"
-    }
-   ]
+   "exceptions": []
   },
   {
    "id": "R-DAT-11",
@@ -1611,7 +1602,7 @@
    "exceptions": [
     {
      "id": "X-DAT-14-1",
-     "text": "Наборы и образцы пояс не подписывают (Date cell, Date range field, Transaction, Chart tooltip, таблицы истории); в коде подписи нет. Не «пройдено» (E-560).",
+     "text": "Подпись пояса проверена у строк демо начислений и выплат на Web, мобильном вебе и App, в учебном CSV, примере автовыгрузки, Chart tooltip, календаре периода, Compact-деталях операции и окне начислений образца WL B2C (E-696…E-698). Открыты продуктовые расписания, боевой файл, другие применения Date cell и Transaction, Web-детали истории (T14) и экраны продуктов (E-560).",
      "expires": "2027-03-31",
      "ref": "docs/ERRORS-LOG.md E-560"
     }
@@ -1738,9 +1729,8 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/action-placement.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/code/dom.mjs",
+   "exceptions": []
   },
   {
    "id": "R-ACT-07",
@@ -1882,9 +1872,8 @@
     "date": "2026-12-08",
     "ref": "docs/OPEN-QUESTIONS.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/xbrowser/worker-selection-scope.mjs",
+   "exceptions": []
   },
   {
    "id": "R-ADP-01",
@@ -2335,7 +2324,7 @@
    "exceptions": [
     {
      "id": "X-FIN-05-1",
-     "text": "Address Format=Full: в коде и в контракте предел строк снят, адрес 106 знаков на ширине 280 виден целиком (`tests/code/q2.mjs`, `tests/xbrowser/address-full.mjs`); в Figma предел строк текстового слоя Full не сверен (E-496).",
+     "text": "Address Format=Full: предел строк снят в коде и во всех четырёх исходных вариантах Figma (E-496). Потребители опубликованной библиотеки ждут Publish и Accept updates.",
      "expires": "2027-01-31",
      "ref": "docs/ERRORS-LOG.md E-496"
     }
@@ -2415,16 +2404,8 @@
     "date": "2026-12-08",
     "ref": "docs/review/dsp-reference-2026-12-08.md §3"
    },
-   "check": "вручную",
-   "exceptions": [
-    {
-     "id": "X-FIN-09-1",
-     "text": "Поведение `InputAmount` в пакетах репо по этому правилу не проверено тестом.",
-     "expires": "2027-03-31",
-     "ref": "docs/OPEN-QUESTIONS.md"
-    }
-   ],
-   "new": true
+   "check": "tests/code/q2.mjs",
+   "exceptions": []
   },
   {
    "id": "R-FIN-10",
@@ -2503,7 +2484,7 @@
    "exceptions": [
     {
      "id": "X-FIN-13-1",
-     "text": "Проверены помощники кода (`submitGuard`, `createOperation`); экрана «Статус неизвестен» в Figma нет — чем он отличается от «В обработке», не решено (OPEN-QUESTIONS, GOAL-7 Q2 ит. 2).",
+     "text": "Проверены помощники кода (`submitGuard`, `createOperation`) и учебный сценарий «Статус вывода неизвестен». Черновик Figma (3670:45818), тексты, продуктовые переходы и интеграция проверки статуса ждут согласования (OPEN-QUESTIONS).",
      "expires": "2027-03-31",
      "ref": "docs/OPEN-QUESTIONS.md"
     }
@@ -2609,9 +2590,8 @@
     "date": "2026-12-08",
     "ref": "docs/OPEN-QUESTIONS.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/code/q2.mjs",
+   "exceptions": []
   },
   {
    "id": "R-A11Y-06",
@@ -2628,9 +2608,8 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/accessibility.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "tests/q6/run.mjs",
+   "exceptions": []
   },
   {
    "id": "R-A11Y-07",
@@ -2647,9 +2626,8 @@
     "date": "2026-12-08",
     "ref": "docs/contracts-system/accessibility.md"
    },
-   "check": "вручную",
-   "exceptions": [],
-   "new": true
+   "check": "npm run test:drag-alternatives",
+   "exceptions": []
   },
   {
    "id": "R-A11Y-08",

@@ -1,0 +1,106 @@
+[
+  {
+    "command": [
+      "node",
+      "scripts/code-build.mjs",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "code-build: компонентов React 96, CSS из 89 наборов; расходится 0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/contract-build.mjs"
+    ],
+    "exitCode": 0,
+    "stdout": "contract-build: JSON 123 (full 92, draft 24, platform 6, template 1), md 116, схема ок, записано 5\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/cds-registry.mjs",
+      "--write"
+    ],
+    "exitCode": 0,
+    "stdout": "cds-registry: наборов beta / stable 87 — карточка 62, spec 9, в чужой карточке 12, исключено 4; README spec записано 0\nок — расхождений 0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/contract-build.mjs",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "contract-build: JSON 123 (full 92, draft 24, platform 6, template 1), md 116, схема ок, расходится 0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/contract-schema.mjs"
+    ],
+    "exitCode": 0,
+    "stdout": "contract-schema: ок — 123 контрактов по docs/contracts/schema.json\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/defaults-check.mjs"
+    ],
+    "exitCode": 0,
+    "stdout": "draft с кодом (сверяются): 13 — _Sidebar nav item, Slider, Sparkline, Status bar, Text block, Stepper vertical, Step text vertical, Account widget, Currency item, Profile block, Authorization widget, Stat strip, Fleet summary; draft без кода: 13\nбулевы свойства из очереди next-major сверено: 10\nобъяснено (не сверяется по причине): 41\n  · Radio.Status (Vue): v-model = value группы; без значения — не выбран (Off)\n  · Segment.Size (React): от Segmented (контекст родителя, там m)\n  · Segment.Size (Vue): от Segmented (контекст родителя, там m)\n  · Segment.Tone (React): от Segmented (контекст родителя, там neutral)\n  · Segment.Tone (Vue): от Segmented (контекст родителя, там neutral)\n  · Tab.Size (React): от Tabs (контекст родителя, там m)\n  · Tab.Size (Vue): от Tabs (контекст родителя, там m)\n  · Avatar.Type (React): по данным: src → image, initials / name → text (= Figma Text), иначе icon\n  · Avatar.Type (Vue): по данным: src → image, initials / name → text (= Figma Text), иначе icon\n  · Progress circle.Mode: в коде только Size\n  · Progress circle.Progress: в коде только Size\n  · Chart tooltip.Rows (React): по данным: число элементов = длина массива\n  · Chart tooltip.Rows (Vue): по данным: число элементов = длина массива\n  · Chart tooltip.Data (React): по данным: строка rows[].noData — «—» и «Нет данных» (08.12)\n  · Chart tooltip.Data (Vue): по данным: строка rows[].noData — «—» и «Нет данных» (08.12)\n  · Menu item.Size (React): от Menu (контекст родителя, там m)\n  · Menu item.Size (Vue): от Menu (контекст родителя, там m)\n  · Textarea.Label position (React): только Above — prop нет\n  · Textarea.Label position (Vue): только Above — prop нет\n  · Segmented.Items (React): по данным: число элементов = длина массива\n  · Segmented.Items (Vue): по данным: число элементов = длина массива\n  · Table header cell.Sort (Vue): v-model:sort; без него — своё состояние, начальное none\n  · Avatar group.Type (React): Person — люди (people), Coin — Coin stack (отдельный компонент)\n  · Avatar group.Type (Vue): Person — люди (people), Coin — Coin stack (отдельный компонент)\n  · Avatar group.Count (React): по данным: people.length, не больше 4\n  · Avatar group.Count (Vue): по данным: people.length, не больше 4\n  · Avatar group.More (React): по данным: «+N», когда людей больше count\n  · Avatar group.More (Vue): по данным: «+N», когда людей больше count\n  · Marker.Color (React): tone ?? series (по умолчанию серия 1; Figma Success — next-major NM-02)\n  · Marker.Color (Vue): tone ?? series (по умолчанию серия 1; Figma Success — next-major NM-02)\n  · Breadcrumbs.Items (React): по данным: число элементов = длина массива; Collapsed — по ширине\n  · Breadcrumbs.Items (Vue): по данным: число элементов = длина массива; Collapsed — по ширине\n  · Chart plot.Values (React): по данным: отрицательное число — шкала со знаком, null / пусто — пропуск (08.12, E-484, E-524)\n  · Chart plot.Values (Vue): по данным: отрицательное число — шкала со знаком, null / пусто — пропуск (08.12, E-484, E-524)\n  · Action bar.Actions (React): по данным: число элементов = длина массива\n  · Action bar.Actions (Vue): по данным: число элементов = длина массива\n  · Tab bar.Selected (Vue): v-model; без него — своё состояние, начальное home\n  · Slider.Steps (React): по данным: steps — число делений (3 / 5 / 10), без steps — Continuous (step 1)\n  · Slider.Steps (Vue): по данным: steps — число делений (3 / 5 / 10), без steps — Continuous (step 1)\n  · Sparkline.Values (React): по данным, как у Chart plot (08.12)\n  · Sparkline.Values (Vue): по данным, как у Chart plot (08.12)\nпропущено (оси нет в коде): 26\n  – Breadcrumb item: нет кода (React BreadcrumbItem, Vue DsBreadcrumbItem)\n  – Code cell: нет кода (React CodeCell, Vue DsCodeCell)\n  – Multiselect option: нет кода (React MultiselectOption, Vue DsMultiselectOption)\n  – _Page dot: нет кода (React PageDot, Vue DsPageDot)\n  – Pagination item: нет кода (React PaginationItem, Vue DsPaginationItem)\n  – Step symbol: нет кода (React StepSymbol, Vue DsStepSymbol)\n  – Step trail: нет кода (React StepTrail, Vue DsStepTrail)\n  – _Step segment: нет кода (React StepSegment, Vue DsStepSegment)\n  – Code input: нет кода (React CodeInput, Vue DsCodeInput)\n  – Selection group: нет кода (React SelectionGroup, Vue DsSelectionGroup)\n  – Step: нет кода (React Step, Vue DsStep)\n  – Multiselect: нет кода (React Multiselect, Vue DsMultiselect)\n  – Pagination: нет кода (React Pagination, Vue DsPagination)\n  – Radio card: нет кода (React RadioCard, Vue DsRadioCard)\n  – Accordion: нет кода (React Accordion, Vue DsAccordion)\n  – Step progress: нет кода (React StepProgress, Vue DsStepProgress)\n  – Scrollbar: нет кода (React Scrollbar, Vue DsScrollbar)\n  – Notification: нет кода (React Notification, Vue DsNotification)\n  – _Tooltip arrow: нет кода (React TooltipArrow, Vue DsTooltipArrow)\n  – Dropdown panel: нет кода (React DropdownPanel, Vue DsDropdownPanel)\n  – Stepper vertical.Leading Text: React — нет prop `leadingText`\n  – Stepper vertical.Leading Text: Vue — нет prop `leadingText`\n  – Stepper vertical.Trail Type: React — нет prop `trailType`\n  – Stepper vertical.Trail Type: Vue — нет prop `trailType`\n  – Step text vertical.Leading Text: React — нет prop `leadingText`\n  – Step text vertical.Leading Text: Vue — нет prop `leadingText`\nждёт major (docs/migration/next-major.md): 50\n  ⏳ ждёт major: Chip: React `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Chip: Vue `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Icon button: React `type` = tertiary, контракт / Figma Type = Primary (primary) — NM-03\n  ⏳ ждёт major: Icon button: Vue `type` = tertiary, контракт / Figma Type = Primary (primary) — NM-03\n  ⏳ ждёт major: Status: React `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Status: Vue `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Avatar: React `size` = xs, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Avatar: Vue `size` = xs, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Progress: React `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Progress: Vue `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Progress circle: React `size` = s, контракт / Figma Size = M (m) — NM-01\n  ⏳ ждёт major: Progress circle: Vue `size` = s, контракт / Figma Size = M (m) — NM-01\n  ⏳ ждёт major: Floating button: React `layout` = icon, контракт / Figma Layout = Extended (extended) — NM-04\n  ⏳ ждёт major: Floating button: Vue `layout` = icon, контракт / Figma Layout = Extended (extended) — NM-04\n  ⏳ ждёт major: Floating button: React `size` = l, контракт / Figma Size = M (m) — NM-04\n  ⏳ ждёт major: Floating button: Vue `size` = l, контракт / Figma Size = M (m) — NM-04\n  ⏳ ждёт major: Promo card: React `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Promo card: Vue `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Segmented: React `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Segmented: Vue `size` = s, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Avatar group: React `size` = xs, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Avatar group: Vue `size` = xs, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Marker: React `marker` = bar, контракт / Figma Shape = Dot (dot) — NM-02\n  ⏳ ждёт major: Marker: Vue `marker` = bar, контракт / Figma Shape = Dot (dot) — NM-02\n  ⏳ ждёт major: Marker: React `size` без умолчания, контракт / Figma Size = M — NM-02\n  ⏳ ждёт major: Marker: Vue `size` без умолчания, контракт / Figma Size = M — NM-02\n  ⏳ ждёт major: Transaction: React `content` без умолчания, контракт / Figma Content = Accrual — NM-12\n  ⏳ ждёт major: Transaction: Vue `content` без умолчания, контракт / Figma Content = Accrual — NM-12\n  ⏳ ждёт major: Transaction: React `type` = withdrawal, контракт / Figma Type = Reward (reward) — NM-12\n  ⏳ ждёт major: Transaction: Vue `type` = withdrawal, контракт / Figma Type = Reward (reward) — NM-12\n  ⏳ ждёт major: List item: React `size` = l, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: List item: Vue `size` = l, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Empty state: React `size` = l, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Empty state: Vue `size` = l, контракт / Figma Size = M (m) — NM-05\n  ⏳ ждёт major: Slider: React `labels` = false, контракт / Figma Labels = On (true) — NM-06\n  ⏳ ждёт major: Slider: Vue `labels` = false, контракт / Figma Labels = On (true) — NM-06\n  ⏳ ждёт major: Currency item: React `layout` без умолчания, контракт / Figma Layout = Row — NM-10\n  ⏳ ждёт major: Currency item: Vue `layout` без умолчания, контракт / Figma Layout = Row — NM-10\n  ⏳ ждёт major: Profile block: React `layout` без умолчания, контракт / Figma Layout = Stack — NM-13\n  ⏳ ждёт major: Profile block: Vue `layout` без умолчания, контракт / Figma Layout = Stack — NM-13\n  ⏳ ждёт major: Account widget: React `showChanges` = true, Figma Show changes = false — NM-11\n  ⏳ ждёт major: Account widget: Vue `showChanges` = true, Figma Show changes = false — NM-11\n  ⏳ ждёт major: Stat card: React `info` = true, Figma Info = false — NM-16\n  ⏳ ждёт major: Stat card: Vue `info` = true, Figma Info = false — NM-16\n  ⏳ ждёт major: Account widget: React `showInfo` = true, Figma Show info = false — NM-16\n  ⏳ ждёт major: Account widget: Vue `showInfo` = true, Figma Show info = false — NM-16\n  ⏳ ждёт major: Profile block: React `showInfo` = true, Figma Show info = false — NM-16\n  ⏳ ждёт major: Profile block: Vue `showInfo` = true, Figma Show info = false — NM-16\n  ⏳ ждёт major: Tab bar: React `showAction` = true, Figma Show action = false — NM-19\n  ⏳ ждёт major: Tab bar: Vue `showAction` = true, Figma Show action = false — NM-19\n! next-major NM-25: p.r в очереди, а код уже = контракт — снять из docs/migration/next-major.json?\ndefaults-check: props сверено 275, объяснено 41, пропущено 26, ждёт major 50, ошибок 0, предупреждений 1\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/api-diff.mjs"
+    ],
+    "exitCode": 0,
+    "stdout": "api-diff (эталон 0e32f3f^): ломающих 0 — в очереди 0, ошибок 0; новое (не ломает): 423\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/cds-registry.mjs",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "cds-registry: наборов beta / stable 87 — карточка 62, spec 9, в чужой карточке 12, исключено 4\nок — расхождений 0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/parity.mjs"
+    ],
+    "exitCode": 0,
+    "stdout": "· CONTRACT Keyboard (beta): нет docs/components/keyboard.md\n· CONTRACT OS status bar (beta): нет docs/components/os-status-bar.md\n· CONTRACT Home indicator (beta): нет docs/components/home-indicator.md\n· CONTRACT Browser bar (beta): нет docs/components/browser-bar.md\nманифест кода не передан (DSP, Vue, Flutter недоступны) — сверка props пропущена\nparity: манифест 2026-12-08, наборов 126, токенов в компонентах 300, ждут Publish 0; ошибок 0, совещательных 4\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "scripts/when-check.mjs"
+    ],
+    "exitCode": 0,
+    "stdout": "when-check: ок — сверено 110 описаний и 108 бордов (01) с контрактами (снимок Figma 2026-12-07), README Claude DS 43\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

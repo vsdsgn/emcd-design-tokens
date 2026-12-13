@@ -1,0 +1,6989 @@
+{
+  "pageId": "3450:3994",
+  "cases": [
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Default",
+      "width": 280,
+      "id": "3459:1401",
+      "frame": "3459:1400",
+      "actual": [
+        280,
+        212
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            104,
+            84,
+            72,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            85,
+            120,
+            110,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            164,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            164,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            192,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            192,
+            39,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            164,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            217,
+            164,
+            43,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            192,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            207,
+            192,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            2.884882688522339,
+            27.444164276123047
+          ],
+          "ink": [
+            0,
+            104.554,
+            18.887,
+            43.446
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            27.2757511138916,
+            42.0806884765625
+          ],
+          "ink": [
+            9.609,
+            40.471,
+            43.278,
+            58.083
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            200.1620635986328,
+            82.552734375
+          ],
+          "ink": [
+            54.226,
+            0,
+            216.165,
+            98.554
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            2.884882688522339,
+            27.444164276123047
+          ],
+          "ink": [
+            261.114,
+            104.554,
+            18.886,
+            43.446
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            280,
+            148
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            84,
+            280,
+            56
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            264,
+            132
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Default",
+      "width": 306,
+      "id": "3459:1455",
+      "frame": "3459:1454",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            117,
+            97,
+            72,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            98,
+            133,
+            110,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            205,
+            39,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            230,
+            177,
+            43,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            220,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            0,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            29.961999893188477,
+            46.224998474121094
+          ],
+          "ink": [
+            10.556,
+            44.457,
+            45.964,
+            62.227
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            219.875,
+            90.68292999267578
+          ],
+          "ink": [
+            59.566,
+            0,
+            235.878,
+            106.684
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            286.829,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            97,
+            306,
+            56
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Default",
+      "width": 343,
+      "id": "3459:1509",
+      "frame": "3459:1508",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            117,
+            97,
+            72,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            98,
+            133,
+            110,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            205,
+            39,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            230,
+            177,
+            43,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            220,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            0,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            29.961999893188477,
+            46.224998474121094
+          ],
+          "ink": [
+            10.556,
+            44.457,
+            45.964,
+            62.227
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            219.875,
+            90.68292999267578
+          ],
+          "ink": [
+            59.566,
+            0,
+            235.878,
+            106.684
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            286.829,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            97,
+            306,
+            56
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Empty",
+      "width": 280,
+      "id": "3459:1563",
+      "frame": "3459:1562",
+      "actual": [
+        280,
+        212
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            130.5,
+            84,
+            19,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Нет данных",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            101.5,
+            120,
+            77,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            164,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            164,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            192,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            192,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            164,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            217,
+            164,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            192,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            207,
+            192,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            264,
+            132
+          ],
+          "ink": [
+            0,
+            0,
+            280,
+            148
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            280,
+            148
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            84,
+            280,
+            56
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            264,
+            132
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Empty",
+      "width": 306,
+      "id": "3459:1614",
+      "frame": "3459:1613",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            143.5,
+            97,
+            19,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Нет данных",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            114.5,
+            133,
+            77,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            230,
+            177,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            220,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            145
+          ],
+          "ink": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            97,
+            306,
+            56
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Empty",
+      "width": 343,
+      "id": "3459:1665",
+      "frame": "3459:1664",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            143.5,
+            97,
+            19,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Нет данных",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            114.5,
+            133,
+            77,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            230,
+            177,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            220,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            145
+          ],
+          "ink": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            97,
+            306,
+            56
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:1716",
+      "frame": "3459:1715",
+      "actual": [
+        280,
+        212
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            104,
+            60,
+            72,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            85,
+            96,
+            110,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            92.5,
+            122,
+            95,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            164,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            164,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            192,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            192,
+            39,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            164,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            217,
+            164,
+            43,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            192,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            207,
+            192,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            2.884882688522339,
+            27.444164276123047
+          ],
+          "ink": [
+            0,
+            104.554,
+            18.887,
+            43.446
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            27.2757511138916,
+            42.0806884765625
+          ],
+          "ink": [
+            9.609,
+            40.471,
+            43.278,
+            58.083
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            200.1620635986328,
+            82.552734375
+          ],
+          "ink": [
+            54.226,
+            0,
+            216.165,
+            98.554
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            2.884882688522339,
+            27.444164276123047
+          ],
+          "ink": [
+            261.114,
+            104.554,
+            18.886,
+            43.446
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            280,
+            148
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            60,
+            280,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            84.5,
+            120,
+            111,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            264,
+            132
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:1773",
+      "frame": "3459:1772",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            117,
+            73,
+            72,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            98,
+            109,
+            110,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            105.5,
+            135,
+            95,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            205,
+            39,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            230,
+            177,
+            43,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            220,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            0,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            29.961999893188477,
+            46.224998474121094
+          ],
+          "ink": [
+            10.556,
+            44.457,
+            45.964,
+            62.227
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            219.875,
+            90.68292999267578
+          ],
+          "ink": [
+            59.566,
+            0,
+            235.878,
+            106.684
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            286.829,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            73,
+            306,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            97.5,
+            133,
+            111,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:1830",
+      "frame": "3459:1829",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 24,
+          "line": 32,
+          "box": [
+            117,
+            73,
+            72,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            98,
+            109,
+            110,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            105.5,
+            135,
+            95,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            205,
+            39,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            230,
+            177,
+            43,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Roobert PRO",
+          "size": 14,
+          "line": 20,
+          "box": [
+            220,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            0,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            29.961999893188477,
+            46.224998474121094
+          ],
+          "ink": [
+            10.556,
+            44.457,
+            45.964,
+            62.227
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            219.875,
+            90.68292999267578
+          ],
+          "ink": [
+            59.566,
+            0,
+            235.878,
+            106.684
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            286.829,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            73,
+            306,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            97.5,
+            133,
+            111,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Default",
+      "width": 280,
+      "id": "3459:1887",
+      "frame": "3459:1886",
+      "actual": [
+        280,
+        198.5620880126953
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            180.261,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">95%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            241,
+            180.261,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            63.87,
+            33.978,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            187.764,
+            33.978,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            99,
+            115.32,
+            82,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Низкий риск",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            103.5,
+            161.32,
+            73,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            265.359,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            132.68,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            115.32,
+            280,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            95.5,
+            159.32,
+            89,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Default",
+      "width": 306,
+      "id": "3459:1900",
+      "frame": "3459:1899",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">95%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            267,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            69.801,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            205.199,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            112,
+            129,
+            82,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Низкий риск",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            116.5,
+            175,
+            73,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            145,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            108.5,
+            173,
+            89,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Default",
+      "width": 343,
+      "id": "3459:1913",
+      "frame": "3459:1912",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">95%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            267,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            69.801,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            205.199,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            112,
+            129,
+            82,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Низкий риск",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            116.5,
+            175,
+            73,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            145,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            108.5,
+            173,
+            89,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Empty",
+      "width": 280,
+      "id": "3459:1926",
+      "frame": "3459:1925",
+      "actual": [
+        280,
+        198.5620880126953
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            180.261,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">95%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            241,
+            180.261,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            63.87,
+            33.978,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            187.764,
+            33.978,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            129,
+            116.51,
+            22,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            265.359,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            116.51,
+            280,
+            36
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Empty",
+      "width": 306,
+      "id": "3459:1935",
+      "frame": "3459:1934",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">95%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            267,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            69.801,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            205.199,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            142,
+            129,
+            22,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            36
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Empty",
+      "width": 343,
+      "id": "3459:1944",
+      "frame": "3459:1943",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">95%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            267,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            69.801,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            205.199,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "—",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            142,
+            129,
+            22,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            36
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:1953",
+      "frame": "3459:1952",
+      "actual": [
+        280,
+        198.5620880126953
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            180.261,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            236,
+            180.261,
+            36,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            63.87,
+            33.978,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            187.764,
+            33.978,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            99,
+            115.32,
+            82,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            92.5,
+            161.32,
+            95,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            265.359,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            265.359,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            115.32,
+            280,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            84.5,
+            159.32,
+            111,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:1966",
+      "frame": "3459:1965",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            262,
+            197,
+            36,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            69.801,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            205.199,
+            37.133,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            112,
+            129,
+            82,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            105.5,
+            175,
+            95,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            97.5,
+            173,
+            111,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "type": "Value",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:1979",
+      "frame": "3459:1978",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            262,
+            197,
+            36,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            69.801,
+            37.132,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            205.199,
+            37.132,
+            31,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Roobert PRO",
+          "size": 28,
+          "line": 36,
+          "box": [
+            112,
+            129,
+            82,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Roobert PRO",
+          "size": 12,
+          "line": 16,
+          "box": [
+            105.5,
+            175,
+            95,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            97.5,
+            173,
+            111,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:1993",
+      "frame": "3459:1992",
+      "actual": [
+        280,
+        212
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Onest",
+          "size": 24,
+          "line": 32,
+          "box": [
+            102.5,
+            60,
+            75,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            83.5,
+            96,
+            113,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            89.5,
+            122,
+            101,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            164,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            164,
+            37,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            192,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            192,
+            41,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            164,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            217,
+            164,
+            46,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            192,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            207,
+            192,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            2.884882688522339,
+            27.444164276123047
+          ],
+          "ink": [
+            0,
+            104.554,
+            18.886,
+            43.446
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            27.2757511138916,
+            42.0806884765625
+          ],
+          "ink": [
+            9.609,
+            40.471,
+            43.278,
+            58.083
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            200.1620635986328,
+            82.552734375
+          ],
+          "ink": [
+            54.226,
+            0,
+            216.165,
+            98.554
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            2.884882688522339,
+            27.444164276123047
+          ],
+          "ink": [
+            261.114,
+            104.554,
+            18.886,
+            43.446
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            280,
+            148
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            60,
+            280,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            81.5,
+            120,
+            117,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            264,
+            132
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:2050",
+      "frame": "3459:2049",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Onest",
+          "size": 24,
+          "line": 32,
+          "box": [
+            115.5,
+            73,
+            75,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            96.5,
+            109,
+            113,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            102.5,
+            135,
+            101,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            37,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            205,
+            41,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            230,
+            177,
+            46,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            220,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            0,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            29.961999893188477,
+            46.224998474121094
+          ],
+          "ink": [
+            10.556,
+            44.457,
+            45.964,
+            62.227
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            219.875,
+            90.68292999267578
+          ],
+          "ink": [
+            59.566,
+            0,
+            235.878,
+            106.684
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            286.829,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            73,
+            306,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            94.5,
+            133,
+            117,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:2107",
+      "frame": "3459:2106",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Onest",
+          "size": 24,
+          "line": 32,
+          "box": [
+            115.5,
+            73,
+            75,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            96.5,
+            109,
+            113,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            102.5,
+            135,
+            101,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            37,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            33,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            53,
+            205,
+            41,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            45,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            230,
+            177,
+            46,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            35,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Onest",
+          "size": 14,
+          "line": 20,
+          "box": [
+            220,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            0,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            29.961999893188477,
+            46.224998474121094
+          ],
+          "ink": [
+            10.556,
+            44.457,
+            45.964,
+            62.227
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            219.875,
+            90.68292999267578
+          ],
+          "ink": [
+            59.566,
+            0,
+            235.878,
+            106.684
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            286.829,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            73,
+            306,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            94.5,
+            133,
+            117,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "type": "Value",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:2164",
+      "frame": "3459:2163",
+      "actual": [
+        280,
+        198.5620880126953
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            180.261,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            235,
+            180.261,
+            37,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            62.87,
+            33.977,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            186.764,
+            33.977,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Onest",
+          "size": 28,
+          "line": 36,
+          "box": [
+            96.5,
+            115.32,
+            87,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            89.5,
+            161.32,
+            101,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            265.359,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            265.359,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            115.32,
+            280,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            81.5,
+            159.32,
+            117,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "type": "Value",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:2177",
+      "frame": "3459:2176",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            261,
+            197,
+            37,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            68.801,
+            37.133,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            204.199,
+            37.133,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Onest",
+          "size": 28,
+          "line": 36,
+          "box": [
+            109.5,
+            129,
+            87,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            102.5,
+            175,
+            101,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            94.5,
+            173,
+            117,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "type": "Value",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:2190",
+      "frame": "3459:2189",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            261,
+            197,
+            37,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            68.801,
+            37.132,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            204.199,
+            37.132,
+            32,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Onest",
+          "size": 28,
+          "line": 36,
+          "box": [
+            109.5,
+            129,
+            87,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Onest",
+          "size": 12,
+          "line": 16,
+          "box": [
+            102.5,
+            175,
+            101,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            94.5,
+            173,
+            117,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:2204",
+      "frame": "3459:2203",
+      "actual": [
+        280,
+        212
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Inter",
+          "size": 24,
+          "line": 32,
+          "box": [
+            100,
+            60,
+            80,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            82.5,
+            96,
+            115,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            87.5,
+            122,
+            105,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            164,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            164,
+            38,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            192,
+            34,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            54,
+            192,
+            40,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            164,
+            47,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            219,
+            164,
+            46,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            166,
+            192,
+            37,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            209,
+            192,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            2.884882688522339,
+            27.444164276123047
+          ],
+          "ink": [
+            0,
+            104.554,
+            18.886,
+            43.446
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            27.2757511138916,
+            42.0806884765625
+          ],
+          "ink": [
+            9.609,
+            40.471,
+            43.278,
+            58.083
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            200.1620635986328,
+            82.552734375
+          ],
+          "ink": [
+            54.226,
+            0,
+            216.165,
+            98.554
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            2.884882688522339,
+            27.444164276123047
+          ],
+          "ink": [
+            261.114,
+            104.554,
+            18.886,
+            43.446
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            280,
+            148
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            60,
+            280,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            79.5,
+            120,
+            121,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            264,
+            132
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:2261",
+      "frame": "3459:2260",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Inter",
+          "size": 24,
+          "line": 32,
+          "box": [
+            113,
+            73,
+            80,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            95.5,
+            109,
+            115,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            100.5,
+            135,
+            105,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            38,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            34,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            54,
+            205,
+            40,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            47,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            232,
+            177,
+            46,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            37,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            222,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            0,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            29.961999893188477,
+            46.224998474121094
+          ],
+          "ink": [
+            10.556,
+            44.457,
+            45.964,
+            62.227
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            219.875,
+            90.68292999267578
+          ],
+          "ink": [
+            59.566,
+            0,
+            235.878,
+            106.684
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            286.829,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            73,
+            306,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            92.5,
+            133,
+            121,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "type": "Segments",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:2318",
+      "frame": "3459:2317",
+      "actual": [
+        306,
+        225
+      ],
+      "max": 306,
+      "ratio": null,
+      "texts": [
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Inter",
+          "size": 24,
+          "line": 32,
+          "box": [
+            113,
+            73,
+            80,
+            32
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "caption",
+          "text": "Всего устройств",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            95.5,
+            109,
+            115,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            100.5,
+            135,
+            105,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Сбой",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            177,
+            36,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "1 000",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            56,
+            177,
+            38,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Риск",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            14,
+            205,
+            34,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "3 000",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            54,
+            205,
+            40,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Норма",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            177,
+            47,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "16 500",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            232,
+            177,
+            46,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Выкл",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            179,
+            205,
+            37,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "61",
+          "font": "Inter",
+          "size": 14,
+          "line": 20,
+          "box": [
+            222,
+            205,
+            24,
+            20
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "segment · Сбой",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            0,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Риск",
+          "geometry": [
+            29.961999893188477,
+            46.224998474121094
+          ],
+          "ink": [
+            10.556,
+            44.457,
+            45.964,
+            62.227
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Норма",
+          "geometry": [
+            219.875,
+            90.68292999267578
+          ],
+          "ink": [
+            59.566,
+            0,
+            235.878,
+            106.684
+          ],
+          "inside": true,
+          "stroke": 16
+        },
+        {
+          "name": "segment · Выкл",
+          "geometry": [
+            3.1689999103546143,
+            30.14699935913086
+          ],
+          "ink": [
+            286.829,
+            114.851,
+            19.171,
+            46.149
+          ],
+          "inside": true,
+          "stroke": 16
+        }
+      ],
+      "frames": [
+        {
+          "name": "gauge",
+          "box": [
+            0,
+            0,
+            306,
+            161
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "center",
+          "box": [
+            0,
+            73,
+            306,
+            80
+          ],
+          "inside": true,
+          "clips": true,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            92.5,
+            133,
+            121,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/593:1497"
+          }
+        },
+        {
+          "name": "arc",
+          "box": [
+            8,
+            8,
+            290,
+            145
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "type": "Value",
+      "state": "Overload",
+      "width": 280,
+      "id": "3459:2375",
+      "frame": "3459:2374",
+      "actual": [
+        280,
+        198.5620880126953
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            180.261,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            233,
+            180.261,
+            39,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            62.87,
+            33.977,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            186.764,
+            33.977,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Inter",
+          "size": 28,
+          "line": 36,
+          "box": [
+            94.5,
+            115.32,
+            91,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            87.5,
+            161.32,
+            105,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            265.359,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            265.3594665527344,
+            265.3594665527344
+          ],
+          "ink": [
+            7.32,
+            40.261,
+            265.359,
+            132.68
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            115.32,
+            280,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            79.5,
+            159.32,
+            121,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "type": "Value",
+      "state": "Overload",
+      "width": 306,
+      "id": "3459:2388",
+      "frame": "3459:2387",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            259,
+            197,
+            39,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            68.801,
+            37.133,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            204.199,
+            37.133,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Inter",
+          "size": 28,
+          "line": 36,
+          "box": [
+            107.5,
+            129,
+            91,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            100.5,
+            175,
+            105,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            92.5,
+            173,
+            121,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "type": "Value",
+      "state": "Overload",
+      "width": 343,
+      "id": "3459:2401",
+      "frame": "3459:2400",
+      "actual": [
+        306,
+        217
+      ],
+      "max": 306,
+      "ratio": {
+        "x": 306,
+        "y": 217
+      },
+      "texts": [
+        {
+          "name": "min",
+          "text": "<50%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            8,
+            197,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "max",
+          "text": ">100%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            259,
+            197,
+            39,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t1",
+          "text": ">80%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            68.801,
+            37.132,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "t2",
+          "text": ">90%",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            204.199,
+            37.132,
+            33,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "value",
+          "text": "20 561",
+          "font": "Inter",
+          "size": 28,
+          "line": 36,
+          "box": [
+            107.5,
+            129,
+            91,
+            36
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        },
+        {
+          "name": "label",
+          "text": "Перегрузка 112 %",
+          "font": "Inter",
+          "size": 12,
+          "line": 16,
+          "box": [
+            100.5,
+            175,
+            105,
+            16
+          ],
+          "ink": true,
+          "inside": true,
+          "lineFits": true
+        }
+      ],
+      "shapes": [
+        {
+          "name": "track",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        },
+        {
+          "name": "value",
+          "geometry": [
+            290,
+            290
+          ],
+          "ink": [
+            8,
+            44,
+            290,
+            145
+          ],
+          "inside": true,
+          "stroke": 1
+        }
+      ],
+      "frames": [
+        {
+          "name": "center",
+          "box": [
+            0,
+            129,
+            306,
+            64
+          ],
+          "inside": true,
+          "clips": false,
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "status",
+          "box": [
+            92.5,
+            173,
+            121,
+            20
+          ],
+          "inside": true,
+          "clips": false,
+          "min": 20,
+          "max": 20,
+          "heightBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "minBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          },
+          "maxBinding": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:460ce7b97557915efb8e51451c2235c85ed5c099/422:121"
+          }
+        }
+      ]
+    }
+  ]
+}

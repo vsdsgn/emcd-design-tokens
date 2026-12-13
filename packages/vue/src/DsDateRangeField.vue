@@ -2,12 +2,13 @@
      Две схемы: панель продукта — событие open по нажатию, Enter, Space или ↓ (from / to — готовые строки дат); встроенная — panel (true или props DsDateRangePanel): поповер с DsDateRangePanel,
      v-model — применённый период { from, to } (ISO), v-model:open; формат — formatDate(iso) или локаль (дд.мм.гг). Esc и «Применить» закрывают и возвращают фокус на поле; клик вне — закрывает. Контракт: docs/components/date-range-field.md -->
 <script setup>
-import { computed, ref, watch, nextTick, onBeforeUnmount, useId } from 'vue';
+import { computed, ref, watch, useId } from 'vue';
 import DsInput from './DsInput.vue';
 import DsIcon from './DsIcon.vue';
 import DsDateRangePanel from './DsDateRangePanel.vue';
 import { normRange, shortDate } from './calendar.js';
 import { dateRangeMessage } from './data.js';
+import { trackDatePopover } from './overlay.js';
 const props = defineProps({
   label: { type: String, default: 'Период' },
   from: String,
@@ -53,18 +54,20 @@ const onKey = (e) => {
 const apply = (x) => { inner.value = x; model.value = x; close(); };
 const out = (e) => { if (root.value && !root.value.contains(e.target)) close(false); };
 watch(shown, (v) => {
-  if (typeof document === 'undefined') return;
-  if (!v) { document.removeEventListener('mousedown', out); return; }
+  if (!v) return;
   draft.value = { ...r.value };
-  document.addEventListener('mousedown', out);
-  nextTick(() => {
-    const p = pop.value; if (!p) return;
-    p.classList.remove('emcd-date-range__popover--end');
-    const pr = p.getBoundingClientRect(); if (pr.right > document.documentElement.clientWidth - 8 || pr.left < 8) p.classList.add('emcd-date-range__popover--end');
-    const el = p.querySelector('[role="listbox"], [role="grid"] [tabindex="0"]'); if (el) el.focus();
-  });
 });
-onBeforeUnmount(() => { if (typeof document !== 'undefined') document.removeEventListener('mousedown', out); });
+watch(pop, (p, _, onCleanup) => {
+  if (!p || !root.value) return;
+  const stop = trackDatePopover(root.value, p);
+  document.addEventListener('mousedown', out);
+  const el = p.querySelector('[role="listbox"], [role="grid"] [tabindex="0"]');
+  el?.focus({ preventScroll: true });
+  onCleanup(() => {
+    document.removeEventListener('mousedown', out);
+    stop();
+  });
+}, { flush: 'post' });
 </script>
 <template>
   <div ref="root" role="group" :aria-label="label" :class="['emcd-date-range', shown && 'emcd-date-range--open']">

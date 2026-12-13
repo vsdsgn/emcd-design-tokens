@@ -37,6 +37,7 @@ export { default as DsTabs } from './DsTabs.vue';
 export { default as DsSegment } from './DsSegment.vue';
 export { default as DsSegmented } from './DsSegmented.vue';
 export { default as DsListItem } from './DsListItem.vue';
+export { default as DsNotification } from './DsNotification.vue';
 export { default as DsTransaction } from './DsTransaction.vue';
 export { default as DsMenuItem } from './DsMenuItem.vue';
 export { default as DsMenu } from './DsMenu.vue';

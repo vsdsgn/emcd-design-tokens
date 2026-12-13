@@ -1,0 +1,183 @@
+{
+  "gauge": {
+    "before": [
+      {
+        "id": "I3380:3350;44:84",
+        "width": 95,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "textAutoResize": "HEIGHT",
+        "maxWidth": 112,
+        "characters": "Перегрузка 112 %"
+      },
+      {
+        "id": "I3400:5759;44:84",
+        "width": 95,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "textAutoResize": "HEIGHT",
+        "maxWidth": 112,
+        "characters": "Перегрузка 112 %"
+      }
+    ],
+    "after": [
+      {
+        "id": "I3380:3350;44:84",
+        "width": 95,
+        "height": 16,
+        "characters": "Перегрузка 112 %",
+        "maxWidth": 112,
+        "layoutSizingHorizontal": "HUG"
+      },
+      {
+        "id": "I3400:5759;44:84",
+        "width": 95,
+        "height": 16,
+        "characters": "Перегрузка 112 %",
+        "maxWidth": 112,
+        "layoutSizingHorizontal": "HUG"
+      }
+    ],
+    "unchangedDefault": "2617:3"
+  },
+  "fleet": {
+    "before": [
+      {
+        "id": "3199:5987",
+        "name": "label",
+        "width": 83,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "maxWidth": null,
+        "textAutoResize": "HEIGHT",
+        "textTruncation": "ENDING",
+        "layoutWrap": null
+      },
+      {
+        "id": "3199:5991",
+        "name": "label",
+        "width": 47,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "maxWidth": null,
+        "textAutoResize": "HEIGHT",
+        "textTruncation": "ENDING",
+        "layoutWrap": null
+      },
+      {
+        "id": "3380:1922",
+        "name": "label",
+        "width": 83,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "maxWidth": null,
+        "textAutoResize": "HEIGHT",
+        "textTruncation": "ENDING",
+        "layoutWrap": null
+      },
+      {
+        "id": "3380:1926",
+        "name": "label",
+        "width": 76,
+        "height": 16,
+        "layoutSizingHorizontal": "HUG",
+        "maxWidth": 240,
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textTruncation": "ENDING",
+        "layoutWrap": null
+      },
+      {
+        "id": "3400:1876",
+        "name": "label",
+        "width": 83,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "maxWidth": null,
+        "textAutoResize": "HEIGHT",
+        "textTruncation": "ENDING",
+        "layoutWrap": null
+      },
+      {
+        "id": "3400:1880",
+        "name": "label",
+        "width": 47,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "maxWidth": null,
+        "textAutoResize": "HEIGHT",
+        "textTruncation": "ENDING",
+        "layoutWrap": null
+      },
+      {
+        "id": "3199:5984",
+        "name": "legend",
+        "width": 309,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "maxWidth": null,
+        "textAutoResize": null,
+        "textTruncation": null,
+        "layoutWrap": "NO_WRAP"
+      },
+      {
+        "id": "3380:1919",
+        "name": "legend",
+        "width": 309,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "maxWidth": null,
+        "textAutoResize": null,
+        "textTruncation": null,
+        "layoutWrap": "NO_WRAP"
+      },
+      {
+        "id": "3400:1873",
+        "name": "legend",
+        "width": 309,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "maxWidth": null,
+        "textAutoResize": null,
+        "textTruncation": null,
+        "layoutWrap": "NO_WRAP"
+      }
+    ],
+    "updated": [
+      "3199:5987",
+      "3199:5991",
+      "3380:1922",
+      "3380:1926",
+      "3400:1876",
+      "3400:1880",
+      "3199:5984",
+      "3380:1919",
+      "3400:1873"
+    ],
+    "variantSizes": [
+      {
+        "id": "3199:5963",
+        "name": "Type=Capacity, Layout=Stack, State=Default",
+        "width": 343,
+        "height": 322
+      },
+      {
+        "id": "3380:1898",
+        "name": "Type=Capacity, Layout=Stack, State=Overload",
+        "width": 343,
+        "height": 322
+      },
+      {
+        "id": "3400:1785",
+        "name": "Type=Capacity, Layout=Stack, State=No data",
+        "width": 343,
+        "height": 322
+      },
+      {
+        "id": "3400:1827",
+        "name": "Type=Capacity, Layout=Stack, State=Stale",
+        "width": 343,
+        "height": 322
+      }
+    ]
+  }
+}

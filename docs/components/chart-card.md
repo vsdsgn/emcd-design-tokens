@@ -53,6 +53,7 @@
 ## 6. Content / slots
 - Подпись — что и за какой период; значение — число с единицей; итог — сумма за период.
 - Длинный текст (03.12): подпись `label` и `caption` — одна строка, «…» (FILL по ширине карточки); значение `value` — одна строка, не усекается и без «…» (HUG; в коде `white-space: nowrap`, не уже своего текста), место гарантирует min ширины карточки `size/card/min` 280; итог `sum` — одна строка, не усекается и без «…»: числа в значении и итоге продукт сокращает до передачи (знаки после запятой — по монете, длиннее 8 знаков — K / M); подписи оси — одна строка ≤ `size/chart-axis-label/max`. Числа «…» не получают никогда (BUILD-RULES «Всё умещается»).
+- Для длинных `title` и `caption` включите `wrapText`, чтобы показать полный текст штатной шапки с переносом. Значение и итог используют собственные правила форматирования. Содержимое пользовательского слота Top управляет переносом самостоятельно (`R-TXT-04`).
 - Tabs в Top (03.12): пункты вложенных Tabs — FILL, делят ширину карточки поровну; подпись пункта — одна строка, «…» по ширине пункта; табы не выходят за карточку при любой ширине от `size/card/min`. Больше 4 вкладок — Segmented compact или Select.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается.
 - Языки (de, ar, hi, th, ja, kk): подписи — одна строка, «…»; значение и итог не усекаются (числа и тикеры не переводятся).
@@ -104,7 +105,7 @@
 Код в репо: React `packages/react/src/index.js` (`ChartCard`), Vue `packages/vue/src/DsChartCard.vue`, CSS `claude-ds/components/ChartCard/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsChartCard>`; Flutter: `DsChartCard`.
-- Props: `showBottom`: boolean = true; `top`: string или слот; `content`: string или слот; `bottom`: string или слот.
+- Props: `wrapText`: boolean = false. Показывает `title` и `caption` штатной шапки с переносом, включая `emcd-fit`..
 - Шапка 01.12: `title` (Label/LG), `value` (Display/MD), `caption` (Body/MD, text/secondary), `tabs` — Tabs S (`tab` / `defaultTab` / `onTabChange`, Vue `v-model:tab`); `metrics` + `periods` — для нескольких показателей (пример «Хешрейт + реджекты»).
 
 ## 14. Acceptance (2026-12-08)

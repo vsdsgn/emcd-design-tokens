@@ -15,6 +15,7 @@
 - Когда нет: одна доля «занято / всего» — Progress; 2–3 статуса крупными числами с переходом — Status summary; динамика — Chart card.
 - Правило выбора варианта:
   - порядок сегментов фиксирован: Danger → Warning → Success → Neutral
+  - сегмент Danger и его маркер в легенде используют диагональную штриховку
   - статус с известным нулём — сегмента в дорожке нет, в легенде «0» (ноль — значение); значение не пришло — «—» (08.12, E-499; E-158 пересмотрена)
   - Show danger / warning / success / neutral = Off — только если статуса нет в продукте: сегмент и пункт легенды скрываются вместе
 
@@ -104,14 +105,14 @@
 ## 12. Figma projection
 - Набор `Status bar`, вариантов 3 из 3; оси: State.
 - Борда: «Status bar — борда · шаблон v3», разделов 9.
-- Описание: 1563 знаков, разделы: Status: Level: Полоса статусов парка: Когда использовать: Когда нет: Правила: A11y: State (08.
+- Описание: 1636 знаков, разделы: Status: Level: Полоса статусов парка: Когда использовать: Когда нет: Правила: A11y: State (08.
 
 ## 13. Code projection
 Код в репо: React `packages/react/src/index.js` (`StatusBar`), Vue `packages/vue/src/DsStatusBar.vue`, CSS `claude-ds/components/StatusBar/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsStatusBar>`; Flutter: `DsStatusBar`.
 - Props: `caption`: строка или слот; `showCaption`: boolean = true; `showLegend`: boolean = true; `segments`: [{ tone: danger | warning | success | neutral, label, count, value }] — вместо свойств Figma «Danger label», «Danger value», «Show danger» и т. д.: сегмент дорожки — при count > 0, пункт легенды — у каждого статуса, значение `value` или count: известный ноль — «0», count не задан — «—» (08.12, E-499; E-158 пересмотрена); статуса нет в продукте — не передавать; `state`: default | no-data | stale; `updated`: давность для stale; `noDataText` = «Нет данных».
-- Состояния (Default, No data, Stale): No data, Stale — значения prop `state` (08.12, GOAL-7 Q2).
+- Состояния (Default, No data, Stale): No data, Stale — значения prop `state` (08.12, GOAL-7 Q2); No data: «Нет данных» (Label/SM) на месте легенды, высота = Default и при переносе пунктов (ит. 2, E-543).
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

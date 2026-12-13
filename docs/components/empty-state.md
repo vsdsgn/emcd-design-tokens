@@ -62,10 +62,10 @@
 - Illustration, Actions — слоты; текст стенда в содержимое слотов не попадает.
 
 ## 6. Content / slots
-- Длинный текст (03.12): заголовок — до 2 строк, текст — до 3 строк (`maxLines`), дальше «…»; блок текста не шире `size/text/measure`; в Vertical — по центру, в Horizontal — влево. Текст — одно предложение.
+- Под `emcd-fit` заголовок ограничен двумя строками, пояснение — тремя. Включите `wrapText`, когда причина или инструкция восстановления должна читаться целиком (`R-TXT-04`). Перенос работает в Vertical и Horizontal. Блок текста ограничен мерой `size/text/measure`, а действие следует после пояснения.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. На стенде направление не переключается: ar проверен только на обрезку.
 - Языки (de, ar, hi, th, ja, kk): те же пределы — заголовок до 2 строк, текст до 3, дальше «…».
-- Текст 200 %: пределы строк те же (заголовок 2, текст 3, «…»), полный текст — на странице; кнопки в слоте — по правилу Button.
+- Текст 200 %: при `wrapText` заголовок и пояснение переносятся целиком. Без параметра под `emcd-fit` сохраняются пределы двух и трёх строк. Кнопки в слоте — по правилу Button.
 
 ## 7. Events
 - Своих нет: `click` — у кнопок / ссылки в слоте Actions.
@@ -102,7 +102,7 @@
 Код в репо: React `packages/react/src/index.js` (`EmptyState`), Vue `packages/vue/src/DsEmptyState.vue`, CSS `claude-ds/components/EmptyState/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsEmptyState>`; Flutter: `DsEmptyState`.
-- Props: `size`: s | m | l; `layout`: horizontal | vertical; `title`: string или слот; `text`: string или слот; `showText`: boolean = true; `showIllustration`: boolean = true; `showActions`: boolean = true; `illustration`: string или слот; `actions`: string или слот; `dashedBackground`: boolean = false.
+- Props: `wrapText`: boolean = false. Показывает `title` и `text` целиком с переносом, включая `emcd-fit`..
 - Код (02.12): `EmptyState` — `size` s | m | l, `layout` vertical | horizontal (M, L), `title`, `text` + `showText`, `illustration` — слот «media (заменить)» (без него — заглушка `surface/disabled` того же размера; `showIllustration=false` — без слота), `actions` + `showActions`, `dashed` (Dashed background), `titleLevel`.
 
 ## 14. Acceptance (2026-12-08)

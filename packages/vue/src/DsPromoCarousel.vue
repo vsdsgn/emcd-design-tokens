@@ -10,7 +10,10 @@ const flat = (ns) => ns.flatMap((n) => (Array.isArray(n.children) && typeof n.ty
 const slides = computed(() => (slots.default ? flat(slots.default()).filter((n) => typeof n.type !== 'symbol') : []));
 const track = ref(null);
 let raf = 0;
-const go = (i) => { const t = track.value; const el = t && t.children[i]; if (el) t.scrollTo({ left: el.offsetLeft - t.firstElementChild.offsetLeft, behavior: 'smooth' }); };
+const go = (i) => {
+  const t = track.value; const el = t && t.children[i];
+  if (el) t.scrollTo({ left: el.offsetLeft - t.firstElementChild.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
 const onScroll = () => {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(() => {

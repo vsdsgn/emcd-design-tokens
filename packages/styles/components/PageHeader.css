@@ -1,0 +1,31 @@
+/* Page header — 🟡 beta (Figma «Page header»: Size Large · Compact). Шапка страницы: Breadcrumbs (только вложенные страницы Web), title row — текст (Title h1 + Subtitle) и слот Actions, слот Tabs последним.
+   Large — Web: Heading/XL, зазоры 16, действия справа (до двух: Secondary M + Primary M), табы через 16 (по Figma 19.11: один зазор корня). Compact — под Top bar на корневых экранах App / мобильного веба:
+   Heading/LG, поля 4 / control/padding-x/lg / 0, зазоры 12 (и до табов), действие справа от заголовка в одну строку (01.12). Текст — не уже size/page-header/text-min. */
+.emcd-page-header { --_gap: var(--space-16, 16px); --_tabs-gap: var(--space-16, 16px);
+  display: flex; flex-direction: column; gap: var(--_gap); min-width: 0; padding: var(--space-8, 8px) 0 0; }
+.emcd-page-header__breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-page-header__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--_gap); min-width: 0; } /* узко (текст уже text-min) — действия переносятся под текст */
+.emcd-page-header__text { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--space-4, 4px); min-width: min(100%, var(--size-page-header-text-min, 200px)); }
+.emcd-page-header__title { margin: 0; font: 700 var(--type-heading-xl-size, 32px)/var(--type-heading-xl-line-height, 40px) var(--font-display, var(--font-sans)); letter-spacing: -0.01em; color: var(--text-primary); overflow-wrap: anywhere; }
+.emcd-page-header__subtitle { margin: 0; font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); }
+.emcd-page-header__actions { display: flex; flex: none; align-items: center; gap: var(--space-8, 8px); }
+.emcd-page-header__tabs { min-width: 0; margin-top: calc(var(--_tabs-gap) - var(--_gap)); }
+/* Content=Tabs only (06.12, E-132; content='tabs-only') — Tabs раздела вместо заголовка (заголовок — только для скринридера): одна строка — tabs слева (прижаты к низу), actions справа;
+   линия border/subtle под всей шапкой (inset, совпадает с линией Tabs); Large — высота 80: отдельного токена нет, исключение «Высота 80 корня» в docs/exceptions.md (D2). */
+.emcd-page-header__title--hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.emcd-page-header--tabs-only { position: relative; justify-content: flex-end; gap: 0; padding-top: 0; min-height: 80px; box-shadow: inset 0 calc(-1 * var(--border-width-default, 1px)) 0 var(--border-subtle); }
+.emcd-page-header--tabs-only .emcd-page-header__row { flex-wrap: nowrap; align-items: center; }
+.emcd-page-header--tabs-only .emcd-page-header__tabs { flex: 1 1 auto; align-self: flex-end; margin-top: 0; }
+.emcd-page-header--tabs-only.emcd-page-header--compact { min-height: 0; }
+.emcd-page-header--compact { --_gap: var(--space-12, 12px); --_tabs-gap: var(--space-12, 12px); padding: var(--space-4, 4px) var(--control-padding-x-lg, 16px) 0; }
+/* Compact (01.12, как legacy mobile navigation header): действие справа от заголовка в одну строку — одна Icon button M; вторичные — в меню «…» */
+.emcd-page-header--compact .emcd-page-header__row { flex-wrap: nowrap; align-items: center; }
+.emcd-page-header--compact .emcd-page-header__text { min-width: 0; }
+.emcd-page-header--compact .emcd-page-header__title { font-size: var(--type-heading-lg-size, 24px); line-height: var(--type-heading-lg-line-height, 32px); }
+.emcd-page-header--compact .emcd-page-header__actions { flex: none; flex-wrap: nowrap; }
+/* Compact: табы шире корня — горизонтальный скролл (по Tabs) */
+.emcd-page-header--compact .emcd-page-header__tabs { overflow-x: auto; scrollbar-width: none; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) :is(.emcd-page-header__title, .emcd-page-header__subtitle) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

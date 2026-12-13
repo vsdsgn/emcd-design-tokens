@@ -101,6 +101,8 @@
 
 - Vue: `<DsMenu>`; Flutter: `DsMenu`.
 - Props: `size`: m | l; `items`: string или слот; `search`: boolean = false.
+- `anchorRef` (React) или `anchor` (Vue) привязывает меню к элементу. Список меняет сторону, учитывает ширину окна и сохраняет поиск над прокручиваемыми пунктами. При очень малой высоте прокручивается панель целиком.
+- `multiple` с `role="listbox"` задаёт `aria-multiselectable`. Значения, обработка фокуса и открытие остаются у конструкции.
 
 ## 14. Acceptance (2026-12-08)
 - `audit.plugin.js` — 0 замечаний.

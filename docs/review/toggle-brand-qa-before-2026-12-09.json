@@ -1,0 +1,3555 @@
+{
+  "pageId": "3440:2",
+  "rows": [
+    {
+      "brand": "EMCD",
+      "label": "Fleet · Default · 343",
+      "id": "3441:4093",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4093;3199:5971",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4093;3199:5976",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4093;3199:5987",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 83,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4093;3199:5991",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 47,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4093;3199:5984",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Fleet · Overload · 343",
+      "id": "3441:4133",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4133;3380:1906",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4133;3380:1911",
+          "text": "Превышение",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4133;3380:1937;44:84",
+          "text": "Перегрузка 110 %",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 96,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4133;3380:1922",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 83,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4133;3380:1926",
+          "text": "Превышение",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 76,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4133;3380:1919",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Fleet · No data · 343",
+      "id": "3441:4178",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4178;3400:1793",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4178;3400:1798",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "EMCD",
+      "label": "Fleet · Stale · 343",
+      "id": "3441:4198",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4198;3400:1835",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4198;3400:1840",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4198;3400:1876",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 83,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4198;3400:1880",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 47,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4198;3400:1873",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Gauge · Value · 343",
+      "id": "3441:4243",
+      "w": 343,
+      "h": 217,
+      "texts": [
+        {
+          "id": "I3441:4243;3380:3350;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 95,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "EMCD",
+      "label": "Gauge · Segments · 343",
+      "id": "3441:4258",
+      "w": 343,
+      "h": 225,
+      "texts": [
+        {
+          "id": "I3441:4258;3400:5759;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 95,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4258;3400:5712",
+          "name": "legend",
+          "w": 343,
+          "h": 48,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Fleet · Default · 280",
+      "id": "3441:4354",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4354;3199:5971",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4354;3199:5976",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4354;3199:5987",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 83,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4354;3199:5991",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 47,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4354;3199:5984",
+          "name": "legend",
+          "w": 246,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Fleet · Overload · 280",
+      "id": "3441:4394",
+      "w": 280,
+      "h": 342,
+      "texts": [
+        {
+          "id": "I3441:4394;3380:1906",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4394;3380:1911",
+          "text": "Превышение",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4394;3380:1937;44:84",
+          "text": "Перегрузка 110 %",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 96,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4394;3380:1922",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 83,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4394;3380:1926",
+          "text": "Превышение",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 76,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4394;3380:1919",
+          "name": "legend",
+          "w": 246,
+          "h": 36,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Fleet · No data · 280",
+      "id": "3441:4439",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4439;3400:1793",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4439;3400:1798",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "EMCD",
+      "label": "Fleet · Stale · 280",
+      "id": "3441:4459",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4459;3400:1835",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4459;3400:1840",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4459;3400:1876",
+          "text": "Используемая",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 83,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4459;3400:1880",
+          "text": "Остаток",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 47,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4459;3400:1873",
+          "name": "legend",
+          "w": 246,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Gauge · Value · 280",
+      "id": "3441:4504",
+      "w": 280,
+      "h": 217,
+      "texts": [
+        {
+          "id": "I3441:4504;3380:3350;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 95,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "EMCD",
+      "label": "Gauge · Segments · 280",
+      "id": "3441:4517",
+      "w": 280,
+      "h": 225,
+      "texts": [
+        {
+          "id": "I3441:4517;3400:5759;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 95,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4517;3400:5712",
+          "name": "legend",
+          "w": 280,
+          "h": 48,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Toggle · M End · 343",
+      "id": "3441:4574",
+      "w": 343,
+      "h": 28,
+      "texts": [
+        {
+          "id": "I3441:4574;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 333,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4574;1926:4188",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 28,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:4574;1926:4188;1845:607",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Toggle · M End description · 343",
+      "id": "3441:4608",
+      "w": 343,
+      "h": 44,
+      "texts": [
+        {
+          "id": "I3441:4608;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 333,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4608;1926:4188;1845:606",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 401,
+          "h": 16,
+          "max": 420,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4608;1926:4188",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 44,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:4608;1926:4188;1845:607",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Toggle · S End · 343",
+      "id": "3441:4626",
+      "w": 343,
+      "h": 24,
+      "texts": [
+        {
+          "id": "I3441:4626;1926:4246;1845:647",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 292,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4626;1926:4246",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 24,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:4626;1926:4246;1845:649",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Toggle · S End description · 343",
+      "id": "3441:4660",
+      "w": 343,
+      "h": 40,
+      "texts": [
+        {
+          "id": "I3441:4660;1926:4246;1845:647",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 292,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4660;1926:4246;1845:648",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 401,
+          "h": 16,
+          "max": 428,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4660;1926:4246",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 40,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:4660;1926:4246;1845:649",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Toggle · M Start · 343",
+      "id": "3441:4678",
+      "w": 343,
+      "h": 28,
+      "texts": [
+        {
+          "id": "I3441:4678;1926:4420;1845:694",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 333,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4678;1926:4420",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 28,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:4678;1926:4420;1845:688",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Toggle · M Start description · 343",
+      "id": "3441:4712",
+      "w": 343,
+      "h": 44,
+      "texts": [
+        {
+          "id": "I3441:4712;1926:4420;1845:694",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 333,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        },
+        {
+          "id": "I3441:4712;1926:4420;1845:695",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 401,
+          "h": 16,
+          "max": 420,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4712;1926:4420",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 44,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:4712;1926:4420;1845:688",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Toggle · S Start · 343",
+      "id": "3441:4730",
+      "w": 343,
+      "h": 24,
+      "texts": [
+        {
+          "id": "I3441:4730;1926:4478;1845:736",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 292,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4730;1926:4478",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 24,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:4730;1926:4478;1845:730",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "EMCD",
+      "label": "Toggle · S Start description · 343",
+      "id": "3441:4764",
+      "w": 343,
+      "h": 40,
+      "texts": [
+        {
+          "id": "I3441:4764;1926:4478;1845:736",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 292,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        },
+        {
+          "id": "I3441:4764;1926:4478;1845:737",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Roobert PRO",
+            "style": "Medium"
+          },
+          "w": 401,
+          "h": 16,
+          "max": 428,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4764;1926:4478",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 40,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:4764;1926:4478;1845:730",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Fleet · Default · 343",
+      "id": "3441:4783",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4783;3199:5971",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4783;3199:5976",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4783;3199:5987",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 85,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4783;3199:5991",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 48,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4783;3199:5984",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Fleet · Overload · 343",
+      "id": "3441:4823",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4823;3380:1906",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4823;3380:1911",
+          "text": "Превышение",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4823;3380:1937;44:84",
+          "text": "Перегрузка 110 %",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 96,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4823;3380:1922",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 85,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4823;3380:1926",
+          "text": "Превышение",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 76,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4823;3380:1919",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Fleet · No data · 343",
+      "id": "3441:4868",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4868;3400:1793",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4868;3400:1798",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "Geometria",
+      "label": "Fleet · Stale · 343",
+      "id": "3441:4888",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:4888;3400:1835",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4888;3400:1840",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4888;3400:1876",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 85,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:4888;3400:1880",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 48,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4888;3400:1873",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Gauge · Value · 343",
+      "id": "3441:4933",
+      "w": 343,
+      "h": 217,
+      "texts": [
+        {
+          "id": "I3441:4933;3380:3350;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 101,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "Geometria",
+      "label": "Gauge · Segments · 343",
+      "id": "3441:4946",
+      "w": 343,
+      "h": 225,
+      "texts": [
+        {
+          "id": "I3441:4946;3400:5759;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 101,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:4946;3400:5712",
+          "name": "legend",
+          "w": 343,
+          "h": 48,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Fleet · Default · 280",
+      "id": "3441:5003",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5003;3199:5971",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5003;3199:5976",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5003;3199:5987",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 85,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5003;3199:5991",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 48,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5003;3199:5984",
+          "name": "legend",
+          "w": 246,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Fleet · Overload · 280",
+      "id": "3441:5043",
+      "w": 280,
+      "h": 342,
+      "texts": [
+        {
+          "id": "I3441:5043;3380:1906",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5043;3380:1911",
+          "text": "Превышение",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5043;3380:1937;44:84",
+          "text": "Перегрузка 110 %",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 96,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5043;3380:1922",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 85,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5043;3380:1926",
+          "text": "Превышение",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 76,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5043;3380:1919",
+          "name": "legend",
+          "w": 246,
+          "h": 36,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Fleet · No data · 280",
+      "id": "3441:5088",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5088;3400:1793",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5088;3400:1798",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "Geometria",
+      "label": "Fleet · Stale · 280",
+      "id": "3441:5108",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5108;3400:1835",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5108;3400:1840",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5108;3400:1876",
+          "text": "Используемая",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 85,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5108;3400:1880",
+          "text": "Остаток",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 48,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5108;3400:1873",
+          "name": "legend",
+          "w": 246,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Gauge · Value · 280",
+      "id": "3441:5153",
+      "w": 280,
+      "h": 217,
+      "texts": [
+        {
+          "id": "I3441:5153;3380:3350;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 101,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "Geometria",
+      "label": "Gauge · Segments · 280",
+      "id": "3441:5166",
+      "w": 280,
+      "h": 225,
+      "texts": [
+        {
+          "id": "I3441:5166;3400:5759;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 101,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5166;3400:5712",
+          "name": "legend",
+          "w": 280,
+          "h": 48,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Toggle · M End · 343",
+      "id": "3441:5223",
+      "w": 343,
+      "h": 28,
+      "texts": [
+        {
+          "id": "I3441:5223;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 338,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5223;1926:4188",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 28,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5223;1926:4188;1845:607",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Toggle · M End description · 343",
+      "id": "3441:5241",
+      "w": 343,
+      "h": 44,
+      "texts": [
+        {
+          "id": "I3441:5241;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 338,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5241;1926:4188;1845:606",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 409,
+          "h": 16,
+          "max": 420,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5241;1926:4188",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 44,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5241;1926:4188;1845:607",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Toggle · S End · 343",
+      "id": "3441:5259",
+      "w": 343,
+      "h": 24,
+      "texts": [
+        {
+          "id": "I3441:5259;1926:4246;1845:647",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 296,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5259;1926:4246",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 24,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5259;1926:4246;1845:649",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Toggle · S End description · 343",
+      "id": "3441:5277",
+      "w": 343,
+      "h": 40,
+      "texts": [
+        {
+          "id": "I3441:5277;1926:4246;1845:647",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 296,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5277;1926:4246;1845:648",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 409,
+          "h": 16,
+          "max": 428,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5277;1926:4246",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 40,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5277;1926:4246;1845:649",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Toggle · M Start · 343",
+      "id": "3441:5295",
+      "w": 343,
+      "h": 28,
+      "texts": [
+        {
+          "id": "I3441:5295;1926:4420;1845:694",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 338,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5295;1926:4420",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 28,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5295;1926:4420;1845:688",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Toggle · M Start description · 343",
+      "id": "3441:5313",
+      "w": 343,
+      "h": 44,
+      "texts": [
+        {
+          "id": "I3441:5313;1926:4420;1845:694",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 338,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        },
+        {
+          "id": "I3441:5313;1926:4420;1845:695",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 409,
+          "h": 16,
+          "max": 420,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5313;1926:4420",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 44,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5313;1926:4420;1845:688",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Toggle · S Start · 343",
+      "id": "3441:5331",
+      "w": 343,
+      "h": 24,
+      "texts": [
+        {
+          "id": "I3441:5331;1926:4478;1845:736",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 296,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5331;1926:4478",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 24,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5331;1926:4478;1845:730",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "Geometria",
+      "label": "Toggle · S Start description · 343",
+      "id": "3441:5349",
+      "w": 343,
+      "h": 40,
+      "texts": [
+        {
+          "id": "I3441:5349;1926:4478;1845:736",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 296,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        },
+        {
+          "id": "I3441:5349;1926:4478;1845:737",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Onest",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500
+            }
+          },
+          "w": 409,
+          "h": 16,
+          "max": 428,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5349;1926:4478",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 40,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5349;1926:4478;1845:730",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Fleet · Default · 343",
+      "id": "3441:5368",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5368;3199:5971",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5368;3199:5976",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5368;3199:5987",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 87,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5368;3199:5991",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 49,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5368;3199:5984",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Fleet · Overload · 343",
+      "id": "3441:5408",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5408;3380:1906",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5408;3380:1911",
+          "text": "Превышение",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5408;3380:1937;44:84",
+          "text": "Перегрузка 110 %",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 96,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5408;3380:1922",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 87,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5408;3380:1926",
+          "text": "Превышение",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 78,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5408;3380:1919",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Fleet · No data · 343",
+      "id": "3441:5453",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5453;3400:1793",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5453;3400:1798",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "WL Default",
+      "label": "Fleet · Stale · 343",
+      "id": "3441:5473",
+      "w": 343,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5473;3400:1835",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5473;3400:1840",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 309,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5473;3400:1876",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 87,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5473;3400:1880",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 49,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5473;3400:1873",
+          "name": "legend",
+          "w": 309,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Gauge · Value · 343",
+      "id": "3441:5518",
+      "w": 343,
+      "h": 217,
+      "texts": [
+        {
+          "id": "I3441:5518;3380:3350;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 105,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "WL Default",
+      "label": "Gauge · Segments · 343",
+      "id": "3441:5531",
+      "w": 343,
+      "h": 225,
+      "texts": [
+        {
+          "id": "I3441:5531;3400:5759;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 105,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5531;3400:5712",
+          "name": "legend",
+          "w": 343,
+          "h": 48,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Fleet · Default · 280",
+      "id": "3441:5588",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5588;3199:5971",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5588;3199:5976",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5588;3199:5987",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 87,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5588;3199:5991",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 49,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5588;3199:5984",
+          "name": "legend",
+          "w": 246,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Fleet · Overload · 280",
+      "id": "3441:5628",
+      "w": 280,
+      "h": 342,
+      "texts": [
+        {
+          "id": "I3441:5628;3380:1906",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5628;3380:1911",
+          "text": "Превышение",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5628;3380:1937;44:84",
+          "text": "Перегрузка 110 %",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 96,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5628;3380:1922",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 87,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5628;3380:1926",
+          "text": "Превышение",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 78,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5628;3380:1919",
+          "name": "legend",
+          "w": 246,
+          "h": 36,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Fleet · No data · 280",
+      "id": "3441:5673",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5673;3400:1793",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5673;3400:1798",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "WL Default",
+      "label": "Fleet · Stale · 280",
+      "id": "3441:5693",
+      "w": 280,
+      "h": 322,
+      "texts": [
+        {
+          "id": "I3441:5693;3400:1835",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5693;3400:1840",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 246,
+          "h": 20,
+          "max": null,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5693;3400:1876",
+          "text": "Используемая",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 87,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5693;3400:1880",
+          "text": "Остаток",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 49,
+          "h": 16,
+          "max": 120,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5693;3400:1873",
+          "name": "legend",
+          "w": 246,
+          "h": 16,
+          "sizing": "FILL",
+          "wrap": "WRAP",
+          "rowGap": 4
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Gauge · Value · 280",
+      "id": "3441:5738",
+      "w": 280,
+      "h": 217,
+      "texts": [
+        {
+          "id": "I3441:5738;3380:3350;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 105,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": []
+    },
+    {
+      "brand": "WL Default",
+      "label": "Gauge · Segments · 280",
+      "id": "3441:5751",
+      "w": 280,
+      "h": 225,
+      "texts": [
+        {
+          "id": "I3441:5751;3400:5759;44:84",
+          "text": "Перегрузка 112 %",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 105,
+          "h": 16,
+          "max": 112,
+          "lines": 1,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5751;3400:5712",
+          "name": "legend",
+          "w": 280,
+          "h": 48,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Toggle · M End · 343",
+      "id": "3441:5808",
+      "w": 343,
+      "h": 28,
+      "texts": [
+        {
+          "id": "I3441:5808;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 346,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5808;1926:4188",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 28,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5808;1926:4188;1845:607",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Toggle · M End description · 343",
+      "id": "3441:5826",
+      "w": 343,
+      "h": 44,
+      "texts": [
+        {
+          "id": "I3441:5826;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 346,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        },
+        {
+          "id": "I3441:5826;1926:4188;1845:606",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 420,
+          "h": 16,
+          "max": 420,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5826;1926:4188",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 44,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5826;1926:4188;1845:607",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Toggle · S End · 343",
+      "id": "3441:5844",
+      "w": 343,
+      "h": 24,
+      "texts": [
+        {
+          "id": "I3441:5844;1926:4246;1845:647",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 303,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5844;1926:4246",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 24,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5844;1926:4246;1845:649",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Toggle · S End description · 343",
+      "id": "3441:5862",
+      "w": 343,
+      "h": 40,
+      "texts": [
+        {
+          "id": "I3441:5862;1926:4246;1845:647",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 303,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": true
+        },
+        {
+          "id": "I3441:5862;1926:4246;1845:648",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 420,
+          "h": 16,
+          "max": 428,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5862;1926:4246",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 40,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5862;1926:4246;1845:649",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Toggle · M Start · 343",
+      "id": "3441:5880",
+      "w": 343,
+      "h": 28,
+      "texts": [
+        {
+          "id": "I3441:5880;1926:4420;1845:694",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 346,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5880;1926:4420",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 28,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5880;1926:4420;1845:688",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Toggle · M Start description · 343",
+      "id": "3441:5898",
+      "w": 343,
+      "h": 44,
+      "texts": [
+        {
+          "id": "I3441:5898;1926:4420;1845:694",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 346,
+          "h": 24,
+          "max": 420,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        },
+        {
+          "id": "I3441:5898;1926:4420;1845:695",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 420,
+          "h": 16,
+          "max": 420,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5898;1926:4420",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 44,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5898;1926:4420;1845:688",
+          "name": "control",
+          "w": 48,
+          "h": 28,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Toggle · S Start · 343",
+      "id": "3441:5916",
+      "w": 343,
+      "h": 24,
+      "texts": [
+        {
+          "id": "I3441:5916;1926:4478;1845:736",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 303,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5916;1926:4478",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 24,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5916;1926:4478;1845:730",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    },
+    {
+      "brand": "WL Default",
+      "label": "Toggle · S Start description · 343",
+      "id": "3441:5934",
+      "w": 343,
+      "h": 40,
+      "texts": [
+        {
+          "id": "I3441:5934;1926:4478;1845:736",
+          "text": "Автоматическое ограничение потребления",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 303,
+          "h": 20,
+          "max": 428,
+          "lines": 1,
+          "resize": "HEIGHT",
+          "inside": false
+        },
+        {
+          "id": "I3441:5934;1926:4478;1845:737",
+          "text": "Учитывает общий лимит кабинета и ограничения каждого устройства",
+          "font": {
+            "family": "Inter",
+            "style": "Medium",
+            "variationSettings": {
+              "wght": 500,
+              "slnt": 0
+            }
+          },
+          "w": 420,
+          "h": 16,
+          "max": 428,
+          "lines": 2,
+          "resize": "WIDTH_AND_HEIGHT",
+          "inside": false
+        }
+      ],
+      "frames": [
+        {
+          "id": "I3441:5934;1926:4478",
+          "name": "_Selection control",
+          "w": 343,
+          "h": 40,
+          "sizing": "FILL",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        },
+        {
+          "id": "I3441:5934;1926:4478;1845:730",
+          "name": "control",
+          "w": 40,
+          "h": 24,
+          "sizing": "FIXED",
+          "wrap": "NO_WRAP",
+          "rowGap": 0
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 //   E-492 Tooltip — aria-describedby; E-493 Table row — вложенное действие; E-494 Stat strip — пятый показатель; E-499 ноль «0» ≠ нет данных «—»;
 //   QA кода 08.12: E-546 / E-547 суммы, E-548 Address, E-549…E-551 график, E-552 / E-553 перегрузка, E-554 «Повторить», E-555 даты, E-556 «Макс», E-558 Table cell;
 //   ит. 2 (08.12): вложенные действия List item / Transaction / Card; E-496, E-497, E-498, E-500, E-502, E-503, E-532, E-570; повтор и офлайн (createRetry), безопасность операции (submitGuard, createOperation);
+//   ит. 2 после Figma-шага (08.12): Stat strip Stale — место отметки по Layout (E-544), Chart gauge Segments Overload, Fleet summary / Key-value row / Chart tooltip / Chart plot / Sparkline — новые варианты (E-543);
 //   состояния No data / Stale / Error, Chart plot Error + «Повторить», суммы, адреса, диапазон дат; ядра @data-core и @chart-core одинаковы в React и Vue.
 // Запуск: npm run test:code или node q2.mjs [--root <копия репо>] — --root доказывает «тест падает на коде до исправления» (наличие теста ≠ прохождение).
 import fs from 'node:fs';
@@ -106,6 +107,94 @@ const mountR = async (C, props, children) => rMount(h(R[C], props, children));
 // Vue: события React-стиля (onRetry) совпадают с слушателями Vue; children — слот default
 const mountV = async (C, props, children, wrap) => { const Comp = await V('Ds' + C); return vMount(() => { const n = vh(Comp, props, children == null ? undefined : { default: () => children }); return wrap ? wrap(n) : n; }); };
 
+both('Q4 Status summary', async (side, mount) => {
+  const items = [
+    { tone: 'warning', label: 'Ждут ответа', value: 3 },
+    { tone: 'danger', label: 'Просрочены', value: 0 },
+    { tone: 'neutral', label: 'Новые', value: 5 },
+    { tone: 'success', label: 'Решены', value: 18 },
+  ];
+  const runClick = async (element) => {
+    if (side === 'React') await rClick(element);
+    else { click(element); await tick(); }
+  };
+  for (const layout of ['column', 'row']) {
+    const events = [];
+    const summary = await mount('StatusSummary', {
+      layout,
+      items,
+      allLinkLabel: 'Все обращения',
+      onItem: (item) => events.push(item),
+      [side === 'React' ? 'onAllLink' : 'onAll']: () => events.push('all'),
+    });
+    const tiles = '.emcd-status-summary__tile';
+    const labels = txt(`${tiles} .emcd-stat__label`);
+    const values = txt(`${tiles} .emcd-stat__value`);
+    check(`${side} Q4 ${layout}: четыре статуса в порядке продукта, ноль сохранён`,
+      labels.join('|') === items.map((item) => item.label).join('|') &&
+      values.join('|') === items.map((item) => item.value).join('|'));
+    const links = qa(`${tiles} button.emcd-stat__link`);
+    const all = q('.emcd-status-summary__all');
+    check(`${side} Q4 ${layout}: свои имена у переходов`,
+      links.map((link) => link.getAttribute('aria-label')).join('|') === items.map((item) => `${item.label}, ${item.value}`).join('|') &&
+      all?.textContent.trim() === 'Все обращения');
+    if (links[1]) await runClick(links[1]);
+    if (all) await runClick(all);
+    check(`${side} Q4 ${layout}: события передают выбранный статус и общее действие`,
+      events.length === 2 && events[0]?.label === items[1].label &&
+      events[0].value === items[1].value && events[0].tone === items[1].tone && events[1] === 'all', JSON.stringify(events));
+    await summary.unmount();
+  }
+
+  const mining = await mount('StatusSummary', { offline: 9, unstable: 1, active: 40 });
+  check(`${side} Q4: Mining сохраняет три статуса и общую ссылку`,
+    txt('.emcd-stat__label').join('|') === 'Отключённые|Нестабильные|Активные' &&
+    txt('.emcd-stat__value').join('|') === '9|1|40' &&
+    q('.emcd-status-summary__all')?.textContent.trim() === 'Все воркеры');
+  await mining.unmount();
+
+  const loading = await mount('StatusSummary', { items, skeleton: true, showAllLink: false });
+  check(`${side} Q4: загрузка сохраняет количество плиток и скрывает переходы`,
+    q('.emcd-status-summary')?.getAttribute('aria-busy') === 'true' &&
+    qa('.emcd-status-summary__tile.emcd-stat--skeleton').length === items.length &&
+    !q('.emcd-status-summary button'));
+  await loading.unmount();
+});
+
+// Q6 regressions: both renderers, opt-in pagination and bidi markup.
+both('Q6 pagination + bidi', async (side, mount) => {
+  let rows = Array.from({length:10000}, (_,id)=>({id,value:`row-${id}`}));
+  let m = await mount('Table', {label:'Workers', columns:[{key:'value',label:'Worker'}], rows, pageSize:100});
+  check(`${side} Q6: 10000 rows render 100`, qa('tbody tr').length===100);
+  const next = qa('button').find(e=>e.textContent==='Следующая страница');
+  if(next) { if(side==='React') await rClick(next); else {click(next);await tick();} }
+  check(`${side} Q6: next page row-100`, q('tbody tr')?.textContent==='row-100');
+  await m.unmount();
+  for(const [data,page,first,count] of [[rows,100,'row-9900',100],[rows.slice(0,3),100,'row-0',3],[[],100,undefined,0]]) {
+    m = await mount('Table',{label:'Workers',columns:[{key:'value',label:'Worker'}],rows:data,pageSize:100,page});
+    check(`${side} Q6: controlled/clamped ${data.length} rows`,qa('tbody tr').length===count && q('tbody tr')?.textContent===first);
+    await m.unmount();
+  }
+  m=await mount('Table',{label:'Small',columns:[{key:'value',label:'Value'}],rows:rows.slice(0,120)});
+  check(`${side} Q6: no pageSize preserves all rows`,qa('tbody tr').length===120 && !q('.emcd-table__pagination'));
+  await m.unmount();
+  for(const [C,props,selector] of [
+    ['ChartCard',{label:'Value',value:'38 / 40'},'.emcd-chart-card__value'],
+    ['ChartMetric',{label:'Value',value:'38 / 40'},'.emcd-chart-metric__value'],
+    ['StatCard',{label:'Value',value:'38 / 40',info:false,delta:false},'.emcd-stat__value'],
+    ['ListItem',{content:'big-value',value:'38 / 40'},'.emcd-list-item__value'],
+    ['KeyValueRow',{label:'Value',value:'38 / 40'},'.emcd-kv__value'],
+  ]) {
+    m=await mount(C,props);
+    check(`${side} Q6 ${C}: primitive value isolated`,q(selector+' bdi[dir=ltr]')?.textContent==='38 / 40');
+    await m.unmount();
+  }
+  m=await mount('StatStrip',{stats:[{label:'عدد',value:'38 / 40',caption:'≈ 6 520 $'},{label:'عربي',value:'مرحبا'}]});
+  check(`${side} Q6: numeric value and currency isolate LTR`,qa('bdi[dir=ltr]').map(e=>e.textContent).join('|')==='38 / 40|≈ 6 520 $');
+  check(`${side} Q6: Arabic gets auto direction`,q('bdi[dir=auto]')?.textContent==='مرحبا');
+  await m.unmount();
+});
+
 // ── E-484: график — отрицательные, пропуски, Empty, тултип = геометрия
 const svgY = (cls) => qa(`.emcd-chart-plot ${cls}`);
 const pathYs = (d) => [...d.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map((m) => Number(m[2]));
@@ -151,7 +240,7 @@ both('E-484 Chart plot', async (side, mount) => {
 both('E-485 Fleet summary', async (side, mount) => {
   let m = await mount('FleetSummary', { type: 'capacity', metrics: [], capacity: { used: 120, total: 100, unit: 'kW' } });
   const track = q('.emcd-fleet__track'); const used = q('.emcd-fleet__used');
-  check(`${side} FleetSummary 120 из 100: имя и текст сообщают 120 % и превышение, полоса не шире 100 %`, /120/.test(track.getAttribute('aria-label')) && /превышение/i.test(track.getAttribute('aria-label')) && /Перегрузка 120\s%/.test(document.body.textContent) && /Превышение \+20/.test(document.body.textContent)
+  check(`${side} FleetSummary 120 из 100: имя и текст сообщают 120 % и превышение, полоса не шире 100 %`, /120/.test(track.getAttribute('aria-label')) && /превышение/i.test(track.getAttribute('aria-label')) && /Перегрузка 120\s%/.test(document.body.textContent) && /Превышение/.test(document.body.textContent) && (/\+20/.test(document.body.textContent) || qa('.emcd-fleet__item-label').some((n) => /\+20/.test(n.getAttribute('title') || '')))
     && parseFloat(used.style.width) <= 100 && !!q('.emcd-fleet__over') && !/Остаток/.test(document.body.textContent), `${track.getAttribute('aria-label')} · ${used.style.width}`);
   await m.unmount();
   m = await mount('FleetSummary', { type: 'capacity', metrics: [], capacity: { used: 20, total: 0 } });
@@ -300,7 +389,7 @@ both('E-499 ноль и нет данных', async (side, mount) => {
   check(`${side} StatusBar: известный ноль — «0» (сегмента нет), count не задан — «—»`, txt('.emcd-status-bar__value').join(' · ') === '0 · 7 · —' && qa('.emcd-status-bar__segment').length === 1 && /Сбой 0/.test(q('.emcd-status-bar__track').getAttribute('aria-label')), txt('.emcd-status-bar__value').join(' · '));
   await m.unmount();
   m = await mount('StatusBar', { caption: 'Статусы', state: 'no-data', segments: [{ tone: 'danger', label: 'Сбой', count: 3 }] });
-  check(`${side} StatusBar state=no-data: пустая дорожка, «Нет данных», легенды нет`, qa('.emcd-status-bar__segment').length === 0 && !q('.emcd-status-bar__legend') && /Нет данных/.test(document.body.textContent) && /Нет данных/.test(q('.emcd-status-bar__track').getAttribute('aria-label')));
+  check(`${side} StatusBar state=no-data: пустая дорожка, «Нет данных», видимой легенды нет`, qa('.emcd-status-bar__segment').length === 0 && !q('.emcd-status-bar__legend:not(.emcd-status-bar__legend--ghost)') && /Нет данных/.test(document.body.textContent) && /Нет данных/.test(q('.emcd-status-bar__track').getAttribute('aria-label')));
   await m.unmount();
   m = await mount('StatusBar', { caption: 'Статусы', state: 'stale', updated: '5 мин назад', segments: [{ tone: 'danger', label: 'Сбой', count: 3 }] });
   check(`${side} StatusBar state=stale: давность у подписи и в имени`, txt('.emcd-data-age__text')[0] === '5 мин назад' && /устарело: 5 мин назад/.test(q('.emcd-status-bar__track').getAttribute('aria-label')));
@@ -349,11 +438,26 @@ both('Состояния данных', async (side, mount) => {
   check(`${side} StatStrip no-data: значения «—», подпись «Нет данных»`, txt('.emcd-stat-strip__value').join('') === '——' && txt('.emcd-stat-strip__caption').join('|') === 'Нет данных|Нет данных');
   await m.unmount();
   m = await mount('StatStrip', { state: 'stale', updated: 'Обновлено 5 мин назад', stats: [{ label: 'Добыто', value: '1' }, { label: 'К выплате', value: '2' }] });
-  check(`${side} StatStrip stale: давность один раз под показателями`, qa('.emcd-data-age').length === 1 && txt('.emcd-data-age__text')[0] === 'Обновлено 5 мин назад' && txt('.emcd-stat-strip__value').join('') === '12');
+  check(`${side} StatStrip stale: давность один раз`, qa('.emcd-data-age').length === 1 && txt('.emcd-data-age__text')[0] === 'Обновлено 5 мин назад' && txt('.emcd-stat-strip__value').join('') === '12');
   await m.unmount();
   m = await mount('ChartGauge', { type: 'value', percent: 112, value: '20 561' });
   check(`${side} ChartGauge Value 112 %: перегрузка — тон Danger и Badge «Перегрузка 112 %» (число и слово)`, !!q('.emcd-gauge--overload.emcd-gauge--danger') && /Перегрузка 112\s%/.test(document.body.textContent));
   await m.unmount();
+});
+
+both('R-SEM-02 · StatCard показывает тон подтверждённого значения', async (side, mount) => {
+  for (const tone of ['success', 'warning', 'danger']) {
+    for (const loading of [{ state: 'skeleton' }, { skeleton: true, state: 'error' }]) {
+      const m = await mount('StatCard', { label: 'Хешрейт', value: '42', tone, ...loading });
+      const card = q('.emcd-stat');
+      check(`${side} StatCard ${JSON.stringify(loading)} с tone=${tone}: загрузка нейтральна`,
+        card.classList.contains('emcd-stat--skeleton') && card.getAttribute('aria-busy') === 'true' && !card.classList.contains(`emcd-stat--${tone}`), card.className);
+      await m.unmount();
+    }
+    const m = await mount('StatCard', { label: 'Хешрейт', value: '42', tone });
+    check(`${side} StatCard с tone=${tone}: значение в заданном тоне`, !!q(`.emcd-stat--${tone}`) && txt('.emcd-stat__value')[0] === '42');
+    await m.unmount();
+  }
 });
 
 // ── Суммы и адреса
@@ -361,7 +465,7 @@ both('Input amount и Address', async (side, mount) => {
   const got = [];
   const model = side === 'React' ? { defaultValue: '', onChange: (v) => got.push(v) } : { 'onUpdate:modelValue': (v) => got.push(v) };
   let m = await mount('InputAmount', { label: 'Вывожу', balance: '1 250.50', currency: 'USDT', rules: { decimals: 2, min: 10, max: 10000, balance: '1250.50', fee: 1, ticker: 'USDT', trim: false }, showFee: true, fee: 'Комиссия сети 1 USDT', ...model });
-  const input = q('.emcd-input-amount__value');
+  let input = q('.emcd-input-amount__value');
   const type = async (v, inputType = 'insertText') => {
     const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; set.call(input, v);
     const e = new window.InputEvent('input', { bubbles: true, inputType });
@@ -369,6 +473,22 @@ both('Input amount и Address', async (side, mount) => {
   };
   await type('12.34'); await type('12.345');
   check(`${side} InputAmount точность 2: третий знак после запятой не вводится`, got.join('|') === '12.34' && input.value === '12.34', `${got.join('|')} · поле «${input.value}»`);
+  const reported = () => {
+    const ids = (input.getAttribute('aria-describedby') || '').split(' ');
+    const error = q('.emcd-input-amount__message[role="alert"]');
+    return error && ids.includes(error.id) && input.getAttribute('aria-invalid') === 'true' ? error.textContent : '';
+  };
+  check(`${side} R-FLD-09: отказ лишней цифры при наборе виден и связан с полем`, /Не больше 2 знаков/.test(reported()));
+  await type('-12.34');
+  check(`${side} R-FLD-09: недопустимый знак при наборе отклоняется с ошибкой`,
+    reported() === 'Сумма — только число' && got.length === 1 && input.value === '12.34');
+  await type('12 USDT', 'insertFromPaste');
+  check(`${side} R-FLD-09: вставка с тикером отклоняется целиком с ошибкой`,
+    reported() === 'Сумма — только число' && got.length === 1 && input.value === '12.34');
+  await type('12,34');
+  check(`${side} R-FIN-09: десятичная запятая сохраняется в строковой модели без ошибки`,
+    got.length === 2 && got[1] === '12,34' && input.value === '12,34' && !input.hasAttribute('aria-invalid'),
+    `${JSON.stringify(got)} · поле «${input.value}»`);
   await type('1250');
   check(`${side} InputAmount 1250 при балансе 1250.50 и комиссии 1: ошибка называет число «нужно 1 251.00 USDT с комиссией»`, /нужно 1\s251\.00\sUSDT с комиссией/.test((q('.emcd-input-amount__message') || { textContent: '' }).textContent) && input.getAttribute('aria-invalid') === 'true' && !!q('.emcd-input-amount--error'), (q('.emcd-input-amount__message') || { textContent: 'нет сообщения' }).textContent);
   await type('20000');
@@ -377,7 +497,17 @@ both('Input amount и Address', async (side, mount) => {
   if (side === 'React') await rClick(max); else { click(max); await tick(); }
   check(`${side} InputAmount «Макс» = баланс − комиссия (1249.5), ошибки нет, «К получению» видно до подтверждения`, /^1249\.50?$/.test(input.value) && !q('.emcd-input-amount__message') && /Комиссия сети 1 USDT/.test(q('.emcd-input-amount__fee').textContent) && /К получению 1\s249\.50?\sUSDT/.test(q('.emcd-input-amount__fee').textContent), `поле «${input.value}» · ${(q('.emcd-input-amount__fee') || { textContent: '' }).textContent}`);
   await type('0.123', 'insertFromPaste');
-  check(`${side} InputAmount: вставка длиннее точности — ошибка, не молчаливая обрезка`, /Не больше 2 знаков/.test((q('.emcd-input-amount__message') || { textContent: '' }).textContent) && input.value === '0.123', `${input.value} · ${(q('.emcd-input-amount__message') || { textContent: '' }).textContent}`);
+  check(`${side} InputAmount: вставка длиннее точности — ошибка, не молчаливая обрезка`, /Не больше 2 знаков/.test(reported()) && input.value === '0.123' && got.at(-1) === '0.123', `${input.value} · ${reported()}`);
+  await m.unmount();
+
+  m = await mount('InputAmount', { label: 'Сумма', ...model });
+  input = q('.emcd-input-amount__value');
+  await type('0.123456789', 'insertFromPaste');
+  check(`${side} R-FLD-09: без конфигурации предупреждение использует точность по умолчанию`,
+    /Не больше 8 знаков/.test(reported()) && input.value === '0.123456789' && got.at(-1) === input.value);
+  await type('0');
+  check(`${side} InputAmount: без правил ноль проходит как строка без ошибки лимита`,
+    !reported() && input.value === '0' && got.at(-1) === '0');
   await m.unmount();
 
   const ADDR = 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa';
@@ -456,7 +586,7 @@ both('E-554 «Повторить» — только с действием', asyn
 both('E-548 Address: «скопирован» — только после успеха', async (side, mount) => {
   const nav = window.navigator; const had = Object.getOwnPropertyDescriptor(nav, 'clipboard');
   const setClip = (v) => Object.defineProperty(nav, 'clipboard', { value: v, configurable: true });
-  const press = async () => { const b = q('.emcd-address__copy'); if (side === 'React') { await rClick(b); await act(async () => { await Promise.resolve(); await Promise.resolve(); }); } else { click(b); await Promise.resolve(); await Promise.resolve(); await tick(); } };
+  const press = async () => { const b = q('.emcd-address__copy'); b.focus(); if (side === 'React') { await rClick(b); await act(async () => { await Promise.resolve(); await Promise.resolve(); }); } else { click(b); await Promise.resolve(); await Promise.resolve(); await tick(); } };
   const status = () => txt('.emcd-address__status')[0] || '';
   try {
     setClip(undefined);
@@ -464,10 +594,16 @@ both('E-548 Address: «скопирован» — только после усп
     await press(); const s1 = status(); await m.unmount();
     setClip({ writeText: () => Promise.reject(new Error('denied')) });
     m = await mount('Address', { address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'Адрес BTC' });
-    await press(); const s2 = status(); await m.unmount();
+    await press(); const s2 = status();
+    check(`${side} R-A11Y-05 отклонённое копирование: alert, фокус на кнопке копирования`,
+      q('.emcd-address__status')?.getAttribute('role') === 'alert' && document.activeElement === q('.emcd-address__copy'));
+    await m.unmount();
     let wrote = null; setClip({ writeText: (t) => { wrote = t; return Promise.resolve(); } });
     m = await mount('Address', { address: 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', label: 'Адрес BTC' });
-    await press(); const s3 = status(); await m.unmount();
+    await press(); const s3 = status();
+    check(`${side} R-A11Y-05 успешное копирование: status, фокус на кнопке копирования`,
+      q('.emcd-address__status')?.getAttribute('role') === 'status' && document.activeElement === q('.emcd-address__copy'));
+    await m.unmount();
     check(`${side} E-548 нет буфера обмена → «Не удалось скопировать», не «Адрес скопирован»`, s1 === 'Не удалось скопировать', `«${s1}»`);
     check(`${side} E-548 запись в буфер отклонена → «Не удалось скопировать»`, s2 === 'Не удалось скопировать', `«${s2}»`);
     check(`${side} E-548 запись прошла → «Адрес скопирован», в буфере полный адрес`, s3 === 'Адрес скопирован' && wrote === 'bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755ux7k2pa', `«${s3}»`);
@@ -632,6 +768,108 @@ both('ит. 2 · E-500 не только цвет', async (side, mount) => {
   check(`${side} StatCard: дельта со знаком — тихо; «4,2 %» с deltaTone danger (только цвет) — предупреждение разработки`, quiet && warned('StatCard.deltaValue'), warns.join(' | ').slice(0, 200));
 });
 
+both('E-500 · форма Danger и фактура полосы', async (side, mount) => {
+  const segments = [{ tone: 'danger', label: 'Сбой', count: 2 }, { tone: 'success', label: 'Норма', count: 8 }];
+  for (const [tone, label] of [['danger', 'Сбой'], ['success', 'Норма']]) {
+    const mounted = await mount('Status', { tone, label, showLabel: false });
+    check(`${side} Status: ${tone}, форма и доступное имя`,
+      Boolean(q('.emcd-status__dot').style.clipPath) === (tone === 'danger') &&
+      q('.emcd-status').getAttribute('aria-label') === label);
+    await mounted.unmount();
+  }
+
+  const bar = await mount('StatusBar', { caption: 'Парк', segments });
+  const danger = q('.emcd-status-bar__segment--danger');
+  const success = q('.emcd-status-bar__segment--success');
+  const hatch = danger.style.backgroundImage;
+  const dangerSwatch = q('.emcd-legend-swatch--danger .emcd-legend-swatch__dot');
+  check(`${side} Status bar: фактура Danger повторяется в легенде, Success сплошной`,
+    hatch.startsWith('repeating-linear-gradient(') && !success.style.backgroundImage &&
+    dangerSwatch.style.backgroundImage === hatch && dangerSwatch.style.width === '5px');
+  check(`${side} Status bar: фактура сохраняет пропорции и доступное имя полосы`,
+    danger.style.flexGrow === '0.2' && success.style.flexGrow === '0.8' &&
+      q('.emcd-status-bar__track').getAttribute('aria-label') === 'Парк: Сбой 2, Норма 8');
+  await bar.unmount();
+
+  for (const component of ['Chip', 'Tab']) {
+    const mounted = await mount(component, { label: 'Сбой', statusDot: true, statusTone: 'danger' });
+    check(`${side} ${component}: Danger перед подписью имеет ту же форму`,
+      q('.emcd-dot').style.clipPath.startsWith('polygon('));
+    await mounted.unmount();
+  }
+});
+
+both('E-500 · линии и маркеры серий 3 и 4', async (side, mount) => {
+  const data = [
+    { data: [1, 2, null, 3, 4] },
+    { data: [2, 1, null, 4, 3] },
+    { data: [3, 4, null, 2, 1] },
+    { data: [4, 3, null, 1, 2] }
+  ];
+  let m = await mount('ChartPlot', { type: 'multi-line', series: data });
+  const line = number => qa(`.emcd-chart-plot__line.emcd-chart-plot__series--${number}`);
+  check(`${side} Chart plot: серия 3 сплошная на обоих отрезках`,
+    line(3).length === 2 && line(3).every(p => !p.style.strokeDasharray));
+  check(`${side} Chart plot: штрих серии 4 применяется к обоим отрезкам у пропуска`,
+    line(4).length === 2 && line(4).every(p => p.style.strokeDasharray === '6 3'));
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'dual-area', series: data.slice(0, 2) });
+  check(`${side} Chart plot: линия области с цветом 4 штрихуется независимо от порядка`,
+    line(1).length === 2 && line(1).every(p => !p.style.strokeDasharray) &&
+      line(4).length === 2 && line(4).every(p => p.style.strokeDasharray === '6 3'));
+  await m.unmount();
+
+  for (const series of [3, 4, 5]) {
+    m = await mount('LegendSwatch', { marker: 'line', series, size: 'l' });
+    const expected = { 3: null, 4: '6 3', 5: '4 2' };
+    check(`${side} Marker Line: штрих серии ${series} соответствует легенде`,
+      q('line').getAttribute('stroke-dasharray') === expected[series]);
+    await m.unmount();
+  }
+});
+
+both('E-500 · фактуры заливок и маркеры', async (side, mount) => {
+  const series = Array.from({ length: 6 }, (_, i) => ({ data: [i + 1, i === 3 ? 0 : i + 2, null] }));
+  const texture = (node) => {
+    const fill = node.style.fill || node.getAttribute('fill') || '';
+    const id = /url\(#([^)]*)\)/.exec(fill)?.[1];
+    return id ? node.closest('svg').querySelector(`[id="${id}"] path`)?.getAttribute('d') : undefined;
+  };
+  let m = await mount('ChartPlot', { type: 'bars', series });
+  const fourth = q('.emcd-chart-plot__bar.emcd-chart-plot__series--4:not(.emcd-chart-plot__bar--zero)');
+  const sixth = q('.emcd-chart-plot__bar.emcd-chart-plot__series--6');
+  const diagonal = texture(fourth);
+  const horizontal = texture(sixth);
+  check(`${side} Chart plot Bars: различимые фактуры серий 4 и 6`, diagonal && horizontal && diagonal !== horizontal);
+  check(`${side} Chart plot Bars: ноль сохраняет сплошной штрих`, !texture(q('.emcd-chart-plot__bar--zero.emcd-chart-plot__series--4')));
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'stacked-bars', series: series.map((row, i) => i === 5 ? { data: [-1, 2, null] } : row) });
+  check(`${side} Chart plot Stacked bars: фактура сохраняется у отрицательного сегмента`,
+    qa('.emcd-chart-plot__bar.emcd-chart-plot__series--6').length === 2 &&
+      qa('.emcd-chart-plot__bar.emcd-chart-plot__series--6').every(n => texture(n) === horizontal));
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'dual-area', series: series.slice(0, 2) });
+  check(`${side} Chart plot Dual area: фактура второй области совпадает с серией цвета 4`,
+    texture(q('.emcd-chart-plot__area.emcd-chart-plot__series--4')) === diagonal);
+  check(`${side} Chart plot Dual area: линия сохраняет штрих`,
+    q('.emcd-chart-plot__line.emcd-chart-plot__series--4').style.strokeDasharray === '6 3');
+  await m.unmount();
+
+  for (const [number, expected] of [[4, diagonal], [6, horizontal]]) {
+    m = await mount('LegendSwatch', { marker: 'bar', size: 'l', series: number });
+    check(`${side} Marker Bar: фактура серии ${number} совпадает с графиком`,
+      texture(q('svg > rect')) === expected);
+    await m.unmount();
+  }
+  m = await mount('LegendSwatch', { marker: 'bar', size: 'l', series: 4, tone: 'danger' });
+  check(`${side} Marker Bar: статусный Danger использует собственную штриховку`,
+    !q('pattern') && q('.emcd-legend-swatch__dot').style.backgroundImage.startsWith('repeating-linear-gradient('));
+  await m.unmount();
+});
+
 both('ит. 2 · E-570 словарь текстов продукта в компонентах', async (side, mount) => {
   let m = await mount('Address', { format: 'full', label: 'Адрес', address: 'abc def', network: 'TRC20', showQR: false });
   const neutral = (q('.emcd-address__message-text') || { textContent: '' }).textContent; await m.unmount();
@@ -654,6 +892,335 @@ both('ит. 2 · E-496 Address Full 106 знаков', async (side, mount) => {
   const v = q('.emcd-address--full .emcd-address__value');
   check(`${side} Address Full, адрес 106 знаков: текст — адрес целиком, без «…» и без усечения серединой`, LONG.length === 106 && !!v && v.textContent === LONG && !/…|•••/.test(v.textContent), v ? `${v.textContent.length} знаков` : 'нет узла');
   await m.unmount();
+});
+
+both('E-671 форматирование подписей при пропусках', async (side, mount) => {
+  const values = [];
+  const config = {
+    type: 'line', label: 'Начисления',
+    series: [
+      { name: 'A', data: [null, 0], format: value => { values.push(['series', value]); return value.toFixed(2); } },
+      { name: 'B', data: ['', -1] },
+    ],
+    valueFormat: (value, index) => { values.push(['plot', value, index]); return value.toFixed(2); },
+  };
+  let m = await mount('ChartPlot', { ...config, index: 0 });
+  check(`${side} E-671: пропуск в обеих сериях не передаётся форматтерам`,
+    values.length === 0 && txt('.emcd-chart-tooltip__value').join('|') === '—|—');
+  await m.unmount();
+
+  m = await mount('ChartPlot', { ...config, index: 1 });
+  check(`${side} E-671: форматтеры получают числовой ноль и отрицательное значение`,
+    values.some(([kind, value]) => kind === 'series' && value === 0) &&
+    values.some(([kind, value, index]) => kind === 'plot' && value === -1 && index === 1) &&
+    values.every(([, value]) => typeof value === 'number') && txt('.emcd-chart-tooltip__value').join('|') === '0.00|-1.00');
+  await m.unmount();
+});
+
+// E-670: диапазоны из минимальных единиц BTC по-прежнему дают конечную геометрию и различимые деления.
+both('деления шкалы на восьмом дробном знаке', async (side, mount) => {
+  const left = '.emcd-chart-plot__axis--left .emcd-chart-plot__tick';
+  const right = '.emcd-chart-plot__axis--right .emcd-chart-plot__tick';
+  const zeroTop = selector => qa(selector).find(node => node.textContent.trim() === '0')?.style.top;
+  const bars = () => svgY('.emcd-chart-plot__bar');
+  let m = await mount('ChartPlot', { type: 'bars', series: [{ data: [0, 1e-8, 4e-8] }], label: 'BTC' });
+  check(`${side} ChartPlot: каждая минимальная единица BTC получает своё деление`,
+    txt(left).join('|') === '0|0.00000001|0.00000002|0.00000003|0.00000004' &&
+    bars().every(bar => Number.isFinite(num(bar, 'y')) && num(bar, 'height') > 0) && num(bars()[2], 'height') > num(bars()[1], 'height'), txt(left).join('|'));
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'line-bars', series: [{ data: [-2e-8, 1e-8, 2e-8] }, { data: [2e-7, 0, 4e-7] }], label: 'BTC' });
+  const zero = zeroTop(left);
+  check(`${side} ChartPlot: ноль совпадает на двух осях разной точности`, Boolean(zero) && zero === zeroTop(right) &&
+    txt(left).includes('−0.00000002') && txt(right).includes('0.0000004') &&
+    svgY('.emcd-chart-plot__line').every(path => !/NaN|Infinity/.test(path.getAttribute('d'))), `L=${txt(left)} R=${txt(right)}`);
+  await m.unmount();
+
+  m = await mount('ChartPlot', { type: 'bars', yLeft: { ticks: [0, 1e-8, 2e-8] }, series: [{ data: [1e-8, 2e-8] }], label: 'BTC' });
+  check(`${side} ChartPlot: явно заданные деления в сатоши сохраняют десятичную подпись`,
+    txt(left).join('|') === '0|0.00000001|0.00000002', txt(left).join('|'));
+  await m.unmount();
+});
+
+// ── ит. 2 после Figma-шага (08.12): новые варианты наборов — Stat strip Stale (место отметки по Layout, E-544), Chart gauge Segments Overload,
+//    Fleet summary No data / Stale у Capacity Stack и Hashrate, Key-value row Total / Muted × No data / Stale, Chart tooltip No data у Rows 2–4,
+//    Chart plot Error / Empty / Negative / Gaps у составных типов, Sparkline Negative / Gaps (E-543)
+both('ит. 2 · варианты Figma', async (side, mount) => {
+  const stats = [{ label: 'Время начислений', value: '10:00', caption: 'ежедневно' }, { label: 'Добыто', value: '1', caption: '≈ $1' }, { label: 'К выплате', value: '2' }];
+  const inside = (a, sel) => !!a && !!a.closest(sel);
+  let m = await mount('StatStrip', { state: 'stale', updated: '5 мин назад', stats });
+  let age = qa('.emcd-data-age');
+  check(`${side} StatStrip Row Stale: одна отметка — колонкой за показателями (stats-row), не строкой под ними; значения целы`, age.length === 1 && inside(age[0], '.emcd-stat-strip__stats-row') && !inside(age[0], '.emcd-stat-strip__stats') && !q('.emcd-stat-strip__updated')
+    && q('.emcd-stat-strip__stats-row').firstElementChild === q('.emcd-stat-strip__stats') && q('.emcd-stat-strip').lastElementChild === q('.emcd-stat-strip__stats-row') && txt('.emcd-stat-strip__value').join('|') === '10:00|1|2' && txt('.emcd-data-age__text')[0] === '5 мин назад', `отметок ${age.length}, updated ${!!q('.emcd-stat-strip__updated')}`);
+  await m.unmount();
+  m = await mount('StatStrip', { layout: 'stack', state: 'stale', updated: '5 мин назад', stats });
+  age = qa('.emcd-data-age'); const st0 = qa('.emcd-stat-strip__stat')[0];
+  check(`${side} StatStrip Stack Stale: одна отметка — в строке первой подписи (label-line), у остальных показателей её нет`, age.length === 1 && inside(age[0], '.emcd-stat-strip__label-line') && !!st0 && st0.contains(age[0]) && st0.firstElementChild === q('.emcd-stat-strip__label-line')
+    && qa('.emcd-stat-strip__label-line').length === 1 && !!q('.emcd-stat-strip__label-line .emcd-stat-strip__label') && !q('.emcd-stat-strip__updated'), `отметок ${age.length}`);
+  await m.unmount();
+  m = await mount('StatStrip', { layout: 'hero', state: 'stale', updated: '5 мин назад', stats });
+  age = qa('.emcd-data-age');
+  check(`${side} StatStrip Hero Stale: одна отметка — в строке подписи главного значения (hero-line), подпись и значение на месте`, age.length === 1 && inside(age[0], '.emcd-stat-strip__hero-line') && !!q('.emcd-stat-strip__hero-line .emcd-stat-strip__hero-label') && txt('.emcd-stat-strip__hero-value')[0] === '10:00'
+    && !q('.emcd-stat-strip__stats .emcd-data-age') && !q('.emcd-stat-strip__updated'), `отметок ${age.length}`);
+  await m.unmount();
+  for (const lay of ['row', 'stack', 'hero']) {
+    m = await mount('StatStrip', { layout: lay, state: 'stale', stats });
+    check(`${side} StatStrip ${lay} Stale без updated: отметки и её обёрток нет, значения остаются`, qa('.emcd-data-age').length === 0 && !q('.emcd-stat-strip__stats-row, .emcd-stat-strip__label-line, .emcd-stat-strip__hero-line') && !!q('.emcd-stat-strip--stale'));
+    await m.unmount();
+    m = await mount('StatStrip', { layout: lay, showHeader: true, title: 'Доход', updated: '5 мин назад', stats });
+    check(`${side} StatStrip ${lay} Default: updated без state="stale" отметку не показывает, разметка прежняя`, qa('.emcd-data-age').length === 0 && !q('.emcd-stat-strip__stats-row, .emcd-stat-strip__label-line, .emcd-stat-strip__hero-line'));
+    await m.unmount();
+  }
+
+  // Chart gauge Type=Segments, State=Overload
+  const seg = [{ tone: 'danger', label: 'Сбой', count: 1000 }, { tone: 'warning', label: 'Риск', count: 3000 }, { tone: 'success', label: 'Норма', count: 16500 }, { tone: 'neutral', label: 'Выкл', count: 61 }];
+  const gBadge = () => txt('.emcd-gauge__center .emcd-badge')[0];
+  m = await mount('ChartGauge', { state: 'overload', percent: 112, value: '20 561', caption: 'Всего устройств', segments: seg });
+  check(`${side} ChartGauge Segments Overload: Badge «Перегрузка 112 %» под подписью, сегменты и легенда — как в Default`, !!q('.emcd-gauge--overload:not(.emcd-gauge--value)') && /^Перегрузка 112\s%$/.test(gBadge() || '') && qa('.emcd-gauge__segment').length === 4 && qa('.emcd-gauge__legend li').length === 4
+    && txt('.emcd-gauge__total')[0] === '20 561' && q('.emcd-gauge__center').lastElementChild.classList.contains('emcd-badge'), `badge «${gBadge()}», сегментов ${qa('.emcd-gauge__segment').length}`);
+  await m.unmount();
+  m = await mount('ChartGauge', { percent: 100.4, value: '20 561', caption: 'Всего устройств', segments: seg });
+  check(`${side} ChartGauge Segments, percent 100.4 без state: перегрузка сама, «101 %» (не «100 %»)`, !!q('.emcd-gauge--overload') && /Перегрузка 101\s%/.test(gBadge() || ''), `badge «${gBadge()}»`);
+  await m.unmount();
+  m = await mount('ChartGauge', { state: 'overload', value: '20 561', caption: 'Всего устройств', segments: seg });
+  check(`${side} ChartGauge Segments Overload без percent: слово «Перегрузка» без выдуманного числа`, gBadge() === 'Перегрузка', `badge «${gBadge()}»`);
+  await m.unmount();
+  m = await mount('ChartGauge', { state: 'overload', badge: 'Сверх лимита', value: '20 561', caption: 'Всего устройств', segments: seg });
+  check(`${side} ChartGauge Segments Overload: свой текст badge`, gBadge() === 'Сверх лимита', `badge «${gBadge()}»`);
+  await m.unmount();
+  m = await mount('ChartGauge', { percent: 80, value: '20 561', caption: 'Всего устройств', segments: seg });
+  const def = !q('.emcd-gauge--overload') && !q('.emcd-gauge__center .emcd-badge');
+  await m.unmount();
+  m = await mount('ChartGauge', { state: 'empty', percent: 112, value: '20 561', caption: 'Всего устройств', segments: seg });
+  check(`${side} ChartGauge Segments: 80 % и Empty — без перегрузки и без Badge`, def && !q('.emcd-gauge--overload') && !q('.emcd-gauge__center .emcd-badge'));
+  await m.unmount();
+
+  // Fleet summary: No data и Stale у всех Type и Layout
+  const metrics = [{ label: 'Общая', value: '115', unit: 'kW' }, { label: 'Используемая', value: '69', unit: 'kW' }, { label: 'Остаток', value: '46', unit: 'kW' }];
+  const seg3 = [{ tone: 'success', label: 'Активные', count: 12271 }, { tone: 'warning', label: 'Нестабильные', count: 571 }, { tone: 'danger', label: 'Отключенные', count: 65 }];
+  for (const layout of ['row', 'stack']) {
+    m = await mount('FleetSummary', { type: 'capacity', layout, state: 'no-data', metrics, capacity: { used: 69, total: 115, unit: 'kW' } });
+    const ghost = q('.emcd-fleet__foot .emcd-fleet__legend--ghost');
+    check(`${side} FleetSummary Capacity ${layout} No data: числа «—» без единицы, пустая дорожка, «Нет данных» на месте легенды (легенда — скрытая подложка)`, txt('.emcd-fleet__value').join('|') === '—|—|—' && !q('.emcd-fleet__unit') && !q('.emcd-fleet__used')
+      && txt('.emcd-fleet__foot .emcd-fleet__no-data')[0] === 'Нет данных' && !!ghost && ghost.getAttribute('aria-hidden') === 'true' && !q('.emcd-fleet__legend:not(.emcd-fleet__legend--ghost)') && !!q(layout === 'stack' ? '.emcd-fleet--stack.emcd-fleet--no-data' : '.emcd-fleet--no-data'), txt('.emcd-fleet__value').join('|'));
+    check(`${side} FleetSummary Capacity ${layout}: скрытая легенда использует зазор соответствующей раскладки`,
+      (ghost?.getAttribute('style') || '').includes('--space-4') === (layout === 'stack'));
+    await m.unmount();
+    m = await mount('FleetSummary', { type: 'capacity', layout, state: 'stale', updated: '5 мин назад', metrics, capacity: { used: 69, total: 115, unit: 'kW' } });
+    check(`${side} FleetSummary Capacity ${layout} Stale: одна отметка — в строке подписи полосы, числа и легенда на месте`, qa('.emcd-data-age').length === 1 && !!q('.emcd-fleet__caption--row .emcd-data-age') && txt('.emcd-fleet__value')[0].startsWith('115') && qa('.emcd-fleet__legend .emcd-fleet__item').length === 2 && !!q('.emcd-fleet--stale'), `отметок ${qa('.emcd-data-age').length}`);
+    check(`${side} FleetSummary Capacity ${layout}: видимая легенда использует тот же зазор`,
+      (q('.emcd-fleet__legend')?.getAttribute('style') || '').includes('--space-4') === (layout === 'stack'));
+    await m.unmount();
+    m = await mount('FleetSummary', { type: 'hashrate', layout, title: 'Хешрейт', state: 'no-data', metrics, caption: 'Воркеры', segments: seg3 });
+    const sg = q('.emcd-status-bar__foot .emcd-status-bar__legend--ghost');
+    check(`${side} FleetSummary Hashrate ${layout} No data: числа «—», Status bar — пустая дорожка и «Нет данных» на месте легенды`, txt('.emcd-fleet__value').join('|') === '—|—|—' && !!q('.emcd-status-bar--no-data') && qa('.emcd-status-bar__segment').length === 0
+      && txt('.emcd-status-bar__foot .emcd-status-bar__no-data')[0] === 'Нет данных' && !!sg && sg.getAttribute('aria-hidden') === 'true' && qa('.emcd-status-bar__legend--ghost li').length === 3 && txt('.emcd-fleet__title')[0] === 'Хешрейт', txt('.emcd-fleet__value').join('|'));
+    await m.unmount();
+    m = await mount('FleetSummary', { type: 'hashrate', layout, title: 'Хешрейт', state: 'stale', updated: '5 мин назад', metrics, caption: 'Воркеры', segments: seg3 });
+    check(`${side} FleetSummary Hashrate ${layout} Stale: одна отметка — в строке подписи Status bar, легенда из трёх статусов`, qa('.emcd-data-age').length === 1 && !!q('.emcd-status-bar--stale .emcd-status-bar__caption .emcd-data-age') && qa('.emcd-status-bar__legend li').length === 3 && !!q('.emcd-fleet--stale'), `отметок ${qa('.emcd-data-age').length}`);
+    await m.unmount();
+  }
+  m = await mount('FleetSummary', { type: 'capacity', layout: 'stack', metrics, capacity: { used: 129, total: 115, unit: 'kW' } });
+  const ex = qa('.emcd-fleet__legend .emcd-fleet__item-label')[1];
+  check(`${side} FleetSummary Capacity Overload: в легенде «Превышение» без числа (число — в title и имени дорожки), как в Figma`, !!ex && ex.textContent.trim() === 'Превышение' && /\+14/.test(ex.getAttribute('title') || '') && /\+14/.test(q('.emcd-fleet__track').getAttribute('aria-label')), ex && ex.textContent);
+  await m.unmount();
+
+  // Key-value row: Emphasis × Leader × State — матрица полная (24)
+  const dl = (n) => h('dl', null, n); const dlV = (n) => vh('dl', null, [n]);
+  const mk = (C, p) => (side === 'React' ? rMount(dl(h(R[C], p))) : mountV(C, p, undefined, dlV));
+  for (const emphasis of ['total', 'muted']) for (const leader of [false, true]) {
+    m = await mk('KeyValueRow', { emphasis, leader, state: 'no-data', label: 'Комиссия сети', value: '0.0005 BTC' });
+    const cls = `.emcd-kv--${emphasis}${leader ? '.emcd-kv--leader' : ':not(.emcd-kv--leader)'}`;
+    check(`${side} KeyValueRow ${emphasis}${leader ? ' + leader' : ''} No data: «—», значения нет, читалке «Нет данных»`, !!q(cls + '.emcd-kv--no-data') && /^—/.test(txt('.emcd-kv__value')[0]) && /Нет данных/.test(txt('.emcd-kv__value')[0]) && !/0\.0005/.test(q('.emcd-kv').textContent));
+    await m.unmount();
+    m = await mk('KeyValueRow', { emphasis, leader, state: 'stale', label: 'Комиссия сети', value: '0.0005 BTC' });
+    check(`${side} KeyValueRow ${emphasis}${leader ? ' + leader' : ''} Stale: часы с именем перед значением`, !!q(cls + '.emcd-kv--stale') && !!q('.emcd-kv__value > .emcd-kv__stale[role="img"][aria-label]') && /0\.0005 BTC/.test(txt('.emcd-kv__value')[0]));
+    await m.unmount();
+  }
+
+  // Chart tooltip Data=No data у Rows 1–4
+  for (const n of [1, 2, 3, 4]) {
+    m = await mount('ChartTooltip', { rows: Array.from({ length: n }, (_, i) => ({ label: 'S' + i, value: '5', unit: 'TH/s', fiat: '≈ $1', noData: true })), date: '25.08' });
+    check(`${side} ChartTooltip Rows=${n}, No data: в каждой строке «—» и «Нет данных», маркер остаётся, фиата нет`, txt('.emcd-chart-tooltip__value').join('') === '—'.repeat(n) && txt('.emcd-chart-tooltip__nodata').length === n && qa('.emcd-chart-tooltip__fiat').length === 0
+      && qa('.emcd-chart-tooltip__label .emcd-legend-swatch, .emcd-chart-tooltip__label [class*="swatch"], .emcd-chart-tooltip__label [class*="marker"]').length >= n && txt('.emcd-chart-tooltip__date')[0] === '25.08', txt('.emcd-chart-tooltip__value').join(''));
+    await m.unmount();
+  }
+
+  // Chart plot: Error и Empty — у всех типов; Negative и Gaps — у составных
+  const TYPES = ['bars', 'line', 'area', 'line-bars', 'multi-line', 'dual-area', 'stacked-bars'];
+  const two = (a, b) => [{ name: 'A', data: a }, { name: 'B', data: b }];
+  const marksN = () => svgY('.emcd-chart-plot__series').length;
+  const xsOf = (d) => [...d.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map((mm) => Number(mm[1]));
+  for (const type of TYPES) {
+    let retried = 0;
+    m = await mount('ChartPlot', { type, state: 'error', series: two([1, 2, 3], [3, 2, 1]), labels: ['a', 'b', 'c'], label: 'x', onRetry: () => { retried++; } });
+    const btn = q('.emcd-chart-plot__error button');
+    if (btn) { if (side === 'React') await rClick(btn); else { click(btn); await tick(); } }
+    check(`${side} ChartPlot ${type} Error: сетка остаётся, серий нет, текст и «Повторить» работает`, !!q('.emcd-chart-plot--error') && marksN() === 0 && svgY('.emcd-chart-plot__grid').length > 0 && /Не удалось загрузить/.test(txt('.emcd-chart-plot__error-text')[0] || '') && retried === 1, `серий ${marksN()}, повтор ×${retried}`);
+    await m.unmount();
+    m = await mount('ChartPlot', { type, state: 'empty', series: two([1, 2, 3], [3, 2, 1]), label: 'x' });
+    const e1 = !!q('.emcd-chart-plot--empty') && marksN() === 0 && /Нет данных/.test(txt('.emcd-chart-plot__empty')[0] || '');
+    await m.unmount();
+    m = await mount('ChartPlot', { type, series: two([null, null], [null, undefined]), label: 'x' });
+    check(`${side} ChartPlot ${type} Empty: state="empty" и ряды без единой точки — текст, серий и подписей оси нет`, e1 && !!q('.emcd-chart-plot--empty') && marksN() === 0 && qa('.emcd-chart-plot__tick').length === 0);
+    await m.unmount();
+  }
+  for (const type of ['line-bars', 'multi-line', 'dual-area']) {
+    m = await mount('ChartPlot', { type, series: two([4, -6, 2, -1], [-3, 5, -2, 4]), labels: ['a', 'b', 'c', 'd'], label: 'x' });
+    const zero = q('.emcd-chart-plot__zero'); const zy = zero ? num(zero, 'y1') : NaN;
+    const lt = txt('.emcd-chart-plot__axis--left .emcd-chart-plot__tick'); const rt = txt('.emcd-chart-plot__axis--right .emcd-chart-plot__tick');
+    const below = svgY('.emcd-chart-plot__line, .emcd-chart-plot__area').some((p) => pathYs(p.getAttribute('d')).some((y) => y > zy + 1)) || svgY('.emcd-chart-plot__bar').some((b) => num(b, 'y') >= zy - 0.6 && num(b, 'height') > 2);
+    const dual = type !== 'multi-line';
+    const zeroPct = (sel) => { const t = qa(sel).find((n) => n.textContent.trim() === '0'); return t ? t.style.top : null; };
+    check(`${side} ChartPlot ${type} Negative: линия нуля, значения ниже нуля — вниз от неё, оси со знаком «−»${dual ? ', ноль обеих осей на одной высоте' : ''}`, !!zero && below && lt.some((t) => t.startsWith('−')) && lt.includes('0') && ![...lt, ...rt].some((t) => t.startsWith('-'))
+      && (!dual || (rt.includes('0') && zeroPct('.emcd-chart-plot__axis--left .emcd-chart-plot__tick') === zeroPct('.emcd-chart-plot__axis--right .emcd-chart-plot__tick'))), `zero=${zy} L=${lt.join(' ')} R=${rt.join(' ')}`);
+    await m.unmount();
+  }
+  for (const type of ['line-bars', 'multi-line', 'dual-area', 'stacked-bars']) {
+    m = await mount('ChartPlot', { type, series: two([4, 6, null, null, 5, 3], [3, 5, null, null, 2, 4]), labels: ['a', 'b', 'c', 'd', 'e', 'f'], label: 'x', index: 2, defaultIndex: 2 });
+    const gaps = svgY('.emcd-chart-plot__gap'); const slot = 1000 / 6;
+    const inGap = (x) => x > 2 * slot - 0.5 && x < 4 * slot + 0.5;
+    const barsIn = svgY('.emcd-chart-plot__bar').filter((b) => inGap(num(b, 'x') + num(b, 'width') / 2)).length;
+    const through = svgY('.emcd-chart-plot__line, .emcd-chart-plot__area').some((p) => { const xs = xsOf(p.getAttribute('d')); return xs.some((x) => inGap(x)) || (Math.min(...xs) < 2 * slot && Math.max(...xs) > 4 * slot); });
+    check(`${side} ChartPlot ${type} Gaps: полоса на оба слота, линии и столбцы не пересекают пропуск`, gaps.length === 2 && barsIn === 0 && !through && marksN() > 0, `полос ${gaps.length}, столбцов в пропуске ${barsIn}, через пропуск ${through}`);
+    if (type !== 'stacked-bars') {
+      const lines = svgY('.emcd-chart-plot__line').map(path => xsOf(path.getAttribute('d')));
+      const left = lines.filter(xs => xs.at(-1) < 2 * slot);
+      const right = lines.filter(xs => xs[0] > 4 * slot);
+      check(`${side} ChartPlot ${type} Gaps: концы линий совпадают с точками данных за полслота до полосы`,
+        left.length > 0 && right.length > 0 && left.every(xs => xs.at(-1) === 250) && right.every(xs => xs[0] === 750));
+    }
+    check(`${side} ChartPlot ${type} Gaps: тултип над пропуском — «—» и «Нет данных» у обеих серий`, txt('.emcd-chart-tooltip__value').join('') === '——' && txt('.emcd-chart-tooltip__nodata').length === 2, txt('.emcd-chart-tooltip__value').join('|'));
+    await m.unmount();
+  }
+  // Sparkline: Negative — шесть типов (без Stacked bars), Gaps — все семь
+  const wrapSp = (C, p) => mount(C, p);
+  for (const type of TYPES.filter((t) => t !== 'stacked-bars')) {
+    m = await wrapSp('Sparkline', { type, series: two([4, -6, 2, -1], [-3, 5, -2, 4]), label: 'PnL' });
+    check(`${side} Sparkline ${type} Negative: линия нуля есть, осей и подсказки нет`, !!q('.emcd-sparkline .emcd-chart-plot__zero') && marksN() > 0 && qa('.emcd-sparkline .emcd-chart-plot__x').length === 0 && !q('.emcd-sparkline .emcd-chart-plot--interactive'));
+    await m.unmount();
+  }
+  for (const type of TYPES) {
+    m = await wrapSp('Sparkline', { type, series: two([4, 6, null, 5, 3], [3, 5, null, 2, 4]), label: 'Хешрейт' });
+    check(`${side} Sparkline ${type} Gaps: полоса пропуска одна, данные по обе стороны`, qa('.emcd-sparkline .emcd-chart-plot__gap').length === 1 && marksN() > 0 && !q('.emcd-sparkline .emcd-chart-plot--empty'), `полос ${qa('.emcd-sparkline .emcd-chart-plot__gap').length}`);
+    if (type !== 'bars' && type !== 'stacked-bars') {
+      const fillsAndLines = svgY('.emcd-chart-plot__area, .emcd-chart-plot__line').map(path => xsOf(path.getAttribute('d')));
+      const before = fillsAndLines.filter(xs => Math.max(...xs) <= 400);
+      const after = fillsAndLines.filter(xs => Math.min(...xs) >= 600);
+      check(`${side} Sparkline ${type} Gaps: линии и области заканчиваются на соседних измерениях`,
+        before.length > 0 && after.length > 0 && before.length + after.length === fillsAndLines.length &&
+        before.every(xs => Math.max(...xs) === 300) && after.every(xs => Math.min(...xs) === 700));
+    }
+    await m.unmount();
+  }
+});
+
+both('E-575 Sparkline: отсутствие данных не равно нулю', async (side, mount) => {
+  const missing = [null, undefined, '', NaN, Infinity, -Infinity, false, true];
+  for (const type of ['line', 'area', 'bars', 'line-bars', 'multi-line', 'dual-area', 'stacked-bars']) {
+    const m = await mount('Sparkline', { type, series: [{ data: missing }, { data: [] }], height: 32, label: 'Доход: нет данных' });
+    const root = q('.emcd-sparkline'); const marker = q('.emcd-sparkline__empty');
+    check(`${side} E-575 ${type}: полностью пропущенный ряд — компактный marker без текста ChartPlot и без нулевых данных`,
+      !!marker && marker.style.height === '32px' && marker.getAttribute('aria-hidden') === 'true'
+      && !q('.emcd-sparkline .emcd-chart-plot') && root.textContent.trim() === ''
+      && root.getAttribute('role') === 'img' && root.getAttribute('aria-label') === 'Доход: нет данных'
+      && !root.hasAttribute('aria-hidden') && !q('.emcd-sparkline [tabindex]'));
+    await m.unmount();
+  }
+  for (const props of [{}, { data: [] }, { series: [], data: [42] }]) {
+    const m = await mount('Sparkline', { ...props, width: 'fill' });
+    check(`${side} E-575 пустой вход ${JSON.stringify(props)}: Fill, высота 24, без label скрыт от читалки`,
+      q('.emcd-sparkline__empty')?.style.height === '24px' && q('.emcd-sparkline')?.classList.contains('emcd-sparkline--fill')
+      && q('.emcd-sparkline')?.getAttribute('aria-hidden') === 'true' && !q('.emcd-sparkline')?.hasAttribute('role'));
+    await m.unmount();
+  }
+  for (const props of [{ data: [0, 0] }, { data: ['0', '2.5'] }, { data: [null, 0, null] }, { series: [{ data: missing }, { data: [-2, 0, 3] }] }]) {
+    const m = await mount('Sparkline', { type: 'bars', ...props });
+    check(`${side} E-575 конечные значения ${JSON.stringify(props)}: ноль и числовая строка остаются данными`,
+      !q('.emcd-sparkline__empty') && !!q('.emcd-sparkline .emcd-chart-plot__bar') && !q('.emcd-sparkline .emcd-chart-plot--empty'));
+    await m.unmount();
+  }
+});
+
+both('R-A11Y-05 Suggest', async (side, mount) => {
+  const trigger = document.createElement('button');
+  document.body.appendChild(trigger);
+  trigger.focus();
+  try {
+    for (const [tone, role, announce] of [
+      ['warning', 'alert'], ['danger', 'alert'], ['neutral', 'status'],
+      ['accent', 'status'], ['success', 'status'], ['warning', null, false],
+    ]) {
+      const m = await mount('Suggest', { tone, announce, title: 'Состояние задания', description: 'Повторите позднее' });
+      try {
+        const text = q('.emcd-suggest__text');
+        check(`${side} Suggest ${tone} announce=${announce ?? true}: роль текста ${role}`,
+          !!text && text.getAttribute('role') === role && text.textContent.includes('Повторите позднее') &&
+          !!q('.emcd-suggest button') && !text.querySelector('button') && document.activeElement === trigger);
+      } finally {
+        await m.unmount();
+      }
+    }
+  } finally {
+    trigger.remove();
+  }
+});
+
+both('R-A11Y-05 Toast и Address', async (side, mount) => {
+  const trigger = document.createElement('button');
+  document.body.appendChild(trigger);
+  trigger.focus();
+  try {
+    for (const layout of ['card', 'informer', 'snack']) for (const [tone, urgent] of [
+      ['warning', true], ['danger', true], ['info', false], ['success', false], ['neutral', false],
+    ]) {
+      const m = await mount('Toast', { layout, tone, title: 'Обновление данных', duration: 0 });
+      try {
+        const toast = q('.emcd-toast');
+        check(`${side} R-A11Y-05 Toast ${layout} ${tone}: приоритет объявления и сохранение фокуса`,
+          toast?.getAttribute('role') === (urgent ? 'alert' : 'status') &&
+          toast.getAttribute('aria-live') === (urgent ? 'assertive' : 'polite') && document.activeElement === trigger);
+      } finally {
+        await m.unmount();
+      }
+    }
+    for (const state of ['warning', 'error', 'copied']) {
+      const message = 'Проверьте выбранную сеть';
+      const m = await mount('Address', { state, address: '0x123', message });
+      try {
+        const copied = state === 'copied';
+        const region = q(copied ? '.emcd-address__status' : '.emcd-address__message');
+        check(`${side} R-A11Y-05 Address ${state}: роль сообщения и сохранение фокуса`,
+          region?.getAttribute('role') === (copied ? 'status' : 'alert') &&
+          region.textContent.trim() === (copied ? 'Адрес скопирован' : message) && document.activeElement === trigger);
+      } finally {
+        await m.unmount();
+      }
+    }
+  } finally {
+    trigger.remove();
+  }
+});
+
+// ── Q6 (08.12): E-631 ошибка поля объявляется (role=alert), подсказка — нет; E-630 / E-632 / E-633 — правила CSS (вёрстка — tests/q6/run.mjs в Chromium)
+both('E-631 поле: ошибка объявляется', async (side, mount) => {
+  for (const C of ['Input', 'Textarea', 'Select']) {
+    let m = await mount(C, { label: 'Адрес', error: 'Укажите адрес', options: [] });
+    const e = q('.emcd-field__hint'); const c = q('input, textarea, [aria-describedby]');
+    check(`${side} ${C}: текст ошибки — role=alert и связан с полем (aria-describedby)`, !!e && e.getAttribute('role') === 'alert' && e.textContent === 'Укажите адрес' && !!c && (c.getAttribute('aria-describedby') || '').split(' ').includes(e.id), e ? `role=${e.getAttribute('role')}` : 'нет текста');
+    await m.unmount();
+    m = await mount(C, { label: 'Адрес', hint: 'Сеть BTC', options: [] });
+    check(`${side} ${C}: подсказка без ошибки — без role (не объявляется как ошибка)`, !!q('.emcd-field__hint') && !q('.emcd-field__hint').hasAttribute('role'));
+    await m.unmount();
+  }
+});
+await block('CSS · Q6 E-630 / E-632 / E-633', async () => {
+  const css = fs.readFileSync(path.join(ROOT, 'packages/styles/components.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = (sel) => { const i = css.indexOf(sel + ' {'); return i < 0 ? '' : css.slice(i, css.indexOf('}', i) + 1); };
+  check('CSS Modal (E-630): под emcd-fit затемнение закреплено за окном просмотра на слое layer/modal и прокручивается', /position:\s*fixed/.test(rule(':where(.emcd-fit) .emcd-modal-scrim')) && /inset:\s*0/.test(rule(':where(.emcd-fit) .emcd-modal-scrim')) && /z-index:\s*var\(--layer-modal/.test(rule(':where(.emcd-fit) .emcd-modal-scrim')) && /overflow-y:\s*auto/.test(rule(':where(.emcd-fit) .emcd-modal-scrim')) && /grid-template-columns:\s*minmax\(0,\s*1fr\)/.test(rule(':where(.emcd-fit) .emcd-modal-scrim')), rule(':where(.emcd-fit) .emcd-modal-scrim') || 'правила нет');
+  const phys = [...css.matchAll(/([^{}]+)\{[^}]*\b(margin-left|margin-right):\s*(?!0\b)[^;}]+/g)].map((m) => `${m[1].trim().slice(0, 50)} — ${m[2]}`);
+  check('CSS RTL (E-632): нет физических margin-left / margin-right — только margin-inline-*', phys.length === 0, phys.slice(0, 5).join('; '));
+  check('CSS Top bar (E-633): «Назад» в RTL отражён', /\[dir="rtl"\] \.emcd-top-bar__back svg\s*\{[^}]*scaleX\(-1\)/.test(css));
 });
 
 for (const [side, name, fn] of sides) {

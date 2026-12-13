@@ -58,7 +58,7 @@
 
 ## 9. Accessibility
 - Регион `section` с `aria-label` «Промо» и `aria-roledescription` «карусель».
-- Слайд — группа «1 из 3» (`aria-roledescription` «слайд»); свайп дублируется фокусом: Tab по слайдам.
+- Слайд — группа «1 из 3» (`aria-roledescription` «слайд»). Нажатие на точку Page indicator переключает слайд. Tab ведёт к кнопкам точек и действиям внутри карточек.
 - Картинки в Promo card — пустой `alt`.
 
 ## 10. Tokens

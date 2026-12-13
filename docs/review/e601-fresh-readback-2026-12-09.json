@@ -1,0 +1,38 @@
+[
+  {
+    "id": "3491:1386",
+    "width": 144,
+    "height": 28,
+    "sizing": "HUG",
+    "mainId": "3489:1597",
+    "texts": [
+      {
+        "id": "I3491:1386;3489:1598;3489:1496",
+        "name": "label",
+        "characters": "Получать уведомления о состоянии оборудования и платежах автоматически",
+        "width": 84,
+        "height": 24,
+        "visible": true,
+        "textTruncation": "ENDING"
+      }
+    ]
+  },
+  {
+    "id": "3491:1406",
+    "width": 280,
+    "height": 28,
+    "sizing": "FIXED",
+    "mainId": "3489:1597",
+    "texts": [
+      {
+        "id": "I3491:1406;3489:1598;3489:1496",
+        "name": "label",
+        "characters": "Получать уведомления о состоянии оборудования и платежах автоматически",
+        "width": 220,
+        "height": 24,
+        "visible": true,
+        "textTruncation": "ENDING"
+      }
+    ]
+  }
+]

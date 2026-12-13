@@ -1,0 +1,161 @@
+{
+  "form": [
+    {
+      "id": "I3406:22607;81:451;3406:23389",
+      "name": "Toggle",
+      "width": 480,
+      "height": 44,
+      "x": 0,
+      "layoutSizingHorizontal": "FILL"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304",
+      "name": "_Selection control",
+      "width": 480,
+      "height": 44,
+      "x": 0,
+      "layoutSizingHorizontal": "FILL"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:604",
+      "name": "text",
+      "width": 432,
+      "height": 44,
+      "x": 0,
+      "layoutSizingHorizontal": "FILL"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;2377:214",
+      "name": "label row",
+      "width": 420,
+      "height": 24,
+      "x": 0,
+      "layoutSizingHorizontal": "FILL"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:605",
+      "name": "label",
+      "width": 420,
+      "height": 24,
+      "x": 0,
+      "layoutSizingHorizontal": "FILL"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:606",
+      "name": "description",
+      "width": 420,
+      "height": 16,
+      "x": 0,
+      "layoutSizingHorizontal": "FILL"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:607",
+      "name": "control",
+      "width": 48,
+      "height": 28,
+      "x": 432,
+      "layoutSizingHorizontal": "FIXED"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:617",
+      "name": "Control",
+      "width": 48,
+      "height": 28,
+      "x": 0,
+      "layoutSizingHorizontal": "FIXED"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:617;1843:577",
+      "name": "track",
+      "width": 48,
+      "height": 28,
+      "x": 0,
+      "layoutSizingHorizontal": "FIXED"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:617;1843:579",
+      "name": "knob",
+      "width": 20,
+      "height": 20,
+      "x": 24,
+      "layoutSizingHorizontal": "FIXED"
+    },
+    {
+      "id": "I3406:22607;81:451;3406:23389;1926:4304;1845:613",
+      "name": "hit area · web",
+      "width": 480,
+      "height": 44,
+      "x": 0,
+      "layoutSizingHorizontal": "FIXED"
+    }
+  ],
+  "toggle": {
+    "variants": 32,
+    "default": "323:3",
+    "nodes": [
+      {
+        "id": "323:3",
+        "w": 144,
+        "h": 28,
+        "sizing": "HUG"
+      },
+      {
+        "id": "323:59",
+        "w": 126,
+        "h": 24,
+        "sizing": "HUG"
+      },
+      {
+        "id": "342:1170",
+        "w": 144,
+        "h": 28,
+        "sizing": "HUG"
+      },
+      {
+        "id": "342:1226",
+        "w": 126,
+        "h": 24,
+        "sizing": "HUG"
+      }
+    ]
+  },
+  "fleet": {
+    "legends": [
+      {
+        "id": "3199:5984",
+        "wrap": "WRAP",
+        "gap": 4,
+        "variable": "space/4"
+      },
+      {
+        "id": "3380:1919",
+        "wrap": "WRAP",
+        "gap": 4,
+        "variable": "space/4"
+      },
+      {
+        "id": "3400:1873",
+        "wrap": "WRAP",
+        "gap": 4,
+        "variable": "space/4"
+      }
+    ],
+    "masters": [
+      {
+        "id": "3199:5963",
+        "w": 343,
+        "h": 322
+      },
+      {
+        "id": "3380:1898",
+        "w": 343,
+        "h": 322
+      },
+      {
+        "id": "3400:1827",
+        "w": 343,
+        "h": 322
+      }
+    ]
+  }
+}

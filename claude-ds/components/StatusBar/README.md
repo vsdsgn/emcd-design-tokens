@@ -16,6 +16,6 @@
 ]} />
 ```
 
-**Состояния данных (08.12, GOAL-7 Q2; E-499):** известный ноль (`count: 0`) — сегмента нет, в легенде «0»; значение не пришло (`count` не задан) — «—». `state="no-data"` — пустая дорожка и «Нет данных», без легенды; `state="stale"` — дорожка приглушена, в строке подписи часы и давность (`updated`). Классы: `emcd-status-bar--no-data`, `emcd-status-bar--stale`, `emcd-status-bar__no-data`, `emcd-status-bar__caption-text`.
+**Состояния данных (08.12, GOAL-7 Q2; E-499):** известный ноль (`count: 0`) — сегмента нет, в легенде «0»; значение не пришло (`count` не задан) — «—». `state="no-data"` — пустая дорожка и «Нет данных» (Label/SM) на месте легенды: высота = Default, легенда остаётся невидимой подложкой (`emcd-status-bar__foot`, `emcd-status-bar__legend--ghost`; ит. 2, E-543); `state="stale"` — дорожка приглушена, в строке подписи часы и давность (`updated`). Классы: `emcd-status-bar--no-data`, `emcd-status-bar--stale`, `emcd-status-bar__no-data`, `emcd-status-bar__caption-text`.
 
 **Не только цвет (08.12, E-500):** у каждого сегмента дорожки — `title` «подпись значение».

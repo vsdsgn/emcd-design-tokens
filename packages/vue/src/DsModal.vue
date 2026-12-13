@@ -14,6 +14,7 @@ const props = defineProps({
   title: String,
   label: String, // 08.12 (E-490): доступное имя окна без заголовка (header="empty"); без title и label — предупреждение разработки
   description: String,
+  wrapText: Boolean,
   divider: Boolean,
   showClose: { type: Boolean, default: true },
   dismissible: { type: Boolean, default: true }, // false — Escape и клик по фону не закрывают (E-111)
@@ -38,7 +39,7 @@ onBeforeUnmount(stop);
 </script>
 <template>
   <div v-if="open && scrim" class="emcd emcd-modal-scrim" @click.self="overlayScrimDismiss(dialog, $event)">
-    <div ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer']" role="dialog" aria-modal="true" :aria-labelledby="labelled ? id : undefined" :aria-label="name" data-open>
+    <div ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer', wrapText && 'emcd-modal--wrap-text']" role="dialog" aria-modal="true" :aria-labelledby="labelled ? id : undefined" :aria-label="name" data-open>
       <div :class="['emcd-modal__header', header === 'illustration' && 'emcd-modal__header--illustration']">
         <div v-if="header === 'coin'" class="emcd-modal__heading">
           <slot name="coin"><span class="emcd-modal__coin" /></slot>
@@ -58,7 +59,7 @@ onBeforeUnmount(stop);
       <div v-if="footer !== 'none'" :class="['emcd-modal__footer', footer === 'horizontal' && 'emcd-modal__footer--horizontal']"><slot name="footer" /></div>
     </div>
   </div>
-  <div v-else-if="open" ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer']" role="dialog" aria-modal="true" :aria-labelledby="labelled ? id : undefined" :aria-label="name" data-open>
+  <div v-else-if="open" ref="dialog" tabindex="-1" :class="['emcd-modal', width !== 'md' && `emcd-modal--${width}`, footer === 'none' && 'emcd-modal--no-footer', wrapText && 'emcd-modal--wrap-text']" role="dialog" aria-modal="true" :aria-labelledby="labelled ? id : undefined" :aria-label="name" data-open>
     <div :class="['emcd-modal__header', header === 'illustration' && 'emcd-modal__header--illustration']">
       <div v-if="header === 'coin'" class="emcd-modal__heading">
         <slot name="coin"><span class="emcd-modal__coin" /></slot>

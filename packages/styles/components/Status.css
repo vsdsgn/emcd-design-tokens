@@ -1,0 +1,26 @@
+/* Status — 🟡 beta (Figma «🟡 Status»: Size × Tone). Точка + подпись: состояние, которое обновляется само.
+   Точка — size/dot/sm (6) у S и M (17.11); подпись Medium, text/primary: S — body/sm, M — body/md. */
+.emcd-status { --dot: var(--status-success-solid); --d: var(--size-dot-sm, 6px);
+  display: inline-flex; align-items: center; gap: var(--space-6, 6px); max-width: 100%; vertical-align: middle;
+  font: 500 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); color: var(--text-primary); white-space: nowrap; }
+.emcd-status__dot { flex: none; width: var(--d); height: var(--d); border-radius: 50%; background: var(--dot); }
+.emcd-status__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.emcd-status--m { gap: var(--space-8, 8px); font-size: var(--type-body-md-size, 14px); line-height: var(--type-body-md-line-height, 20px); }
+.emcd-status--warning { --dot: var(--status-warning-solid); }
+.emcd-status--danger { --dot: var(--status-danger-solid); }
+.emcd-status--info { --dot: var(--status-info-solid); }
+.emcd-status--neutral { --dot: var(--status-neutral-solid); }
+/* _Dot S — точка статуса перед подписью в Tab и Chip (Status dot, 18.11): success | warning | danger | neutral */
+.emcd-dot { --dot: var(--status-success-solid); display: inline-block; flex: none; width: var(--size-dot-sm, 6px); height: var(--size-dot-sm, 6px); border-radius: 50%; background: var(--dot); }
+.emcd-dot--warning { --dot: var(--status-warning-solid); }
+.emcd-dot--danger { --dot: var(--status-danger-solid); }
+.emcd-dot--info { --dot: var(--status-info-solid); }
+.emcd-dot--neutral { --dot: var(--status-neutral-solid); }
+
+/* Общие части семантики данных (08.12, GOAL-7 Q2; см. docs/LESSONS.md#l-116). emcd-sr-only — текст только для читалки («Нет данных», полный адрес).
+   emcd-data-age — давность у State=Stale: часы 16 + «5 мин назад», Label/SM text/tertiary; один раз на источник данных (карточка, виджет, шапка блока). */
+.emcd-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.emcd-data-age { display: inline-flex; align-items: center; gap: var(--space-4, 4px); flex: none; min-width: 0; color: var(--text-tertiary); white-space: nowrap;
+  font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-data-age svg { flex: none; width: 16px; height: 16px; }
+.emcd-data-age__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

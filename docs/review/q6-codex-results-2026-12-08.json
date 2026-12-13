@@ -1,0 +1,2482 @@
+{
+ "date": "2026-12-08",
+ "chromium": "153.0.8010.12",
+ "fit": true,
+ "checks": [
+  {
+   "part": "axe",
+   "name": "b2c · light",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "workers · light",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "withdraw · light",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "withdraw · light · окно открыто",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 1"
+  },
+  {
+   "part": "axe",
+   "name": "withdraw · light · ошибка поля",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 1"
+  },
+  {
+   "part": "axe",
+   "name": "withdraw · light · 2FA",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 1"
+  },
+  {
+   "part": "axe",
+   "name": "monitoring · light",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "mobile · light",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "mobile · light · окно открыто",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "b2c · dark",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "workers · dark",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "withdraw · dark",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "withdraw · dark · окно открыто",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 1"
+  },
+  {
+   "part": "axe",
+   "name": "withdraw · dark · ошибка поля",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 1"
+  },
+  {
+   "part": "axe",
+   "name": "withdraw · dark · 2FA",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 1"
+  },
+  {
+   "part": "axe",
+   "name": "monitoring · dark",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "mobile · dark",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "axe",
+   "name": "mobile · dark · окно открыто",
+   "ok": true,
+   "extra": "нарушений WCAG 0; best-practice 0; на ручную проверку 0"
+  },
+  {
+   "part": "keyboard",
+   "name": "b2c: у каждой остановки Tab виден фокус (14 остановок)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "b2c: фокус в окне просмотра и не перекрыт (WCAG 2.4.11)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "b2c: порядок Tab = порядок разметки (14 остановок)",
+   "ok": true,
+   "extra": "возвратов 0: a«Главная» → a«Майнинг» → a«Кошелёк» → a«Обмен» → a«Рефералы» → a«Помощь» → button«Экспорт» → button«24 ч» → button«7 д» → button«30 д»"
+  },
+  {
+   "part": "keyboard",
+   "name": "workers: у каждой остановки Tab виден фокус (40 остановок)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "workers: фокус в окне просмотра и не перекрыт (WCAG 2.4.11)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "workers: порядок Tab = порядок разметки (40 остановок)",
+   "ok": true,
+   "extra": "возвратов 0: a«Главная» → a«Майнинг» → a«Кошелёк» → a«Обмен» → a«Рефералы» → a«Помощь» → button«Добавить воркер» → input«Поиск по имени» → div[region]«Воркеры» → input«Выбрать все»"
+  },
+  {
+   "part": "keyboard",
+   "name": "monitoring: у каждой остановки Tab виден фокус (18 остановок)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "monitoring: фокус в окне просмотра и не перекрыт (WCAG 2.4.11)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "monitoring: порядок Tab = порядок разметки (18 остановок)",
+   "ok": true,
+   "extra": "возвратов 0: a«Главная» → a«Майнинг» → a«Кошелёк» → a«Обмен» → a«Рефералы» → a«Помощь» → div[group]«Хешрейт, зал 1» → div[group]«Температура, зал 1» → div[group]«Потребление, зал 1» → div[group]«Отклонённые шары, зал 1»"
+  },
+  {
+   "part": "keyboard",
+   "name": "b2c: период графика — группа с именем, выбор по Enter, состояние в aria-pressed",
+   "ok": true,
+   "extra": "{\"role\":\"group\",\"name\":\"Период\",\"on\":\"7 д\"} → {\"role\":\"group\",\"name\":\"Период\",\"on\":\"30 д\"}"
+  },
+  {
+   "part": "keyboard",
+   "name": "b2c: значения графика читаются с клавиатуры (фокус на графике, стрелки двигают точку)",
+   "ok": true,
+   "extra": "role=group «Хешрейт за период», тултип true"
+  },
+  {
+   "part": "keyboard",
+   "name": "workers: сортировка по Enter меняет aria-sort",
+   "ok": true,
+   "extra": ",ascending,none,none,none, → ,descending,none,none,none,"
+  },
+  {
+   "part": "keyboard",
+   "name": "workers: Space выбирает строку, фокус остаётся на чекбоксе, «Выбрать все» — частично",
+   "ok": true,
+   "extra": "{\"checked\":true,\"focus\":\"checkbox\",\"all\":true}"
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw: окно открыто с клавиатуры, фокус внутри окна",
+   "ok": true,
+   "extra": "input«Адрес получателя»"
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw: окно целиком в окне просмотра, затемнение закрывает страницу (position: fixed)",
+   "ok": true,
+   "extra": "{\"top\":245,\"bottom\":655,\"vh\":900,\"position\":\"fixed\"}"
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw · окно: у каждой остановки Tab виден фокус (7 остановок)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw · окно: фокус в окне просмотра и не перекрыт (WCAG 2.4.11)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw · окно: порядок Tab = порядок разметки (7 остановок)",
+   "ok": true,
+   "extra": "возвратов 1: button«Макс» → input«Сумма» → button«BTC» → button«Отмена» → button«Продолжить» → button«Закрыть» → input«Адрес получателя»"
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw: Tab / Shift+Tab не выходят из окна (25 нажатий)",
+   "ok": true,
+   "extra": "вне окна 0"
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw: ошибка поля связана с полем (aria-invalid + aria-describedby) и объявляется",
+   "ok": true,
+   "extra": "{\"invalid\":\"true\",\"described\":\"Укажите адрес\",\"live\":true,\"focus\":\"withdraw-next\"}"
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw: Enter в поле адреса отправляет форму первого шага",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw: шаг 2FA — фокус внутри нового окна, на поле кода",
+   "ok": true,
+   "extra": "input«Код 2FA»"
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw: Enter в поле кода отправляет шаг (форма в Body + кнопка футера с атрибутом form)",
+   "ok": true,
+   "extra": "заголовок окна «Заявка создана»"
+  },
+  {
+   "part": "keyboard",
+   "name": "withdraw: Escape закрывает окно, фокус возвращается на «Вывести», прокрутка разблокирована",
+   "ok": true,
+   "extra": "{\"dialog\":false,\"focus\":\"open-withdraw\",\"overflow\":\"\"}"
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile: у каждой остановки Tab виден фокус (19 остановок)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile: фокус в окне просмотра и не перекрыт (WCAG 2.4.11)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile: порядок Tab = порядок разметки (19 остановок)",
+   "ok": true,
+   "extra": "возвратов 0: button«Назад» → button«Фильтры» → button[radio]«Все» → a«worker-1Не в сети90.0 TH/s» → a«worker-2В сети93.1 TH/s» → a«worker-3В сети96.2 TH/s» → a«worker-4В сети99.3 TH/s» → a«worker-5Не в сети102.4 TH/s» → a«worker-6В сети105.5 TH/s» → a«worker-7В сети108.6 TH/s»"
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile: Sheet открыт с клавиатуры, фокус внутри",
+   "ok": true,
+   "extra": "input«В сети»"
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile · Sheet: у каждой остановки Tab виден фокус (5 остановок)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile · Sheet: фокус в окне просмотра и не перекрыт (WCAG 2.4.11)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile · Sheet: порядок Tab = порядок разметки (5 остановок)",
+   "ok": true,
+   "extra": "возвратов 1: input«Нестабильно» → input«Не в сети» → button«Показать» → button«Закрыть» → input«В сети»"
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile: Tab не выходит из Sheet (15 нажатий)",
+   "ok": true,
+   "extra": "вне окна 0"
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile: Escape закрывает Sheet, фокус возвращается на «Фильтры»",
+   "ok": true,
+   "extra": "{\"dialog\":false,\"focus\":\"open-sheet\"}"
+  },
+  {
+   "part": "keyboard",
+   "name": "mobile: Tab bar — навигация с именем и отмеченным текущим разделом",
+   "ok": true,
+   "extra": "{\"nav\":\"NAV:Разделы\",\"current\":\"Mining\"}"
+  },
+  {
+   "part": "reflow",
+   "name": "b2c · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "b2c · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "b2c · 320 px: подписи оси X не наезжают друг на друга",
+   "ok": true,
+   "extra": "графиков с наложением: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "workers · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 1"
+  },
+  {
+   "part": "reflow",
+   "name": "workers · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 1"
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+   "ok": true,
+   "extra": "{\"left\":24,\"right\":296,\"vw\":320,\"top\":124,\"bottom\":516,\"vh\":640,\"lastBtn\":true}"
+  },
+  {
+   "part": "reflow",
+   "name": "monitoring · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 1"
+  },
+  {
+   "part": "reflow",
+   "name": "monitoring · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "monitoring · 320 px: подписи оси X не наезжают друг на друга",
+   "ok": true,
+   "extra": "графиков с наложением: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+   "ok": true,
+   "extra": "{\"left\":0,\"right\":320,\"vw\":320,\"top\":372,\"bottom\":640,\"vh\":640,\"lastBtn\":true}"
+  },
+  {
+   "part": "reflow",
+   "name": "b2c · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "b2c · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "b2c · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+   "ok": true,
+   "extra": "графиков с наложением: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "workers · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 1"
+  },
+  {
+   "part": "reflow",
+   "name": "workers · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "withdraw · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+   "ok": true,
+   "extra": "{\"left\":40,\"right\":600,\"vw\":640,\"top\":29,\"bottom\":421,\"vh\":450,\"lastBtn\":true}"
+  },
+  {
+   "part": "reflow",
+   "name": "monitoring · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "monitoring · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "monitoring · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+   "ok": true,
+   "extra": "графиков с наложением: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+   "ok": true,
+   "extra": "обрезано «…»: 0"
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "reflow",
+   "name": "mobile · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+   "ok": true,
+   "extra": "{\"left\":0,\"right\":640,\"vw\":640,\"top\":182,\"bottom\":450,\"vh\":450,\"lastBtn\":true}"
+  },
+  {
+   "part": "motion",
+   "name": "b2c: при prefers-reduced-motion нет анимаций и переходов дольше 10 мс, кроме пульсации скелетона (обычно: 11 правил)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "motion",
+   "name": "workers: при prefers-reduced-motion нет анимаций и переходов дольше 10 мс, кроме пульсации скелетона (обычно: 9 правил)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "motion",
+   "name": "withdraw: при prefers-reduced-motion нет анимаций и переходов дольше 10 мс, кроме пульсации скелетона (обычно: 12 правил)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "motion",
+   "name": "monitoring: при prefers-reduced-motion нет анимаций и переходов дольше 10 мс, кроме пульсации скелетона (обычно: 1 правил)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "motion",
+   "name": "mobile: при prefers-reduced-motion нет анимаций и переходов дольше 10 мс, кроме пульсации скелетона (обычно: 11 правил)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "b2c: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "b2c: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "b2c: числа и суммы не переставлены (порядок цифр как в LTR)",
+   "ok": true,
+   "extra": "0: "
+  },
+  {
+   "part": "rtl",
+   "name": "workers: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "workers: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "workers: числа и суммы не переставлены (порядок цифр как в LTR)",
+   "ok": true,
+   "extra": "0: "
+  },
+  {
+   "part": "rtl",
+   "name": "withdraw: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "withdraw: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "withdraw: числа и суммы не переставлены (порядок цифр как в LTR)",
+   "ok": true,
+   "extra": "0: "
+  },
+  {
+   "part": "rtl",
+   "name": "monitoring: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "monitoring: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "monitoring: числа и суммы не переставлены (порядок цифр как в LTR)",
+   "ok": true,
+   "extra": "0: "
+  },
+  {
+   "part": "rtl",
+   "name": "mobile: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "mobile: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "part": "rtl",
+   "name": "mobile: числа и суммы не переставлены (порядок цифр как в LTR)",
+   "ok": true,
+   "extra": "0: "
+  },
+  {
+   "part": "perf",
+   "name": "длинная сессия: 300 обновлений 12 графиков — память и DOM не растут (≤ +20 %, узлы ±1 %)",
+   "ok": true,
+   "extra": "heap 4.6 → 4.9 МБ, узлы 657 → 657, слушатели 171 → 171"
+  }
+ ],
+ "axe": [
+  {
+   "label": "b2c · light",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "workers · light",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "withdraw · light",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "withdraw · light · окно открыто",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "wcag": "wcag2aa wcag143",
+     "nodes": 1,
+     "sample": [
+      {
+       "target": ".emcd-field__label",
+       "msg": "Element's background color could not be determined due to a background gradient"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "withdraw · light · ошибка поля",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "wcag": "wcag2aa wcag143",
+     "nodes": 2,
+     "sample": [
+      {
+       "target": ".emcd-field__label",
+       "msg": "Element's background color could not be determined due to a background gradient"
+      },
+      {
+       "target": "#withdraw-next > span",
+       "msg": "Element's background color could not be determined due to a pseudo element"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "withdraw · light · 2FA",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "wcag": "wcag2aa wcag143",
+     "nodes": 1,
+     "sample": [
+      {
+       "target": ".emcd-field__label",
+       "msg": "Element's background color could not be determined due to a background gradient"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "monitoring · light",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "mobile · light",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "mobile · light · окно открыто",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "b2c · dark",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "workers · dark",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "withdraw · dark",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "withdraw · dark · окно открыто",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "wcag": "wcag2aa wcag143",
+     "nodes": 1,
+     "sample": [
+      {
+       "target": ".emcd-field__label",
+       "msg": "Element's background color could not be determined due to a background gradient"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "withdraw · dark · ошибка поля",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "wcag": "wcag2aa wcag143",
+     "nodes": 2,
+     "sample": [
+      {
+       "target": ".emcd-field__label",
+       "msg": "Element's background color could not be determined due to a background gradient"
+      },
+      {
+       "target": "#withdraw-next > span",
+       "msg": "Element's background color could not be determined due to a pseudo element"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "withdraw · dark · 2FA",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "wcag": "wcag2aa wcag143",
+     "nodes": 1,
+     "sample": [
+      {
+       "target": ".emcd-field__label",
+       "msg": "Element's background color could not be determined due to a background gradient"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "monitoring · dark",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "mobile · dark",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "label": "mobile · dark · окно открыто",
+   "violations": [],
+   "incomplete": []
+  }
+ ],
+ "keyboard": {
+  "b2c": [
+   {
+    "d": "a«Главная»",
+    "x": 12,
+    "y": 88,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Майнинг»",
+    "x": 12,
+    "y": 126,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Кошелёк»",
+    "x": 12,
+    "y": 164,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Обмен»",
+    "x": 12,
+    "y": 202,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Рефералы»",
+    "x": 12,
+    "y": 240,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Помощь»",
+    "x": 12,
+    "y": 278,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Экспорт»",
+    "x": 1331,
+    "y": 45,
+    "w": 85,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«24 ч»",
+    "x": 300,
+    "y": 679,
+    "w": 49,
+    "h": 32,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«7 д»",
+    "x": 357,
+    "y": 679,
+    "w": 41,
+    "h": 32,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«30 д»",
+    "x": 406,
+    "y": 679,
+    "w": 50,
+    "h": 32,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Хешрейт за период»",
+    "x": 300,
+    "y": 763,
+    "w": 1092,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[region]«Начисления»",
+    "x": 276,
+    "y": 1031,
+    "w": 1140,
+    "h": 1000,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Дата»",
+    "x": 288,
+    "y": 1041,
+    "w": 36,
+    "h": 20,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Сумма»",
+    "x": 1071,
+    "y": 1041,
+    "w": 48,
+    "h": 20,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   }
+  ],
+  "workers": [
+   {
+    "d": "a«Главная»",
+    "x": 12,
+    "y": 88,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Майнинг»",
+    "x": 12,
+    "y": 126,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Кошелёк»",
+    "x": 12,
+    "y": 164,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Обмен»",
+    "x": 12,
+    "y": 202,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Рефералы»",
+    "x": 12,
+    "y": 240,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Помощь»",
+    "x": 12,
+    "y": 278,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Добавить воркер»",
+    "x": 1265,
+    "y": 45,
+    "w": 151,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Поиск по имени»",
+    "x": 316,
+    "y": 122,
+    "w": 1096,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[region]«Воркеры»",
+    "x": 276,
+    "y": 186,
+    "w": 1140,
+    "h": 4840,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать все»",
+    "x": 288,
+    "y": 194,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Воркер»",
+    "x": 448,
+    "y": 197,
+    "w": 73,
+    "h": 20,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Статус»",
+    "x": 644,
+    "y": 197,
+    "w": 51,
+    "h": 20,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Хешрейт, TH/s»",
+    "x": 906,
+    "y": 197,
+    "w": 106,
+    "h": 20,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Температура, °C»",
+    "x": 1085,
+    "y": 197,
+    "w": 123,
+    "h": 20,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00000»",
+    "x": 288,
+    "y": 238,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00001»",
+    "x": 288,
+    "y": 286,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00002»",
+    "x": 288,
+    "y": 334,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00003»",
+    "x": 288,
+    "y": 382,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00004»",
+    "x": 288,
+    "y": 430,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00005»",
+    "x": 288,
+    "y": 478,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00006»",
+    "x": 288,
+    "y": 526,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00007»",
+    "x": 288,
+    "y": 574,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00008»",
+    "x": 288,
+    "y": 622,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00009»",
+    "x": 288,
+    "y": 670,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00010»",
+    "x": 288,
+    "y": 718,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00011»",
+    "x": 288,
+    "y": 766,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00012»",
+    "x": 288,
+    "y": 814,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00013»",
+    "x": 288,
+    "y": 862,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00014»",
+    "x": 288,
+    "y": 910,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00015»",
+    "x": 288,
+    "y": 958,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00016»",
+    "x": 288,
+    "y": 1006,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00017»",
+    "x": 288,
+    "y": 1054,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00018»",
+    "x": 288,
+    "y": 1102,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00019»",
+    "x": 288,
+    "y": 1150,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00020»",
+    "x": 288,
+    "y": 1198,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00021»",
+    "x": 288,
+    "y": 1246,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00022»",
+    "x": 288,
+    "y": 1294,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00023»",
+    "x": 288,
+    "y": 1342,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00024»",
+    "x": 288,
+    "y": 1390,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Выбрать worker-00025»",
+    "x": 288,
+    "y": 1438,
+    "w": 20,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   }
+  ],
+  "monitoring": [
+   {
+    "d": "a«Главная»",
+    "x": 12,
+    "y": 88,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Майнинг»",
+    "x": 12,
+    "y": 126,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Кошелёк»",
+    "x": 12,
+    "y": 164,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Обмен»",
+    "x": 12,
+    "y": 202,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Рефералы»",
+    "x": 12,
+    "y": 240,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«Помощь»",
+    "x": 12,
+    "y": 278,
+    "w": 228,
+    "h": 36,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Хешрейт, зал 1»",
+    "x": 300,
+    "y": 251,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Температура, зал 1»",
+    "x": 685,
+    "y": 251,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Потребление, зал 1»",
+    "x": 1071,
+    "y": 251,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Отклонённые шары, зал 1»",
+    "x": 300,
+    "y": 639,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Скорость вентиляторов, зал 1»",
+    "x": 685,
+    "y": 639,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Аптайм, зал 1»",
+    "x": 1071,
+    "y": 639,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Хешрейт, зал 2»",
+    "x": 300,
+    "y": 1028,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Температура, зал 2»",
+    "x": 685,
+    "y": 1028,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Потребление, зал 2»",
+    "x": 1071,
+    "y": 1028,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Отклонённые шары, зал 2»",
+    "x": 300,
+    "y": 1416,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Скорость вентиляторов, зал 2»",
+    "x": 685,
+    "y": 1416,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "div[group]«Аптайм, зал 2»",
+    "x": 1071,
+    "y": 1416,
+    "w": 321,
+    "h": 220,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   }
+  ],
+  "withdraw · окно": [
+   {
+    "d": "button«Макс»",
+    "x": 919,
+    "y": 419,
+    "w": 37,
+    "h": 20,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Сумма»",
+    "x": 484,
+    "y": 455,
+    "w": 357,
+    "h": 35,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«BTC»",
+    "x": 853,
+    "y": 455,
+    "w": 103,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Отмена»",
+    "x": 464,
+    "y": 591,
+    "w": 248,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Продолжить»",
+    "x": 728,
+    "y": 591,
+    "w": 248,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Закрыть»",
+    "x": 936,
+    "y": 269,
+    "w": 40,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Адрес получателя»",
+    "x": 481,
+    "y": 349,
+    "w": 446,
+    "h": 20,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   }
+  ],
+  "mobile": [
+   {
+    "d": "button«Назад»",
+    "x": 16,
+    "y": 6,
+    "w": 40,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Фильтры»",
+    "x": 319,
+    "y": 6,
+    "w": 40,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button[radio]«Все»",
+    "x": 20,
+    "y": 281,
+    "w": 110,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-1Не в сети90.0 TH/s»",
+    "x": 16,
+    "y": 325,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-2В сети93.1 TH/s»",
+    "x": 16,
+    "y": 403,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-3В сети96.2 TH/s»",
+    "x": 16,
+    "y": 481,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-4В сети99.3 TH/s»",
+    "x": 16,
+    "y": 559,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-5Не в сети102.4 TH/s»",
+    "x": 16,
+    "y": 637,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-6В сети105.5 TH/s»",
+    "x": 16,
+    "y": 715,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-7В сети108.6 TH/s»",
+    "x": 16,
+    "y": 793,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-8В сети111.7 TH/s»",
+    "x": 16,
+    "y": 871,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-9Не в сети114.8 TH/s»",
+    "x": 16,
+    "y": 949,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-10В сети117.9 TH/s»",
+    "x": 16,
+    "y": 1027,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-11В сети121.0 TH/s»",
+    "x": 16,
+    "y": 1105,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "a«worker-12В сети124.1 TH/s»",
+    "x": 16,
+    "y": 1183,
+    "w": 343,
+    "h": 78,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Home»",
+    "x": 0,
+    "y": 1301,
+    "w": 94,
+    "h": 56,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Mining»",
+    "x": 94,
+    "y": 1301,
+    "w": 94,
+    "h": 56,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Earn»",
+    "x": 188,
+    "y": 1301,
+    "w": 94,
+    "h": 56,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Assets»",
+    "x": 281,
+    "y": 1301,
+    "w": 94,
+    "h": 56,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   }
+  ],
+  "mobile · Sheet": [
+   {
+    "d": "input«Нестабильно»",
+    "x": 16,
+    "y": 668,
+    "w": 142,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«Не в сети»",
+    "x": 16,
+    "y": 708,
+    "w": 112,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Показать»",
+    "x": 16,
+    "y": 748,
+    "w": 343,
+    "h": 48,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "button«Закрыть»",
+    "x": 319,
+    "y": 572,
+    "w": 40,
+    "h": 40,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   },
+   {
+    "d": "input«В сети»",
+    "x": 16,
+    "y": 628,
+    "w": 86,
+    "h": 24,
+    "visible": true,
+    "inView": true,
+    "obscured": false
+   }
+  ]
+ },
+ "keyboardNoScrollPadding": [
+  "a«worker-7В сети108.6 TH/s»"
+ ],
+ "reflow": [
+  {
+   "mode": "320 px",
+   "id": "b2c",
+   "vw": 320,
+   "doc": 320,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "320 px",
+   "id": "workers",
+   "vw": 320,
+   "doc": 320,
+   "off": [],
+   "clip": [],
+   "ellipsis": [
+    "emcd-check__label «Выбрать все»"
+   ]
+  },
+  {
+   "mode": "320 px",
+   "id": "withdraw",
+   "vw": 320,
+   "doc": 320,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "320 px",
+   "id": "withdraw · окно",
+   "vw": 320,
+   "doc": 320,
+   "off": [],
+   "clip": [],
+   "ellipsis": [
+    " «Продолжить»"
+   ]
+  },
+  {
+   "mode": "320 px",
+   "id": "monitoring",
+   "vw": 320,
+   "doc": 320,
+   "off": [],
+   "clip": [],
+   "ellipsis": [
+    "emcd-chart-card__title «Скорость вентиляторов · »"
+   ]
+  },
+  {
+   "mode": "320 px",
+   "id": "mobile",
+   "vw": 320,
+   "doc": 320,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "320 px",
+   "id": "mobile · окно",
+   "vw": 320,
+   "doc": 320,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "200 % (1280 → 640)",
+   "id": "b2c",
+   "vw": 640,
+   "doc": 640,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "200 % (1280 → 640)",
+   "id": "workers",
+   "vw": 640,
+   "doc": 640,
+   "off": [],
+   "clip": [],
+   "ellipsis": [
+    "emcd-check__label «Выбрать все»"
+   ]
+  },
+  {
+   "mode": "200 % (1280 → 640)",
+   "id": "withdraw",
+   "vw": 640,
+   "doc": 640,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "200 % (1280 → 640)",
+   "id": "withdraw · окно",
+   "vw": 640,
+   "doc": 640,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "200 % (1280 → 640)",
+   "id": "monitoring",
+   "vw": 640,
+   "doc": 640,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "200 % (1280 → 640)",
+   "id": "mobile",
+   "vw": 640,
+   "doc": 640,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  },
+  {
+   "mode": "200 % (1280 → 640)",
+   "id": "mobile · окно",
+   "vw": 640,
+   "doc": 640,
+   "off": [],
+   "clip": [],
+   "ellipsis": []
+  }
+ ],
+ "motion": [
+  {
+   "id": "b2c",
+   "normal": 11,
+   "reduced": [],
+   "running": []
+  },
+  {
+   "id": "workers",
+   "normal": 9,
+   "reduced": [],
+   "running": []
+  },
+  {
+   "id": "withdraw",
+   "normal": 12,
+   "reduced": [],
+   "running": []
+  },
+  {
+   "id": "monitoring",
+   "normal": 1,
+   "reduced": [],
+   "running": []
+  },
+  {
+   "id": "mobile",
+   "normal": 11,
+   "reduced": [],
+   "running": []
+  }
+ ],
+ "rtl": [
+  {
+   "id": "b2c",
+   "vw": 1440,
+   "doc": 1440,
+   "off": [],
+   "clip": [],
+   "ellipsis": [],
+   "sidebar": 1314,
+   "close": null,
+   "dialog": null,
+   "back": null,
+   "title": 1440,
+   "thFirst": 1022,
+   "checkbox": null,
+   "chevron": null,
+   "numbersReordered": []
+  },
+  {
+   "id": "workers",
+   "vw": 1440,
+   "doc": 1440,
+   "off": [],
+   "clip": [],
+   "ellipsis": [
+    "emcd-check__label «Выбрать все»"
+   ],
+   "sidebar": 1314,
+   "close": null,
+   "dialog": null,
+   "back": null,
+   "title": 1440,
+   "thFirst": 1084,
+   "checkbox": null,
+   "chevron": null,
+   "numbersReordered": []
+  },
+  {
+   "id": "withdraw",
+   "vw": 1440,
+   "doc": 1440,
+   "off": [],
+   "clip": [],
+   "ellipsis": [],
+   "sidebar": 1314,
+   "close": 484,
+   "dialog": 720,
+   "back": null,
+   "title": 1440,
+   "thFirst": null,
+   "checkbox": null,
+   "chevron": null,
+   "numbersReordered": []
+  },
+  {
+   "id": "monitoring",
+   "vw": 1440,
+   "doc": 1440,
+   "off": [],
+   "clip": [],
+   "ellipsis": [],
+   "sidebar": 1314,
+   "close": null,
+   "dialog": null,
+   "back": null,
+   "title": 1440,
+   "thFirst": null,
+   "checkbox": null,
+   "chevron": null,
+   "numbersReordered": []
+  },
+  {
+   "id": "mobile",
+   "vw": 375,
+   "doc": 375,
+   "off": [],
+   "clip": [],
+   "ellipsis": [],
+   "sidebar": null,
+   "close": 36,
+   "dialog": 188,
+   "back": 339,
+   "title": null,
+   "thFirst": null,
+   "checkbox": 349,
+   "chevron": "matrix(-1, 0, 0, 1, 0, 0)|none",
+   "numbersReordered": []
+  },
+  {
+   "id": "css",
+   "physical": {
+    "border-right": 1,
+    "border-left": 4,
+    "padding-right": 2,
+    "padding-left": 1,
+    "left:": 47,
+    "right:": 24
+   },
+   "logical": 30,
+   "rtlRules": 2
+  }
+ ],
+ "perf": [
+  {
+   "id": "b2c",
+   "mount": {
+    "sync": 48.6,
+    "total": 56
+   },
+   "nodes": 516,
+   "heapMB": 3.1,
+   "layoutMs": 21,
+   "styleMs": 11,
+   "scriptMs": 29,
+   "update": {},
+   "heapAfterMB": 3.1,
+   "domNodesCdp": 705,
+   "longTasks": {
+    "n": 1,
+    "max": 51,
+    "sum": 51
+   }
+  },
+  {
+   "id": "workers 100",
+   "mount": {
+    "sync": 35.8,
+    "total": 124.9
+   },
+   "nodes": 2331,
+   "heapMB": 3.7,
+   "layoutMs": 41,
+   "styleMs": 15,
+   "scriptMs": 44,
+   "update": {
+    "sort": 40,
+    "select": 17,
+    "filter": 10
+   },
+   "heapAfterMB": 3.7,
+   "domNodesCdp": 487,
+   "longTasks": {
+    "n": 1,
+    "max": 91,
+    "sum": 91
+   }
+  },
+  {
+   "id": "workers 200",
+   "mount": {
+    "sync": 33.3,
+    "total": 95
+   },
+   "nodes": 2331,
+   "heapMB": 3.8,
+   "layoutMs": 22,
+   "styleMs": 16,
+   "scriptMs": 40,
+   "update": {
+    "sort": 45,
+    "select": 15,
+    "filter": 14
+   },
+   "heapAfterMB": 3.8,
+   "domNodesCdp": 487,
+   "longTasks": {
+    "n": 1,
+    "max": 71,
+    "sum": 71
+   }
+  },
+  {
+   "id": "workers 500",
+   "mount": {
+    "sync": 32.5,
+    "total": 97.9
+   },
+   "nodes": 2331,
+   "heapMB": 3.8,
+   "layoutMs": 26,
+   "styleMs": 14,
+   "scriptMs": 40,
+   "update": {
+    "sort": 52,
+    "select": 19,
+    "filter": 14
+   },
+   "heapAfterMB": 3.8,
+   "domNodesCdp": 487,
+   "longTasks": {
+    "n": 1,
+    "max": 75,
+    "sum": 75
+   }
+  },
+  {
+   "id": "workers 1 000",
+   "mount": {
+    "sync": 41,
+    "total": 97.9
+   },
+   "nodes": 2331,
+   "heapMB": 3.9,
+   "layoutMs": 22,
+   "styleMs": 17,
+   "scriptMs": 50,
+   "update": {
+    "sort": 48,
+    "select": 14,
+    "filter": 21
+   },
+   "scroll": {
+    "height": 900,
+    "p95": 17,
+    "slow": 0
+   },
+   "heapAfterMB": 4,
+   "domNodesCdp": 487,
+   "longTasks": {
+    "n": 1,
+    "max": 78,
+    "sum": 78
+   }
+  },
+  {
+   "id": "workers 10 000",
+   "mount": {
+    "sync": 56.8,
+    "total": 121.3
+   },
+   "nodes": 2331,
+   "heapMB": 5.5,
+   "layoutMs": 24,
+   "styleMs": 22,
+   "scriptMs": 64,
+   "update": {
+    "sort": 63,
+    "select": 31,
+    "filter": 19
+   },
+   "scroll": {
+    "height": 900,
+    "p95": 17,
+    "slow": 0
+   },
+   "heapAfterMB": 6.2,
+   "domNodesCdp": 487,
+   "longTasks": {
+    "n": 2,
+    "max": 100,
+    "sum": 150
+   }
+  },
+  {
+   "id": "withdraw",
+   "mount": {
+    "sync": 10.2,
+    "total": 41.6
+   },
+   "nodes": 121,
+   "heapMB": 2.8,
+   "layoutMs": 15,
+   "styleMs": 7,
+   "scriptMs": 17,
+   "update": {
+    "open": 19
+   },
+   "heapAfterMB": 2.9,
+   "domNodesCdp": 262,
+   "longTasks": {
+    "n": 0,
+    "max": 0,
+    "sum": 0
+   }
+  },
+  {
+   "id": "monitoring 12 × 1 000",
+   "mount": {
+    "sync": 66.1,
+    "total": 75.5
+   },
+   "nodes": 438,
+   "heapMB": 3.5,
+   "layoutMs": 19,
+   "styleMs": 10,
+   "scriptMs": 48,
+   "update": {
+    "tick": 24
+   },
+   "scroll": {
+    "height": 1684,
+    "p95": 18,
+    "slow": 0
+   },
+   "hover": {
+    "frames": 61,
+    "p95": 17,
+    "slow": 0
+   },
+   "heapAfterMB": 4.7,
+   "domNodesCdp": 682,
+   "longTasks": {
+    "n": 1,
+    "max": 68,
+    "sum": 68
+   }
+  },
+  {
+   "id": "mobile",
+   "mount": {
+    "sync": 10.3,
+    "total": 43
+   },
+   "nodes": 153,
+   "heapMB": 2.7,
+   "layoutMs": 13,
+   "styleMs": 5,
+   "scriptMs": 18,
+   "update": {
+    "open": 12
+   },
+   "heapAfterMB": 2.9,
+   "domNodesCdp": 300,
+   "longTasks": {
+    "n": 0,
+    "max": 0,
+    "sum": 0
+   }
+  },
+  {
+   "id": "workers 1 000 · CPU 4×",
+   "mount": {
+    "sync": 152.3,
+    "total": 443
+   },
+   "nodes": 2331,
+   "heapMB": 3.9,
+   "layoutMs": 118,
+   "styleMs": 77,
+   "scriptMs": 183,
+   "update": {
+    "sort": 196,
+    "select": 49
+   },
+   "heapAfterMB": 5.1,
+   "domNodesCdp": 2911,
+   "longTasks": {
+    "n": 7,
+    "max": 350,
+    "sum": 976
+   }
+  },
+  {
+   "id": "monitoring 12 × 1 000 · CPU 4×",
+   "mount": {
+    "sync": 353,
+    "total": 386.3
+   },
+   "nodes": 438,
+   "heapMB": 3.5,
+   "layoutMs": 72,
+   "styleMs": 36,
+   "scriptMs": 307,
+   "update": {
+    "tick": 95
+   },
+   "heapAfterMB": 4.4,
+   "domNodesCdp": 657,
+   "longTasks": {
+    "n": 4,
+    "max": 374,
+    "sum": 604
+   }
+  }
+ ],
+ "session": {
+  "ticks": 300,
+  "before": {
+   "mb": 4.6,
+   "nodes": 657,
+   "listeners": 171
+  },
+  "after": {
+   "mb": 4.9,
+   "nodes": 657,
+   "listeners": 171
+  }
+ },
+ "css": {
+  "files": [
+   {
+    "file": "build/css/ds.min.css",
+    "kb": 88,
+    "gzipKb": 10.3
+   },
+   {
+    "file": "packages/styles/components.css",
+    "kb": 356.1,
+    "gzipKb": 69.2
+   }
+  ],
+  "used": {
+   "b2c": {
+    "build/css/ds.min.css": 58.2,
+    "packages/styles/components.css": 6.8
+   },
+   "workers": {
+    "build/css/ds.min.css": 58.2,
+    "packages/styles/components.css": 4.1
+   },
+   "withdraw": {
+    "build/css/ds.min.css": 58.2,
+    "packages/styles/components.css": 5.5
+   },
+   "monitoring": {
+    "build/css/ds.min.css": 58.2,
+    "packages/styles/components.css": 3.7
+   },
+   "mobile": {
+    "build/css/ds.min.css": 60.3,
+    "packages/styles/components.css": 5.3
+   }
+  },
+  "union": {
+   "build/css/ds.min.css": 66.1,
+   "packages/styles/components.css": 15.1
+  }
+ }
+}

@@ -5,31 +5,42 @@ import { devWarn } from './nextMajor.js';
 // шкала со знаком (линия нуля, столбцы и области — от нуля), пропуск (null / '' / NaN / ±Infinity) — не ноль: линия рвётся с точками на концах, под пропуском полоса,
 // ноль — столбец 2 px, минус — «−» U+2212; Empty — только когда нет ни одной конечной точки. См. docs/LESSONS.md#l-116
 const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
+const CHART_SERIES_4_DASH = '6 3';
+const CHART_FILL_TEXTURES = {
+  4: 'M-2 2L2-2 M0 8L8 0 M6 10L10 6',
+  6: 'M0 2H8 M0 6H8'
+};
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
+// Number uses exponential notation for small ticks, including satoshi-sized BTC values (E-670).
+const chartDecimalPlaces = (value) => {
+  const [mantissa, exponent = '0'] = String(value).split('e');
+  return Math.max(0, (mantissa.split('.')[1] || '').length - Number(exponent));
+};
+const chartTickValue = (step, index) => Number((step * index).toPrecision(14));
 function chartScale(max, ticks = 4, fixed, min = 0) {
   // Своя шкала (ticks): деления — как заданы, но поле охватывает и данные вне шкалы — значение не прижимается к краю, тултип = геометрия (E-550)
-  if (fixed && fixed.length) { const m = Math.max(Number(max) || 0, ...fixed); const lo = Math.min(0, Number(min) || 0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, fixed: true, outside: Number(max) > Math.max(...fixed) || Number(min) < Math.min(0, ...fixed), digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
+  if (fixed && fixed.length) { const m = Math.max(Number(max) || 0, ...fixed); const lo = Math.min(0, Number(min) || 0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, fixed: true, outside: Number(max) > Math.max(...fixed) || Number(min) < Math.min(0, ...fixed), digits: Math.max(0, ...fixed.map(chartDecimalPlaces)) }; }
   const hi = Number(max) > 0 ? Number(max) : 0; const lo = Number(min) < 0 ? Number(min) : 0;
-  const raw = (hi - lo > 0 ? hi - lo : 1) / ticks; // нет данных — шкала 0…1
-  const p = Math.pow(10, Math.floor(Math.log10(raw)));
-  const digitsOf = (step) => (step >= 1 && Number.isInteger(+step.toFixed(6)) ? 0 : (String(+step.toFixed(6)).split('.')[1] || '').length);
+  const raw = Math.max(Number.MIN_VALUE, (hi - lo > 0 ? hi - lo : 1) / ticks); // нет данных — шкала 0…1
+  const p = Math.max(Number.MIN_VALUE, Math.pow(10, Math.floor(Math.log10(raw))));
+  const digitsOf = (step) => chartDecimalPlaces(chartTickValue(step, 1));
   if (!lo) {
-    const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= raw - 1e-12) || 10 * p;
-    return { min: 0, max: step * ticks, ticks: Array.from({ length: ticks + 1 }, (_, i) => +(i * step).toFixed(6)), digits: digitsOf(step) }; // шаг 2.5 — один знак («2.5», не «3»)
+    const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s / raw >= 1 - 1e-12) || 10 * p;
+    return { min: 0, max: chartTickValue(step, ticks), ticks: Array.from({ length: ticks + 1 }, (_, i) => chartTickValue(step, i)), digits: digitsOf(step) };
   }
   // со знаком: шаг — «круглый», делений вверх и вниз вместе не больше ticks; ноль — всегда деление
   let step = 100 * p; let up = 0; let down = 0;
   for (const s of [1, 2, 2.5, 5, 10, 20, 25, 50, 100].map((k) => k * p)) { up = Math.ceil(hi / s - 1e-9); down = Math.ceil(-lo / s - 1e-9); if (up + down <= ticks) { step = s; break; } }
   up = Math.ceil(hi / step - 1e-9); down = Math.ceil(-lo / step - 1e-9);
-  return { min: +(-down * step).toFixed(6), max: +(up * step).toFixed(6), ticks: Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * step).toFixed(6)), digits: digitsOf(step) };
+  return { min: chartTickValue(step, -down), max: chartTickValue(step, up), ticks: Array.from({ length: up + down + 1 }, (_, i) => chartTickValue(step, i - down)), digits: digitsOf(step) };
 }
 // Две оси со знаком: ноль левой и правой — на одной высоте (делений вверх и вниз поровну у обеих шкал), иначе столбцы «растут из середины» без линии нуля (E-551).
 function chartAlignZero(a, b) {
   if (!b || a.fixed || b.fixed || (a.min >= 0 && b.min >= 0)) return;
   const parts = (sc) => { const step = sc.ticks.length > 1 ? sc.ticks[1] - sc.ticks[0] : sc.max - sc.min || 1; return { step, up: Math.round(sc.max / step), down: Math.round(-sc.min / step) }; };
   const pa = parts(a); const pb = parts(b); const up = Math.max(pa.up, pb.up, 1); const down = Math.max(pa.down, pb.down);
-  for (const [sc, p] of [[a, pa], [b, pb]]) { sc.min = +(-down * p.step).toFixed(6); sc.max = +(up * p.step).toFixed(6); sc.ticks = Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * p.step).toFixed(6)); }
+  for (const [sc, p] of [[a, pa], [b, pb]]) { sc.min = chartTickValue(p.step, -down); sc.max = chartTickValue(p.step, up); sc.ticks = Array.from({ length: up + down + 1 }, (_, i) => chartTickValue(p.step, i - down)); }
 }
 // → { W, H, n, L, R, grid: [y], zero: y | null, gaps: [{ key, x, width }], marks: [{ tag, key, cls, attrs }], xl: [{ key, left, text }], left: [{ t, top, text }], right: [...], skeleton, empty, error, hoverAt(k) }
 function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', dates, times, valueFormat, noDataText = 'Нет данных' }) {
@@ -52,7 +63,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   chartAlignZero(L, R);
   if (L.outside || (R && R.outside)) devWarn('ChartPlot.ticks', 'данные выходят за свою шкалу (yLeft.ticks / yRight.ticks): поле расширено до данных, деления остались прежними — задайте шкалу, которая охватывает значения.');
   if (R && (L.fixed || R.fixed) && (L.min < 0 || R.min < 0) && Math.abs(L.max / (L.max - L.min) - R.max / (R.max - R.min)) > 1e-6) devWarn('ChartPlot.zero', 'ноль левой и правой оси на разной высоте: при своей шкале (ticks) и отрицательных значениях задайте обе шкалы с нулём на одной доле высоты.');
-  const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(v.toFixed(sc.digits)));
+  const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(sc.digits <= 100 ? v.toFixed(sc.digits) : v.toExponential()));
   const y = (v, sc) => Math.min(H, Math.max(0, ((sc.max - v) / (sc.max - sc.min)) * H));
   const x = (k) => (k + 0.5) * slot;
   const skeleton = state === 'skeleton';
@@ -71,7 +82,9 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
     const up = new Array(n).fill(0); const down = new Array(n).fill(0);
     nums.forEach((d, i) => {
       const kind = kindOf(i); const sc = axisOf(i) === 'right' ? R : L; const y0 = y(0, sc);
-      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${colorOf(i)}`;
+      const seriesNumber = colorOf(i);
+      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${seriesNumber}`;
+      const texture = CHART_FILL_TEXTURES[seriesNumber] ? seriesNumber : undefined;
       d.forEach((v, k) => { if (v == null) gapAt.add(k); });
       if (kind === 'bar') {
         const j = bars.indexOf(i);
@@ -79,13 +92,13 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
           if (v == null) return;
           const yv = y(v, sc); const bx = x(k) - (bw * bars.length) / 2 + j * bw;
           if (v === 0) marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar emcd-chart-plot__bar--zero', attrs: { x: bx, y: Math.min(H - 2, Math.max(0, y0 - (sc.min < 0 ? 1 : 2))), width: bw, height: 2 } });
-          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
+          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', texture, attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
         });
       } else if (kind === 'stack') {
         d.forEach((v, k) => {
           if (v == null || v === 0) return;
           const acc = v > 0 ? up : down; const a = y(acc[k], sc); acc[k] += v; const b = y(acc[k], sc);
-          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
+          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', texture, attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
         });
       } else {
         // непрерывные участки между пропусками: линия не соединяет точки через пропуск и не интерполирует
@@ -94,8 +107,12 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
         runs.forEach((ks, ri) => {
           const pts = ks.map((k) => `${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}`);
           const a = ks[0]; const b = ks[ks.length - 1];
-          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
-          if (ks.length > 1) marks.push({ tag: 'path', key: `l${i}-${ri}`, z: 1, cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''), attrs: { d: 'M' + pts.join(' L') } });
+          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', texture, attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
+          if (ks.length > 1) marks.push({
+            tag: 'path', key: `l${i}-${ri}`, z: 1,
+            cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''),
+            attrs: { d: 'M' + pts.join(' L'), ...(seriesNumber === 4 ? { style: { strokeDasharray: CHART_SERIES_4_DASH } } : {}) }
+          });
           // точки на концах участка у пропуска; одиночная точка между пропусками — только точка
           // ряд из одной точки — тоже точка: данные есть, поле не пустое (E-549)
           const ends = ks.length === 1 ? [a] : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);
@@ -129,21 +146,91 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   };
   return { W, H, n, L, R, grid, zero, gaps: bare ? [] : gaps, marks, xl: bare ? [] : xl, left: ticks(L, 'left'), right: R ? ticks(R, 'right') : [], skeleton, empty, error, hoverAt };
 }
+
+// E-639: thin X labels by their actual rendered bounds, preserving the point/tooltip data.
+function observeChartLabels(root) {
+  const row = root && root.querySelector('.emcd-chart-plot__x-row');
+  if (!row) return () => {};
+  const layout = () => {
+    const bounds = row.getBoundingClientRect();
+    if (!bounds.width) return;
+    let edge = bounds.left - 4;
+    for (const el of row.children) {
+      const box = el.getBoundingClientRect();
+      const show = box.left >= edge + 4 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1;
+      el.style.visibility = show ? '' : 'hidden';
+      if (show) edge = box.right;
+    }
+  };
+  layout();
+  const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(layout) : null;
+  observer?.observe(row);
+  // Font loading can change glyph widths without changing the row width.
+  const fonts = row.ownerDocument.fonts;
+  fonts?.addEventListener?.('loadingdone', layout);
+  return () => { observer?.disconnect(); fonts?.removeEventListener?.('loadingdone', layout); };
+}
+
+// Keep the selected point and its tooltip together when the plot meets a viewport edge.
+function trackChartTooltip(box, tip, xPct, yPct) {
+  const doc = box?.ownerDocument;
+  const view = doc?.defaultView;
+  if (!tip || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const gap = 12;
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const place = () => {
+    const rect = box.getBoundingClientRect();
+    const bw = box.clientWidth;
+    const bh = box.clientHeight;
+    const vw = doc.documentElement.clientWidth;
+    const vh = doc.documentElement.clientHeight;
+    if (!bw || !bh || rect.right <= 0 || rect.left >= vw || rect.bottom <= 0 || rect.top >= vh) {
+      tip.style.visibility = 'hidden';
+      return;
+    }
+    const scaleX = rect.width / bw;
+    const scaleY = rect.height / bh;
+    const leftEdge = (inset - rect.left) / scaleX;
+    const rightEdge = (vw - inset - rect.left) / scaleX;
+    const topEdge = (inset - rect.top) / scaleY;
+    const bottomEdge = (vh - inset - rect.top) / scaleY;
+    tip.style.maxWidth = `min(var(--size-tooltip-max, 320px), ${rightEdge - leftEdge}px)`;
+
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    const plotLeft = Math.max(0, leftEdge);
+    const plotRight = Math.min(bw, rightEdge);
+    const minLeft = plotRight - plotLeft >= tw ? plotLeft : leftEdge;
+    const maxLeft = (plotRight - plotLeft >= tw ? plotRight : rightEdge) - tw;
+    const point = xPct * bw / 100;
+    const right = point + gap;
+    const left = point - gap - tw;
+    const x = right >= minLeft && right <= maxLeft ? right
+      : left >= minLeft && left <= maxLeft ? left
+      : clamp(point - tw / 2, minLeft, maxLeft);
+
+    const covers = x < point + gap && x + tw > point - gap;
+    const preferredTop = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${clamp(preferredTop, topEdge, bottomEdge - th)}px`;
+    tip.style.visibility = 'visible';
+  };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(box);
+  observer?.observe(tip);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', place, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', place, true);
+  };
+}
 // @chart-core:end
 
-export { chartScale, chartModel };
-
-// Тултип у выбранной точки: справа от перекрестия, не помещается — слева, иначе прижат к краю области; если накрывает точку — в другую половину по высоте
-export function placeTooltip(box, tip, xPct, yPct) {
-  if (!box || !tip) return;
-  const bw = box.clientWidth; const bh = box.clientHeight; const tw = tip.offsetWidth; const th = tip.offsetHeight; const gap = 12;
-  const px = (xPct / 100) * bw;
-  let left = px + gap;
-  if (left + tw > bw) left = px - gap - tw >= 0 ? px - gap - tw : Math.max(0, Math.min(bw - tw, px - tw / 2));
-  const covers = left < px + gap && left + tw > px - gap;
-  const top = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
-  tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.visibility = 'visible';
-}
+export { CHART_FILL_TEXTURES, CHART_SERIES_4_DASH, chartNum, chartScale, chartModel, observeChartLabels, trackChartTooltip };
 
 // Chart gauge (02.12) — та же геометрия, что ChartGauge в packages/react/src/index.js: доли дуги (≥ 8 %), дуга через верх (f: 0 — слева, 1 — справа)
 export function gaugeShares(counts, min = 0.08) {

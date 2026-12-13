@@ -1,0 +1,31 @@
+/* Top bar — 🟡 beta (Figma «Top bar»: Platform Mobile web · App; Level Root · Inner; Logo, Account, Balance, Cents, Show balance). Шапка мобильного веба: surface/level-0, высота size/top-bar/height и поля space/4 / space/16 (под emcd-fit, NM-22; без него — 56, space/8), зазор space/12;
+   логотип heading-lg Bold display; аккаунт и баланс — label-lg text-primary + шеврон 16 (копейки text-tertiary); «Меню» — Icon button Ghost M справа. */
+.emcd-top-bar { display: flex; align-items: center; gap: var(--space-12, 12px); box-sizing: border-box; width: 100%; min-height: calc(var(--control-height-md, 40px) + 2 * var(--space-8, 8px));
+  padding: var(--space-8, 8px) var(--space-16, 16px); background: var(--surface-level-0); color: var(--text-primary); }
+.emcd-top-bar__logo { display: inline-flex; align-items: center; flex: none; font: 700 var(--type-heading-lg-size, 24px)/var(--type-heading-lg-line-height, 32px) var(--font-display, var(--font-sans)); }
+.emcd-top-bar__logo :is(svg, img) { display: block; height: var(--icon-size-lg, 24px); width: auto; }
+.emcd-top-bar__account, .emcd-top-bar__balance { position: relative; display: inline-flex; align-items: center; gap: var(--space-4, 4px); min-width: 0; padding: 0; margin: 0; border: 0; background: none;
+  color: var(--text-primary); font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 20px) var(--font-sans); cursor: pointer; outline: none; border-radius: var(--radius-xs, 4px); }
+.emcd-top-bar__account:focus-visible, .emcd-top-bar__balance:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-top-bar__account::after, .emcd-top-bar__balance::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); height: max(100%, var(--touch-min, 24px)); }
+.emcd-top-bar__account .emcd-icon, .emcd-top-bar__balance .emcd-icon { color: var(--icon-tertiary); }
+.emcd-top-bar__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-top-bar__amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-top-bar__cents { color: var(--text-tertiary); }
+.emcd-top-bar__menu { margin-inline-start: auto; }
+/* Platform = App (19.11): в начале Select compact аккаунта (без leading), в конце Select compact монеты (Coin stack) + Icon button Tertiary M «+»; без логотипа, баланса и меню.
+   Высота и поля — как у Mobile web (56 / space/8; под emcd-fit — size/top-bar/height / space/4, NM-22), зазор space/8, surface/level-0. */
+.emcd-top-bar--app { gap: var(--space-8, 8px); }
+.emcd-top-bar__select { min-width: 0; }
+.emcd-top-bar__end { display: flex; align-items: center; gap: var(--space-8, 8px); min-width: 0; margin-inline-start: auto; }
+.emcd-top-bar__add { flex: none; }
+/* Level = Inner (20.11): вложенный экран App / мобильного веба — Icon button Ghost M «Назад» · заголовок по центру (label-lg Medium, одна строка) · место 40 под одно действие справа (держит заголовок по центру). Tabs и баланса нет. */
+.emcd-top-bar--inner { gap: var(--space-8, 8px); }
+.emcd-top-bar__back { flex: none; }
+/* 08.12 (E-633): «Назад» в RTL смотрит в другую сторону (docs/rtl.md — chevron-left зеркалится), как стрелки Calendar. */
+[dir="rtl"] .emcd-top-bar__back svg { transform: scaleX(-1); }
+.emcd-top-bar__title { flex: 1; min-width: 0; margin: 0; text-align: center; font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 20px) var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-top-bar__slot { flex: none; display: flex; justify-content: flex-end; width: var(--control-height-md, 40px); }
+/* 08.12 (E-445, NM-22): высота = Figma `size/top-bar/height` (Web 48 · Mobile web 52 · iOS / Android 64, режим Platform на [data-platform]), поля сверху / снизу `space/4` (Icon button 40 + 8 ≤ 48).
+   Сейчас — под `emcd-fit` (прежняя высота 56 = 40 + 2 × space/8 без него); в следующем major — безусловно. */
+:where(.emcd-fit) .emcd-top-bar { min-height: var(--size-top-bar-height, 52px); padding-block: var(--space-4, 4px); }

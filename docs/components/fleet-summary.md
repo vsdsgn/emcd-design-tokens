@@ -43,7 +43,9 @@
 ## 6. Content / slots
 - Title, Label и Caption — одна строка, «…» (03.12)
 - Value и Unit — число Heading/LG (07.12, E-140: как legacy Мониторинг 24 на Web; было Heading/XL — 32 на Large не умещалось в ячейку 156), одна строка, HUG с minWidth, не усекаются: больше 5 цифр — K («32.6K»); на min-ширине три метрики не вмещают «32 561» — сокращать
-- подписи легенды — до 160 (`size/legend-item/max`), «…»; min ширины — `size/card/min` 280
+- пункт легенды — до 160 (`size/legend-item/max`), подпись — «…» при достижении предела; Capacity Stack (Default, Stale, Overload): подпись HUG до 120 (160 − маркер 12 − значок «i» 16 − два зазора 6), целые пункты переносятся на следующую строку, межстрочный зазор `space/4`; значок «i» сохраняется (09.12, E-603)
+- Capacity Overload (Row и Stack): подпись Badge «Перегрузка 110 %» — HUG до 112 при прежнем пределе Badge 160; текст не сокращается (09.12, E-603)
+- Минимальная ширина карточки — `size/card/min` 280
 
 ## 7. Events
 - Не описано: заполнить при переводе в beta.
@@ -66,7 +68,7 @@
 - `caption`: заливка / цвет `text/tertiary`; типографика `font-weight/medium`, `font/family/text`, `type/label/md`.
 - `track`: заливка / цвет `control/track`; интервал `space/2`; радиус `radius/xs`.
 - `used`: заливка / цвет `data/5`; прозрачность `chart/opacity/inactive`; радиус `radius/xs`.
-- `legend`: интервал `space/24`.
+- `legend`: интервал `space/24`; gap2 `space/4`.
 - `item · Используемая`: интервал `space/6`; maxw `size/legend-item/max`.
 - `marker`: высота `size/legend-swatch`; ширина `size/legend-swatch`.
 - `icon/info-tooltip`: высота `icon/size/sm`; ширина `icon/size/sm`.
@@ -95,7 +97,7 @@
 
 - Vue: `<DsFleetSummary>`; Flutter: `DsFleetSummary`.
 - Props: `type`: statuses | capacity | hashrate; `layout`: row | stack; `title`, `metrics`: [{ label, value, unit }], `caption`, `segments`; `capacity`: { caption, used, total, unit, usedLabel, restLabel, overLabel, excessLabel, excessValue, usedInfo, restInfo, excessInfo }; `state`: default | no-data | stale (перегрузка — только по данным: `capacity.used` > `capacity.total`; Figma State=Overload — тот же случай); `updated`: давность для stale; `noDataText`; `label`.
-- Состояния (Default, No data, Stale, Overload): No data, Stale, Overload — значения prop `state`; Overload (capacity) ставится и сам при used > total; предел 0 или неизвестен — «Нет данных» (08.12, E-485).
+- Состояния (Default, No data, Stale, Overload): No data, Stale — значения prop `state` у всех `type` и `layout` (ит. 2, E-543): высота = Default — «Нет данных» стоит на месте легенды, единица у «—» не выводится; Overload (capacity) — только по данным, при used > total: в легенде «Превышение» без числа (число — метрика продукта, `title` и имя дорожки); предел 0 или неизвестен — «Нет данных» (08.12, E-485).
 
 ## 14. Acceptance (2026-12-08)
 - Плагины `audit`, `variables-check`, `audit-parity` и стенд не прогонялись: набор draft.

@@ -13,7 +13,7 @@
 .emcd-list-item--flush { --px: 0px; --mh: 0px; }
 .emcd-list-item__leading, .emcd-list-item__trailing { position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--space-8, 8px); color: var(--icon-primary); }
 .emcd-list-item__leading svg { width: var(--icon-size-md, 20px); height: var(--icon-size-md, 20px); }
-.emcd-list-item__trailing { margin-left: auto; color: var(--text-secondary); text-align: end; flex-direction: column; align-items: flex-end; gap: var(--space-4, 4px); }
+.emcd-list-item__trailing { margin-inline-start: auto; color: var(--text-secondary); text-align: end; flex-direction: column; align-items: flex-end; gap: var(--space-4, 4px); }
 .emcd-list-item__content { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .emcd-list-item__label { font: 500 var(--fs)/var(--lh) var(--font-sans); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .emcd-list-item__desc { font: 400 var(--fs2)/var(--lh2) var(--font-sans); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

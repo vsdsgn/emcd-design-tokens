@@ -1,0 +1,2204 @@
+{
+  "date": "2026-12-08",
+  "scope": "E-495 KeyValueRow only; Table row, Bulk action bar and Figma remain open",
+  "platform": "macOS / Playwright engines; not native Safari or device acceptance",
+  "before": {
+    "checks": 40,
+    "failedConfigurations": 8,
+    "matrix": [
+      {
+        "dir": "ltr",
+        "width": 120,
+        "scale": 1,
+        "failureCount": 68,
+        "sample": [
+          "variant 0: clipped glyph 22",
+          "variant 0: clipped glyph 23",
+          "variant 0: clipped glyph 24"
+        ]
+      },
+      {
+        "dir": "ltr",
+        "width": 120,
+        "scale": 2,
+        "failureCount": 123,
+        "sample": [
+          "variant 0: clipped glyph 11",
+          "variant 0: clipped glyph 12",
+          "variant 0: clipped glyph 13"
+        ]
+      },
+      {
+        "dir": "ltr",
+        "width": 280,
+        "scale": 1,
+        "failureCount": 58,
+        "sample": [
+          "variant 0: clipped glyph 22",
+          "variant 0: clipped glyph 23",
+          "variant 0: clipped glyph 24"
+        ]
+      },
+      {
+        "dir": "ltr",
+        "width": 280,
+        "scale": 2,
+        "failureCount": 113,
+        "sample": [
+          "variant 0: clipped glyph 11",
+          "variant 0: clipped glyph 12",
+          "variant 0: clipped glyph 13"
+        ]
+      },
+      {
+        "dir": "rtl",
+        "width": 120,
+        "scale": 1,
+        "failureCount": 67,
+        "sample": [
+          "variant 0: clipped glyph 0",
+          "variant 0: clipped glyph 1",
+          "variant 0: clipped glyph 2"
+        ]
+      },
+      {
+        "dir": "rtl",
+        "width": 120,
+        "scale": 2,
+        "failureCount": 126,
+        "sample": [
+          "variant 0: clipped glyph 0",
+          "variant 0: clipped glyph 1",
+          "variant 0: clipped glyph 2"
+        ]
+      },
+      {
+        "dir": "rtl",
+        "width": 280,
+        "scale": 1,
+        "failureCount": 57,
+        "sample": [
+          "variant 0: clipped glyph 0",
+          "variant 0: clipped glyph 1",
+          "variant 0: clipped glyph 2"
+        ]
+      },
+      {
+        "dir": "rtl",
+        "width": 280,
+        "scale": 2,
+        "failureCount": 116,
+        "sample": [
+          "variant 0: clipped glyph 0",
+          "variant 0: clipped glyph 1",
+          "variant 0: clipped glyph 2"
+        ]
+      }
+    ]
+  },
+  "values": {
+    "chromium": {
+      "engine": "chromium",
+      "version": "153.0.8010.12",
+      "checks": 88,
+      "results": [
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "dir": "ltr",
+          "shortValues": true,
+          "variants": 4,
+          "failures": []
+        },
+        {
+          "dir": "rtl",
+          "shortValues": true,
+          "variants": 4,
+          "failures": []
+        }
+      ]
+    },
+    "firefox": {
+      "engine": "firefox",
+      "version": "155.0",
+      "checks": 88,
+      "results": [
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "dir": "ltr",
+          "shortValues": true,
+          "variants": 4,
+          "failures": []
+        },
+        {
+          "dir": "rtl",
+          "shortValues": true,
+          "variants": 4,
+          "failures": []
+        }
+      ]
+    },
+    "webkit": {
+      "engine": "webkit",
+      "version": "26.6",
+      "checks": 88,
+      "results": [
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": false,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "ltr",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 120,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 1,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "fit": true,
+          "dir": "rtl",
+          "width": 280,
+          "scale": 2,
+          "variants": 5,
+          "failures": []
+        },
+        {
+          "dir": "ltr",
+          "shortValues": true,
+          "variants": 4,
+          "failures": []
+        },
+        {
+          "dir": "rtl",
+          "shortValues": true,
+          "variants": 4,
+          "failures": []
+        }
+      ]
+    }
+  },
+  "q6": {
+    "chromium": {
+      "date": "2026-12-08",
+      "engine": "chromium",
+      "keyboardMode": "platform-default",
+      "browserVersion": "153.0.8010.12",
+      "chromium": "153.0.8010.12",
+      "fit": true,
+      "checks": [
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":24,\"right\":296,\"vw\":320,\"top\":124,\"bottom\":516,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":320,\"vw\":320,\"top\":372,\"bottom\":640,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":40,\"right\":600,\"vw\":640,\"top\":29,\"bottom\":421,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":640,\"vw\":640,\"top\":182,\"bottom\":450,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "workers: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        }
+      ],
+      "reflow": [
+        {
+          "mode": "320 px",
+          "id": "b2c",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "workers",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "monitoring",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "b2c",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "workers",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "monitoring",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        }
+      ],
+      "rtl": [
+        {
+          "id": "b2c",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1022,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "workers",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1084,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "withdraw",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": 484,
+          "dialog": 720,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "monitoring",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "mobile",
+          "vw": 375,
+          "doc": 375,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": null,
+          "close": 36,
+          "dialog": 188,
+          "back": 339,
+          "title": null,
+          "thFirst": null,
+          "checkbox": 349,
+          "chevron": "matrix(-1, 0, 0, 1, 0, 0)|none",
+          "numbersReordered": []
+        },
+        {
+          "id": "css",
+          "physical": {
+            "border-right": 1,
+            "border-left": 4,
+            "padding-right": 2,
+            "padding-left": 1,
+            "left:": 47,
+            "right:": 24
+          },
+          "logical": 31,
+          "rtlRules": 2
+        }
+      ]
+    },
+    "firefox": {
+      "date": "2026-12-08",
+      "engine": "firefox",
+      "keyboardMode": "platform-default",
+      "browserVersion": "155.0",
+      "fit": true,
+      "checks": [
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":24,\"right\":296,\"vw\":320,\"top\":124,\"bottom\":516,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":320,\"vw\":320,\"top\":372,\"bottom\":640,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":40,\"right\":600,\"vw\":640,\"top\":29,\"bottom\":421,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":640,\"vw\":640,\"top\":182,\"bottom\":450,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "workers: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        }
+      ],
+      "reflow": [
+        {
+          "mode": "320 px",
+          "id": "b2c",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "workers",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "monitoring",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "b2c",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "workers",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "monitoring",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        }
+      ],
+      "rtl": [
+        {
+          "id": "b2c",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1022,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "workers",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1084,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "withdraw",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": 484,
+          "dialog": 720,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "monitoring",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "mobile",
+          "vw": 375,
+          "doc": 375,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": null,
+          "close": 36,
+          "dialog": 188,
+          "back": 339,
+          "title": null,
+          "thFirst": null,
+          "checkbox": 349,
+          "chevron": "matrix(-1, 0, 0, 1, 0, 0)|none",
+          "numbersReordered": []
+        },
+        {
+          "id": "css",
+          "physical": {
+            "border-right": 1,
+            "border-left": 4,
+            "padding-right": 2,
+            "padding-left": 1,
+            "left:": 47,
+            "right:": 24
+          },
+          "logical": 31,
+          "rtlRules": 2
+        }
+      ]
+    },
+    "webkit": {
+      "date": "2026-12-08",
+      "engine": "webkit",
+      "keyboardMode": "platform-default",
+      "browserVersion": "26.6",
+      "fit": true,
+      "checks": [
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":24,\"right\":296,\"vw\":320,\"top\":124,\"bottom\":516,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 320 px: подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 320 px: окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":320,\"vw\":320,\"top\":372,\"bottom\":640,\"vh\":640,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "b2c · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 1"
+        },
+        {
+          "part": "reflow",
+          "name": "workers · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "withdraw · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":40,\"right\":600,\"vw\":640,\"top\":29,\"bottom\":421,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "monitoring · 200 % (1280 → 640): подписи оси X не наезжают друг на друга",
+          "ok": true,
+          "extra": "графиков с наложением: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): нет горизонтальной прокрутки страницы, ничего не уходит за край",
+          "ok": true,
+          "extra": "обрезано «…»: 0"
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): числовые значения не обрезаны «…» (суммы, показатели)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "reflow",
+          "name": "mobile · окно · 200 % (1280 → 640): окно в пределах экрана, последняя кнопка достижима",
+          "ok": true,
+          "extra": "{\"left\":0,\"right\":640,\"vw\":640,\"top\":182,\"bottom\":450,\"vh\":450,\"lastBtn\":true}"
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "b2c: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "workers: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "workers: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "withdraw: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "monitoring: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: dir=rtl — нет горизонтальной прокрутки, ничего за краем",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: раскладка отражена (сайдбар, заголовок, крестик, «Назад», первая колонка)",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "part": "rtl",
+          "name": "mobile: числа и суммы не переставлены (порядок цифр как в LTR)",
+          "ok": true,
+          "extra": "0: "
+        }
+      ],
+      "reflow": [
+        {
+          "mode": "320 px",
+          "id": "b2c",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "workers",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "withdraw · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "monitoring",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "320 px",
+          "id": "mobile · окно",
+          "vw": 320,
+          "doc": 320,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "b2c",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "workers",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ]
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "withdraw · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "monitoring",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        },
+        {
+          "mode": "200 % (1280 → 640)",
+          "id": "mobile · окно",
+          "vw": 640,
+          "doc": 640,
+          "off": [],
+          "clip": [],
+          "ellipsis": []
+        }
+      ],
+      "rtl": [
+        {
+          "id": "b2c",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1022,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "workers",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [
+            "emcd-check__label «Выбрать все»"
+          ],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": 1084,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "withdraw",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": 484,
+          "dialog": 720,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "monitoring",
+          "vw": 1440,
+          "doc": 1440,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": 1314,
+          "close": null,
+          "dialog": null,
+          "back": null,
+          "title": 1440,
+          "thFirst": null,
+          "checkbox": null,
+          "chevron": null,
+          "numbersReordered": []
+        },
+        {
+          "id": "mobile",
+          "vw": 375,
+          "doc": 375,
+          "off": [],
+          "clip": [],
+          "ellipsis": [],
+          "sidebar": null,
+          "close": 36,
+          "dialog": 188,
+          "back": 339,
+          "title": null,
+          "thFirst": null,
+          "checkbox": 349,
+          "chevron": "matrix(-1, 0, 0, 1, 0, 0)|none",
+          "numbersReordered": []
+        },
+        {
+          "id": "css",
+          "physical": {
+            "border-right": 1,
+            "border-left": 4,
+            "padding-right": 2,
+            "padding-left": 1,
+            "left:": 47,
+            "right:": 24
+          },
+          "logical": 31,
+          "rtlRules": 2
+        }
+      ]
+    }
+  },
+  "selectedCss": {
+    "checks": 10,
+    "failures": 0
+  },
+  "contractsCheck": {
+    "exitCode": 1,
+    "remainingErrors": [
+      "CDS bundle.js differs from published snapshot",
+      "CDS index.d.ts differs from published snapshot"
+    ],
+    "postChainChecks": "patterns, cds-registry, parity, agent-docs passed; parity has four pre-existing advisory platform contracts"
+  }
+}

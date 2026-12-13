@@ -1,0 +1,321 @@
+{
+  "fileKey": "UDjWvuTrGircdBfkWG5Apq",
+  "setId": "199:227",
+  "pageId": "364:4625",
+  "defaultId": "199:218",
+  "totalVariants": [
+    {
+      "id": "199:221",
+      "name": "Emphasis=Total, Leader=Off, State=Default",
+      "width": 360,
+      "height": 45,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "strokeTopWeight": 1,
+      "strokeAlign": "INSIDE",
+      "strokesIncludedInLayout": true,
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:227658386b600eea86e468daa8a46cd9b39284e3/593:1279"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "strokeTopWeight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:0ca2fe6a528c8ab052496361916cd979092613ee/593:709"
+        },
+        "minWidth": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:3994ef5d95bdf1e70f4e1aefafceccc0946f2202/593:1527"
+        },
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:a7ae1139fd4b8ffae518954c16be6e09ec918dda/593:494"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2101:2205",
+      "name": "Emphasis=Total, Leader=On, State=Default",
+      "width": 360,
+      "height": 45,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "strokeTopWeight": 1,
+      "strokeAlign": "INSIDE",
+      "strokesIncludedInLayout": true,
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:227658386b600eea86e468daa8a46cd9b39284e3/593:1279"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "strokeTopWeight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:0ca2fe6a528c8ab052496361916cd979092613ee/593:709"
+        },
+        "minWidth": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:3994ef5d95bdf1e70f4e1aefafceccc0946f2202/593:1527"
+        },
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:a7ae1139fd4b8ffae518954c16be6e09ec918dda/593:494"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2341:845",
+      "name": "Emphasis=Total, Leader=Off, State=Skeleton",
+      "width": 360,
+      "height": 45,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "strokeTopWeight": 1,
+      "strokeAlign": "INSIDE",
+      "strokesIncludedInLayout": true,
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:227658386b600eea86e468daa8a46cd9b39284e3/593:1279"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "strokeTopWeight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:0ca2fe6a528c8ab052496361916cd979092613ee/593:709"
+        },
+        "minWidth": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:3994ef5d95bdf1e70f4e1aefafceccc0946f2202/593:1527"
+        },
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:a7ae1139fd4b8ffae518954c16be6e09ec918dda/593:494"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2341:861",
+      "name": "Emphasis=Total, Leader=On, State=Skeleton",
+      "width": 360,
+      "height": 45,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "strokeTopWeight": 1,
+      "strokeAlign": "INSIDE",
+      "strokesIncludedInLayout": true,
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:227658386b600eea86e468daa8a46cd9b39284e3/593:1279"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "strokeTopWeight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:0ca2fe6a528c8ab052496361916cd979092613ee/593:709"
+        },
+        "minWidth": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:3994ef5d95bdf1e70f4e1aefafceccc0946f2202/593:1527"
+        },
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:a7ae1139fd4b8ffae518954c16be6e09ec918dda/593:494"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3400:3535",
+      "name": "Emphasis=Total, Leader=Off, State=No data",
+      "width": 360,
+      "height": 45,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "strokeTopWeight": 1,
+      "strokeAlign": "INSIDE",
+      "strokesIncludedInLayout": true,
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:227658386b600eea86e468daa8a46cd9b39284e3/593:1279"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "strokeTopWeight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:0ca2fe6a528c8ab052496361916cd979092613ee/593:709"
+        },
+        "minWidth": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:3994ef5d95bdf1e70f4e1aefafceccc0946f2202/593:1527"
+        },
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:a7ae1139fd4b8ffae518954c16be6e09ec918dda/593:494"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3400:3539",
+      "name": "Emphasis=Total, Leader=Off, State=Stale",
+      "width": 360,
+      "height": 45,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "strokeTopWeight": 1,
+      "strokeAlign": "INSIDE",
+      "strokesIncludedInLayout": true,
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:227658386b600eea86e468daa8a46cd9b39284e3/593:1279"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "strokeTopWeight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:0ca2fe6a528c8ab052496361916cd979092613ee/593:709"
+        },
+        "minWidth": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:3994ef5d95bdf1e70f4e1aefafceccc0946f2202/593:1527"
+        },
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:a7ae1139fd4b8ffae518954c16be6e09ec918dda/593:494"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3400:3557",
+      "name": "Emphasis=Total, Leader=On, State=No data",
+      "width": 360,
+      "height": 45,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "strokeTopWeight": 1,
+      "strokeAlign": "INSIDE",
+      "strokesIncludedInLayout": true,
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:227658386b600eea86e468daa8a46cd9b39284e3/593:1279"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "strokeTopWeight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:0ca2fe6a528c8ab052496361916cd979092613ee/593:709"
+        },
+        "minWidth": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:3994ef5d95bdf1e70f4e1aefafceccc0946f2202/593:1527"
+        },
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:a7ae1139fd4b8ffae518954c16be6e09ec918dda/593:494"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3400:3562",
+      "name": "Emphasis=Total, Leader=On, State=Stale",
+      "width": 360,
+      "height": 45,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "strokeTopWeight": 1,
+      "strokeAlign": "INSIDE",
+      "strokesIncludedInLayout": true,
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:227658386b600eea86e468daa8a46cd9b39284e3/593:1279"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/593:1277"
+        },
+        "strokeTopWeight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:0ca2fe6a528c8ab052496361916cd979092613ee/593:709"
+        },
+        "minWidth": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:3994ef5d95bdf1e70f4e1aefafceccc0946f2202/593:1527"
+        },
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:a7ae1139fd4b8ffae518954c16be6e09ec918dda/593:494"
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Read-only original Figma geometry; no mutations, not a full component parity audit"
+}

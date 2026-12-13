@@ -1,0 +1,916 @@
+{
+  "pageId": "3467:2",
+  "horizontal3Before": {
+    "root": 280,
+    "items": 365,
+    "autoStretch": false
+  },
+  "cases": [
+    {
+      "type": "Checkbox",
+      "w": 280,
+      "count": 7,
+      "id": "3467:4",
+      "frame": "3467:3",
+      "actual": [
+        280,
+        300
+      ],
+      "visibleCount": 7,
+      "items": {
+        "w": 280,
+        "h": 240,
+        "wrap": "NO_WRAP",
+        "sizing": "FILL"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3467:4;631:719;1927:17014;1845:457",
+          "text": "Автоматическое ограничение потребления 1",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:4;631:734;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 2",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:4;631:747;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 3",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:4;3462:6051;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 4",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:4;3462:6066;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 5",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:4;3462:6081;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 6",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:4;3462:6096;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 7",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Checkbox",
+      "w": 480,
+      "count": 7,
+      "id": "3467:135",
+      "frame": "3467:134",
+      "actual": [
+        480,
+        300
+      ],
+      "visibleCount": 7,
+      "items": {
+        "w": 480,
+        "h": 240,
+        "wrap": "NO_WRAP",
+        "sizing": "FILL"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3467:135;631:719;1927:17014;1845:457",
+          "text": "Автоматическое ограничение потребления 1",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:135;631:734;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 2",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:135;631:747;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 3",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:135;3462:6051;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 4",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:135;3462:6066;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 5",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:135;3462:6081;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 6",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:135;3462:6096;1927:16798;1845:457",
+          "text": "Автоматическое ограничение потребления 7",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Radio",
+      "w": 280,
+      "count": 7,
+      "id": "3467:191",
+      "frame": "3467:190",
+      "actual": [
+        280,
+        300
+      ],
+      "visibleCount": 7,
+      "items": {
+        "w": 280,
+        "h": 240,
+        "wrap": "NO_WRAP",
+        "sizing": "FILL"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3467:191;631:1770;1927:4973;1845:457",
+          "text": "Автоматическое ограничение потребления 1",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:191;631:1784;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 2",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:191;631:1797;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 3",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:191;3462:6411;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 4",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:191;3462:6426;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 5",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:191;3462:6441;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 6",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:191;3462:6456;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 7",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Radio",
+      "w": 480,
+      "count": 7,
+      "id": "3467:247",
+      "frame": "3467:246",
+      "actual": [
+        480,
+        300
+      ],
+      "visibleCount": 7,
+      "items": {
+        "w": 480,
+        "h": 240,
+        "wrap": "NO_WRAP",
+        "sizing": "FILL"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3467:247;631:1770;1927:4973;1845:457",
+          "text": "Автоматическое ограничение потребления 1",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:247;631:1784;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 2",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:247;631:1797;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 3",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:247;3462:6411;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 4",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:247;3462:6426;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 5",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:247;3462:6441;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 6",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:247;3462:6456;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 7",
+          "font": "Roobert PRO",
+          "w": 448,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Toggle",
+      "w": 280,
+      "count": 7,
+      "id": "3467:303",
+      "frame": "3467:302",
+      "actual": [
+        280,
+        328
+      ],
+      "visibleCount": 7,
+      "items": {
+        "w": 280,
+        "h": 268,
+        "wrap": "NO_WRAP",
+        "sizing": "FILL"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3467:303;631:2923;1926:4304;1845:605",
+          "text": "Автоматическое ограничение потребления 1",
+          "font": "Roobert PRO",
+          "w": 220,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:303;631:2937;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 2",
+          "font": "Roobert PRO",
+          "w": 220,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:303;631:2951;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 3",
+          "font": "Roobert PRO",
+          "w": 220,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:303;3462:6719;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 4",
+          "font": "Roobert PRO",
+          "w": 220,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:303;3462:6735;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 5",
+          "font": "Roobert PRO",
+          "w": 220,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:303;3462:6751;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 6",
+          "font": "Roobert PRO",
+          "w": 220,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:303;3462:6767;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 7",
+          "font": "Roobert PRO",
+          "w": 220,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Toggle",
+      "w": 480,
+      "count": 7,
+      "id": "3467:359",
+      "frame": "3467:358",
+      "actual": [
+        480,
+        328
+      ],
+      "visibleCount": 7,
+      "items": {
+        "w": 480,
+        "h": 268,
+        "wrap": "NO_WRAP",
+        "sizing": "FILL"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3467:359;631:2923;1926:4304;1845:605",
+          "text": "Автоматическое ограничение потребления 1",
+          "font": "Roobert PRO",
+          "w": 420,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:359;631:2937;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 2",
+          "font": "Roobert PRO",
+          "w": 420,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:359;631:2951;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 3",
+          "font": "Roobert PRO",
+          "w": 420,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:359;3462:6719;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 4",
+          "font": "Roobert PRO",
+          "w": 420,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:359;3462:6735;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 5",
+          "font": "Roobert PRO",
+          "w": 420,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:359;3462:6751;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 6",
+          "font": "Roobert PRO",
+          "w": 420,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:359;3462:6767;1926:4188;1845:605",
+          "text": "Автоматическое ограничение потребления 7",
+          "font": "Roobert PRO",
+          "w": 420,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Checkbox",
+      "w": 280,
+      "count": 2,
+      "direction": "Horizontal",
+      "id": "3467:415",
+      "frame": "3467:414",
+      "actual": [
+        280,
+        84
+      ],
+      "visibleCount": 2,
+      "items": {
+        "w": 202,
+        "h": 24,
+        "wrap": "WRAP",
+        "sizing": "HUG"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3467:415;631:989;1927:17014;1845:457",
+          "text": "Канал 1",
+          "font": "Roobert PRO",
+          "w": 55,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:415;631:1004;1927:16798;1845:457",
+          "text": "Канал 2",
+          "font": "Roobert PRO",
+          "w": 59,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Checkbox",
+      "w": 280,
+      "count": 7,
+      "rtl": true,
+      "id": "3467:471",
+      "frame": "3467:470",
+      "actual": [
+        280,
+        300
+      ],
+      "visibleCount": 7,
+      "items": {
+        "w": 280,
+        "h": 240,
+        "wrap": "NO_WRAP",
+        "sizing": "FILL"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3467:471;631:719;1927:17726;1845:529",
+          "text": "إعدادات الإشعارات التلقائية 1",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:471;631:734;1927:17510;1845:529",
+          "text": "إعدادات الإشعارات التلقائية 2",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:471;631:747;1927:17510;1845:529",
+          "text": "إعدادات الإشعارات التلقائية 3",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:471;3462:6051;1927:17510;1845:529",
+          "text": "إعدادات الإشعارات التلقائية 4",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:471;3462:6066;1927:17510;1845:529",
+          "text": "إعدادات الإشعارات التلقائية 5",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:471;3462:6081;1927:17510;1845:529",
+          "text": "إعدادات الإشعارات التلقائية 6",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:471;3462:6096;1927:17510;1845:529",
+          "text": "إعدادات الإشعارات التلقائية 7",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Radio",
+      "w": 280,
+      "count": 7,
+      "noLabels": true,
+      "id": "3467:527",
+      "frame": "3467:526",
+      "actual": [
+        280,
+        240
+      ],
+      "visibleCount": 7,
+      "items": {
+        "w": 280,
+        "h": 240,
+        "wrap": "NO_WRAP",
+        "sizing": "FILL"
+      },
+      "header": [],
+      "texts": [
+        {
+          "id": "I3467:527;631:1770;1927:4973;1845:457",
+          "text": "Автоматическое ограничение потребления 1",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:527;631:1784;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 2",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:527;631:1797;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 3",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:527;3462:6411;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 4",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:527;3462:6426;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 5",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:527;3462:6441;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 6",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3467:527;3462:6456;1927:4757;1845:457",
+          "text": "Автоматическое ограничение потребления 7",
+          "font": "Roobert PRO",
+          "w": 248,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "type": "Checkbox",
+      "w": 280,
+      "count": 3,
+      "direction": "Horizontal",
+      "explicitItemsFill": true,
+      "id": "3469:1392",
+      "frame": "3469:1391",
+      "actual": [
+        280,
+        132
+      ],
+      "visibleCount": 3,
+      "items": {
+        "w": 280,
+        "h": 72,
+        "wrap": "WRAP",
+        "sizing": "FILL"
+      },
+      "header": [
+        {
+          "name": "label",
+          "visible": true
+        },
+        {
+          "name": "helper",
+          "visible": true
+        }
+      ],
+      "texts": [
+        {
+          "id": "I3469:1392;631:989;1927:17014;1845:457",
+          "text": "Выплаты",
+          "font": "Roobert PRO",
+          "w": 69,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3469:1392;631:1004;1927:16798;1845:457",
+          "text": "Новости пула",
+          "font": "Roobert PRO",
+          "w": 103,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        },
+        {
+          "id": "I3469:1392;631:1017;1927:16798;1845:457",
+          "text": "Акции",
+          "font": "Roobert PRO",
+          "w": 49,
+          "h": 24,
+          "lines": 1,
+          "truncation": "ENDING",
+          "inside": true
+        }
+      ]
+    }
+  ]
+}

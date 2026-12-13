@@ -1,0 +1,4361 @@
+{
+ "date": "2026-12-09",
+ "scope": "QA prototype only; original Selection group 631:1256 not mutated",
+ "pageId": "3450:1616",
+ "cloneId": "3450:1617",
+ "originalBefore": {
+  "id": "631:1256",
+  "variants": 28,
+  "defaultId": "631:716",
+  "defs": {
+   "Show label#631:0": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "Show helper#631:13": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "Label#631:26": {
+    "type": "TEXT",
+    "defaultValue": "Уведомления"
+   },
+   "Helper#631:39": {
+    "type": "TEXT",
+    "defaultValue": "Можно выбрать несколько"
+   },
+   "Type": {
+    "type": "VARIANT",
+    "defaultValue": "Checkbox",
+    "variantOptions": [
+     "Checkbox",
+     "Radio",
+     "Toggle"
+    ]
+   },
+   "Direction": {
+    "type": "VARIANT",
+    "defaultValue": "Vertical",
+    "variantOptions": [
+     "Vertical",
+     "Horizontal"
+    ]
+   },
+   "Size": {
+    "type": "VARIANT",
+    "defaultValue": "M",
+    "variantOptions": [
+     "S",
+     "M"
+    ]
+   },
+   "State": {
+    "type": "VARIANT",
+    "defaultValue": "Default",
+    "variantOptions": [
+     "Default",
+     "Error",
+     "Disabled"
+    ]
+   }
+  }
+ },
+ "binding": {
+  "cloneId": "3450:1617",
+  "slotKey": "Items#3451:0",
+  "boundIds": [
+   "3450:1620",
+   "3450:1627",
+   "3450:1634",
+   "3450:1641",
+   "3450:1648",
+   "3450:1655",
+   "3450:1662",
+   "3450:1669",
+   "3450:1676",
+   "3450:1683",
+   "3450:1690",
+   "3450:1697",
+   "3450:1704",
+   "3450:1711",
+   "3450:1718",
+   "3450:1725",
+   "3450:1732",
+   "3450:1739",
+   "3450:1746",
+   "3450:1753",
+   "3450:1760",
+   "3450:1767",
+   "3450:1774",
+   "3450:1781",
+   "3450:1788",
+   "3450:1795",
+   "3450:1802",
+   "3450:1809"
+  ]
+ },
+ "before": [
+  {
+   "id": "3450:1814",
+   "props": {
+    "Show helper#631:13": false,
+    "Helper#631:39": "Existing helper 0",
+    "Label#631:26": "QA override 0",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slot": {
+    "id": "I3450:1814;3450:1641",
+    "type": "FRAME",
+    "refs": {}
+   },
+   "items": [
+    [
+     "I3450:1814;3450:1642",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Existing item 0"
+     ]
+    ],
+    [
+     "I3450:1814;3450:1643",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     "I3450:1814;3450:1644",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:1909",
+   "props": {
+    "Helper#631:39": "Existing helper 1",
+    "Show helper#631:13": true,
+    "Label#631:26": "QA override 1",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Error"
+   },
+   "slot": {
+    "id": "I3450:1909;3450:1648",
+    "type": "FRAME",
+    "refs": {}
+   },
+   "items": [
+    [
+     "I3450:1909;3450:1649",
+     "Checkbox",
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Existing item 1"
+     ]
+    ],
+    [
+     "I3450:1909;3450:1650",
+     "Checkbox",
+     "M",
+     "Default",
+     "Danger",
+     "On",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     "I3450:1909;3450:1651",
+     "Checkbox",
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2000",
+   "props": {
+    "Helper#631:39": "Existing helper 2",
+    "Label#631:26": "QA override 2",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slot": {
+    "id": "I3450:2000;3450:1655",
+    "type": "FRAME",
+    "refs": {}
+   },
+   "items": [
+    [
+     "I3450:2000;3450:1656",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Existing item 2"
+     ]
+    ],
+    [
+     "I3450:2000;3450:1657",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     "I3450:2000;3450:1658",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2095",
+   "props": {
+    "Helper#631:39": "Existing helper 3",
+    "Label#631:26": "QA override 3",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slot": {
+    "id": "I3450:2095;3450:1725",
+    "type": "FRAME",
+    "refs": {}
+   },
+   "items": [
+    [
+     "I3450:2095;3450:1726",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Existing item 3"
+     ]
+    ],
+    [
+     "I3450:2095;3450:1727",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     "I3450:2095;3450:1728",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2188",
+   "props": {
+    "Helper#631:39": "Existing helper 4",
+    "Label#631:26": "QA override 4",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Error"
+   },
+   "slot": {
+    "id": "I3450:2188;3450:1732",
+    "type": "FRAME",
+    "refs": {}
+   },
+   "items": [
+    [
+     "I3450:2188;3450:1733",
+     "Radio",
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Existing item 4"
+     ]
+    ],
+    [
+     "I3450:2188;3450:1734",
+     "Radio",
+     "M",
+     "Default",
+     "Danger",
+     "On",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     "I3450:2188;3450:1735",
+     "Radio",
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2279",
+   "props": {
+    "Helper#631:39": "Existing helper 5",
+    "Label#631:26": "QA override 5",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slot": {
+    "id": "I3450:2279;3450:1739",
+    "type": "FRAME",
+    "refs": {}
+   },
+   "items": [
+    [
+     "I3450:2279;3450:1740",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Existing item 5"
+     ]
+    ],
+    [
+     "I3450:2279;3450:1741",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     "I3450:2279;3450:1742",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2372",
+   "props": {
+    "Helper#631:39": "Existing helper 6",
+    "Show helper#631:13": true,
+    "Label#631:26": "QA override 6",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slot": {
+    "id": "I3450:2372;3450:1802",
+    "type": "FRAME",
+    "refs": {}
+   },
+   "items": [
+    [
+     "I3450:2372;3450:1803",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "Off",
+     [
+      "Existing item 6"
+     ]
+    ],
+    [
+     "I3450:2372;3450:1804",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "On",
+     [
+      "Уведомления"
+     ]
+    ],
+    [
+     "I3450:2372;3450:1805",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2469",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 7",
+    "Label#631:26": "QA override 7",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slot": {
+    "id": "I3450:2469;3450:1809",
+    "type": "FRAME",
+    "refs": {}
+   },
+   "items": [
+    [
+     "I3450:2469;3450:1810",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Existing item 7"
+     ]
+    ],
+    [
+     "I3450:2469;3450:1811",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "On",
+     [
+      "Уведомления"
+     ]
+    ],
+    [
+     "I3450:2469;3450:1812",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  }
+ ],
+ "afterConversion": [
+  {
+   "id": "3450:1814",
+   "props": {
+    "Show helper#631:13": false,
+    "Helper#631:39": "Existing helper 0",
+    "Label#631:26": "QA override 0",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slot": {
+    "id": "I3450:1814;3450:1641",
+    "name": "Items",
+    "type": "SLOT",
+    "refs": {
+     "slotContentId": "Items#3451:0"
+    }
+   },
+   "items": [
+    [
+     "I3450:1814;3450:1642",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Existing item 0"
+     ]
+    ],
+    [
+     "I3450:1814;3450:1643",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     "I3450:1814;3450:1644",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:1909",
+   "props": {
+    "Helper#631:39": "Existing helper 1",
+    "Show helper#631:13": true,
+    "Label#631:26": "QA override 1",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Error"
+   },
+   "slot": {
+    "id": "I3450:1909;3450:1648",
+    "name": "Items",
+    "type": "SLOT",
+    "refs": {
+     "slotContentId": "Items#3451:0"
+    }
+   },
+   "items": [
+    [
+     "I3450:1909;3450:1649",
+     "Checkbox",
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Existing item 1"
+     ]
+    ],
+    [
+     "I3450:1909;3450:1650",
+     "Checkbox",
+     "M",
+     "Default",
+     "Danger",
+     "On",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     "I3450:1909;3450:1651",
+     "Checkbox",
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2000",
+   "props": {
+    "Helper#631:39": "Existing helper 2",
+    "Label#631:26": "QA override 2",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slot": {
+    "id": "I3450:2000;3450:1655",
+    "name": "Items",
+    "type": "SLOT",
+    "refs": {
+     "slotContentId": "Items#3451:0"
+    }
+   },
+   "items": [
+    [
+     "I3450:2000;3450:1656",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Existing item 2"
+     ]
+    ],
+    [
+     "I3450:2000;3450:1657",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     "I3450:2000;3450:1658",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2095",
+   "props": {
+    "Helper#631:39": "Existing helper 3",
+    "Label#631:26": "QA override 3",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slot": {
+    "id": "I3450:2095;3450:1725",
+    "name": "Items",
+    "type": "SLOT",
+    "refs": {
+     "slotContentId": "Items#3451:0"
+    }
+   },
+   "items": [
+    [
+     "I3450:2095;3450:1726",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Existing item 3"
+     ]
+    ],
+    [
+     "I3450:2095;3450:1727",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     "I3450:2095;3450:1728",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2188",
+   "props": {
+    "Helper#631:39": "Existing helper 4",
+    "Label#631:26": "QA override 4",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Error"
+   },
+   "slot": {
+    "id": "I3450:2188;3450:1732",
+    "name": "Items",
+    "type": "SLOT",
+    "refs": {
+     "slotContentId": "Items#3451:0"
+    }
+   },
+   "items": [
+    [
+     "I3450:2188;3450:1733",
+     "Radio",
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Existing item 4"
+     ]
+    ],
+    [
+     "I3450:2188;3450:1734",
+     "Radio",
+     "M",
+     "Default",
+     "Danger",
+     "On",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     "I3450:2188;3450:1735",
+     "Radio",
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2279",
+   "props": {
+    "Helper#631:39": "Existing helper 5",
+    "Label#631:26": "QA override 5",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slot": {
+    "id": "I3450:2279;3450:1739",
+    "name": "Items",
+    "type": "SLOT",
+    "refs": {
+     "slotContentId": "Items#3451:0"
+    }
+   },
+   "items": [
+    [
+     "I3450:2279;3450:1740",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Existing item 5"
+     ]
+    ],
+    [
+     "I3450:2279;3450:1741",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     "I3450:2279;3450:1742",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2372",
+   "props": {
+    "Helper#631:39": "Existing helper 6",
+    "Show helper#631:13": true,
+    "Label#631:26": "QA override 6",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slot": {
+    "id": "I3450:2372;3450:1802",
+    "name": "Items",
+    "type": "SLOT",
+    "refs": {
+     "slotContentId": "Items#3451:0"
+    }
+   },
+   "items": [
+    [
+     "I3450:2372;3450:1803",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "Off",
+     [
+      "Existing item 6"
+     ]
+    ],
+    [
+     "I3450:2372;3450:1804",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "On",
+     [
+      "Уведомления"
+     ]
+    ],
+    [
+     "I3450:2372;3450:1805",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2469",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 7",
+    "Label#631:26": "QA override 7",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slot": {
+    "id": "I3450:2469;3450:1809",
+    "name": "Items",
+    "type": "SLOT",
+    "refs": {
+     "slotContentId": "Items#3451:0"
+    }
+   },
+   "items": [
+    [
+     "I3450:2469;3450:1810",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Existing item 7"
+     ]
+    ],
+    [
+     "I3450:2469;3450:1811",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "On",
+     [
+      "Уведомления"
+     ]
+    ],
+    [
+     "I3450:2469;3450:1812",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  }
+ ],
+ "convertedMasters": [
+  {
+   "id": "3450:1618",
+   "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Default",
+   "slots": [
+    {
+     "id": "3450:1620",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1625",
+   "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Error",
+   "slots": [
+    {
+     "id": "3450:1627",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1632",
+   "name": "Type=Checkbox, Direction=Vertical, Size=S, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1634",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1639",
+   "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Default",
+   "slots": [
+    {
+     "id": "3450:1641",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1646",
+   "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Error",
+   "slots": [
+    {
+     "id": "3450:1648",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1653",
+   "name": "Type=Checkbox, Direction=Vertical, Size=M, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1655",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1660",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Default",
+   "slots": [
+    {
+     "id": "3450:1662",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1667",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Error",
+   "slots": [
+    {
+     "id": "3450:1669",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1674",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=S, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1676",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1681",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Default",
+   "slots": [
+    {
+     "id": "3450:1683",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1688",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Error",
+   "slots": [
+    {
+     "id": "3450:1690",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1695",
+   "name": "Type=Checkbox, Direction=Horizontal, Size=M, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1697",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1702",
+   "name": "Type=Radio, Direction=Vertical, Size=S, State=Default",
+   "slots": [
+    {
+     "id": "3450:1704",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1709",
+   "name": "Type=Radio, Direction=Vertical, Size=S, State=Error",
+   "slots": [
+    {
+     "id": "3450:1711",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1716",
+   "name": "Type=Radio, Direction=Vertical, Size=S, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1718",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1723",
+   "name": "Type=Radio, Direction=Vertical, Size=M, State=Default",
+   "slots": [
+    {
+     "id": "3450:1725",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1730",
+   "name": "Type=Radio, Direction=Vertical, Size=M, State=Error",
+   "slots": [
+    {
+     "id": "3450:1732",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1737",
+   "name": "Type=Radio, Direction=Vertical, Size=M, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1739",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1744",
+   "name": "Type=Radio, Direction=Horizontal, Size=S, State=Default",
+   "slots": [
+    {
+     "id": "3450:1746",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1751",
+   "name": "Type=Radio, Direction=Horizontal, Size=S, State=Error",
+   "slots": [
+    {
+     "id": "3450:1753",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1758",
+   "name": "Type=Radio, Direction=Horizontal, Size=S, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1760",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1765",
+   "name": "Type=Radio, Direction=Horizontal, Size=M, State=Default",
+   "slots": [
+    {
+     "id": "3450:1767",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1772",
+   "name": "Type=Radio, Direction=Horizontal, Size=M, State=Error",
+   "slots": [
+    {
+     "id": "3450:1774",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1779",
+   "name": "Type=Radio, Direction=Horizontal, Size=M, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1781",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1786",
+   "name": "Type=Toggle, Direction=Vertical, Size=S, State=Default",
+   "slots": [
+    {
+     "id": "3450:1788",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1793",
+   "name": "Type=Toggle, Direction=Vertical, Size=S, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1795",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1800",
+   "name": "Type=Toggle, Direction=Vertical, Size=M, State=Default",
+   "slots": [
+    {
+     "id": "3450:1802",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "3450:1807",
+   "name": "Type=Toggle, Direction=Vertical, Size=M, State=Disabled",
+   "slots": [
+    {
+     "id": "3450:1809",
+     "name": "Items",
+     "type": "SLOT",
+     "refs": {
+      "slotContentId": "Items#3451:0"
+     },
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "stateSwitch": [
+  {
+   "id": "3450:1814",
+   "props": {
+    "Helper#631:39": "Existing helper 0",
+    "Label#631:26": "QA override 0",
+    "Show helper#631:13": false,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slotId": "I3450:1814;3450:1655",
+   "items": [
+    [
+     "I3450:1814;3450:1656",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:1814;3450:1657",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:1814;3450:1658",
+     "Checkbox",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:1909",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 1",
+    "Label#631:26": "QA override 1",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slotId": "I3450:1909;3450:1641",
+   "items": [
+    [
+     "I3450:1909;3450:1642",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Existing item 1"
+     ]
+    ],
+    [
+     "I3450:1909;3450:1643",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:1909;3450:1644",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2000",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 2",
+    "Label#631:26": "QA override 2",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slotId": "I3450:2000;3450:1641",
+   "items": [
+    [
+     "I3450:2000;3450:1642",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:2000;3450:1643",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:2000;3450:1644",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2095",
+   "props": {
+    "Helper#631:39": "Existing helper 3",
+    "Label#631:26": "QA override 3",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slotId": "I3450:2095;3450:1739",
+   "items": [
+    [
+     "I3450:2095;3450:1740",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2095;3450:1741",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2095;3450:1742",
+     "Radio",
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2188",
+   "props": {
+    "Helper#631:39": "Existing helper 4",
+    "Label#631:26": "QA override 4",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slotId": "I3450:2188;3450:1725",
+   "items": [
+    [
+     "I3450:2188;3450:1726",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Existing item 4"
+     ]
+    ],
+    [
+     "I3450:2188;3450:1727",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2188;3450:1728",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2279",
+   "props": {
+    "Helper#631:39": "Existing helper 5",
+    "Label#631:26": "QA override 5",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slotId": "I3450:2279;3450:1725",
+   "items": [
+    [
+     "I3450:2279;3450:1726",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2279;3450:1727",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2279;3450:1728",
+     "Radio",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2372",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 6",
+    "Label#631:26": "QA override 6",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "slotId": "I3450:2372;3450:1809",
+   "items": [
+    [
+     "I3450:2372;3450:1810",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     "I3450:2372;3450:1811",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "On",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     "I3450:2372;3450:1812",
+     "Toggle",
+     "M",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2469",
+   "props": {
+    "Helper#631:39": "Existing helper 7",
+    "Show helper#631:13": true,
+    "Label#631:26": "QA override 7",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "slotId": "I3450:2469;3450:1802",
+   "items": [
+    [
+     "I3450:2469;3450:1803",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "Off",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     "I3450:2469;3450:1804",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "On",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     "I3450:2469;3450:1805",
+     "Toggle",
+     "M",
+     "Default",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  }
+ ],
+ "sizeSwitch": [
+  {
+   "id": "3450:1814",
+   "props": {
+    "Helper#631:39": "Existing helper 0",
+    "Label#631:26": "QA override 0",
+    "Show helper#631:13": false,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Disabled"
+   },
+   "slotId": "I3450:1814;3450:1634",
+   "items": [
+    [
+     "I3450:1814;3450:1635",
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:1814;3450:1636",
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:1814;3450:1637",
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:1909",
+   "props": {
+    "Helper#631:39": "Existing helper 1",
+    "Label#631:26": "QA override 1",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "slotId": "I3450:1909;3450:1620",
+   "items": [
+    [
+     "I3450:1909;3450:1621",
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Existing item 1"
+     ]
+    ],
+    [
+     "I3450:1909;3450:1622",
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:1909;3450:1623",
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2000",
+   "props": {
+    "Helper#631:39": "Existing helper 2",
+    "Label#631:26": "QA override 2",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "slotId": "I3450:2000;3450:1620",
+   "items": [
+    [
+     "I3450:2000;3450:1621",
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:2000;3450:1622",
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Получать уведомления о выплатах"
+     ]
+    ],
+    [
+     "I3450:2000;3450:1623",
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2095",
+   "props": {
+    "Label#631:26": "QA override 3",
+    "Helper#631:39": "Existing helper 3",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Disabled"
+   },
+   "slotId": "I3450:2095;3450:1718",
+   "items": [
+    [
+     "I3450:2095;3450:1719",
+     "Radio",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2095;3450:1720",
+     "Radio",
+     "S",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2095;3450:1721",
+     "Radio",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2188",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 4",
+    "Label#631:26": "QA override 4",
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "slotId": "I3450:2188;3450:1704",
+   "items": [
+    [
+     "I3450:2188;3450:1705",
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Existing item 4"
+     ]
+    ],
+    [
+     "I3450:2188;3450:1706",
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2188;3450:1707",
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2279",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 5",
+    "Label#631:26": "QA override 5",
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "slotId": "I3450:2279;3450:1704",
+   "items": [
+    [
+     "I3450:2279;3450:1705",
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2279;3450:1706",
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Вывод раз в сутки"
+     ]
+    ],
+    [
+     "I3450:2279;3450:1707",
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2372",
+   "props": {
+    "Helper#631:39": "Existing helper 6",
+    "Show helper#631:13": true,
+    "Label#631:26": "QA override 6",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Disabled"
+   },
+   "slotId": "I3450:2372;3450:1795",
+   "items": [
+    [
+     "I3450:2372;3450:1796",
+     "Toggle",
+     "S",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     "I3450:2372;3450:1797",
+     "Toggle",
+     "S",
+     "Disabled",
+     null,
+     "On",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     "I3450:2372;3450:1798",
+     "Toggle",
+     "S",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2469",
+   "props": {
+    "Label#631:26": "QA override 7",
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 7",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "slotId": "I3450:2469;3450:1788",
+   "items": [
+    [
+     "I3450:2469;3450:1789",
+     "Toggle",
+     "S",
+     "Default",
+     null,
+     "Off",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     "I3450:2469;3450:1790",
+     "Toggle",
+     "S",
+     "Default",
+     null,
+     "On",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     "I3450:2469;3450:1791",
+     "Toggle",
+     "S",
+     "Default",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  }
+ ],
+ "typeSwitch": [
+  {
+   "id": "3450:1814",
+   "props": {
+    "Label#631:26": "QA override 0",
+    "Helper#631:39": "Existing helper 0",
+    "Show helper#631:13": false,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Disabled"
+   },
+   "items": [
+    [
+     null,
+     "Radio",
+     "S",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Раз в сутки"
+     ]
+    ],
+    [
+     null,
+     "Radio",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     null,
+     "Radio",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:1909",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 1",
+    "Label#631:26": "QA override 1",
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "items": [
+    [
+     null,
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Раз в сутки"
+     ]
+    ],
+    [
+     null,
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     null,
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2000",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 2",
+    "Label#631:26": "QA override 2",
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "items": [
+    [
+     null,
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Раз в сутки"
+     ]
+    ],
+    [
+     null,
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     null,
+     "Radio",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2095",
+   "props": {
+    "Helper#631:39": "Existing helper 3",
+    "Label#631:26": "QA override 3",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Disabled"
+   },
+   "items": [
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2188",
+   "props": {
+    "Helper#631:39": "Existing helper 4",
+    "Label#631:26": "QA override 4",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "items": [
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2279",
+   "props": {
+    "Helper#631:39": "Existing helper 5",
+    "Label#631:26": "QA override 5",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "items": [
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2372",
+   "props": {
+    "Helper#631:39": "Existing helper 6",
+    "Label#631:26": "QA override 6",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Disabled"
+   },
+   "items": [
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2469",
+   "props": {
+    "Helper#631:39": "Existing helper 7",
+    "Label#631:26": "QA override 7",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "S",
+    "State": "Default"
+   },
+   "items": [
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     null,
+     "Checkbox",
+     "S",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  }
+ ],
+ "inserted": [
+  {
+   "id": "3452:1374",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Можно выбрать несколько",
+    "Label#631:26": "Уведомления",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "w": 295,
+   "h": 192,
+   "slot": {
+    "id": "I3452:1374;3450:1641",
+    "type": "SLOT",
+    "count": 4
+   },
+   "items": [
+    [
+     "I3452:1374;3450:1642",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     "I3452:1374;3450:1643",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     "I3452:1374;3450:1644",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ],
+    [
+     "3453:177",
+     "QA added Checkbox 4",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3452:1499",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Можно выбрать несколько",
+    "Label#631:26": "Уведомления",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "w": 295,
+   "h": 300,
+   "slot": {
+    "id": "I3452:1499;3450:1641",
+    "type": "SLOT",
+    "count": 7
+   },
+   "items": [
+    [
+     "I3452:1499;3450:1642",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     "I3452:1499;3450:1643",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     "I3452:1499;3450:1644",
+     "Checkbox",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ],
+    [
+     "3453:197",
+     "QA added Checkbox 4",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ],
+    [
+     "3453:217",
+     "QA added Checkbox 5",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ],
+    [
+     "3453:233",
+     "QA added Checkbox 6",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ],
+    [
+     "3453:249",
+     "QA added Checkbox 7",
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  }
+ ],
+ "baselineBefore": {
+  "id": "3452:1550",
+  "props": {
+   "Show helper#631:13": false,
+   "Helper#631:39": "Baseline helper",
+   "Label#631:26": "Baseline override",
+   "Show label#631:0": true,
+   "Type": "Checkbox",
+   "Direction": "Vertical",
+   "Size": "M",
+   "State": "Default"
+  },
+  "w": 295,
+  "h": 128,
+  "slot": {
+   "id": "I3452:1550;631:718",
+   "type": "FRAME",
+   "count": 3
+  },
+  "items": [
+   [
+    "I3452:1550;631:719",
+    "Checkbox",
+    "M",
+    "Default",
+    "Default",
+    "Off",
+    [
+     "Existing item baseline"
+    ]
+   ],
+   [
+    "I3452:1550;631:734",
+    "Checkbox",
+    "M",
+    "Default",
+    "Default",
+    "On",
+    [
+     "Новости пула"
+    ]
+   ],
+   [
+    "I3452:1550;631:747",
+    "Checkbox",
+    "M",
+    "Default",
+    "Default",
+    "Off",
+    [
+     "Акции"
+    ]
+   ]
+  ]
+ },
+ "customAndBaselineSwitches": [
+  {
+   "requested": {
+    "State": "Disabled"
+   },
+   "cases": [
+    {
+     "id": "3452:1374",
+     "props": {
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Disabled"
+     },
+     "w": 295,
+     "h": 192,
+     "slot": {
+      "id": "I3452:1374;3450:1655",
+      "type": "SLOT",
+      "count": 4
+     },
+     "items": [
+      [
+       "I3452:1374;3450:1655;3453:193",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Выплаты"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1655;3453:194",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1655;3453:195",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1655;3453:196",
+       "QA added Checkbox 4",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "3452:1499",
+     "props": {
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Disabled"
+     },
+     "w": 295,
+     "h": 300,
+     "slot": {
+      "id": "I3452:1499;3450:1655",
+      "type": "SLOT",
+      "count": 7
+     },
+     "items": [
+      [
+       "I3452:1499;3450:1655;3453:213",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Выплаты"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1655;3453:214",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1655;3453:215",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1655;3453:216",
+       "QA added Checkbox 4",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1655;3453:232",
+       "QA added Checkbox 5",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1655;3453:248",
+       "QA added Checkbox 6",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1655;3453:264",
+       "QA added Checkbox 7",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "3452:1550",
+     "props": {
+      "Helper#631:39": "Baseline helper",
+      "Label#631:26": "Baseline override",
+      "Show helper#631:13": false,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Disabled"
+     },
+     "w": 295,
+     "h": 128,
+     "slot": {
+      "id": "I3452:1550;631:808",
+      "type": "FRAME",
+      "count": 3
+     },
+     "items": [
+      [
+       "I3452:1550;631:809",
+       "Checkbox",
+       "M",
+       "Disabled",
+       "Default",
+       "Off",
+       [
+        "Получать уведомления о выплатах"
+       ]
+      ],
+      [
+       "I3452:1550;631:824",
+       "Checkbox",
+       "M",
+       "Disabled",
+       "Default",
+       "On",
+       [
+        "Получать уведомления о выплатах"
+       ]
+      ],
+      [
+       "I3452:1550;631:837",
+       "Checkbox",
+       "M",
+       "Disabled",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Size": "S"
+   },
+   "cases": [
+    {
+     "id": "3452:1374",
+     "props": {
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "w": 258,
+     "h": 172,
+     "slot": {
+      "id": "I3452:1374;3450:1634",
+      "type": "SLOT",
+      "count": 4
+     },
+     "items": [
+      [
+       "I3452:1374;3450:1634;3453:193",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Выплаты"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1634;3453:194",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1634;3453:195",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1634;3453:196",
+       "QA added Checkbox 4",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "3452:1499",
+     "props": {
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "w": 258,
+     "h": 268,
+     "slot": {
+      "id": "I3452:1499;3450:1634",
+      "type": "SLOT",
+      "count": 7
+     },
+     "items": [
+      [
+       "I3452:1499;3450:1634;3453:213",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Выплаты"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1634;3453:214",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1634;3453:215",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1634;3453:216",
+       "QA added Checkbox 4",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1634;3453:232",
+       "QA added Checkbox 5",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1634;3453:248",
+       "QA added Checkbox 6",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1634;3453:264",
+       "QA added Checkbox 7",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "3452:1550",
+     "props": {
+      "Helper#631:39": "Baseline helper",
+      "Label#631:26": "Baseline override",
+      "Show helper#631:13": false,
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "w": 258,
+     "h": 104,
+     "slot": {
+      "id": "I3452:1550;631:943",
+      "type": "FRAME",
+      "count": 3
+     },
+     "items": [
+      [
+       "I3452:1550;631:944",
+       "Checkbox",
+       "S",
+       "Disabled",
+       "Default",
+       "Off",
+       [
+        "Получать уведомления о выплатах"
+       ]
+      ],
+      [
+       "I3452:1550;631:959",
+       "Checkbox",
+       "S",
+       "Disabled",
+       "Default",
+       "On",
+       [
+        "Получать уведомления о выплатах"
+       ]
+      ],
+      [
+       "I3452:1550;631:972",
+       "Checkbox",
+       "S",
+       "Disabled",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Type": "Radio"
+   },
+   "cases": [
+    {
+     "id": "3452:1374",
+     "props": {
+      "Label#631:26": "Уведомления",
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Radio",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "w": 149,
+     "h": 188,
+     "slot": {
+      "id": "I3452:1374;3450:1718",
+      "type": "SLOT",
+      "count": 4
+     },
+     "items": [
+      [
+       "I3452:1374;3450:1718;3453:193",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Выплаты"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1718;3453:194",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1718;3453:195",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1718;3453:196",
+       "QA added Checkbox 4",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "3452:1499",
+     "props": {
+      "Label#631:26": "Уведомления",
+      "Helper#631:39": "Можно выбрать несколько",
+      "Show helper#631:13": true,
+      "Show label#631:0": true,
+      "Type": "Radio",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "w": 149,
+     "h": 284,
+     "slot": {
+      "id": "I3452:1499;3450:1718",
+      "type": "SLOT",
+      "count": 7
+     },
+     "items": [
+      [
+       "I3452:1499;3450:1718;3453:213",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Выплаты"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1718;3453:214",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1718;3453:215",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1718;3453:216",
+       "QA added Checkbox 4",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1718;3453:232",
+       "QA added Checkbox 5",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1718;3453:248",
+       "QA added Checkbox 6",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1718;3453:264",
+       "QA added Checkbox 7",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "3452:1550",
+     "props": {
+      "Label#631:26": "Baseline override",
+      "Helper#631:39": "Baseline helper",
+      "Show helper#631:13": false,
+      "Show label#631:0": true,
+      "Type": "Radio",
+      "Direction": "Vertical",
+      "Size": "S",
+      "State": "Disabled"
+     },
+     "w": 149,
+     "h": 104,
+     "slot": {
+      "id": "I3452:1550;631:1989",
+      "type": "FRAME",
+      "count": 3
+     },
+     "items": [
+      [
+       "I3452:1550;631:1990",
+       "Radio",
+       "S",
+       "Disabled",
+       "Default",
+       "On",
+       [
+        "Раз в сутки"
+       ]
+      ],
+      [
+       "I3452:1550;631:2004",
+       "Radio",
+       "S",
+       "Disabled",
+       "Default",
+       "Off",
+       [
+        "Раз в неделю"
+       ]
+      ],
+      [
+       "I3452:1550;631:2017",
+       "Radio",
+       "S",
+       "Disabled",
+       "Default",
+       "Off",
+       [
+        "Вручную"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "requested": {
+    "Type": "Checkbox",
+    "Size": "M",
+    "State": "Default"
+   },
+   "cases": [
+    {
+     "id": "3452:1374",
+     "props": {
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "w": 295,
+     "h": 192,
+     "slot": {
+      "id": "I3452:1374;3450:1641",
+      "type": "SLOT",
+      "count": 4
+     },
+     "items": [
+      [
+       "I3452:1374;3450:1641;3453:193",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Выплаты"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1641;3453:194",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1641;3453:195",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1374;3450:1641;3453:196",
+       "QA added Checkbox 4",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "3452:1499",
+     "props": {
+      "Show helper#631:13": true,
+      "Helper#631:39": "Можно выбрать несколько",
+      "Label#631:26": "Уведомления",
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "w": 295,
+     "h": 300,
+     "slot": {
+      "id": "I3452:1499;3450:1641",
+      "type": "SLOT",
+      "count": 7
+     },
+     "items": [
+      [
+       "I3452:1499;3450:1641;3453:213",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Выплаты"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1641;3453:214",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1641;3453:215",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1641;3453:216",
+       "QA added Checkbox 4",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1641;3453:232",
+       "QA added Checkbox 5",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1641;3453:248",
+       "QA added Checkbox 6",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ],
+      [
+       "I3452:1499;3450:1641;3453:264",
+       "QA added Checkbox 7",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "3452:1550",
+     "props": {
+      "Show helper#631:13": false,
+      "Helper#631:39": "Baseline helper",
+      "Label#631:26": "Baseline override",
+      "Show label#631:0": true,
+      "Type": "Checkbox",
+      "Direction": "Vertical",
+      "Size": "M",
+      "State": "Default"
+     },
+     "w": 295,
+     "h": 128,
+     "slot": {
+      "id": "I3452:1550;631:718",
+      "type": "FRAME",
+      "count": 3
+     },
+     "items": [
+      [
+       "I3452:1550;631:719",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Existing item baseline"
+       ]
+      ],
+      [
+       "I3452:1550;631:734",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "On",
+       [
+        "Новости пула"
+       ]
+      ],
+      [
+       "I3452:1550;631:747",
+       "Checkbox",
+       "M",
+       "Default",
+       "Default",
+       "Off",
+       [
+        "Акции"
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "roundtrip": [
+  {
+   "id": "3450:1814",
+   "props": {
+    "Show helper#631:13": false,
+    "Helper#631:39": "Existing helper 0",
+    "Label#631:26": "QA override 0",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "items": [
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:1909",
+   "props": {
+    "Helper#631:39": "Existing helper 1",
+    "Show helper#631:13": true,
+    "Label#631:26": "QA override 1",
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Error"
+   },
+   "items": [
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2000",
+   "props": {
+    "Helper#631:39": "Existing helper 2",
+    "Label#631:26": "QA override 2",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Checkbox",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "items": [
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Выплаты"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Новости пула"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Акции"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2095",
+   "props": {
+    "Helper#631:39": "Existing helper 3",
+    "Label#631:26": "QA override 3",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "items": [
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Default",
+     "On",
+     [
+      "Раз в сутки"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2188",
+   "props": {
+    "Helper#631:39": "Existing helper 4",
+    "Label#631:26": "QA override 4",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Error"
+   },
+   "items": [
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Раз в сутки"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     "Danger",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2279",
+   "props": {
+    "Helper#631:39": "Existing helper 5",
+    "Label#631:26": "QA override 5",
+    "Show helper#631:13": true,
+    "Show label#631:0": true,
+    "Type": "Radio",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "items": [
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     "Default",
+     "On",
+     [
+      "Раз в сутки"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Раз в неделю"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     "Default",
+     "Off",
+     [
+      "Вручную"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2372",
+   "props": {
+    "Helper#631:39": "Existing helper 6",
+    "Show helper#631:13": true,
+    "Label#631:26": "QA override 6",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Default"
+   },
+   "items": [
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     null,
+     "On",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     null,
+     "Off",
+     [
+      "Уведомления"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Default",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3450:2469",
+   "props": {
+    "Show helper#631:13": true,
+    "Helper#631:39": "Existing helper 7",
+    "Label#631:26": "QA override 7",
+    "Show label#631:0": true,
+    "Type": "Toggle",
+    "Direction": "Vertical",
+    "Size": "M",
+    "State": "Disabled"
+   },
+   "items": [
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     null,
+     "On",
+     [
+      "Автовывод"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Уведомления"
+     ]
+    ],
+    [
+     null,
+     null,
+     "M",
+     "Disabled",
+     null,
+     "Off",
+     [
+      "Двухфакторная защита"
+     ]
+    ]
+   ]
+  }
+ ],
+ "originalAfter": {
+  "id": "631:1256",
+  "variants": 28,
+  "defaultId": "631:716",
+  "defs": {
+   "Show label#631:0": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "Show helper#631:13": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "Label#631:26": {
+    "type": "TEXT",
+    "defaultValue": "Уведомления"
+   },
+   "Helper#631:39": {
+    "type": "TEXT",
+    "defaultValue": "Можно выбрать несколько"
+   },
+   "Type": {
+    "type": "VARIANT",
+    "defaultValue": "Checkbox",
+    "variantOptions": [
+     "Checkbox",
+     "Radio",
+     "Toggle"
+    ]
+   },
+   "Direction": {
+    "type": "VARIANT",
+    "defaultValue": "Vertical",
+    "variantOptions": [
+     "Vertical",
+     "Horizontal"
+    ]
+   },
+   "Size": {
+    "type": "VARIANT",
+    "defaultValue": "M",
+    "variantOptions": [
+     "S",
+     "M"
+    ]
+   },
+   "State": {
+    "type": "VARIANT",
+    "defaultValue": "Default",
+    "variantOptions": [
+     "Default",
+     "Error",
+     "Disabled"
+    ]
+   }
+  },
+  "items": [
+   {
+    "variantId": "631:851",
+    "id": "631:853",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:896",
+    "id": "631:898",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:941",
+    "id": "631:943",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:716",
+    "id": "631:718",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:761",
+    "id": "631:763",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:806",
+    "id": "631:808",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1121",
+    "id": "631:1123",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1166",
+    "id": "631:1168",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1211",
+    "id": "631:1213",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:986",
+    "id": "631:988",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1031",
+    "id": "631:1033",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1076",
+    "id": "631:1078",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1899",
+    "id": "631:1901",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1943",
+    "id": "631:1945",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1987",
+    "id": "631:1989",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1767",
+    "id": "631:1769",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1811",
+    "id": "631:1813",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:1855",
+    "id": "631:1857",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:2163",
+    "id": "631:2165",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:2207",
+    "id": "631:2209",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:2251",
+    "id": "631:2253",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:2031",
+    "id": "631:2033",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:2075",
+    "id": "631:2077",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:2119",
+    "id": "631:2121",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:3012",
+    "id": "631:3014",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:3058",
+    "id": "631:3060",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:2920",
+    "id": "631:2922",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   },
+   {
+    "variantId": "631:2966",
+    "id": "631:2968",
+    "type": "FRAME",
+    "count": 3,
+    "refs": {}
+   }
+  ]
+ },
+ "verdict": {
+  "status": "REJECT_NATIVE_SLOT_FOR_EXISTING_BETA",
+  "conversion": "All 28 existing frames converted to native SLOT in place with IDs retained; eight pre-existing instances retained root and nested overrides immediately after conversion.",
+  "customization": "4 and 7 items are insertable, but root State=Disabled, Size=S, Type=Radio leave customized slot children as Checkbox/M/Default. Original non-slot control follows root variants.",
+  "roundtrip": "Eight pre-existing slot instances retain root overrides but lose nested label/selected overrides after the Type roundtrip; the matched original Checkbox baseline restores its nested overrides.",
+  "limits": "Isolated experiment; no production master edit, no runtime SelectionGroup, no publish. Snapshot of four-item Disabled instance shows active checkboxes."
+ },
+ "nextCandidate": "Separate QA clone with seven prepared variant-bound controls; Show item 3=true, Show items 4..7=false; first two required. Must verify existing overrides and variant switches before adopting.",
+ "itemColumns": [
+  "id",
+  "name",
+  "Size",
+  "State",
+  "Tone",
+  "Status",
+  "labelTexts"
+ ]
+}

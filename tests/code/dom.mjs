@@ -49,6 +49,56 @@ const stack = () => (globalThis.__emcdOverlay ? globalThis.__emcdOverlay.stack.l
 const exitStyle = () => { const st = document.createElement('style'); st.textContent = '.emcd-sheet--exit { animation-name: t; animation-duration: 60ms; }'; document.head.appendChild(st); return () => st.remove(); };
 const label = (el) => (el ? el.getAttribute('aria-label') || el.textContent.trim() || el.className : 'null');
 
+function confirmActions(render) {
+  return [
+    render('button', { key: 'delete', type: 'button' }, 'Удалить'),
+    render('button', { key: 'cancel', type: 'button', 'data-autofocus': '' }, 'Отмена'),
+  ];
+}
+
+function checkConfirmFocus(side) {
+  const dialog = document.querySelector('[role="dialog"]');
+  const actions = [...(dialog?.querySelectorAll('button:not([aria-label])') ?? [])];
+  check(`${side} R-ACT-06: начальный фокус на «Отмена», хотя «Удалить» первое в DOM`,
+    actions[0]?.textContent === 'Удалить' && document.activeElement === actions[1] && actions[1]?.textContent === 'Отмена',
+    `фокус: ${label(document.activeElement)}`);
+}
+
+function checkConsequenceFocus(side) {
+  const consequence = document.querySelector('[role="dialog"] p[data-autofocus]');
+  check(`${side} R-ACT-06: при отсутствии отмены фокус на описании последствия`,
+    !!consequence && document.activeElement === consequence, `фокус: ${label(document.activeElement)}`);
+}
+
+// E-641: Tab must be deterministic even when macOS skips native buttons.
+// jsdom does not implement native Tab: these checks also prove the controller owns each step.
+function tabSequence(fw, name, dlg) {
+  const fixture = document.createElement('div');
+  fixture.innerHTML = `<button data-seq="start">Start</button>
+    <div hidden><button>Hidden ancestor</button></div>
+    <div style="display:none"><button>CSS hidden ancestor</button></div>
+    <button style="visibility:hidden">Invisible</button>
+    <fieldset disabled><input aria-label="Disabled fieldset"></fieldset>
+    <button tabindex="-2">Negative tabindex</button>
+    <input type="radio" name="sequence" value="a" aria-label="A">
+    <input type="radio" name="sequence" value="b" aria-label="B" checked>
+    <button data-seq="end">End</button>`;
+  dlg.appendChild(fixture);
+  const start = fixture.querySelector('[data-seq=start]');
+  const end = fixture.querySelector('[data-seq=end]');
+  const radio = fixture.querySelector('input:checked');
+  start.focus(); key('Tab');
+  check(`${fw} ${name}: Tab skips hidden/disabled/negative tabindex and enters checked radio`, document.activeElement === radio, label(document.activeElement));
+  key('Tab');
+  check(`${fw} ${name}: radio group has one Tab stop`, document.activeElement === end, label(document.activeElement));
+  key('Tab', { shiftKey:true });
+  check(`${fw} ${name}: Shift+Tab returns to checked radio`, document.activeElement === radio, label(document.activeElement));
+  const handled = e => e.preventDefault();
+  start.addEventListener('keydown', handled); start.focus(); key('Tab');
+  check(`${fw} ${name}: child-handled Tab is respected`, document.activeElement === start);
+  fixture.remove();
+}
+
 // ───────────── Один контроллер на оба фреймворка ─────────────
 const block = (src) => { const m = src.match(/\/\/ @overlay-core:begin[\s\S]*?\/\/ @overlay-core:end/); return m ? m[0] : null; };
 const reactSrc = fs.readFileSync(path.join(ROOT, 'packages/react/src/index.js'), 'utf8');
@@ -56,6 +106,12 @@ const vueCorePath = path.join(ROOT, 'packages/vue/src/overlay.js');
 {
   const a = block(reactSrc); const b = fs.existsSync(vueCorePath) ? block(fs.readFileSync(vueCorePath, 'utf8')) : null;
   check('Контроллер слоёв: блок @overlay-core в React = packages/vue/src/overlay.js', a && b && a === b, !a || !b ? 'блока нет' : 'тексты расходятся');
+}
+{
+  const sliderTrack = (source) => source.match(/\/\/ @slider-track:begin[\s\S]*?\/\/ @slider-track:end/)?.[0];
+  const reactTrack = sliderTrack(reactSrc);
+  const vueTrack = sliderTrack(fs.readFileSync(path.join(ROOT, 'packages/vue/src/DsSlider.vue'), 'utf8'));
+  check('Slider: обработчик нажатия React = Vue', reactTrack && reactTrack === vueTrack);
 }
 
 // ───────────── React ─────────────
@@ -88,6 +144,7 @@ async function reactSuite(name, Comp, extra) {
   const firstFocusable = document.activeElement;
   key('Tab', { shiftKey: true });
   check(`React ${name}: Shift+Tab с первого — на последний`, document.activeElement === last, `фокус: ${label(document.activeElement)}`);
+  tabSequence('React', name, dlg);
   trigger.focus();
   check(`React ${name}: фокус под окном возвращается в окно`, dlg.contains(document.activeElement), `фокус: ${label(document.activeElement)}`);
   void firstFocusable;
@@ -114,6 +171,17 @@ const modalExtra = (hh) => ({ children: hh('button', { 'data-t': 'first' }, 'П�
 const sheetExtra = (hh) => ({ children: hh('button', { 'data-t': 'first' }, 'Пункт'), footer: hh('button', null, 'Готово') });
 await reactSuite('Modal', R.Modal, modalExtra);
 await reactSuite('Sheet', R.Sheet, sheetExtra);
+for (const [name, Comp, footer] of [['Modal', R.Modal, 'actions'], ['Sheet', R.Sheet, 'footer']]) {
+  const m = await reactMount();
+  await m.render(h(Comp, { title: 'Удалить устройство?', [footer]: confirmActions(h) }));
+  checkConfirmFocus(`React ${name}`);
+  await m.unmount();
+  const explanation = await reactMount();
+  await explanation.render(h(Comp, { title: 'Удалить устройство?', [footer]: confirmActions(h)[0] },
+    h('p', { tabIndex: -1, 'data-autofocus': '' }, 'Данные устройства будут удалены.')));
+  checkConsequenceFocus(`React ${name}`);
+  await explanation.unmount();
+}
 
 // 3. Стек: Modal + Sheet поверх — Escape и фон действуют только на верхний
 {
@@ -297,6 +365,7 @@ async function vueSuite(name, Comp, slots, openProp) {
   key('Tab', { shiftKey: true });
   check(`Vue ${name}: Shift+Tab с первого — на последний`, document.activeElement === last, `фокус: ${label(document.activeElement)}`);
   // 08.12 (ит. 2): паритет с React — фокус, ушедший под окно, возвращается
+  tabSequence('Vue', name, dlg);
   trigger.focus();
   check(`Vue ${name}: фокус под окном возвращается в окно`, dlg.contains(document.activeElement), `фокус: ${label(document.activeElement)}`);
   key('Escape');
@@ -320,6 +389,19 @@ const vModalSlots = () => ({ default: () => vh('button', { 'data-t': 'first' }, 
 const vSheetSlots = () => ({ default: () => vh('button', { 'data-t': 'first' }, 'Пункт'), footer: () => vh('button', null, 'Готово') });
 await vueSuite('DsModal', DsModal, vModalSlots, false);
 await vueSuite('DsSheet', DsSheet, vSheetSlots, true);
+for (const [name, Comp] of [['Modal', DsModal], ['Sheet', DsSheet]]) {
+  const m = await vueMount(() => vh(Comp, { title: 'Удалить устройство?' }, { footer: () => confirmActions(vh) }));
+  await tick();
+  checkConfirmFocus(`Vue ${name}`);
+  m.unmount();
+  const explanation = await vueMount(() => vh(Comp, { title: 'Удалить устройство?' }, {
+    default: () => vh('p', { tabindex: -1, 'data-autofocus': '' }, 'Данные устройства будут удалены.'),
+    footer: () => confirmActions(vh)[0],
+  }));
+  await tick();
+  checkConsequenceFocus(`Vue ${name}`);
+  explanation.unmount();
+}
 
 {
   const top = vue.ref(true); const calls = [];

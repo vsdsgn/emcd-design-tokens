@@ -1,0 +1,42 @@
+/* Transaction — 🟡 beta (Figma «🟡 Transaction»: Type × Status × State; база _List row, Type=List, Size=M, высота 64).
+   Нажимается вся строка. Leading — плашка с иконкой типа; Trailing — Amount со знаком + Status (точка и слово). */
+.emcd-tx { --mh: 64px; }
+.emcd-tx__icon { display: grid; place-items: center; width: var(--size-media-lg, 40px); height: var(--size-media-lg, 40px); border-radius: var(--radius-chip, 12px);
+  background: var(--status-neutral-subtle); color: var(--icon-primary); }
+.emcd-tx__icon svg { width: var(--icon-size-md, 20px); height: var(--icon-size-md, 20px); }
+.emcd-tx .emcd-list-item__trailing { gap: 2px; }
+/* 03.12 (P2, шаг 5): Content Payout — Link S «В Explorer» под суммой (по концу строки), отдельная цель внутри строки; Accrual / Payout — Coin 40 при showLeading */
+.emcd-tx--payout .emcd-list-item__trailing, .emcd-tx--accrual .emcd-list-item__trailing { align-items: flex-end; }
+.emcd-tx__explorer { flex: none; white-space: nowrap; }
+/* 03.12: строка со ссылкой «В Explorer» — обычный контейнер (emcd-tx--static); детали — название как Link (.emcd-tx__details): одна цель — один элемент, без вложенных интерактивных */
+.emcd-tx--static { cursor: default; }
+.emcd-tx__details { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; text-decoration: none; cursor: pointer; border-radius: var(--radius-xs, 4px); outline: none; }
+.emcd-tx__details:hover { text-decoration: underline; }
+.emcd-tx__details:focus-visible { outline: 2px solid var(--border-focus-ring); outline-offset: 2px; }
+.emcd-tx--payout .emcd-list-item__trailing .emcd-amount { align-self: flex-end; }
+
+/* Layout=Card (01.12, перенос legacy App txn-card-history; 02.12 — surface/next: на ступень выше подложки, в Light level-2 сливался с L0), radius/control, поля и зазор space/16 · space/12.
+   Сверху — дата (body-sm, text-tertiary) и Badge S статуса; посередине — Coin M 24 (Avatar Coin S), название label-lg и сумма label-lg (тикер text-tertiary); снизу — название операции body-md.
+   Hover / Pressed — слой state-layer 6 % / 10 %; нажимается вся карточка. */
+.emcd-tx-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-12, 12px); width: 100%; min-width: 0; margin: 0;
+  padding: var(--space-16, 16px); border: 0; border-radius: var(--radius-control, 12px); background: var(--surface-next, var(--surface-level-1)); color: var(--text-primary);
+  font: inherit; text-align: start; text-decoration: none; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.emcd-tx-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--state-layer, var(--text-primary)); opacity: 0; pointer-events: none;
+  transition: opacity var(--motion-duration-feedback, 120ms) var(--motion-easing-standard, cubic-bezier(.2,0,0,1)); }
+.emcd-tx-card:hover::before { opacity: var(--state-hover, .06); }
+.emcd-tx-card:active::before { opacity: var(--state-pressed, .10); }
+.emcd-tx-card:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-tx-card__top, .emcd-tx-card__main { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8, 8px); min-width: 0; }
+.emcd-tx-card__date { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-tertiary);
+  font: 400 var(--type-body-sm-size, 12px)/var(--type-body-sm-line-height, 16px) var(--font-sans); font-variant-numeric: tabular-nums; }
+.emcd-tx-card__asset { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-tx-card__asset, .emcd-tx-card__amount { font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-tx-card__amount { flex: none; display: inline-flex; gap: var(--space-4, 4px); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.emcd-tx-card__value { color: var(--text-primary); }
+.emcd-tx-card__ticker { color: var(--text-tertiary); }
+.emcd-tx-card__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 var(--type-body-md-size, 14px)/var(--type-body-md-line-height, 20px) var(--font-sans); }
+@media (prefers-reduced-motion: reduce) { .emcd-tx-card::before { transition: none; } }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-tx .emcd-list-item__desc { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

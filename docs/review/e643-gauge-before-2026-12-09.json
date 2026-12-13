@@ -1,0 +1,1065 @@
+{
+  "default": "2617:3",
+  "variants": [
+    {
+      "id": "2617:3",
+      "name": "Type=Segments, State=Default",
+      "w": 306,
+      "h": 225,
+      "children": [
+        {
+          "id": "2617:4",
+          "name": "gauge",
+          "type": "FRAME",
+          "w": 306,
+          "h": 161,
+          "sizing": "FIXED",
+          "layout": "NONE",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2617:12",
+          "name": "legend",
+          "type": "FRAME",
+          "w": 306,
+          "h": 48,
+          "sizing": "FILL",
+          "layout": "HORIZONTAL",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2617:60",
+      "name": "Type=Segments, State=Empty",
+      "w": 306,
+      "h": 225,
+      "children": [
+        {
+          "id": "2617:61",
+          "name": "gauge",
+          "type": "FRAME",
+          "w": 306,
+          "h": 161,
+          "sizing": "FIXED",
+          "layout": "NONE",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2617:66",
+          "name": "legend",
+          "type": "FRAME",
+          "w": 306,
+          "h": 48,
+          "sizing": "FILL",
+          "layout": "HORIZONTAL",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2722:143",
+      "name": "Type=Value, State=Default",
+      "w": 306,
+      "h": 217,
+      "children": [
+        {
+          "id": "2722:144",
+          "name": "track",
+          "type": "ELLIPSE",
+          "w": 290,
+          "h": 290,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:145",
+          "name": "value",
+          "type": "ELLIPSE",
+          "w": 290,
+          "h": 290,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:146",
+          "name": "value",
+          "type": "TEXT",
+          "w": 82,
+          "h": 36,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:147",
+          "name": "status",
+          "type": "INSTANCE",
+          "w": 89,
+          "h": 20,
+          "sizing": "HUG",
+          "layout": "HORIZONTAL",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:152",
+          "name": "min",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:153",
+          "name": "max",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:154",
+          "name": "t1",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:155",
+          "name": "t2",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2722:156",
+      "name": "Type=Value, State=Empty",
+      "w": 306,
+      "h": 217,
+      "children": [
+        {
+          "id": "2722:157",
+          "name": "track",
+          "type": "ELLIPSE",
+          "w": 290,
+          "h": 290,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:158",
+          "name": "value",
+          "type": "TEXT",
+          "w": 22,
+          "h": 36,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:159",
+          "name": "min",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:160",
+          "name": "max",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:161",
+          "name": "t1",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "2722:162",
+          "name": "t2",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3380:3346",
+      "name": "Type=Value, State=Overload",
+      "w": 306,
+      "h": 217,
+      "children": [
+        {
+          "id": "3380:3347",
+          "name": "track",
+          "type": "ELLIPSE",
+          "w": 290,
+          "h": 290,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "3380:3348",
+          "name": "value",
+          "type": "ELLIPSE",
+          "w": 290,
+          "h": 290,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "3380:3349",
+          "name": "value",
+          "type": "TEXT",
+          "w": 82,
+          "h": 36,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "3380:3350",
+          "name": "status",
+          "type": "INSTANCE",
+          "w": 111,
+          "h": 20,
+          "sizing": "HUG",
+          "layout": "HORIZONTAL",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "3380:3351",
+          "name": "min",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "3380:3352",
+          "name": "max",
+          "type": "TEXT",
+          "w": 36,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "3380:3353",
+          "name": "t1",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "3380:3354",
+          "name": "t2",
+          "type": "TEXT",
+          "w": 31,
+          "h": 16,
+          "sizing": "FIXED",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3400:5703",
+      "name": "Type=Segments, State=Overload",
+      "w": 306,
+      "h": 225,
+      "children": [
+        {
+          "id": "3400:5704",
+          "name": "gauge",
+          "type": "FRAME",
+          "w": 306,
+          "h": 161,
+          "sizing": "FIXED",
+          "layout": "NONE",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        },
+        {
+          "id": "3400:5712",
+          "name": "legend",
+          "type": "FRAME",
+          "w": 306,
+          "h": 48,
+          "sizing": "FILL",
+          "layout": "HORIZONTAL",
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          }
+        }
+      ]
+    }
+  ],
+  "detail": [
+    {
+      "id": "3400:5704",
+      "name": "gauge",
+      "type": "FRAME",
+      "width": 306,
+      "height": 161,
+      "x": 0,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    },
+    {
+      "id": "3400:5705",
+      "name": "segment · Сбой",
+      "type": "VECTOR",
+      "width": 3.1689999103546143,
+      "height": 30.14699935913086,
+      "x": 8,
+      "y": 122.85299682617188,
+      "constraints": {
+        "horizontal": "SCALE",
+        "vertical": "SCALE"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "3400:5706",
+      "name": "segment · Риск",
+      "type": "VECTOR",
+      "width": 29.961999893188477,
+      "height": 46.224998474121094,
+      "x": 18.558000564575195,
+      "y": 52.457000732421875,
+      "constraints": {
+        "horizontal": "SCALE",
+        "vertical": "SCALE"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "3400:5707",
+      "name": "segment · Норма",
+      "type": "VECTOR",
+      "width": 219.875,
+      "height": 90.68292999267578,
+      "x": 67.56700134277344,
+      "y": 7.99907112121582,
+      "constraints": {
+        "horizontal": "SCALE",
+        "vertical": "SCALE"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "3400:5708",
+      "name": "segment · Выкл",
+      "type": "VECTOR",
+      "width": 3.1689999103546143,
+      "height": 30.14699935913086,
+      "x": 294.83099365234375,
+      "y": 122.85299682617188,
+      "constraints": {
+        "horizontal": "SCALE",
+        "vertical": "SCALE"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "3400:5709",
+      "name": "center",
+      "type": "FRAME",
+      "width": 111,
+      "height": 80,
+      "x": 98,
+      "y": 73,
+      "constraints": {
+        "horizontal": "CENTER",
+        "vertical": "MAX"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": "VERTICAL",
+      "clipsContent": true
+    },
+    {
+      "id": "3400:5710",
+      "name": "value",
+      "type": "TEXT",
+      "width": 72,
+      "height": 32,
+      "x": 19.5,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "3400:5711",
+      "name": "caption",
+      "type": "TEXT",
+      "width": 110,
+      "height": 20,
+      "x": 0.5,
+      "y": 36,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "3400:5759",
+      "name": "status",
+      "type": "INSTANCE",
+      "width": 111,
+      "height": 20,
+      "x": 0,
+      "y": 60,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "HORIZONTAL",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5759;44:84",
+      "name": "label",
+      "type": "TEXT",
+      "width": 95,
+      "height": 16,
+      "x": 8,
+      "y": 2,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "3400:5712",
+      "name": "legend",
+      "type": "FRAME",
+      "width": 306,
+      "height": 48,
+      "x": 0,
+      "y": 177,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": "HORIZONTAL",
+      "clipsContent": true
+    },
+    {
+      "id": "3400:5713",
+      "name": "column",
+      "type": "FRAME",
+      "width": 141,
+      "height": 48,
+      "x": 0,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": "VERTICAL",
+      "clipsContent": true
+    },
+    {
+      "id": "3400:5714",
+      "name": "Legend item",
+      "type": "INSTANCE",
+      "width": 141,
+      "height": 20,
+      "x": 0,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": "HORIZONTAL",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5714;84:597",
+      "name": "Marker",
+      "type": "INSTANCE",
+      "width": 8,
+      "height": 8,
+      "x": 0,
+      "y": 6,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5714;84:597;2723:99",
+      "name": "marker",
+      "type": "RECTANGLE",
+      "width": 2,
+      "height": 8,
+      "x": 3,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5714;84:599",
+      "name": "label",
+      "type": "TEXT",
+      "width": 36,
+      "height": 20,
+      "x": 14,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5714;84:600",
+      "name": "value",
+      "type": "TEXT",
+      "width": 35,
+      "height": 20,
+      "x": 56,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5714;363:4771",
+      "name": "hit area · web",
+      "type": "FRAME",
+      "width": 141,
+      "height": 24,
+      "x": 0,
+      "y": -2,
+      "constraints": {
+        "horizontal": "STRETCH",
+        "vertical": "CENTER"
+      },
+      "layoutPositioning": "ABSOLUTE",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    },
+    {
+      "id": "3400:5715",
+      "name": "Legend item",
+      "type": "INSTANCE",
+      "width": 141,
+      "height": 20,
+      "x": 0,
+      "y": 28,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": "HORIZONTAL",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5715;84:597",
+      "name": "Marker",
+      "type": "INSTANCE",
+      "width": 8,
+      "height": 8,
+      "x": 0,
+      "y": 6,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5715;84:597;2723:96",
+      "name": "marker",
+      "type": "RECTANGLE",
+      "width": 2,
+      "height": 8,
+      "x": 3,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5715;84:599",
+      "name": "label",
+      "type": "TEXT",
+      "width": 33,
+      "height": 20,
+      "x": 14,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5715;84:600",
+      "name": "value",
+      "type": "TEXT",
+      "width": 39,
+      "height": 20,
+      "x": 53,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5715;363:4771",
+      "name": "hit area · web",
+      "type": "FRAME",
+      "width": 141,
+      "height": 24,
+      "x": 0,
+      "y": -2,
+      "constraints": {
+        "horizontal": "STRETCH",
+        "vertical": "CENTER"
+      },
+      "layoutPositioning": "ABSOLUTE",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    },
+    {
+      "id": "3400:5716",
+      "name": "column",
+      "type": "FRAME",
+      "width": 141,
+      "height": 48,
+      "x": 165,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": "VERTICAL",
+      "clipsContent": true
+    },
+    {
+      "id": "3400:5717",
+      "name": "Legend item",
+      "type": "INSTANCE",
+      "width": 141,
+      "height": 20,
+      "x": 0,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": "HORIZONTAL",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5717;84:597",
+      "name": "Marker",
+      "type": "INSTANCE",
+      "width": 8,
+      "height": 8,
+      "x": 0,
+      "y": 6,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5717;84:597;2723:93",
+      "name": "marker",
+      "type": "RECTANGLE",
+      "width": 2,
+      "height": 8,
+      "x": 3,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5717;84:599",
+      "name": "label",
+      "type": "TEXT",
+      "width": 45,
+      "height": 20,
+      "x": 14,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5717;84:600",
+      "name": "value",
+      "type": "TEXT",
+      "width": 43,
+      "height": 20,
+      "x": 65,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5717;363:4771",
+      "name": "hit area · web",
+      "type": "FRAME",
+      "width": 141,
+      "height": 24,
+      "x": 0,
+      "y": -2,
+      "constraints": {
+        "horizontal": "STRETCH",
+        "vertical": "CENTER"
+      },
+      "layoutPositioning": "ABSOLUTE",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    },
+    {
+      "id": "3400:5718",
+      "name": "Legend item",
+      "type": "INSTANCE",
+      "width": 141,
+      "height": 20,
+      "x": 0,
+      "y": 28,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": "HORIZONTAL",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5718;84:597",
+      "name": "Marker",
+      "type": "INSTANCE",
+      "width": 8,
+      "height": 8,
+      "x": 0,
+      "y": 6,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    },
+    {
+      "id": "I3400:5718;84:597;2723:105",
+      "name": "marker",
+      "type": "RECTANGLE",
+      "width": 2,
+      "height": 8,
+      "x": 3,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5718;84:599",
+      "name": "label",
+      "type": "TEXT",
+      "width": 35,
+      "height": 20,
+      "x": 14,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5718;84:600",
+      "name": "value",
+      "type": "TEXT",
+      "width": 24,
+      "height": 20,
+      "x": 55,
+      "y": 0,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutPositioning": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "layoutMode": null,
+      "clipsContent": null
+    },
+    {
+      "id": "I3400:5718;363:4771",
+      "name": "hit area · web",
+      "type": "FRAME",
+      "width": 141,
+      "height": 24,
+      "x": 0,
+      "y": -2,
+      "constraints": {
+        "horizontal": "STRETCH",
+        "vertical": "CENTER"
+      },
+      "layoutPositioning": "ABSOLUTE",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "layoutMode": "NONE",
+      "clipsContent": false
+    }
+  ]
+}

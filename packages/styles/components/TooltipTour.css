@@ -1,0 +1,37 @@
+/* Tooltip tour — 🟡 beta (Figma «🟡 Tooltip tour»: Placement Top · Bottom × Tone Neutral · Accent). Состав legacy base tooltip tour (01.12):
+   ширина 320 (size/tooltip/max), поля surface/padding/md 12, зазор space/8, radius/container 16, surface/raised + обводка border/default, тени shadow/key + shadow/ambient.
+   Шапка — заголовок Heading/SM (до 2 строк) + Icon button S (крестик, Show close); текст Label/MD text/secondary (до 3 строк); картинка 120, radius/inner, заглушка surface/level-2 (Show media);
+   футер — Page indicator (Show progress) · «Пропустить» Link S (Show skip, по умолчанию выкл.) · «Далее» Secondary S. «Шаг N из M» (Show step) — Label/MD text/tertiary, по умолчанию выкл.
+   Уголок — как у Tooltip (26 × 9): Top — снизу, Bottom — сверху. Accent: подложка surface/accent, текст text/on-accent, картинка text/on-accent 12 %, точки и крестик icon/on-accent. Слой — layer/tooltip. */
+.emcd-tour { --bg: var(--surface-raised); --bd: var(--border-default); --fg: var(--text-primary); --fg2: var(--text-secondary); --fg3: var(--text-tertiary); --media: var(--surface-level-2);
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8, 8px); width: var(--size-tooltip-max, 320px); max-width: 100%;
+  padding: var(--surface-padding-md, 12px); border-radius: var(--radius-container, 16px); background: var(--bg); color: var(--fg); z-index: var(--layer-tooltip, auto);
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--bd), 0 1px 2px var(--shadow-key), 0 4px 12px -2px var(--shadow-ambient); }
+.emcd-tour__step { color: var(--fg3); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-tour__header { display: flex; align-items: flex-start; gap: var(--space-8, 8px); }
+.emcd-tour__title { flex: 1; min-width: 0; margin: 0; padding-top: 4px; color: var(--fg); font: 700 var(--type-heading-sm-size, 16px)/var(--type-heading-sm-line-height, 24px) var(--font-display, var(--font-sans));
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.emcd-tour__close { flex: none; }
+.emcd-tour__desc { margin: 0; color: var(--fg2); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.emcd-tour__media { height: 120px; border-radius: var(--radius-inner, 8px); background: var(--media); overflow: hidden; }
+.emcd-tour__media > img, .emcd-tour__media > video, .emcd-tour__media > svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.emcd-tour__footer { display: flex; align-items: center; gap: var(--space-8, 8px); min-height: var(--control-height-sm, 32px); }
+.emcd-tour__progress { flex: none; }
+.emcd-tour__spacer { flex: 1; }
+.emcd-tour .emcd-tooltip__arrow { position: absolute; width: 26px; height: 9px; overflow: visible; pointer-events: none; }
+.emcd-tour .emcd-tooltip__arrow-fill { fill: var(--bg); }
+.emcd-tour .emcd-tooltip__arrow-edge { fill: none; stroke: var(--bd); stroke-width: var(--border-width-default, 1px); stroke-linejoin: round; }
+.emcd-tour--top .emcd-tooltip__arrow { top: calc(100% - 1px); left: calc(50% - 13px); }
+.emcd-tour--bottom .emcd-tooltip__arrow { bottom: calc(100% - 1px); left: calc(50% - 13px); transform: rotate(180deg); }
+.emcd-tour--accent { --bg: var(--surface-accent); --bd: transparent; --fg: var(--text-on-accent); --fg2: var(--text-on-accent); --fg3: var(--text-on-accent);
+  --media: color-mix(in srgb, var(--text-on-accent) 12%, transparent); }
+.emcd-tour--accent .emcd-tour__close { --fg: var(--icon-on-accent); color: var(--icon-on-accent); }
+/* «Далее» на бренде — как в Figma: action/secondary/default + text/primary (Secondary кода — accent-тон, на surface/accent не читается) */
+.emcd-tour--accent .emcd-btn--secondary { --bg: var(--action-secondary-default); --fg: var(--text-primary); }
+.emcd-tour--accent .emcd-page-dot { background: color-mix(in srgb, var(--icon-on-accent) 40%, transparent); }
+.emcd-tour--accent .emcd-page-dot[aria-current="true"] { background: var(--icon-on-accent); }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-tour__step { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

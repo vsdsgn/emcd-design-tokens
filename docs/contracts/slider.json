@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "slider",
  "name": "Slider",
- "version": "885e2d5c6580",
+ "version": "466b4f633d25",
  "revised": "2026-12-08",
  "kind": "draft",
  "identity": {
@@ -371,7 +371,7 @@
   ]
  },
  "a11y": [
-  "role=slider, aria-valuemin / max / now / valuetext; у Range два ползунка с именами «от» / «до»; ←/→ — шаг, Home / End — края."
+  "role=slider, aria-valuemin / max / now / valuetext; у Range два ползунка с именами «от» / «до»; ←/→ — шаг, Home / End — края. Нажатие на дорожку выбирает ближайший доступный шаг. У Range меняется ближайшая граница, порядок границ сохраняется."
  ],
  "tokens": {
   "layers": {

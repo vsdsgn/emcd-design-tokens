@@ -11,6 +11,7 @@ const props = defineProps({
   platform: { type: String, default: 'mobile-web' },   // mobile-web | app
   level: { type: String, default: 'root' },             // root | inner (20.11): «Назад» · заголовок по центру · одно действие (слот action)
   title: String,
+  wrapText: Boolean,
   backLabel: { type: String, default: 'Назад' },
   logo: { type: String, default: undefined }, // без logo и слота — знак EMCD (Logo · Mono)
   account: String,
@@ -31,7 +32,7 @@ const emit = defineEmits(['account', 'balance', 'menu', 'coin', 'add', 'back']);
 const stack = computed(() => (props.coins && props.coins.length ? props.coins : props.coin ? [props.coin.toLowerCase()] : []));
 </script>
 <template>
-  <header v-if="level === 'inner'" class="emcd-top-bar emcd-top-bar--inner" :data-platform-variant="platform">
+  <header v-if="level === 'inner'" class="emcd-top-bar emcd-top-bar--inner" :class="{ 'emcd-top-bar--wrap-text': wrapText }" :data-platform-variant="platform">
     <DsIconButton type="link" size="m" :label="backLabel" class="emcd-top-bar__back" @click="emit('back', $event)"><DsIcon name="chevron-left" /></DsIconButton>
     <h1 class="emcd-top-bar__title"><slot name="title">{{ title }}</slot></h1>
     <div class="emcd-top-bar__slot"><slot name="action" /></div>

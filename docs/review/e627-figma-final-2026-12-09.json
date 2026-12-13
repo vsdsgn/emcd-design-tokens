@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "97:921",
+    "page": "2093:1266",
+    "default": "97:819",
+    "count": 54,
+    "description": "Status: beta\nLevel: molecule · Code: — · Vue — · Flutter —\nОбласть графика (в коде — библиотека графиков с теми же токенами: серия 1 — бренд border/accent, остальные data/2…8, border/subtle для сетки, text/tertiary для подписей).\nType — виды из продуктов (песочница графиков DS Web): Bars (выплаты, начисления), Line (хешрейт), Area (хешрейт WL, мощность Monitoring), Line + Bars (хешрейт + реджекты на второй оси Y), Multi-line (температура плат Monitoring), Dual area (хешрейт пула + курс монеты, сайт), Stacked bars (пользователи по статусам, WL Users).\nState: Default; Hover — Chart crosshair + Chart tooltip; Skeleton — skeleton/base (у Bars — ровные столбцы-заглушки, у Line / Area — силуэт без сетки); Empty — «Нет данных за период»; Disabled — action/disabled.\nLegacy: .graphics (state loading/default/hover/disabled/empty), .charts — widget Graph и «Песочница графиков» (DS Web).\nКогда использовать: график внутри Chart card.\nКогда нет: таблица данных — таблица из Table row (patterns §3.5); один показатель — Stat card.\nПравила: типы Bars, Line, Area, Line + Bars, Multi-line, Dual area, Stacked bars; состояния Hover (Crosshair и Tooltip), Skeleton, Empty («Нет данных за период»), Disabled; ось X по времени, не больше 6 меток; у столбцов нулевая база; цвета серий data/*.\nA11y: график — role=img с aria-label (что показывает и за какой период), рядом доступна таблица данных; фокус на графике, Стрелки перемещают по точкам, Enter фиксирует; контраст серий с фоном не ниже 3:1, различимость не только цветом (штрих и маркер).\nМатрица: 24 из 35 — Skeleton, Empty и Disabled только у базовых типов Bars, Line, Area; у составных типов (Line + Bars, Multi-line, Dual area, Stacked bars) — Default и Hover, остальные состояния берутся у базового типа.\nRange bars (30.11, WL B2B Analytics: Fee, Coins): диапазон значения за период (мин–макс) по 2–3 сериям рядом — столбик-пилюля не от нуля, без оси Y; разделители периодов; Hover — период в фокусе, остальные chart/opacity/inactive + Chart tooltip. Не подходит: одно значение за период — Bars; тренд — Line.\nValues (08.12): Positive | Negative — линия нуля border/strong сплошная, столбцы и область строятся от нуля | Gaps — пропуск не равен нулю: линия рвётся с точками на концах, полоса border/subtle; ноль у Bars и столбцовой части Line + Bars — столбец 2 px. State=Error — «Не удалось загрузить» и «Повторить» поверх сетки.\nValues и состояния, 08.12 ит. 2: Error и Empty — у всех типов (Empty нет у Range bars: есть свой); Negative — Bars, Line, Area, Line + Bars, Multi-line, Dual area (нулевая линия border/default, значения ниже нуля — вниз от неё); Gaps — те же и Stacked bars: пропуск — полоса без данных, линия и область обрываются на её краях, столбцы в пропуске не рисуются; ноль у Bars и столбцовой части Line + Bars — столбец 2 px. Hover над пропуском (Type=Line, Values=Gaps) — Chart tooltip Data=No data. Нет: Negative у Stacked bars и Range bars (стопка — части целого, диапазон задаёт ось), Gaps у Range bars, Hover у остальных Negative / Gaps.\nE-627 (09.12): образцы Figma Gaps обрезаны по краям полосы. Код заканчивает линию и область в последней конечной точке перед пропуском и начинает в первой после него, без достройки к краям; полоса занимает полный слот пропущенной точки. Геометрическое различие остаётся открытым. Нулевые сегменты Stacked bars в коде не рисуются: полностью нулевая стопка не Empty, но без видимых столбцов.",
+    "variants": [
+      {
+        "id": "3378:2306",
+        "name": "Type=Line, State=Default, Values=Negative",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3378:2309",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 93,
+            "width": 473,
+            "height": 1
+          },
+          {
+            "id": "3378:2312",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 30,
+            "width": 473,
+            "height": 94.21825408935547
+          }
+        ]
+      },
+      {
+        "id": "3378:2313",
+        "name": "Type=Area, State=Default, Values=Negative",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3378:2316",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 93,
+            "width": 473,
+            "height": 1
+          },
+          {
+            "id": "3378:2319",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 30,
+            "width": 473,
+            "height": 94.21825408935547
+          },
+          {
+            "id": "3378:2320",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 30,
+            "width": 473,
+            "height": 94.21825408935547
+          }
+        ]
+      },
+      {
+        "id": "3378:2321",
+        "name": "Type=Bars, State=Default, Values=Negative",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3378:2324",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 93,
+            "width": 473,
+            "height": 1
+          }
+        ]
+      },
+      {
+        "id": "3378:2351",
+        "name": "Type=Line, State=Default, Values=Gaps",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3378:2357",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 172,
+            "y": 0,
+            "width": 172,
+            "height": 140
+          },
+          {
+            "id": "3378:2358",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 40,
+            "width": 172,
+            "height": 30
+          },
+          {
+            "id": "3378:2359",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 344,
+            "y": 26,
+            "width": 129,
+            "height": 18
+          }
+        ]
+      },
+      {
+        "id": "3378:2362",
+        "name": "Type=Area, State=Default, Values=Gaps",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3378:2368",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 172,
+            "y": 0,
+            "width": 172,
+            "height": 140
+          },
+          {
+            "id": "3378:2369",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 40,
+            "width": 172,
+            "height": 99
+          },
+          {
+            "id": "3378:2370",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 344,
+            "y": 26,
+            "width": 129,
+            "height": 113
+          },
+          {
+            "id": "3378:2371",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 40,
+            "width": 172,
+            "height": 30
+          },
+          {
+            "id": "3378:2372",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 344,
+            "y": 26,
+            "width": 129,
+            "height": 18
+          }
+        ]
+      },
+      {
+        "id": "3378:2375",
+        "name": "Type=Bars, State=Default, Values=Gaps",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3378:2387",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 116,
+            "y": 0,
+            "width": 79,
+            "height": 140
+          },
+          {
+            "id": "3378:2389",
+            "name": "bar · zero",
+            "type": "RECTANGLE",
+            "x": 217,
+            "y": 137,
+            "width": 16,
+            "height": 2
+          },
+          {
+            "id": "3378:2390",
+            "name": "bar · zero",
+            "type": "RECTANGLE",
+            "x": 237,
+            "y": 137,
+            "width": 16,
+            "height": 2
+          },
+          {
+            "id": "3378:2397",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 372,
+            "y": 0,
+            "width": 39,
+            "height": 140
+          }
+        ]
+      },
+      {
+        "id": "3401:2418",
+        "name": "Type=Line + Bars, State=Default, Values=Negative",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3401:2421",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 93,
+            "width": 473,
+            "height": 1
+          },
+          {
+            "id": "3401:2447",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 30,
+            "width": 473,
+            "height": 94.21825408935547
+          }
+        ]
+      },
+      {
+        "id": "3401:2448",
+        "name": "Type=Multi-line, State=Default, Values=Negative",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3401:2451",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 93,
+            "width": 473,
+            "height": 1
+          },
+          {
+            "id": "3401:2453",
+            "name": "line 1",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 30,
+            "width": 473,
+            "height": 94.21825408935547
+          },
+          {
+            "id": "3401:2454",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 137.9499969482422,
+            "width": 473,
+            "height": 65.95277404785156
+          },
+          {
+            "id": "3401:2455",
+            "name": "line 3",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 61.75,
+            "width": 473,
+            "height": 47.109127044677734
+          },
+          {
+            "id": "3401:2456",
+            "name": "line 4",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 74.44999694824219,
+            "width": 473,
+            "height": 28.26547622680664
+          }
+        ]
+      },
+      {
+        "id": "3401:2457",
+        "name": "Type=Dual area, State=Default, Values=Negative",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3401:2460",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 93,
+            "width": 473,
+            "height": 1
+          },
+          {
+            "id": "3401:2462",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 30,
+            "width": 473,
+            "height": 94.21825408935547
+          },
+          {
+            "id": "3401:2463",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 30,
+            "width": 473,
+            "height": 94.21825408935547
+          },
+          {
+            "id": "3401:2464",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 131.60000610351562,
+            "width": 473,
+            "height": 56.53095245361328
+          },
+          {
+            "id": "3401:2465",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 131.60000610351562,
+            "width": 473,
+            "height": 56.53095245361328
+          }
+        ]
+      },
+      {
+        "id": "3401:5236",
+        "name": "Type=Line + Bars, State=Default, Values=Gaps",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3401:5274",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 172,
+            "y": 0,
+            "width": 172,
+            "height": 140
+          },
+          {
+            "id": "3401:5273",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 11.537623405456543,
+            "width": 473,
+            "height": 73
+          },
+          {
+            "id": "3401:5277",
+            "name": "line",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 11.537623405456543,
+            "width": 473,
+            "height": 73
+          }
+        ]
+      },
+      {
+        "id": "3401:5278",
+        "name": "Type=Multi-line, State=Default, Values=Gaps",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3401:5287",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 172,
+            "y": 0,
+            "width": 172,
+            "height": 140
+          },
+          {
+            "id": "3401:5283",
+            "name": "line 1",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 17.466901779174805,
+            "width": 473,
+            "height": 27
+          },
+          {
+            "id": "3401:5284",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 42.693504333496094,
+            "width": 473,
+            "height": 27.399999618530273
+          },
+          {
+            "id": "3401:5285",
+            "name": "line 3",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 70.94821166992188,
+            "width": 473,
+            "height": 29.600000381469727
+          },
+          {
+            "id": "3401:5286",
+            "name": "line 4",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 98.94127655029297,
+            "width": 473,
+            "height": 29.799999237060547
+          },
+          {
+            "id": "3401:5290",
+            "name": "line 1",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 17.466901779174805,
+            "width": 473,
+            "height": 27
+          },
+          {
+            "id": "3401:5291",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 42.693504333496094,
+            "width": 473,
+            "height": 27.399999618530273
+          },
+          {
+            "id": "3401:5292",
+            "name": "line 3",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 70.94821166992188,
+            "width": 473,
+            "height": 29.600000381469727
+          },
+          {
+            "id": "3401:5293",
+            "name": "line 4",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 98.94127655029297,
+            "width": 473,
+            "height": 29.799999237060547
+          }
+        ]
+      },
+      {
+        "id": "3401:5294",
+        "name": "Type=Dual area, State=Default, Values=Gaps",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3401:5303",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 172,
+            "y": 0,
+            "width": 172,
+            "height": 140
+          },
+          {
+            "id": "3401:5299",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 11.537623405456543,
+            "width": 473,
+            "height": 128.5
+          },
+          {
+            "id": "3401:5300",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 11.537623405456543,
+            "width": 473,
+            "height": 73
+          },
+          {
+            "id": "3401:5301",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 51.30031967163086,
+            "width": 473,
+            "height": 88.69999694824219
+          },
+          {
+            "id": "3401:5302",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 51.30031967163086,
+            "width": 473,
+            "height": 51.29999923706055
+          },
+          {
+            "id": "3401:5306",
+            "name": "area",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 11.537623405456543,
+            "width": 473,
+            "height": 128.5
+          },
+          {
+            "id": "3401:5307",
+            "name": "line",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 11.537623405456543,
+            "width": 473,
+            "height": 73
+          },
+          {
+            "id": "3401:5308",
+            "name": "area",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 51.30031967163086,
+            "width": 473,
+            "height": 88.69999694824219
+          },
+          {
+            "id": "3401:5309",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": -344,
+            "y": 51.30031967163086,
+            "width": 473,
+            "height": 51.29999923706055
+          }
+        ]
+      },
+      {
+        "id": "3401:5310",
+        "name": "Type=Stacked bars, State=Default, Values=Gaps",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3401:5343",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 172,
+            "y": 0,
+            "width": 172,
+            "height": 140
+          }
+        ]
+      },
+      {
+        "id": "3401:5344",
+        "name": "Type=Line, State=Hover, Values=Gaps",
+        "width": 473,
+        "height": 140,
+        "nodes": [
+          {
+            "id": "3401:5349",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 172,
+            "y": 0,
+            "width": 172,
+            "height": 140
+          },
+          {
+            "id": "3401:5350",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 40,
+            "width": 172,
+            "height": 30
+          },
+          {
+            "id": "3401:5351",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 344,
+            "y": 26,
+            "width": 129,
+            "height": 18
+          },
+          {
+            "id": "I3401:5354;101:976",
+            "name": "line",
+            "type": "RECTANGLE",
+            "x": 11.5,
+            "y": 0,
+            "width": 1,
+            "height": 140
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2480:3080",
+    "page": "2480:2976",
+    "default": "2480:3002",
+    "count": 27,
+    "description": "Status: draft\nLevel: molecule · Code: Sparkline · Vue DsSparkline · Flutter —\nSparkline: мини-график тренда без осей и сетки — в строке таблицы, плитке, List item. Типы — все виды Chart plot (Line, Area, Bars, Line + Bars, Multi-line, Dual area, Stacked bars), цвета серий — те же (серия 1 — border/accent, далее data/2…8; вторая ось — data/4).\nРазмер: 80 × 24 по умолчанию; растягивается (слои Scale), толщина линии — chart/stroke, как у Chart plot.\nКогда использовать: тренд рядом с числом (хешрейт по монете, доход за 7 дней), когда шкала и точные значения не нужны.\nКогда нет: нужен анализ, период, подсказка по точке — Chart card / Chart plot.\nA11y: декоративный рядом с числом — aria-hidden; если несёт смысл — role=img + aria-label («Хешрейт за 7 дней: рост на 12 %»).\nПоиск: sparkline, мини-график, тренд, спарклайн\nEnd point (28.11, как в WL B2B «Last 7 days»): точка 8 + ореол 16 (24 %) на последнем значении — у Line и Area; рядом с графиком — значение и подпись текстом. В коде точка ставится в последнюю точку данных.\nValues (08.12): Positive | Negative — линия нуля, столбцы от нуля | Gaps — разрыв и полоса border/subtle; ноль у Bars и столбцовой части Line + Bars — столбец 2 px.\nValues, 08.12 ит. 2: Negative — Line, Bars, Area, Line + Bars, Multi-line, Dual area; Gaps — все семь типов (пропуск — полоса, данные обрываются на её краях). Negative у Stacked bars нет: стопка — части целого.\nEmpty (09.12, E-575): Values=Empty для всех типов — нет ни одной конечной точки; нейтральная отметка по центру (icon/tertiary, space/12 × space/2), без текста, осей и линии нуля. Размер 80 × 24 сохраняется, Fill растягивает контейнер. Ноль — данные, частичные пропуски — Gaps. Смысл «нет данных» задаёт соседняя подпись или aria-label в коде.\nE-627 (09.12): образцы Figma Gaps обрезаны по краям полосы. Код заканчивает линию и область в последней конечной точке перед пропуском и начинает в первой после него, без достройки к краям; полоса занимает полный слот пропущенной точки. Геометрическое различие остаётся открытым. Нулевые сегменты Stacked bars в коде не рисуются: полностью нулевая стопка не Empty, но без видимых столбцов.",
+    "variants": [
+      {
+        "id": "3378:5792",
+        "name": "Type=Line, Values=Negative",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3378:5797",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 13,
+            "width": 80,
+            "height": 1
+          },
+          {
+            "id": "3378:5793",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 4,
+            "width": 80,
+            "height": 16.08820343017578
+          }
+        ]
+      },
+      {
+        "id": "3378:5798",
+        "name": "Type=Line, Values=Gaps",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3378:5804",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 0,
+            "width": 24,
+            "height": 24
+          },
+          {
+            "id": "3378:5799",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 7,
+            "width": 30,
+            "height": 7
+          },
+          {
+            "id": "3378:5803",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 54,
+            "y": 4,
+            "width": 26,
+            "height": 5
+          }
+        ]
+      },
+      {
+        "id": "3378:5805",
+        "name": "Type=Bars, Values=Negative",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3378:5854",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 13,
+            "width": 80,
+            "height": 1
+          }
+        ]
+      },
+      {
+        "id": "3378:5855",
+        "name": "Type=Bars, Values=Gaps",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3378:5886",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 20,
+            "y": 0,
+            "width": 13.300000190734863,
+            "height": 24
+          },
+          {
+            "id": "3378:5888",
+            "name": "bar · zero",
+            "type": "RECTANGLE",
+            "x": 36.70000076293945,
+            "y": 22,
+            "width": 2.5,
+            "height": 2
+          },
+          {
+            "id": "3378:5889",
+            "name": "bar · zero",
+            "type": "RECTANGLE",
+            "x": 40,
+            "y": 22,
+            "width": 2.5,
+            "height": 2
+          },
+          {
+            "id": "3378:5896",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 63.29999923706055,
+            "y": 0,
+            "width": 6.699999809265137,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "id": "3401:5938",
+        "name": "Type=Area, Values=Negative",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:5939",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 13,
+            "width": 80,
+            "height": 1
+          },
+          {
+            "id": "3401:5944",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 2.716526985168457,
+            "width": 80,
+            "height": 16
+          },
+          {
+            "id": "3401:5945",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 2.716526985168457,
+            "width": 80,
+            "height": 16
+          }
+        ]
+      },
+      {
+        "id": "3401:5946",
+        "name": "Type=Line + Bars, Values=Negative",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:5947",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 13,
+            "width": 80,
+            "height": 1
+          },
+          {
+            "id": "3401:5972",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 4,
+            "width": 80,
+            "height": 16.08820343017578
+          }
+        ]
+      },
+      {
+        "id": "3401:5973",
+        "name": "Type=Multi-line, Values=Negative",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:5974",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 13,
+            "width": 80,
+            "height": 1
+          },
+          {
+            "id": "3401:5975",
+            "name": "line 1",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 4,
+            "width": 80,
+            "height": 16.08820343017578
+          },
+          {
+            "id": "3401:5979",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 20.149999618530273,
+            "width": 80,
+            "height": 11.26174259185791
+          },
+          {
+            "id": "3401:5980",
+            "name": "line 3",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 8.75,
+            "width": 80,
+            "height": 8.04410171508789
+          },
+          {
+            "id": "3401:5981",
+            "name": "line 4",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 16.350000381469727,
+            "width": 80,
+            "height": 4.826460838317871
+          }
+        ]
+      },
+      {
+        "id": "3401:5982",
+        "name": "Type=Dual area, Values=Negative",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:5983",
+            "name": "zero line",
+            "type": "RECTANGLE",
+            "x": 0,
+            "y": 13,
+            "width": 80,
+            "height": 1
+          },
+          {
+            "id": "3401:5988",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 2.716526985168457,
+            "width": 80,
+            "height": 16
+          },
+          {
+            "id": "3401:5989",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 2.716526985168457,
+            "width": 80,
+            "height": 16
+          },
+          {
+            "id": "3401:5990",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 19.970083236694336,
+            "width": 80,
+            "height": 9.600000381469727
+          },
+          {
+            "id": "3401:5991",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 19.970083236694336,
+            "width": 80,
+            "height": 9.600000381469727
+          }
+        ]
+      },
+      {
+        "id": "3401:5992",
+        "name": "Type=Area, Values=Gaps",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:5998",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 0,
+            "width": 24,
+            "height": 24
+          },
+          {
+            "id": "3401:5993",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 22.02857208251953
+          },
+          {
+            "id": "3401:5994",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 12.514286041259766
+          },
+          {
+            "id": "3401:6001",
+            "name": "area",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 22.02857208251953
+          },
+          {
+            "id": "3401:6002",
+            "name": "line",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 12.514286041259766
+          }
+        ]
+      },
+      {
+        "id": "3401:6003",
+        "name": "Type=Line + Bars, Values=Gaps",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:6037",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 0,
+            "width": 24,
+            "height": 24
+          },
+          {
+            "id": "3401:6036",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 12.514286041259766
+          },
+          {
+            "id": "3401:6040",
+            "name": "line",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 12.514286041259766
+          }
+        ]
+      },
+      {
+        "id": "3401:6041",
+        "name": "Type=Multi-line, Values=Gaps",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:6046",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 0,
+            "width": 24,
+            "height": 24
+          },
+          {
+            "id": "3401:6042",
+            "name": "line 1",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 2.994326114654541,
+            "width": 80,
+            "height": 4.628571510314941
+          },
+          {
+            "id": "3401:6043",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 7.3188862800598145,
+            "width": 80,
+            "height": 4.697142601013184
+          },
+          {
+            "id": "3401:6044",
+            "name": "line 3",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 12.162550926208496,
+            "width": 80,
+            "height": 5.074285984039307
+          },
+          {
+            "id": "3401:6045",
+            "name": "line 4",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 16.961360931396484,
+            "width": 80,
+            "height": 5.108571529388428
+          },
+          {
+            "id": "3401:6049",
+            "name": "line 1",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 2.994326114654541,
+            "width": 80,
+            "height": 4.628571510314941
+          },
+          {
+            "id": "3401:6050",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 7.3188862800598145,
+            "width": 80,
+            "height": 4.697142601013184
+          },
+          {
+            "id": "3401:6051",
+            "name": "line 3",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 12.162550926208496,
+            "width": 80,
+            "height": 5.074285984039307
+          },
+          {
+            "id": "3401:6052",
+            "name": "line 4",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 16.961360931396484,
+            "width": 80,
+            "height": 5.108571529388428
+          }
+        ]
+      },
+      {
+        "id": "3401:6053",
+        "name": "Type=Dual area, Values=Gaps",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:6058",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 0,
+            "width": 24,
+            "height": 24
+          },
+          {
+            "id": "3401:6054",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 22.02857208251953
+          },
+          {
+            "id": "3401:6055",
+            "name": "line",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 12.514286041259766
+          },
+          {
+            "id": "3401:6056",
+            "name": "area",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 8.794340133666992,
+            "width": 80,
+            "height": 15.205714225769043
+          },
+          {
+            "id": "3401:6057",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": 0,
+            "y": 8.794340133666992,
+            "width": 80,
+            "height": 8.794285774230957
+          },
+          {
+            "id": "3401:6061",
+            "name": "area",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 22.02857208251953
+          },
+          {
+            "id": "3401:6062",
+            "name": "line",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 1.9778783321380615,
+            "width": 80,
+            "height": 12.514286041259766
+          },
+          {
+            "id": "3401:6063",
+            "name": "area",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 8.794340133666992,
+            "width": 80,
+            "height": 15.205714225769043
+          },
+          {
+            "id": "3401:6064",
+            "name": "line 2",
+            "type": "VECTOR",
+            "x": -54,
+            "y": 8.794340133666992,
+            "width": 80,
+            "height": 8.794285774230957
+          }
+        ]
+      },
+      {
+        "id": "3401:6065",
+        "name": "Type=Stacked bars, Values=Gaps",
+        "width": 80,
+        "height": 24,
+        "nodes": [
+          {
+            "id": "3401:6094",
+            "name": "gap",
+            "type": "RECTANGLE",
+            "x": 30,
+            "y": 0,
+            "width": 24,
+            "height": 24
+          }
+        ]
+      }
+    ]
+  }
+]

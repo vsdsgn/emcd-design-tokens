@@ -1,0 +1,210 @@
+[
+  {
+    "page": "🟠 Chart gauge",
+    "id": "2617:2",
+    "board": [
+      {
+        "name": "Chart gauge — борда · шаблон v3",
+        "id": "2821:16178",
+        "sections": [
+          "Шапка",
+          "01 · Когда применять",
+          "02 · Превью и анатомия",
+          "03 · Свойства и варианты",
+          "04 · Состояния",
+          "06 · На поверхностях",
+          "08 · Движение",
+          "09 · Правила",
+          "10 · Доступность",
+          "11 · Код и токены",
+          "12 · Локали и RTL",
+          "— · Не собрано в этой версии"
+        ]
+      }
+    ],
+    "top": [
+      "C:Chart gauge",
+      "I:Пример · Устройства"
+    ],
+    "sets": [
+      {
+        "name": "Chart gauge",
+        "id": "2617:113",
+        "type": "SET",
+        "status": "Status: draft",
+        "descLen": 2104,
+        "descHeads": [
+          "Status:",
+          "Level:",
+          "State:",
+          "Сборка:",
+          "Когда использовать:",
+          "Когда нет:",
+          "Правила:",
+          "Type (01.",
+          "State=Overload (08.",
+          "Overload, 08.",
+          "Адаптация (09."
+        ],
+        "inBoard": false,
+        "axes": {
+          "Type": [
+            "Segments",
+            "Value"
+          ],
+          "State": [
+            "Default",
+            "Empty",
+            "Overload"
+          ]
+        },
+        "defaultVariant": {
+          "Type": "Segments",
+          "State": "Default"
+        },
+        "variants": 6,
+        "full": 6,
+        "props": [
+          {
+            "name": "Value",
+            "type": "TEXT",
+            "def": "20 561",
+            "bound": 4
+          },
+          {
+            "name": "Caption",
+            "type": "TEXT",
+            "def": "Всего устройств",
+            "bound": 2
+          },
+          {
+            "name": "Show legend",
+            "type": "BOOLEAN",
+            "def": true,
+            "bound": 3
+          }
+        ],
+        "nested": {
+          "Legend item": 12,
+          "Badge": 3
+        },
+        "minmax": [
+          "maxw=306 RAW"
+        ],
+        "layers": {
+          "ring": 0,
+          "hitWeb": 0,
+          "hitApp": 0,
+          "hit": 0,
+          "safe": 0
+        },
+        "rawCount": 41,
+        "raw": [
+          "(root):gap=16",
+          "(root):w=306",
+          "center:gap=4",
+          "segment · Сбой:sw=16",
+          "segment · Риск:sw=16",
+          "segment · Норма:sw=16",
+          "segment · Выкл:sw=16",
+          "legend:gap=24",
+          "column:gap=8",
+          "track:sw=16",
+          "track:w=290",
+          "track:h=145",
+          "(root):h=217",
+          "track:h=290"
+        ],
+        "tokens": {
+          "gauge": [
+            "p:space/8"
+          ],
+          "center": [
+            "gap:space/8"
+          ],
+          "value": [
+            "f:status/danger/solid",
+            "f:status/success/solid",
+            "f:text/danger",
+            "f:text/primary",
+            "f:text/success",
+            "f:text/tertiary",
+            "fontFamily:font/family/display",
+            "fontSize:type/display/md/size",
+            "fontSize:type/heading/xl/size",
+            "fontWeight:font-weight/bold",
+            "lineHeight:type/display/md/line-height",
+            "lineHeight:type/heading/xl/line-height"
+          ],
+          "caption": [
+            "f:text/secondary",
+            "fontFamily:font/family/text",
+            "fontSize:type/body/md/size",
+            "fontWeight:font-weight/regular",
+            "lineHeight:type/body/md/line-height"
+          ],
+          "segment · Сбой": [
+            "s:status/danger/solid"
+          ],
+          "segment · Риск": [
+            "s:status/warning/solid"
+          ],
+          "segment · Норма": [
+            "s:status/success/solid"
+          ],
+          "segment · Выкл": [
+            "s:status/neutral/solid"
+          ],
+          "Legend item": [
+            "gap:space/6",
+            "maxw:size/legend-item/max"
+          ],
+          "track": [
+            "f:control/track",
+            "s:control/track"
+          ],
+          "min": [
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/body/sm/size",
+            "fontWeight:font-weight/regular",
+            "lineHeight:type/body/sm/line-height"
+          ],
+          "max": [
+            "f:text/danger",
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/body/sm/size",
+            "fontWeight:font-weight/regular",
+            "lineHeight:type/body/sm/line-height"
+          ],
+          "t1": [
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/body/sm/size",
+            "fontWeight:font-weight/regular",
+            "lineHeight:type/body/sm/line-height"
+          ],
+          "t2": [
+            "f:text/tertiary",
+            "fontFamily:font/family/text",
+            "fontSize:type/body/sm/size",
+            "fontWeight:font-weight/regular",
+            "lineHeight:type/body/sm/line-height"
+          ],
+          "status": [
+            "f:status/danger/subtle",
+            "f:status/success/subtle",
+            "gap:space/4",
+            "h:size/badge-height/sm",
+            "maxh:size/badge-height/sm",
+            "maxw:size/badge/max",
+            "minh:size/badge-height/sm",
+            "p:space/8",
+            "r:radius/control-xs"
+          ]
+        }
+      }
+    ]
+  }
+]

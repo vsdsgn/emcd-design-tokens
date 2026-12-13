@@ -55,6 +55,7 @@
 
 ## 6. Content / slots
 - Длинный текст: значение, плейсхолдер и лейбл — одна строка, усечение многоточием; helper / ошибка — до 2 строк, дальше «…» (03.12).
+- Включите `wrapText`, когда нужно различать длинные названия. Выбранное значение и текст вариантов остаются видимыми с переносом. Доступное имя сохраняет подпись поля и выбранное значение (`R-TXT-04`).
 - Языки (de, ar, hi, th, ja, kk): те же пределы — лейбл и значение одна строка «…» (de усекается), helper до 2 строк.
 - Текст 200 %: те же пределы — лейбл и значение одна строка «…», ошибка до 2 строк; высота поля не меняется; в Loading плейсхолдер усекается «…» из-за спиннера.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет. Шеврон вниз / вверх от направления не зависит.
@@ -67,6 +68,8 @@
 ## 8. Behavior
 - Loading — пока грузятся варианты; Skeleton — пока грузится вся форма.
 - Hover — только с указателем; движение рамки и Hover — из Input.
+- На странице список меняет сторону у нижнего края и ограничивает высоту доступной областью окна. При уменьшении окна пересчитывает положение. Home и End прокручивают список к активному пункту.
+- В Modal список Select закреплён относительно окна просмотра и остаётся внутри слоя диалога. Он следует за полем при прокрутке Body, меняет сторону при нехватке места и прокручивает длинный список внутри доступной высоты. Первый Escape закрывает список, следующий закрывает Modal, если это разрешено.
 
 ## 9. Accessibility
 - `role=combobox`, `aria-expanded`, `aria-controls` → `listbox`; лейбл связан с полем.
@@ -92,7 +95,7 @@
 Код в репо: React `packages/react/src/index.js` (`Select`), Vue `packages/vue/src/DsSelect.vue`, CSS `claude-ds/components/Select/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSelect>`; Flutter: `DsSelect`.
-- Props: `size`: m | l; `labelPosition`: above | on-border; `error`: boolean; `disabled`: boolean; `loading`: boolean; `skeleton`: boolean.
+- Props: `wrapText`: boolean = false. Переносит выбранное значение, плейсхолдер и текст вариантов списка..
 - Состояния (Default, Hover, Open, Filled, Error, Disabled, Loading, Skeleton): Focus, Hover — из платформы, не props; Open, Filled — из значения или внутреннее, не props; `error`, `disabled`, `loading`, `skeleton` — props.
 - React `Select` / Vue `DsSelect`: `labelPosition: 'above' | 'on-border'` (19.11), по умолчанию `above` — формы; `on-border` — панели фильтров и калькуляторы (История Web, «Монета» на мобильном). Класс поля `emcd-field--on-border`, как у Input / Date range field.
 - Остальные props: `size` (`m` | `l`), `label`, `hint`, `error`, `state`, `placeholder`, `options`, `value` / `defaultValue` / `onChange`, `open` / `defaultOpen` / `onOpenChange`, `leading`, `menuSize`.

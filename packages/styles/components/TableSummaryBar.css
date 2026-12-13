@@ -1,0 +1,25 @@
+/* Table summary bar — 🟠 draft (виджет; Figma «Table summary bar», Мониторинг «Главная», 1:1 по составу 02.12). Карточка surface/level-1 + border/subtle, radius/md, поля space/16 · 20;
+   слева подпись Label/MD text/tertiary + число Label/MD text/primary (зазор space/8), справа Legend item с маркером Bar статусного цвета и значением (зазор space/20). */
+.emcd-tsb { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); flex-wrap: wrap; width: 100%; min-width: 0;
+  padding: var(--space-16, 16px) var(--space-20, 20px); border-radius: var(--radius-md, 12px); background: var(--surface-level-1);
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
+.emcd-tsb__total { display: inline-flex; align-items: baseline; gap: var(--space-8, 8px); min-width: 0; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-tsb__label { color: var(--text-tertiary); }
+.emcd-tsb__value { color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-tsb__statuses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4, 4px) var(--space-20, 20px); margin: 0; padding: 0; list-style: none; }
+.emcd-tsb__statuses > li { display: flex; min-width: 0; }
+
+/* 03.12 — совместимо с текущей версией (исправление выхода текста за компонент или новое свойство): */
+.emcd-tsb__value { flex: none; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* «+N» — статусы сверх maxStatuses (новое свойство 03.12) */
+.emcd-tsb__more { flex: none; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); color: var(--text-secondary); white-space: nowrap; }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-tsb { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16, 16px); flex-wrap: nowrap; width: 100%; min-width: 0; /* 03.12: строка не переносится */
+  padding: var(--space-16, 16px) var(--space-20, 20px); border-radius: var(--radius-md, 12px); background: var(--surface-level-1);
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); }
+:where(.emcd-fit) .emcd-tsb__total { display: inline-flex; align-items: baseline; gap: var(--space-8, 8px); min-width: 0; flex: 0 1 auto; font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+:where(.emcd-fit) .emcd-tsb__statuses { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-12, 12px); min-width: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; }
+:where(.emcd-fit) .emcd-tsb__statuses > li { display: flex; min-width: 0; flex: 0 1 auto; }
+:where(.emcd-fit) .emcd-tsb__label { min-width: 0; max-width: var(--size-legend-item-max, 160px); /* 03.12: было 96 — «Всего устройств» усекалась */ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

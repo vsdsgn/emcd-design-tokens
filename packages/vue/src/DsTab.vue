@@ -2,6 +2,7 @@
 <script setup>
 import { computed, inject, onBeforeUnmount } from 'vue';
 import DsCounter from './DsCounter.vue';
+import { dangerMarkerStyle } from './status-visual.js';
 const props = defineProps({
   size: String,                                    // s | m | l | page; по умолчанию — от DsTabs (m)
   selected: Boolean,
@@ -27,7 +28,7 @@ const onClick = (e) => { if (ctx && props.value !== undefined) ctx.select(props.
 <template>
   <button type="button" role="tab" :aria-selected="sel" :tabindex="ctx ? (stop ? 0 : -1) : undefined" :disabled="disabled || skeleton" :aria-hidden="skeleton || undefined"
     :class="['emcd-tab', sz !== 'm' && `emcd-tab--${sz}`, skeleton && 'emcd-tab--skeleton']" @click="onClick">
-    <slot name="icon" /><span v-if="statusDot" :class="['emcd-dot', statusTone !== 'success' && `emcd-dot--${statusTone}`]" aria-hidden="true" /><span class="emcd-tab__label"><slot>{{ label }}</slot></span>
+    <slot name="icon" /><span v-if="statusDot" :class="['emcd-dot', statusTone !== 'success' && `emcd-dot--${statusTone}`]" :style="dangerMarkerStyle(statusTone, 'dot')" aria-hidden="true" /><span class="emcd-tab__label"><slot>{{ label }}</slot></span>
     <DsCounter v-if="counter != null" :size="sz === 'l' || sz === 'page' ? 'm' : 's'" :tone="counterTone" :value="counter" />
     <span class="emcd-tab__ring" aria-hidden="true" />
   </button>

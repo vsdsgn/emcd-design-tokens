@@ -4,12 +4,12 @@
      rules — проверка на месте (amountCheck, data.js): { decimals, min, max, balance, fee, feeSameAsset, feeMode, reserve, ticker } — лишние знаки не вводятся, вставка длиннее точности — ошибка;
      ошибка называет число; «Макс» без обработчика max = баланс − комиссия − резерв, вниз по точности. Контракт: docs/components/input-amount.md -->
 <script setup>
-import { computed, ref, useId, getCurrentInstance } from 'vue';
+import { computed, ref, watch, useId, getCurrentInstance } from 'vue';
 import DsButton from './DsButton.vue';
 import DsIcon from './DsIcon.vue';
 import DsCoin from './DsCoin.vue';
 import DsTooltip from './DsTooltip.vue';
-import { amountParse, amountCheck, amountMax, amountFormat } from './data.js';
+import { amountInputRejection, amountCheck, amountMax, amountFormat } from './data.js';
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
   state: { type: String, default: 'default' },
@@ -36,25 +36,28 @@ const model = defineModel({ type: [String, Number], default: undefined });
 const emit = defineEmits(['max', 'currency']);
 const id = useId();
 const inner = ref('');
+const rejection = ref(null);
 const text = computed(() => { const v = model.value !== undefined ? model.value : inner.value; return v == null ? '' : String(v); });
+watch(text, () => { rejection.value = null; });
 const setVal = (v) => { inner.value = v; model.value = v; };
-const d = computed(() => (props.rules && props.rules.decimals != null ? props.rules.decimals : 8));
-const chk = computed(() => (props.rules && text.value !== '' ? amountCheck(text.value, props.rules) : null));
-const bad = computed(() => !!chk.value && !chk.value.ok);
-const st = computed(() => (bad.value && props.state !== 'disabled' && props.state !== 'skeleton' ? 'error' : props.state));
-const msg = computed(() => props.message ?? (bad.value ? chk.value.message : undefined));
+const chk = computed(() => (text.value !== '' ? amountCheck(text.value, props.rules ?? {}) : null));
+const bad = computed(() => chk.value && !chk.value.ok && (props.rules != null || chk.value.code === 'precision'));
+const st = computed(() => ((rejection.value || bad.value) && props.state !== 'disabled' && props.state !== 'skeleton' ? 'error' : props.state));
+const msg = computed(() => rejection.value ?? props.message ?? (bad.value ? chk.value.message : undefined));
 const off = computed(() => st.value === 'disabled');
 const onInput = (e) => {
   const raw = e.target.value;
-  const ok = /^[\d\s.,  ]*$/.test(raw) && (e.inputType === 'insertFromPaste' || amountParse(raw, d.value).code !== 'precision'); // лишние знаки не вводятся; вставка длиннее — остаётся и даёт ошибку
-  if (ok) setVal(raw); else e.target.value = text.value;
+  rejection.value = amountInputRejection(raw, e.inputType, props.rules ?? {});
+  if (rejection.value === null) setVal(raw);
+  else e.target.value = text.value;
 };
 const inst = getCurrentInstance();
 const setMax = (e) => {
   if (inst && inst.vnode.props && inst.vnode.props.onMax) { emit('max', e); return; }
-  const m = props.rules && props.rules.balance != null ? amountMax(props.rules) : null; if (m != null) setVal(m);
+  const max = props.rules?.balance != null ? amountMax(props.rules) : null;
+  if (max != null) { rejection.value = null; setVal(max); }
 };
-const got = computed(() => props.receive ?? (chk.value && chk.value.ok && props.rules && props.rules.fee != null ? `${props.receiveLabel} ${amountFormat(chk.value.receive)}${props.rules.ticker ? ' ' + props.rules.ticker : ''}` : undefined));
+const got = computed(() => props.receive ?? (!rejection.value && chk.value?.ok && props.rules?.fee != null ? `${props.receiveLabel} ${amountFormat(chk.value.receive)}${props.rules.ticker ? ' ' + props.rules.ticker : ''}` : undefined));
 const feeOn = computed(() => props.showFee && (props.fee != null || got.value != null));
 const describedby = computed(() => [props.description != null && `${id}-d`, feeOn.value && `${id}-f`, st.value === 'error' && msg.value && `${id}-m`].filter(Boolean).join(' ') || undefined);
 </script>

@@ -5,3 +5,7 @@
 .emcd-sparkline .emcd-chart-plot__area-box { grid-column: 1; }
 .emcd-sparkline :is(.emcd-chart-plot__axis, .emcd-chart-plot__x-row, .emcd-chart-plot__grid) { display: none; }
 .emcd-sparkline--fill { display: block; width: 100%; }
+/* E-575: a short neutral missing-data marker, never the chart's zero baseline.
+   Keep the requested chart height; the parent owns the readable value/label. */
+.emcd-sparkline__empty { display: flex; align-items: center; justify-content: center; width: 100%; }
+.emcd-sparkline__empty::before { content: ""; display: block; width: var(--space-12, 12px); max-width: 50%; height: var(--space-2, 2px); max-height: 100%; background: var(--icon-tertiary); }

@@ -1,0 +1,76 @@
+/* Account widget — 🟠 draft (виджет; Figma «Account widget» Type Main · Trading · Mining; 1:1 по составу legacy «Account» Web App). Карточка surface/level-1 + border/subtle, radius/md 12, поля 20, зазор 20.
+   Шапка: подпись Label/MD text/tertiary + «i» 16; сумма Display/MD + дробная часть Heading/MD text/tertiary (зазор 4). Main: панель surface/level-2, radius/md, поля сверху 20, зазор 32 —
+   строки счетов Label/MD text/tertiary (зазор 12, поля 0 / 20; замок 16, Badge S Accent Solid), Divider, «На выводе»; действия — группа 64 (radius/sm, поля 0 · 8 · 8): основное action/primary (text/on-accent),
+   остальные surface/level-3; иконка 24 + подпись Label/SM; разделители 1 surface/level-2. Trading: изменения за день / за всё время (Label/MD + Heading/MD цвета знака, дробная — text/disabled), Button Secondary XL «Перевести». */
+.emcd-account { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-20, 20px); padding: var(--space-20, 20px); border-radius: var(--radius-md, 12px);
+  background: var(--surface-level-1); box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); color: var(--text-primary); min-width: 0; }
+.emcd-account--trading { padding: 0; }
+.emcd-account__top { display: flex; flex-direction: column; gap: var(--space-20, 20px); padding: var(--space-20, 20px) var(--space-20, 20px) 0; }
+.emcd-account__header { display: flex; flex-direction: column; gap: var(--space-4, 4px); }
+.emcd-account__label-row { display: flex; align-items: center; gap: var(--space-4, 4px); }
+.emcd-account__label { flex: 1; min-width: 0; color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-account__info { display: inline-flex; color: var(--icon-tertiary); }
+.emcd-account__amount { display: flex; align-items: baseline; gap: var(--space-4, 4px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-account__value { font: 700 var(--type-display-md-size, 28px)/var(--type-display-md-line-height, 36px) var(--font-display, var(--font-sans)); }
+.emcd-account__decimals { color: var(--text-tertiary); font: 700 var(--type-heading-md-size, 18px)/var(--type-heading-md-line-height, 24px) var(--font-display, var(--font-sans)); }
+.emcd-account__panel { display: flex; flex-direction: column; gap: var(--space-32, 32px); padding-top: var(--space-20, 20px); border-radius: var(--radius-md, 12px); background: var(--surface-level-2); }
+.emcd-account__list { display: flex; flex-direction: column; gap: var(--space-12, 12px); padding: 0 var(--space-20, 20px); }
+.emcd-account__row { display: flex; align-items: center; gap: var(--space-8, 8px); color: var(--text-tertiary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); }
+.emcd-account__row-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-account__row-value { flex: none; font-variant-numeric: tabular-nums; }
+.emcd-account__lock { color: var(--icon-tertiary); }
+.emcd-account__actions { padding: 0 var(--space-8, 8px) var(--space-8, 8px); }
+.emcd-account__action-group { display: flex; gap: 1px; border-radius: var(--radius-sm, 8px); overflow: hidden; background: var(--surface-level-2); }
+.emcd-account__action { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4, 4px); min-width: 0; min-height: 64px;
+  padding: var(--space-12, 12px) var(--space-8, 8px); margin: 0; border: 0; background: var(--surface-level-3); color: var(--text-primary); cursor: pointer; outline: none; font: inherit; }
+/* 05.12 (E-048; 06.12 E-133): четыре действия (actions × 4) — поля по бокам 2, чтобы «Пополнить» умещалась в 343 */
+.emcd-account__action-group--four .emcd-account__action { padding-inline: var(--space-2, 2px); }
+.emcd-account__action svg { width: var(--icon-size-lg, 24px); height: var(--icon-size-lg, 24px); color: var(--icon-primary); }
+.emcd-account__action--primary { background: var(--action-primary-default); color: var(--text-on-accent); }
+.emcd-account__action--primary svg { color: var(--icon-on-accent); }
+.emcd-account__action::after { content: ""; position: absolute; inset: 0; background: var(--state-layer, var(--text-primary)); opacity: 0; pointer-events: none; }
+.emcd-account__action:hover::after { opacity: var(--state-hover, .06); }
+.emcd-account__action:active::after { opacity: var(--state-pressed, .10); }
+.emcd-account__action:focus-visible { box-shadow: inset 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-account__action-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--type-label-sm-size, 12px)/var(--type-label-sm-line-height, 16px) var(--font-sans); }
+.emcd-account__changes { display: flex; gap: var(--space-20, 20px); }
+.emcd-account__change { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4, 4px); }
+.emcd-account__change-value { font: 700 var(--type-heading-md-size, 18px)/var(--type-heading-md-line-height, 24px) var(--font-display, var(--font-sans)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emcd-account__change-value--success { color: var(--text-success); }
+.emcd-account__change-value--danger { color: var(--text-danger); }
+.emcd-account__change-decimals { color: var(--text-disabled); }
+.emcd-account__footer { padding: 0 var(--space-8, 8px) var(--space-8, 8px); }
+.emcd-account__transfer { width: 100%; }
+.emcd-account--main, .emcd-account--mining { --marker: 1; } /* Main / Mining — раскладка по умолчанию; Trading — поля у вложенных блоков */
+
+/* Account widget · Layout=Web (03.12, Figma 1:1 Web App «Все счета»): строка на всю ширину — поля 32, зазор 8; сумма слева, кнопки L справа (группа зазор 8, до «Перевести» 32);
+   подсчета — полоса surface/level-2, radius/md, поля 12 · 20, слева отвод 16 (точка 6 + линия border/default) с зазором 16; строки Label/MD text/tertiary: подпись ≤ 160 «…», сумма, замок; разделители 1 × 14 border/subtle. */
+.emcd-account--web { padding: var(--space-32, 32px); gap: var(--space-8, 8px); }
+.emcd-account--web.emcd-account--trading { padding: var(--space-32, 32px); }
+.emcd-account--web .emcd-account__top { flex-direction: row; align-items: center; gap: var(--space-24, 24px); padding: 0; }
+.emcd-account__lead { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.emcd-account__lead .emcd-account__changes { padding-top: var(--space-20, 20px); }
+.emcd-account--web .emcd-account__label { flex: 0 1 auto; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emcd-account__buttons { flex: none; display: flex; align-items: center; gap: var(--space-32, 32px); }
+.emcd-account__button-group { display: flex; gap: var(--space-8, 8px); }
+.emcd-account__sub { display: flex; align-items: flex-end; gap: var(--space-16, 16px); }
+.emcd-account__connector { position: relative; flex: none; width: 16px; height: 64px; }
+.emcd-account__connector::before { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 6px; box-sizing: border-box; border-radius: 50%; border: var(--border-width-default, 1px) solid var(--border-default); background: var(--surface-level-1); }
+.emcd-account__connector::after { content: ""; position: absolute; left: 3px; top: 6px; width: 13px; height: 36px; box-sizing: border-box; border-left: var(--border-width-default, 1px) solid var(--border-default); border-bottom: var(--border-width-default, 1px) solid var(--border-default); border-bottom-left-radius: 8px; }
+.emcd-account__strip { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-20, 20px); padding: var(--space-12, 12px) var(--space-20, 20px); border-radius: var(--radius-md, 12px); background: var(--surface-level-2); }
+.emcd-account__accounts { display: flex; align-items: center; gap: var(--space-20, 20px); min-width: 0; }
+.emcd-account__sep { flex: none; width: 1px; height: 14px; background: var(--border-subtle); }
+.emcd-account--web .emcd-account__row { flex: none; }
+.emcd-account--web .emcd-account__row-label { flex: 0 1 auto; max-width: 160px; }
+/* 03.12 (вторая правка): Web — от min size/modal/md 560 до всей ширины контента: верх space-between с переносом (кнопки под суммой на узкой ширине), кнопки не уже size/field/max 480, подсчета тоже переносятся */
+.emcd-account--web { min-width: var(--size-modal-md, 560px); }
+.emcd-account--web .emcd-account__top { flex-wrap: wrap; justify-content: space-between; row-gap: var(--space-16, 16px); }
+.emcd-account--web .emcd-account__lead { flex: 0 1 auto; }
+.emcd-account--web .emcd-account__buttons { flex: 1 1 var(--size-field-max, 480px); flex-wrap: wrap; justify-content: flex-end; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__button-group { flex-wrap: wrap; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__strip { flex-wrap: wrap; row-gap: var(--space-8, 8px); }
+.emcd-account--web .emcd-account__accounts { flex: 1 1 auto; flex-wrap: wrap; row-gap: var(--space-8, 8px); }
+
+/* Следующий major (docs/migration/next-major.md · fit): «всё умещается» — одна строка «…» / line-clamp вместо переноса.
+   Сейчас — только по согласию: класс emcd-fit на <html> или контейнере. В major правила станут безусловными. См. docs/LESSONS.md#l-081 */
+:where(.emcd-fit) .emcd-account__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

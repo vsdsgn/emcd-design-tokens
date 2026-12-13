@@ -12,4 +12,4 @@
 
 Классы: `emcd-chart-tooltip`, `__group`, `__fiat`, `__unit`, `__fiat-value`, `__divider`, `__header`, `__date`, `__time`, `__row`, `__label`, `__series`, `__value [--danger|--warning]`, `__more`.
 
-**Data=No data (08.12, GOAL-7 Q2):** строка `rows[].noData` — значение «—» и ниже «Нет данных» (`noDataText`); маркер серии и дата остаются, ноль показывается числом «0». Классы: `emcd-chart-tooltip__value--no-data`, `emcd-chart-tooltip__nodata`.
+**Data=No data (08.12, GOAL-7 Q2):** строка `rows[].noData` — значение «—» и ниже «Нет данных» (`noDataText`); маркер серии и дата остаются, ноль показывается числом «0». У любой из 1–4 строк; высота тултипа = Data=Value (ит. 2). Классы: `emcd-chart-tooltip__value--no-data`, `emcd-chart-tooltip__nodata`.

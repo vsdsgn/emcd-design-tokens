@@ -44,7 +44,11 @@ function nestedInteractive(html) {
   }
   return null;
 }
-const TX_NESTED = new Set(['Transaction', 'DsTransaction']);
+const NESTING_CHECK = new Set(['Transaction', 'DsTransaction', 'Notification', 'DsNotification']);
+const notificationCases = ['unread', 'read'].flatMap(status => ['none', 'action', 'close', 'both'].map(actions => ({
+  label: 'Выплата отправлена', description: 'Баланс обновлён', time: '5 окт, 09:25', dateTime: '2026-10-05T09:25:00Z',
+  actions, status, href: status === 'unread' ? '/activity' : undefined, onOpen: status === 'read' ? () => {} : undefined,
+}))).concat({ label: 'Плановое обновление' });
 
 // Перехват предупреждений: React пишет их в console.error / console.warn.
 const captured = [];
@@ -68,6 +72,7 @@ const ico = () => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, h('pat
 
 // Представительные props: каждое значение каждой оси хотя бы раз + новые свойства 17–19.11.
 const RC = {
+  Notification: notificationCases,
   Button: [{ label: 'Выгрузить', type: 'secondary', badge: 'Авто' }, { label: 'Выгрузить', badge: 'Авто' }, 
     ...['primary', 'secondary', 'tertiary', 'link'].map((type) => ({ type, label: 'Вывести' })), { type: 'secondary', tone: 'accent', label: 'Подключить' },
     ...['xs', 's', 'm', 'l'].map((size) => ({ size, label: 'Вывести', iconLeft: ico(), iconRight: ico() })),
@@ -383,7 +388,7 @@ for (const name of exported) {
       try {
         const el = h(R[name], props);
         const html = renderToString(h('div', { 'data-theme': theme }, WRAP[name] ? WRAP[name](el) : el));
-        if (TX_NESTED.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`React ${name}#${i}: ${n}`); }
+        if (NESTING_CHECK.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`React ${name}#${i}: ${n}`); }
         stats.react++;
         checkClasses(html, `React ${name}#${i}`);
         if (captured.length) failures.push(`React ${name}#${i} (${theme}): предупреждение — ${captured[0].slice(0, 300)}`);
@@ -427,6 +432,7 @@ const vico = () => vh('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [v
 
 // Vue: [props, slots?]. Имена props — как в DsX.vue (Badge style → variant, Chip onRemove → removable).
 const VC = {
+  DsNotification: notificationCases.map(props => [props]),
   DsButton: [[{ label: 'Вывести' }], ...['xs', 's', 'l'].map((size) => [{ size, label: 'x' }, { iconLeft: vico, iconRight: vico }]), [{ type: 'link', tone: 'danger', label: 'x' }], [{ loading: true, label: 'x' }]],
   DsIconButton: [...['xs', 's', 'm', 'l'].map((size) => [{ size, label: 'Закрыть' }, { default: vico }]), [{ type: 'link', tone: 'danger', loading: true, label: 'x' }]],
   DsBadge: [[{ content: 'number', value: 12 }], [{ label: 'Активен' }], [{ size: 'l', tone: 'success', variant: 'solid', label: 'x' }, { icon: vico }], [{ size: 's', tone: 'accent' }], [{ skeleton: true, label: 'x' }]],
@@ -462,6 +468,7 @@ const VC = {
     ...['neutral', 'danger', 'warning', 'success'].flatMap((tone) => ['start', 'center'].map((align) => [{ tone, align, link: true, label: 'Воркеры', value: '12', delta: false }])),
     [{ showFooter: true, ambientLight: true, label: 'x', value: 1 }, { footer: () => 'graph' }], [{ skeleton: true, align: 'center' }], [{ skeleton: true, align: 'center', delta: false }], [{ skeleton: true, showFooter: true }, { footer: () => 'graph' }]],
   DsTooltip: [[{ text: 'Подсказка' }], [{ placement: 'end', tone: 'accent', arrow: 'start', text: 'x' }, { default: () => vh('button', null, 'i') }]],
+  DsTextDetails: ['tooltip', 'inline'].map(mode => [{ text: 'Длинная подпись', mode, labelClass: 'emcd-list-item__label' }]),
   DsToast: [[{ title: 'Готово', description: 'x' }], [{ tone: 'danger', actions: true, timer: true, duration: 5000, title: 'x' }], [{ layout: 'informer', tone: 'neutral', title: 'x' }], [{ layout: 'snack', tone: 'warning', title: 'x', actions: true }]],
   DsSuggest: ['neutral', 'accent', 'success', 'warning', 'danger'].flatMap((tone) => ['card', 'strip'].map((layout) => [{ tone, layout, title: 'Кошелёк', description: 'x', secondaryAction: true }]))
     .concat([[{ layout: 'strip', title: 'x' }, { leading: vico }], [{ showLeading: false, primaryAction: false, close: false, title: 'x' }]]),
@@ -515,6 +522,7 @@ const VC = {
   DsSidebar: [[{ language: 'RU', collapsible: true, account: { name: 'Alexandrewang' }, items: [{ label: 'Активы', icon: 'wallet' }, { label: 'Майнинг', icon: 'mining-coin', selected: true }, { divider: true }, { label: 'P2P', badge: true, badgeLabel: '0%' }] },
     { cta: () => 'cta', promo: () => 'promo', footer: () => 'низ' }],
     [{ collapsed: true, collapsible: true, account: { name: 'A' }, items: [{ label: 'Активы', icon: 'wallet', counter: 2 }] }], [{ promo: false }, { header: () => 'шапка', nav: () => 'nav' }]],
+  DsChartFillPattern: [[{ id: 'chart-fill-4', series: 4 }], [{ id: 'chart-fill-6', series: 6, transform: 'scale(2)' }]],
   DsChartPlot: ['bars', 'line', 'area', 'line-bars', 'multi-line', 'dual-area', 'stacked-bars'].map((type) => [{ type, label: 'x', labels: ['00:00', '04:00', '08:00'], series: [{ data: [1, 3, 2] }, { data: [0.5, 1, 1.5] }] }])
     .concat(['skeleton', 'empty', 'disabled'].flatMap((state) => [[{ type: 'bars', state, series: [{ data: [1, 2] }] }], [{ type: 'line', state, series: [{ data: [1, 2] }] }]]))
     .concat([[{ type: 'line-bars', state: 'skeleton', label: 'x', labels: ['00:00', '04:00'], series: [{ data: [1, 2] }, { data: [0.5, 1] }] }]])
@@ -636,7 +644,7 @@ for (const f of vueFiles) {
         const html = await vueRender(app);
         stats.vue++;
         checkClasses(html, `Vue ${name}#${i}`);
-        if (TX_NESTED.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`Vue ${name}#${i}: ${n}`); }
+        if (NESTING_CHECK.has(name)) { const n = nestedInteractive(html); if (n) failures.push(`Vue ${name}#${i}: ${n}`); }
         const w = warns[0] || captured[0];
         if (w) failures.push(`Vue ${name}#${i} (${theme}): предупреждение — ${String(w).slice(0, 300)}`);
       } catch (e) { failures.push(`Vue ${name}#${i} (${theme}): ${e.message}`); }

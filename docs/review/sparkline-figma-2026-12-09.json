@@ -1,0 +1,352 @@
+{
+  "setId": "2480:3080",
+  "description": "Status: draft\nLevel: molecule · Code: Sparkline · Vue DsSparkline · Flutter —\nSparkline: мини-график тренда без осей и сетки — в строке таблицы, плитке, List item. Типы — все виды Chart plot (Line, Area, Bars, Line + Bars, Multi-line, Dual area, Stacked bars), цвета серий — те же (серия 1 — border/accent, далее data/2…8; вторая ось — data/4).\nРазмер: 80 × 24 по умолчанию; растягивается (слои Scale), толщина линии — chart/stroke, как у Chart plot.\nКогда использовать: тренд рядом с числом (хешрейт по монете, доход за 7 дней), когда шкала и точные значения не нужны.\nКогда нет: нужен анализ, период, подсказка по точке — Chart card / Chart plot.\nA11y: декоративный рядом с числом — aria-hidden; если несёт смысл — role=img + aria-label («Хешрейт за 7 дней: рост на 12 %»).\nПоиск: sparkline, мини-график, тренд, спарклайн\nEnd point (28.11, как в WL B2B «Last 7 days»): точка 8 + ореол 16 (24 %) на последнем значении — у Line и Area; рядом с графиком — значение и подпись текстом. В коде точка ставится в последнюю точку данных.\nValues (08.12): Positive | Negative — линия нуля, столбцы от нуля | Gaps — разрыв и полоса border/subtle; ноль — столбец 1 px.\nValues, 08.12 ит. 2: Negative — Line, Bars, Area, Line + Bars, Multi-line, Dual area; Gaps — все семь типов (пропуск — полоса, данные обрываются на её краях). Negative у Stacked bars нет: стопка — части целого.\nEmpty (09.12, E-575): Values=Empty для всех типов — нет ни одной конечной точки; нейтральная отметка по центру (icon/tertiary, space/12 × space/2), без текста, осей и линии нуля. Размер 80 × 24 сохраняется, Fill растягивает контейнер. Ноль — данные, частичные пропуски — Gaps. Смысл «нет данных» задаёт соседняя подпись или aria-label в коде.",
+  "defaultVariant": "2480:3002",
+  "variantCount": 27,
+  "created": [
+    {
+      "id": "3431:877",
+      "name": "Type=Line, Values=Empty",
+      "width": 80,
+      "height": 24,
+      "marker": [
+        {
+          "id": "3431:878",
+          "name": "empty marker",
+          "width": 12,
+          "height": 2,
+          "boundVariables": {
+            "width": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/122:208"
+            },
+            "height": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a888da01463e06d25c349f9a3ef985326e91e6b8/122:126"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+              }
+            ]
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 0.5600000023841858,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3431:879",
+      "name": "Type=Bars, Values=Empty",
+      "width": 80,
+      "height": 24,
+      "marker": [
+        {
+          "id": "3431:880",
+          "name": "empty marker",
+          "width": 12,
+          "height": 2,
+          "boundVariables": {
+            "width": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/122:208"
+            },
+            "height": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a888da01463e06d25c349f9a3ef985326e91e6b8/122:126"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+              }
+            ]
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 0.5600000023841858,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3431:881",
+      "name": "Type=Area, Values=Empty",
+      "width": 80,
+      "height": 24,
+      "marker": [
+        {
+          "id": "3431:882",
+          "name": "empty marker",
+          "width": 12,
+          "height": 2,
+          "boundVariables": {
+            "width": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/122:208"
+            },
+            "height": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a888da01463e06d25c349f9a3ef985326e91e6b8/122:126"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+              }
+            ]
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 0.5600000023841858,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3431:883",
+      "name": "Type=Line + Bars, Values=Empty",
+      "width": 80,
+      "height": 24,
+      "marker": [
+        {
+          "id": "3431:884",
+          "name": "empty marker",
+          "width": 12,
+          "height": 2,
+          "boundVariables": {
+            "width": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/122:208"
+            },
+            "height": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a888da01463e06d25c349f9a3ef985326e91e6b8/122:126"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+              }
+            ]
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 0.5600000023841858,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3431:885",
+      "name": "Type=Multi-line, Values=Empty",
+      "width": 80,
+      "height": 24,
+      "marker": [
+        {
+          "id": "3431:886",
+          "name": "empty marker",
+          "width": 12,
+          "height": 2,
+          "boundVariables": {
+            "width": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/122:208"
+            },
+            "height": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a888da01463e06d25c349f9a3ef985326e91e6b8/122:126"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+              }
+            ]
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 0.5600000023841858,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3431:887",
+      "name": "Type=Dual area, Values=Empty",
+      "width": 80,
+      "height": 24,
+      "marker": [
+        {
+          "id": "3431:888",
+          "name": "empty marker",
+          "width": 12,
+          "height": 2,
+          "boundVariables": {
+            "width": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/122:208"
+            },
+            "height": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a888da01463e06d25c349f9a3ef985326e91e6b8/122:126"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+              }
+            ]
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 0.5600000023841858,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3431:889",
+      "name": "Type=Stacked bars, Values=Empty",
+      "width": 80,
+      "height": 24,
+      "marker": [
+        {
+          "id": "3431:890",
+          "name": "empty marker",
+          "width": 12,
+          "height": 2,
+          "boundVariables": {
+            "width": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:554bd52200e98ca590c7848e74f707e60512efb4/122:208"
+            },
+            "height": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a888da01463e06d25c349f9a3ef985326e91e6b8/122:126"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+              }
+            ]
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 0.5600000023841858,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0
+              },
+              "boundVariables": {
+                "color": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:14705d5b53183edcb963ba8d5d7e3b2f6f3c8fd4/593:471"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "previewId": "3431:891"
+}

@@ -24,10 +24,10 @@
    "service": 3,
    "template": 1
   },
-  "variants": 2099,
+  "variants": 2106,
   "incompleteMatrix": 31,
   "propsNotBoundEverywhere": 28,
-  "rawMinMax": 2,
+  "rawMinMax": 3,
   "withRawValues": 104,
   "withFocusRing": 25,
   "withHitArea": 21,
@@ -2606,7 +2606,7 @@
      "id": "101:1011",
      "type": "SET",
      "status": "beta",
-     "descLen": 1255,
+     "descLen": 1357,
      "descHeads": [
       "Status:",
       "Level:",
@@ -2643,7 +2643,7 @@
       {
        "name": "Label",
        "type": "TEXT",
-       "def": "Текущий хешрейт",
+       "def": "Показатель",
        "bound": 7
       },
       {
@@ -2797,7 +2797,7 @@
      "id": "97:921",
      "type": "SET",
      "status": "beta",
-     "descLen": 2947,
+     "descLen": 3628,
      "descHeads": [
       "Status:",
       "Level:",
@@ -6606,7 +6606,7 @@
      "id": "84:595",
      "type": "SET",
      "status": "beta",
-     "descLen": 1041,
+     "descLen": 1200,
      "descHeads": [
       "Status:",
       "Level:",
@@ -10896,7 +10896,7 @@
      "id": "631:1256",
      "type": "SET",
      "status": "beta",
-     "descLen": 1607,
+     "descLen": 2833,
      "descHeads": [
       "Status:",
       "Level:",
@@ -10964,12 +10964,42 @@
        "type": "TEXT",
        "def": "Можно выбрать несколько",
        "bound": 28
+      },
+      {
+       "name": "Show item 3",
+       "type": "BOOLEAN",
+       "def": true,
+       "bound": 28
+      },
+      {
+       "name": "Show item 4",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 16
+      },
+      {
+       "name": "Show item 5",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 16
+      },
+      {
+       "name": "Show item 6",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 16
+      },
+      {
+       "name": "Show item 7",
+       "type": "BOOLEAN",
+       "def": false,
+       "bound": 16
       }
      ],
      "nested": {
-      "Checkbox": 36,
-      "Radio": 36,
-      "Toggle": 12
+      "Checkbox": 60,
+      "Radio": 60,
+      "Toggle": 28
      },
      "minmax": [
       "maxw=480 size/field/max"
@@ -11013,6 +11043,18 @@
        "maxw:size/field/max"
       ],
       "Checkbox": [
+       "maxw:size/field/max"
+      ],
+      "item · 4": [
+       "maxw:size/field/max"
+      ],
+      "item · 5": [
+       "maxw:size/field/max"
+      ],
+      "item · 6": [
+       "maxw:size/field/max"
+      ],
+      "item · 7": [
        "maxw:size/field/max"
       ],
       "helper": [
@@ -11799,7 +11841,7 @@
      "id": "2480:3080",
      "type": "SET",
      "status": "draft",
-     "descLen": 1368,
+     "descLen": 2112,
      "descHeads": [
       "Status:",
       "Level:",
@@ -11811,7 +11853,8 @@
       "Поиск:",
       "End point (28.",
       "Values (08.",
-      "Values, 08."
+      "Values, 08.",
+      "Empty (09."
      ],
      "inBoard": false,
      "axes": {
@@ -11827,15 +11870,16 @@
       "Values": [
        "Positive",
        "Negative",
-       "Gaps"
+       "Gaps",
+       "Empty"
       ]
      },
      "defaultVariant": {
       "Type": "Line",
       "Values": "Positive"
      },
-     "variants": 20,
-     "full": 21,
+     "variants": 27,
+     "full": 28,
      "props": [
       {
        "name": "End point",
@@ -11853,7 +11897,7 @@
       "hit": 0,
       "safe": 0
      },
-     "rawCount": 55,
+     "rawCount": 69,
      "raw": [
       "(root):w=80",
       "(root):h=24",
@@ -11923,7 +11967,13 @@
        "f:border/subtle"
       ],
       "bar · zero": [
-       "f:border/accent"
+       "f:border/accent",
+       "h:space/2"
+      ],
+      "empty marker": [
+       "f:icon/tertiary",
+       "h:space/2",
+       "w:space/12"
       ]
      },
      "statusFirstLine": true
@@ -12266,7 +12316,7 @@
      "id": "47:401",
      "type": "SET",
      "status": "beta",
-     "descLen": 824,
+     "descLen": 997,
      "descHeads": [
       "Status:",
       "Level:",
@@ -12303,7 +12353,7 @@
       {
        "name": "Label",
        "type": "TEXT",
-       "def": "Активен",
+       "def": "Статус",
        "bound": 10
       },
       {
@@ -12384,7 +12434,7 @@
      "id": "3379:399",
      "type": "SET",
      "status": "draft",
-     "descLen": 1563,
+     "descLen": 1636,
      "descHeads": [
       "Status:",
       "Level:",
@@ -14918,7 +14968,7 @@
      "id": "1576:2",
      "type": "SET",
      "status": "beta",
-     "descLen": 2620,
+     "descLen": 2776,
      "descHeads": [
       "Status:",
       "Level:",
@@ -14958,7 +15008,7 @@
       {
        "name": "Title",
        "type": "TEXT",
-       "def": "Вывод создан",
+       "def": "Уведомление",
        "bound": 15
       },
       {
@@ -14970,7 +15020,7 @@
       {
        "name": "Description",
        "type": "TEXT",
-       "def": "Средства поступят в течение 30 минут. Статус — в истории выплат.",
+       "def": "Описание уведомления",
        "bound": 5
       },
       {
@@ -16749,7 +16799,7 @@
      "id": "2617:113",
      "type": "SET",
      "status": "draft",
-     "descLen": 1829,
+     "descLen": 2104,
      "descHeads": [
       "Status:",
       "Level:",
@@ -16760,7 +16810,8 @@
       "Правила:",
       "Type (01.",
       "State=Overload (08.",
-      "Overload, 08."
+      "Overload, 08.",
+      "Адаптация (09."
      ],
      "inBoard": false,
      "axes": {
@@ -16804,7 +16855,9 @@
       "Legend item": 12,
       "Badge": 3
      },
-     "minmax": [],
+     "minmax": [
+      "maxw=306 RAW"
+     ],
      "layers": {
       "ring": 0,
       "hitWeb": 0,
@@ -16816,11 +16869,11 @@
      "raw": [
       "(root):gap=16",
       "(root):w=306",
+      "center:gap=4",
       "segment · Сбой:sw=16",
       "segment · Риск:sw=16",
       "segment · Норма:sw=16",
       "segment · Выкл:sw=16",
-      "center:gap=4",
       "legend:gap=24",
       "column:gap=8",
       "track:sw=16",
@@ -16830,17 +16883,11 @@
       "track:h=290"
      ],
      "tokens": {
-      "segment · Сбой": [
-       "s:status/danger/solid"
+      "gauge": [
+       "p:space/8"
       ],
-      "segment · Риск": [
-       "s:status/warning/solid"
-      ],
-      "segment · Норма": [
-       "s:status/success/solid"
-      ],
-      "segment · Выкл": [
-       "s:status/neutral/solid"
+      "center": [
+       "gap:space/8"
       ],
       "value": [
        "f:status/danger/solid",
@@ -16863,6 +16910,18 @@
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/md/line-height"
       ],
+      "segment · Сбой": [
+       "s:status/danger/solid"
+      ],
+      "segment · Риск": [
+       "s:status/warning/solid"
+      ],
+      "segment · Норма": [
+       "s:status/success/solid"
+      ],
+      "segment · Выкл": [
+       "s:status/neutral/solid"
+      ],
       "Legend item": [
        "gap:space/6",
        "maxw:size/legend-item/max"
@@ -16870,15 +16929,6 @@
       "track": [
        "f:control/track",
        "s:control/track"
-      ],
-      "status": [
-       "f:status/danger/subtle",
-       "f:status/success/subtle",
-       "gap:space/4",
-       "h:size/badge-height/sm",
-       "maxw:size/badge/max",
-       "p:space/8",
-       "r:radius/control-xs"
       ],
       "min": [
        "f:text/tertiary",
@@ -16908,6 +16958,17 @@
        "fontSize:type/body/sm/size",
        "fontWeight:font-weight/regular",
        "lineHeight:type/body/sm/line-height"
+      ],
+      "status": [
+       "f:status/danger/subtle",
+       "f:status/success/subtle",
+       "gap:space/4",
+       "h:size/badge-height/sm",
+       "maxh:size/badge-height/sm",
+       "maxw:size/badge/max",
+       "minh:size/badge-height/sm",
+       "p:space/8",
+       "r:radius/control-xs"
       ]
      },
      "statusFirstLine": true
@@ -19743,7 +19804,7 @@
      "id": "3032:545",
      "type": "SET",
      "status": "draft",
-     "descLen": 3085,
+     "descLen": 3455,
      "descHeads": [
       "Status:",
       "Level:",
@@ -19756,7 +19817,7 @@
       "Когда использовать:",
       "Когда нет:",
       "State (08.",
-      "Stale, 08."
+      "Stale, 09."
      ],
      "inBoard": false,
      "axes": {
@@ -19947,7 +20008,7 @@
        "gap:space/8"
       ],
       "stats row": [
-       "gap:space/20"
+       "gap:space/8"
       ],
       "stale": [
        "gap:space/4"
@@ -20129,7 +20190,8 @@
        "r:radius/xs"
       ],
       "legend": [
-       "gap:space/24"
+       "gap:space/24",
+       "gap2:space/4"
       ],
       "item · Используемая": [
        "gap:space/6",

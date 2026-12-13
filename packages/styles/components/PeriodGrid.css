@@ -1,0 +1,28 @@
+/* Period grid · Desktop / Mobile + Period grid item + Time picker wheel — 🟠 draft (Figma, 1:1 legacy DS Web, цвета — токены DS 2.0). Выбор месяца / квартала / года и времени в Date range panel.
+   Ячейка Desktop 40 (поле 2) — кнопка 36, radius/sm, Label/MD; Mobile 48 (поле 3) — 42, радиус 10, Label/LG. Item: Hover — control/track; Selected — text/primary, текст surface/level-0;
+   Today — обводка border/accent; Disable — text/disabled. Диапазон — подложка surface/level-1 высотой ячейки, края radius 12 (Left / Center / Right).
+   Time picker wheel: 88 × 172, surface/level-2, обводка border/subtle, radius 12; две колонки (поля 4, зазор 2, пункт 36 × 28), разделитель border/subtle; края колонок гаснут. */
+.emcd-period-grid { --cell: 40px; --item: 36px; --ir: var(--radius-sm, 8px); display: inline-flex; flex-direction: column; color: var(--text-primary); }
+.emcd-period-grid--mobile { --cell: 48px; --item: 42px; --ir: var(--radius-control-sm, 10px); }
+.emcd-period-grid__row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(var(--cell), 1fr)); }
+.emcd-period-grid__cell { position: relative; display: grid; place-items: center; height: var(--cell); }
+.emcd-period-grid__cell::before { content: ""; position: absolute; inset: 0; background: transparent; pointer-events: none; }
+.emcd-period-grid__cell--left::before, .emcd-period-grid__cell--center::before, .emcd-period-grid__cell--right::before { background: var(--surface-level-1); }
+.emcd-period-grid__cell--left::before { border-radius: var(--radius-control, 12px) 0 0 var(--radius-control, 12px); }
+.emcd-period-grid__cell--right::before { border-radius: 0 var(--radius-control, 12px) var(--radius-control, 12px) 0; }
+.emcd-period-grid__cell--single::before { border-radius: var(--radius-control, 12px); }
+.emcd-period-item { position: relative; box-sizing: border-box; min-width: var(--item, 36px); height: var(--item, 36px); padding: 0 var(--space-8, 8px); margin: 0; border: 0; border-radius: var(--ir, 8px);
+  background: none; color: var(--text-primary); font: 500 var(--type-label-md-size, 14px)/var(--type-label-md-line-height, 20px) var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; outline: none; }
+.emcd-period-grid--mobile .emcd-period-item { font: 500 var(--type-label-lg-size, 16px)/var(--type-label-lg-line-height, 24px) var(--font-sans); }
+.emcd-period-item:hover:not(:disabled):not(.emcd-period-item--selected) { background: var(--control-track); }
+.emcd-period-item:focus-visible { box-shadow: 0 0 0 var(--border-width-focus-ring, 2px) var(--border-focus-ring); }
+.emcd-period-item--today { box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-accent); }
+.emcd-period-item--selected { background: var(--text-primary); color: var(--surface-level-0); }
+.emcd-period-item:disabled { color: var(--text-disabled); cursor: not-allowed; }
+.emcd-time-wheel { position: relative; box-sizing: border-box; display: inline-flex; align-items: stretch; width: 88px; height: 172px; border-radius: var(--radius-control, 12px); background: var(--surface-level-2);
+  box-shadow: inset 0 0 0 var(--border-width-default, 1px) var(--border-subtle); overflow: hidden; color: var(--text-primary); }
+.emcd-time-wheel__col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2, 2px); padding: var(--space-4, 4px); overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none;
+  -webkit-mask: linear-gradient(transparent, #000 20px, #000 calc(100% - 20px), transparent); mask: linear-gradient(transparent, #000 20px, #000 calc(100% - 20px), transparent); }
+.emcd-time-wheel__col::-webkit-scrollbar { display: none; }
+.emcd-time-wheel__item { flex: none; width: 36px; min-width: 36px; height: 28px; padding: 0; scroll-snap-align: center; }
+.emcd-time-wheel__sep { width: 1px; background: var(--border-subtle); }

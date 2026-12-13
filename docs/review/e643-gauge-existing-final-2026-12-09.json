@@ -1,0 +1,355 @@
+[
+  {
+    "id": "3441:4517",
+    "w": 280,
+    "h": 212,
+    "props": {
+      "Show legend#2617:6": {
+        "type": "BOOLEAN",
+        "value": true
+      },
+      "Caption#2617:3": {
+        "type": "TEXT",
+        "value": "Всего устройств"
+      },
+      "Value#2617:0": {
+        "type": "TEXT",
+        "value": "20 561"
+      },
+      "Type": {
+        "value": "Segments",
+        "type": "VARIANT",
+        "boundVariables": {}
+      },
+      "State": {
+        "value": "Overload",
+        "type": "VARIANT",
+        "boundVariables": {}
+      }
+    },
+    "nodes": [
+      {
+        "id": "I3441:4517;3400:5704",
+        "name": "gauge",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 148,
+        "fontName": null
+      },
+      {
+        "id": "I3441:4517;3400:5709",
+        "name": "center",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 80,
+        "fontName": null
+      },
+      {
+        "id": "I3441:4517;3400:5759;44:84",
+        "name": "label",
+        "type": "TEXT",
+        "characters": "Перегрузка 112 %",
+        "width": 95,
+        "height": 16,
+        "fontName": {
+          "family": "Roobert PRO",
+          "style": "Medium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "3441:5166",
+    "w": 280,
+    "h": 212,
+    "props": {
+      "Show legend#2617:6": {
+        "type": "BOOLEAN",
+        "value": true
+      },
+      "Caption#2617:3": {
+        "type": "TEXT",
+        "value": "Всего устройств"
+      },
+      "Value#2617:0": {
+        "type": "TEXT",
+        "value": "20 561"
+      },
+      "Type": {
+        "value": "Segments",
+        "type": "VARIANT",
+        "boundVariables": {}
+      },
+      "State": {
+        "value": "Overload",
+        "type": "VARIANT",
+        "boundVariables": {}
+      }
+    },
+    "nodes": [
+      {
+        "id": "I3441:5166;3400:5704",
+        "name": "gauge",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 148,
+        "fontName": null
+      },
+      {
+        "id": "I3441:5166;3400:5709",
+        "name": "center",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 80,
+        "fontName": null
+      },
+      {
+        "id": "I3441:5166;3400:5759;44:84",
+        "name": "label",
+        "type": "TEXT",
+        "characters": "Перегрузка 112 %",
+        "width": 101,
+        "height": 16,
+        "fontName": {
+          "family": "Onest",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "3441:5751",
+    "w": 280,
+    "h": 212,
+    "props": {
+      "Show legend#2617:6": {
+        "type": "BOOLEAN",
+        "value": true
+      },
+      "Caption#2617:3": {
+        "type": "TEXT",
+        "value": "Всего устройств"
+      },
+      "Value#2617:0": {
+        "type": "TEXT",
+        "value": "20 561"
+      },
+      "Type": {
+        "value": "Segments",
+        "type": "VARIANT",
+        "boundVariables": {}
+      },
+      "State": {
+        "value": "Overload",
+        "type": "VARIANT",
+        "boundVariables": {}
+      }
+    },
+    "nodes": [
+      {
+        "id": "I3441:5751;3400:5704",
+        "name": "gauge",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 148,
+        "fontName": null
+      },
+      {
+        "id": "I3441:5751;3400:5709",
+        "name": "center",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 80,
+        "fontName": null
+      },
+      {
+        "id": "I3441:5751;3400:5759;44:84",
+        "name": "label",
+        "type": "TEXT",
+        "characters": "Перегрузка 112 %",
+        "width": 105,
+        "height": 16,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "3441:4504",
+    "w": 280,
+    "h": 198.5620880126953,
+    "props": {
+      "Show legend#2617:6": {
+        "type": "BOOLEAN",
+        "value": true
+      },
+      "Caption#2617:3": {
+        "type": "TEXT",
+        "value": "Всего устройств"
+      },
+      "Value#2617:0": {
+        "type": "TEXT",
+        "value": "20 561"
+      },
+      "Type": {
+        "value": "Value",
+        "type": "VARIANT",
+        "boundVariables": {}
+      },
+      "State": {
+        "value": "Overload",
+        "type": "VARIANT",
+        "boundVariables": {}
+      }
+    },
+    "nodes": [
+      {
+        "id": "I3441:4504;3458:1128",
+        "name": "center",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 64,
+        "fontName": null
+      },
+      {
+        "id": "I3441:4504;3380:3350;44:84",
+        "name": "label",
+        "type": "TEXT",
+        "characters": "Перегрузка 112 %",
+        "width": 95,
+        "height": 16,
+        "fontName": {
+          "family": "Roobert PRO",
+          "style": "Medium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "3441:5153",
+    "w": 280,
+    "h": 198.5620880126953,
+    "props": {
+      "Show legend#2617:6": {
+        "type": "BOOLEAN",
+        "value": true
+      },
+      "Caption#2617:3": {
+        "type": "TEXT",
+        "value": "Всего устройств"
+      },
+      "Value#2617:0": {
+        "type": "TEXT",
+        "value": "20 561"
+      },
+      "Type": {
+        "value": "Value",
+        "type": "VARIANT",
+        "boundVariables": {}
+      },
+      "State": {
+        "value": "Overload",
+        "type": "VARIANT",
+        "boundVariables": {}
+      }
+    },
+    "nodes": [
+      {
+        "id": "I3441:5153;3458:1128",
+        "name": "center",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 64,
+        "fontName": null
+      },
+      {
+        "id": "I3441:5153;3380:3350;44:84",
+        "name": "label",
+        "type": "TEXT",
+        "characters": "Перегрузка 112 %",
+        "width": 101,
+        "height": 16,
+        "fontName": {
+          "family": "Onest",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "3441:5738",
+    "w": 280,
+    "h": 198.5620880126953,
+    "props": {
+      "Show legend#2617:6": {
+        "type": "BOOLEAN",
+        "value": true
+      },
+      "Caption#2617:3": {
+        "type": "TEXT",
+        "value": "Всего устройств"
+      },
+      "Value#2617:0": {
+        "type": "TEXT",
+        "value": "20 561"
+      },
+      "Type": {
+        "value": "Value",
+        "type": "VARIANT",
+        "boundVariables": {}
+      },
+      "State": {
+        "value": "Overload",
+        "type": "VARIANT",
+        "boundVariables": {}
+      }
+    },
+    "nodes": [
+      {
+        "id": "I3441:5738;3458:1128",
+        "name": "center",
+        "type": "FRAME",
+        "characters": null,
+        "width": 280,
+        "height": 64,
+        "fontName": null
+      },
+      {
+        "id": "I3441:5738;3380:3350;44:84",
+        "name": "label",
+        "type": "TEXT",
+        "characters": "Перегрузка 112 %",
+        "width": 105,
+        "height": 16,
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "slnt": 0
+          }
+        }
+      }
+    ]
+  }
+]

@@ -61,6 +61,7 @@
 
 ## 6. Content / slots
 - Длинный текст: одна строка, `text` усекается многоточием по max-width 122 (= 200 − отступы 8 + 8 − зазор 16 − шеврон 16 − монета 24 − зазор 6); шеврон всегда внутри подложки.
+- С `wrapText` длинное значение и текст пунктов встроенного списка переносятся, включая длинные слова. Высота кнопки растёт, меню учитывает границы окна и прокручивается до активного варианта. При явном `text` показывается переданная подпись (`R-TXT-04`).
 - Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: одна строка, «…», шеврон внутри.
 - RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.
 - Текст 200 %: те же пределы — одна строка, «…» по max-width 122; высота остаётся 36.
@@ -103,7 +104,7 @@
 Код в репо: React `packages/react/src/index.js` (`SelectCompact`), Vue `packages/vue/src/DsSelectCompact.vue`, CSS `claude-ds/components/SelectCompact/style.css`; проверка — `npm run test:code`. Прод (DSP / ui-emcd-web, Flutter) — сверка через `scripts/parity.mjs`, когда появится манифест кода.
 
 - Vue: `<DsSelectCompact>`; Flutter: `DsSelectCompact`.
-- Props: `size`: s | m | l; `text`: string или слот; `showLeading`: boolean = true; `leading`: string или слот; `disabled`: boolean.
+- Props: `wrapText`: boolean = false. Переносит выбранную подпись и варианты встроенного списка..
 - Состояния (Default, Hover, Open, Disabled, Pressed): Focus, Hover, Pressed — из платформы, не props; Open — из значения или внутреннее, не props; `disabled` — props.
 
 ## 14. Acceptance (2026-12-08)

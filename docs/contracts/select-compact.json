@@ -3,7 +3,7 @@
  "schemaVersion": "1.0.0",
  "id": "select-compact",
  "name": "Select compact",
- "version": "34df4dcbc2b6",
+ "version": "37b45f7ccdc2",
  "revised": "2026-12-08",
  "kind": "full",
  "identity": {
@@ -184,6 +184,7 @@
  ],
  "content": [
   "Длинный текст: одна строка, `text` усекается многоточием по max-width 122 (= 200 − отступы 8 + 8 − зазор 16 − шеврон 16 − монета 24 − зазор 6); шеврон всегда внутри подложки.",
+  "С `wrapText` длинное значение и текст пунктов встроенного списка переносятся, включая длинные слова. Высота кнопки растёт, меню учитывает границы окна и прокручивается до активного варианта. При явном `text` показывается переданная подпись (`R-TXT-04`).",
   "Языки (стенд): de, ar, hi, th, ja, kk — те же пределы: одна строка, «…», шеврон внутри.",
   "RTL: порядок слотов зеркалится (leading ↔ trailing), смысловые стрелки и шевроны отражаются, цифры и латиница — нет.",
   "Текст 200 %: те же пределы — одна строка, «…» по max-width 122; высота остаётся 36."
@@ -368,13 +369,9 @@
   "flutter": "DsSelectCompact",
   "service": false,
   "props": [
-   "`size`: s | m | l",
-   "`text`: string или слот",
-   "`showLeading`: boolean = true",
-   "`leading`: string или слот",
-   "`disabled`: boolean"
+   "`wrapText`: boolean = false. Переносит выбранную подпись и варианты встроенного списка."
   ],
-  "propsSource": "figma-naming-rules",
+  "propsSource": "code",
   "states": {
    "values": [
     "Default",
@@ -411,6 +408,7 @@
     "text",
     "label",
     "options",
+    "wrapText",
     "value",
     "defaultValue",
     "onChange",
@@ -432,6 +430,7 @@
     "text",
     "label",
     "options",
+    "wrapText",
     "showLeading",
     "disabled",
     "menuSize"
