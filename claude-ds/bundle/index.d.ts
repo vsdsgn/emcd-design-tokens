@@ -1,6 +1,6 @@
 // EMCD DS 2.0 — типы компонентов React (документация props; Claude DS читает <Comp>Props).
 // Значения props — из контрактов docs/components/*.md. Стили — классы emcd-* (components.css), токены — build/css.
-import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import type { ReactNode, RefObject, MouseEvent, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes } from 'react';
 
 type StatusTone = 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -151,6 +151,8 @@ export interface ModalProps {
   title?: ReactNode;
   description?: ReactNode;
   coin?: ReactNode;
+  /** Полный заголовок и описание с переносом. Высокое окно прокручивается целиком. */
+  wrapText?: boolean;
   /** Слот иллюстрации — только header="illustration". */
   illustration?: ReactNode;
   divider?: boolean;
@@ -345,6 +347,8 @@ export interface SectionHeaderProps {
   title: ReactNode;
   /** Строка под заголовком — body/sm text/secondary. */
   caption?: ReactNode;
+  /** Показывает заголовок и подпись целиком с переносом, в том числе при emcd-fit. */
+  wrapText?: boolean;
   /** По умолчанию — есть ли caption. */
   showCaption?: boolean;
   /** Слот справа: Toggle, Button Text, Badge, Select compact (или children). */
@@ -358,10 +362,10 @@ export interface SectionHeaderProps {
 export interface SparklineProps {
   /** Любой вид Chart plot. */
   type?: 'bars' | 'line' | 'area' | 'line-bars' | 'multi-line' | 'dual-area' | 'stacked-bars';
-  /** Одна серия. */
-  data?: number[];
+  /** Одна серия с необязательными пропусками. */
+  data?: ChartDatum[];
   /** Несколько серий (Multi-line, Dual area, Line + Bars, Stacked bars). */
-  series?: { data: number[]; name?: string }[];
+  series?: Pick<ChartSeries, 'data' | 'name'>[];
   /** 80 по умолчанию; 'fill' — на ширину контейнера. */
   width?: number | 'fill';
   height?: number;
@@ -424,6 +428,8 @@ export interface PageHeaderProps {
   title: ReactNode;
   /** Сводка одной строкой (body/md text/secondary), не описание раздела. */
   subtitle?: ReactNode;
+  /** Показывает заголовок и подзаголовок с переносом в режиме content="title", включая emcd-fit. */
+  wrapText?: boolean;
   /** По умолчанию — есть ли subtitle. */
   showSubtitle?: boolean;
   /** 06.12 (E-132) = Figma Content. title — по умолчанию (заголовок, подзаголовок, табы под ним); tabs-only — Tabs раздела вместо заголовка: одна строка (tabs слева, actions справа),
@@ -506,6 +512,8 @@ export interface ToastProps {
   /** info — фоновая операция (цвет бренда); success; warning — с оговоркой; danger — не выполнено; neutral — без оценки, без иконки. */
   tone?: 'info' | 'success' | 'warning' | 'danger' | 'neutral';
   title?: ReactNode;
+  /** Показывает полный текст в раскладке Snack с переносом. */
+  wrapText?: boolean;
   showTitle?: boolean;
   description?: ReactNode;
   showDescription?: boolean;
@@ -536,6 +544,8 @@ export interface SuggestProps {
   title?: ReactNode;
   showTitle?: boolean;
   description?: ReactNode;
+  /** Показывает заголовок и описание целиком с переносом, включая emcd-fit. */
+  wrapText?: boolean;
   showDescription?: boolean;
   /** По умолчанию: card — вкл; strip — выкл (полоса без иконки, 17.11), если не передан leading. */
   showLeading?: boolean;
@@ -556,6 +566,8 @@ export interface SuggestProps {
   close?: boolean;
   onClose?: () => void;
   closeLabel?: string;
+  /** По умолчанию true. Передайте false, если сообщение уже объявляет приложение. */
+  announce?: boolean;
   children?: ReactNode;
 }
 
@@ -618,6 +630,8 @@ export interface ListItemProps {
   /** text-first — название, под ним описание; description-first — наоборот; big-value — описание над крупным значением; description-only — одна строка. */
   content?: 'text-first' | 'description-first' | 'big-value' | 'description-only';
   label?: ReactNode;
+  /** Full text for a clipped plain label on static rows. */
+  textDetails?: 'tooltip' | 'inline';
   description?: ReactNode;
   /** false — строка из одного названия (19.11; во всех content, кроме description-only). По умолчанию true. */
   showDescription?: boolean;
@@ -639,6 +653,28 @@ export interface ListItemProps {
   children?: ReactNode;
   /** 08.12 (ит. 2): 'div' | 'li' — строка-контейнер: внутри допустимы свои кнопки и ссылки (вложенные действия строку не открывают); с onClick — Tab и Enter открывают строку. */
   as?: string;
+}
+
+export interface NotificationProps {
+  as?: 'article' | 'div' | 'li';
+  label: string;
+  description?: string;
+  /** Время, отформатированное вызывающим кодом. */
+  time?: string;
+  dateTime?: string;
+  /** Декоративная иконка или монета. */
+  leading?: ReactNode;
+  status?: 'unread' | 'read';
+  actions?: 'none' | 'action' | 'close' | 'both';
+  href?: string;
+  onOpen?: (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
+  onRead?: (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
+  onAction?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
+  onDismiss?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
+  actionLabel?: string;
+  dismissLabel?: string;
+  unreadLabel?: string;
+  className?: string;
 }
 
 export interface TransactionProps {
@@ -710,6 +746,10 @@ export interface MenuProps {
   items?: MenuEntry[];
   /** menu — действия; listbox — список выбора (Select). */
   role?: 'menu' | 'listbox';
+  /** Attach the popup to a trigger outside the Menu. */
+  anchorRef?: RefObject<HTMLElement | null>;
+  /** Marks a listbox that allows multiple selected options. */
+  multiple?: boolean;
   label?: string;
   children?: ReactNode;
 }
@@ -728,6 +768,8 @@ export interface SelectProps extends Controlled<string | number> {
   placeholder?: ReactNode;
   /** 5+ вариантов; 2–4 — Segmented или Radio. */
   options?: SelectOption[];
+  /** Переносит выбранное значение и подписи вариантов списка. */
+  wrapText?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -787,6 +829,7 @@ export declare function Tabs(props: TabsProps): JSX.Element;
 export declare function Segment(props: SegmentProps): JSX.Element;
 export declare function Segmented(props: SegmentedProps): JSX.Element;
 export declare function ListItem(props: ListItemProps): JSX.Element;
+export declare function Notification(props: NotificationProps): JSX.Element;
 export declare function Transaction(props: TransactionProps): JSX.Element;
 export declare function MenuItem(props: MenuItemProps): JSX.Element;
 export declare function Menu(props: MenuProps): JSX.Element;
@@ -875,6 +918,8 @@ export interface KeyValueRowProps {
   leader?: boolean;
   /** Название (Key в Figma): `key` зарезервирован в React и Vue. До двух строк. */
   label: ReactNode;
+  /** Полное строковое название при усечении. tooltip — Web, inline — сенсорный экран. */
+  textDetails?: 'tooltip' | 'inline';
   /** Значение в формате локали с единицей; до 200 px, перенос без усечения (R-DAT-04). */
   value?: ReactNode;
   /** Загрузка (State=Skeleton): название остаётся, значение — плашка той же высоты. */
@@ -902,6 +947,8 @@ export interface SelectCompactProps {
   label?: string;
   /** Список (Menu listbox); без options — только кнопка: свой Menu / Sheet через onOpenChange. */
   options?: SelectCompactOption[];
+  /** Переносит выбранное значение и подписи встроенного списка. */
+  wrapText?: boolean;
   value?: string | number;
   defaultValue?: string | number;
   onChange?: (value: string | number) => void;
@@ -1063,6 +1110,10 @@ export interface LegendSwatchProps {
 }
 export interface LegendItemProps {
   label: ReactNode;
+  /** Полная строковая подпись статичной легенды при усечении. */
+  textDetails?: 'tooltip' | 'inline';
+  /** Перенос полной подписи при сохранении одной кнопки серии. */
+  wrapLabel?: boolean;
   value?: ReactNode;
   showValue?: boolean;
   selected?: boolean;
@@ -1085,6 +1136,8 @@ export interface ChartMetricProps {
   /** neutral — синоним default (08.12, E-503: одно имя «без оценки» с Stat card; default → neutral — NM-27). */
   tone?: 'default' | 'neutral' | 'danger' | 'warning' | 'success';
   label: ReactNode;
+  /** Полная текстовая подпись при усечении. tooltip — Web, inline — сенсорный экран. */
+  textDetails?: 'tooltip' | 'inline';
   value?: ReactNode;
   unit?: ReactNode;
   showUnit?: boolean;
@@ -1130,6 +1183,8 @@ export interface TableCellProps {
   /** Две строки текста по умолчанию; иначе — children (атом DS: Coin, Amount, Status, Icon button…). */
   primary?: ReactNode;
   secondary?: ReactNode;
+  /** Full text for clipped string values in start-aligned cells. */
+  textDetails?: 'tooltip' | 'inline';
   children?: ReactNode;
   skeleton?: boolean;
   disabled?: boolean;
@@ -1144,7 +1199,7 @@ export interface TableRowProps {
   children?: ReactNode;
   className?: string;
 }
-export interface TableColumn<R = any> { key: string; label: ReactNode; align?: 'start' | 'end'; sortable?: boolean; width?: number | string; render?: (row: R) => ReactNode; /** Свойства Table header cell колонки: selectAll, selectStatus, onSelectAll. */ th?: Partial<TableHeaderCellProps> }
+export interface TableColumn<R = any> { key: string; label: ReactNode; align?: 'start' | 'end'; sortable?: boolean; width?: number | string; render?: (row: R) => ReactNode; textDetails?: TableCellProps['textDetails']; /** Свойства Table header cell колонки: selectAll, selectStatus, onSelectAll. */ th?: Partial<TableHeaderCellProps> }
 export interface TableProps<R = any> {
   /** Opt-in client pagination. Sort/filter the full rows before passing them; 0 keeps all rows. */
   pageSize?: number;
@@ -1245,10 +1300,13 @@ export interface SidebarProps {
   label?: string;
   className?: string;
 }
+/** `null`, `undefined`, пустая строка и неконечные числа обозначают пропуск. Ноль — значение. */
+export type ChartDatum = number | null | undefined | '';
+
 export interface ChartSeries {
   name?: string;
-  data: number[];
-  /** Единица в тултипе («TH/s»); format — своё значение. */
+  data: ChartDatum[];
+  /** Единица в тултипе («TH/s»); format вызывается для числовых значений. */
   unit?: string;
   format?: (value: number) => string;
   /** Маркер в тултипе — как в легенде. */
@@ -1317,7 +1375,7 @@ export interface ChartPlotProps {
   /** Шапка тултипа: дата и время по точкам; по умолчанию дата — labels. */
   dates?: string[];
   times?: string[];
-  /** Значение в тултипе, если у серии нет format. */
+  /** Форматирует числовое значение в тултипе, если у серии нет format. */
   valueFormat?: (value: number, seriesIndex: number) => string;
   className?: string;
 }
@@ -1329,6 +1387,8 @@ export interface ChartCardProps {
   value?: ReactNode;
   /** Подпись Body/MD text-secondary («Всего $1 268.22 · 24H»). */
   caption?: ReactNode;
+  /** Показывает заголовок и подпись штатной шапки с переносом, включая emcd-fit. */
+  wrapText?: boolean;
   /** Мини-табы Tabs S под значением: [{ value, label, counter }]. */
   tabs?: { value: string | number; label: ReactNode; counter?: number }[];
   tab?: string | number;
@@ -1367,6 +1427,8 @@ export interface TopBarProps {
   level?: 'root' | 'inner';
   /** inner: заголовок экрана (h1). */
   title?: ReactNode;
+  /** Переносит полный заголовок вложенного экрана при level="inner". */
+  wrapText?: boolean;
   /** inner: «Назад». */
   onBack?: (e?: unknown) => void;
   /** inner: подпись «Назад» для читалки. По умолчанию «Назад». */
@@ -1551,6 +1613,8 @@ export interface SheetProps {
   open?: boolean;
   /** Заголовок шторки (h2, heading/md Bold). */
   title?: ReactNode;
+  /** Полный заголовок с переносом. Высокая шторка прокручивается целиком. */
+  wrapText?: boolean;
   /** Грабер сверху. По умолчанию true. */
   showGrabber?: boolean;
   showClose?: boolean;
@@ -1661,6 +1725,8 @@ export interface EmptyStateProps {
   title: ReactNode;
   /** Что сделать — одно предложение. */
   text?: ReactNode;
+  /** Показывает заголовок и пояснение целиком с переносом, включая emcd-fit. */
+  wrapText?: boolean;
   showText?: boolean;
   /** Слот «media (заменить)» (30.11): растр, вектор или видео продукта; без него — заглушка surface/disabled того же размера. */
   illustration?: ReactNode;

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EMCD","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Badge"},{"name":"Chip"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Modal"},{"name":"Counter"},{"name":"Status"},{"name":"Avatar"},{"name":"Divider"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"Progress"},{"name":"StatusBar"},{"name":"BulkActionBar"},{"name":"Amount"},{"name":"Card"},{"name":"SectionHeader"},{"name":"Slider"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"StatCard"},{"name":"Tooltip"},{"name":"Toast"},{"name":"Suggest"},{"name":"Tab"},{"name":"Tabs"},{"name":"Segment"},{"name":"Segmented"},{"name":"ListItem"},{"name":"Transaction"},{"name":"MenuItem"},{"name":"Menu"},{"name":"Select"},{"name":"PasswordField"},{"name":"Icon"},{"name":"Coin"},{"name":"AvatarGroup"},{"name":"CoinStack"},{"name":"NavItem"},{"name":"KeyValueRow"},{"name":"Search"},{"name":"SelectCompact"},{"name":"DateCell"},{"name":"Calendar"},{"name":"DateRangePanel"},{"name":"DateRangeField"},{"name":"PageIndicator"},{"name":"LegendSwatch"},{"name":"LegendItem"},{"name":"ChartMetric"},{"name":"TableHeaderCell"},{"name":"TableCell"},{"name":"TableRow"},{"name":"Table"},{"name":"PromoCard"},{"name":"SidebarNavItem"},{"name":"Sidebar"},{"name":"ChartCrosshair"},{"name":"ChartTooltip"},{"name":"Sparkline"},{"name":"ChartPlot"},{"name":"ChartCard"},{"name":"Sheet"},{"name":"TopBar"},{"name":"StatusSummary"},{"name":"PromoCarousel"},{"name":"ActionBar"},{"name":"FloatingButton"},{"name":"TabBarItem"},{"name":"TabBarDeprecated"},{"name":"TabBar"},{"name":"ChartGauge"},{"name":"ChartAxis"},{"name":"TooltipTour"},{"name":"EmptyState"},{"name":"TextBlock"},{"name":"StepperVertical"},{"name":"StepTextVertical"},{"name":"PeriodGrid"},{"name":"TimePickerWheel"},{"name":"StackedBarWidget"},{"name":"AccountWidget"},{"name":"CurrencyItem"},{"name":"ProfileBlock"},{"name":"AuthorizationWidget"},{"name":"TableSummaryBar"},{"name":"StatStrip"},{"name":"FleetSummary"},{"name":"Address"},{"name":"InputAmount"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EMCD","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Badge"},{"name":"Chip"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Input"},{"name":"Textarea"},{"name":"Modal"},{"name":"Counter"},{"name":"Status"},{"name":"Avatar"},{"name":"Divider"},{"name":"Spinner"},{"name":"Skeleton"},{"name":"Progress"},{"name":"StatusBar"},{"name":"BulkActionBar"},{"name":"Amount"},{"name":"Card"},{"name":"SectionHeader"},{"name":"Slider"},{"name":"Breadcrumbs"},{"name":"PageHeader"},{"name":"StatCard"},{"name":"Tooltip"},{"name":"Toast"},{"name":"Suggest"},{"name":"Tab"},{"name":"Tabs"},{"name":"Segment"},{"name":"Segmented"},{"name":"ListItem"},{"name":"Notification"},{"name":"Transaction"},{"name":"MenuItem"},{"name":"Menu"},{"name":"Select"},{"name":"PasswordField"},{"name":"Icon"},{"name":"Coin"},{"name":"AvatarGroup"},{"name":"CoinStack"},{"name":"NavItem"},{"name":"KeyValueRow"},{"name":"Search"},{"name":"SelectCompact"},{"name":"DateCell"},{"name":"Calendar"},{"name":"DateRangePanel"},{"name":"DateRangeField"},{"name":"PageIndicator"},{"name":"LegendSwatch"},{"name":"LegendItem"},{"name":"ChartMetric"},{"name":"TableHeaderCell"},{"name":"TableCell"},{"name":"TableRow"},{"name":"Table"},{"name":"PromoCard"},{"name":"SidebarNavItem"},{"name":"Sidebar"},{"name":"ChartCrosshair"},{"name":"ChartTooltip"},{"name":"Sparkline"},{"name":"ChartPlot"},{"name":"ChartCard"},{"name":"Sheet"},{"name":"TopBar"},{"name":"StatusSummary"},{"name":"PromoCarousel"},{"name":"ActionBar"},{"name":"FloatingButton"},{"name":"TabBarItem"},{"name":"TabBarDeprecated"},{"name":"TabBar"},{"name":"ChartGauge"},{"name":"ChartAxis"},{"name":"TooltipTour"},{"name":"EmptyState"},{"name":"TextBlock"},{"name":"StepperVertical"},{"name":"StepTextVertical"},{"name":"PeriodGrid"},{"name":"TimePickerWheel"},{"name":"StackedBarWidget"},{"name":"AccountWidget"},{"name":"CurrencyItem"},{"name":"ProfileBlock"},{"name":"AuthorizationWidget"},{"name":"TableSummaryBar"},{"name":"StatStrip"},{"name":"FleetSummary"},{"name":"Address"},{"name":"InputAmount"}]} */
 /* EMCD DS 2.0 — компоненты React 18. Генерируется scripts/code-build.mjs из packages/react/src/index.js — не править руками. */
 (function () {
 'use strict';
@@ -90,6 +90,15 @@ function amountParse(text, decimals = 8) {
   const parts = s.split('.'); const int = parts[0] || ''; const frac = parts[1] || '';
   if (frac.length > decimals) return { ok: false, code: 'precision', value: null }; // лишние знаки не обрезаем молча: вставка длиннее точности — ошибка
   return { ok: true, code: null, value: (int.replace(/^0+(?=\d)/, '') || '0') + (frac ? '.' + frac : '') };
+}
+// An edit that will not reach the model still needs feedback from the field.
+function amountInputRejection(value, inputType, rules = {}) {
+  if (!/^[\d\s.,]*$/.test(value)) return dataText('amount', 'format', undefined, rules.texts);
+  const digits = rules.decimals ?? 8;
+  if (inputType !== 'insertFromPaste' && amountParse(value, digits).code === 'precision') {
+    return dataText('amount', 'precision', { digits }, rules.texts);
+  }
+  return null;
 }
 // Строка → единицы; лишние знаки отбрасываются вниз (баланс, комиссия, лимиты приходят от продукта с любой точностью). Не число — null.
 function amountUnits(value, decimals = 8) {
@@ -335,7 +344,16 @@ function createOperation(o) {
 // @data-core:end
 
 // Точка статуса _Dot S (Status dot у Tab и Chip): success | warning | danger | neutral
-const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone), 'aria-hidden': true });
+const DANGER_DOT = { clipPath: 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)' };
+const DANGER_HATCH = { backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 3px, var(--surface-current, var(--surface-level-1)) 3px 4px)' };
+const dangerMarkerStyle = (tone, marker) => {
+  if (tone !== 'danger') return undefined;
+  if (marker === 'dot') return DANGER_DOT;
+  if (marker === 'bar') return { ...DANGER_HATCH, width: '5px' };
+  return undefined;
+};
+const DOT = (tone, k) => h('span', { key: k, className: cx('emcd-dot', tone && tone !== 'success' && 'emcd-dot--' + tone),
+  'aria-hidden': true, style: dangerMarkerStyle(tone, 'dot') });
 
 /** Button — действие. Одна главная (primary) на экран или блок. fullWidth (05.12, E-083, только добавлено) — на всю ширину контейнера: иконка и подпись — одной группой по центру.
  * size: xs 24 (Web) · s 32 · m 40 (Web, по умолчанию) · l 48 (App, главный CTA внизу экрана); xl 56 — устарел (предупреждение), удаление в следующем major. Иконки — цвета подписи. */
@@ -508,7 +526,12 @@ function overlayOnFocusIn(e) {
 function overlayInitialFocus(el) {
   const auto = el.querySelector('[data-autofocus], [autofocus]');
   const list = overlayFocusables(el);
-  const target = auto || list.find((n) => !n.matches('.emcd-modal__close, .emcd-sheet__close, .emcd-side-panel__close')) || list[0] || el;
+  let target = auto || list.find((n) => !n.matches('.emcd-modal__close, .emcd-sheet__close, .emcd-side-panel__close')) || list[0] || el;
+  if (target !== el && el.matches('.emcd-modal--wrap-text, .emcd-sheet--wrap-text')) {
+    const panel = el.getBoundingClientRect();
+    const control = target.getBoundingClientRect();
+    if (control.top < panel.top || control.bottom > panel.bottom) target = el;
+  }
   if (target === el && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
   try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
 }
@@ -563,7 +586,10 @@ function overlaySwipe(el, opts) {
   if (typeof window === 'undefined' || !el) return () => {};
   let start = null;
   el.style.transform = ''; // окно открыли снова (в т.ч. во время ухода после свайпа) — без остаточного сдвига
-  const handle = (t) => t instanceof Element && t.closest('.emcd-sheet__grabber, .emcd-sheet__header') && !t.closest('button, a, input, select, textarea, [role="button"]');
+  const handle = (t) => {
+    const selector = el.classList.contains('emcd-sheet--wrap-text') ? '.emcd-sheet__grabber' : '.emcd-sheet__grabber, .emcd-sheet__header';
+    return t instanceof Element && t.closest(selector) && !t.closest('button, a, input, select, textarea, [role="button"]');
+  };
   const down = (e) => {
     if ((e.pointerType === 'mouse' && e.button !== 0) || !handle(e.target)) return;
     start = { y: e.clientY, t: e.timeStamp, dy: 0, id: e.pointerId };
@@ -605,21 +631,309 @@ function overlayExit(el, done) {
   const timer = setTimeout(finish, animated ? ms + 50 : 0);
   return () => { if (over) return; over = true; clearTimeout(timer); el.removeEventListener('animationend', onEnd); };
 }
+
+function trackDatePopover(anchor, popover) {
+  const panel = popover.firstElementChild;
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!panel || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const gap = 'var(--space-8, 8px)';
+  const place = () => {
+    const box = anchor.getBoundingClientRect();
+    const viewportWidth = doc.documentElement.clientWidth;
+    const viewportHeight = doc.documentElement.clientHeight;
+    // Read the resolved inset so spacing tokens expressed in rem are measured in CSS pixels.
+    const style = view.getComputedStyle(popover);
+    const insetSide = popover.style.bottom.startsWith('calc(') ? style.bottom : style.top;
+    const gapSize = Math.max(0, parseFloat(insetSide) - anchor.clientHeight) || 8;
+    const width = Math.min(panel.offsetWidth, Math.max(0, viewportWidth - inset * 2));
+    const rtl = view.getComputedStyle(anchor).direction === 'rtl';
+    const start = rtl ? box.right - width : box.left;
+    const end = rtl ? box.left : box.right - width;
+    const fits = (x) => x >= inset && x + width <= viewportWidth - inset;
+    const left = fits(start) ? start : fits(end) ? end : Math.max(inset, Math.min(start, viewportWidth - inset - width));
+    const below = Math.max(0, viewportHeight - inset - box.bottom - gapSize);
+    const above = Math.max(0, box.top - inset - gapSize);
+    const flip = panel.offsetHeight > below && above > below;
+    const height = flip ? above : below;
+    Object.assign(popover.style, {
+      width: `${width}px`,
+      transform: `translateX(${left - start}px)`,
+      top: flip ? 'auto' : `calc(100% + ${gap})`,
+      bottom: flip ? `calc(100% + ${gap})` : 'auto',
+      maxHeight: `${height}px`,
+      overflow: panel.offsetHeight > height || panel.offsetWidth > width ? 'auto' : '',
+    });
+  };
+  const onScroll = (event) => { if (event.target !== popover) place(); };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(anchor);
+  observer?.observe(panel);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', onScroll, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', onScroll, true);
+  };
+}
+
+function trackAnchoredMenu(trigger, menu, { matchTriggerWidth = true } = {}) {
+  const body = trigger.closest('.emcd-modal__body');
+  const modal = body?.parentElement;
+  const list = menu.querySelector('.emcd-menu__items');
+  const doc = trigger.ownerDocument;
+  const view = doc.defaultView;
+  if (!list || !view || !doc.documentElement.clientWidth) return () => {};
+
+  const inset = 8;
+  const gap = matchTriggerWidth ? Math.max(0, parseFloat(view.getComputedStyle(menu).top) - trigger.parentElement.clientHeight) || 4 : 4;
+  const original = Object.fromEntries(['position', 'left', 'top', 'right', 'width', 'minWidth', 'maxHeight', 'overflowY', 'visibility']
+    .map(key => [key, menu.style[key]]));
+  const originalListHeight = list.style.maxHeight;
+  const place = () => {
+    const field = trigger.getBoundingClientRect();
+    const bodyBounds = body?.getBoundingClientRect();
+    const viewportWidth = doc.documentElement.clientWidth;
+    const viewportHeight = doc.documentElement.clientHeight;
+    // Fixed positioning escapes the body's overflow but stays in the dialog's stacking context.
+    // Measure its origin so the dialog's opening scale animation also positions the list correctly.
+    Object.assign(menu.style, { position: modal || !matchTriggerWidth ? 'fixed' : 'absolute', left: '0px', top: '0px', right: 'auto',
+      width: matchTriggerWidth ? `${trigger.offsetWidth}px` : 'max-content' });
+    if (!matchTriggerWidth) {
+      const minWidth = `max(var(--size-menu-min, 160px), ${trigger.offsetWidth}px)`;
+      menu.style.minWidth = `min(${minWidth}, var(--size-menu-max, 320px), ${Math.max(0, viewportWidth - 2 * inset)}px)`;
+    }
+    const origin = menu.getBoundingClientRect();
+    const scale = origin.width / menu.offsetWidth || 1;
+    const width = Math.min(matchTriggerWidth ? field.width : origin.width, Math.max(0, viewportWidth - 2 * inset));
+    menu.style.width = `${width / scale}px`;
+    const below = Math.max(0, viewportHeight - inset - field.bottom - gap);
+    const above = Math.max(0, field.top - gap - inset);
+    const scrollTop = list.scrollTop;
+    const menuScrollTop = menu.scrollTop;
+    menu.style.maxHeight = '';
+    menu.style.overflowY = '';
+    list.style.maxHeight = '';
+    const desired = menu.offsetHeight * scale;
+    // Search and any other menu content outside the list keep their space.
+    const chromeHeight = Math.max(0, menu.offsetHeight - list.offsetHeight);
+    const flip = desired > below && above > below;
+    const available = flip ? above : below;
+    if (available / scale <= chromeHeight) {
+      menu.style.maxHeight = `${available / scale}px`;
+      menu.style.overflowY = 'auto';
+      menu.scrollTop = menuScrollTop;
+    } else {
+      list.style.maxHeight = `min(var(--size-menu-max-height, 320px), ${available / scale - chromeHeight}px)`;
+    }
+    list.scrollTop = scrollTop;
+    const left = field.left + (view.getComputedStyle(trigger).direction === 'rtl' ? field.width - width : 0);
+    const x = Math.max(inset, Math.min(left, viewportWidth - inset - width));
+    const top = flip ? field.top - gap - menu.getBoundingClientRect().height : field.bottom + gap;
+    menu.style.left = `${(x - origin.left) / scale}px`;
+    menu.style.top = `${(top - origin.top) / scale}px`;
+    const clipped = field.bottom <= Math.max(0, bodyBounds?.top ?? 0) || field.top >= Math.min(viewportHeight, bodyBounds?.bottom ?? viewportHeight) ||
+      field.right <= 0 || field.left >= viewportWidth;
+    menu.style.visibility = clipped ? 'hidden' : '';
+  };
+
+  const onScroll = (event) => { if (event.target !== list && event.target !== menu) place(); };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(trigger);
+  if (body) observer?.observe(body);
+  observer?.observe(list);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', onScroll, true);
+  modal?.addEventListener('animationend', place);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', onScroll, true);
+    modal?.removeEventListener('animationend', place);
+    Object.assign(menu.style, original);
+    list.style.maxHeight = originalListHeight;
+  };
+}
+
+function revealSelectOption(trigger) {
+  if (!trigger) return;
+  const doc = trigger.ownerDocument;
+  const list = doc.getElementById(trigger.getAttribute('aria-controls'));
+  const option = doc.getElementById(trigger.getAttribute('aria-activedescendant'));
+  if (!list || !option || !list.contains(option)) return;
+  const bounds = list.getBoundingClientRect();
+  const rect = option.getBoundingClientRect();
+  if (rect.top < bounds.top) list.scrollTop -= bounds.top - rect.top;
+  else if (rect.bottom > bounds.bottom) list.scrollTop += rect.bottom - bounds.bottom;
+}
+
+function followTooltipPointer(anchor, bubble, event, leave) {
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!anchor.getClientRects().length || !bubble.getClientRects().length || view.getComputedStyle(bubble).visibility !== 'visible') return null;
+  const cross = ([ax, ay], [bx, by], [cx, cy]) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+  const edge = (points) => {
+    const chain = [];
+    for (const point of points) {
+      while (chain.length >= 2 && cross(chain.at(-2), chain.at(-1), point) <= 0) chain.pop();
+      chain.push(point);
+    }
+    return chain.slice(0, -1);
+  };
+  const inside = ({ clientX, clientY }) => {
+    // The hull joins both rectangles, including laterally shifted bubbles.
+    const points = [anchor, bubble].flatMap(node => {
+      const { left, top, right, bottom } = node.getBoundingClientRect();
+      return [[left - 1, top - 1], [right + 1, top - 1], [right + 1, bottom + 1], [left - 1, bottom + 1]];
+    }).sort(([ax, ay], [bx, by]) => ax - bx || ay - by);
+    const hull = [...edge(points), ...edge(points.reverse())];
+    return hull.every((point, i) => cross(point, hull[(i + 1) % hull.length], [clientX, clientY]) >= 0);
+  };
+  if (!inside(event)) return null;
+  const move = (e) => { if (!inside(e)) end(); };
+  const stop = () => {
+    doc.removeEventListener('pointermove', move, true);
+    doc.documentElement.removeEventListener('mouseleave', end);
+    view.removeEventListener('blur', end);
+  };
+  const end = () => { stop(); leave(); };
+  doc.addEventListener('pointermove', move, true);
+  doc.documentElement.addEventListener('mouseleave', end);
+  view.addEventListener('blur', end);
+  return stop;
+}
+
+function trackHoveredTooltipEscape(anchor, bubble, dismiss) {
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  const key = (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.target?.closest?.('.emcd-tooltip-anchor')) return;
+    const layer = overlayTop();
+    if (layer && !layer.el.contains(anchor)) return;
+    if (view.getComputedStyle(bubble).visibility !== 'visible') return;
+    event.preventDefault();
+    dismiss();
+  };
+  doc.addEventListener('keydown', key, true);
+  return () => doc.removeEventListener('keydown', key, true);
+}
+
+function trackTooltip(anchor, bubble, placement, arrow) {
+  const tip = bubble.querySelector('.emcd-tooltip__arrow');
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (!tip || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const opposite = { top: 'bottom', bottom: 'top', start: 'end', end: 'start' };
+  const vertical = (side) => side === 'top' || side === 'bottom';
+  const originalWidth = bubble.style.maxWidth;
+  const originalShift = bubble.style.translate;
+  const originalArrowShift = tip.style.translate;
+  const originalTop = bubble.style.top;
+  const originalLeft = bubble.style.left;
+  const swap = (prefix, choices, value) => {
+    bubble.classList.remove(...choices.map((choice) => prefix + choice));
+    if (value) bubble.classList.add(prefix + value);
+  };
+  const setSide = (side) => swap('emcd-tooltip--', Object.keys(opposite), side);
+  const setArrow = (align) => swap('emcd-tooltip--arrow-', ['start', 'end'], align === 'center' ? null : align);
+  const place = () => {
+    const width = doc.documentElement.clientWidth;
+    const height = doc.documentElement.clientHeight;
+    const field = anchor.getBoundingClientRect();
+    const fixed = view.getComputedStyle(bubble).position === 'fixed';
+    const rtl = view.getComputedStyle(anchor).direction === 'rtl';
+    const physical = rtl && !vertical(placement) ? opposite[placement] : placement;
+    const preferred = physical in opposite ? physical : 'top';
+    const perpendicular = vertical(preferred) ? (rtl ? ['end', 'start'] : ['start', 'end']) : ['top', 'bottom'];
+    const candidates = [preferred, opposite[preferred], ...perpendicular];
+    const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+
+    bubble.style.translate = originalShift;
+    tip.style.translate = originalArrowShift;
+    bubble.style.maxWidth = originalWidth;
+    const maxWidth = view.getComputedStyle(bubble).maxWidth;
+    const viewportMax = Math.max(0, width - inset * 2);
+    bubble.style.maxWidth = maxWidth === 'none' ? `${viewportMax}px` : `min(${maxWidth}, ${viewportMax}px)`;
+    const placeSide = (side) => {
+      setSide(side);
+      setArrow(rtl && vertical(side) && arrow !== 'center' ? opposite[arrow] : arrow);
+      if (!fixed) return;
+      const bounds = bubble.getBoundingClientRect();
+      const x = field.left + (field.width - bounds.width) / 2;
+      const y = field.top + (field.height - bounds.height) / 2;
+      bubble.style.left = `${side === 'start' ? field.left - bounds.width - 17 : side === 'end' ? field.right + 17 : x}px`;
+      bubble.style.top = `${side === 'top' ? field.top - bounds.height - 17 : side === 'bottom' ? field.bottom + 17 : y}px`;
+    };
+
+    let bestSide = preferred;
+    let bestOverflow = Infinity;
+    for (const side of candidates) {
+      placeSide(side);
+      const rect = bubble.getBoundingClientRect();
+      const overflow = vertical(side)
+        ? Math.max(0, inset - rect.top, rect.bottom - height + inset)
+        : Math.max(0, inset - rect.left, rect.right - width + inset);
+      if (overflow < bestOverflow) {
+        bestOverflow = overflow;
+        bestSide = side;
+      }
+      if (overflow === 0) break;
+    }
+    placeSide(bestSide);
+    const rect = bubble.getBoundingClientRect();
+    const x = clamp(rect.left, inset, width - inset - rect.width) - rect.left;
+    const y = clamp(rect.top, inset, height - inset - rect.height) - rect.top;
+    bubble.style.translate = `${x}px ${y}px`;
+
+    // Move the arrow along the shifted edge, keeping it clear of the rounded corner.
+    const arrowBox = tip.getBoundingClientRect();
+    if (vertical(bestSide) && x) {
+      const center = clamp(field.left + field.width / 2, rect.left + x + 29, rect.right + x - 29);
+      tip.style.translate = `${center - arrowBox.left - arrowBox.width / 2}px 0px`;
+    } else if (!vertical(bestSide) && y) {
+      const center = clamp(field.top + field.height / 2, rect.top + y + 29, rect.bottom + y - 29);
+      tip.style.translate = `0px ${center - arrowBox.top - arrowBox.height / 2}px`;
+    }
+  };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(anchor);
+  observer?.observe(bubble);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', place, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', place, true);
+    setSide(placement);
+    setArrow(arrow);
+    bubble.style.translate = originalShift;
+    tip.style.translate = originalArrowShift;
+    bubble.style.maxWidth = originalWidth;
+    bubble.style.top = originalTop;
+    bubble.style.left = originalLeft;
+  };
+}
 // @overlay-core:end
 function useOverlay(ref, open, opts, trap = true) {
   const o = React.useRef(opts); o.current = opts;
   useIsoLayoutEffect(() => (open && ref.current ? overlayOpen(ref.current, () => o.current, trap) : undefined), [open, trap]);
 }
-function useSwipe(ref, open, opts) {
+function useSwipe(ref, open, opts, scrim) {
   const o = React.useRef(opts); o.current = opts;
-  React.useEffect(() => (open && ref.current ? overlaySwipe(ref.current, () => o.current) : undefined), [open]);
+  React.useEffect(() => (open && ref.current ? overlaySwipe(ref.current, () => o.current) : undefined), [open, scrim]);
 }
 
 /** Modal — диалог. header: title | coin | empty | illustration (иллюстрация, заголовок и описание до 3 строк по центру); footer: single | stacked | horizontal | none. width: sm | md | lg. На Compact — Sheet.
  *  Фокус заперт в окне, начальный — [data-autofocus] или первый контрол, после закрытия — на триггер; прокрутка страницы заблокирована; Escape и фон — только у верхнего слоя.
  *  dismissible (по умолчанию true) — false для необратимого шага: Escape и клик по фону не закрывают (крестик — отдельно, showClose). scrim=false — встроенный макет: без удержания фокуса.
  *  label (08.12, E-490) — доступное имя окна без заголовка (header="empty"); без title и label — предупреждение разработки. */
-function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, label, className }) {
+function Modal({ open = true, header = 'title', footer = 'single', title, description, coin, illustration, divider = false, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', width = 'md', children, actions, scrim = true, label, wrapText = false, className }) {
   const id = useId();
   const ref = React.useRef(null);
   // dismissible=false (E-111) — необратимый шаг: Escape и клик по затемнению не закрывают; крестик — по showClose отдельно
@@ -637,7 +951,7 @@ function Modal({ open = true, header = 'title', footer = 'single', title, descri
   const labelled = (!!head || !!hero) && title != null && title !== '';
   const name = labelled ? undefined : label ?? (typeof title === 'string' && title !== '' ? title : undefined);
   if (open && !labelled && !name) devWarn('Modal.label', 'у окна нет доступного имени: задайте title (шапка) или label (header="empty").');
-  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': name, 'data-open': '', ref, tabIndex: -1 },
+  const dialog = h('div', { className: cx('emcd-modal', width !== 'md' && 'emcd-modal--' + width, footer === 'none' && 'emcd-modal--no-footer', wrapText && 'emcd-modal--wrap-text', className), role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelled ? id : undefined, 'aria-label': name, 'data-open': '', ref, tabIndex: -1 },
     h('div', { className: cx('emcd-modal__header', hero && 'emcd-modal__header--illustration') }, head, close),
     hero,
     divider && h('hr', { className: 'emcd-modal__divider' }),
@@ -706,9 +1020,10 @@ function Status({ size = 's', tone = 'success', label, children, showLabel = tru
   const mute = !showLabel && !named && !ext;
   if (mute) devWarn('Status.label', 'showLabel=false без строки label (или aria-label): у статуса нет доступного имени — точка скрыта от читалки.');
   return h('span', { className: cx('emcd-status', size === 'm' && 'emcd-status--m', tone !== 'success' && 'emcd-status--' + tone, className),
-    // 08.12 (E-500): точка без подписи различается только цветом — название статуса ещё и в title (подсказка при наведении)
+    // Название статуса без подписи доступно и при наведении.
     role: showLabel || mute ? undefined : 'img', 'aria-label': showLabel ? undefined : named, title: showLabel ? undefined : named, 'aria-hidden': mute ? true : undefined, ...rest },
-  h('span', { className: 'emcd-status__dot', 'aria-hidden': true }), showLabel && h('span', { className: 'emcd-status__label' }, text));
+  h('span', { className: 'emcd-status__dot', 'aria-hidden': true, style: dangerMarkerStyle(tone, 'dot') }),
+  showLabel && h('span', { className: 'emcd-status__label' }, text));
 }
 
 // Инициалы аватара (03.12): до 2 заглавных — переданные initials или первые буквы имени и фамилии; 2xs и xs — 1 (два не помещаются в круг).
@@ -789,7 +1104,10 @@ function StatusBar({ caption, showCaption = true, showLegend = true, segments = 
   return h('div', { className: cx('emcd-status-bar', noData && 'emcd-status-bar--no-data', stale && 'emcd-status-bar--stale', className), ...rest },
     showCaption && caption != null && h('p', { className: 'emcd-status-bar__caption' }, stale && updated ? h('span', { className: 'emcd-status-bar__caption-text' }, caption) : caption, stale && dataAge(updated)),
     h('div', { className: 'emcd-status-bar__track', role: 'img', 'aria-label': (typeof caption === 'string' ? caption + ': ' : '') + summary },
-      !noData && segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i, className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone), title: typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined, style: { flexGrow: total ? Number(x.count) / total : 1 } }))), // title — 08.12 (E-500): сегмент различается не только цветом
+      !noData && segs.filter((x) => Number(x.count) > 0).map((x, i) => h('span', { key: i,
+        className: cx('emcd-status-bar__segment', 'emcd-status-bar__segment--' + x.tone),
+        title: typeof x.label === 'string' ? `${x.label} ${shown(x)}` : undefined,
+        style: { flexGrow: total ? Number(x.count) / total : 1, ...(x.tone === 'danger' ? DANGER_HATCH : {}) } }))),
     // No data (ит. 2, E-543): высота = Default — «Нет данных» стоит на месте легенды; сама легенда остаётся невидимой подложкой (держит высоту при переносе пунктов на узкой ширине)
     noData && (showLegend && segs.length ? h('div', { className: 'emcd-status-bar__foot' }, h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText), legend(true)) : h('p', { className: 'emcd-status-bar__no-data', 'aria-hidden': true }, noDataText)),
     showLegend && !noData && legend(false));
@@ -843,12 +1161,12 @@ function Card({ level = 1, radius = 'container', padding = 's', border = true, a
 
 /** Section header — заголовок секции внутри карточки или формы (draft, 19.11): title (заголовок h2–h4, по умолчанию h3), caption — строка body/sm text/secondary, trailing — слот справа (Toggle, Button Text, Badge, Select compact).
  *  size: m — label/lg 16 Medium (секция карточки) · s — label/md 14 Medium (подсекция). Заголовок страницы — не он (Page header); шапка виджета — Card / Chart card. */
-function SectionHeader({ size = 'm', level = 3, title, caption, showCaption, trailing, showTrailing, children, className, ...rest }) {
+function SectionHeader({ size = 'm', level = 3, title, caption, showCaption, trailing, showTrailing, wrapText = false, children, className, ...rest }) {
   const lv = [2, 3, 4].includes(Number(level)) ? Number(level) : 3;
   const withCaption = (showCaption ?? caption != null) && caption != null;
   const tr = trailing ?? children;
   const withTrailing = (showTrailing ?? tr != null) && tr != null;
-  return h('div', { className: cx('emcd-section-header', size === 's' && 'emcd-section-header--s', size === 'l' && 'emcd-section-header--l', className), ...rest },
+  return h('div', { className: cx('emcd-section-header', size === 's' && 'emcd-section-header--s', size === 'l' && 'emcd-section-header--l', wrapText && 'emcd-section-header--wrap-text', className), ...rest },
     h('div', { className: 'emcd-section-header__text' },
       h('h' + lv, { className: 'emcd-section-header__title' }, title),
       withCaption && h('p', { className: 'emcd-section-header__caption' }, caption)),
@@ -861,6 +1179,33 @@ function SectionHeader({ size = 'm', level = 3, title, caption, showCaption, tra
  *  (оборачивается в nav «Хлебные крошки»); actions — слот (showActions); tabs — слот Tabs того же размера, последним (showTabs). Контракт: docs/components/page-header.md */
 /** Breadcrumbs — путь к текущей странице (Web, над заголовком Page header). items: [{ label, href, onClick, disabled }] — последний = текущая страница (не ссылка, aria-current).
  *  Больше 4 уровней (или collapsed) — первый · «…» · два последних; «…» — кнопка, открывает Menu со скрытыми уровнями (Esc — закрыть). Разделитель «/» — CSS, скрыт от читалки. */
+// @slider-track:begin
+function sliderTrackClick(event, setValue) {
+  const track = event.currentTarget;
+  const inputs = track.querySelectorAll('input[type="range"]');
+  if (event.target.tagName === 'INPUT' || inputs[0].disabled) return;
+  const style = getComputedStyle(track);
+  const radius = parseFloat(style.getPropertyValue('--t')) / 2 || 0;
+  const bounds = track.getBoundingClientRect();
+  const width = bounds.width - 2 * radius;
+  if (width <= 0) return;
+  const distance = style.direction === 'rtl' ? bounds.right - event.clientX : event.clientX - bounds.left;
+  const ratio = Math.min(1, Math.max(0, (distance - radius) / width));
+  const min = Number(inputs[0].min);
+  const max = Number(inputs[0].max);
+  const requested = min + ratio * (max - min);
+  const first = inputs[0].valueAsNumber;
+  const last = inputs[1]?.valueAsNumber;
+  const index = last == null || requested <= (first + last) / 2 ? 0 : 1;
+  const input = inputs[index];
+  // The browser applies the native step and bounds without changing the live input.
+  const stepped = input.cloneNode();
+  stepped.valueAsNumber = requested;
+  input.focus({ preventScroll: true });
+  if (stepped.valueAsNumber !== input.valueAsNumber) setValue(index, stepped.valueAsNumber);
+}
+// @slider-track:end
+
 /** Slider — 🟠 draft. type: single — значение (steps — число шагов 3 / 5 / 10, точки на треке; labels — подписи шагов) | range — диапазон [от, до] на непрерывной шкале.
  *  value / defaultValue — число (single) или [a, b] (range); onChange(next). format(v) — подпись значения; valueText — своя строка вместо format. Нативные input[type=range]. */
 function Slider({ type = 'single', size = 'm', label, showLabel = true, info, value, defaultValue, onChange, min = 0, max = 100, step, steps, labels = false, format, valueText,
@@ -874,15 +1219,16 @@ function Slider({ type = 'single', size = 'm', label, showLabel = true, info, va
   const pct = (v) => ((Number(v) - min) / (max - min || 1)) * 100;
   const [a, b] = range ? cur : [min, cur];
   const id = useId();
-  const set = (i) => (e) => { const v = Number(e.target.value); if (!range) return setCur(v); const n = [...cur]; n[i] = i === 0 ? Math.min(v, n[1]) : Math.max(v, n[0]); setCur(n); };
+  const set = (i, v) => { if (!range) return setCur(v); const n = [...cur]; n[i] = i === 0 ? Math.min(v, n[1]) : Math.max(v, n[0]); setCur(n); };
   const shown = valueText ?? (range ? fmt(a) + ' – ' + fmt(b) : fmt(cur));
   const marks = steps ? Array.from({ length: steps }, (_, i) => min + i * (max - min) / (steps - 1)) : [];
-  const input = (v, i, aria) => h('input', { key: i, type: 'range', className: 'emcd-slider__input', min, max, step: st, value: v, disabled, onChange: set(i),
+  const input = (v, i, aria) => h('input', { key: i, type: 'range', className: 'emcd-slider__input', min, max, step: st, value: v, disabled, onChange: (e) => set(i, Number(e.target.value)),
     'aria-label': aria, 'aria-labelledby': aria ? undefined : (showLabel && label ? id : undefined), 'aria-valuetext': fmt(v) });
   return h('div', { className: cx('emcd-slider', size === 's' && 'emcd-slider--s', range && 'emcd-slider--range', disabled && 'emcd-slider--disabled', className), style: { '--a': pct(a) / 100, '--b': pct(b) / 100 }, ...rest },
     (showLabel && label != null) && h('div', { className: 'emcd-slider__head' }, h('span', { id, className: 'emcd-slider__label' }, h('span', { className: 'emcd-slider__label-text' }, label), info), h('span', { className: 'emcd-slider__value', 'aria-hidden': true }, shown)),
-    h('div', { className: 'emcd-slider__track' }, h('span', { className: 'emcd-slider__fill', 'aria-hidden': true }),
-      !range && marks.map((m, i) => h('span', { key: i, className: cx('emcd-slider__dot', m <= cur && 'emcd-slider__dot--on'), style: { left: 'calc(' + pct(m) + '% + ' + (9 - 18 * pct(m) / 100) + 'px)' }, 'aria-hidden': true })),
+    h('div', { className: 'emcd-slider__track', onClick: (e) => sliderTrackClick(e, set) },
+      h('span', { className: 'emcd-slider__fill', style: { left: 'auto', insetInlineStart: range ? 'calc(var(--a) * (100% - var(--t)) + var(--t) / 2)' : 0 }, 'aria-hidden': true }),
+      !range && marks.map((m, i) => h('span', { key: i, className: cx('emcd-slider__dot', m <= cur && 'emcd-slider__dot--on'), style: { insetInlineStart: 'calc(' + pct(m) + '% + ' + (9 - 18 * pct(m) / 100) + 'px)' }, 'aria-hidden': true })),
       range ? [input(a, 0, (label ? label + ': ' : '') + startLabel), input(b, 1, (label ? label + ': ' : '') + endLabel)] : input(cur, 0)),
     labels && marks.length > 0 && h('div', { className: 'emcd-slider__marks', 'aria-hidden': true }, marks.map((m, i) => h('span', { key: i }, fmt(m)))),
     description != null && h('p', { className: 'emcd-slider__desc' }, description));
@@ -891,28 +1237,46 @@ function Slider({ type = 'single', size = 'm', label, showLabel = true, info, va
 function Breadcrumbs({ items = [], collapsed, label = 'Хлебные крошки', moreLabel = 'Показать скрытые уровни', className, ...rest }) {
   const [open, setOpen] = React.useState(false);
   const id = useId();
+  const trigger = React.useRef(null);
+  const menu = React.useRef(null);
   const fold = (collapsed ?? items.length > 4) && items.length > 3;
   const hidden = fold ? items.slice(1, -2) : [];
   const shown = fold ? [items[0], null, ...items.slice(-2)] : items;
-  const go = (it) => (e) => { setOpen(false); if (it.onClick) it.onClick(e); else if (it.href && typeof window !== 'undefined') window.location.assign(it.href); };
+  const close = () => { setOpen(false); trigger.current?.focus(); };
+  const go = (it) => (e) => { close(); if (it.onClick) it.onClick(e); else if (it.href && typeof window !== 'undefined') window.location.assign(it.href); };
+  const isOpen = open && hidden.length > 0;
+  useIsoLayoutEffect(() => {
+    if (!isOpen) return undefined;
+    const stop = trackAnchoredMenu(trigger.current, menu.current, { matchTriggerWidth: false });
+    menu.current.querySelector('.emcd-menu-item:not(:disabled)')?.focus();
+    return stop;
+  }, [isOpen]);
+  const onMenuKey = (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      const enabled = menu.current.querySelectorAll('.emcd-menu-item:not(:disabled)');
+      enabled[e.key === 'Home' ? 0 : enabled.length - 1]?.focus();
+    }
+  };
   const last = items.length - 1;
   return h('nav', { className: cx('emcd-breadcrumbs', className), 'aria-label': label, ...rest },
     h('ol', { className: 'emcd-breadcrumbs__list' }, shown.map((it, i) => {
-      if (it === null) return h('li', { key: 'more' }, h('button', { type: 'button', className: 'emcd-breadcrumbs__item', 'aria-label': moreLabel, 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': open ? id : undefined,
-        onClick: () => setOpen(!open), onKeyDown: (e) => { if (e.key === 'Escape') setOpen(false); } }, '…'));
+      if (it === null) return h('li', { key: 'more' }, h('button', { ref: trigger, type: 'button', className: 'emcd-breadcrumbs__item', 'aria-label': moreLabel, 'aria-haspopup': 'menu', 'aria-expanded': isOpen, 'aria-controls': isOpen ? id : undefined,
+        onClick: () => setOpen(!isOpen), onKeyDown: (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); } else if (e.key === 'Escape' && isOpen) onMenuKey(e); } }, '…'));
       const isCur = items.indexOf(it) === last;
       return h('li', { key: i },
         isCur ? h('span', { className: 'emcd-breadcrumbs__item emcd-breadcrumbs__item--current', 'aria-current': 'page', title: typeof it.label === 'string' ? it.label : undefined }, it.label)
           : h('a', { className: 'emcd-breadcrumbs__item', href: it.disabled ? undefined : it.href, 'aria-disabled': it.disabled || undefined, onClick: it.onClick, title: typeof it.label === 'string' ? it.label : undefined }, it.label));
     })),
-    open && hidden.length > 0 && h(Menu, { id, label: moreLabel, className: 'emcd-breadcrumbs__menu', onKeyDown: (e) => { if (e.key === 'Escape') setOpen(false); },
+    isOpen && h(Menu, { ref: menu, id, label: moreLabel, className: 'emcd-breadcrumbs__menu', onKeyDown: onMenuKey,
       items: hidden.map((it, i) => ({ value: i, label: it.label, disabled: it.disabled, onClick: go(it) })) }));
 }
 
 /** Page header — шапка страницы. content (06.12, E-132; = Figma ось Content, только добавлено; по умолчанию 'title'): 'title' — прежний вид (заголовок, подзаголовок, табы под ним);
  *  'tabs-only' — Tabs раздела вместо заголовка: одна строка (tabs слева, actions справа), линия border/subtle под всей шапкой, Large — высота 80 (docs/exceptions.md), Compact — Tabs M + Icon button;
  *  крошки и подзаголовок не выводятся, showTabs не действует (вкладки — само содержимое), заголовок остаётся для скринридера (скрытый h1). */
-function PageHeader({ size = 'large', content = 'title', level = 1, title, subtitle, showSubtitle, breadcrumbs, breadcrumbsLabel = 'Хлебные крошки', actions, showActions, tabs, showTabs, className, ...rest }) {
+function PageHeader({ size = 'large', content = 'title', level = 1, title, subtitle, showSubtitle, breadcrumbs, breadcrumbsLabel = 'Хлебные крошки', actions, showActions, tabs, showTabs, wrapText = false, className, ...rest }) {
   const lv = [1, 2, 3].includes(Number(level)) ? Number(level) : 1;
   const on = (show, v) => (show ?? true) && v != null && v !== false;
   if (content === 'tabs-only') {
@@ -922,7 +1286,7 @@ function PageHeader({ size = 'large', content = 'title', level = 1, title, subti
         tabs != null && tabs !== false && h('div', { className: 'emcd-page-header__tabs' }, tabs),
         on(showActions, actions) && h('div', { className: 'emcd-page-header__actions' }, actions)));
   }
-  return h('header', { className: cx('emcd-page-header', size === 'compact' && 'emcd-page-header--compact', className), ...rest },
+  return h('header', { className: cx('emcd-page-header', size === 'compact' && 'emcd-page-header--compact', wrapText && 'emcd-page-header--wrap-text', className), ...rest },
     Array.isArray(breadcrumbs) ? h(Breadcrumbs, { items: breadcrumbs, label: breadcrumbsLabel, className: 'emcd-page-header__breadcrumbs' })
       : breadcrumbs != null && breadcrumbs !== false && h('nav', { className: 'emcd-page-header__breadcrumbs', 'aria-label': breadcrumbsLabel }, breadcrumbs),
     h('div', { className: 'emcd-page-header__row' },
@@ -943,11 +1307,10 @@ const bidiValue = (value) => typeof value === 'string' || typeof value === 'numb
 
 function StatCard({ tone: toneProp = 'neutral', align = 'start', size = 'm', label, value, unit, info = true, infoText, delta = true, deltaValue, deltaTone = 'success', deltaCaption, showFooter = false, footer,
   link = false, linkLabel = 'Открыть список', onLink, ambientLight = false, skeleton: skeletonProp = false, state = 'default', updated, noDataText = 'Нет данных', errorText = 'Ошибка загрузки', retryLabel = 'Повторить', onRetry, className, ...rest }) {
-  // 08.12 (GOAL-7 Q2): state — default | skeleton | no-data | stale | error. Тон — только у подтверждённого значения: в no-data / stale / error плитка Neutral.
-  let tone = toneProp;
+  // Tone describes a confirmed value. Loading and unavailable states use Neutral.
   const skeleton = skeletonProp || state === 'skeleton';
   const st = skeleton ? 'skeleton' : ['no-data', 'stale', 'error'].includes(state) ? state : 'default';
-  if (st !== 'default' && st !== 'skeleton') tone = 'neutral';
+  const tone = st === 'default' ? toneProp : 'neutral';
   if (arguments[0] && arguments[0].info === undefined && infoText) nextMajor('StatCard.info', 'без info сейчас ⓘ видна (true), в следующем major будет false (Figma Info = Off, 04.12) — задайте info явно, если ⓘ нужна.'); // NM-16, см. docs/LESSONS.md#l-081
   // 08.12 (E-500): рост и падение различаются не только цветом Badge — у значения дельты знак («+4,2 %», «−1,3 %») или стрелка
   if (delta && deltaValue != null && typeof deltaValue === 'string' && (deltaTone === 'success' || deltaTone === 'danger') && !/[+\-−–↑↓▲▼]/.test(deltaValue)) devWarn('StatCard.deltaValue', `deltaTone="${deltaTone}" без знака в deltaValue («${deltaValue}»): рост и падение различаются только цветом — добавьте «+» / «−».`);
@@ -986,23 +1349,96 @@ let tooltipLeft = 0; // когда курсор ушёл с последнего
 function Tooltip({ placement = 'top', tone = 'neutral', arrow = 'center', text, children, open, className, ...rest }) {
   const id = useId();
   const [hidden, setHidden] = React.useState(false);
+  const [hovered, setHovered] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  const [travel, setTravel] = React.useState(false);
+  const travelCleanup = React.useRef(null);
+  const anchorRef = React.useRef(null);
+  const bubbleRef = React.useRef(null);
   // 08.12 (E-502): задержка показа по наведению — одно число, в контракте Tooltip: 500 мс; с соседнего триггера в пределах 300 мс — сразу (data-warm); фокус — сразу.
   // Задержка действует под классом emcd-fit (NM-26); без него показ мгновенный, как раньше.
   const [warm, setWarm] = React.useState(false);
-  const bubble = h('span', { role: 'tooltip', id, className: cx('emcd-tooltip', 'emcd-tooltip--' + placement, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && 'emcd-tooltip--arrow-' + arrow, className), ...rest }, h('span', { className: 'emcd-tooltip__text' }, text), TIP_ARROW);
+  const visible = children != null && open !== false && !hidden && (open || hovered || focused);
+  const stopTravel = () => { travelCleanup.current?.(); travelCleanup.current = null; setTravel(false); };
+  const endHover = () => { stopTravel(); tooltipLeft = Date.now(); setHovered(false); };
+  const dismiss = () => { stopTravel(); setHidden(true); };
+  useIsoLayoutEffect(() => {
+    if (!visible || !anchorRef.current || !bubbleRef.current) return undefined;
+    return trackTooltip(anchorRef.current, bubbleRef.current, placement, arrow);
+  }, [visible, placement, arrow, tone, className]);
+  useIsoLayoutEffect(() => {
+    if (!visible || !hovered || !anchorRef.current || !bubbleRef.current) return undefined;
+    return trackHoveredTooltipEscape(anchorRef.current, bubbleRef.current, dismiss);
+  }, [visible, hovered]);
+  useIsoLayoutEffect(() => { if (open === false) { stopTravel(); setHovered(false); } }, [open]);
+  React.useEffect(() => () => travelCleanup.current?.(), []);
+  const bubble = h('span', { ref: bubbleRef, role: 'tooltip', id, className: cx('emcd-tooltip', 'emcd-tooltip--' + placement, tone === 'accent' && 'emcd-tooltip--accent', arrow !== 'center' && 'emcd-tooltip--arrow-' + arrow, className), ...rest }, h('span', { className: 'emcd-tooltip__text' }, text), TIP_ARROW);
   if (children == null) return bubble;
   // 08.12 (E-492): прежний aria-describedby триггера сохраняется, id подсказки добавляется; open=false — подсказки в DOM нет, ссылки на неё тоже
   const own = React.isValidElement(children) ? children.props['aria-describedby'] : undefined;
   const trigger = React.isValidElement(children) ? React.cloneElement(children, { 'aria-describedby': open === false ? own : [own, id].filter(Boolean).join(' ') }) : children;
-  return h('span', { className: 'emcd-tooltip-anchor', 'data-open': open ? '' : undefined, 'data-hidden': hidden ? '' : undefined, 'data-warm': warm ? '' : undefined,
-    onMouseEnter: () => setWarm(Date.now() - tooltipLeft < TOOLTIP_WARM), onKeyDown: (e) => { if (e.key === 'Escape') setHidden(true); },
-    onMouseLeave: () => { tooltipLeft = Date.now(); setHidden(false); }, onBlur: () => setHidden(false) }, trigger, open === false ? null : bubble);
+  return h('span', { ref: anchorRef, className: 'emcd-tooltip-anchor', 'data-open': open ? '' : undefined, 'data-hidden': hidden ? '' : undefined, 'data-warm': warm ? '' : undefined,
+    'data-hovering': hovered ? '' : undefined, 'data-hover-path': travel ? '' : undefined,
+    onMouseEnter: () => {
+      if (!hovered) setHidden(false);
+      setWarm(!!travelCleanup.current || Date.now() - tooltipLeft < TOOLTIP_WARM);
+      stopTravel();
+      setHovered(true);
+    },
+    onKeyDown: (e) => {
+      if (e.key === 'Escape' && !e.defaultPrevented && visible && bubbleRef.current &&
+          getComputedStyle(bubbleRef.current).visibility === 'visible') {
+        e.preventDefault();
+        dismiss();
+      }
+    },
+    onMouseLeave: (e) => {
+      if (visible && bubbleRef.current) {
+        travelCleanup.current = followTooltipPointer(e.currentTarget, bubbleRef.current, e, endHover);
+        if (travelCleanup.current) { setTravel(true); return; }
+      }
+      endHover();
+    },
+    onFocus: () => { if (!focused) setHidden(false); setFocused(true); },
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); },
+  }, trigger, open === false ? null : bubble);
+}
+
+function TextDetails({ text, mode, className }) {
+  const root = React.useRef(null);
+  const id = useId();
+  const [clipped, setClipped] = React.useState(false);
+  const [expanded, setExpanded] = React.useState(false);
+  useIsoLayoutEffect(() => {
+    const box = root.current;
+    if (!box) return undefined;
+    const check = () => {
+      const label = box.querySelector('.emcd-text-details__label');
+      const next = label.scrollWidth > label.clientWidth || label.scrollHeight > label.clientHeight;
+      setClipped(next);
+      if (!next) setExpanded(false);
+    };
+    check();
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(check) : null;
+    resize?.observe(box);
+    document.fonts?.addEventListener('loadingdone', check);
+    return () => { resize?.disconnect(); document.fonts?.removeEventListener('loadingdone', check); };
+  }, [text, mode]);
+  const label = cx(className, 'emcd-text-details__label');
+  const value = h('bdi', { dir: bidiDir(text) }, text);
+  return h('span', { ref: root, className: 'emcd-text-details' }, mode === 'tooltip'
+    ? h(Tooltip, { text: h('bdi', { dir: bidiDir(text) }, text), open: clipped ? undefined : false },
+      h('span', { className: label, tabIndex: clipped ? 0 : undefined, role: clipped ? 'group' : undefined, 'aria-label': clipped ? text : undefined }, value))
+    : h(React.Fragment, null,
+      clipped ? h('button', { type: 'button', className: label, 'aria-expanded': expanded, 'aria-controls': id, onClick: () => setExpanded(!expanded) }, value)
+        : h('span', { className: label }, value),
+      h('span', { id, className: 'emcd-text-details__expanded', hidden: !expanded }, value)));
 }
 
 const TOAST_GLYPH = { info: 'M12 11v5M12 7.8h.01', success: 'M8 12.3l2.8 2.8 5.2-5.6', warning: 'M12 7.5v5M12 16.2h.01', danger: 'M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6' };
 /** Toast — отклик на действие, исчезает сам (duration, мс; без него — 5 с, с действием — 8 с; Danger — не закрывается сам; 0 — не закрывать; пауза — наведение и фокус). Card — Web; Informer — App сверху; Snack — App снизу (22.11, бывший Snack). Без onClose крестик скрывает сам Toast. */
 function Toast({ layout = 'card', tone = 'info', title, showTitle = true, description, showDescription = true, actions = false, actionLabel = 'Открыть', onAction,
-  close = true, onClose, closeLabel = 'Закрыть уведомление', icon = true, timer = false, duration, safeArea = true, open, className, children, ...rest }) {
+  close = true, onClose, closeLabel = 'Закрыть уведомление', icon = true, timer = false, duration, safeArea = true, open, wrapText = false, className, children, ...rest }) {
   const [shown, setShown] = React.useState(true);
   const visible = open ?? shown;
   // 08.12 (E-487, решение 6): без duration — 5 с, с действием — 8 с; Danger сам не закрывается (явный duration разрешён); duration=0 — не закрывать. Пауза — наведение и фокус внутри
@@ -1011,25 +1447,42 @@ function Toast({ layout = 'card', tone = 'info', title, showTitle = true, descri
   const left = React.useRef(auto);
   const started = React.useRef(0);
   const tm = React.useRef(null);
+  const hovered = React.useRef(false);
+  const focused = React.useRef(false);
   const closeRef = React.useRef(onClose);
   closeRef.current = onClose;
   const hide = React.useCallback(() => { setShown(false); if (closeRef.current) closeRef.current(); }, []);
-  const start = React.useCallback(() => { if (!left.current) return; started.current = Date.now(); clearTimeout(tm.current); tm.current = setTimeout(hide, left.current); }, [hide]);
+  const start = React.useCallback(() => {
+    if (!left.current || tm.current || hovered.current || focused.current) return;
+    started.current = Date.now();
+    tm.current = setTimeout(() => { tm.current = null; left.current = 0; hide(); }, left.current);
+  }, [hide]);
   const pause = () => { if (!tm.current) return; clearTimeout(tm.current); tm.current = null; left.current = Math.max(0, left.current - (Date.now() - started.current)); };
-  React.useEffect(() => { left.current = auto; if (visible && auto) start(); return () => clearTimeout(tm.current); }, [visible, auto, start]);
-  const hold = auto ? { onMouseEnter: pause, onMouseLeave: start, onFocus: pause, onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) start(); } } : null;
+  React.useEffect(() => {
+    left.current = auto;
+    if (visible) start();
+    else { hovered.current = false; focused.current = false; }
+    return () => { clearTimeout(tm.current); tm.current = null; };
+  }, [visible, auto, start]);
+  const hold = {
+    onPointerEnter: (e) => { if (e.pointerType !== 'touch') { hovered.current = true; pause(); } },
+    onPointerLeave: (e) => { if (e.pointerType !== 'touch') { hovered.current = false; start(); } },
+    onFocus: () => { focused.current = true; pause(); },
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) { focused.current = false; start(); } },
+  };
   if (!visible) return null;
+  const urgent = tone === 'warning' || tone === 'danger';
   if (layout === 'snack') { // 22.11: Snack слит в Toast — тёмная плашка App у нижнего края, одна строка, линейная иконка, действие без крестика
     const ico = { info: I.info, neutral: I.info, success: I.checkCircle, warning: I.alertTriangle, danger: I.alertCircle }[tone] || I.info;
-    return h('div', { role: tone === 'danger' ? 'alert' : 'status', 'aria-live': tone === 'danger' ? 'assertive' : 'polite',
-      className: cx('emcd-toast', 'emcd-toast--snack', tone !== 'info' && 'emcd-toast--' + tone, className), ...hold, ...rest },
+    return h('div', { role: urgent ? 'alert' : 'status', 'aria-live': urgent ? 'assertive' : 'polite',
+      className: cx('emcd-toast', 'emcd-toast--snack', wrapText && 'emcd-toast--snack-wrap-text', tone !== 'info' && 'emcd-toast--' + tone, className), ...hold, ...rest },
     icon && h('span', { className: 'emcd-toast__snack-icon', 'aria-hidden': true }, ico()),
     h('p', { className: 'emcd-toast__title' }, title), children,
     actions && (actions === true ? h(Button, { type: 'link', size: 'm', label: actionLabel, onClick: onAction, className: 'emcd-toast__snack-action' }) : actions));
   }
   const card = layout !== 'informer';
   const btns = actions === true ? h(Button, { type: 'secondary', size: 's', label: actionLabel, onClick: onAction }) : actions || null;
-  return h('div', { role: tone === 'danger' ? 'alert' : 'status', 'aria-live': tone === 'danger' ? 'assertive' : 'polite',
+  return h('div', { role: urgent ? 'alert' : 'status', 'aria-live': urgent ? 'assertive' : 'polite',
     className: cx('emcd-toast', !card && 'emcd-toast--informer', tone !== 'info' && 'emcd-toast--' + tone, !card && safeArea && 'emcd-toast--safe-area', className),
     style: timer && auto ? { '--emcd-toast-duration': auto + 'ms' } : undefined, ...hold, ...rest },
   card && icon && tone !== 'neutral' && h('span', { className: 'emcd-toast__icon' },
@@ -1048,19 +1501,21 @@ const SUGGEST_ICON = { neutral: I.info, accent: I.info, success: I.checkCircle, 
 /** Suggest — сообщение внутри страницы (Card — в колонке; Strip — вверху на всю ширину). 0–2 кнопки; крестик скрывает. */
 function Suggest({ layout = 'card', tone = 'neutral', title, showTitle = true, description, showDescription = true, showLeading, leading,
   primaryAction = true, primaryLabel = 'Подробнее', onPrimary, toned = false, actionType, secondaryAction = false, secondaryLabel = 'Позже', onSecondary,
-  close = true, onClose, closeLabel = 'Скрыть', className, children, ...rest }) {
+  close = true, onClose, closeLabel = 'Скрыть', announce = true, wrapText = false, className, children, ...rest }) {
   const [shown, setShown] = React.useState(true);
   if (!shown) return null;
   const strip = layout === 'strip';
   // Strip (17.11, по продукту) — без иконки: левый блок только если явно передан leading или showLeading
   const lead = showLeading ?? (strip ? (toned || leading != null) : true);
   const act = actionType ?? (toned ? 'tertiary' : 'secondary'); // toned (04.12) — Tertiary S; умолчание для strip — NM-18
-  return h('section', { className: cx('emcd-suggest', strip && 'emcd-suggest--strip', toned && 'emcd-suggest--toned', tone !== 'neutral' && 'emcd-suggest--' + tone, !close && 'emcd-suggest--no-close', className), ...rest },
+  const messageRole = announce ? (tone === 'warning' || tone === 'danger' ? 'alert' : 'status') : undefined;
+  return h('section', { className: cx('emcd-suggest', strip && 'emcd-suggest--strip', toned && 'emcd-suggest--toned', tone !== 'neutral' && 'emcd-suggest--' + tone,
+    !close && 'emcd-suggest--no-close', wrapText && 'emcd-suggest--wrap-text', className), ...rest },
     // Декор Expressive (01.12, legacy Banner 2.0): обводка цвета тона (decor/tint) + свечение снизу light/status/<тон> (decor/light); в Base не рисуется
     h('span', { className: 'emcd-suggest__decor', 'aria-hidden': true }, h('span', { className: 'emcd-suggest__light' })),
     lead && h('span', { className: 'emcd-suggest__leading' }, leading ?? (SUGGEST_ICON[tone] || I.info)()),
     h('div', { className: 'emcd-suggest__content' },
-      h('div', { className: 'emcd-suggest__text' },
+      h('div', { className: 'emcd-suggest__text', role: messageRole },
         showTitle && title != null && h('p', { className: 'emcd-suggest__title' }, title),
         showDescription && description != null && h('p', { className: 'emcd-suggest__desc' }, description), children),
       primaryAction && h('div', { className: 'emcd-suggest__actions' },
@@ -1131,16 +1586,19 @@ function Segmented({ size = 's', items, value, defaultValue, onChange, tone = 'n
 
 /** List item — строка списка. content: text-first | description-first | big-value | description-only; showDescription=false — без описания. href / onClick — строка открывает детали (Hover / Pressed). */
 /** List item — строка списка. inset=false (19.11) — без боковых полей и мин. высоты: список внутри Card (край текста = край заголовка карточки; M в одну строку — 48). */
-function ListItem({ size = 'l', content = 'text-first', label, description, showDescription = true, value, subvalue, leading, trailing, divider = false, inset = true, disabled = false, href, onClick, as, className, children, ...rest }) {
+function ListItem({ size = 'l', content = 'text-first', label, description, showDescription = true, value, subvalue, leading, trailing, divider = false, inset = true, disabled = false, href, onClick, as, textDetails, className, children, ...rest }) {
   pendingDefault('ListItem', arguments[0], 'size', 'l', 'm');
   const interactive = !!(href || onClick);
   const tag = as ?? (href ? 'a' : onClick ? 'button' : 'div');
-  const L = label != null && h('span', { key: 'l', className: 'emcd-list-item__label' }, label);
+  const labelNode = (name) => !disabled && !interactive && tag !== 'a' && tag !== 'button' && textDetails && typeof name === 'string'
+    ? h(TextDetails, { key: 'l', className: 'emcd-list-item__label', text: name, mode: textDetails })
+    : h('span', { key: 'l', className: 'emcd-list-item__label' }, name);
+  const L = label != null && labelNode(label);
   // showDescription=false (19.11) — строка из одного названия (во всех Content, кроме description-only)
   const D = showDescription && description != null && h('span', { key: 'd', className: 'emcd-list-item__desc' }, description);
   const body = content === 'description-first' ? [D, L]
     : content === 'big-value' ? [D, h('span', { key: 'v', className: 'emcd-list-item__value-row' }, h('span', { className: 'emcd-list-item__value' }, bidiValue(value ?? label)), subvalue != null && h('span', { className: 'emcd-list-item__subvalue' }, bidiValue(subvalue)))]
-      : content === 'description-only' ? [h('span', { key: 'l', className: 'emcd-list-item__label' }, label ?? description)] : [L, D];
+      : content === 'description-only' ? [labelNode(label ?? description)] : [L, D];
   // 08.12 (ит. 2, как Table row E-493): вложенное действие (кнопка, ссылка, Toggle в trailing, data-row-action) — своя зона: клик и Enter на нём строку не открывают.
   // Строка-контейнер (as="div" / "li") с onClick — в порядке Tab, Enter открывает (только с самой строки): так строка с вложенными действиями остаётся валидной разметкой.
   const box = typeof tag === 'string' && tag !== 'a' && tag !== 'button';
@@ -1153,6 +1611,40 @@ function ListItem({ size = 'l', content = 'text-first', label, description, show
   leading != null && h('span', { className: 'emcd-list-item__leading' }, leading),
   h('span', { className: 'emcd-list-item__content' }, ...body, children),
   trailing != null && h('span', { className: 'emcd-list-item__trailing' }, bidiValue(trailing)));
+}
+
+/** Notification — запись в ленте. Состояние прочтения и удаление записи хранит вызывающий код. */
+function Notification({ as = 'article', label, description, time, dateTime, leading, status = 'unread', actions = 'none',
+  href, onOpen, onRead, onAction, onDismiss, actionLabel = 'Открыть', dismissLabel = 'Скрыть уведомление',
+  unreadLabel = 'Непрочитано', className, ...rest }) {
+  const id = useId();
+  const unread = status === 'unread';
+  const action = actions === 'action' || actions === 'both';
+  const dismiss = actions === 'close' || actions === 'both';
+  const target = href ? 'a' : onOpen || onRead ? 'button' : 'div';
+  const interactive = target !== 'div';
+  const open = e => {
+    onOpen?.(e);
+    if (!e.defaultPrevented && unread) onRead?.(e);
+  };
+  const namedBy = unread ? `${id}-label ${id}-unread` : `${id}-label`;
+  const describedBy = [description && `${id}-description`, time && `${id}-time`].filter(Boolean).join(' ') || undefined;
+  return h(as, { ...rest, className: cx('emcd-notification', unread && 'emcd-notification--unread', className) },
+    h(target, { className: 'emcd-notification__main', href, type: target === 'button' ? 'button' : undefined,
+      onClick: interactive ? open : undefined, 'aria-labelledby': interactive ? namedBy : undefined,
+      'aria-describedby': interactive ? describedBy : undefined },
+    leading != null && h('span', { className: 'emcd-notification__leading', 'aria-hidden': true }, leading),
+    h('span', { className: 'emcd-notification__content' },
+      h('span', { className: 'emcd-notification__label', id: `${id}-label` }, label),
+      unread && h('span', { className: 'emcd-sr', id: `${id}-unread` }, unreadLabel),
+      description && h('span', { className: 'emcd-notification__description', id: `${id}-description` }, description))),
+    (time || unread || action || dismiss) && h('div', { className: cx('emcd-notification__end', actions === 'both' && 'emcd-notification__end--stacked') },
+      (time || unread) && h('span', { className: 'emcd-notification__meta' },
+        time && h('time', { id: `${id}-time`, dateTime }, time),
+        unread && h('span', { className: 'emcd-notification__dot', 'aria-hidden': true })),
+      (action || dismiss) && h('div', { className: 'emcd-notification__actions' },
+        action && h(Button, { type: 'secondary', size: 's', label: actionLabel, onClick: onAction }),
+        dismiss && h(IconButton, { type: 'link', size: 's', label: dismissLabel, icon: CLOSE, onClick: onDismiss }))));
 }
 
 const TX_TYPE = { withdrawal: [I.arrowUp, 'Вывод'], deposit: [I.arrowDown, 'Пополнение'], reward: [I.lightning, 'Начисление'], exchange: [I.exchange, 'Обмен'] };
@@ -1223,7 +1715,13 @@ function MenuItem({ size, tone = 'default', label, description, leading, trailin
   !showSelection && isOn && h('span', { className: 'emcd-menu-item__check' }, I.check()));
 }
 /** Menu — всплывающий список. items: [{ label, description, leading, trailing, tone, disabled, selected, onClick } | { group: 'Подпись' } | { divider: true }] или дети. search — от 10 пунктов. */
-const Menu = React.forwardRef(function Menu({ size = 'm', search = false, searchPlaceholder = 'Поиск', onSearch, items, role = 'menu', label, className, children, id, ...rest }, ref) {
+const Menu = React.forwardRef(function Menu({ size = 'm', search = false, searchPlaceholder = 'Поиск', onSearch, items, role = 'menu', multiple = false, anchorRef, label, className, children, id, style, ...rest }, ref) {
+  const root = React.useRef(null);
+  React.useImperativeHandle(ref, () => root.current, []);
+  useIsoLayoutEffect(() => {
+    if (anchorRef?.current && root.current) return trackAnchoredMenu(anchorRef.current, root.current, { matchTriggerWidth: false });
+    return undefined;
+  }, [anchorRef]);
   const keys = (e) => {
     const list = [...e.currentTarget.querySelectorAll('.emcd-menu-item:not(:disabled)')];
     const i = list.indexOf(document.activeElement);
@@ -1232,9 +1730,9 @@ const Menu = React.forwardRef(function Menu({ size = 'm', search = false, search
     e.preventDefault(); list[(i + step + list.length) % list.length].focus();
   };
   return h(MenuCtx.Provider, { value: { size, role } },
-    h('div', { ref, className: cx('emcd-menu', className), ...rest },
+    h('div', { ref: root, className: cx('emcd-menu', className), style: anchorRef ? { zIndex: 'var(--layer-dropdown, 1000)', ...style } : style, ...rest },
       search && h(Input, { placeholder: searchPlaceholder, 'aria-label': searchPlaceholder, leading: I.search(), onChange: onSearch ? (e) => onSearch(e.target.value, e) : undefined }),
-      h('div', { id, role, 'aria-label': label, className: 'emcd-menu__items', onKeyDown: role === 'menu' ? keys : undefined },
+      h('div', { id, role, 'aria-label': label, 'aria-multiselectable': role === 'listbox' && multiple ? true : undefined, className: 'emcd-menu__items', onKeyDown: role === 'menu' ? keys : undefined },
         items ? items.map((it, i) => it.divider ? h('hr', { key: i, className: 'emcd-menu__line', role: 'separator' })
           : it.group ? h('div', { key: i, className: 'emcd-menu__group', role: 'presentation' }, it.group)
             : h(MenuItem, { key: it.value ?? i, ...it })) : children)));
@@ -1242,13 +1740,14 @@ const Menu = React.forwardRef(function Menu({ size = 'm', search = false, search
 
 /** Select — поле выбора одного значения (5+ вариантов). options: [{ value, label, description, leading, disabled }]. Без value — неуправляемый. На Compact — Sheet (в продукте). */
 function Select({ size = 'm', labelPosition = 'above', label, hint, error, state = 'default', placeholder = 'Выберите …', options = [], value, defaultValue, onChange, open, defaultOpen = false, onOpenChange,
-  leading, menuSize = 'm', className, ...rest }) {
+  leading, menuSize = 'm', wrapText = false, className, ...rest }) {
   const id = useId();
   const [cur, setCur] = useControllable(value, defaultValue, onChange);
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
   const [active, setActive] = React.useState(-1);
   const root = React.useRef(null);
   const btn = React.useRef(null);
+  const menu = React.useRef(null);
   const isError = state === 'error' || !!error;
   const blocked = state === 'disabled' || state === 'skeleton';
   const msg = error || hint;
@@ -1260,6 +1759,11 @@ function Select({ size = 'm', labelPosition = 'above', label, hint, error, state
     document.addEventListener('mousedown', out);
     return () => document.removeEventListener('mousedown', out);
   }, [isOpen, setOpen]);
+  useIsoLayoutEffect(() => {
+    if (!isOpen || !btn.current || !menu.current) return undefined;
+    return trackAnchoredMenu(btn.current, menu.current);
+  }, [isOpen, blocked]);
+  useIsoLayoutEffect(() => { if (isOpen) revealSelectOption(btn.current); }, [isOpen, active]);
   const openMenu = () => { setOpen(true); const i = options.indexOf(sel); setActive(i >= 0 ? i : enabled[0] ?? -1); };
   const choose = (o) => { if (o.disabled) return; setCur(o.value); setOpen(false); if (btn.current) btn.current.focus(); };
   const onKey = (e) => {
@@ -1274,7 +1778,7 @@ function Select({ size = 'm', labelPosition = 'above', label, hint, error, state
   };
   return h('div', { ref: root, className: cx('emcd-field', size !== 'm' && 'emcd-field--' + size, labelPosition === 'on-border' && label && 'emcd-field--on-border', isError && 'emcd-field--error', state === 'disabled' && 'emcd-field--disabled', state === 'skeleton' && 'emcd-field--skeleton', className), 'aria-hidden': state === 'skeleton' || undefined },
     label && h('span', { className: 'emcd-field__label', id: id + '-l' }, label),
-    h('div', { className: cx('emcd-select', isOpen && 'emcd-select--open') },
+    h('div', { className: cx('emcd-select', isOpen && 'emcd-select--open', wrapText && 'emcd-select--wrap-text') },
       h('button', { ref: btn, type: 'button', role: 'combobox', className: 'emcd-input emcd-select__trigger', disabled: blocked, 'aria-haspopup': 'listbox', 'aria-expanded': !!isOpen, 'aria-controls': id + '-lb',
         'aria-labelledby': label ? id + '-l ' + id + '-v' : undefined, 'aria-invalid': isError || undefined, 'aria-describedby': msg ? id + '-h' : undefined, 'aria-busy': state === 'loading' || undefined,
         'aria-activedescendant': isOpen && active >= 0 ? id + '-o' + active : undefined, onClick: () => (isOpen ? setOpen(false) : openMenu()), onKeyDown: onKey, ...rest },
@@ -1282,7 +1786,7 @@ function Select({ size = 'm', labelPosition = 'above', label, hint, error, state
       h('span', { id: id + '-v', className: cx('emcd-select__value', !sel && 'emcd-select__value--placeholder') }, sel ? sel.label : placeholder),
       state === 'loading' && SPINNER('emcd-field__spinner'),
       h('span', { className: 'emcd-select__chevron' }, I.chevronDown())),
-      isOpen && !blocked && h(Menu, { size: menuSize, role: 'listbox', id: id + '-lb', label: typeof label === 'string' ? label : undefined, className: 'emcd-select__menu' },
+      isOpen && !blocked && h(Menu, { ref: menu, size: menuSize, role: 'listbox', id: id + '-lb', label: typeof label === 'string' ? label : undefined, className: 'emcd-select__menu' },
         state === 'loading' ? h('div', { className: 'emcd-menu__empty' }, 'Загружаем варианты…')
           : options.map((o, i) => h(MenuItem, { key: o.value ?? i, id: id + '-o' + i, label: o.label, description: o.description, leading: o.leading, disabled: o.disabled, selected: o.value === cur,
             'data-active': i === active ? '' : undefined, onMouseDown: (e) => e.preventDefault(), onMouseEnter: () => setActive(i), onClick: () => choose(o) })))),
@@ -1500,7 +2004,7 @@ function NavItem({ label, children, icon: ic = 'dots-grid', href, selected = fal
 /** Key-value row — «название — значение» в сводке (dt + dd; ряд строк оборачивать в <dl class="emcd-kv-list">). label — название (Key в Figma: `key` занят в React и Vue).
  *  emphasis: default | total (итог: одна, последней, линия сверху, Medium) | muted (второстепенная); leader — точечная линия от названия к значению.
  *  skeleton — загрузка: название остаётся, значение — плашка высотой строки. */
-function KeyValueRow({ emphasis = 'default', leader = false, label, value, children, skeleton: skeletonProp = false, state = 'default', noDataText = 'Нет данных', staleLabel = 'Данные устарели', className, ...rest }) {
+function KeyValueRow({ emphasis = 'default', leader = false, label, value, children, skeleton: skeletonProp = false, state = 'default', noDataText = 'Нет данных', staleLabel = 'Данные устарели', textDetails, className, ...rest }) {
   // 08.12 (GOAL-7 Q2): state — default | skeleton | no-data («—» text/tertiary; ноль — «0», это значение) | stale (значение text/secondary, часы перед ним; давность — один раз в шапке блока)
   const root = React.useRef(null);
   React.useEffect(() => { if (root.current && root.current.parentElement?.tagName !== 'DL') devWarn('KeyValueRow.parent', 'поместите строки непосредственно в <dl class="emcd-kv-list">.'); }, []);
@@ -1510,7 +2014,8 @@ function KeyValueRow({ emphasis = 'default', leader = false, label, value, child
     : st === 'no-data' ? [h('span', { key: 'd', 'aria-hidden': true }, DATA_DASH), h('span', { key: 's', className: 'emcd-sr-only' }, noDataText)]
       : st === 'stale' ? [h('span', { key: 'i', className: 'emcd-kv__stale', role: 'img', 'aria-label': staleLabel }, I.clock()), h('span', { key: 'v' }, bidiValue(value ?? children))] : bidiValue(value ?? children);
   return h('div', { ref: root, className: cx('emcd-kv', emphasis !== 'default' && 'emcd-kv--' + emphasis, leader && 'emcd-kv--leader', skeleton && 'emcd-kv--skeleton', (st === 'no-data' || st === 'stale') && 'emcd-kv--' + st, className), 'aria-busy': skeleton || undefined, ...rest },
-    h('dt', { className: 'emcd-kv__key' }, h('span', { className: 'emcd-kv__key-text' }, label)),
+    h('dt', { className: 'emcd-kv__key' }, textDetails && !skeleton && typeof label === 'string'
+      ? h(TextDetails, { text: label, mode: textDetails, className: 'emcd-kv__key-text' }) : h('span', { className: 'emcd-kv__key-text' }, label)),
     h('dd', { className: 'emcd-kv__value' }, body));
 }
 
@@ -1531,7 +2036,7 @@ const Search = React.forwardRef(function Search({ size = 'm', text, placeholder,
  *  options: [{ value, label, coin, leading, disabled }] — список (Menu listbox); без options — только кнопка (свой Menu / Sheet через onOpenChange).
  *  text — подпись (по умолчанию — выбранная опция); leading — Coin / Coin stack (по умолчанию — монета опции); label — что выбирается (доступное имя «Монета: KAS»). */
 function SelectCompact({ text, label = 'Значение', options, value, defaultValue, onChange, open, defaultOpen = false, onOpenChange, leading, showLeading = true,
-  disabled = false, menuSize = 'm', className, ...rest }) {
+  disabled = false, menuSize = 'm', wrapText = false, className, ...rest }) {
   const id = useId();
   const [cur, setCur] = useControllable(value, defaultValue ?? (options && options[0] ? options[0].value : undefined), onChange);
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
@@ -1547,6 +2052,7 @@ function SelectCompact({ text, label = 'Значение', options, value, defau
     document.addEventListener('mousedown', out);
     return () => document.removeEventListener('mousedown', out);
   }, [isOpen, setOpen]);
+  useIsoLayoutEffect(() => { if (isOpen && wrapText) revealSelectOption(btn.current); }, [isOpen, active, wrapText]);
   const shownText = text ?? (sel ? sel.label : '');
   const lead = showLeading ? (leading ?? (sel && (sel.leading ?? (sel.coin ? h(Coin, { coin: sel.coin, size: 'm' }) : null)))) : null;
   const openMenu = () => { setOpen(true); const i = list.indexOf(sel); setActive(i >= 0 ? i : enabled[0] ?? -1); };
@@ -1559,13 +2065,13 @@ function SelectCompact({ text, label = 'Значение', options, value, defau
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const k = enabled.indexOf(active); const n = enabled.length; setActive(enabled[(k + (e.key === 'ArrowDown' ? 1 : -1) + n) % n]); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (list[active]) choose(list[active]); }
   };
-  return h('div', { ref: root, className: cx('emcd-select-compact', isOpen && 'emcd-select-compact--open', className) },
+  return h('div', { ref: root, className: cx('emcd-select-compact', isOpen && 'emcd-select-compact--open', wrapText && 'emcd-select-compact--wrap-text', className) },
     h('button', { ref: btn, type: 'button', className: 'emcd-select-compact__trigger', disabled, 'aria-haspopup': 'listbox', 'aria-expanded': !!isOpen,
       'aria-controls': options ? id + '-lb' : undefined, 'aria-label': typeof shownText === 'string' ? `${label}: ${shownText}` : label,
       'aria-activedescendant': isOpen && active >= 0 ? id + '-o' + active : undefined, onClick: () => (isOpen ? setOpen(false) : openMenu()), onKeyDown: onKey, ...rest },
     h('span', { className: 'emcd-select-compact__value' }, lead && h('span', { className: 'emcd-select-compact__leading' }, lead), h('span', { className: 'emcd-select-compact__text' }, shownText)),
     h(Icon, { name: 'chevron-down', size: 'sm', className: 'emcd-select-compact__chevron' })),
-    isOpen && options && !disabled && h(Menu, { size: menuSize, role: 'listbox', id: id + '-lb', label, className: 'emcd-select-compact__menu' },
+    isOpen && options && !disabled && h(Menu, { size: menuSize, role: 'listbox', id: id + '-lb', label, anchorRef: wrapText ? btn : undefined, className: 'emcd-select-compact__menu' },
       list.map((o, i) => h(MenuItem, { key: o.value ?? i, id: id + '-o' + i, label: o.label, description: o.description, disabled: o.disabled, selected: o.value === cur,
         leading: o.leading ?? (o.coin ? h(Coin, { coin: o.coin, size: 'm' }) : undefined),
         'data-active': i === active ? '' : undefined, onMouseDown: (e) => e.preventDefault(), onMouseEnter: () => setActive(i), onClick: () => choose(o) }))));
@@ -1749,7 +2255,7 @@ function DateRangePanel({ presets = true, presetItems = DATE_PRESETS, preset, de
 /** Date range field — поле периода на базе Input (size: Figma / legacy DateRange.Field — l 56; без size — m, NM-21; подпись на рамке): «ДД.ММ.ГГ → ДД.ММ.ГГ» + иконка календаря. state: default | error | disabled | readonly | loading | skeleton (в disabled, readonly, loading, skeleton панель не открывается — 07.12, E-147); hint — ограничение периода до выбора, error — после.
  *  Две схемы: панель продукта — onOpen(event) по нажатию, Enter, Space или ↓ (from / to — готовые строки дат); встроенная — panel (true или props Date range panel):
  *  поповер с Date range panel, value / defaultValue / onChange({ from, to } ISO) — применённый период, open / defaultOpen / onOpenChange; формат дат — formatDate(iso) или локаль (дд.мм.гг).
- *  Esc и «Применить» закрывают панель и возвращают фокус на поле; клик вне — закрывает без применения. Не помещается в экран — поповер выравнивается по концу поля. */
+ *  Esc и «Применить» закрывают панель и возвращают фокус на поле; клик вне — закрывает без применения. Панель сдвигается у бокового края и открывается вверх при нехватке места под полем. */
 function DateRangeField({ label = 'Период', from, to, placeholder = 'ДД.ММ.ГГ → ДД.ММ.ГГ', hint, error, state = 'default', labelPosition = 'on-border', onOpen,
   panel = false, value, defaultValue, onChange, open, defaultOpen = false, onOpenChange, formatDate, locale = 'ru', className, ...rest }) {
   const id = useId();
@@ -1775,12 +2281,14 @@ function DateRangeField({ label = 'Период', from, to, placeholder = 'ДД.
     document.addEventListener('mousedown', out);
     return () => document.removeEventListener('mousedown', out);
   });
-  // открыли — фокус в панель (пресеты или день); выходит за край экрана — по концу поля (в RTL — тоже)
+  // Открыли — фокус в панель (пресеты или день).
   useIsoLayoutEffect(() => {
-    const p = pop.current; if (!shown || !p) return;
-    p.classList.remove('emcd-date-range__popover--end');
-    const pr = p.getBoundingClientRect(); if (pr.right > document.documentElement.clientWidth - 8 || pr.left < 8) p.classList.add('emcd-date-range__popover--end');
-    const el = p.querySelector('[role="listbox"], [role="grid"] [tabindex="0"]'); if (el) el.focus();
+    const p = pop.current;
+    if (!shown || !root.current || !p) return undefined;
+    const stop = trackDatePopover(root.current, p);
+    const el = p.querySelector('[role="listbox"], [role="grid"] [tabindex="0"]');
+    el?.focus({ preventScroll: true });
+    return stop;
   }, [shown]);
   const panelProps = panel === true ? {} : panel || {};
   return h('div', { ref: root, role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, className: cx('emcd-date-range', shown && 'emcd-date-range--open', className) },
@@ -1800,48 +2308,69 @@ function DateRangeField({ label = 'Период', from, to, placeholder = 'ДД.
 }
 
 /** Page indicator — точки карусели (2–5), текущая вытянутая. selected — номер с 1. onSelect(n) — точки кликабельны (есть свайп или стрелки), иначе декоративны. Озвучивается «Слайд 3 из 5». */
+const PAGE_DOT_TARGET = {
+  width: 'var(--touch-min, 24px)', height: 'var(--touch-min, 24px)',
+  padding: 'calc((var(--touch-min, 24px) - var(--size-dot-sm, 6px)) / 2)', backgroundClip: 'content-box',
+};
 function PageIndicator({ count = 2, selected = 1, onSelect, label = 'Слайд', className, ...rest }) {
   const n = Math.max(1, Number(count) || 1);
   const cur = Math.min(n, Math.max(1, Number(selected) || 1));
   return h('div', { className: cx('emcd-page-indicator', className), role: onSelect ? 'group' : 'img', 'aria-label': `${label} ${cur} из ${n}`, ...rest },
     Array.from({ length: n }, (_, i) => (onSelect
-      ? h('button', { key: i, type: 'button', className: 'emcd-page-dot', 'aria-current': i + 1 === cur ? 'true' : undefined, 'aria-label': `${label} ${i + 1} из ${n}`, onClick: (e) => onSelect(i + 1, e) })
+      ? h('button', { key: i, type: 'button', className: 'emcd-page-dot', style: PAGE_DOT_TARGET, 'aria-current': i + 1 === cur ? 'true' : undefined, 'aria-label': `${label} ${i + 1} из ${n}`, onClick: (e) => onSelect(i + 1, e) })
       : h('span', { key: i, className: 'emcd-page-dot', 'aria-current': i + 1 === cur ? 'true' : undefined }))));
 }
 
 const SERIES_DASH = { 5: '4 2', 6: '2 2', 7: '6 2 2 2', 8: '1 2' };
 const seriesN = (s) => Math.min(8, Math.max(1, Number(s) || 1));
+function chartFillPattern(id, series, className, patternTransform) {
+  return h('pattern', { key: series, id, className, patternUnits: 'userSpaceOnUse', width: 8, height: 8, patternTransform },
+    h('rect', { width: 8, height: 8, fill: 'var(--c)' }),
+    h('path', { d: CHART_FILL_TEXTURES[series], fill: 'none', stroke: 'var(--surface-current, var(--surface-level-1))',
+      strokeWidth: 1, vectorEffect: 'non-scaling-stroke' }));
+}
 /** Legend swatch (Figma Marker) — маркер серии или статуса. Умолчание = Figma Marker (03.12): Dot · Success · M — `<LegendSwatch />` = точка 8 цвета `status/success/solid`.
- *  marker: dot — точка (статусы, столбцы, области) · bar — вертикальная полоска (легенда и тултип, как legacy) · line (линии; серии 5–8 пунктиром).
+ *  marker: dot — точка (статусы, столбцы, области) · bar — вертикальная полоска (легенда и тултип, как legacy) · line (линии; серии 4–8 пунктиром).
  *  series 1 — `border/accent` (основная, бренд), 2–8 — `data/2…8`; tone (success | warning | danger | info | neutral) — `status/<tone>/solid`; без series и tone — success.
  *  size = Figma Size: s 6 · m 8 (по умолчанию) · l 12 (легенда и тултип графика: точка 8 в поле 12). Декоративен. */
 function LegendSwatch({ marker = 'bar', series = 1, tone, size, className, ...rest }) {
+  const patternId = useId();
   const p = arguments[0];
   pendingDefault('LegendSwatch', p, 'marker', 'bar', 'dot');
   if (p && p.series === undefined && p.tone === undefined) nextMajor('LegendSwatch.series', 'без series и tone сейчас серия 1 (border/accent), в следующем major будет tone «success» — задайте series явно.');
   if (p && p.size === undefined && !tone) nextMajor('LegendSwatch.size', 'без size сейчас поле 12 (как l), в следующем major будет «m» (8) — задайте size явно.');
   const s = seriesN(series);
+  const textured = marker === 'bar' && !tone && CHART_FILL_TEXTURES[s];
   return h('span', { className: cx('emcd-legend-swatch', size && 'emcd-legend-swatch--size-' + size, marker === 'line' && 'emcd-legend-swatch--line', marker === 'bar' && 'emcd-legend-swatch--bar', tone ? 'emcd-legend-swatch--' + tone : 'emcd-legend-swatch--s' + s, className), 'aria-hidden': true, ...rest },
-    marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: SERIES_DASH[s] })) : h('span', { className: 'emcd-legend-swatch__dot' }));
+    marker === 'line' ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' }, h('line', { x1: 0, y1: 6, x2: 12, y2: 6, strokeDasharray: s === 4 ? CHART_SERIES_4_DASH : SERIES_DASH[s] }))
+      : textured ? h('svg', { viewBox: '0 0 12 12', focusable: 'false' },
+        h('defs', null, chartFillPattern(patternId, s)),
+        h('rect', { x: 2, width: 8, height: 12, rx: 1, fill: `url(#${patternId}) var(--c)` }))
+        : h('span', { className: 'emcd-legend-swatch__dot', style: dangerMarkerStyle(tone, marker) }));
 }
 
 /** Legend item — маркер серии + подпись (+ значение при showValue). selected — серия выбрана / закреплена; onClick — кнопка «скрыть / показать серию» (aria-pressed). skeleton — полоса. */
-function LegendItem({ label, children, value, showValue = false, selected = false, marker = 'bar', series = 1, tone, skeleton = false, onClick, className, ...rest }) {
+function LegendItem({ label, children, value, showValue = false, selected = false, marker = 'bar', series = 1, tone, skeleton = false, onClick, textDetails, wrapLabel = false, className, ...rest }) {
   if (skeleton) return h('span', { className: cx('emcd-legend-item', 'emcd-legend-item--skeleton', className), 'aria-hidden': true, ...rest }, h('span', { className: 'emcd-legend-item__bone' }));
   const text = label ?? children;
+  const revealLabel = textDetails && !onClick && !wrapLabel && typeof label === 'string';
   return h(onClick ? 'button' : 'span', { type: onClick ? 'button' : undefined, 'aria-pressed': onClick ? !!selected : undefined, onClick,
-    className: cx('emcd-legend-item', selected && 'emcd-legend-item--selected', onClick && 'emcd-legend-item--interactive', className), title: typeof text === 'string' ? text : undefined, ...rest },
-  h(LegendSwatch, { marker, series, tone, size: tone ? 'm' : 'l' }), h('span', { className: 'emcd-legend-item__label' }, text),
+    className: cx('emcd-legend-item', selected && 'emcd-legend-item--selected', onClick && 'emcd-legend-item--interactive', className),
+    title: !revealLabel && !wrapLabel && typeof text === 'string' ? text : undefined, ...rest },
+  h(LegendSwatch, { marker, series, tone, size: tone ? 'm' : 'l' }),
+  revealLabel ? h(TextDetails, { text: label, mode: textDetails, className: 'emcd-legend-item__label' })
+    : h('span', { className: cx('emcd-legend-item__label', wrapLabel && 'emcd-legend-item__label--wrap') }, text),
   showValue && value != null && h('span', { className: 'emcd-legend-item__value' }, value));
 }
 
 /** Chart metric — показатель над графиком: подпись (text-tertiary) + крупное значение (heading-lg, display) + единица. tone: default | danger | warning | success — смысл значения.
  *  icon — true (lightning), имя иконки DS или узел: иконка слева от значения цвета тона. role=group с aria-label «Подпись: значение единица».
  *  skeleton — загрузка: подпись остаётся, строка значения — плашка той же высоты; тон не применяется. */
-function ChartMetric({ tone = 'default', label, value, unit, showUnit = true, icon: ic = false, skeleton = false, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+function ChartMetric({ tone = 'default', label, value, unit, showUnit = true, icon: ic = false, skeleton = false, state = 'default', updated, noDataText = 'Нет данных', textDetails, className, ...rest }) {
+  const plainLabel = h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label);
   if (skeleton || state === 'skeleton') {
     return h('div', { role: 'group', 'aria-label': typeof label === 'string' ? label : undefined, 'aria-busy': true, className: cx('emcd-chart-metric', 'emcd-chart-metric--skeleton', className), ...rest },
-      h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label),
+      plainLabel,
       h('span', { className: 'emcd-chart-metric__value-row', 'aria-hidden': true }, h('span', { className: 'emcd-chart-metric__bone' })));
   }
   // 08.12 (GOAL-7 Q2): no-data — «—» text/tertiary (единица остаётся), тон и иконка не применяются; stale — значение text/secondary, рядом часы и давность (updated), тон не применяется
@@ -1853,7 +2382,8 @@ function ChartMetric({ tone = 'default', label, value, unit, showUnit = true, ic
   const aria = typeof label !== 'string' ? undefined : noData ? `${label}: ${String(noDataText).toLowerCase()}`
     : value != null && typeof value !== 'object' ? `${label}: ${value}${unitText}${stale ? ', данные устарели' + (updated ? ', обновлено ' + updated : '') : ''}` : undefined;
   return h('div', { role: 'group', 'aria-label': aria, className: cx('emcd-chart-metric', !noData && !stale && tone !== 'default' && 'emcd-chart-metric--' + tone, noData && 'emcd-chart-metric--no-data', stale && 'emcd-chart-metric--stale', className), ...rest },
-    h('span', { className: 'emcd-chart-metric__label', title: typeof label === 'string' ? label : undefined }, label),
+    textDetails && typeof label === 'string'
+      ? h(TextDetails, { text: label, mode: textDetails, className: 'emcd-chart-metric__label' }) : plainLabel,
     h('span', { className: 'emcd-chart-metric__value-row', 'aria-hidden': aria ? true : undefined },
       iconNode && h('span', { className: 'emcd-chart-metric__icon' }, iconNode),
       h('span', { className: 'emcd-chart-metric__value' }, noData ? DATA_DASH : bidiValue(value)),
@@ -1889,16 +2419,18 @@ function TableHeaderCell({ align = 'start', sort, defaultSort = 'none', onSort, 
 
 /** Table cell — ячейка (`td`). align: start | end (числа, суммы, действия). Содержимое — children (атом DS: Coin, Amount, Status, Icon button…) или primary + secondary (две строки текста).
  *  skeleton — одна полоса; disabled — текст text-disabled (атомы гасить их disabled). */
-function TableCell({ align = 'start', primary, secondary, children, content, skeleton: skeletonProp = false, disabled: disabledProp = false, state = 'default', updated, noDataText = 'Нет данных', className, ...rest }) {
+function TableCell({ align = 'start', primary, secondary, children, content, skeleton: skeletonProp = false, disabled: disabledProp = false, state = 'default', updated, noDataText = 'Нет данных', textDetails, className, ...rest }) {
   // 08.12 (GOAL-7 Q2): state — default | skeleton | disabled | no-data («—»; пустая ячейка без «—» запрещена) | stale (значение text/secondary, вторая строка — часы и давность)
   const skeleton = skeletonProp || state === 'skeleton'; const disabled = disabledProp || state === 'disabled';
   const noData = !skeleton && state === 'no-data'; const stale = !skeleton && state === 'stale';
   const slot = children ?? content;
+  const line = (value, part, key) => align === 'start' && !disabled && textDetails && typeof value === 'string'
+    ? h(TextDetails, { key, className: 'emcd-td__' + part, text: value, mode: textDetails })
+    : h('span', { key, className: 'emcd-td__' + part, title: typeof value === 'string' ? value : undefined }, bidiValue(value));
   const body = skeleton ? h('span', { className: 'emcd-td__bone', 'aria-hidden': true })
     : noData ? [h('span', { key: 'p', className: 'emcd-td__primary', 'aria-hidden': true }, DATA_DASH), h('span', { key: 's', className: 'emcd-sr-only' }, noDataText)]
       : slot != null ? (stale ? h(React.Fragment, null, bidiValue(slot), dataAge(updated)) : bidiValue(slot))
-        : [h('span', { key: 'p', className: 'emcd-td__primary', title: typeof primary === 'string' ? primary : undefined }, bidiValue(primary)),
-          stale ? dataAge(updated, 'age') : secondary != null && h('span', { key: 's', className: 'emcd-td__secondary', title: typeof secondary === 'string' ? secondary : undefined }, bidiValue(secondary))];
+        : [line(primary, 'primary', 'p'), stale ? dataAge(updated, 'age') : secondary != null && line(secondary, 'secondary', 's')];
   return h('td', { className: cx('emcd-td', align === 'end' && 'emcd-td--end', skeleton && 'emcd-td--skeleton', disabled && 'emcd-td--disabled', noData && 'emcd-td--no-data', stale && 'emcd-td--stale', className), 'aria-busy': skeleton || undefined, ...rest },
     h('div', { className: 'emcd-td__content' }, body));
 }
@@ -1930,7 +2462,11 @@ function Table({ columns = [], rows = [], density = 'compact', sort, defaultSort
         sort: c.sortable ? (cur && cur.key === c.key ? cur.dir : 'none') : undefined, onSort: (dir) => set({ key: c.key, dir }), ...(c.th || {}) })))),
       h('tbody', null,
         columns.length ? visible.map((r, ri) => h(TableRow, { key: r.id ?? (start + ri), density, selected: !!r.selected, onClick: onRowClick ? (e) => onRowClick(r, e) : undefined },
-          columns.map((c, ci) => h(TableCell, { key: c.key ?? ci, align: c.align }, c.render ? c.render(r) : r[c.key])))) : children,
+          columns.map((c, ci) => {
+            const value = c.render ? c.render(r) : r[c.key];
+            const plain = c.textDetails && c.align !== 'end' && typeof value === 'string';
+            return h(TableCell, { key: c.key ?? ci, align: c.align, textDetails: c.textDetails, primary: plain ? value : undefined }, plain ? undefined : value);
+          }))) : children,
         Array.from({ length: skeletonRows }, (_, i) => h(TableRow, { key: 'sk' + i, density }, columns.map((c, ci) => h(TableCell, { key: ci, align: c.align, skeleton: true }))))))),
     limit > 0 && h('nav', { className: 'emcd-table__pagination', 'aria-label': paginationLabel },
       h(Button, { type: 'secondary', size: 's', label: previousLabel, disabled: current <= 1, onClick: () => setPage(current - 1) }),
@@ -2043,31 +2579,42 @@ function SidebarPanel({ collapsed = false, onCollapsedChange, collapseLabel = '�
 // шкала со знаком (линия нуля, столбцы и области — от нуля), пропуск (null / '' / NaN / ±Infinity) — не ноль: линия рвётся с точками на концах, под пропуском полоса,
 // ноль — столбец 2 px, минус — «−» U+2212; Empty — только когда нет ни одной конечной точки. См. docs/LESSONS.md#l-116
 const CHART_KIND = { bars: ['bar'], line: ['line'], area: ['area'], 'line-bars': ['line', 'bar'], 'multi-line': ['line'], 'dual-area': ['area', 'area'], 'stacked-bars': ['stack'] };
+const CHART_SERIES_4_DASH = '6 3';
+const CHART_FILL_TEXTURES = {
+  4: 'M-2 2L2-2 M0 8L8 0 M6 10L10 6',
+  6: 'M0 2H8 M0 6H8'
+};
 const chartNum = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
 const chartMinus = (t) => String(t).replace(/^-/, '−');
+// Number uses exponential notation for small ticks, including satoshi-sized BTC values (E-670).
+const chartDecimalPlaces = (value) => {
+  const [mantissa, exponent = '0'] = String(value).split('e');
+  return Math.max(0, (mantissa.split('.')[1] || '').length - Number(exponent));
+};
+const chartTickValue = (step, index) => Number((step * index).toPrecision(14));
 function chartScale(max, ticks = 4, fixed, min = 0) {
   // Своя шкала (ticks): деления — как заданы, но поле охватывает и данные вне шкалы — значение не прижимается к краю, тултип = геометрия (E-550)
-  if (fixed && fixed.length) { const m = Math.max(Number(max) || 0, ...fixed); const lo = Math.min(0, Number(min) || 0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, fixed: true, outside: Number(max) > Math.max(...fixed) || Number(min) < Math.min(0, ...fixed), digits: Math.max(0, ...fixed.map((t) => (String(t).split('.')[1] || '').length)) }; }
+  if (fixed && fixed.length) { const m = Math.max(Number(max) || 0, ...fixed); const lo = Math.min(0, Number(min) || 0, ...fixed); return { min: lo, max: m > lo ? m : lo + 1, ticks: fixed, fixed: true, outside: Number(max) > Math.max(...fixed) || Number(min) < Math.min(0, ...fixed), digits: Math.max(0, ...fixed.map(chartDecimalPlaces)) }; }
   const hi = Number(max) > 0 ? Number(max) : 0; const lo = Number(min) < 0 ? Number(min) : 0;
-  const raw = (hi - lo > 0 ? hi - lo : 1) / ticks; // нет данных — шкала 0…1
-  const p = Math.pow(10, Math.floor(Math.log10(raw)));
-  const digitsOf = (step) => (step >= 1 && Number.isInteger(+step.toFixed(6)) ? 0 : (String(+step.toFixed(6)).split('.')[1] || '').length);
+  const raw = Math.max(Number.MIN_VALUE, (hi - lo > 0 ? hi - lo : 1) / ticks); // нет данных — шкала 0…1
+  const p = Math.max(Number.MIN_VALUE, Math.pow(10, Math.floor(Math.log10(raw))));
+  const digitsOf = (step) => chartDecimalPlaces(chartTickValue(step, 1));
   if (!lo) {
-    const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= raw - 1e-12) || 10 * p;
-    return { min: 0, max: step * ticks, ticks: Array.from({ length: ticks + 1 }, (_, i) => +(i * step).toFixed(6)), digits: digitsOf(step) }; // шаг 2.5 — один знак («2.5», не «3»)
+    const step = [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s / raw >= 1 - 1e-12) || 10 * p;
+    return { min: 0, max: chartTickValue(step, ticks), ticks: Array.from({ length: ticks + 1 }, (_, i) => chartTickValue(step, i)), digits: digitsOf(step) };
   }
   // со знаком: шаг — «круглый», делений вверх и вниз вместе не больше ticks; ноль — всегда деление
   let step = 100 * p; let up = 0; let down = 0;
   for (const s of [1, 2, 2.5, 5, 10, 20, 25, 50, 100].map((k) => k * p)) { up = Math.ceil(hi / s - 1e-9); down = Math.ceil(-lo / s - 1e-9); if (up + down <= ticks) { step = s; break; } }
   up = Math.ceil(hi / step - 1e-9); down = Math.ceil(-lo / step - 1e-9);
-  return { min: +(-down * step).toFixed(6), max: +(up * step).toFixed(6), ticks: Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * step).toFixed(6)), digits: digitsOf(step) };
+  return { min: chartTickValue(step, -down), max: chartTickValue(step, up), ticks: Array.from({ length: up + down + 1 }, (_, i) => chartTickValue(step, i - down)), digits: digitsOf(step) };
 }
 // Две оси со знаком: ноль левой и правой — на одной высоте (делений вверх и вниз поровну у обеих шкал), иначе столбцы «растут из середины» без линии нуля (E-551).
 function chartAlignZero(a, b) {
   if (!b || a.fixed || b.fixed || (a.min >= 0 && b.min >= 0)) return;
   const parts = (sc) => { const step = sc.ticks.length > 1 ? sc.ticks[1] - sc.ticks[0] : sc.max - sc.min || 1; return { step, up: Math.round(sc.max / step), down: Math.round(-sc.min / step) }; };
   const pa = parts(a); const pb = parts(b); const up = Math.max(pa.up, pb.up, 1); const down = Math.max(pa.down, pb.down);
-  for (const [sc, p] of [[a, pa], [b, pb]]) { sc.min = +(-down * p.step).toFixed(6); sc.max = +(up * p.step).toFixed(6); sc.ticks = Array.from({ length: up + down + 1 }, (_, i) => +((i - down) * p.step).toFixed(6)); }
+  for (const [sc, p] of [[a, pa], [b, pb]]) { sc.min = chartTickValue(p.step, -down); sc.max = chartTickValue(p.step, up); sc.ticks = Array.from({ length: up + down + 1 }, (_, i) => chartTickValue(p.step, i - down)); }
 }
 // → { W, H, n, L, R, grid: [y], zero: y | null, gaps: [{ key, x, width }], marks: [{ tag, key, cls, attrs }], xl: [{ key, left, text }], left: [{ t, top, text }], right: [...], skeleton, empty, error, hoverAt(k) }
 function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft, yRight, format, height = 200, state = 'default', dates, times, valueFormat, noDataText = 'Нет данных' }) {
@@ -2090,7 +2637,7 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
   chartAlignZero(L, R);
   if (L.outside || (R && R.outside)) devWarn('ChartPlot.ticks', 'данные выходят за свою шкалу (yLeft.ticks / yRight.ticks): поле расширено до данных, деления остались прежними — задайте шкалу, которая охватывает значения.');
   if (R && (L.fixed || R.fixed) && (L.min < 0 || R.min < 0) && Math.abs(L.max / (L.max - L.min) - R.max / (R.max - R.min)) > 1e-6) devWarn('ChartPlot.zero', 'ноль левой и правой оси на разной высоте: при своей шкале (ticks) и отрицательных значениях задайте обе шкалы с нулём на одной доле высоты.');
-  const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(v.toFixed(sc.digits)));
+  const fmt = (v, axis, sc) => (format ? format(v, axis) : v === 0 ? '0' : chartMinus(sc.digits <= 100 ? v.toFixed(sc.digits) : v.toExponential()));
   const y = (v, sc) => Math.min(H, Math.max(0, ((sc.max - v) / (sc.max - sc.min)) * H));
   const x = (k) => (k + 0.5) * slot;
   const skeleton = state === 'skeleton';
@@ -2109,7 +2656,9 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
     const up = new Array(n).fill(0); const down = new Array(n).fill(0);
     nums.forEach((d, i) => {
       const kind = kindOf(i); const sc = axisOf(i) === 'right' ? R : L; const y0 = y(0, sc);
-      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${colorOf(i)}`;
+      const seriesNumber = colorOf(i);
+      const cls = `emcd-chart-plot__series emcd-chart-plot__series--${seriesNumber}`;
+      const texture = CHART_FILL_TEXTURES[seriesNumber] ? seriesNumber : undefined;
       d.forEach((v, k) => { if (v == null) gapAt.add(k); });
       if (kind === 'bar') {
         const j = bars.indexOf(i);
@@ -2117,13 +2666,13 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
           if (v == null) return;
           const yv = y(v, sc); const bx = x(k) - (bw * bars.length) / 2 + j * bw;
           if (v === 0) marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar emcd-chart-plot__bar--zero', attrs: { x: bx, y: Math.min(H - 2, Math.max(0, y0 - (sc.min < 0 ? 1 : 2))), width: bw, height: 2 } });
-          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
+          else marks.push({ tag: 'rect', key: `b${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', texture, attrs: { x: bx, y: Math.min(yv, y0), width: bw, height: Math.abs(yv - y0) } });
         });
       } else if (kind === 'stack') {
         d.forEach((v, k) => {
           if (v == null || v === 0) return;
           const acc = v > 0 ? up : down; const a = y(acc[k], sc); acc[k] += v; const b = y(acc[k], sc);
-          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
+          marks.push({ tag: 'rect', key: `s${i}-${k}`, z: 0, cls: cls + ' emcd-chart-plot__bar', texture, attrs: { x: x(k) - bw / 2, y: Math.min(a, b), width: bw, height: Math.abs(a - b) } });
         });
       } else {
         // непрерывные участки между пропусками: линия не соединяет точки через пропуск и не интерполирует
@@ -2132,8 +2681,12 @@ function chartModel({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft
         runs.forEach((ks, ri) => {
           const pts = ks.map((k) => `${x(k).toFixed(1)} ${y(d[k], sc).toFixed(1)}`);
           const a = ks[0]; const b = ks[ks.length - 1];
-          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
-          if (ks.length > 1) marks.push({ tag: 'path', key: `l${i}-${ri}`, z: 1, cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''), attrs: { d: 'M' + pts.join(' L') } });
+          if (kind === 'area' && ks.length > 1) marks.push({ tag: 'path', key: `a${i}-${ri}`, z: 0, cls: cls + ' emcd-chart-plot__area', texture, attrs: { d: `M${x(a).toFixed(1)} ${y0.toFixed(1)} L${pts.join(' L')} L${x(b).toFixed(1)} ${y0.toFixed(1)} Z` } });
+          if (ks.length > 1) marks.push({
+            tag: 'path', key: `l${i}-${ri}`, z: 1,
+            cls: cls + ' emcd-chart-plot__line' + (i >= 4 ? ` emcd-chart-plot__line--dash-${i + 1}` : ''),
+            attrs: { d: 'M' + pts.join(' L'), ...(seriesNumber === 4 ? { style: { strokeDasharray: CHART_SERIES_4_DASH } } : {}) }
+          });
           // точки на концах участка у пропуска; одиночная точка между пропусками — только точка
           // ряд из одной точки — тоже точка: данные есть, поле не пустое (E-549)
           const ends = ks.length === 1 ? [a] : [a > 0 ? a : null, b < d.length - 1 ? b : null].filter((k) => k != null);
@@ -2191,6 +2744,64 @@ function observeChartLabels(root) {
   fonts?.addEventListener?.('loadingdone', layout);
   return () => { observer?.disconnect(); fonts?.removeEventListener?.('loadingdone', layout); };
 }
+
+// Keep the selected point and its tooltip together when the plot meets a viewport edge.
+function trackChartTooltip(box, tip, xPct, yPct) {
+  const doc = box?.ownerDocument;
+  const view = doc?.defaultView;
+  if (!tip || !view || !doc.documentElement.clientWidth) return () => {};
+  const inset = 8;
+  const gap = 12;
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const place = () => {
+    const rect = box.getBoundingClientRect();
+    const bw = box.clientWidth;
+    const bh = box.clientHeight;
+    const vw = doc.documentElement.clientWidth;
+    const vh = doc.documentElement.clientHeight;
+    if (!bw || !bh || rect.right <= 0 || rect.left >= vw || rect.bottom <= 0 || rect.top >= vh) {
+      tip.style.visibility = 'hidden';
+      return;
+    }
+    const scaleX = rect.width / bw;
+    const scaleY = rect.height / bh;
+    const leftEdge = (inset - rect.left) / scaleX;
+    const rightEdge = (vw - inset - rect.left) / scaleX;
+    const topEdge = (inset - rect.top) / scaleY;
+    const bottomEdge = (vh - inset - rect.top) / scaleY;
+    tip.style.maxWidth = `min(var(--size-tooltip-max, 320px), ${rightEdge - leftEdge}px)`;
+
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    const plotLeft = Math.max(0, leftEdge);
+    const plotRight = Math.min(bw, rightEdge);
+    const minLeft = plotRight - plotLeft >= tw ? plotLeft : leftEdge;
+    const maxLeft = (plotRight - plotLeft >= tw ? plotRight : rightEdge) - tw;
+    const point = xPct * bw / 100;
+    const right = point + gap;
+    const left = point - gap - tw;
+    const x = right >= minLeft && right <= maxLeft ? right
+      : left >= minLeft && left <= maxLeft ? left
+      : clamp(point - tw / 2, minLeft, maxLeft);
+
+    const covers = x < point + gap && x + tw > point - gap;
+    const preferredTop = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${clamp(preferredTop, topEdge, bottomEdge - th)}px`;
+    tip.style.visibility = 'visible';
+  };
+  const observer = typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(place) : null;
+  place();
+  observer?.observe(box);
+  observer?.observe(tip);
+  view.addEventListener('resize', place);
+  view.addEventListener('scroll', place, true);
+  return () => {
+    observer?.disconnect();
+    view.removeEventListener('resize', place);
+    view.removeEventListener('scroll', place, true);
+  };
+}
 // @chart-core:end
 /** Chart crosshair — перекрестие выбранной точки графика: target line — вертикальная линия `border/default` + точки серий (`point` цвета серии, обводка `surface/current`, ореол 0.24);
  *  bar — полоса на ширину столбца (`status/neutral/subtle`). x — положение по X в % ширины области; points: [{ y (%), series (цвет 1–8) }]; band — ширина полосы, %.
@@ -2228,17 +2839,6 @@ const ChartTooltip = React.forwardRef(function ChartTooltip({ rows = [], date, t
 
 // Layout-эффект в браузере, обычный — при SSR (без предупреждения React)
 const useIsoLayoutEffect = typeof document !== 'undefined' ? React.useLayoutEffect : React.useEffect;
-// Тултип у выбранной точки: справа от перекрестия, не помещается — слева, иначе прижат к краю области; если накрывает точку — в другую половину по высоте
-function placeTooltip(box, tip, xPct, yPct) {
-  if (!box || !tip) return;
-  const bw = box.clientWidth; const bh = box.clientHeight; const tw = tip.offsetWidth; const th = tip.offsetHeight; const gap = 12;
-  const px = (xPct / 100) * bw;
-  let left = px + gap;
-  if (left + tw > bw) left = px - gap - tw >= 0 ? px - gap - tw : Math.max(0, Math.min(bw - tw, px - tw / 2));
-  const covers = left < px + gap && left + tw > px - gap;
-  const top = covers && yPct != null && yPct < 50 ? Math.max(0, bh - th) : 0;
-  tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.visibility = 'visible';
-}
 
 /** Chart plot — область графика (SVG): серии, сетка пунктиром, подписи осей (моно, text-tertiary). type: bars | line | area | line-bars | multi-line | dual-area | stacked-bars.
  *  series: [{ name, data: number[], unit, format, marker }] — серия 1 — `border/accent` (бренд), остальные — `data/2…8` (вторая ось Line + Bars и Dual area — `data/4`); line-bars и dual-area: серия 2 — по правой оси.
@@ -2268,7 +2868,10 @@ function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft,
   const m = chartModel({ type, series, labels, xTicks, yLeft, yRight, format, height, state, dates, times, valueFormat, noDataText });
   const { W, H, n, R, skeleton, empty, error } = m;
   const live = interactive && !skeleton && !empty && !error && state !== 'disabled';
-  const marks = m.marks.map((mk) => h(mk.tag, { key: mk.key, className: mk.cls, ...mk.attrs }));
+  const patternId = useId();
+  const textures = [...new Set(m.marks.map((mk) => mk.texture).filter(Boolean))];
+  const marks = m.marks.map((mk) => h(mk.tag, { key: mk.key, className: mk.cls, ...mk.attrs,
+    ...(mk.texture ? { style: { fill: `url(#${patternId}-${mk.texture}) var(--c)` } } : {}) }));
   const axis = (ticks, side) => h('div', { className: 'emcd-chart-plot__axis emcd-chart-plot__axis--' + side, 'aria-hidden': true },
     ticks.map((t) => h('span', { key: t.t, className: 'emcd-chart-plot__tick', style: { top: t.top } }, t.text)));
 
@@ -2282,7 +2885,9 @@ function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft,
   const hv = k == null ? null : m.hoverAt(k);
   const pick = (e) => { const r = box.current && box.current.getBoundingClientRect(); return r && r.width ? Math.min(n - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * n))) : null; };
   const show = (j, speak) => { if (j !== cur) setCur(j); if (speak) setSay(j == null ? '' : m.hoverAt(j).summary); };
-  useIsoLayoutEffect(() => { if (hv) placeTooltip(box.current, tip.current, hv.x, hv.points.length ? Math.min(...hv.points.map((p) => p.y)) : null); });
+  useIsoLayoutEffect(() => (
+    hv ? trackChartTooltip(box.current, tip.current, hv.x, hv.points.length ? Math.min(...hv.points.map((p) => p.y)) : null) : undefined
+  ));
   // касание: перекрестие остаётся до тапа вне графика; закреплённое (Enter) — до клика вне
   React.useEffect(() => {
     if (k == null) return undefined;
@@ -2316,6 +2921,8 @@ function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft,
   h('div', { ref: box, className: 'emcd-chart-plot__area-box', ...hover },
     bandKind && crosshair,
     h('svg', { className: 'emcd-chart-plot__svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': true, focusable: 'false' },
+      textures.length > 0 && h('defs', null, textures.map((s) =>
+        chartFillPattern(`${patternId}-${s}`, s, `emcd-chart-plot__series--${s}`, 'scale(2 1)'))),
       m.gaps.map((g) => h('rect', { key: 'gap' + g.key, className: 'emcd-chart-plot__gap', x: g.x, y: 0, width: g.width, height: H })),
       m.grid.map((gy, i) => h('line', { key: 'g' + i, className: 'emcd-chart-plot__grid', x1: 0, x2: W, y1: gy, y2: gy })),
       m.zero != null && h('line', { key: 'zero', className: 'emcd-chart-plot__zero', x1: 0, x2: W, y1: m.zero, y2: m.zero }),
@@ -2333,7 +2940,7 @@ function ChartPlot({ type = 'bars', series = [], labels = [], xTicks = 6, yLeft,
 /** Chart card — виджет графика: Top — шапка 01.12 (title Label/LG + value Display/MD + caption; tabs [{ value, label, counter }] — Tabs S, tab / defaultTab / onTabChange) или Chart metric × 1–3 + период — ряд Chip, выбранный белый; в конце Top — легенда над графиком), Content (Chart plot — children; hover — у Chart plot, карточка его не обрезает), Bottom — итог за период (sum).
  *  metrics: [{ label, value, unit, icon, tone }]; periods: [{ value, label }] — период (без period — неуправляемый, onPeriodChange(value)); periodSize: s (Web) | m (Compact).
  *  legend: [{ label, series, marker, value, showValue }] — над графиком (19.11, по продукту); showBottom=false — без итога. top / bottom — свои узлы вместо собранных. label — имя группы. */
-function ChartCard({ label, title, value, caption, tabs, tab, defaultTab, onTabChange, tabsLabel, metrics = [], periods, period, defaultPeriod, onPeriodChange, periodSize = 's', periodLabel = 'Период', trailing, legend = [], sum, showBottom = true, top, bottom, children, content, className, ...rest }) {
+function ChartCard({ label, title, value, caption, tabs, tab, defaultTab, onTabChange, tabsLabel, metrics = [], periods, period, defaultPeriod, onPeriodChange, periodSize = 's', periodLabel = 'Период', trailing, legend = [], sum, showBottom = true, top, bottom, children, content, wrapText = false, className, ...rest }) {
   const [cur, set] = useControllable(period, defaultPeriod ?? (periods && periods[0] ? periods[0].value : undefined), onPeriodChange);
   // Шапка 01.12 (как legacy .stat card / bar widget): заголовок Label/LG, значение Display/MD, подпись Body/MD; под ними — Tabs S
   const statNode = title != null || value != null ? h('div', { className: 'emcd-chart-card__stat' },
@@ -2348,7 +2955,7 @@ function ChartCard({ label, title, value, caption, tabs, tab, defaultTab, onTabC
   const legendNode = legend.length > 0 ? h('ul', { className: 'emcd-legend emcd-chart-card__legend' }, legend.map((l, i) => h('li', { key: i }, h(LegendItem, { ...l })))) : null;
   const topNode = top ?? ((statNode || tabsNode || headNode || legendNode) ? h('div', { className: 'emcd-chart-card__head' }, statNode, tabsNode, headNode, legendNode) : null);
   const bottomNode = bottom ?? (sum != null ? h('div', { className: 'emcd-chart-card__bottom' }, h('span', { className: 'emcd-chart-card__sum' }, sum)) : null);
-  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-chart-card', className), ...rest },
+  return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-chart-card', wrapText && 'emcd-chart-card--wrap-text', className), ...rest },
     topNode, h('div', { className: 'emcd-chart-card__content' }, children ?? content), showBottom && bottomNode);
 }
 
@@ -2362,12 +2969,13 @@ function ChartCard({ label, title, value, caption, tabs, tab, defaultTab, onTabC
  *  Контроллер слоёв как у Modal (фокус, возврат на триггер, блокировка прокрутки, Escape / фон только у верхнего слоя); свайп вниз за грабер или шапку закрывает.
  *  dismissible (по умолчанию true) — false: Escape, фон и свайп не закрывают (шторка возвращается). open=false — уход за motion/duration/exit (05.12), затем снятие;
  *  свайп, после которого onClose шторку не закрыл, — шторка возвращается на место. */
-function Sheet({ open = true, title, showGrabber = true, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', headerActions, footer, fullHeight = false, scrim = true, children, className, ...rest }) {
+function Sheet({ open = true, title, showGrabber = true, showClose = true, dismissible = true, onClose, closeLabel = 'Закрыть', headerActions, footer, fullHeight = false, scrim = true, wrapText = false, children, className, ...rest }) {
   const id = useId();
   const ref = React.useRef(null);
   const opts = { dismissible, onDismiss: (e) => { if (onClose) onClose(e); } };
   useOverlay(ref, open, opts, scrim); // стек слоёв, фокус, прокрутка (E-110, E-112); dismissible=false — без Escape, фона и свайпа (E-111)
-  useSwipe(ref, open, opts); // свайп вниз за грабер / шапку (E-113)
+  const hasPointerDismiss = showClose || (scrim && !fullHeight);
+  useSwipe(ref, open && hasPointerDismiss, opts, scrim);
   // 05.12 (E-126): уход — open=false не снимает шторку сразу: слой снят (фокус, стек, прокрутка), шторка уезжает за motion/duration/exit и только потом пропадает
   const [shown, setShown] = React.useState(open);
   const exiting = !open && shown;
@@ -2377,8 +2985,8 @@ function Sheet({ open = true, title, showGrabber = true, showClose = true, dismi
     return overlayExit(ref.current, () => setShown(false));
   }, [open, shown]);
   if (!open && !shown) return null;
-  const panel = h('section', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, 'aria-hidden': exiting || undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit', className), ...rest },
-    showGrabber && h('span', { className: 'emcd-sheet__grabber', 'aria-hidden': true }),
+  const panel = h('section', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': title ? id : undefined, 'aria-hidden': exiting || undefined, className: cx('emcd-sheet', fullHeight && 'emcd-sheet--full', exiting && 'emcd-sheet--exit', wrapText && 'emcd-sheet--wrap-text', className), ...rest },
+    showGrabber && hasPointerDismiss && h('span', { className: 'emcd-sheet__grabber', 'aria-hidden': true }),
     (title != null || showClose || headerActions) && h('div', { className: 'emcd-sheet__header' },
       h('h2', { id, className: 'emcd-sheet__title' }, title),
       headerActions && h('div', { className: 'emcd-sheet__actions' }, headerActions),
@@ -2388,11 +2996,11 @@ function Sheet({ open = true, title, showGrabber = true, showClose = true, dismi
   return scrim ? h('div', { className: cx('emcd-sheet-scrim', exiting && 'emcd-sheet-scrim--exit'), onClick: (e) => { if (e.target === e.currentTarget) overlayScrimDismiss(ref.current, e); } }, panel) : panel;
 }
 
-function TopBar({ platform = 'mobile-web', level = 'root', title, onBack, backLabel = 'Назад', action, logo, account, onAccount, balance, cents, showBalance = true, onBalance, onMenu, menuLabel = 'Меню',
+function TopBar({ platform = 'mobile-web', level = 'root', title, wrapText = false, onBack, backLabel = 'Назад', action, logo, account, onAccount, balance, cents, showBalance = true, onBalance, onMenu, menuLabel = 'Меню',
   accountOptions, accountValue, onAccountChange, coin, coins, coinOptions, coinValue, onCoinChange, onCoin, onAdd, addLabel = 'Подключить', addIcon = 'plus', className, ...rest }) {
   if (level === 'inner') {
     // Level=Inner (20.11): вложенный экран — «Назад» · заголовок по центру · место под одно действие (держит заголовок по центру)
-    return h('header', { className: cx('emcd-top-bar', 'emcd-top-bar--inner', className), 'data-platform-variant': platform, ...rest },
+    return h('header', { className: cx('emcd-top-bar', 'emcd-top-bar--inner', wrapText && 'emcd-top-bar--wrap-text', className), 'data-platform-variant': platform, ...rest },
       h(IconButton, { type: 'link', size: 'm', label: backLabel, icon: h(Icon, { name: 'chevron-left' }), onClick: onBack, className: 'emcd-top-bar__back' }),
       h('h1', { className: 'emcd-top-bar__title' }, title),
       h('div', { className: 'emcd-top-bar__slot' }, action));
@@ -2439,9 +3047,9 @@ function PromoCarousel({ slides, children, label = 'Промо', index, defaultI
   const [cur, set] = useControllable(index, defaultIndex, onIndexChange);
   const track = React.useRef(null);
   const raf = React.useRef(0);
-  const go = (i, smooth = true) => {
+  const go = (i) => {
     const t = track.current; const el = t && t.children[i];
-    if (el) t.scrollTo({ left: el.offsetLeft - t.firstElementChild.offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+    if (el) t.scrollTo({ left: el.offsetLeft - t.firstElementChild.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   const onScroll = () => {
     cancelAnimationFrame(raf.current);
@@ -2654,14 +3262,14 @@ function TooltipTour({ placement = 'top', tone = 'neutral', title, description, 
  *  illustration — слот «media (заменить)» (30.11): растр, вектор или видео передаёт продукт; без него — заглушка surface/disabled того же размера (showIllustration=false — без слота).
  *  actions — узлы кнопок (слот Actions); showText / showActions; dashed — пунктирная рамка border/default. Заголовок — уровень раздела (titleLevel, по умолчанию 3). */
 function EmptyState({ size = 'l', layout = 'vertical', title, text, showText = true, illustration, showIllustration = true, actions, showActions = true, dashed = false,
-  titleLevel = 3, className, children, ...rest }) {
+  titleLevel = 3, wrapText = false, className, children, ...rest }) {
   pendingDefault('EmptyState', arguments[0], 'size', 'l', 'm');
   const horiz = layout === 'horizontal' && size !== 's';
   const media = size !== 's' && showIllustration && h('div', { className: 'emcd-empty__media', 'aria-hidden': true }, illustration ?? h('span', { className: 'emcd-empty__placeholder' }));
   const body = [h('div', { key: 't', className: 'emcd-empty__text' }, h('h' + Math.min(6, Math.max(1, titleLevel)), { className: 'emcd-empty__title' }, title),
     showText && text != null && h('p', { className: 'emcd-empty__desc' }, text)), children,
     showActions && actions != null && h('div', { key: 'a', className: 'emcd-empty__actions' }, actions)];
-  return h('div', { className: cx('emcd-empty', 'emcd-empty--' + size, horiz && 'emcd-empty--horizontal', dashed && 'emcd-empty--dashed', className), ...rest },
+  return h('div', { className: cx('emcd-empty', 'emcd-empty--' + size, horiz && 'emcd-empty--horizontal', dashed && 'emcd-empty--dashed', wrapText && 'emcd-empty--wrap-text', className), ...rest },
     media, horiz ? h('div', { className: 'emcd-empty__column' }, ...body) : body);
 }
 
@@ -3047,6 +3655,7 @@ function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], 
   const pctText = `${cap.pct}${DATA_NBSP}%`;
   const excess = c.excessValue ?? (over ? `+${amountFormat(String(+cap.excess.toFixed(6)))}${c.unit ? DATA_NBSP + c.unit : ''}` : null);
   const trackName = !known ? `${c.caption ?? c.usedLabel}: ${String(noDataText).toLowerCase()}` : over ? `${c.usedLabel} ${pctText}, ${String(c.overLabel).toLowerCase()}: ${String(c.excessLabel).toLowerCase()} ${excess}` : `${c.usedLabel} ${pctText}`;
+  const legendStyle = layout === 'stack' ? { columnGap: 'var(--space-4, 4px)' } : undefined;
   const info = (text, k) => h('span', { key: k, className: 'emcd-fleet__info', role: 'img', 'aria-label': text || 'Пояснение', title: text || undefined }, h(Icon, { name: 'info', size: 'sm' }));
   return h('section', { role: 'group', 'aria-label': label ?? (typeof title === 'string' ? title : undefined), className: cx('emcd-fleet', layout === 'stack' && 'emcd-fleet--stack', noData && 'emcd-fleet--no-data', stale && 'emcd-fleet--stale', over && 'emcd-fleet--overload', className), 'data-type': type, ...rest },
     title != null && h('p', { className: 'emcd-fleet__title' }, title),
@@ -3063,10 +3672,10 @@ function FleetSummary({ type = 'statuses', layout = 'row', title, metrics = [], 
           over && h('span', { className: 'emcd-fleet__over' })),
         // No data (ит. 2, E-543): «Нет данных» — на месте легенды, легенда — невидимая подложка: высота = Default и при переносе пунктов
         !known ? h('div', { className: 'emcd-fleet__foot' }, h('p', { className: 'emcd-fleet__no-data' }, noDataText),
-          h('ul', { className: 'emcd-fleet__legend emcd-fleet__legend--ghost', 'aria-hidden': true },
+          h('ul', { className: 'emcd-fleet__legend emcd-fleet__legend--ghost', 'aria-hidden': true, style: legendStyle },
             h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.usedLabel), h('span', { className: 'emcd-fleet__info' }, h(Icon, { name: 'info', size: 'sm' }))),
             h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label' }, c.restLabel), h('span', { className: 'emcd-fleet__info' }, h(Icon, { name: 'info', size: 'sm' })))))
-          : h('ul', { className: 'emcd-fleet__legend' },
+          : h('ul', { className: 'emcd-fleet__legend', style: legendStyle },
             h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', series: 5, size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.usedLabel === 'string' ? c.usedLabel : undefined }, c.usedLabel), info(c.usedInfo)),
             over ? h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'danger', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: [c.excessLabel, excess].filter((x) => typeof x === 'string').join(' ') || undefined }, c.excessLabel), info(c.excessInfo)) // ит. 2 (Figma 2774:1053 Overload): в легенде — только «Превышение»; число — метрика продукта, имя дорожки и title
               : h('li', { className: 'emcd-fleet__item' }, h(LegendSwatch, { marker: 'bar', tone: 'neutral', size: 'l' }), h('span', { className: 'emcd-fleet__item-label', title: typeof c.restLabel === 'string' ? c.restLabel : undefined }, c.restLabel), info(c.restInfo))))
@@ -3106,7 +3715,7 @@ function Address({ format = 'short', state, address, label, showQR = true, onCop
         : h('span', { className: 'emcd-address__value' }, h('span', { 'aria-hidden': true }, addressShort(full)), h('span', { className: 'emcd-sr-only' }, full)),
       h(IconButton, { type: 'tertiary', size: 's', label: copyLabel, className: 'emcd-address__copy', icon: h(Icon, { name: isCopied ? 'check' : 'copy' }), onClick: copy }),
       showQR && h(IconButton, { type: 'tertiary', size: 's', label: qrLabel, className: 'emcd-address__qr', icon: h(Icon, { name: 'qr-scan' }), onClick: onQR })),
-    alert && msg && h('p', { className: 'emcd-address__message', role: alert === 'error' ? 'alert' : 'status' },
+    alert && msg && h('p', { className: 'emcd-address__message', role: 'alert' },
       h('span', { className: 'emcd-address__message-icon', 'aria-hidden': true }, alert === 'error' ? I.alertCircle() : I.alertTriangle()), h('span', { className: 'emcd-address__message-text' }, msg)));
 }
 
@@ -3119,23 +3728,28 @@ const InputAmount = React.forwardRef(function InputAmount({ state = 'default', l
   infoIcon = false, infoText, infoLabel = 'Что это', message, showCurrency = true, currency, coin, onCurrency, showFee = false, fee, receive, receiveLabel = 'К получению', rules, className, ...rest }, ref) {
   const id = useId();
   const [val, setVal] = useControllable(value, defaultValue, onChange);
+  const [rejection, setRejection] = React.useState(null);
   const text = val == null ? '' : String(val);
-  const d = rules && rules.decimals != null ? rules.decimals : 8;
-  const chk = rules && text !== '' ? amountCheck(text, rules) : null;
-  const bad = !!chk && !chk.ok;
-  const st = bad && state !== 'disabled' && state !== 'skeleton' ? 'error' : state;
-  const msg = message ?? (bad ? chk.message : undefined);
+  useIsoLayoutEffect(() => { setRejection(null); }, [text]);
+  const chk = text !== '' ? amountCheck(text, rules ?? {}) : null;
+  const bad = chk && !chk.ok && (rules != null || chk.code === 'precision');
+  const st = (rejection || bad) && state !== 'disabled' && state !== 'skeleton' ? 'error' : state;
+  const msg = rejection ?? message ?? (bad ? chk.message : undefined);
   const off = st === 'disabled';
   if (st === 'skeleton') return h('div', { className: cx('emcd-input-amount', 'emcd-input-amount--skeleton', className), 'aria-busy': true });
   const onInput = (e) => {
     const raw = e.target.value;
-    if (!/^[\d\s.,  ]*$/.test(raw)) return; // только цифры и разделители
-    const pasted = e.nativeEvent && e.nativeEvent.inputType === 'insertFromPaste';
-    if (!pasted && amountParse(raw, d).code === 'precision') return; // лишние знаки не вводятся; вставка длиннее — остаётся и даёт ошибку
+    const rejected = amountInputRejection(raw, e.nativeEvent?.inputType, rules ?? {});
+    setRejection(rejected);
+    if (rejected !== null) { e.target.value = text; return; }
     setVal(raw, e);
   };
-  const setMax = (e) => { if (onMax) { onMax(e); return; } const m = rules && rules.balance != null ? amountMax(rules) : null; if (m != null) setVal(m, e); };
-  const got = receive ?? (chk && chk.ok && rules && rules.fee != null ? `${receiveLabel} ${amountFormat(chk.receive)}${rules.ticker ? DATA_NBSP + rules.ticker : ''}` : undefined);
+  const setMax = (e) => {
+    if (onMax) { onMax(e); return; }
+    const max = rules?.balance != null ? amountMax(rules) : null;
+    if (max != null) { setRejection(null); setVal(max, e); }
+  };
+  const got = receive ?? (!rejection && chk?.ok && rules?.fee != null ? `${receiveLabel} ${amountFormat(chk.receive)}${rules.ticker ? DATA_NBSP + rules.ticker : ''}` : undefined);
   const describedby = [description != null && `${id}-d`, showFee && (fee != null || got != null) && `${id}-f`, st === 'error' && msg && `${id}-m`].filter(Boolean).join(' ') || undefined;
   return h('div', { className: cx('emcd-input-amount', st === 'error' && 'emcd-input-amount--error', off && 'emcd-input-amount--disabled', st === 'focus' && 'emcd-input-amount--focus', className) },
     h('div', { className: 'emcd-input-amount__header' },
@@ -3154,5 +3768,5 @@ const InputAmount = React.forwardRef(function InputAmount({ state = 'default', l
       fee != null && h('span', { className: 'emcd-input-amount__fee-text' }, fee), got != null && h('span', { className: 'emcd-input-amount__receive' }, got)),
     st === 'error' && msg && h('p', { id: `${id}-m`, className: 'emcd-input-amount__message', role: 'alert' }, msg));
 });
-window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, TableSummaryBar, StatStrip, FleetSummary, Address, InputAmount, dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction, DATA_TEXTS, dataText, nestedActionGuard, retryDelay, isOnline, watchOnline, createRetry, submitGuard, operationKey, operationNext, operationResult, createOperation };
+window.EMCD = { Button, IconButton, Badge, Chip, Checkbox, Radio, RadioGroup, Toggle, Input, Textarea, Modal, Counter, Status, Avatar, Divider, Spinner, Skeleton, Progress, StatusBar, BulkActionBar, Amount, Card, SectionHeader, Slider, Breadcrumbs, PageHeader, StatCard, Tooltip, Toast, Suggest, Tab, Tabs, Segment, Segmented, ListItem, Notification, Transaction, MenuItem, Menu, Select, PasswordField, Icon, Coin, AvatarGroup, CoinStack, NavItem, KeyValueRow, Search, SelectCompact, DateCell, Calendar, DateRangePanel, DateRangeField, PageIndicator, LegendSwatch, LegendItem, ChartMetric, TableHeaderCell, TableCell, TableRow, Table, PromoCard, SidebarNavItem, Sidebar, ChartCrosshair, ChartTooltip, Sparkline, ChartPlot, ChartCard, Sheet, TopBar, StatusSummary, PromoCarousel, ActionBar, FloatingButton, TabBarItem, TabBarDeprecated, TabBar, ChartGauge, ChartAxis, TooltipTour, EmptyState, TextBlock, StepperVertical, StepTextVertical, PeriodGrid, TimePickerWheel, StackedBarWidget, AccountWidget, CurrencyItem, ProfileBlock, AuthorizationWidget, TableSummaryBar, StatStrip, FleetSummary, Address, InputAmount, dataNum, capacityState, amountParse, amountUnits, amountFromUnits, amountFormat, amountMax, amountCheck, addressShort, addressFamily, addressCheck, dateRangeCheck, dateRangeMessage, nestedAction, DATA_TEXTS, dataText, nestedActionGuard, retryDelay, isOnline, watchOnline, createRetry, submitGuard, operationKey, operationNext, operationResult, createOperation };
 })();
