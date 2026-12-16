@@ -1,6 +1,6 @@
 # Start here — design system takeover
 
-Status: handover preparation, not a released or accepted production version.
+Status: verified technical handover candidate; see STATUS.md for evidence and remaining release gates.
 
 ## First session
 1. Read [AGENTS.md](../../AGENTS.md), [HANDOFF.md](../HANDOFF.md), [GOAL-7](../GOAL-7-quality-ux-production.md), [OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md).
@@ -13,6 +13,8 @@ Figma Foundations → DTCG tokens → generated CSS and Flutter JSON. Components
 
 ## Independent copy
 Use an approved destination owned by your organization. Copy the permitted Git branches, tags and history; verify the selected handover branch and commit. Import issues, reviews and external artifacts separately when required. Do not require the original owner's credentials or push corporate-only work into a public source. The recipient authorizes their own GitHub, Codex and organizational integrations.
+
+For a fresh, empty approved private GitHub repository (after history/license/security review), copy all ordinary branches and tags from the public reference with `git clone --bare <source-url> ds.git`, then `git -C ds.git push <empty-private-destination-url> 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'`. If Git LFS is used, transfer and verify those objects as well. Compare heads/tags with the source and fresh-clone the destination. Do not use force push or overwrite a populated destination. Select `handover/codex-ready-20261215` in Codex, or an independently verified successor. Use current project CI/package versions for the environment (Node 22, Python 3, npm ci).
 
 ## Rapid prototyping
 See [AI-PLAYBOOK.md](AI-PLAYBOOK.md) for model-neutral workflows and [PROTOTYPE-KIT.md](PROTOTYPE-KIT.md) for the pinned tracked-source context exporter. Existing Claude artifact integration is described in [claude-ds.md](../claude-ds.md). Do not confuse a portable repo with a verified full export of live external artifacts.
