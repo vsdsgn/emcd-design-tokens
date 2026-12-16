@@ -15,7 +15,7 @@ Figma Foundations → DTCG tokens → generated CSS and Flutter JSON. Components
 Use an approved destination owned by your organization. Copy the permitted Git branches, tags and history; verify the selected handover branch and commit. Import issues, reviews and external artifacts separately when required. Do not require the original owner's credentials or push corporate-only work into a public source. The recipient authorizes their own GitHub, Codex and organizational integrations.
 
 ## Rapid prototyping
-See [AI-PLAYBOOK.md](AI-PLAYBOOK.md) for model-neutral workflows. Existing Claude artifact integration is described in [claude-ds.md](../claude-ds.md). Do not confuse a portable repo with a verified full export of live external artifacts.
+See [AI-PLAYBOOK.md](AI-PLAYBOOK.md) for model-neutral workflows and [PROTOTYPE-KIT.md](PROTOTYPE-KIT.md) for the pinned tracked-source context exporter. Existing Claude artifact integration is described in [claude-ds.md](../claude-ds.md). Do not confuse a portable repo with a verified full export of live external artifacts.
 
 ## Start prompt
 Read AGENTS.md and docs/handover/START-HERE.md. Verify the checked-out state, then continue the roadmap in order. Work autonomously on unblocked items, retain evidence, and update STATUS.md. Do not claim production readiness until all applicable gates pass.
