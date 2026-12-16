@@ -7,7 +7,7 @@
 
 - Наборов не в beta: 39 (draft 28, другой статус 11: Amount · deprecated (deprecated), _Sidebar avatar trigger (нет), _Sidebar nav item (нет), _Page dot (service), Search · deprecated (deprecated), Select compact · deprecated (deprecated), _Step segment (service), _Tooltip arrow (service), _Top bar trigger (нет), Status screen (template), Stacked bar widget · deprecated (deprecated)).
 - Без замечаний по манифесту: 9 (Bulk action bar, File upload, _Page dot, Side panel, Status bar, _Step segment, _Tooltip arrow, Status screen, Profile block).
-- Наборов с замечанием: DESC — 27, RAW — 16, SERVICE — 7, AXES — 6, MATRIX — 4, BOARD — 2, MINMAX — 1.
+- Наборов с замечанием: DESC — 27, RAW — 16, SERVICE — 7, MATRIX — 6, AXES — 6, MINMAX — 3, BOARD — 2.
 
 Коды: DESC — разделы описания; MATRIX — неполная матрица осей; AXES — булева ось (кроме осей выбора Status / Selected и списка BOOL_OK) или Left / Right; PROPS — свойство не привязано ни в одном варианте; MINMAX — min / max числом; RAW — значения без переменной (без размеров образца на корне и зоны нажатия; строки реестра docs/exceptions.md — в списке RAW_OK); SERVICE — у набора с Hover / Pressed / Focus нет служебных слоёв; BOARD — нет борды v3 или её разделов (разделы, которых у набора нет по смыслу, перечисляет блок «Не собрано в этой версии» на самой борде).
 
@@ -31,8 +31,8 @@
 | Search · deprecated | Search | 10 | DESC: нет: Status: первой строкой, Когда использовать:, Правила:, A11y:<br>SERVICE: нет кольца фокуса, зоны нажатия, безопасного поля |
 | Select compact · deprecated | Select compact | 15 | DESC: нет: Status: первой строкой, Когда использовать:, Правила:, A11y: |
 | Slider | Slider | 56 | DESC: нет: Правила:<br>MATRIX: 56 из 128<br>AXES: `Labels` — булева ось (On \| Off)<br>RAW: `track:h=18`, `thumb:sw=3`, `thumb:w=18`, `thumb:h=18` и ещё 2<br>SERVICE: нет безопасного поля |
-| Sparkline | Sparkline | 7 | DESC: нет: Правила:<br>RAW: `halo:o=0.24`, `area:o=0.45` |
-| Status bar | Status bar | 1 | — |
+| Sparkline | Sparkline | 27 | DESC: нет: Правила:<br>MATRIX: 27 из 28<br>RAW: `halo:o=0.24`, `area:o=0.45` |
+| Status bar | Status bar | 3 | — |
 | Step text vertical | Stepper vertical | 24 | DESC: нет: Правила:, A11y:<br>AXES: `Leading Text` — булева ось (On \| Off)<br>RAW: `Step Symbol:sw=1`, `Vector:sw=1.13` |
 | Stepper vertical | Stepper vertical | 8 | DESC: нет: Правила:, A11y:<br>AXES: `Spacing` — булева ось (Off \| On)<br>AXES: `Leading Text` — булева ось (Off \| On)<br>RAW: `Step Symbol:sw=1`, `Step Trail:gap=3` |
 | Text block | Text block | 4 | DESC: нет: Правила:, A11y: |
@@ -45,7 +45,7 @@
 | _Sidebar nav item | Navigation | 12 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>RAW: `bar:r=1`, `paranja:sw=0.5`<br>SERVICE: нет зоны нажатия, безопасного поля |
 | _Top bar trigger | Top bar | 3 | DESC: нет: Status: первой строкой, Правила:, A11y:<br>SERVICE: нет зоны нажатия, безопасного поля |
 | Bulk action bar | Bulk action bar | 1 | — |
-| Chart gauge | Chart gauge | 4 | DESC: нет: A11y:<br>RAW: `(root):gap=16`, `segment · Сбой:sw=16`, `segment · Риск:sw=16`, `segment · Норма:sw=16` и ещё 8 |
+| Chart gauge | Chart gauge | 6 | DESC: нет: A11y:<br>MINMAX: maxw=306<br>RAW: `(root):gap=16`, `center:gap=4`, `segment · Сбой:sw=16`, `segment · Риск:sw=16` и ещё 8 |
 | File upload | File upload | 6 | — |
 | Period grid · Desktop | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Range` — Left / Right вместо Start / End<br>RAW: `PeriodGridItem.Desktop:p=13`, `PeriodGridItem.Desktop:p=7`, `(root):gap=8` |
 | Period grid · Mobile | Period grid | 4 | DESC: нет: Правила:, A11y:<br>AXES: `Range` — Left / Right вместо Start / End<br>RAW: `(root):p=3`, `PeriodGridItem.Mobile:p=3`, `PeriodGridItem.Mobile:p=2`, `PeriodGridItem.Mobile:r=10` и ещё 1 |
@@ -62,10 +62,10 @@
 | Account widget | Account widget | 6 | RAW: `dot:w=6`, `dot:h=6` |
 | Authorization widget | Authorization widget | 36 | MATRIX: 36 из 168<br>MINMAX: minh=812 |
 | Currency item | Currency item | 5 | MATRIX: 5 из 6 |
-| Fleet summary | Fleet summary | 6 | DESC: нет: A11y:<br>RAW: `track:h=16` |
+| Fleet summary | Fleet summary | 20 | DESC: нет: A11y:<br>MATRIX: 20 из 24<br>MINMAX: minh=342<br>RAW: `track:h=16` |
 | Profile block | Profile block | 2 | — |
 | Stacked bar widget · deprecated | Bar widget | 1 | DESC: нет: Status: первой строкой, Правила:, A11y: |
-| Stat strip | Stat strip | 3 | DESC: нет: Правила:, A11y: |
+| Stat strip | Stat strip | 9 | DESC: нет: Правила:, A11y: |
 | Table summary bar | Table summary bar | 1 | DESC: нет: Правила:, A11y: |
 
 ## Платформа (только макеты) (2)
