@@ -2,7 +2,7 @@
 # tokens render the same in Chromium / Firefox / WebKit, perf guard works. Docs: docs/browser-support.md, docs/performance.md.
 name: tokens
 on:
-  push: { branches: [main] }
+  push: { branches: [main, 'handover/**'] }
   pull_request:
 jobs:
   check:
@@ -31,7 +31,7 @@ jobs:
         run: npm run legacy -- --check
       - name: Draft sets audit matches manifest (docs/audit-draft.md)
         run: npm run draft-audit -- --check
-      - name: A11y report (WCAG + APCA, report only; --strict is off: coloured text in dark is Lc 44–51 by the half-step decision)
+      - name: "A11y report (WCAG + APCA, report only; --strict is off: coloured text in dark is Lc 44–51 by the half-step decision)"
         run: npm run a11y
       - name: Browser floor (browserslist)
         run: npm run test:compat
